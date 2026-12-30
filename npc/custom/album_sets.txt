@@ -323,6 +323,173 @@ function	script	F_AlbAreaSets	{
 	// The Inkwell: a6_ink
 	callfunc "F_AlbSet", 12, "The Inkwell", "Order, Order", 5, 0, 0, 63533, 63534, 63536, 63535, 63537, 63538;
 	setd "$@AlbMap_a6_ink", $@AlbSets - 1;
+	// Poring Family: rift_sets.md
+	callfunc "F_AlbSet", 13, "Poring Family", "Jelly Friend", 11, 0, 0, 4001, 4545, 4004, 4033, 4196, 4341, 4424, 4589,
+		4467, 4432, 300219, 4197, 4054, 4241, 4047, 63463, 64272, 64273, 64274, 63464, 63476, 64276, 64277, 64321,
+		63486, 64316, 63499, 64327;
+	// Orc Horde: rift_sets.md
+	callfunc "F_AlbSet", 13, "Orc Horde", "Horde Breaker", 8, 0, 0, 4375, 4066, 4255, 4071, 4085, 4096, 4256, 4322,
+		4143, 4135, 64291, 64294, 64292, 64293, 64353;
+	// Goblins and Kobolds: rift_sets.md
+	callfunc "F_AlbSet", 13, "Goblins and Kobolds", "Camp Raider", 6, 0, 0, 4060, 4192, 4157, 4156, 4091, 4292, 4310,
+		4155, 4291, 64359, 64360, 64338, 64337, 64362, 64363;
+	// Rattling Bones: rift_sets.md
+	callfunc "F_AlbSet", 13, "Rattling Bones", "Bonesetter", 7, 0, 0, 4025, 4086, 4092, 4073, 4094, 4222, 4221, 4137,
+		63477, 64235, 64244, 64257, 63539, 64243;
+	// Shambling Dead: rift_sets.md
+	callfunc "F_AlbSet", 13, "Shambling Dead", "Gravekeeper", 6, 0, 0, 4038, 4110, 4275, 4274, 4436, 4435, 64203, 64366,
+		64367, 64202, 63508, 64201;
+	// Serpents and Scales: rift_sets.md
+	callfunc "F_AlbSet", 13, "Serpents and Scales", "Snake Charmer", 11, 0, 0, 4014, 4037, 4058, 4377, 4088, 4252, 4180,
+		4117, 4120, 4118, 4062, 4306, 63468, 64259, 63471, 64225, 64355, 64427, 64384, 63483, 64246, 64285, 64286,
+		64425;
+	// Of a Feather: rift_sets.md
+	callfunc "F_AlbSet", 13, "Of a Feather", "Birdwatcher", 9, 0, 0, 4007, 4008, 4011, 4015, 4031, 4186, 4161, 4325,
+		4345, 4163, 64283, 64288, 64270, 63484, 64357, 63488, 64354, 64351, 64352;
+	// Fur and Claw: rift_sets.md
+	callfunc "F_AlbSet", 13, "Fur and Claw", "Beast Tamer", 12, 0, 0, 4006, 4017, 4063, 4044, 4074, 4041, 4051, 4046,
+		4285, 4078, 4150, 4422, 4266, 4423, 63465, 64328, 64253, 64408, 63475, 64239, 64205, 64206, 64401, 64402, 64320,
+		63480, 64254, 63485, 64361, 64258, 64371;
+	// Wolf Pack: rift_sets.md
+	callfunc "F_AlbSet", 13, "Wolf Pack", "Lone Wolf", 6, 0, 0, 4023, 4029, 4082, 4640, 300223, 300220, 4183, 4425,
+		63469, 64392, 64209;
+	// On the Wing: rift_sets.md
+	callfunc "F_AlbSet", 13, "On the Wing", "Net Bearer", 8, 0, 0, 4009, 4019, 4040, 4042, 4056, 4115, 4178, 4344, 4179,
+		4132, 64404, 64347, 64398, 64231, 64381, 64346, 64386;
+	// Things That Crawl: rift_sets.md
+	callfunc "F_AlbSet", 13, "Things That Crawl", "Beetle Fancier", 12, 0, 0, 4003, 4002, 4021, 4032, 4039, 4013, 4043,
+		4045, 4053, 4057, 4307, 4079, 4211, 4146, 63466, 64376, 64260, 64426, 64233, 64393, 64349, 64424, 64315, 64339,
+		64323;
+	// Too Many Legs: rift_sets.md
+	callfunc "F_AlbSet", 13, "Too Many Legs", "Webcutter", 7, 0, 0, 4068, 4075, 4308, 4114, 4337, 4240, 4270, 4336,
+		64252, 64416, 64417, 64418, 64275, 63497, 63503, 64419;
+	// Root and Stem: rift_sets.md
+	callfunc "F_AlbSet", 13, "Root and Stem", "Green Thumb", 15, 0, 0, 4010, 4030, 4034, 4022, 4036, 4048, 4052, 4076,
+		4080, 4280, 4224, 4083, 4173, 4421, 4420, 63467, 64324, 63470, 63474, 64279, 64379, 64380, 64326, 64368, 64369,
+		64230, 64271, 64383, 64304;
+	// Living Stone: rift_sets.md
+	callfunc "F_AlbSet", 13, "Living Stone", "Stonebreaker", 6, 0, 0, 4072, 4101, 4200, 4223, 4228, 4472, 64255, 64358,
+		64232, 64240, 64241, 64411;
+	// Dragonkin: rift_sets.md
+	callfunc "F_AlbSet", 13, "Dragonkin", "Dragonfriend", 9, 0, 0, 4382, 4383, 4471, 4444, 4385, 4380, 4381, 4378, 4379,
+		4384, 4386, 63494, 64296, 64297, 64298, 64387, 64373, 63516, 64431;
+	// Prontera Culverts: rift_sets.md
+	callfunc "F_AlbSet", 13, "Prontera Culverts", "Rat Catcher", 6, 0, 0, 4012, 4016, 4028, 4020, 4026, 4050, 4128,
+		63472, 64223, 64224, 63473, 64374;
+	// Byalan Island: rift_sets.md
+	callfunc "F_AlbSet", 13, "Byalan Island", "Deep Diver", 17, 0, 0, 4035, 4024, 4027, 4055, 4049, 4095, 4061, 4084,
+		4077, 4093, 4105, 4089, 4199, 4111, 4521, 4522, 4523, 4125, 4524, 4525, 64280, 64221, 64399, 64284, 64317,
+		64251;
+	// Pyramid and Sands: rift_sets.md
+	callfunc "F_AlbSet", 13, "Pyramid and Sands", "Sand Walker", 6, 0, 0, 4107, 4106, 4126, 4116, 4081, 4248, 4144,
+		4236, 4121, 64305, 64306, 64311, 64312, 64342, 64350, 64307, 64308, 64309;
+	// Sphinx: rift_sets.md
+	callfunc "F_AlbSet", 13, "Sphinx", "Riddle Master", 7, 0, 0, 4069, 4097, 4064, 4104, 4112, 4099, 4138, 4148, 64385,
+		64266, 64322, 64289;
+	// Payon: rift_sets.md
+	callfunc "F_AlbSet", 13, "Payon", "Paper Charm", 8, 0, 0, 4070, 4283, 4090, 4212, 4100, 4103, 4098, 4159, 4123,
+		4303, 4131, 64356, 64237, 64388;
+	// Geffen and Geffenia: rift_sets.md
+	callfunc "F_AlbSet", 13, "Geffen and Geffenia", "Demon Binder", 10, 0, 0, 4129, 4109, 4127, 4113, 4122, 4316, 4204,
+		4209, 4218, 4269, 4134, 4142, 4147, 4250, 4254, 4207, 63493, 64391, 64375, 64215, 64216, 64217;
+	// Glast Heim Castle: rift_sets.md
+	callfunc "F_AlbSet", 13, "Glast Heim Castle", "Knight Errant", 8, 0, 0, 4219, 4170, 4187, 4288, 4133, 4136, 4210,
+		4140, 4300, 64407, 64267, 64268, 64214;
+	// Under Glast Heim: rift_sets.md
+	callfunc "F_AlbSet", 13, "Under Glast Heim", "Jailer", 13, 0, 0, 4102, 4190, 4141, 4264, 4268, 4171, 4194, 4149,
+		4329, 4226, 4201, 4234, 4189, 4168, 4277, 64213, 64210, 64378, 64343, 64396, 63500, 64370, 64229, 64325, 64422,
+		64300;
+	// Polluted Glast Heim: rift_sets.md
+	callfunc "F_AlbSet", 13, "Polluted Glast Heim", "Untainted", 8, 0, 0, 27357, 27355, 27354, 27356, 27358, 27361,
+		27359, 27360, 27363, 27362, 64301;
+	// Clock Tower: rift_sets.md
+	callfunc "F_AlbSet", 13, "Clock Tower", "Clockwinder", 12, 0, 0, 4213, 4185, 4299, 4296, 4313, 4314, 4119, 4244,
+		4139, 4628, 4626, 4627, 4229, 4630, 4629, 4631, 4625, 4632, 64261, 64262, 63487, 64403, 63489, 64287, 64413,
+		64429;
+	// Amatsu: rift_sets.md
+	callfunc "F_AlbSet", 13, "Amatsu", "Festival Guest", 8, 0, 0, 4286, 4287, 4208, 4175, 4160, 4230, 4172, 4282, 4263,
+		64341, 63490, 64278, 64247;
+	// Kunlun: rift_sets.md
+	callfunc "F_AlbSet", 13, "Kunlun", "Cloud Walker", 8, 0, 0, 4154, 4233, 4232, 4281, 4217, 4327, 4262, 4258, 4330,
+		63481, 64332, 64412, 64212;
+	// Louyang: rift_sets.md
+	callfunc "F_AlbSet", 13, "Louyang", "Dragon Dancer", 7, 0, 0, 4162, 4265, 4272, 4373, 4231, 4328, 4202, 4372, 64334,
+		64397, 64344, 63492;
+	// Ayothaya and Malaya: rift_sets.md
+	callfunc "F_AlbSet", 13, "Ayothaya and Malaya", "Far Traveler", 9, 0, 0, 4195, 4295, 4304, 4584, 4585, 4588, 4586,
+		4582, 4583, 4376, 63482, 64228, 64222, 63540, 64409;
+	// Moscovia: rift_sets.md
+	callfunc "F_AlbSet", 13, "Moscovia", "Storyteller", 5, 0, 0, 27157, 27158, 27161, 27159, 27160, 27162, 64208, 64335,
+		64219;
+	// Turtle Island: rift_sets.md
+	callfunc "F_AlbSet", 13, "Turtle Island", "Shell Collector", 7, 0, 0, 4227, 4315, 4311, 4220, 4319, 4331, 4246,
+		4305, 64234, 63498, 63501;
+	// Comodo's Shores: rift_sets.md
+	callfunc "F_AlbSet", 13, "Comodo's Shores", "Beachcomber", 9, 0, 0, 4153, 4152, 4067, 4312, 4326, 4247, 4273, 4167,
+		4124, 4317, 4203, 4302, 64372, 63479, 64249, 64319;
+	// Umbala: rift_sets.md
+	callfunc "F_AlbSet", 13, "Umbala", "Bungee Jumper", 7, 0, 0, 4225, 4260, 4261, 4177, 4257, 4259, 4309, 64207, 64382,
+		64211, 64290;
+	// Winter Lands: rift_sets.md
+	callfunc "F_AlbSet", 13, "Winter Lands", "Snow Angel", 9, 0, 0, 4293, 4235, 4206, 4297, 4216, 4416, 4415, 4418,
+		4417, 4284, 4318, 4323, 4324, 63478, 64303, 64245, 64238, 64345;
+	// Nogg Road and Thor: rift_sets.md
+	callfunc "F_AlbSet", 13, "Nogg Road and Thor", "Firewalker", 11, 0, 0, 4065, 4165, 4267, 4215, 4184, 4182, 4158,
+		4279, 4166, 4434, 4433, 4428, 4427, 4426, 4431, 4429, 4430, 64377, 64299, 63513, 64340, 64256;
+	// Einbroch's Smoke: rift_sets.md
+	callfunc "F_AlbSet", 13, "Einbroch's Smoke", "Shift Worker", 11, 0, 0, 4087, 4108, 4343, 4333, 4334, 4335, 4340,
+		4332, 4390, 4339, 4338, 4342, 64310, 63491, 64295, 64281, 64226, 63495, 64410, 64313;
+	// Beneath Einbech: rift_sets.md
+	callfunc "F_AlbSet", 13, "Beneath Einbech", "Canary", 10, 0, 0, 300001, 300002, 300003, 300004, 300005, 300006,
+		300254, 300255, 300256, 300257, 300007;
+	// Somatology Lab F1-F2: rift_sets.md
+	callfunc "F_AlbSet", 13, "Somatology Lab F1-F2", "Test Subject", 7, 0, 0, 4353, 4348, 4349, 4350, 4347, 4351, 4346,
+		4354, 4352, 63510, 63518;
+	// Somatology Lab F3-F4: rift_sets.md
+	callfunc "F_AlbSet", 13, "Somatology Lab F3-F4", "Their Equal", 13, 0, 0, 4360, 4364, 4366, 4368, 4568, 4569, 4570,
+		4571, 4572, 4358, 4362, 4567, 4573, 63541, 64250;
+	// Thanatos Tower: rift_sets.md
+	callfunc "F_AlbSet", 13, "Thanatos Tower", "Tower Climber", 5, 0, 0, 4205, 4251, 4387, 4388, 4389, 4237, 4238, 4391,
+		4394, 4393, 4392, 4395, 4396, 4397, 4398, 64314, 63496, 63504, 63506, 64394, 64395, 63507, 64263, 64264, 64265,
+		64236, 64248, 63515;
+	// Fallen Temples: rift_sets.md
+	callfunc "F_AlbSet", 13, "Fallen Temples", "Unbeliever", 5, 0, 0, 4437, 4439, 4404, 4405, 4438, 4406, 4441, 4407,
+		64242, 64415, 63519;
+	// Rachel Sanctuary: rift_sets.md
+	callfunc "F_AlbSet", 13, "Rachel Sanctuary", "Pilgrim", 12, 0, 0, 4466, 4464, 4355, 4450, 4356, 4465, 4413, 4411,
+		4412, 4414, 4410, 4409, 4408, 64414, 63511, 64220, 63512, 63514, 64430;
+	// Kiel and Juperos: rift_sets.md
+	callfunc "F_AlbSet", 13, "Kiel and Juperos", "Tinkerer", 11, 0, 0, 4253, 4400, 4402, 4369, 4475, 4401, 4474, 4370,
+		4371, 4242, 4477, 4403, 4374, 64400, 63505, 64218, 64204, 64428, 64390, 64420;
+	// Manuk and El Dicastes: rift_sets.md
+	callfunc "F_AlbSet", 13, "Manuk and El Dicastes", "Bradium Miner", 7, 0, 0, 4470, 4452, 4453, 4447, 4442, 4505,
+		4506, 4508, 4462, 4507, 4509, 64302, 64405, 64227, 64348, 63517, 64421, 64269;
+	// Splendide and Bifrost: rift_sets.md
+	callfunc "F_AlbSet", 13, "Splendide and Bifrost", "Fairy Friend", 11, 0, 0, 4476, 4445, 4468, 4469, 4448, 4443,
+		4510, 4594, 4511, 4593, 4514, 4463, 4459, 4458, 63502, 64330, 64282, 63520, 64333, 64318;
+	// Niflheim: rift_sets.md
+	callfunc "F_AlbSet", 13, "Niflheim", "Half Awake", 12, 0, 0, 4294, 4193, 4321, 4181, 4278, 4176, 4191, 4214, 300242,
+		300243, 300241, 300240, 64329, 64389, 64331;
+	// Guild Dungeons: rift_sets.md
+	callfunc "F_AlbSet", 13, "Guild Dungeons", "Guildless", 10, 0, 0, 4298, 4188, 4164, 4271, 4249, 4289, 4151, 4245,
+		4301, 4513, 4290, 4169, 4581, 4579, 4575, 4578, 4574, 4580, 64336, 63509, 64406, 64423, 64364, 64365;
+	// Rudus: rift_sets.md
+	callfunc "F_AlbSet", 13, "Rudus", "Quarantined", 17, 0, 0, 27306, 27308, 27312, 27314, 27316, 27310, 27307, 27309,
+		27313, 27317, 27315, 27311, 300249, 300253, 300250, 300252, 300251, 27319, 300281;
+	// Varmundt's Mansion: rift_sets.md
+	callfunc "F_AlbSet", 13, "Varmundt's Mansion", "Uninvited", 13, 0, 0, 27149, 300121, 300119, 300120, 300118, 300101,
+		300106, 300122, 300123, 300124, 300125, 300077, 300076, 300104, 300105, 300107;
+	// Varmundt's Power Plant: rift_sets.md
+	callfunc "F_AlbSet", 13, "Varmundt's Power Plant", "Live Wire", 10, 0, 0, 300109, 300110, 300108, 300111, 300113,
+		300112, 300114, 300116, 300117, 300115;
+	// Verus: rift_sets.md
+	callfunc "F_AlbSet", 13, "Verus", "Scrap Dealer", 6, 0, 0, 27018, 27014, 27019, 27017, 27015, 27016;
+	// Outlaws and Jailers: rift_sets.md
+	callfunc "F_AlbSet", 13, "Outlaws and Jailers", "Quick Draw", 6, 0, 0, 27178, 4638, 4639, 27173, 27174, 27175,
+		27180;
+	// Gray Wolf Forest and Oz: rift_sets.md
+	callfunc "F_AlbSet", 13, "Gray Wolf Forest and Oz", "Yellow Brick", 7, 0, 0, 300213, 300215, 300218, 300221, 300222,
+		300216, 300214, 300217;
 	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
 	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
 	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";
@@ -481,17 +648,126 @@ function	script	F_AlbAreaSets	{
 	$@AlbComplete$[.@first + 83] = "+12% damage against Demi-Humans instead.";
 	$@AlbFull$[.@first + 84] = "+8% damage against Angels.";
 	$@AlbComplete$[.@first + 84] = "+12% damage against Angels instead.";
+	$@AlbFull$[.@first + 85] = "Healing items restore 10% more.";
+	$@AlbComplete$[.@first + 85] = "Healing items restore 15% more instead.";
+	$@AlbFull$[.@first + 86] = "+5% damage against Demi-Humans.";
+	$@AlbComplete$[.@first + 86] = "+7% damage against Demi-Humans instead.";
+	$@AlbFull$[.@first + 87] = "-4% damage from Demi-Humans.";
+	$@AlbComplete$[.@first + 87] = "-6% damage from Demi-Humans instead.";
+	$@AlbFull$[.@first + 88] = "+5% damage against the Undead.";
+	$@AlbComplete$[.@first + 88] = "+7% damage against the Undead instead.";
+	$@AlbFull$[.@first + 89] = "-4% damage from the Undead element.";
+	$@AlbComplete$[.@first + 89] = "-6% damage from the Undead element instead.";
+	$@AlbFull$[.@first + 90] = "-4% damage from the Poison element.";
+	$@AlbComplete$[.@first + 90] = "-6% damage from the Poison element instead.";
+	$@AlbFull$[.@first + 91] = "FLEE +8.";
+	$@AlbComplete$[.@first + 91] = "FLEE +12 instead.";
+	$@AlbFull$[.@first + 92] = "+5% damage against Brutes.";
+	$@AlbComplete$[.@first + 92] = "+7% damage against Brutes instead.";
+	$@AlbFull$[.@first + 93] = "-4% damage from Brutes.";
+	$@AlbComplete$[.@first + 93] = "-6% damage from Brutes instead.";
+	$@AlbFull$[.@first + 94] = "+4% damage against the Wind element.";
+	$@AlbComplete$[.@first + 94] = "+6% damage against the Wind element instead.";
+	$@AlbFull$[.@first + 95] = "+5% damage against Insects.";
+	$@AlbComplete$[.@first + 95] = "+7% damage against Insects instead.";
+	$@AlbFull$[.@first + 96] = "-4% damage from Insects.";
+	$@AlbComplete$[.@first + 96] = "-6% damage from Insects instead.";
+	$@AlbFull$[.@first + 97] = "+5% damage against Plants.";
+	$@AlbComplete$[.@first + 97] = "+7% damage against Plants instead.";
+	$@AlbFull$[.@first + 98] = "Max HP +2%.";
+	$@AlbComplete$[.@first + 98] = "Max HP +3% instead.";
+	$@AlbFull$[.@first + 99] = "+5% damage against Dragons.";
+	$@AlbComplete$[.@first + 99] = "+7% damage against Dragons instead.";
+	$@AlbFull$[.@first + 100] = "+4% damage against the Dark element.";
+	$@AlbComplete$[.@first + 100] = "+6% damage against the Dark element instead.";
+	$@AlbFull$[.@first + 101] = "+5% damage against Fish.";
+	$@AlbComplete$[.@first + 101] = "+7% damage against Fish instead.";
+	$@AlbFull$[.@first + 102] = "-4% damage from the Earth element.";
+	$@AlbComplete$[.@first + 102] = "-6% damage from the Earth element instead.";
+	$@AlbFull$[.@first + 103] = "+4% damage against the Fire element.";
+	$@AlbComplete$[.@first + 103] = "+6% damage against the Fire element instead.";
+	$@AlbFull$[.@first + 104] = "-4% damage from the Undead.";
+	$@AlbComplete$[.@first + 104] = "-6% damage from the Undead instead.";
+	$@AlbFull$[.@first + 105] = "+5% damage against Demons.";
+	$@AlbComplete$[.@first + 105] = "+7% damage against Demons instead.";
+	$@AlbFull$[.@first + 106] = "+4% damage against Large monsters.";
+	$@AlbComplete$[.@first + 106] = "+6% damage against Large monsters instead.";
+	$@AlbFull$[.@first + 107] = "+4% damage against the Undead element.";
+	$@AlbComplete$[.@first + 107] = "+6% damage against the Undead element instead.";
+	$@AlbFull$[.@first + 108] = "-4% damage from Demons.";
+	$@AlbComplete$[.@first + 108] = "-6% damage from Demons instead.";
+	$@AlbFull$[.@first + 109] = "Cast time -3%.";
+	$@AlbComplete$[.@first + 109] = "Cast time -4% instead.";
+	$@AlbFull$[.@first + 110] = "+20% resistance to Blind.";
+	$@AlbComplete$[.@first + 110] = "+30% resistance to Blind instead.";
+	$@AlbFull$[.@first + 111] = "Max SP +2%.";
+	$@AlbComplete$[.@first + 111] = "Max SP +3% instead.";
+	$@AlbFull$[.@first + 112] = "-4% damage from the Wind element.";
+	$@AlbComplete$[.@first + 112] = "-6% damage from the Wind element instead.";
+	$@AlbFull$[.@first + 113] = "+20% resistance to Sleep.";
+	$@AlbComplete$[.@first + 113] = "+30% resistance to Sleep instead.";
+	$@AlbFull$[.@first + 114] = "-4% damage from Plants.";
+	$@AlbComplete$[.@first + 114] = "-6% damage from Plants instead.";
+	$@AlbFull$[.@first + 115] = "Weight limit +500.";
+	$@AlbComplete$[.@first + 115] = "Weight limit +750 instead.";
+	$@AlbFull$[.@first + 116] = "-4% damage from Fish.";
+	$@AlbComplete$[.@first + 116] = "-6% damage from Fish instead.";
+	$@AlbFull$[.@first + 117] = "+4% damage against the Earth element.";
+	$@AlbComplete$[.@first + 117] = "+6% damage against the Earth element instead.";
+	$@AlbFull$[.@first + 118] = "+4% damage against the Water element.";
+	$@AlbComplete$[.@first + 118] = "+6% damage against the Water element instead.";
+	$@AlbFull$[.@first + 119] = "-4% damage from the Fire element.";
+	$@AlbComplete$[.@first + 119] = "-6% damage from the Fire element instead.";
+	$@AlbFull$[.@first + 120] = "+4% damage against the Poison element.";
+	$@AlbComplete$[.@first + 120] = "+6% damage against the Poison element instead.";
+	$@AlbFull$[.@first + 121] = "-4% damage from Formless.";
+	$@AlbComplete$[.@first + 121] = "-6% damage from Formless instead.";
+	$@AlbFull$[.@first + 122] = "Healing skills +4%.";
+	$@AlbComplete$[.@first + 122] = "Healing skills +6% instead.";
+	$@AlbFull$[.@first + 123] = "Critical damage +4%.";
+	$@AlbComplete$[.@first + 123] = "Critical damage +6% instead.";
+	$@AlbFull$[.@first + 124] = "+4% damage against the Ghost element.";
+	$@AlbComplete$[.@first + 124] = "+6% damage against the Ghost element instead.";
+	$@AlbFull$[.@first + 125] = "+5% damage against Angels.";
+	$@AlbComplete$[.@first + 125] = "+7% damage against Angels instead.";
+	$@AlbFull$[.@first + 126] = "+4% damage against the Neutral element.";
+	$@AlbComplete$[.@first + 126] = "+6% damage against the Neutral element instead.";
+	$@AlbFull$[.@first + 127] = "+5% damage against Formless.";
+	$@AlbComplete$[.@first + 127] = "+7% damage against Formless instead.";
+	$@AlbFull$[.@first + 128] = "ATK +2%.";
+	$@AlbComplete$[.@first + 128] = "ATK +3% instead.";
+	$@AlbFull$[.@first + 129] = "MATK +2%.";
+	$@AlbComplete$[.@first + 129] = "MATK +3% instead.";
+	$@AlbFull$[.@first + 130] = "-4% damage from the Dark element.";
+	$@AlbComplete$[.@first + 130] = "-6% damage from the Dark element instead.";
+	$@AlbFull$[.@first + 131] = "ASPD +2%.";
+	$@AlbComplete$[.@first + 131] = "ASPD +3% instead.";
+	$@AlbFull$[.@first + 132] = "+4% damage against Medium monsters.";
+	$@AlbComplete$[.@first + 132] = "+6% damage against Medium monsters instead.";
+	$@AlbFull$[.@first + 133] = "-4% damage from the Water element.";
+	$@AlbComplete$[.@first + 133] = "-6% damage from the Water element instead.";
+	$@AlbFull$[.@first + 134] = "-4% damage from the Ghost element.";
+	$@AlbFull$[.@first + 135] = "+4% damage against Small monsters.";
+	$@AlbFull$[.@first + 136] = "Critical +2.";
+	$@AlbComplete$[.@first + 136] = "Critical +3 instead.";
+	$@AlbFull$[.@first + 137] = "+20% resistance to Bleeding.";
+	$@AlbComplete$[.@first + 137] = "+30% resistance to Bleeding instead.";
 	setarray $@AlbSBFirst[.@first], 0, 2, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 26, 28, 29, 31,
 		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 62, 63, 64, 65, 67,
 		68, 69, 71, 72, 73, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-		101, 102, 103, 105, 107, 109, 111;
+		101, 102, 103, 105, 107, 109, 111, 113, 115, 117, 118, 120, 121, 122, 123, 125, 126, 128, 130, 131, 133, 134,
+		136, 138, 140, 141, 143, 144, 146, 148, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 161, 163, 164, 166,
+		167, 168, 169, 171, 173, 175, 177, 178, 179, 180, 181, 183, 184, 185, 187, 188;
 	setarray $@AlbSBCount[.@first], 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1,
 		1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2;
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2,
+		1, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1;
 	setarray $@AlbSBForm, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2,
 		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2,
 		1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2,
-		2, 2, 2, 2, 2, 2, 2, 2;
+		2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2,
+		2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1,
+		2, 1, 2, 2, 2, 2, 2, 2, 1, 2;
 	setarray $@AlbSBType, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bResEff, bAddRace, bMagicAddRace, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubEle, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle,
@@ -503,7 +779,16 @@ function	script	F_AlbAreaSets	{
 		bMagicAddRace, bAddSize, bMagicAddSize, bAddRace, bMagicAddRace, bCritAtkRate, bCastrate, bSubEle, bSubRace,
 		bMaxSPrate, bFlee, bSubEle, bSubRace, bSubRace, bSubRace, bSubEle, bSubEle, bAtkRate, bMaxHPrate, bMatkRate,
 		bCastrate, bMaxHPrate, bAtkRate, bMatkRate, bMaxHPrate, bMaxSPrate, bAspdRate, bAddRace, bMagicAddRace,
-		bAddSize, bMagicAddSize, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace;
+		bAddSize, bMagicAddSize, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace,
+		bAddItemHealRate, bAddItemSPHealRate, bAddRace, bMagicAddRace, bSubRace, bAddRace, bMagicAddRace, bSubEle,
+		bSubEle, bFlee, bAddRace, bMagicAddRace, bSubRace, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace, bSubRace,
+		bAddRace, bMagicAddRace, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace,
+		bSubEle, bAddEle, bMagicAddEle, bSubRace, bAddRace, bMagicAddRace, bAddSize, bMagicAddSize, bAddEle,
+		bMagicAddEle, bSubRace, bCastrate, bResEff, bMaxSPrate, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubRace,
+		bAddEle, bMagicAddEle, bAddEle, bMagicAddEle, bSubEle, bAddEle, bMagicAddEle, bSubRace, bHealPower,
+		bCritAtkRate, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace,
+		bAtkRate, bMatkRate, bSubEle, bAspdRate, bAddSize, bMagicAddSize, bSubEle, bSubEle, bAddSize, bMagicAddSize,
+		bCritical, bResEff;
 	setarray $@AlbSBArg, RC_Insect, RC_Insect, RC_Plant, RC_Plant, Eff_Poison, RC_Brute, RC_Brute, Ele_Ghost, RC_Fish,
 		RC_Fish, Ele_Undead, Ele_Undead, Ele_Fire, Eff_Curse, RC_Insect, 0, Ele_Wind, Ele_Water, RC_Undead, RC_Undead,
 		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
@@ -513,11 +798,20 @@ function	script	F_AlbAreaSets	{
 		RC_Undead, RC_Angel, RC_Angel, RC_Brute, RC_Brute, Size_Large, Size_Large, RC_Formless, RC_Formless, 0, 0,
 		Ele_Fire, RC_DemiHuman, 0, 0, Ele_Poison, RC_Undead, RC_Plant, RC_Fish, Ele_Ghost, Ele_Water, 0, 0, 0, 0, 0, 0,
 		0, 0, 0, 0, RC_Angel, RC_Angel, Size_Small, Size_Small, RC_Formless, RC_Formless, RC_DemiHuman, RC_DemiHuman,
-		RC_Angel, RC_Angel;
+		RC_Angel, RC_Angel, 0, 0, RC_DemiHuman, RC_DemiHuman, RC_DemiHuman, RC_Undead, RC_Undead, Ele_Undead,
+		Ele_Poison, 0, RC_Brute, RC_Brute, RC_Brute, Ele_Wind, Ele_Wind, RC_Insect, RC_Insect, RC_Insect, RC_Plant,
+		RC_Plant, 0, RC_Dragon, RC_Dragon, Ele_Dark, Ele_Dark, RC_Fish, RC_Fish, Ele_Earth, Ele_Fire, Ele_Fire,
+		RC_Undead, RC_Demon, RC_Demon, Size_Large, Size_Large, Ele_Undead, Ele_Undead, RC_Demon, 0, Eff_Blind, 0,
+		Ele_Wind, Eff_Sleep, RC_Plant, 0, RC_Fish, Ele_Earth, Ele_Earth, Ele_Water, Ele_Water, Ele_Fire, Ele_Poison,
+		Ele_Poison, RC_Formless, 0, 0, Ele_Ghost, Ele_Ghost, RC_Angel, RC_Angel, Ele_Neutral, Ele_Neutral, RC_Formless,
+		RC_Formless, 0, 0, Ele_Dark, 0, Size_Medium, Size_Medium, Ele_Water, Ele_Ghost, Size_Small, Size_Small, 0,
+		Eff_Bleeding;
 	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
 		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000,
 		4, 4, 8, 8, 4, 4, 8, 8, 4, 4, 8, 8, 8, 8, 6, 6, 8, 8, 5, -4, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, -5, 5, 5, 5,
-		5, 5, 2, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8;
+		5, 5, 2, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 5, 5, 4, 5, 5, 4, 4, 8, 5, 5, 4, 4, 4, 5, 5, 4, 5, 5, 2, 5, 5, 4,
+		4, 5, 5, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, -3, 2000, 2, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+		5, 5, 4, 4, 5, 5, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 2, 2000;
 	// Each regular card and its monster, for the weekly card bounties (card_bounties.txt).
 	setarray .@mob, 63801, 31117, 63803, 31119, 63804, 31120, 63807, 31123, 63810, 31126, 63811, 31127, 63812, 31128,
 		63813, 31129, 63815, 31131, 63816, 31132, 63819, 31135, 63824, 31140, 63821, 31137, 63823, 31139, 63825, 31141,
@@ -608,8 +902,9 @@ function	script	F_AlbAreaSets	{
 	setarray $@AlbABVal, 5, 3, 5, 3, 5, 5, 5, 5, 5, 5, 2, 2;
 	// The headings after the acts, whose sets give no act bonus.
 	setarray $@AlbActName$[6], "Emberfall", "Glassfall", "Tidefall", "Soulfall", "Skyfall", "The Forge's Heart",
-		"The Unmade";
+		"The Unmade", "Rift Collections";
 	$@AlbActs = 5;
-	$@AlbHeadings = 12;
+	$@AlbHeadings = 13;
+	$@AlbRifts = 13;	// the Rift Collections' heading
 	return;
 }

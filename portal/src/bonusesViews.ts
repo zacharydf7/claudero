@@ -1,5 +1,5 @@
 import { html, raw } from "hono/html";
-import { albumBonuses, SIZES } from "./album.ts";
+import { albumBonuses, bossKind, setCount, SIZES } from "./album.ts";
 import {
   bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
   legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
@@ -234,7 +234,8 @@ function albumCard(data: BonusData, view: BonusesView) {
       account</div>
     <p class="muted">The Album Keeper in each camp binds monster cards into your album for good. An act's set
       gives its bonus once all its regular cards are in, and half again with its boss cards; an act gives its own once
-      every one of its sets is full. The Christmas set's bonuses build up as its cards come in.</p>
+      every one of its sets is full. Sets that belong to no act work the same way, but the Rift Collections have rare cards
+      instead of boss cards. The Christmas set's bonuses build up as its cards come in.</p>
     <ul>${[...album.acts, ...album.groups].map((act, a) => {
       const sets = album.sets.map((set, s) => ({ set, s })).filter(({ set }) => set.act === a + 1);
       const done = sets.filter(({ s }) => full(s)).length;
@@ -242,9 +243,8 @@ function albumCard(data: BonusData, view: BonusesView) {
         : act.name}</strong>, ${done} of ${sets.length} sets full: ${typeof act === "string"
         ? "these sets belong to no act" : `${act.bonuses.join(", ")} and the title ${act.title}`}
         <details><summary>Its sets</summary><ul>${sets.map(({ set, s }) => html`<li${full(s) ? ""
-          : raw(' class="left"')}><strong>${set.name}</strong>, ${has(set.regular)} of ${set.regular.length}
-          cards${set.bosses.length ? `, ${has(set.bosses)} of ${set.bosses.length} boss card${set.bosses.length === 1
-            ? "" : "s"}` : ""}: ${set.full}${set.complete ? ` (${set.complete} with the boss cards)` : ""}</li>`)}
+          : raw(' class="left"')}><strong>${set.name}</strong>, ${setCount(album, set, held)}: ${set.full}${set.complete
+            ? ` (${set.complete} with the ${bossKind(album, set)} cards)` : ""}</li>`)}
         </ul></details></li>`;
     })}
       <li${christmas.length ? "" : raw(' class="left"')}><strong>${xmas.name}</strong>, ${has(xmas.regular)} of
@@ -263,7 +263,8 @@ function albumCard(data: BonusData, view: BonusesView) {
       ${own.length ? html`<ul>${own.map((text) => html`<li>${text}</li>`)}</ul>` : html`<p class="muted">None
         yet.</p>`}
       <p class="muted">Spare copies rank a card up to 3, then a foil copy to 4 and an elite copy to 5, each rank raising
-        its bonus. EXP and Item Find from cards stop at +${album.cap}% each.</p></details>
+        its bonus. EXP, Item Find and movement speed from cards stop at +${album.cap}% each, and
+        Perfect Dodge at +${album.cap}.</p></details>
   </section>`;
 }
 

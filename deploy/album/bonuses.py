@@ -42,7 +42,7 @@ EFFECTS = {'Eff_Stone': 'Stone', 'Eff_Freeze': 'Freeze', 'Eff_Stun': 'Stun', 'Ef
 # Every kind of bonus a card can give in the album, in the order the Card bonuses page lists them: its type, its
 # argument's names (None for a plain bonus, 'skill' for a skill name), its text ({} takes the argument's name), the
 # display divisor (100 for chances in hundredths of a percent), its unit, whether a positive value means less (a
-# reduction, shown with a minus sign), whether the bonus is better negative, and its capped group (EXP or drops).
+# reduction, shown with a minus sign), whether the bonus is better negative, and its capped group (GROUPS).
 # Item Find is the album's own kind, added in loot.txt through F_AlbumFind.
 KINDS = [
     ('bStr', None, 'STR', 1, '', False, False, None), ('bAgi', None, 'AGI', 1, '', False, False, None),
@@ -67,13 +67,13 @@ KINDS = [
     ('bDelayrate', None, 'Cast delay', 1, '%', False, True, None),
     ('bUseSPrate', None, 'SP cost of skills', 1, '%', False, True, None),
     ('bDef', None, 'DEF', 1, '', False, False, None), ('bMdef', None, 'MDEF', 1, '', False, False, None),
-    ('bFlee', None, 'FLEE', 1, '', False, False, None), ('bFlee2', None, 'Perfect Dodge', 1, '', False, False, None),
+    ('bFlee', None, 'FLEE', 1, '', False, False, None), ('bFlee2', None, 'Perfect Dodge', 1, '', False, False, 'dodge'),
     ('bNearAtkDef', None, 'Damage from melee attacks', 1, '%', True, False, None),
     ('bLongAtkDef', None, 'Damage from ranged attacks', 1, '%', True, False, None),
     ('bNoMagicDamage', None, 'Magic damage taken', 1, '%', True, False, None),
     ('bShortWeaponDamageReturn', None, 'Melee damage reflected', 1, '%', False, False, None),
     ('bMagicDamageReturn', None, 'Chance to reflect spells', 1, '%', False, False, None),
-    ('bSpeedAddRate', None, 'Movement speed', 1, '%', False, False, None),
+    ('bSpeedAddRate', None, 'Movement speed', 1, '%', False, False, 'speed'),
     ('bAddMaxWeight', None, 'Weight limit', 10, '', False, False, None),
     ('bHealPower', None, 'Healing done', 1, '%', False, False, None),
     ('bAddItemHealRate', None, 'HP from healing items', 1, '%', False, False, None),
@@ -105,7 +105,7 @@ KINDS = [
     ('bExpAddRace', RACES, 'EXP from {}', 1, '%', False, False, 'exp'),
     ('ItemFind', None, 'Item Find', 1, '%', False, False, 'drops'),
 ]
-GROUPS = {'exp': 1, 'drops': 2}
+GROUPS = {'exp': 1, 'drops': 2, 'dodge': 3, 'speed': 4}
 # KINDS by type and whether it takes an argument: bCastrate is both.
 KIND = {(kind[0], kind[1] is not None): kind for kind in KINDS}
 ORDER = {key: i for i, key in enumerate(KIND)}
@@ -266,7 +266,8 @@ def write(card_ids):
              '-\tscript\tAlbum Bonuses\t-1,{', '\tend;', '', 'OnInit:',
              "\t// A thousand calls take more loop jumps than one script run allows.", '\tfreeloop(1);',
              '\t// Each kind: how it applies (0 Item Find, 1 bonus, 2 bonus2), its type and argument, its display',
-             '\t// divisor, whether it shows as a reduction, its capped group (1 EXP, 2 drops), its text and its unit.']
+             '\t// divisor, whether it shows as a reduction, its capped group (1 EXP, 2 drops, 3 Perfect Dodge,',
+             '\t// 4 movement speed), its text and its unit.']
     for (type_, arg), i in index.items():
         kind = KIND[(type_, arg is not None)]
         names = kind[1]

@@ -2437,8 +2437,10 @@ in depth; a few starting points:
   under a heading of its own and in no act (#164, #191, #205). A monster found in several areas belongs to the first one players
   meet, and bosses' cards are a set's boss cards. All of a set's regular cards give a small bonus and a title, and its
   boss cards raise the bonus by half. Every set of an act full gives the act's title, a bigger bonus (EXP +5% and one or
-  two more) and 100 Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. Cards
-  found only in rifts and Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at
+  two more) and 100 Marks, and every act's the title Master Archivist and the Costume Spare Card at the Hatter. The
+  cards of the Memory Rifts are in 53 more, the Rift Collections (#331; deploy/album/rift_sets.py), with rare cards in
+  place of boss cards, and the rifts' Swift, Solid, Furious and Elusive monsters have cards of their own
+  (deploy/cards/kinds.py). Cards found only in Waystones are in no set. The Christmas set, made of the event's own cards, gives a bonus at
   half its regular cards, a bigger one and a title at all of them, and a third with its boss cards; half of the first
   comes at a quarter and half of the second at three quarters (#53), and it doubles its bonuses in December. Each card
   pays 2 Marks (5 for a set's boss card or an MVP's card), each quarter and three-quarter stage 5, and the tiers 10, 40
@@ -2450,7 +2452,8 @@ in depth; a few starting points:
   for every 5 MVP cards, and EXP and Item Find +1% for every 100 cards. Each card also gives a small bonus of its own
   (npc/custom/album_bonuses.txt, written by deploy/album/build.py): a tenth of what it does in a socket, rounded up so
   no card gives nothing, or a close match for what can't shrink, such as an auto-cast's element as magic damage.
-  Drawbacks don't carry over. These add up by kind, and EXP and Item Find from them stop at +25% each. The Album
+  Drawbacks don't carry over. These add up by kind, and EXP, Item Find, Perfect Dodge and movement speed from them stop at
+  +25 each. The Album
   Keeper's Card bonuses page lists them (#53). The titles show only in the album and its announcements for now: showing
   them over characters needs a client patch.
 - Map Stars (npc/custom/stars.txt): every act area and Memory Rift map (#320), and Lutie's maps while Christmas runs,

@@ -16,69 +16,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Poring",
-     "level": 1,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift",
-       "name": "Memory Rift: Prontera Field 8",
-       "act": 1,
-       "power": 258
-      },
-      {
-       "map": "a1_rift088",
-       "name": "Memory Rift: Lighthalzen Field 1",
-       "act": 1,
-       "power": 1423
-      }
-     ],
-     "total": 2
-    },
-    {
-     "name": "Elusive Poring",
-     "level": 1,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift",
-       "name": "Memory Rift: Prontera Field 8",
-       "act": 1,
-       "power": 258
-      },
-      {
-       "map": "a1_rift088",
-       "name": "Memory Rift: Lighthalzen Field 1",
-       "act": 1,
-       "power": 1423
-      }
-     ],
-     "total": 2
-    },
-    {
-     "name": "Swift Poring",
-     "level": 1,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift002",
-       "name": "Memory Rift: Geffen Field 7",
-       "act": 1,
-       "power": 258
-      },
-      {
-       "map": "a1_rift",
-       "name": "Memory Rift: Prontera Field 8",
-       "act": 1,
-       "power": 258
-      }
-     ],
-     "total": 2
-    },
-    {
      "name": "Poring",
      "level": 1,
      "chance": 0.1,
@@ -142,21 +79,6 @@
    "name": "Fabre Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Fabre",
-     "level": 6,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift005",
-       "name": "Memory Rift: Prontera Field 6",
-       "act": 1,
-       "power": 258
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Fabre",
      "level": 6,
@@ -320,21 +242,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Lunatic",
-     "level": 3,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift",
-       "name": "Memory Rift: Prontera Field 8",
-       "act": 1,
-       "power": 258
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Lunatic",
      "level": 3,
      "chance": 0.1,
@@ -455,21 +362,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Chonchon",
-     "level": 5,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift001",
-       "name": "Memory Rift: Geffen Field 0",
-       "act": 1,
-       "power": 258
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Chonchon",
      "level": 5,
      "chance": 0.1,
@@ -555,21 +447,6 @@
    "name": "Picky Egg Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Picky",
-     "level": 10,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift009",
-       "name": "Memory Rift: Sograt Desert F12",
-       "act": 1,
-       "power": 334
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Picky",
      "level": 10,
@@ -691,21 +568,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Roda Frog",
-     "level": 13,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift016",
-       "name": "Memory Rift: Geffen Field 1",
-       "act": 1,
-       "power": 352
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Roda Frog",
      "level": 13,
      "chance": 0.1,
@@ -780,36 +642,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Thief Bug",
-     "level": 21,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift056",
-       "name": "Memory Rift: Prontera Culvert F4",
-       "act": 1,
-       "power": 822
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Furious Thief Bug",
-     "level": 21,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift024",
-       "name": "Memory Rift: Prontera Culvert F2",
-       "act": 1,
-       "power": 456
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Thief Bug",
      "level": 21,
      "chance": 0.1,
@@ -874,21 +706,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Savage Babe",
-     "level": 14,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift054",
-       "name": "Memory Rift: Mt.Mjolnir South Foothills",
-       "act": 1,
-       "power": 332
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Savage Babe",
      "level": 14,
      "chance": 0.1,
@@ -923,21 +740,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Hornet",
-     "level": 11,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift004",
-       "name": "Memory Rift: Prontera Field 5",
-       "act": 1,
-       "power": 364
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Hornet",
      "level": 11,
      "chance": 0.1,
@@ -965,21 +767,6 @@
    "name": "Familiar Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Familiar",
-     "level": 24,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift013",
-       "name": "Memory Rift: Prontera Culvert F1",
-       "act": 1,
-       "power": 490
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Familiar",
      "level": 24,
@@ -1044,21 +831,6 @@
    "name": "Rocker Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Rocker",
-     "level": 15,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift028",
-       "name": "Memory Rift: Prontera Field 7",
-       "act": 1,
-       "power": 332
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Rocker",
      "level": 15,
@@ -1128,21 +900,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Baby Desert Wolf",
-     "level": 14,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift077",
-       "name": "Memory Rift: Sograt Desert F11",
-       "act": 1,
-       "power": 358
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Baby Desert Wolf",
      "level": 14,
      "chance": 0.1,
@@ -1188,21 +945,6 @@
    "name": "Plankton Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Plankton",
-     "level": 40,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift037",
-       "name": "Memory Rift: Undersea Tunnel B1",
-       "act": 1,
-       "power": 693
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Plankton",
      "level": 40,
@@ -1374,21 +1116,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Wolf",
-     "level": 45,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift072",
-       "name": "Memory Rift: Sograt Desert F3",
-       "act": 1,
-       "power": 901
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Wolf",
      "level": 45,
      "chance": 0.1,
@@ -1422,21 +1149,6 @@
    "name": "Mandragora Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Mandragora",
-     "level": 13,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift007",
-       "name": "Memory Rift: Geffen Field 4",
-       "act": 1,
-       "power": 298
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Mandragora",
      "level": 13,
@@ -1472,21 +1184,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Peco Peco",
-     "level": 25,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift022",
-       "name": "Memory Rift: Sograt Desert F2",
-       "act": 1,
-       "power": 495
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Peco Peco",
      "level": 25,
      "chance": 0.1,
@@ -1514,21 +1211,6 @@
    "name": "Ambernite Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Ambernite",
-     "level": 19,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift023",
-       "name": "Memory Rift: Prontera Field 4",
-       "act": 1,
-       "power": 352
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Ambernite",
      "level": 19,
@@ -1569,36 +1251,6 @@
    "name": "Poporing Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Poporing",
-     "level": 30,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift061",
-       "name": "Memory Rift: Labyrinth Forest F2",
-       "act": 1,
-       "power": 578
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Elusive Poporing",
-     "level": 30,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift017",
-       "name": "Memory Rift: Payon Forest F4",
-       "act": 1,
-       "power": 576
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Poporing",
      "level": 30,
@@ -1830,21 +1482,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Zombie",
-     "level": 17,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift027",
-       "name": "Memory Rift: Payon Cave F1",
-       "act": 1,
-       "power": 522
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Zombie",
      "level": 17,
      "chance": 0.1,
@@ -1872,21 +1509,6 @@
    "name": "Stainer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Stainer",
-     "level": 21,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift014",
-       "name": "Memory Rift: Prontera Field 2",
-       "act": 1,
-       "power": 522
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Stainer",
      "level": 21,
@@ -1939,21 +1561,6 @@
    "name": "Creamy Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Creamy",
-     "level": 23,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift082",
-       "name": "Memory Rift: Geffen Field 5",
-       "act": 1,
-       "power": 503
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Creamy",
      "level": 23,
@@ -2013,36 +1620,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Coco",
-     "level": 38,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift033",
-       "name": "Memory Rift: Geffen Field 9",
-       "act": 1,
-       "power": 661
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Coco",
-     "level": 38,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift063",
-       "name": "Memory Rift: Geffen Field 2",
-       "act": 1,
-       "power": 661
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Coco",
      "level": 38,
      "chance": 0.1,
@@ -2095,21 +1672,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Steel Chonchon",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift059",
-       "name": "Memory Rift: Sograt Desert F13",
-       "act": 1,
-       "power": 901
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Steel Chonchon",
      "level": 48,
      "chance": 0.1,
@@ -2155,42 +1717,6 @@
    "name": "Andre Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Deniro",
-     "level": 31,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift032",
-       "name": "Memory Rift: Ant Hell F1",
-       "act": 1,
-       "power": 505
-      },
-      {
-       "map": "a1_rift129",
-       "name": "Memory Rift: Fortress Saint Darmain (East)",
-       "act": 1,
-       "power": 505
-      }
-     ],
-     "total": 2
-    },
-    {
-     "name": "Solid Andre",
-     "level": 33,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift045",
-       "name": "Memory Rift: Ant Hell F2",
-       "act": 1,
-       "power": 557
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Andre",
      "level": 33,
@@ -2298,21 +1824,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Smokie",
-     "level": 29,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift057",
-       "name": "Memory Rift: Ayothaya Field 1",
-       "act": 1,
-       "power": 801
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Smokie",
      "level": 29,
      "chance": 0.1,
@@ -2352,21 +1863,6 @@
    "name": "Horn Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Horn",
-     "level": 32,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift068",
-       "name": "Memory Rift: Payon Forest F9",
-       "act": 1,
-       "power": 661
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Horn",
      "level": 32,
@@ -2425,21 +1921,6 @@
    "name": "Martin Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Martin",
-     "level": 39,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift094",
-       "name": "Memory Rift: Mjolnir Dead Pit F2",
-       "act": 1,
-       "power": 822
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Martin",
      "level": 39,
@@ -2521,21 +2002,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Poison Spore",
-     "level": 26,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift047",
-       "name": "Memory Rift: Mt.Mjolnir South Area",
-       "act": 1,
-       "power": 503
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Poison Spore",
      "level": 26,
      "chance": 0.1,
@@ -2575,21 +2041,6 @@
    "name": "Vadon Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Vadon",
-     "level": 45,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift042",
-       "name": "Memory Rift: Undersea Tunnel B2",
-       "act": 1,
-       "power": 693
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Vadon",
      "level": 45,
@@ -2647,36 +2098,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Yoyo",
-     "level": 38,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift055",
-       "name": "Memory Rift: Prontera Field 3",
-       "act": 1,
-       "power": 801
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Yoyo",
-     "level": 38,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift136",
-       "name": "Memory Rift: Ayothaya Field 2",
-       "act": 1,
-       "power": 905
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Yoyo",
      "level": 38,
      "chance": 0.1,
@@ -2728,36 +2149,6 @@
    "name": "Elder Willow Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Elder Willow",
-     "level": 34,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift048",
-       "name": "Memory Rift: Prontera Field 10",
-       "act": 1,
-       "power": 568
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Elder Willow",
-     "level": 34,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift076",
-       "name": "Memory Rift: Mt.Mjolnir North Area",
-       "act": 1,
-       "power": 555
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Elder Willow",
      "level": 34,
@@ -2889,21 +2280,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Dustiness",
-     "level": 62,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift090",
-       "name": "Memory Rift: Mt.Mjolnir North Foothills",
-       "act": 1,
-       "power": 1280
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dustiness",
      "level": 62,
      "chance": 0.1,
@@ -2950,21 +2326,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Metaller",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift046",
-       "name": "Memory Rift: Fortress Saint Darmain (South)",
-       "act": 1,
-       "power": 883
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Metaller",
      "level": 55,
      "chance": 0.1,
@@ -3005,21 +2366,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Thara Frog",
-     "level": 40,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift074",
-       "name": "Memory Rift: Mao, the East Cave",
-       "act": 1,
-       "power": 571
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Thara Frog",
      "level": 40,
      "chance": 0.1,
@@ -3047,36 +2393,6 @@
    "name": "Goblin Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Goblin",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift099",
-       "name": "Memory Rift: Prontera Field 11",
-       "act": 1,
-       "power": 1126
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Goblin",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift075",
-       "name": "Memory Rift: Geffen Field 11",
-       "act": 1,
-       "power": 734
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Goblin",
      "level": 48,
@@ -3184,21 +2500,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Cornutus",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift087",
-       "name": "Memory Rift: Undersea Tunnel B3",
-       "act": 1,
-       "power": 720
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Cornutus",
      "level": 48,
      "chance": 0.1,
@@ -3227,21 +2528,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Anacondaq",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift079",
-       "name": "Memory Rift: Ida Plane",
-       "act": 1,
-       "power": 2339
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Anacondaq",
      "level": 100,
      "chance": 0.1,
@@ -3269,21 +2555,6 @@
    "name": "Caramel Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Caramel",
-     "level": 25,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift052",
-       "name": "Memory Rift: Mt.Mjolnir North Area",
-       "act": 1,
-       "power": 503
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Caramel",
      "level": 25,
@@ -3375,21 +2646,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Orc Warrior",
-     "level": 44,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift097",
-       "name": "Memory Rift: Geffen Field 10",
-       "act": 1,
-       "power": 735
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Orc Warrior",
      "level": 44,
      "chance": 0.1,
@@ -3446,21 +2702,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Scorpion",
-     "level": 16,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift038",
-       "name": "Memory Rift: Sograt Desert F18",
-       "act": 1,
-       "power": 358
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Scorpion",
      "level": 16,
      "chance": 0.1,
@@ -3488,21 +2729,6 @@
    "name": "Drainliar Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Drainliar",
-     "level": 47,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift105",
-       "name": "Memory Rift: Morroc Sphinx B1",
-       "act": 1,
-       "power": 1395
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Drainliar",
      "level": 47,
@@ -3590,21 +2816,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Orc Zombie",
-     "level": 51,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift065",
-       "name": "Memory Rift: Orc Dungeon F1",
-       "act": 1,
-       "power": 822
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Orc Zombie",
      "level": 51,
      "chance": 0.1,
@@ -3626,21 +2837,6 @@
    "name": "Golem Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Golem",
-     "level": 61,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift086",
-       "name": "Memory Rift: Fortress Saint Darmain (West)",
-       "act": 1,
-       "power": 883
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Golem",
      "level": 61,
@@ -3744,21 +2940,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Argos",
-     "level": 47,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift089",
-       "name": "Memory Rift: Mt.Mjolnir South Area",
-       "act": 1,
-       "power": 984
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Argos",
      "level": 47,
      "chance": 0.1,
@@ -3805,21 +2986,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Magnolia",
-     "level": 53,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift015",
-       "name": "Memory Rift: Prontera Field 9",
-       "act": 1,
-       "power": 924
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Magnolia",
      "level": 53,
      "chance": 0.1,
@@ -3848,21 +3014,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Phen",
-     "level": 52,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift106",
-       "name": "Memory Rift: Undersea Tunnel B4",
-       "act": 1,
-       "power": 841
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Phen",
      "level": 52,
      "chance": 0.1,
@@ -3884,21 +3035,6 @@
    "name": "Savage Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Savage",
-     "level": 59,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift044",
-       "name": "Memory Rift: Labyrinth Forest F1",
-       "act": 1,
-       "power": 979
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Savage",
      "level": 59,
@@ -3939,21 +3075,6 @@
    "name": "Mantis Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Mantis",
-     "level": 65,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift119",
-       "name": "Memory Rift: Labyrinth Forest F3",
-       "act": 1,
-       "power": 1280
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Mantis",
      "level": 65,
@@ -4083,21 +3204,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Hode",
-     "level": 63,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift091",
-       "name": "Memory Rift: Sograt Desert F17",
-       "act": 1,
-       "power": 950
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Hode",
      "level": 63,
      "chance": 0.1,
@@ -4153,21 +3259,6 @@
    "name": "Rafflesia Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Rafflesia",
-     "level": 86,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift088",
-       "name": "Memory Rift: Lighthalzen Field 1",
-       "act": 1,
-       "power": 1423
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Rafflesia",
      "level": 86,
@@ -4237,21 +3328,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Orc Skeleton",
-     "level": 53,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift101",
-       "name": "Memory Rift: Orc Dungeon F2",
-       "act": 1,
-       "power": 861
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Orc Skeleton",
      "level": 53,
      "chance": 0.1,
@@ -4279,21 +3355,6 @@
    "name": "Soldier Skeleton Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Soldier Skeleton",
-     "level": 34,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift098",
-       "name": "Memory Rift: Payon Cave F2",
-       "act": 1,
-       "power": 807
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Soldier Skeleton",
      "level": 34,
@@ -4465,21 +3526,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Kobold",
-     "level": 107,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift042",
-       "name": "Memory Rift: Audumra Grass Land",
-       "act": 2,
-       "power": 1497
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Kobold",
      "level": 107,
      "chance": 0.1,
@@ -4567,21 +3613,6 @@
    "name": "Skeleton Worker Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Skeleton Worker",
-     "level": 44,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift131",
-       "name": "Memory Rift: Mjolnir Dead Pit F3",
-       "act": 1,
-       "power": 740
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Skeleton Worker",
      "level": 44,
@@ -4769,21 +3800,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Dokebi",
-     "level": 68,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift138",
-       "name": "Memory Rift: Payon Cave F5",
-       "act": 1,
-       "power": 1120
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dokebi",
      "level": 68,
      "chance": 0.1,
@@ -4805,21 +3821,6 @@
    "name": "Pasana Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Pasana",
-     "level": 79,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift079",
-       "name": "Memory Rift: Morroc Sphinx B5",
-       "act": 2,
-       "power": 1395
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Pasana",
      "level": 79,
@@ -4855,21 +3856,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Sohee",
-     "level": 64,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift096",
-       "name": "Memory Rift: Payon Cave F4",
-       "act": 1,
-       "power": 714
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Sohee",
      "level": 64,
      "chance": 0.1,
@@ -4891,21 +3877,6 @@
    "name": "Sandman Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Sandman",
-     "level": 61,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift108",
-       "name": "Memory Rift: Sograt Desert F16",
-       "act": 1,
-       "power": 950
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Sandman",
      "level": 61,
@@ -4940,21 +3911,6 @@
    "name": "Whisper Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Whisper",
-     "level": 46,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift017",
-       "name": "Memory Rift: Glastheim Underground Waterway B1",
-       "act": 2,
-       "power": 1796
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Whisper",
      "level": 46,
@@ -5054,21 +4010,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Requiem",
-     "level": 71,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift117",
-       "name": "Memory Rift: Morroc Sphinx B2",
-       "act": 1,
-       "power": 1395
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Requiem",
      "level": 71,
      "chance": 0.1,
@@ -5118,36 +4059,6 @@
    "name": "Mummy Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Mummy",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift005",
-       "name": "Memory Rift: Inside Pyramid F3",
-       "act": 2,
-       "power": 876
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Mummy",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift118",
-       "name": "Memory Rift: Inside Pyramid F2",
-       "act": 1,
-       "power": 845
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Mummy",
      "level": 55,
@@ -5267,36 +4178,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Ghoul",
-     "level": 61,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift017",
-       "name": "Memory Rift: Nameless Island Entrance",
-       "act": 3,
-       "power": 2879
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Elusive Ghoul",
-     "level": 61,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift130",
-       "name": "Memory Rift: Geffen Dungeon B2",
-       "act": 1,
-       "power": 1037
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Ghoul",
      "level": 61,
      "chance": 0.1,
@@ -5365,21 +4246,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Marduk",
-     "level": 73,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift011",
-       "name": "Memory Rift: Morroc Sphinx B3",
-       "act": 2,
-       "power": 1395
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Marduk",
      "level": 73,
      "chance": 0.1,
@@ -5436,36 +4302,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Argiope",
-     "level": 75,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift064",
-       "name": "Memory Rift: Mt.Mjolnir South Area",
-       "act": 1,
-       "power": 1000
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Argiope",
-     "level": 75,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift113",
-       "name": "Memory Rift: Mt.Mjolnir North Area",
-       "act": 1,
-       "power": 1090
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Argiope",
      "level": 75,
      "chance": 0.1,
@@ -5505,21 +4341,6 @@
    "name": "Hunter Fly Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Hunter Fly",
-     "level": 63,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift081",
-       "name": "Memory Rift: Geffen Dungeon B1",
-       "act": 1,
-       "power": 1280
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Hunter Fly",
      "level": 63,
@@ -5585,21 +4406,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Isis",
-     "level": 59,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift028",
-       "name": "Memory Rift: Inside Pyramid F4",
-       "act": 2,
-       "power": 1395
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Isis",
      "level": 59,
      "chance": 0.1,
@@ -5627,21 +4433,6 @@
    "name": "Sidewinder Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Side Winder",
-     "level": 70,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift078",
-       "name": "Memory Rift: Okrestnosti Of Moscovia",
-       "act": 1,
-       "power": 1000
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Side Winder",
      "level": 70,
@@ -5707,36 +4498,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Petite",
-     "level": 86,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift100",
-       "name": "Memory Rift: Geffen Field 8",
-       "act": 1,
-       "power": 984
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Petite",
-     "level": 86,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift137",
-       "name": "Memory Rift: Geffen Field 6",
-       "act": 1,
-       "power": 963
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Petite",
      "level": 86,
      "chance": 0.1,
@@ -5764,21 +4525,6 @@
    "name": "Bathory Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Bathory",
-     "level": 86,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift039",
-       "name": "Memory Rift: Clock Tower B4",
-       "act": 2,
-       "power": 1522
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Bathory",
      "level": 86,
@@ -5858,21 +4604,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Deviruchi",
-     "level": 93,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift010",
-       "name": "Memory Rift: Geffen Dungeon B3",
-       "act": 2,
-       "power": 1643
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Deviruchi",
      "level": 93,
      "chance": 0.1,
@@ -5929,21 +4660,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Medusa",
-     "level": 102,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift024",
-       "name": "Memory Rift: Karu, the West Cave",
-       "act": 3,
-       "power": 1658
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Medusa",
      "level": 102,
      "chance": 0.1,
@@ -5987,36 +4703,6 @@
    "name": "Minorous Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Minorous",
-     "level": 58,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift035",
-       "name": "Memory Rift: Inside Pyramid B1",
-       "act": 2,
-       "power": 919
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Minorous",
-     "level": 58,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift004",
-       "name": "Memory Rift: Morroc Sphinx B4",
-       "act": 3,
-       "power": 2188
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Minorous",
      "level": 58,
@@ -6173,36 +4859,6 @@
    "name": "Raydric Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Raydric",
-     "level": 115,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift003",
-       "name": "Memory Rift: Inside Glastheim Chivalry F2",
-       "act": 3,
-       "power": 2347
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Raydric",
-     "level": 115,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift057",
-       "name": "Memory Rift: Inside Glastheim Chivalry F1",
-       "act": 2,
-       "power": 1772
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Raydric",
      "level": 115,
@@ -6452,21 +5108,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Evil Druid",
-     "level": 80,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift052",
-       "name": "Memory Rift: Glastheim Monastery",
-       "act": 2,
-       "power": 1204
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Evil Druid",
      "level": 80,
      "chance": 0.1,
@@ -6687,21 +5328,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Gargoyle",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift053",
-       "name": "Memory Rift: Glastheim Underground Waterway B2",
-       "act": 2,
-       "power": 1697
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Gargoyle",
      "level": 100,
      "chance": 0.1,
@@ -6753,21 +5379,6 @@
    "name": "Goat Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Goat",
-     "level": 80,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift043",
-       "name": "Memory Rift: Yuno Field",
-       "act": 2,
-       "power": 1216
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Goat",
      "level": 80,
@@ -7101,21 +5712,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Grand Peco",
-     "level": 75,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift080",
-       "name": "Memory Rift: Schwartzvald Guards Camp",
-       "act": 1,
-       "power": 1140
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Grand Peco",
      "level": 75,
      "chance": 0.1,
@@ -7249,21 +5845,6 @@
    "name": "Nightmare Terror Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Nightmare Terror",
-     "level": 107,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift030",
-       "name": "Memory Rift: Nogg Road Dungeon F2",
-       "act": 3,
-       "power": 1687
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Nightmare Terror",
      "level": 107,
@@ -7417,21 +5998,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Dark Priest",
-     "level": 98,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift024",
-       "name": "Memory Rift: Glastheim Underground Churchyard",
-       "act": 2,
-       "power": 1639
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dark Priest",
      "level": 98,
      "chance": 0.1,
@@ -7534,21 +6100,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Poison Toad",
-     "level": 87,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift032",
-       "name": "Memory Rift: Battle Field in the Underground Forest",
-       "act": 2,
-       "power": 1204
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Poisonous Toad",
      "level": 87,
      "chance": 0.1,
@@ -7611,21 +6162,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Dryad",
-     "level": 68,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift004",
-       "name": "Memory Rift: Luluka Forest",
-       "act": 2,
-       "power": 980
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dryad",
      "level": 68,
      "chance": 0.1,
@@ -7653,21 +6189,6 @@
    "name": "Dragon Tail Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Dragon Tail",
-     "level": 86,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift062",
-       "name": "Memory Rift: Turtle Island",
-       "act": 2,
-       "power": 1658
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Dragon Tail",
      "level": 86,
@@ -7725,21 +6246,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Driller",
-     "level": 65,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift053",
-       "name": "Memory Rift: Mt.Mjolnir North Area",
-       "act": 1,
-       "power": 1090
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Driller",
      "level": 65,
      "chance": 0.1,
@@ -7779,21 +6285,6 @@
    "name": "Disguise Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Disguise",
-     "level": 103,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift060",
-       "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
-       "act": 2,
-       "power": 1819
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Disguise",
      "level": 103,
@@ -7889,36 +6380,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Rideword",
-     "level": 74,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift070",
-       "name": "Memory Rift: Thanatos Tower Lower Level - Museum entrance",
-       "act": 2,
-       "power": 2358
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Rideword",
-     "level": 74,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift055",
-       "name": "Memory Rift: Clock Tower F1",
-       "act": 2,
-       "power": 1231
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Rideword",
      "level": 74,
      "chance": 0.1,
@@ -7983,21 +6444,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Raggler",
-     "level": 48,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift025",
-       "name": "Memory Rift: Beacon Island, Pharos",
-       "act": 1,
-       "power": 905
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Raggler",
      "level": 48,
      "chance": 0.1,
@@ -8059,21 +6505,6 @@
    "name": "Leib Olmai Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Leib Olmai",
-     "level": 118,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift025",
-       "name": "Memory Rift: Baldur Guild Dungeon",
-       "act": 3,
-       "power": 1944
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Leib Olmai",
      "level": 118,
@@ -8171,21 +6602,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Loli Ruri",
-     "level": 109,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift010",
-       "name": "Memory Rift: Valley of Niflheim",
-       "act": 3,
-       "power": 1616
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Loli Ruri",
      "level": 109,
      "chance": 0.1,
@@ -8229,21 +6645,6 @@
    "name": "Lude Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Lude",
-     "level": 101,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift037",
-       "name": "Memory Rift: Niflheim, Realm of the Dead",
-       "act": 2,
-       "power": 1598
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Lude",
      "level": 101,
@@ -8329,21 +6730,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Marin",
-     "level": 37,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift084",
-       "name": "Memory Rift: Lutie Field",
-       "act": 1,
-       "power": 1000
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Marin",
      "level": 37,
      "chance": 0.1,
@@ -8418,21 +6804,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Merman",
-     "level": 60,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift026",
-       "name": "Memory Rift: Undersea Tunnel B5",
-       "act": 2,
-       "power": 997
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Merman",
      "level": 60,
      "chance": 0.1,
@@ -8494,21 +6865,6 @@
    "name": "Majoruros Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Majoruros",
-     "level": 107,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift021",
-       "name": "Memory Rift: The Lowest Cave in Glastheim B2",
-       "act": 3,
-       "power": 1728
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Majoruros",
      "level": 107,
@@ -8622,21 +6978,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Mimic",
-     "level": 56,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift080",
-       "name": "Memory Rift: Inside Pyramid B2",
-       "act": 2,
-       "power": 1796
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Mimic",
      "level": 56,
      "chance": 0.1,
@@ -8700,21 +7041,6 @@
    "name": "Myst Case Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Myst Case",
-     "level": 39,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift139",
-       "name": "Memory Rift: Toy Monitoring Room",
-       "act": 1,
-       "power": 745
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Myst Case",
      "level": 39,
@@ -8842,51 +7168,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Violy",
-     "level": 118,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift043",
-       "name": "Memory Rift: Geffenia F4",
-       "act": 3,
-       "power": 2151
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Violy",
-     "level": 118,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift042",
-       "name": "Memory Rift: Geffenia F3",
-       "act": 3,
-       "power": 2202
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Violy",
-     "level": 118,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift000",
-       "name": "Memory Rift: Geffenia F2",
-       "act": 4,
-       "power": 2031
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Violy",
      "level": 118,
      "chance": 0.1,
@@ -8926,21 +7207,6 @@
    "name": "Wanderer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Wanderer",
-     "level": 120,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift015",
-       "name": "Memory Rift: Glastheim F2",
-       "act": 3,
-       "power": 2458
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Wanderer",
      "level": 120,
@@ -9132,21 +7398,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Enchanted Peach Tr",
-     "level": 92,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift041",
-       "name": "Memory Rift: Hermit's Checkerboard",
-       "act": 2,
-       "power": 2005
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Enchanted Peach Tree",
      "level": 92,
      "chance": 0.1,
@@ -9243,21 +7494,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Solider",
-     "level": 92,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift027",
-       "name": "Memory Rift: Turtle Island Dungeon",
-       "act": 3,
-       "power": 1658
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Solider",
      "level": 92,
      "chance": 0.1,
@@ -9279,36 +7515,6 @@
    "name": "Skeleton General Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Skeleton General Ringlea",
-     "level": 139,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift2_04",
-       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
-       "act": 4,
-       "power": 2641
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Furious Skeleton General",
-     "level": 139,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift2_00",
-       "name": "Memory Rift: Baldur Guild Dungeon F2",
-       "act": 4,
-       "power": 2641
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Skeleton General",
      "level": 139,
@@ -9366,21 +7572,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Stalactic Golem",
-     "level": 68,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift047",
-       "name": "Memory Rift: Luanda, the North Cave",
-       "act": 2,
-       "power": 969
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Stalactic Golem",
      "level": 68,
      "chance": 0.1,
@@ -9402,21 +7593,6 @@
    "name": "Stem Worm Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Stem Worm",
-     "level": 84,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift071",
-       "name": "Memory Rift: Lighthalzen Field 2 (Grim Reaper's Valley)",
-       "act": 1,
-       "power": 2061
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Stem Worm",
      "level": 84,
@@ -9510,21 +7686,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Sting",
-     "level": 104,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift077",
-       "name": "Memory Rift: Glastheim Underground Waterway B3",
-       "act": 2,
-       "power": 2203
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Sting",
      "level": 104,
      "chance": 0.1,
@@ -9574,36 +7735,6 @@
    "name": "Sleeper Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Sleeper",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift072",
-       "name": "Memory Rift: El Mes Plateau",
-       "act": 2,
-       "power": 1140
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Sleeper",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift085",
-       "name": "Memory Rift: Kiel Hyre's Cottage",
-       "act": 1,
-       "power": 1426
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Sleeper",
      "level": 81,
@@ -9691,21 +7822,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Shinobi",
-     "level": 95,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift020",
-       "name": "Memory Rift: Amatsu Underground Shrine",
-       "act": 3,
-       "power": 1404
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Shinobi",
      "level": 95,
      "chance": 0.1,
@@ -9739,21 +7855,6 @@
    "name": "Mi Gao Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Mi Gao",
-     "level": 83,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift112",
-       "name": "Memory Rift: Louyang Field",
-       "act": 1,
-       "power": 1132
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Mi Gao",
      "level": 83,
@@ -9832,21 +7933,6 @@
    "name": "Anolian Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Anolian",
-     "level": 109,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift078",
-       "name": "Memory Rift: Glastheim Underground Waterway B4",
-       "act": 2,
-       "power": 1830
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Anolian",
      "level": 109,
@@ -10006,21 +8092,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Arclouze",
-     "level": 107,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift009",
-       "name": "Memory Rift: The Lowest Cave in Glastheim B1",
-       "act": 3,
-       "power": 2203
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Arclouze",
      "level": 107,
      "chance": 0.1,
@@ -10095,21 +8166,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Apocalypse",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift002",
-       "name": "Memory Rift: The Ruins of Juperos F2",
-       "act": 4,
-       "power": 1835
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Apocalypse",
      "level": 121,
      "chance": 0.1,
@@ -10131,21 +8187,6 @@
    "name": "Alarm Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Alarm",
-     "level": 88,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift002",
-       "name": "Memory Rift: Clock Tower F3",
-       "act": 3,
-       "power": 1513
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Alarm",
      "level": 88,
@@ -10425,21 +8466,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Alligator",
-     "level": 57,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift056",
-       "name": "Memory Rift: Zenhai Marsh",
-       "act": 2,
-       "power": 984
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Alligator",
      "level": 57,
      "chance": 0.1,
@@ -10578,21 +8604,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Orc Lady",
-     "level": 45,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift070",
-       "name": "Memory Rift: Geffen Field 3",
-       "act": 1,
-       "power": 735
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Orc Lady",
      "level": 45,
      "chance": 0.1,
@@ -10661,21 +8672,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Wild Rose",
-     "level": 70,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift114",
-       "name": "Memory Rift: Hoomga Jungle",
-       "act": 1,
-       "power": 1198
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Wild Rose",
      "level": 70,
      "chance": 0.1,
@@ -10697,21 +8693,6 @@
    "name": "Evil Nymph Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Evil Nymph",
-     "level": 97,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift064",
-       "name": "Memory Rift: The Peach Blossom Land",
-       "act": 2,
-       "power": 1970
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Evil Nymph",
      "level": 97,
@@ -10821,21 +8802,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Wootan Fighter",
-     "level": 67,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift134",
-       "name": "Memory Rift: Hoomga Forest",
-       "act": 1,
-       "power": 980
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Wootan Fighter",
      "level": 67,
      "chance": 0.1,
@@ -10932,27 +8898,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Wind Ghost",
-     "level": 80,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift125",
-       "name": "Memory Rift: Geffenia Dungeon",
-       "act": 1,
-       "power": 1504
-      },
-      {
-       "map": "a2_rift058",
-       "name": "Memory Rift: Glastheim Staircase Dungeon",
-       "act": 2,
-       "power": 1504
-      }
-     ],
-     "total": 2
-    },
-    {
      "name": "Wind Ghost",
      "level": 80,
      "chance": 0.1,
@@ -10980,21 +8925,6 @@
    "name": "Jing Guai Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Jing Guai",
-     "level": 80,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift034",
-       "name": "Memory Rift: The Royal Tomb",
-       "act": 2,
-       "power": 1367
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Jing Guai",
      "level": 80,
@@ -11046,21 +8976,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Explosion",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift001",
-       "name": "Memory Rift: Nogg Road Dungeon F1",
-       "act": 3,
-       "power": 1381
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Explosion",
      "level": 100,
      "chance": 0.1,
@@ -11082,21 +8997,6 @@
    "name": "Injustice Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Injustice",
-     "level": 95,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift074",
-       "name": "Memory Rift: Glastheim Underground Prison B2",
-       "act": 2,
-       "power": 1678
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Injustice",
      "level": 95,
@@ -11210,21 +9110,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Zhu Po Long",
-     "level": 82,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift000",
-       "name": "Memory Rift: Suei Long Gon",
-       "act": 3,
-       "power": 1326
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Zhu Po Long",
      "level": 82,
      "chance": 0.1,
@@ -11252,21 +9137,6 @@
    "name": "Shell Fish Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Shellfish",
-     "level": 50,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift083",
-       "name": "Memory Rift: Hugel Field",
-       "act": 1,
-       "power": 905
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Shellfish",
      "level": 50,
@@ -11329,21 +9199,6 @@
    "name": "Zombie Prisoner Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Zombie Prisoner",
-     "level": 89,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift073",
-       "name": "Memory Rift: Glastheim Underground Prison B1",
-       "act": 2,
-       "power": 1678
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Zombie Prisoner",
      "level": 89,
@@ -11450,36 +9305,6 @@
    "name": "Geographer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Geographer",
-     "level": 73,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift132",
-       "name": "Memory Rift: Border Checkpoint",
-       "act": 1,
-       "power": 1027
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Geographer",
-     "level": 73,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift029",
-       "name": "Memory Rift: Border Posts",
-       "act": 1,
-       "power": 1251
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Geographer",
      "level": 73,
@@ -11589,21 +9414,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Greatest General",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift126",
-       "name": "Memory Rift: Payon Forest F10",
-       "act": 1,
-       "power": 842
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Greatest General",
      "level": 55,
      "chance": 0.1,
@@ -11706,21 +9516,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Karakasa",
-     "level": 72,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift121",
-       "name": "Memory Rift: Amatsu Field",
-       "act": 1,
-       "power": 969
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Karakasa",
      "level": 72,
      "chance": 0.1,
@@ -11765,21 +9560,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Carat",
-     "level": 103,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift076",
-       "name": "Memory Rift: Glastheim F1",
-       "act": 2,
-       "power": 1674
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Carat",
      "level": 103,
      "chance": 0.1,
@@ -11801,21 +9581,6 @@
    "name": "Caterpillar Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Caterpillar",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift022",
-       "name": "Memory Rift: Valkyrie Guild Dungeon",
-       "act": 3,
-       "power": 1696
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Caterpillar",
      "level": 121,
@@ -11900,21 +9665,6 @@
    "name": "Kobold Archer Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Kobold Archer",
-     "level": 108,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift013",
-       "name": "Memory Rift: Fortu Luna",
-       "act": 2,
-       "power": 1559
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Kobold Archer",
      "level": 108,
@@ -12124,21 +9874,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Clock",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift063",
-       "name": "Memory Rift: Clock Tower F2",
-       "act": 2,
-       "power": 1281
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Clock",
      "level": 81,
      "chance": 0.1,
@@ -12282,21 +10017,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Tamruan",
-     "level": 73,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift049",
-       "name": "Memory Rift: Inside Ancient Shrine",
-       "act": 2,
-       "power": 1166
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Tamruan",
      "level": 73,
      "chance": 0.1,
@@ -12368,21 +10088,6 @@
    "name": "Beetle King Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Beetle King",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift095",
-       "name": "Memory Rift: Mt.Mjolnir South Area",
-       "act": 1,
-       "power": 984
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Beetle King",
      "level": 55,
@@ -12457,21 +10162,6 @@
    "name": "Parasite Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Parasite",
-     "level": 76,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift038",
-       "name": "Memory Rift: Kalala Swamp",
-       "act": 2,
-       "power": 1419
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Parasite",
      "level": 76,
@@ -12557,21 +10247,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Seal",
-     "level": 47,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift124",
-       "name": "Memory Rift: Kokomo Beach",
-       "act": 1,
-       "power": 905
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Seal",
      "level": 47,
      "chance": 0.1,
@@ -12627,21 +10302,6 @@
    "name": "Penomena Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Penomena",
-     "level": 85,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift044",
-       "name": "Memory Rift: Clock Tower B3",
-       "act": 2,
-       "power": 1591
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Penomena",
      "level": 85,
@@ -12710,21 +10370,6 @@
    "name": "False Angel Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift False Angel",
-     "level": 105,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift041",
-       "name": "Memory Rift: Geffenia F1",
-       "act": 3,
-       "power": 2031
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "False Angel",
      "level": 105,
@@ -12930,21 +10575,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid High Orc",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift059",
-       "name": "Memory Rift: Clock Tower B2",
-       "act": 2,
-       "power": 1796
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "High Orc",
      "level": 81,
      "chance": 0.1,
@@ -13017,21 +10647,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Harpy",
-     "level": 83,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift030",
-       "name": "Memory Rift: El Mes Plateau",
-       "act": 1,
-       "power": 1426
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Harpy",
      "level": 83,
      "chance": 0.1,
@@ -13099,21 +10714,6 @@
    "name": "Bloody Butterfly Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Bloody Butterfly",
-     "level": 94,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift014",
-       "name": "Memory Rift: Temple of the Western Queen",
-       "act": 2,
-       "power": 2005
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Bloody Butterfly",
      "level": 94,
@@ -13311,21 +10911,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Noxious",
-     "level": 87,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift033",
-       "name": "Memory Rift: Einbroch Field 5",
-       "act": 2,
-       "power": 1480
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Noxious",
      "level": 87,
      "chance": 0.1,
@@ -13365,21 +10950,6 @@
    "name": "Pitman Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Pitman",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift006",
-       "name": "Memory Rift: Einbech Mine F1",
-       "act": 2,
-       "power": 1521
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Pitman",
      "level": 90,
@@ -13449,21 +11019,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Porcellio",
-     "level": 85,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift058",
-       "name": "Memory Rift: Einbroch Field 9",
-       "act": 1,
-       "power": 1521
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Porcellio",
      "level": 85,
      "chance": 0.1,
@@ -13532,21 +11087,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Mineral",
-     "level": 96,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift008",
-       "name": "Memory Rift: Einbech Mine F2",
-       "act": 3,
-       "power": 1589
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Mineral",
      "level": 96,
      "chance": 0.1,
@@ -13568,21 +11108,6 @@
    "name": "Teddy Bear Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Teddy Bear",
-     "level": 91,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift103",
-       "name": "Memory Rift: Einbroch Field 3",
-       "act": 1,
-       "power": 1493
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Teddy Bear",
      "level": 91,
@@ -13623,21 +11148,6 @@
    "name": "Metaling Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Metaling",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift021",
-       "name": "Memory Rift: Einbroch Field 8",
-       "act": 1,
-       "power": 1521
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Metaling",
      "level": 81,
@@ -13724,21 +11234,6 @@
    "name": "Holden Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Holden",
-     "level": 85,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift030",
-       "name": "Memory Rift: Einbroch Field 6",
-       "act": 2,
-       "power": 1423
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Holden",
      "level": 85,
@@ -13831,36 +11326,6 @@
    "name": "Hill Wind Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Hill Wind",
-     "level": 101,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift127",
-       "name": "Memory Rift: Audumra Grass Land",
-       "act": 1,
-       "power": 2339
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Hill Wind",
-     "level": 101,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift012",
-       "name": "Memory Rift: Ida Plane",
-       "act": 2,
-       "power": 2339
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Hill Wind",
      "level": 101,
@@ -14332,21 +11797,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Cecil Damon",
-     "level": 141,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift000",
-       "name": "Memory Rift: Somatology Laboratory F3",
-       "act": 5,
-       "power": 5366
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Cecil Damon",
      "level": 141,
      "chance": 0.1,
@@ -14368,21 +11818,6 @@
    "name": "Venatu Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Venatu",
-     "level": 113,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift009",
-       "name": "Memory Rift: The Ruins of Juperos F1",
-       "act": 4,
-       "power": 1835
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Venatu",
      "level": 113,
@@ -14492,21 +11927,6 @@
    "name": "Dimik Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Dimik",
-     "level": 116,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift016",
-       "name": "Memory Rift: Center of Juperos",
-       "act": 4,
-       "power": 2546
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Dimik",
      "level": 116,
@@ -14737,21 +12157,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Grove",
-     "level": 55,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift102",
-       "name": "Memory Rift: Papuchicha Forest",
-       "act": 1,
-       "power": 984
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Grove",
      "level": 55,
      "chance": 0.1,
@@ -14814,21 +12219,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Acidus",
-     "level": 130,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift040",
-       "name": "Memory Rift: Abyss Lakes Underground Cave F3",
-       "act": 3,
-       "power": 2896
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Acidus",
      "level": 130,
      "chance": 0.1,
@@ -14890,21 +12280,6 @@
    "name": "Green Ferus Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Ferus",
-     "level": 126,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift013",
-       "name": "Memory Rift: Abyss Lakes Underground Cave F1",
-       "act": 3,
-       "power": 2805
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Ferus",
      "level": 126,
@@ -14991,51 +12366,6 @@
    "name": "Red Novus Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Novus",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift016",
-       "name": "Memory Rift: Hugel Abyss Lake",
-       "act": 2,
-       "power": 2184
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Novus",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift015",
-       "name": "Memory Rift: Hugel Field 4",
-       "act": 2,
-       "power": 2184
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Novus",
-     "level": 90,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift018",
-       "name": "Memory Rift: Hugel Field",
-       "act": 2,
-       "power": 2184
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Novus",
      "level": 90,
@@ -15266,36 +12596,6 @@
    "name": "Death Word Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Death Word",
-     "level": 114,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift026",
-       "name": "Memory Rift: Thanatos Tower Upper Level",
-       "act": 3,
-       "power": 2127
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Solid Death Word",
-     "level": 114,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift012",
-       "name": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
-       "act": 3,
-       "power": 2127
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Death Word",
      "level": 114,
@@ -15545,21 +12845,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Breeze",
-     "level": 92,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift107",
-       "name": "Memory Rift: Lighthalzen Field 3",
-       "act": 1,
-       "power": 2061
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Breeze",
      "level": 92,
      "chance": 0.1,
@@ -15599,51 +12884,6 @@
    "name": "Baroness of Retribution Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Baroness of Retr",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift008",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
-       "act": 4,
-       "power": 3252
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Elusive Baroness of Retr",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift004",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-       "act": 4,
-       "power": 3185
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Baroness of Retrib",
-     "level": 121,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift003",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
-       "act": 4,
-       "power": 3252
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Baroness of Retribution",
      "level": 121,
@@ -15761,21 +13001,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Mistress of Shel",
-     "level": 125,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift010",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
-       "act": 4,
-       "power": 3252
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Mistress of Shelter",
      "level": 125,
      "chance": 0.1,
@@ -15833,21 +13058,6 @@
    "name": "Lady Solace Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Lady Solace",
-     "level": 123,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift006",
-       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
-       "act": 4,
-       "power": 3252
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Lady Solace",
      "level": 123,
@@ -16047,21 +13257,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Alicel",
-     "level": 115,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift037",
-       "name": "Memory Rift: Robot Factory F2",
-       "act": 3,
-       "power": 1911
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Alicel",
      "level": 115,
      "chance": 0.1,
@@ -16151,21 +13346,6 @@
    "name": "Skogul Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Skogul",
-     "level": 126,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift018",
-       "name": "Memory Rift: Odin Shrine F2",
-       "act": 3,
-       "power": 3010
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Skogul",
      "level": 126,
@@ -16328,21 +13508,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Agav",
-     "level": 128,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift036",
-       "name": "Memory Rift: Freya's Sacred Precinct F5",
-       "act": 3,
-       "power": 2781
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Agav",
      "level": 128,
      "chance": 0.1,
@@ -16398,21 +13563,6 @@
    "name": "Vanberk Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Vanberk",
-     "level": 123,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift007",
-       "name": "Memory Rift: Freya's Sacred Precinct F1",
-       "act": 3,
-       "power": 2689
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Vanberk",
      "level": 123,
@@ -16562,21 +13712,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Snowier",
-     "level": 103,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift065",
-       "name": "Memory Rift: Rachel Ice Cave F2",
-       "act": 2,
-       "power": 2359
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Snowier",
      "level": 103,
      "chance": 0.1,
@@ -16605,21 +13740,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Swift Siroma",
-     "level": 98,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift025",
-       "name": "Memory Rift: Rachel Ice Cave F1",
-       "act": 2,
-       "power": 1843
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Siroma",
      "level": 98,
      "chance": 0.1,
@@ -16647,21 +13767,6 @@
    "name": "Ice Titan Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Ice Titan",
-     "level": 110,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift069",
-       "name": "Memory Rift: Rachel Ice Cave F3",
-       "act": 2,
-       "power": 2359
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Ice Titan",
      "level": 110,
@@ -16725,21 +13830,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Muscipular",
-     "level": 105,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift109",
-       "name": "Memory Rift: Veins Field 4",
-       "act": 1,
-       "power": 2141
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Muscipular",
      "level": 105,
      "chance": 0.1,
@@ -16797,21 +13887,6 @@
    "name": "Drosera Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Solid Drosera",
-     "level": 101,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift093",
-       "name": "Memory Rift: Veins Field 2",
-       "act": 1,
-       "power": 2141
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Drosera",
      "level": 101,
@@ -16877,21 +13952,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Roween",
-     "level": 95,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift020",
-       "name": "Memory Rift: Ida Plane",
-       "act": 1,
-       "power": 1198
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Roween",
      "level": 95,
      "chance": 0.1,
@@ -16955,21 +14015,6 @@
    "name": "Galion Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Galion",
-     "level": 100,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift050",
-       "name": "Memory Rift: Veins Field 1",
-       "act": 1,
-       "power": 2141
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Galion",
      "level": 100,
@@ -17229,21 +14274,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Salamander",
-     "level": 138,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift001",
-       "name": "Memory Rift: Thor Volcano Dungeon",
-       "act": 5,
-       "power": 4613
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Salamander",
      "level": 138,
      "chance": 0.1,
@@ -17300,21 +14330,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Kasa",
-     "level": 135,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift012",
-       "name": "Memory Rift: Thor Volcano Dungeon",
-       "act": 4,
-       "power": 3661
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Kasa",
      "level": 135,
      "chance": 0.1,
@@ -17342,21 +14357,6 @@
    "name": "Magmaring Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Magmaring",
-     "level": 110,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift115",
-       "name": "Memory Rift: Veins Field 3",
-       "act": 1,
-       "power": 2141
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Magmaring",
      "level": 110,
@@ -17441,21 +14441,6 @@
    "name": "Zombie Slaughter Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Zombie Slaughter",
-     "level": 124,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift007",
-       "name": "Memory Rift: Cursed Abbey Dungeon F2",
-       "act": 4,
-       "power": 2459
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Zombie Slaughter",
      "level": 124,
@@ -17552,21 +14537,6 @@
    "name": "Banshee Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Banshee",
-     "level": 130,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift032",
-       "name": "Memory Rift: Cursed Abbey Dungeon F1",
-       "act": 3,
-       "power": 2879
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Banshee",
      "level": 130,
@@ -17713,21 +14683,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Tatacho",
-     "level": 128,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift005",
-       "name": "Memory Rift: Manuk Field 3",
-       "act": 5,
-       "power": 2667
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Tatacho",
      "level": 128,
      "chance": 0.1,
@@ -17790,21 +14745,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Draco",
-     "level": 114,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift017",
-       "name": "Memory Rift: Yggdrasil Root F1",
-       "act": 4,
-       "power": 2353
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Draco",
      "level": 114,
      "chance": 0.1,
@@ -17826,21 +14766,6 @@
    "name": "Luciola Vespa Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Luciola Vespa",
-     "level": 109,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift006",
-       "name": "Memory Rift: Splendide Field 3",
-       "act": 5,
-       "power": 2400
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Luciola Vespa",
      "level": 109,
@@ -17881,21 +14806,6 @@
    "name": "Centipede Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Centipede",
-     "level": 125,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_03",
-       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
-       "act": 3,
-       "power": 3655
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Centipede",
      "level": 125,
@@ -17982,21 +14892,6 @@
    "name": "Banshee Master Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Banshee Master",
-     "level": 118,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift001",
-       "name": "Memory Rift: Arunafeltz Guild Dungeon",
-       "act": 4,
-       "power": 2612
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Banshee Master",
      "level": 118,
@@ -18280,21 +15175,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Dark Pinguicula",
-     "level": 113,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift002",
-       "name": "Memory Rift: Splendide Field 1",
-       "act": 5,
-       "power": 2400
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Dark Pinguicula",
      "level": 113,
      "chance": 0.1,
@@ -18351,21 +15231,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Solid Nephentes",
-     "level": 114,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift013",
-       "name": "Memory Rift: Manuk Field 1",
-       "act": 4,
-       "power": 2503
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Nepenthes",
      "level": 114,
      "chance": 0.1,
@@ -18410,21 +15275,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Bradium Golem",
-     "level": 133,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a5_rift004",
-       "name": "Memory Rift: Manuk Field 2",
-       "act": 5,
-       "power": 2504
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Bradium Golem",
      "level": 133,
      "chance": 0.1,
@@ -18452,21 +15302,6 @@
    "name": "Zakudam Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Zakudam",
-     "level": 115,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift014",
-       "name": "Memory Rift: Schwartzvald Guild Dungeon",
-       "act": 4,
-       "power": 2451
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Zakudam",
      "level": 115,
@@ -18555,51 +15390,6 @@
    "name": "Scaraba Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Rake Scaraba",
-     "level": 139,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_02",
-       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
-       "act": 3,
-       "power": 3331
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Swift Uni-horn Scaraba",
-     "level": 130,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_00",
-       "name": "Memory Rift: Kamidal Tunnel",
-       "act": 3,
-       "power": 3636
-      }
-     ],
-     "total": 1
-    },
-    {
-     "name": "Elusive Antler Scaraba",
-     "level": 136,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_01",
-       "name": "Memory Rift: Scaraba Hall",
-       "act": 3,
-       "power": 3247
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "One-Horned Scaraba",
      "level": 130,
@@ -18835,21 +15625,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Furious Little Fatum",
-     "level": 142,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a3_rift2_06",
-       "name": "Memory Rift: Bifrost Bridge",
-       "act": 3,
-       "power": 2956
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Little Fatum",
      "level": 142,
      "chance": 0.1,
@@ -18877,21 +15652,6 @@
    "name": "Angra Mantis Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Angra Mantis",
-     "level": 144,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a4_rift2_01",
-       "name": "Memory Rift: Luina Guild Dungeon F2",
-       "act": 4,
-       "power": 2517
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Angra Mantis",
      "level": 144,
@@ -18954,21 +15714,6 @@
    "name": "Sedora Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Furious Lamp Rey",
-     "level": 110,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a1_rift2_03",
-       "name": "Memory Rift: Undersea Tunnel B6",
-       "act": 1,
-       "power": 2242
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Sedora",
      "level": 110,
@@ -20149,21 +16894,6 @@
    "kind": "card",
    "monsters": [
     {
-     "name": "Elusive Wood Goblin",
-     "level": 81,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift003",
-       "name": "Memory Rift: Les Forest",
-       "act": 2,
-       "power": 1382
-      }
-     ],
-     "total": 1
-    },
-    {
      "name": "Leshij",
      "level": 81,
      "chance": 0.1,
@@ -20191,21 +16921,6 @@
    "name": "Les Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Swift Les",
-     "level": 82,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift029",
-       "name": "Memory Rift: Temny Forest",
-       "act": 2,
-       "power": 1382
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Lesavka",
      "level": 82,
@@ -20262,21 +16977,6 @@
    "name": "Vavayaga Card",
    "kind": "card",
    "monsters": [
-    {
-     "name": "Elusive Vavayaga",
-     "level": 87,
-     "chance": 0.5,
-     "boss": false,
-     "places": [
-      {
-       "map": "a2_rift036",
-       "name": "Memory Rift: Dremuci Forest",
-       "act": 2,
-       "power": 1807
-      }
-     ],
-     "total": 1
-    },
     {
      "name": "Baba-Yaga",
      "level": 87,
@@ -69580,6 +66280,72 @@
    ]
   },
   {
+   "id": 63539,
+   "name": "Skeleton General Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Skeleton General Ringlea",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2641
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63540,
+   "name": "Manananggal Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Manananggal Ringleader",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_00",
+       "name": "Memory Rift: Bangungot Hospital F1",
+       "act": 1,
+       "power": 2429
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 63541,
+   "name": "Celia Ringleader Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Celia Ringleader",
+     "level": 141,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4043
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 63786,
    "name": "Withered Willow Card",
    "kind": "card",
@@ -74341,6 +71107,5118 @@
        "name": "Webwood",
        "act": 3,
        "power": 1011
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64201,
+   "name": "Swift Zombie Slaughter Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Zombie Slaughter",
+     "level": 124,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift007",
+       "name": "Memory Rift: Cursed Abbey Dungeon F2",
+       "act": 4,
+       "power": 2459
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64202,
+   "name": "Solid Zombie Prisoner Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Zombie Prisoner",
+     "level": 89,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift073",
+       "name": "Memory Rift: Glastheim Underground Prison B1",
+       "act": 2,
+       "power": 1678
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64203,
+   "name": "Furious Zombie Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Zombie",
+     "level": 17,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift027",
+       "name": "Memory Rift: Payon Cave F1",
+       "act": 1,
+       "power": 522
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64204,
+   "name": "Elusive Zakudam Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Zakudam",
+     "level": 115,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift014",
+       "name": "Memory Rift: Schwartzvald Guild Dungeon",
+       "act": 4,
+       "power": 2451
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64205,
+   "name": "Swift Yoyo Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Yoyo",
+     "level": 38,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift055",
+       "name": "Memory Rift: Prontera Field 3",
+       "act": 1,
+       "power": 801
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64206,
+   "name": "Solid Yoyo Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Yoyo",
+     "level": 38,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift136",
+       "name": "Memory Rift: Ayothaya Field 2",
+       "act": 1,
+       "power": 905
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64207,
+   "name": "Furious Wootan Fighter Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Wootan Fighter",
+     "level": 67,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift134",
+       "name": "Memory Rift: Hoomga Forest",
+       "act": 1,
+       "power": 980
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64208,
+   "name": "Elusive Leshij Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Wood Goblin",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift003",
+       "name": "Memory Rift: Les Forest",
+       "act": 2,
+       "power": 1382
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64209,
+   "name": "Swift Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Wolf",
+     "level": 45,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift072",
+       "name": "Memory Rift: Sograt Desert F3",
+       "act": 1,
+       "power": 901
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64210,
+   "name": "Solid Wind Ghost Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Wind Ghost",
+     "level": 80,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift125",
+       "name": "Memory Rift: Geffenia Dungeon",
+       "act": 1,
+       "power": 1504
+      },
+      {
+       "map": "a2_rift058",
+       "name": "Memory Rift: Glastheim Staircase Dungeon",
+       "act": 2,
+       "power": 1504
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 64211,
+   "name": "Furious Wild Rose Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Wild Rose",
+     "level": 70,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift114",
+       "name": "Memory Rift: Hoomga Jungle",
+       "act": 1,
+       "power": 1198
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64212,
+   "name": "Elusive Evil Nymph Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Evil Nymph",
+     "level": 97,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift064",
+       "name": "Memory Rift: The Peach Blossom Land",
+       "act": 2,
+       "power": 1970
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64213,
+   "name": "Solid Whisper Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Whisper",
+     "level": 46,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift017",
+       "name": "Memory Rift: Glastheim Underground Waterway B1",
+       "act": 2,
+       "power": 1796
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64214,
+   "name": "Furious Wanderer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Wanderer",
+     "level": 120,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift015",
+       "name": "Memory Rift: Glastheim F2",
+       "act": 3,
+       "power": 2458
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64215,
+   "name": "Elusive Violy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Violy",
+     "level": 118,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift043",
+       "name": "Memory Rift: Geffenia F4",
+       "act": 3,
+       "power": 2151
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64216,
+   "name": "Swift Violy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Violy",
+     "level": 118,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift042",
+       "name": "Memory Rift: Geffenia F3",
+       "act": 3,
+       "power": 2202
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64217,
+   "name": "Solid Violy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Violy",
+     "level": 118,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift000",
+       "name": "Memory Rift: Geffenia F2",
+       "act": 4,
+       "power": 2031
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64218,
+   "name": "Furious Venatu Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Venatu",
+     "level": 113,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift009",
+       "name": "Memory Rift: The Ruins of Juperos F1",
+       "act": 4,
+       "power": 1835
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64219,
+   "name": "Elusive Baba-Yaga Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Vavayaga",
+     "level": 87,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift036",
+       "name": "Memory Rift: Dremuci Forest",
+       "act": 2,
+       "power": 1807
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64220,
+   "name": "Swift Vanberk Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Vanberk",
+     "level": 123,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift007",
+       "name": "Memory Rift: Freya's Sacred Precinct F1",
+       "act": 3,
+       "power": 2689
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64221,
+   "name": "Solid Vadon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Vadon",
+     "level": 45,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift042",
+       "name": "Memory Rift: Undersea Tunnel B2",
+       "act": 1,
+       "power": 693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64222,
+   "name": "Elusive Tiyanak Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Tiyanak",
+     "level": 105,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_01",
+       "name": "Memory Rift: Baryo Mahiwaga",
+       "act": 1,
+       "power": 2246
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64223,
+   "name": "Solid Thief Bug Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Thief Bug",
+     "level": 21,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift056",
+       "name": "Memory Rift: Prontera Culvert F4",
+       "act": 1,
+       "power": 822
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64224,
+   "name": "Furious Thief Bug Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Thief Bug",
+     "level": 21,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift024",
+       "name": "Memory Rift: Prontera Culvert F2",
+       "act": 1,
+       "power": 456
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64225,
+   "name": "Elusive Thara Frog Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Thara Frog",
+     "level": 40,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift074",
+       "name": "Memory Rift: Mao, the East Cave",
+       "act": 1,
+       "power": 571
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64226,
+   "name": "Swift Teddy Bear Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Teddy Bear",
+     "level": 91,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift103",
+       "name": "Memory Rift: Einbroch Field 3",
+       "act": 1,
+       "power": 1493
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64227,
+   "name": "Solid Tatacho Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Tatacho",
+     "level": 128,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift005",
+       "name": "Memory Rift: Manuk Field 3",
+       "act": 5,
+       "power": 2667
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64228,
+   "name": "Furious Tamruan Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Tamruan",
+     "level": 73,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift049",
+       "name": "Memory Rift: Inside Ancient Shrine",
+       "act": 2,
+       "power": 1166
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64229,
+   "name": "Elusive Sting Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Sting",
+     "level": 104,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift077",
+       "name": "Memory Rift: Glastheim Underground Waterway B3",
+       "act": 2,
+       "power": 2203
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64230,
+   "name": "Swift Stem Worm Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Stem Worm",
+     "level": 84,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift071",
+       "name": "Memory Rift: Lighthalzen Field 2 (Grim Reaper's Valley)",
+       "act": 1,
+       "power": 2061
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64231,
+   "name": "Solid Steel Chonchon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Steel Chonchon",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift059",
+       "name": "Memory Rift: Sograt Desert F13",
+       "act": 1,
+       "power": 901
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64232,
+   "name": "Furious Stalactic Golem Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Stalactic Golem",
+     "level": 68,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift047",
+       "name": "Memory Rift: Luanda, the North Cave",
+       "act": 2,
+       "power": 969
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64233,
+   "name": "Elusive Stainer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Stainer",
+     "level": 21,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift014",
+       "name": "Memory Rift: Prontera Field 2",
+       "act": 1,
+       "power": 522
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64234,
+   "name": "Solid Solider Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Solider",
+     "level": 92,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift027",
+       "name": "Memory Rift: Turtle Island Dungeon",
+       "act": 3,
+       "power": 1658
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64235,
+   "name": "Furious Soldier Skeleton Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Soldier Skeleton",
+     "level": 34,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift098",
+       "name": "Memory Rift: Payon Cave F2",
+       "act": 1,
+       "power": 807
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64236,
+   "name": "Elusive Lady Solace Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Lady Solace",
+     "level": 123,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift006",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Agony",
+       "act": 4,
+       "power": 3252
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64237,
+   "name": "Swift Sohee Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Sohee",
+     "level": 64,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift096",
+       "name": "Memory Rift: Payon Cave F4",
+       "act": 1,
+       "power": 714
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64238,
+   "name": "Solid Snowier Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Snowier",
+     "level": 103,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift065",
+       "name": "Memory Rift: Rachel Ice Cave F2",
+       "act": 2,
+       "power": 2359
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64239,
+   "name": "Furious Smokie Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Smokie",
+     "level": 29,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift057",
+       "name": "Memory Rift: Ayothaya Field 1",
+       "act": 1,
+       "power": 801
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64240,
+   "name": "Elusive Sleeper Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Sleeper",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift072",
+       "name": "Memory Rift: El Mes Plateau",
+       "act": 2,
+       "power": 1140
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64241,
+   "name": "Swift Sleeper Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Sleeper",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift085",
+       "name": "Memory Rift: Kiel Hyre's Cottage",
+       "act": 1,
+       "power": 1426
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64242,
+   "name": "Solid Skogul Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Skogul",
+     "level": 126,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift018",
+       "name": "Memory Rift: Odin Shrine F2",
+       "act": 3,
+       "power": 3010
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64243,
+   "name": "Furious Skeleton General Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Skeleton General",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2641
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64244,
+   "name": "Elusive Skeleton Worker Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Skeleton Worker",
+     "level": 44,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift131",
+       "name": "Memory Rift: Mjolnir Dead Pit F3",
+       "act": 1,
+       "power": 740
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64245,
+   "name": "Swift Siroma Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Siroma",
+     "level": 98,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift025",
+       "name": "Memory Rift: Rachel Ice Cave F1",
+       "act": 2,
+       "power": 1843
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64246,
+   "name": "Solid Side Winder Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Side Winder",
+     "level": 70,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift078",
+       "name": "Memory Rift: Okrestnosti Of Moscovia",
+       "act": 1,
+       "power": 1000
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64247,
+   "name": "Furious Shinobi Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Shinobi",
+     "level": 95,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift020",
+       "name": "Memory Rift: Amatsu Underground Shrine",
+       "act": 3,
+       "power": 1404
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64248,
+   "name": "Elusive Mistress of Shelter Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Mistress of Shel",
+     "level": 125,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift010",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Despair",
+       "act": 4,
+       "power": 3252
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64249,
+   "name": "Swift Shellfish Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Shellfish",
+     "level": 50,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift083",
+       "name": "Memory Rift: Hugel Field",
+       "act": 1,
+       "power": 905
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64250,
+   "name": "Solid Cecil Damon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Cecil Damon",
+     "level": 141,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift000",
+       "name": "Memory Rift: Somatology Laboratory F3",
+       "act": 5,
+       "power": 5366
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64251,
+   "name": "Furious Sedora Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Lamp Rey",
+     "level": 110,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2242
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64252,
+   "name": "Elusive Scorpion Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Scorpion",
+     "level": 16,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift038",
+       "name": "Memory Rift: Sograt Desert F18",
+       "act": 1,
+       "power": 358
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64253,
+   "name": "Swift Savage Babe Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Savage Babe",
+     "level": 14,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift054",
+       "name": "Memory Rift: Mt.Mjolnir South Foothills",
+       "act": 1,
+       "power": 332
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64254,
+   "name": "Solid Savage Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Savage",
+     "level": 59,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift044",
+       "name": "Memory Rift: Labyrinth Forest F1",
+       "act": 1,
+       "power": 979
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64255,
+   "name": "Furious Sandman Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Sandman",
+     "level": 61,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift108",
+       "name": "Memory Rift: Sograt Desert F16",
+       "act": 1,
+       "power": 950
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64256,
+   "name": "Elusive Salamander Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Salamander",
+     "level": 138,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift001",
+       "name": "Memory Rift: Thor Volcano Dungeon",
+       "act": 5,
+       "power": 4613
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64257,
+   "name": "Swift Sailor Skeleton Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Sailor Skeleton",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift000",
+       "name": "Memory Rift: Sunken Ship B2",
+       "act": 2,
+       "power": 747
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64258,
+   "name": "Solid Roween Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Roween",
+     "level": 95,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift020",
+       "name": "Memory Rift: Ida Plane",
+       "act": 1,
+       "power": 1198
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64259,
+   "name": "Furious Roda Frog Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Roda Frog",
+     "level": 13,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift016",
+       "name": "Memory Rift: Geffen Field 1",
+       "act": 1,
+       "power": 352
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64260,
+   "name": "Elusive Rocker Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Rocker",
+     "level": 15,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift028",
+       "name": "Memory Rift: Prontera Field 7",
+       "act": 1,
+       "power": 332
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64261,
+   "name": "Swift Rideword Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Rideword",
+     "level": 74,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift070",
+       "name": "Memory Rift: Thanatos Tower Lower Level - Museum entrance",
+       "act": 2,
+       "power": 2358
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64262,
+   "name": "Solid Rideword Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Rideword",
+     "level": 74,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift055",
+       "name": "Memory Rift: Clock Tower F1",
+       "act": 2,
+       "power": 1231
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64263,
+   "name": "Furious Baroness of Retribution Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Baroness of Retr",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift008",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Sorrow",
+       "act": 4,
+       "power": 3252
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64264,
+   "name": "Elusive Baroness of Retribution Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Baroness of Retr",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift004",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
+       "act": 4,
+       "power": 3185
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64265,
+   "name": "Swift Baroness of Retribution Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Baroness of Retrib",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift003",
+       "name": "Memory Rift: Thanatos Tower Upper Level - Room of Angel",
+       "act": 4,
+       "power": 3252
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64266,
+   "name": "Solid Requiem Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Requiem",
+     "level": 71,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift117",
+       "name": "Memory Rift: Morroc Sphinx B2",
+       "act": 1,
+       "power": 1395
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64267,
+   "name": "Swift Raydric Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Raydric",
+     "level": 115,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift003",
+       "name": "Memory Rift: Inside Glastheim Chivalry F2",
+       "act": 3,
+       "power": 2347
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64268,
+   "name": "Solid Raydric Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Raydric",
+     "level": 115,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift057",
+       "name": "Memory Rift: Inside Glastheim Chivalry F1",
+       "act": 2,
+       "power": 1772
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64269,
+   "name": "Furious Rake Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Rake Scaraba",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_02",
+       "name": "Memory Rift: Scaraba Hole - Nightmare Mode",
+       "act": 3,
+       "power": 3331
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64270,
+   "name": "Elusive Raggler Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Raggler",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift025",
+       "name": "Memory Rift: Beacon Island, Pharos",
+       "act": 1,
+       "power": 905
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64271,
+   "name": "Swift Rafflesia Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Rafflesia",
+     "level": 86,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift088",
+       "name": "Memory Rift: Lighthalzen Field 1",
+       "act": 1,
+       "power": 1423
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64272,
+   "name": "Furious Poring Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Poring",
+     "level": 1,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift",
+       "name": "Memory Rift: Prontera Field 8",
+       "act": 1,
+       "power": 258
+      },
+      {
+       "map": "a1_rift088",
+       "name": "Memory Rift: Lighthalzen Field 1",
+       "act": 1,
+       "power": 1423
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 64273,
+   "name": "Elusive Poring Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Poring",
+     "level": 1,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift",
+       "name": "Memory Rift: Prontera Field 8",
+       "act": 1,
+       "power": 258
+      },
+      {
+       "map": "a1_rift088",
+       "name": "Memory Rift: Lighthalzen Field 1",
+       "act": 1,
+       "power": 1423
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 64274,
+   "name": "Swift Poring Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Poring",
+     "level": 1,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift002",
+       "name": "Memory Rift: Geffen Field 7",
+       "act": 1,
+       "power": 258
+      },
+      {
+       "map": "a1_rift",
+       "name": "Memory Rift: Prontera Field 8",
+       "act": 1,
+       "power": 258
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 64275,
+   "name": "Solid Porcellio Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Porcellio",
+     "level": 85,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift058",
+       "name": "Memory Rift: Einbroch Field 9",
+       "act": 1,
+       "power": 1521
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64276,
+   "name": "Furious Poporing Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Poporing",
+     "level": 30,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift061",
+       "name": "Memory Rift: Labyrinth Forest F2",
+       "act": 1,
+       "power": 578
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64277,
+   "name": "Elusive Poporing Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Poporing",
+     "level": 30,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift017",
+       "name": "Memory Rift: Payon Forest F4",
+       "act": 1,
+       "power": 576
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64278,
+   "name": "Swift Poisonous Toad Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Poison Toad",
+     "level": 87,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift032",
+       "name": "Memory Rift: Battle Field in the Underground Forest",
+       "act": 2,
+       "power": 1204
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64279,
+   "name": "Solid Poison Spore Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Poison Spore",
+     "level": 26,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift047",
+       "name": "Memory Rift: Mt.Mjolnir South Area",
+       "act": 1,
+       "power": 503
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64280,
+   "name": "Furious Plankton Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Plankton",
+     "level": 40,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift037",
+       "name": "Memory Rift: Undersea Tunnel B1",
+       "act": 1,
+       "power": 693
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64281,
+   "name": "Elusive Pitman Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Pitman",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift006",
+       "name": "Memory Rift: Einbech Mine F1",
+       "act": 2,
+       "power": 1521
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64282,
+   "name": "Solid Dark Pinguicula Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Dark Pinguicula",
+     "level": 113,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift002",
+       "name": "Memory Rift: Splendide Field 1",
+       "act": 5,
+       "power": 2400
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64283,
+   "name": "Furious Picky Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Picky",
+     "level": 10,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift009",
+       "name": "Memory Rift: Sograt Desert F12",
+       "act": 1,
+       "power": 334
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64284,
+   "name": "Elusive Phen Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Phen",
+     "level": 52,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift106",
+       "name": "Memory Rift: Undersea Tunnel B4",
+       "act": 1,
+       "power": 841
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64285,
+   "name": "Swift Petite Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Petite",
+     "level": 86,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift100",
+       "name": "Memory Rift: Geffen Field 8",
+       "act": 1,
+       "power": 984
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64286,
+   "name": "Solid Petite Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Petite",
+     "level": 86,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift137",
+       "name": "Memory Rift: Geffen Field 6",
+       "act": 1,
+       "power": 963
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64287,
+   "name": "Furious Penomena Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Penomena",
+     "level": 85,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift044",
+       "name": "Memory Rift: Clock Tower B3",
+       "act": 2,
+       "power": 1591
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64288,
+   "name": "Elusive Peco Peco Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Peco Peco",
+     "level": 25,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift022",
+       "name": "Memory Rift: Sograt Desert F2",
+       "act": 1,
+       "power": 495
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64289,
+   "name": "Swift Pasana Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Pasana",
+     "level": 79,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift079",
+       "name": "Memory Rift: Morroc Sphinx B5",
+       "act": 2,
+       "power": 1395
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64290,
+   "name": "Solid Parasite Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Parasite",
+     "level": 76,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift038",
+       "name": "Memory Rift: Kalala Swamp",
+       "act": 2,
+       "power": 1419
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64291,
+   "name": "Furious Orc Warrior Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Orc Warrior",
+     "level": 44,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift097",
+       "name": "Memory Rift: Geffen Field 10",
+       "act": 1,
+       "power": 735
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64292,
+   "name": "Elusive Orc Zombie Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Orc Zombie",
+     "level": 51,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift065",
+       "name": "Memory Rift: Orc Dungeon F1",
+       "act": 1,
+       "power": 822
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64293,
+   "name": "Swift Orc Skeleton Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Orc Skeleton",
+     "level": 53,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift101",
+       "name": "Memory Rift: Orc Dungeon F2",
+       "act": 1,
+       "power": 861
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64294,
+   "name": "Solid Orc Lady Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Orc Lady",
+     "level": 45,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift070",
+       "name": "Memory Rift: Geffen Field 3",
+       "act": 1,
+       "power": 735
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64295,
+   "name": "Furious Noxious Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Noxious",
+     "level": 87,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift033",
+       "name": "Memory Rift: Einbroch Field 5",
+       "act": 2,
+       "power": 1480
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64296,
+   "name": "Elusive Novus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Novus",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift016",
+       "name": "Memory Rift: Hugel Abyss Lake",
+       "act": 2,
+       "power": 2184
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64297,
+   "name": "Swift Novus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Novus",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift015",
+       "name": "Memory Rift: Hugel Field 4",
+       "act": 2,
+       "power": 2184
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64298,
+   "name": "Solid Novus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Novus",
+     "level": 90,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift018",
+       "name": "Memory Rift: Hugel Field",
+       "act": 2,
+       "power": 2184
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64299,
+   "name": "Furious Nightmare Terror Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Nightmare Terror",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift030",
+       "name": "Memory Rift: Nogg Road Dungeon F2",
+       "act": 3,
+       "power": 1687
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64300,
+   "name": "Elusive Nightmare Wraith Dead Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Wraith Dead (Nig",
+     "level": 110,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_06",
+       "name": "Memory Rift: Monastery Churchyard",
+       "act": 1,
+       "power": 2367
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64301,
+   "name": "Swift Nightmare Wander Man Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Wanderer (Nightm",
+     "level": 151,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_14",
+       "name": "Memory Rift: Nightmare Glastheim F2",
+       "act": 4,
+       "power": 3818
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64302,
+   "name": "Solid Nepenthes Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Nephentes",
+     "level": 114,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift013",
+       "name": "Memory Rift: Manuk Field 1",
+       "act": 4,
+       "power": 2503
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64303,
+   "name": "Furious Myst Case Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Myst Case",
+     "level": 39,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift139",
+       "name": "Memory Rift: Toy Monitoring Room",
+       "act": 1,
+       "power": 745
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64304,
+   "name": "Elusive Muscipular Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Muscipular",
+     "level": 105,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift109",
+       "name": "Memory Rift: Veins Field 4",
+       "act": 1,
+       "power": 2141
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64305,
+   "name": "Swift Mummy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Mummy",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift005",
+       "name": "Memory Rift: Inside Pyramid F3",
+       "act": 2,
+       "power": 876
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64306,
+   "name": "Solid Mummy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Mummy",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift118",
+       "name": "Memory Rift: Inside Pyramid F2",
+       "act": 1,
+       "power": 845
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64307,
+   "name": "Furious Incarnation of Morocc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Incarnation of M",
+     "level": 132,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift003",
+       "name": "Memory Rift: Sograt Desert - Dimensional Rift",
+       "act": 5,
+       "power": 3573
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64308,
+   "name": "Elusive Incarnation of Morocc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Incarnation of M",
+     "level": 132,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift005",
+       "name": "Memory Rift: Sograt Desert - Dimensional Rift",
+       "act": 4,
+       "power": 3573
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64309,
+   "name": "Swift Incarnation of Morocc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Incarnation of Mor",
+     "level": 132,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift039",
+       "name": "Memory Rift: Sograt Desert - Dimensional Rift",
+       "act": 1,
+       "power": 3573
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64310,
+   "name": "Solid Holden Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Holden",
+     "level": 85,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift030",
+       "name": "Memory Rift: Einbroch Field 6",
+       "act": 2,
+       "power": 1423
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64311,
+   "name": "Elusive Minorous Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Minorous",
+     "level": 58,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift035",
+       "name": "Memory Rift: Inside Pyramid B1",
+       "act": 2,
+       "power": 919
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64312,
+   "name": "Swift Minorous Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Minorous",
+     "level": 58,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift004",
+       "name": "Memory Rift: Morroc Sphinx B4",
+       "act": 3,
+       "power": 2188
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64313,
+   "name": "Solid Mineral Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Mineral",
+     "level": 96,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift008",
+       "name": "Memory Rift: Einbech Mine F2",
+       "act": 3,
+       "power": 1589
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64314,
+   "name": "Elusive Mimic Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Mimic",
+     "level": 56,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift080",
+       "name": "Memory Rift: Inside Pyramid B2",
+       "act": 2,
+       "power": 1796
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64315,
+   "name": "Swift Metaller Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Metaller",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift046",
+       "name": "Memory Rift: Fortress Saint Darmain (South)",
+       "act": 1,
+       "power": 883
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64316,
+   "name": "Solid Metaling Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Metaling",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift021",
+       "name": "Memory Rift: Einbroch Field 8",
+       "act": 1,
+       "power": 1521
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64317,
+   "name": "Furious Merman Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Merman",
+     "level": 60,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift026",
+       "name": "Memory Rift: Undersea Tunnel B5",
+       "act": 2,
+       "power": 997
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64318,
+   "name": "Elusive Menblatt Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Menblatt",
+     "level": 143,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_11",
+       "name": "Memory Rift: Blooming Flower Land",
+       "act": 4,
+       "power": 2172
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64319,
+   "name": "Swift Medusa Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Medusa",
+     "level": 102,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift024",
+       "name": "Memory Rift: Karu, the West Cave",
+       "act": 3,
+       "power": 1658
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64320,
+   "name": "Solid Martin Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Martin",
+     "level": 39,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift094",
+       "name": "Memory Rift: Mjolnir Dead Pit F2",
+       "act": 1,
+       "power": 822
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64321,
+   "name": "Furious Marin Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Marin",
+     "level": 37,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift084",
+       "name": "Memory Rift: Lutie Field",
+       "act": 1,
+       "power": 1000
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64322,
+   "name": "Elusive Marduk Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Marduk",
+     "level": 73,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift011",
+       "name": "Memory Rift: Morroc Sphinx B3",
+       "act": 2,
+       "power": 1395
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64323,
+   "name": "Swift Mantis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Mantis",
+     "level": 65,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift119",
+       "name": "Memory Rift: Labyrinth Forest F3",
+       "act": 1,
+       "power": 1280
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64324,
+   "name": "Solid Mandragora Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Mandragora",
+     "level": 13,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift007",
+       "name": "Memory Rift: Geffen Field 4",
+       "act": 1,
+       "power": 298
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64325,
+   "name": "Furious Majoruros Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Majoruros",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift021",
+       "name": "Memory Rift: The Lowest Cave in Glastheim B2",
+       "act": 3,
+       "power": 1728
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64326,
+   "name": "Elusive Magnolia Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Magnolia",
+     "level": 53,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift015",
+       "name": "Memory Rift: Prontera Field 9",
+       "act": 1,
+       "power": 924
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64327,
+   "name": "Swift Magmaring Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Magmaring",
+     "level": 110,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift115",
+       "name": "Memory Rift: Veins Field 3",
+       "act": 1,
+       "power": 2141
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64328,
+   "name": "Solid Lunatic Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Lunatic",
+     "level": 3,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift",
+       "name": "Memory Rift: Prontera Field 8",
+       "act": 1,
+       "power": 258
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64329,
+   "name": "Furious Lude Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Lude",
+     "level": 101,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift037",
+       "name": "Memory Rift: Niflheim, Realm of the Dead",
+       "act": 2,
+       "power": 1598
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64330,
+   "name": "Elusive Luciola Vespa Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Luciola Vespa",
+     "level": 109,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift006",
+       "name": "Memory Rift: Splendide Field 3",
+       "act": 5,
+       "power": 2400
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64331,
+   "name": "Swift Loli Ruri Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Loli Ruri",
+     "level": 109,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift010",
+       "name": "Memory Rift: Valley of Niflheim",
+       "act": 3,
+       "power": 1616
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64332,
+   "name": "Solid Enchanted Peach Tree Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Enchanted Peach Tr",
+     "level": 92,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift041",
+       "name": "Memory Rift: Hermit's Checkerboard",
+       "act": 2,
+       "power": 2005
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64333,
+   "name": "Furious Little Fatum Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Little Fatum",
+     "level": 142,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_06",
+       "name": "Memory Rift: Bifrost Bridge",
+       "act": 3,
+       "power": 2956
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64334,
+   "name": "Elusive Jing Guai Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Jing Guai",
+     "level": 80,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift034",
+       "name": "Memory Rift: The Royal Tomb",
+       "act": 2,
+       "power": 1367
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64335,
+   "name": "Swift Lesavka Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Les",
+     "level": 82,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift029",
+       "name": "Memory Rift: Temny Forest",
+       "act": 2,
+       "power": 1382
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64336,
+   "name": "Solid Leib Olmai Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Leib Olmai",
+     "level": 118,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift025",
+       "name": "Memory Rift: Baldur Guild Dungeon",
+       "act": 3,
+       "power": 1944
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64337,
+   "name": "Swift Kobold Archer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Kobold Archer",
+     "level": 108,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift013",
+       "name": "Memory Rift: Fortu Luna",
+       "act": 2,
+       "power": 1559
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64338,
+   "name": "Solid Kobold Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Kobold",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift042",
+       "name": "Memory Rift: Audumra Grass Land",
+       "act": 2,
+       "power": 1497
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64339,
+   "name": "Furious Beetle King Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Beetle King",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift095",
+       "name": "Memory Rift: Mt.Mjolnir South Area",
+       "act": 1,
+       "power": 984
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64340,
+   "name": "Elusive Kasa Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Kasa",
+     "level": 135,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift012",
+       "name": "Memory Rift: Thor Volcano Dungeon",
+       "act": 4,
+       "power": 3661
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64341,
+   "name": "Swift Karakasa Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Karakasa",
+     "level": 72,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift121",
+       "name": "Memory Rift: Amatsu Field",
+       "act": 1,
+       "power": 969
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64342,
+   "name": "Solid Isis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Isis",
+     "level": 59,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift028",
+       "name": "Memory Rift: Inside Pyramid F4",
+       "act": 2,
+       "power": 1395
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64343,
+   "name": "Furious Injustice Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Injustice",
+     "level": 95,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift074",
+       "name": "Memory Rift: Glastheim Underground Prison B2",
+       "act": 2,
+       "power": 1678
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64344,
+   "name": "Elusive Mi Gao Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Mi Gao",
+     "level": 83,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift112",
+       "name": "Memory Rift: Louyang Field",
+       "act": 1,
+       "power": 1132
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64345,
+   "name": "Swift Ice Titan Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Ice Titan",
+     "level": 110,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift069",
+       "name": "Memory Rift: Rachel Ice Cave F3",
+       "act": 2,
+       "power": 2359
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64346,
+   "name": "Furious Hunter Fly Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Hunter Fly",
+     "level": 63,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift081",
+       "name": "Memory Rift: Geffen Dungeon B1",
+       "act": 1,
+       "power": 1280
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64347,
+   "name": "Elusive Hornet Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Hornet",
+     "level": 11,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift004",
+       "name": "Memory Rift: Prontera Field 5",
+       "act": 1,
+       "power": 364
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64348,
+   "name": "Swift One-Horned Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Uni-horn Scaraba",
+     "level": 130,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_00",
+       "name": "Memory Rift: Kamidal Tunnel",
+       "act": 3,
+       "power": 3636
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64349,
+   "name": "Solid Horn Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Horn",
+     "level": 32,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift068",
+       "name": "Memory Rift: Payon Forest F9",
+       "act": 1,
+       "power": 661
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64350,
+   "name": "Furious Hode Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Hode",
+     "level": 63,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift091",
+       "name": "Memory Rift: Sograt Desert F17",
+       "act": 1,
+       "power": 950
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64351,
+   "name": "Elusive Hill Wind Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Hill Wind",
+     "level": 101,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift127",
+       "name": "Memory Rift: Audumra Grass Land",
+       "act": 1,
+       "power": 2339
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64352,
+   "name": "Swift Hill Wind Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Hill Wind",
+     "level": 101,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift012",
+       "name": "Memory Rift: Ida Plane",
+       "act": 2,
+       "power": 2339
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64353,
+   "name": "Solid High Orc Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid High Orc",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift059",
+       "name": "Memory Rift: Clock Tower B2",
+       "act": 2,
+       "power": 1796
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64354,
+   "name": "Furious Harpy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Harpy",
+     "level": 83,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift030",
+       "name": "Memory Rift: El Mes Plateau",
+       "act": 1,
+       "power": 1426
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64355,
+   "name": "Elusive Grove Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Grove",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift102",
+       "name": "Memory Rift: Papuchicha Forest",
+       "act": 1,
+       "power": 984
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64356,
+   "name": "Swift Greatest General Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Greatest General",
+     "level": 55,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift126",
+       "name": "Memory Rift: Payon Forest F10",
+       "act": 1,
+       "power": 842
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64357,
+   "name": "Solid Grand Peco Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Grand Peco",
+     "level": 75,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift080",
+       "name": "Memory Rift: Schwartzvald Guards Camp",
+       "act": 1,
+       "power": 1140
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64358,
+   "name": "Furious Golem Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Golem",
+     "level": 61,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift086",
+       "name": "Memory Rift: Fortress Saint Darmain (West)",
+       "act": 1,
+       "power": 883
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64359,
+   "name": "Elusive Goblin Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Goblin",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift099",
+       "name": "Memory Rift: Prontera Field 11",
+       "act": 1,
+       "power": 1126
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64360,
+   "name": "Swift Goblin Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Goblin",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift075",
+       "name": "Memory Rift: Geffen Field 11",
+       "act": 1,
+       "power": 734
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64361,
+   "name": "Solid Goat Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Goat",
+     "level": 80,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift043",
+       "name": "Memory Rift: Yuno Field",
+       "act": 2,
+       "power": 1216
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64362,
+   "name": "Furious Dark Hammer Kobold Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Dark Hammer Kobo",
+     "level": 142,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_05",
+       "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+       "act": 4,
+       "power": 2216
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64363,
+   "name": "Elusive Dark Hammer Kobold Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Dark Hammer Kobo",
+     "level": 142,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_02",
+       "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+       "act": 4,
+       "power": 2216
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64364,
+   "name": "Swift Dark Shadow Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Dark Shadow",
+     "level": 147,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_06",
+       "name": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+       "act": 4,
+       "power": 2916
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64365,
+   "name": "Solid Dark Shadow Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Dark Shadow",
+     "level": 147,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_03",
+       "name": "Memory Rift: Britoniah Guild Dungeon F2",
+       "act": 4,
+       "power": 2916
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64366,
+   "name": "Furious Ghoul Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Ghoul",
+     "level": 61,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift017",
+       "name": "Memory Rift: Nameless Island Entrance",
+       "act": 3,
+       "power": 2879
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64367,
+   "name": "Elusive Ghoul Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Ghoul",
+     "level": 61,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift130",
+       "name": "Memory Rift: Geffen Dungeon B2",
+       "act": 1,
+       "power": 1037
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64368,
+   "name": "Swift Geographer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Geographer",
+     "level": 73,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift132",
+       "name": "Memory Rift: Border Checkpoint",
+       "act": 1,
+       "power": 1027
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64369,
+   "name": "Solid Geographer Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Geographer",
+     "level": 73,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift029",
+       "name": "Memory Rift: Border Posts",
+       "act": 1,
+       "power": 1251
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64370,
+   "name": "Furious Gargoyle Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Gargoyle",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift053",
+       "name": "Memory Rift: Glastheim Underground Waterway B2",
+       "act": 2,
+       "power": 1697
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64371,
+   "name": "Elusive Galion Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Galion",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift050",
+       "name": "Memory Rift: Veins Field 1",
+       "act": 1,
+       "power": 2141
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64372,
+   "name": "Swift Seal Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Seal",
+     "level": 47,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift124",
+       "name": "Memory Rift: Kokomo Beach",
+       "act": 1,
+       "power": 905
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64373,
+   "name": "Furious Ferus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Ferus",
+     "level": 126,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift013",
+       "name": "Memory Rift: Abyss Lakes Underground Cave F1",
+       "act": 3,
+       "power": 2805
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64374,
+   "name": "Elusive Familiar Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Familiar",
+     "level": 24,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift013",
+       "name": "Memory Rift: Prontera Culvert F1",
+       "act": 1,
+       "power": 490
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64375,
+   "name": "Swift False Angel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift False Angel",
+     "level": 105,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift041",
+       "name": "Memory Rift: Geffenia F1",
+       "act": 3,
+       "power": 2031
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64376,
+   "name": "Solid Fabre Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Fabre",
+     "level": 6,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift005",
+       "name": "Memory Rift: Prontera Field 6",
+       "act": 1,
+       "power": 258
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64377,
+   "name": "Furious Explosion Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Explosion",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift001",
+       "name": "Memory Rift: Nogg Road Dungeon F1",
+       "act": 3,
+       "power": 1381
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64378,
+   "name": "Elusive Evil Druid Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Evil Druid",
+     "level": 80,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift052",
+       "name": "Memory Rift: Glastheim Monastery",
+       "act": 2,
+       "power": 1204
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64379,
+   "name": "Swift Elder Willow Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Elder Willow",
+     "level": 34,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift048",
+       "name": "Memory Rift: Prontera Field 10",
+       "act": 1,
+       "power": 568
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64380,
+   "name": "Solid Elder Willow Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Elder Willow",
+     "level": 34,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift076",
+       "name": "Memory Rift: Mt.Mjolnir North Area",
+       "act": 1,
+       "power": 555
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64381,
+   "name": "Furious Dustiness Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Dustiness",
+     "level": 62,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift090",
+       "name": "Memory Rift: Mt.Mjolnir North Foothills",
+       "act": 1,
+       "power": 1280
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64382,
+   "name": "Swift Dryad Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Dryad",
+     "level": 68,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift004",
+       "name": "Memory Rift: Luluka Forest",
+       "act": 2,
+       "power": 980
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64383,
+   "name": "Solid Drosera Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Drosera",
+     "level": 101,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift093",
+       "name": "Memory Rift: Veins Field 2",
+       "act": 1,
+       "power": 2141
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64384,
+   "name": "Furious Driller Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Driller",
+     "level": 65,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift053",
+       "name": "Memory Rift: Mt.Mjolnir North Area",
+       "act": 1,
+       "power": 1090
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64385,
+   "name": "Elusive Drainliar Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Drainliar",
+     "level": 47,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift105",
+       "name": "Memory Rift: Morroc Sphinx B1",
+       "act": 1,
+       "power": 1395
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64386,
+   "name": "Swift Dragon Tail Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Dragon Tail",
+     "level": 86,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift062",
+       "name": "Memory Rift: Turtle Island",
+       "act": 2,
+       "power": 1658
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64387,
+   "name": "Solid Draco Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Draco",
+     "level": 114,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift017",
+       "name": "Memory Rift: Yggdrasil Root F1",
+       "act": 4,
+       "power": 2353
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64388,
+   "name": "Furious Dokebi Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Dokebi",
+     "level": 68,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift138",
+       "name": "Memory Rift: Payon Cave F5",
+       "act": 1,
+       "power": 1120
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64389,
+   "name": "Elusive Disguise Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Disguise",
+     "level": 103,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift060",
+       "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
+       "act": 2,
+       "power": 1819
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64390,
+   "name": "Swift Dimik Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Dimik",
+     "level": 116,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift016",
+       "name": "Memory Rift: Center of Juperos",
+       "act": 4,
+       "power": 2546
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64391,
+   "name": "Solid Deviruchi Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Deviruchi",
+     "level": 93,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift010",
+       "name": "Memory Rift: Geffen Dungeon B3",
+       "act": 2,
+       "power": 1643
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64392,
+   "name": "Furious Baby Desert Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Baby Desert Wolf",
+     "level": 14,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift077",
+       "name": "Memory Rift: Sograt Desert F11",
+       "act": 1,
+       "power": 358
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64393,
+   "name": "Elusive Deniro Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Deniro",
+     "level": 31,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift032",
+       "name": "Memory Rift: Ant Hell F1",
+       "act": 1,
+       "power": 505
+      },
+      {
+       "map": "a1_rift129",
+       "name": "Memory Rift: Fortress Saint Darmain (East)",
+       "act": 1,
+       "power": 505
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 64394,
+   "name": "Swift Death Word Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Death Word",
+     "level": 114,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift026",
+       "name": "Memory Rift: Thanatos Tower Upper Level",
+       "act": 3,
+       "power": 2127
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64395,
+   "name": "Solid Death Word Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Death Word",
+     "level": 114,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift012",
+       "name": "Memory Rift: Thanatos Tower Lower Level - Abandoned Place",
+       "act": 3,
+       "power": 2127
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64396,
+   "name": "Furious Dark Priest Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Dark Priest",
+     "level": 98,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift024",
+       "name": "Memory Rift: Glastheim Underground Churchyard",
+       "act": 2,
+       "power": 1639
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64397,
+   "name": "Elusive Zhu Po Long Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Zhu Po Long",
+     "level": 82,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift000",
+       "name": "Memory Rift: Suei Long Gon",
+       "act": 3,
+       "power": 1326
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64398,
+   "name": "Swift Creamy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Creamy",
+     "level": 23,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift082",
+       "name": "Memory Rift: Geffen Field 5",
+       "act": 1,
+       "power": 503
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64399,
+   "name": "Solid Cornutus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Cornutus",
+     "level": 48,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift087",
+       "name": "Memory Rift: Undersea Tunnel B3",
+       "act": 1,
+       "power": 720
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64400,
+   "name": "Furious Constant Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Constant",
+     "level": 108,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift031",
+       "name": "Memory Rift: Kiel's Room",
+       "act": 3,
+       "power": 1911
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64401,
+   "name": "Swift Coco Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Coco",
+     "level": 38,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift033",
+       "name": "Memory Rift: Geffen Field 9",
+       "act": 1,
+       "power": 661
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64402,
+   "name": "Solid Coco Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Coco",
+     "level": 38,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift063",
+       "name": "Memory Rift: Geffen Field 2",
+       "act": 1,
+       "power": 661
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64403,
+   "name": "Furious Clock Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Clock",
+     "level": 81,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift063",
+       "name": "Memory Rift: Clock Tower F2",
+       "act": 2,
+       "power": 1281
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64404,
+   "name": "Elusive Chonchon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Chonchon",
+     "level": 5,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift001",
+       "name": "Memory Rift: Geffen Field 0",
+       "act": 1,
+       "power": 258
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64405,
+   "name": "Swift Centipede Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Centipede",
+     "level": 125,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_03",
+       "name": "Memory Rift: Outskirts of Kamidal Mountain F1",
+       "act": 3,
+       "power": 3655
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64406,
+   "name": "Furious Caterpillar Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Caterpillar",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift022",
+       "name": "Memory Rift: Valkyrie Guild Dungeon",
+       "act": 3,
+       "power": 1696
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64407,
+   "name": "Elusive Carat Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Carat",
+     "level": 103,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift076",
+       "name": "Memory Rift: Glastheim F1",
+       "act": 2,
+       "power": 1674
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64408,
+   "name": "Swift Caramel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Caramel",
+     "level": 25,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift052",
+       "name": "Memory Rift: Mt.Mjolnir North Area",
+       "act": 1,
+       "power": 503
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64409,
+   "name": "Solid Bungisngis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Bungisngis",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2429
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64410,
+   "name": "Furious Breeze Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Breeze",
+     "level": 92,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift107",
+       "name": "Memory Rift: Lighthalzen Field 3",
+       "act": 1,
+       "power": 2061
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64411,
+   "name": "Elusive Bradium Golem Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Bradium Golem",
+     "level": 133,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a5_rift004",
+       "name": "Memory Rift: Manuk Field 2",
+       "act": 5,
+       "power": 2504
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64412,
+   "name": "Swift Bloody Butterfly Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Bloody Butterfly",
+     "level": 94,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift014",
+       "name": "Memory Rift: Temple of the Western Queen",
+       "act": 2,
+       "power": 2005
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64413,
+   "name": "Furious Bathory Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Bathory",
+     "level": 86,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift039",
+       "name": "Memory Rift: Clock Tower B4",
+       "act": 2,
+       "power": 1522
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64414,
+   "name": "Elusive Banshee Master Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Banshee Master",
+     "level": 118,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift001",
+       "name": "Memory Rift: Arunafeltz Guild Dungeon",
+       "act": 4,
+       "power": 2612
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64415,
+   "name": "Swift Banshee Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Banshee",
+     "level": 130,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift032",
+       "name": "Memory Rift: Cursed Abbey Dungeon F1",
+       "act": 3,
+       "power": 2879
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64416,
+   "name": "Furious Argos Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Argos",
+     "level": 47,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift089",
+       "name": "Memory Rift: Mt.Mjolnir South Area",
+       "act": 1,
+       "power": 984
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64417,
+   "name": "Elusive Argiope Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Argiope",
+     "level": 75,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift064",
+       "name": "Memory Rift: Mt.Mjolnir South Area",
+       "act": 1,
+       "power": 1000
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64418,
+   "name": "Swift Argiope Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Argiope",
+     "level": 75,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift113",
+       "name": "Memory Rift: Mt.Mjolnir North Area",
+       "act": 1,
+       "power": 1090
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64419,
+   "name": "Solid Arclouze Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Arclouze",
+     "level": 107,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift009",
+       "name": "Memory Rift: The Lowest Cave in Glastheim B1",
+       "act": 3,
+       "power": 2203
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64420,
+   "name": "Furious Apocalypse Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Apocalypse",
+     "level": 121,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift002",
+       "name": "Memory Rift: The Ruins of Juperos F2",
+       "act": 4,
+       "power": 1835
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64421,
+   "name": "Elusive Antler Scaraba Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Antler Scaraba",
+     "level": 136,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift2_01",
+       "name": "Memory Rift: Scaraba Hall",
+       "act": 3,
+       "power": 3247
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64422,
+   "name": "Furious Anolian Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Anolian",
+     "level": 109,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift078",
+       "name": "Memory Rift: Glastheim Underground Waterway B4",
+       "act": 2,
+       "power": 1830
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64423,
+   "name": "Swift Angra Mantis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Angra Mantis",
+     "level": 144,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_01",
+       "name": "Memory Rift: Luina Guild Dungeon F2",
+       "act": 4,
+       "power": 2517
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64424,
+   "name": "Solid Andre Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Andre",
+     "level": 33,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift045",
+       "name": "Memory Rift: Ant Hell F2",
+       "act": 1,
+       "power": 557
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64425,
+   "name": "Furious Anacondaq Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Anacondaq",
+     "level": 100,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift079",
+       "name": "Memory Rift: Ida Plane",
+       "act": 1,
+       "power": 2339
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64426,
+   "name": "Elusive Ambernite Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Ambernite",
+     "level": 19,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift023",
+       "name": "Memory Rift: Prontera Field 4",
+       "act": 1,
+       "power": 352
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64427,
+   "name": "Solid Alligator Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Alligator",
+     "level": 57,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a2_rift056",
+       "name": "Memory Rift: Zenhai Marsh",
+       "act": 2,
+       "power": 984
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64428,
+   "name": "Furious Alicel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Alicel",
+     "level": 115,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift037",
+       "name": "Memory Rift: Robot Factory F2",
+       "act": 3,
+       "power": 1911
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64429,
+   "name": "Elusive Alarm Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elusive Alarm",
+     "level": 88,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift002",
+       "name": "Memory Rift: Clock Tower F3",
+       "act": 3,
+       "power": 1513
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64430,
+   "name": "Swift Agav Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Swift Agav",
+     "level": 128,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift036",
+       "name": "Memory Rift: Freya's Sacred Precinct F5",
+       "act": 3,
+       "power": 2781
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 64431,
+   "name": "Solid Acidus Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Solid Acidus",
+     "level": 130,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a3_rift040",
+       "name": "Memory Rift: Abyss Lakes Underground Cave F3",
+       "act": 3,
+       "power": 2896
       }
      ],
      "total": 1

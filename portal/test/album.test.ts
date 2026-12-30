@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  albumBonuses, albumCards, albumCopies, albumRequest, cardBonusTexts, cardRank, christmasBonuses, ownBonuses, setStage,
-  topRank, tradeOffer,
+  albumBonuses, albumCards, albumCopies, albumRequest, cardBonusTexts, cardRank, christmasBonuses, ownBonuses, setCount,
+  setGives, setStage, topRank, tradeOffer,
   type AlbumData,
 } from "../src/album.ts";
+import { loadEvents } from "../src/events.ts";
 
 // A Christmas set, an act of two sets (one with a boss card) and four kinds of card bonus.
 const ALBUM: AlbumData = {
@@ -30,6 +31,9 @@ const ALBUM: AlbumData = {
   elementBonus: 3, sizeBonus: 5, sizeCards: 2, mvpCards: 1, step: 2, cap: 25, rankSpares: [0, 1, 3, 4, 5], trade: 3,
   eliteOffsets: [80000, 20000],
 };
+// The same album with a Rift Collection as its only set.
+const RIFTS: AlbumData = { ...ALBUM, groups: ["Rift Collections"], sets: [{ act: 2, name: "Of a Feather",
+  title: "Feather Friend", regular: [31], bosses: [32, 33], full: "FLEE +8", complete: "FLEE +12" }] };
 // Card 11's foil and elite card.
 const COPIES = new Map([[70011, { card: 11, rank: 4 }], [80011, { card: 11, rank: 5 }]]);
 
@@ -38,6 +42,22 @@ test("setStage_ShouldCountQuartersAndTheBossCards_WhenGivenCards", () => {
   assert.equal(setStage(ALBUM.sets[1], new Set([11, 12, 13, 14])), 4);
   assert.equal(setStage(ALBUM.sets[1], new Set([11, 12, 13, 14, 15])), 5);
   assert.equal(setStage(ALBUM.sets[2], new Set([21, 22])), 4);
+});
+
+test("setCount_ShouldCountRareCardsInPlaceOfBossCards_WhenGivenARiftCollection", () => {
+  const [, road, den] = ALBUM.sets;
+  assert.equal(setCount(ALBUM, road, new Set([11, 15])), "1 of 4 cards, 1 of 1 boss card");
+  assert.equal(setCount(ALBUM, den, new Set([11, 15])), "0 of 2 cards");
+  assert.equal(setCount(RIFTS, RIFTS.sets[0], new Set([31])), "1 of 1 cards, 0 of 2 rare cards");
+});
+
+test("setGives_ShouldNameTheCardsThatRaiseTheBonus_WhenGivenEachKindOfSet", () => {
+  const [, road, den] = ALBUM.sets;
+  assert.equal(setGives(ALBUM, road),
+    "Full: +4% damage against Insects; with its boss cards: +6% damage against Insects. Title: Roadwarden.");
+  assert.equal(setGives(ALBUM, den), "Full: +20% resistance to Poison. Title: Broodbane.");
+  assert.equal(setGives(RIFTS, RIFTS.sets[0]),
+    "Full: FLEE +8; with its rare cards: FLEE +12. Title: Feather Friend.");
 });
 
 test("christmasBonuses_ShouldGiveHalfEarlyAndDoubleInDecember_WhenGivenAStage", () => {
@@ -59,14 +79,14 @@ test("ownBonuses_ShouldAddEachKindAtItsRankAndCapExp_WhenGivenCards", () => {
   assert.deepEqual(ownBonuses(ALBUM, new Set([11]), () => 1), ["STR +1", "Poison resistance +1.5%"]);
 });
 
-// The game's two card ID ranges (album.txt's $@CardFirst and $@CardLast): 4801 is bit 800 and 63001 bit 999.
-const RANGES: [number, number][] = [[4001, 4999], [63001, 63999]];
+// The game's card ID ranges (album.txt's $@CardFirst and $@CardLast): 4801 is bit 800, 63001 bit 999 and 64201 bit 3996.
+const RANGES = loadEvents().cardRanges;
 
 test("cardRank_ShouldCountSparesByCardBit_WhenGivenSpares", () => {
   // 4803 (bit 802) has its foil in too, and 4804 (bit 803) its foil and elite card.
-  const spares = Object.assign(Array(1000).fill(0), { 800: 1, 802: 4, 803: 5, 999: 3 });
-  assert.deepEqual([4802, 4801, 63001, 4803, 4804].map((card) => cardRank(ALBUM, spares, RANGES, card)),
-    [1, 2, 3, 4, 5]);
+  const spares = Object.assign(Array(3997).fill(0), { 800: 1, 802: 4, 803: 5, 999: 3, 3996: 1 });
+  assert.deepEqual([4802, 4801, 63001, 4803, 4804, 64201].map((card) => cardRank(ALBUM, spares, RANGES, card)),
+    [1, 2, 3, 4, 5, 2]);
 });
 
 test("cardBonusTexts_ShouldDescribeOneCardsBonusesAtARank_WhenGivenARank", () => {

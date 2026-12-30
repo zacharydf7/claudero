@@ -2985,7 +2985,8 @@ void mob_setdropitem_option( item& item, const std::shared_ptr<s_mob_drop>& mobd
 /// with one, and 0 otherwise.
 static t_itemid mob_card_copy( t_itemid nameid, bool elite ){
 	static constexpr struct { t_itemid first, last, foil, elite; } ranges[] = {
-		{ 4001, 4999, 70000, 80000 }, { 63001, 63999, 10000, 20000 } };
+		{ 4001, 4999, 70000, 80000 }, { 63001, 63999, 10000, 20000 }, { 27001, 27999, 873000, 874000 },
+		{ 300001, 300999, 602000, 603000 }, { 64201, 64699, 840000, 841000 } };
 
 	for( const auto& range : ranges ){
 		if( nameid < range.first || nameid > range.last )

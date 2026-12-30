@@ -2,8 +2,9 @@
 - The Album Page, which custom monsters drop (loot.txt), and 10 of which the Album Keeper binds into a Worn Album;
 - the Worn Album, a regular card from monsters up to level WORN_LEVEL;
 - the Collector's Album, a regular card the account's album lacks, from a set it has started;
-- a Regional Album for each area set, a regular card of that set, named after it ("Haunted Woods Album").
-A regular card here is an area set's card from a monster that isn't a boss or an MVP. This writes their entries in
+- a Regional Album for each set but the Christmas one, a regular card of that set, named after it ("Haunted Woods Album").
+A regular card here is one of a set's (sets.py), not a boss or rare one, and a Worn Album's come from the area sets only,
+not the Rift Collections. This writes their entries in
 db/import/item_db.yml and client-patch/SystemEN/itemInfo_C.lua, each between its markers, and npc/custom/album_books.txt
 with the Worn Album's cards.
 
@@ -16,7 +17,7 @@ import sys
 import yaml
 
 from bonuses import ROOT
-from sets import bestiary
+from sets import AREAS, bestiary
 
 sys.path.insert(0, str(ROOT / 'deploy'))
 from translation import translation_files  # noqa: E402
@@ -48,9 +49,8 @@ def regional(i):
     return REGIONAL + i if i < REGIONAL_ROOM else REGIONAL_MORE + i - REGIONAL_ROOM
 
 
-def items(names):
-    """[(ID, AegisName, name, weight in tenths, script, description lines, look)] for each card album; names: the area
-    sets' names, in order."""
+def items():
+    """[(ID, AegisName, name, weight in tenths, script, description lines, look)] for each card album."""
     out = [(PAGE, 'Album_Page', 'Album Page', 1, None,
             ['A loose page from a card collector\'s album.',
              'The Album Keeper binds %d of them into a Worn Album.' % PAGES], LOOKS[PAGE]),
@@ -61,10 +61,11 @@ def items(names):
             ['A collector\'s album kept in good order.',
              'Opens into a random regular card your album is missing, from a set it has started, or as a Worn Album '
              'if there is none.'], LOOKS[COLLECTOR])]
-    for i, name in enumerate(names):
+    for i, (_, name, _, maps, _) in enumerate(AREAS):
         out.append((regional(i), 'Album_' + re.sub(r'\W', '', name.title()), name + ' Album', 20,
                     'callfunc "F_AlbBook", 2, %d;' % (i + 1),
-                    ['A card album from %s with one card still tucked inside.' % name,
+                    [('A card album from %s with one card still tucked inside.' if maps else
+                      'A card album labeled %s, with one card still tucked inside.') % name,
                      'Opens into a random regular card from the %s set. %s' % (re.sub('^The ', '', name), PICK)],
                     LOOKS[WORN]))
     return out
@@ -97,14 +98,16 @@ def item_info_block(official, books):
 
 
 def worn_cards(sets, mobs, cards):
-    """The Worn Album's cards: the area sets' regular cards that a monster up to WORN_LEVEL drops."""
+    """The Worn Album's cards: the area sets' regular cards that a monster up to WORN_LEVEL drops. The Rift Collections'
+    stay out, so an old Worn Album still opens into what the acts' monsters drop."""
     levels = {}
     for mob in (mob for mob in mobs.values() if not bestiary.is_boss(mob)):
         for drop in mob.get('Drops') or []:
             card = cards.get(drop['Item'])
             if card is not None:
                 levels[card] = min(levels.get(card, 999), mob.get('Level', 1))
-    return sorted({card for regular, _ in sets for card in regular if levels.get(card, 999) <= WORN_LEVEL})
+    return sorted({card for (*_, maps, _), (regular, _) in zip(AREAS, sets) if maps for card in regular
+                   if levels.get(card, 999) <= WORN_LEVEL})
 
 
 def script(worn):
@@ -118,10 +121,9 @@ def script(worn):
     return '\n'.join(lines + ['\tend;', '}', ''])
 
 
-def write(sets, names, mobs, cards):
-    """sets: each area set's (regular cards, boss cards) and names: their names, in order (sets.py); mobs and cards as
-    build.py has them."""
-    books = items(names)
+def write(sets, mobs, cards):
+    """sets: each set's (regular cards, boss cards), in AREAS order (sets.py); mobs and cards as build.py has them."""
+    books = items()
     official = translation_files(ROOT / 'deploy/generated/translation')['SystemEN/LuaFiles514/itemInfo.lua']
     text = ITEM_DB.read_text(encoding='utf-8')
     text = sockets_build.put_block(text, DB_START, DB_END, item_db_block(books), len(text.rstrip('\n')))

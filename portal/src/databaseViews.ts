@@ -1,5 +1,6 @@
 import { html, raw } from "hono/html";
 import { actName } from "./acts.ts";
+import { type AlbumData, binderHref } from "./album.ts";
 import { type Database, type DbItem, type DbMap, type DbMonster, effectPattern, raceName } from "./database.ts";
 import type { RandomGear } from "./crafting.ts";
 import {
@@ -93,9 +94,9 @@ export function riftPill(db: Database, map: string) {
 export const themePill = (theme?: Theme) => theme ? html` <span class="pill" title="Until Monday: ${theme.says}">${
   theme.name}</span>` : "";
 
-// A monster's pill on an item's "Dropped by": whether it's in a rift open this week, or, when it lives only in rifts
-// that are all closed, when the first of them opens.
-function monsterRiftPill(db: Database, monster: DbMonster) {
+/** A monster's pill where a page says what drops an item: whether it's in a rift open this week, or, when it lives only
+ * in rifts that are all closed, when the first of them opens. */
+export function monsterRiftPill(db: Database, monster: DbMonster) {
   const states = monster.maps.map(([map]) => riftState(db, map));
   const rifts = states.filter((state): state is RiftState => state !== null);
   if (rifts.some((state) => state.open !== "later")) return html` <span class="pill up">In an open rift</span>`;
@@ -360,10 +361,11 @@ export function randomDroppers({ low, high, elites }: RandomGear) {
 /**
  * An item's page, with what uses it and where it comes from (`uses`), and where to find it when hunt.json knows it
  * (`found`) or monsters drop it at random (`random`); `holdings` says where the signed-in account keeps it, and is null
- * for a visitor. `attuned` is the Masterwork it was attuned from.
+ * for a visitor. `attuned` is the Masterwork it was attuned from, and `set` the album set it belongs to.
  */
 export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: HuntItem | undefined,
-  holdings: ItemHolding[] | null, seen: Seen = SHOWN, random?: RandomGear, attuned?: DbItem) {
+  holdings: ItemHolding[] | null, seen: Seen = SHOWN, random?: RandomGear, attuned?: DbItem,
+  set?: AlbumData["sets"][number]) {
   const drops: [number, number, string | null][] = [
     ...(item.drops ?? []).map(([id, chance]): [number, number, null] => [id, chance, null]), ...item.questDrops ?? []];
   const droppers = drops.flatMap(([id, chance, quest]) => {
@@ -379,6 +381,7 @@ export function itemPage(db: Database, uses: ItemUses, item: DbItem, found: Hunt
         <p class="muted">${itemType(item)} · ID ${item.id}</p>
         ${hiddenNote(seen, "Nothing in the game gives this item")}
         ${facts([[item.type === "Card" ? "Goes into" : "Equips on", slotNames(item)],
+          ["Album set", set && html`<a href="${binderHref(item.id)}">${set.name}</a>`],
           ["Attack", item.attack], ["Defense", item.defense], ["Weapon level", item.weaponLevel],
           ["Range", item.type === "Weapon" ? item.range : undefined], ["Required level", item.level],
           ["Weight", item.weight], ["Sells for", item.sell ? `${count(item.sell)} zeny` : undefined],
@@ -608,8 +611,9 @@ function riftLine(db: Database, map: string) {
 }
 
 /** A map's page: its monsters, each of its `slow` spawns with how long it takes to come back and whether it's alive
- * now, and its theme while it's featured. */
-export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_SPAWNS) {
+ * now, its theme while it's featured, and the Rift Collections its cards count toward (mapCollections). */
+export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_SPAWNS,
+  sets: { name: string; cards: number; href: string }[] = []) {
   const theme = slow.themes.get(place.map);
   const monsters = place.monsters.flatMap(([id, n]) => {
     const monster = db.monster.get(id);
@@ -627,6 +631,9 @@ export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_S
         ${theme ? html`<p><strong>${theme.name}</strong> until Monday: ${theme.says}. Its MVPs and rare monsters are back in
           half the time, and now and then something turns golden (see the
           <a href="/guide/rifts#featured-maps">Memory Rifts guide</a>).</p>` : ""}
+        ${sets.length ? html`<p>Its cards count toward your album's
+          <a href="/guide/album#rift-collections">Rift Collections</a>: ${sets.map(({ name, cards, href }, i) =>
+            html`${i ? ", " : ""}<a href="${href}">${name}</a> (${cards})`)}.</p>` : ""}
       </div>
     </div>
   </div>

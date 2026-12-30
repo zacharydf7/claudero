@@ -416,7 +416,7 @@ def album(tables):
     areas = len(re.findall(r'callfunc "F_AlbSet", [1-9]', text))
     for item in [*range(regional, regional + min(areas, room)), *range(more, more + areas - room)]:
         tables.sources[item].append(row('Card Album', ALBUM, marks=regional_marks,
-                                        note='once your album holds a card of its area'))
+                                        note='once your album holds a card of its set'))
 
 
 def crafters(tables, names):

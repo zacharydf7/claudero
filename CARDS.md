@@ -1269,10 +1269,8 @@ cards and the bonus.
 
 ## Ringleaders' cards (#329)
 
-The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%, except the three that came with Emberfall's and
-Soulfall's rifts (#299), which have none yet: Skeleton General, Manananggal and Celia. Each does what its kind's card
-does, about half as much again, and often something more. They're written by hand in
-[db/import/item_db.yml](db/import/item_db.yml).
+The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%. Each does what its kind's card does, about half as
+much again, and often something more. They're written by hand in [db/import/item_db.yml](db/import/item_db.yml).
 
 | Card | Level | Slot | Bonus |
 |---|---|---|---|
@@ -1317,6 +1315,7 @@ does, about half as much again, and often something more. They're written by han
 | Gargoyle Ringleader | 100 | Accessory | DEX +6; AGI +5; Ranged damage +5% |
 | Pinguicula Ringleader | 105 | Weapon | Magic damage against Insect monsters +20%; MATK +5% |
 | Arclouze Ringleader | 107 | Shield | DEF +7; MDEF +8; Max HP +8% |
+| Manananggal Ringleader | 107 | Weapon | Regain 2 SP with each attack; Max SP +5%; ATK +20 |
 | Aliza Ringleader | 112 | Armor | When hit, 15% chance to cast Charming Wink on the attacker; LUK +6; Max HP +5% |
 | Ancient Mimic Ringleader | 112 | Armor | AGI +1 for every 7 base LUK; LUK +6 |
 | Death Word Ringleader | 114 | Weapon | Napalm Beat, Soul Strike and Napalm Vulcan damage +38% |
@@ -1333,7 +1332,22 @@ does, about half as much again, and often something more. They're written by han
 | Dolomedes Ringleader | 132 | Headgear | DEX +5; Ranged damage +1% for every 2 refine levels of the headgear; Archer classes: DEX +1 for every 3 |
 | Laurell Weinder Ringleader | 133 | Weapon | Frost Nova and Storm Gust damage +38% |
 | Necromancer Ringleader | 133 | Weapon | INT +8; Magic ignores 28% of the MDEF of every monster and player |
+| Skeleton General Ringleader | 139 | Footgear | Experience from Insect monsters +23%; Damage against Insect monsters +15%; DEX +5 |
 | Miming Ringleader | 140 | Weapon | 6% chance to cast Deep Sleep Lullaby on attack; ATK +25; MATK +25 |
+| Celia Ringleader | 141 | Garment | FLEE +18; Enables Abracadabra level 3; MATK +3% |
+
+## The kinds' cards (#331)
+
+The Memory Rifts' Swift, Solid, Furious and Elusive monsters drop cards of their own too, at 0.5%: "Swift Poring Card"
+does what the Poring Card does, plus what its kind gives, by its monster's level. [deploy/cards/kinds.py](deploy/cards/kinds.py)
+writes them, and has what each kind gives, so rerun it after changing the card of a monster with kinds.
+
+| Kind | Up to level 49 | 50 to 99 | 100 to 149 | From 150 |
+|---|---|---|---|---|
+| Swift | ASPD +2%; Movement speed +5% | ASPD +3%; Movement speed +5% | ASPD +4%; Movement speed +5% | ASPD +5%; Movement speed +5% |
+| Solid | Max HP +2%; Damage taken from monsters of every size -1% | Max HP +3%; Damage taken from monsters of every size -2% | Max HP +4%; Damage taken from monsters of every size -2% | Max HP +5%; Damage taken from monsters of every size -3% |
+| Furious | ATK and MATK +1% | ATK and MATK +2% | ATK and MATK +3% | ATK and MATK +4% |
+| Elusive | FLEE +6; Perfect Dodge +2 | FLEE +10; Perfect Dodge +3 | FLEE +14; Perfect Dodge +4 | FLEE +18; Perfect Dodge +5 |
 
 ## Gloamhaven Manor (#269)
 

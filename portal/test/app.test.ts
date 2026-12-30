@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { type ActQuest, type ActsData, loadActs } from "../src/acts.ts";
 import type { AdventureData } from "../src/adventures.ts";
-import type { EventsData } from "../src/events.ts";
+import { type EventsData, loadEvents } from "../src/events.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { loadBonuses } from "../src/bonuses.ts";
@@ -138,7 +138,7 @@ const EVENTS: EventsData = { events: [{ key: "christmas",
   quests: [{ ...QUEST, id: 90501, title: "The Stolen Presents", giver: "Santa Claus", place: "Lutie",
     area: "Lutie Snowfield", targets: [{ count: 30, mob: 1002 }] }],
   respawns: [{ map: "xm_fild01", place: "Lutie Snowfield", mob: 1002, amount: 3, minutes: [5, 5] }],
-  album: { regular: [4001], boss: [909] } }], cardRanges: [[4001, 4999], [63001, 63999]] };
+  album: { regular: [4001], boss: [909] } }], cardRanges: loadEvents().cardRanges };
 
 // Nothing gives the Knife or spawns the Poring, and the Lunatic, the Poring Card and the Costume Antlers come only with
 // Christmas; the Antlers, from Santa's shop, end with it (events.ts's CALENDAR).
@@ -819,6 +819,15 @@ test("databaseItem_ShouldShowStatsDescriptionAndDroppers_WhenGivenAnId", async (
   assert.doesNotMatch(knife, /drop list/);
   assert.match(await (await get("/database/items/60052")).text(),
     /No monster on the server's maps has it on its drop list\./);
+});
+
+test("databaseItem_ShouldLinkItsAlbumSet_WhenGivenACardInOne", async () => {
+  const { get } = setup(undefined, PARAGON, undefined, { database: loadDatabase(), acts: loadActs() });
+  const set = async (item: number) => /<dt>Album set<\/dt><dd>(.*?)<\/dd>/.exec(
+    await (await get(`/database/items/${item}`)).text())?.[1].replaceAll("&amp;", "&");
+  assert.equal(await set(4001), '<a href="/journal?tab=album&card=4001#binder">Poring Family</a>');
+  assert.equal(await set(63801), '<a href="/journal?tab=album&card=63801#binder">Greenwood Road</a>');
+  assert.equal(await set(4515), undefined);
 });
 
 test("databaseItem_ShouldListMonstersThatDropItOnAQuest_WhenGivenAQuestDrop", async () => {
@@ -1827,6 +1836,21 @@ test("databaseMap_ShouldNameTheTheme_WhenTheMapIsFeatured", async () => {
   store.serverTextArrays.set("RiftFeatured", ["", "a1_rift3 2"]);
   store.serverNumbers.set("RiftFeaturedWeek", weekOf(Date.now()));
   assert.match(await (await get("/database/maps/a1_rift3")).text(), /<strong>Crowded<\/strong> until Monday: twice as many/);
+});
+
+test("databaseMap_ShouldLinkTheRiftCollectionsOfItsCards_WhenItsMonstersDropThem", async () => {
+  const { get, signIn, store } = setup();
+  const collections = async (map: string, cookie = "") =>
+    /Its cards count toward[^]*?<\/p>/.exec(await (await get(`/database/maps/${map}`, cookie)).text())?.[0]
+      .replaceAll("&amp;", "&");
+  assert.match(await collections("a1_rift3") ?? "",
+    /href="\/journal\?tab=album&card=4001#binder">Poring Family<\/a> \(1\)\./);
+  assert.equal(await collections("a1_fild02"), undefined);
+  // The page that says where the cards drop opens with the rifts' search.
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  assert.match(await collections("a1_rift3", cookie) ?? "",
+    /href="\/journal\?tab=rifts&view=collections&set=poring-family#poring-family">Poring Family<\/a> \(1\)\./);
 });
 
 test("databaseMap_ShouldSayWhenASlowSpawnIsBack_WhenGivenRespawnTimers", async () => {
@@ -3158,10 +3182,33 @@ test("rifts_ShouldShowTheBestiary_WhenItsQuestIsNotDone", async () => {
   const { get, post, signIn } = setup();
   const cookie = await signIn();
   assert.doesNotMatch(await (await get("/journal?tab=rifts", cookie)).text(), /What do you have in mind/);
+  assert.match(await (await get("/journal?tab=rifts&view=collections", cookie)).text(), /<h2>Bestiary<\/h2>/);
   assert.equal((await post("/journal/rifts/favorite", { map: "a1_rift068", on: "1" }, cookie)).status, 404);
 });
 
 const RIFTS_KNOWN = new Map([["#Features", [128]]]);
+
+test("rifts_ShouldSayWhereEachCollectionsCardsDrop_WhenGivenTheCollectionsView", async () => {
+  const { get, signIn, store } = setup(undefined, PARAGON, undefined, { rifts: { favorites: 10,
+    maps: { a1_rift3: { name: "El Mes Plateau", rift: 1, level: 1, finds: [] } } } });
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([...RIFTS_KNOWN, ["#AlbC", [1]]]));
+  assert.match(await (await get("/journal?tab=rifts", cookie)).text(), /view=collections">Rift Collections<\/a>/);
+  const body = await (await get("/journal?tab=rifts&view=collections&set=poring-family", cookie)).text();
+  assert.match(body, /class="here" aria-current="page">Rifts<\/a>/);
+  assert.equal(body.match(/<details class="card fold" id="/g)?.length, 53);
+  // The set that was asked for is open, with where the Poring Card drops, that the album has it and that it lacks
+  // Mastering's.
+  assert.equal(body.match(/<details class="card fold" id="[^"]*" open>/g)?.length, 1);
+  assert.match(body, new RegExp(`id="poring-family" open>\\s*<summary><h2>Poring Family</h2> <span class="muted">1 of ${
+    PORINGS.regular.length} cards, 0 of ${PORINGS.bosses.length} rare cards</span>`));
+  assert.ok(body.includes(`with its rare cards: ${PORINGS.complete}. Title: ${PORINGS.title}.`));
+  assert.match(body, new RegExp(/<h3>Regular cards<\/h3>[^]*?\/items\/4001">Poring Card<\/a><\/td>\s*<td>/.source
+    + /<div><a href="\/database\/monsters\/1002">Poring<\/a>[^]*?In an open rift[^]*?Act 1: <a\s+/.source
+    + /href="\/database\/maps\/a1_rift3">El Mes Plateau<\/a><\/div><\/div><\/td>\s*/.source
+    + /<td><span class="up">Has it</.source));
+  assert.match(body, /<h3>Rare cards<\/h3>[^]*?<td>Card 4197<\/td>\s*<td><\/td>\s*<td><span class="muted">Missing</);
+});
 
 test("rifts_ShouldListMatchesWithTheirShares_WhenGivenASearch", async () => {
   const { get, signIn, store } = setup();
@@ -4103,19 +4150,23 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
   store.accountNumberVars.set(2000000, new Map([["#AlbC", [...Array(58).fill(0), (1 << 1) | (1 << 3)]],
     ["#AlbSpare", spares]]));
   // Five spares of 63801, which it takes two of, and one of 63803, which takes it only partway to rank 3. Then the
-  // set's card 63804 and the Poring Card, which is in no set, both new to the album.
+  // set's card 63804, the Poring Card of a Rift Collection and 4515, which is in no set, all new to the album.
   store.storages.set(2000000, [{ ...STACK, itemId: 63801, amount: 5 }, { ...STACK, itemId: 63803 },
-    { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
+    { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, itemId: 4515 },
+    { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,273<\/strong> cards in your album/);
-  assert.match(body,
-    /Register:<\/strong> 2 cards in your\s+storage and lockers are new to your album: Card 63804, Poring Card\./);
+  assert.match(body, /<strong>2 of 1,614<\/strong> cards in your album/);
+  assert.match(body, /<strong>0 of 85<\/strong> area sets full</);
+  assert.match(body, /<strong>0 of 53<\/strong> Rift Collections full</);
+  assert.match(body, new RegExp(/Register:<\/strong> 3 cards in your\s+storage and lockers are new to your /.source
+    + /album: Card 4515, Card 63804, Poring Card\./.source));
   assert.match(body,
     /Rank up:<\/strong> spares in your storage and lockers can rank up 1 card, and bring 1 more partway to the next rank\./);
   assert.match(body,
     /you have enough stored for Greenwood Road \(6\): pick the card you want in that set's section below\./);
-  assert.match(body, /Poring Card<\/a> × 2<\/span><span><span class="muted">no set, 1 spare once it&#39;s in</);
+  assert.match(body, /Poring Card<\/a> × 2<\/span><span><span class="muted">Poring Family, 1 spare once it&#39;s in</);
+  assert.match(body, /Card 4515 × 1<\/span><span><span class="muted">no set</);
   assert.match(body, /Card 63801 × 5<\/span><span><span class="muted">rank 2 to 3 with 2 of them</);
   assert.match(body, /Card 63803 × 1<\/span><span><span class="muted">rank 2, partway to 3</);
   assert.match(body, /<h2>Act 1: Greenwood<\/h2>/);
@@ -4217,7 +4268,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1273);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1614);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
@@ -4228,6 +4279,52 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   const panel = await (await get("/journal/album/card/63801", cookie)).text();
   assert.match(panel, /^<div class="binder-card">[^]*Rank up with the foil/);
   assert.equal((await get("/journal/album/card/501", cookie)).status, 404);
+});
+
+// The Rift Collection of the Poring Card and of Mastering's, 4197, which is one of its rare cards.
+const { album: ALBUM } = loadBonuses();
+const PORINGS = ALBUM.sets.find(({ regular }) => regular.includes(4001))!;
+
+test("journal_ShouldCallTheirBossCardsRare_WhenGivenTheRiftCollections", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [1]]]));
+  const count = `1 of ${PORINGS.regular.length} cards, 0 of ${PORINGS.bosses.length} rare cards`;
+  const body = await (await get(`/journal?tab=album&act=${PORINGS.act}`, cookie)).text();
+  const list = body.slice(body.indexOf("<h2>Rift Collections</h2>"));
+  assert.match(list, /^<h2>Rift Collections<\/h2>\s*<span class="muted">0 of 53 sets full; they belong to no act</);
+  assert.match(list,
+    new RegExp(`Poring Family</h3>[^]*?${count}[^]*?; with its rare cards: [^]*?<details><summary>Its cards`));
+  assert.match(list, /Card 4197<\/span><span class="muted">rare, missing</);
+  assert.doesNotMatch(list, /boss/);
+  assert.match(body, /data-card="4197">[^]*?<span\s+class="visually-hidden">, rare card</);
+  assert.match(await (await get("/journal/album/card/4197", cookie)).text(),
+    /Poring Family set, Rift Collections · rare card · missing/);
+  assert.match(await (await get("/bonuses", cookie)).text(),
+    new RegExp(`<strong>Poring Family</strong>, ${count}: [^<]* with the rare cards\\)</li>`));
+});
+
+test("journal_ShouldSpreadASetOverTwoSpreads_WhenItHasMoreCardsThanOneHolds", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#AlbC", [1]]]));
+  const last = PORINGS.bosses.at(-1);
+  const body = await (await get(`/journal?tab=album&card=${last}`, cookie)).text();
+  const spread = /<input type="radio" class="switch" name="spread" id="spread-(\d+)" checked>/.exec(body)?.[1];
+  assert.match(body, new RegExp(`id="spread-${spread}-pane">[^]*?<h3>Poring Family \\(2 of 2\\)</h3>`
+    + `[^]*?1 of ${PORINGS.regular.length + PORINGS.bosses.length} cards</span>[^]*?data-card="${last}"`));
+  // The Rift Collections' names open each one's first spread.
+  assert.match(body, new RegExp(`<label for="spread-${Number(spread) - 1}">Poring Family</label>`));
+});
+
+test("journal_ShouldLinkWhereTheirCardsDrop_WhenTheAccountCanSearchTheRifts", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  const link = 'href="/journal?tab=rifts&view=collections&set=poring-family#poring-family">Where its cards drop</a>';
+  const body = async () => (await (await get("/journal?tab=album&card=4001", cookie)).text()).replaceAll("&amp;", "&");
+  assert.ok(!(await body()).includes("view=collections"));
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  assert.ok((await body()).includes(link));
 });
 
 test("journal_ShouldSayWhatEachCardCanDoNext_WhenGivenCardsAtEachStanding", async () => {

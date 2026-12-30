@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadActs } from "../src/acts.ts";
 import { loadAdventures } from "../src/adventures.ts";
+import { isRiftSet } from "../src/album.ts";
 import { readJson } from "../src/calc/benchmark.ts";
 import { Game } from "../src/calc/game.ts";
 import type { shadowPowers } from "../src/calc/shadow.ts";
@@ -91,7 +92,9 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
   const album = loadBonuses().album;
   const text = readFileSync(new URL("../src/guides/album.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const sets = album.sets.filter((set) => set.act);
-  assert.match(text, new RegExp(`${sets.length} sets in all`));
+  const rifts = sets.filter((set) => isRiftSet(album, set)).length;
+  assert.ok(text.includes(`${sets.length} sets in all: ${sets.length - rifts} for the areas and ${rifts} for the `
+    + "rifts."));
   assert.ok(text.includes(`its bonus, such as ${sets[0].full} for ${sets[0].name}.`));
   assert.ok(text.includes(`(${sets[0].complete}, in ${sets[0].name}'s case)`));
   album.acts.forEach((act, a) => {
@@ -110,7 +113,7 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
   assert.deepEqual(album.rankSpares.slice(3), [rank3 + 1, rank3 + 2],
     "a foil reaches rank 4 and an elite card rank 5, and no rank comes after it");
   const { card, stage, tiers, act } = MARKS.album;
-  assert.ok(text.includes(`Each card pays ${card[0]} Marks, or ${card[1]} for a boss or MVP card.`));
+  assert.ok(text.includes(`Each card pays ${card[0]} Marks, or ${card[1]} for a boss, MVP or rare card.`));
   assert.ok(text.includes(`- **A quarter:** ${stage[0]} Marks. - **Half:** ${tiers[0]} Marks. - **Three quarters:** `
     + `${stage[0]} Marks. - **All of them:** ${tiers[1]} Marks,`));
   assert.ok(text.includes(`and you get ${tiers[2]} Marks more.`));
@@ -154,6 +157,9 @@ test("riftsGuide_ShouldMatchTheGamesRifts_WhenGivenItsDatabase", () => {
   const mvpMaps = [...acts, ...bandRifts].flatMap(({ rifts }) => rifts).filter((map) => db.place.get(map)?.monsters
     .some(([id]) => db.monster.get(id)?.kind === "mvp")).length;
   assert.ok(text.includes(`${mvpMaps} rift maps have one`));
+  const { album } = loadBonuses();
+  const collections = album.sets.filter((set) => isRiftSet(album, set)).length;
+  assert.ok(text.includes(`They fill ${collections} sets of your card album, the Rift Collections`));
   assert.ok(text.includes(`${acts.flatMap(({ classic }) => classic).length} of the acts' maps keep their pre-renewal `
     + "monsters"));
 });

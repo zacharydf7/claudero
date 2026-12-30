@@ -1,9 +1,11 @@
 // The Journal's Rifts tab (#299): a search over every Memory Rift's maps, the account's favorites, and a way onto a map for
-// the character that's in the game.
+// the character that's in the game; and its page with the Rift Collections, the card album's sets for the rifts (#331).
 
 import { html, raw } from "hono/html";
-import type { Database } from "./database.ts";
-import { monsterLink, riftPill, themePill } from "./databaseViews.ts";
+import { type AlbumData, binderHref, isRiftSet, setCards, setCount, setGives } from "./album.ts";
+import type { Database, DbMap, DbMonster } from "./database.ts";
+import { itemLink, monsterLink, monsterRiftPill, riftPill, themePill } from "./databaseViews.ts";
+import { headingId } from "./guides.ts";
 import { type FoundRift, riftAccess, type RiftData, riftState, type Theme } from "./rifts.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 
@@ -81,6 +83,8 @@ export function riftsTab(data: RiftData, db: Database, view: RiftsView) {
       <p class="muted">Every word has to fit the same monster or place. In the game, <code>@rift</code> finds the same maps.
         ${online ? html`<strong>Go there</strong> takes ${online.name}, who has to be in a camp or a town.`
           : "While one of your characters is in the game, you can send them to a map from here."}</p>
+      <p><a href="${collectionsHref()}">Rift Collections</a>: the rifts' cards by album set, and where each one
+        drops.</p>
       ${error ? html`<p class="error">${error}</p>` : last ? html`<p${last.state === "refused" ? raw(' class="error"')
         : ""}>${last.state === "pending" ? "Opening the rift…" : last.message}</p>` : ""}</div>
     ${marked.length && !query ? html`<div class="card"><h2>Your favorites</h2>
@@ -92,4 +96,57 @@ export function riftsTab(data: RiftData, db: Database, view: RiftsView) {
         : ""}${rows(data, db, view, shown)}${shown.length < found.length
         ? html`<p><a href="${riftsHref(query)}&all=1">Show all ${found.length}</a></p>` : ""}`
         : html`<p>Nothing in any rift fits. Try part of the name, or fewer words.</p>`}</div>`;
+}
+
+/** The address of the page with every Rift Collection, opened at one of them if it's given. */
+export function collectionsHref(set?: AlbumData["sets"][number]) {
+  const id = set && headingId(set.name, []);
+  return `/journal?tab=rifts&view=collections${id ? `&set=${id}#${id}` : ""}`;
+}
+
+/** The page with every Rift Collection: what it gives, which of its cards the album holds, and the monsters and rift
+ * maps each card comes from. The set whose ID is `picked` is open. */
+export function collectionsPage({ maps }: RiftData, db: Database, album: AlbumData, held: Set<number>, picked: string) {
+  // A card's monsters, each with only its rift maps, in the rifts' order.
+  const droppers = (card: number) => (db.item.get(card)?.drops ?? []).map(([id]): DbMonster => {
+    const monster = db.monster.get(id)!;
+    return { ...monster, maps: monster.maps.filter(([map]) => map in maps)
+      .sort(([a], [b]) => maps[a].rift - maps[b].rift) };
+  }).filter((monster) => monster.maps.length);
+  const places = (monster: DbMonster) => [...Map.groupBy(monster.maps, ([map]) => riftState(db, map)!.owner)]
+    .map(([owner, on], i) => html`${i ? "; " : ""}${owner}: ${on.map(([map], j) => html`${j ? ", " : ""}<a
+      href="/database/maps/${map}">${maps[map].name}</a>`)}`);
+  const table = (heading: string, cards: number[]) => html`<h3>${heading}</h3><table class="data">
+    <thead><tr><th>Card</th><th>Dropped by</th><th>Your album</th></tr></thead>
+    <tbody>${cards.map((card) => {
+      const item = db.item.get(card);
+      return html`<tr><td>${item ? itemLink(item) : `Card ${card}`}</td>
+        <td>${droppers(card).map((monster) => html`<div>${monsterLink(monster)}${monsterRiftPill(db, monster)}
+          <div class="muted">${places(monster)}</div></div>`)}</td>
+        <td>${held.has(card) ? html`<span class="up">Has it</span>`
+          : html`<span class="muted">Missing</span>`}</td></tr>`;
+    })}</tbody></table>`;
+  return html`<div class="card"><h2>Rift Collections</h2>
+      <p>Your card album's sets for the Memory Rifts. A set is full once all its regular cards are in, and adding
+        all its rare cards makes its bonus half again as large (see the <a href="/guide/album#rift-collections">Card album guide</a>).</p>
+      <p><a href="/journal?tab=album">Go to your album</a> to register cards, or <a href="${riftsHref("")}">search the
+        rifts</a>.</p></div>
+    ${album.sets.filter((set) => isRiftSet(album, set)).map((set) => {
+      const id = headingId(set.name, []);
+      return html`<details class="card fold" id="${id}"${id === picked ? raw(" open") : ""}>
+        <summary><h2>${set.name}</h2> <span class="muted">${setCount(album, set, held)}</span>
+          <div class="muted">${setGives(album, set)}</div></summary>
+        ${table("Regular cards", set.regular)}${set.bosses.length ? table("Rare cards", set.bosses) : ""}</details>`;
+    })}`;
+}
+
+/** The Rift Collections that the cards of a map's monsters count toward, with how many of them do and where the set's
+ * name leads: to the page above if it's `open` to the account, else to the first of the cards in the binder. */
+export function mapCollections(db: Database, album: AlbumData, place: DbMap, open: boolean) {
+  const dropped = new Set(place.monsters.flatMap(([id]) => (db.monster.get(id)?.drops ?? []).map(([item]) => item)));
+  return album.sets.filter((set) => isRiftSet(album, set)).flatMap((set) => {
+    const cards = setCards(set).filter((card) => dropped.has(card));
+    return cards.length ? [{ name: set.name, cards: cards.length,
+      href: open ? collectionsHref(set) : binderHref(cards[0]) }] : [];
+  });
 }

@@ -1756,6 +1756,9 @@
 63536#Undecided#
 63537#Orderly#
 63538#Unanimous#
+63539#Ringleader's#
+63540#Ringleader's#
+63541#Ringleader's#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -2374,6 +2377,243 @@
 84237#of God's Wrath#
 84392#of Dexterity Switching#
 84440#Ignore#
+84391#Snack#
+84393#of Intelligence Switching#
+84394#Divine Cross#
+84423#of Sharkia#
+84429#Nessus#
+84431#Stygian#
+64201#Swift#
+64202#Solid#
+64203#Furious#
+64204#Elusive#
+64205#Swift#
+64206#Solid#
+64207#Furious#
+64208#Elusive#
+64209#Swift#
+64210#Solid#
+64211#Furious#
+64212#Elusive#
+64213#Solid#
+64214#Furious#
+64215#Elusive#
+64216#Swift#
+64217#Solid#
+64218#Furious#
+64219#Elusive#
+64220#Swift#
+64221#Solid#
+64222#Elusive#
+64223#Solid#
+64224#Furious#
+64225#Elusive#
+64226#Swift#
+64227#Solid#
+64228#Furious#
+64229#Elusive#
+64230#Swift#
+64231#Solid#
+64232#Furious#
+64233#Elusive#
+64234#Solid#
+64235#Furious#
+64236#Elusive#
+64237#Swift#
+64238#Solid#
+64239#Furious#
+64240#Elusive#
+64241#Swift#
+64242#Solid#
+64243#Furious#
+64244#Elusive#
+64245#Swift#
+64246#Solid#
+64247#Furious#
+64248#Elusive#
+64249#Swift#
+64250#Solid#
+64251#Furious#
+64252#Elusive#
+64253#Swift#
+64254#Solid#
+64255#Furious#
+64256#Elusive#
+64257#Swift#
+64258#Solid#
+64259#Furious#
+64260#Elusive#
+64261#Swift#
+64262#Solid#
+64263#Furious#
+64264#Elusive#
+64265#Swift#
+64266#Solid#
+64267#Swift#
+64268#Solid#
+64269#Furious#
+64270#Elusive#
+64271#Swift#
+64272#Furious#
+64273#Elusive#
+64274#Swift#
+64275#Solid#
+64276#Furious#
+64277#Elusive#
+64278#Swift#
+64279#Solid#
+64280#Furious#
+64281#Elusive#
+64282#Solid#
+64283#Furious#
+64284#Elusive#
+64285#Swift#
+64286#Solid#
+64287#Furious#
+64288#Elusive#
+64289#Swift#
+64290#Solid#
+64291#Furious#
+64292#Elusive#
+64293#Swift#
+64294#Solid#
+64295#Furious#
+64296#Elusive#
+64297#Swift#
+64298#Solid#
+64299#Furious#
+64300#Elusive#
+64301#Swift#
+64302#Solid#
+64303#Furious#
+64304#Elusive#
+64305#Swift#
+64306#Solid#
+64307#Furious#
+64308#Elusive#
+64309#Swift#
+64310#Solid#
+64311#Elusive#
+64312#Swift#
+64313#Solid#
+64314#Elusive#
+64315#Swift#
+64316#Solid#
+64317#Furious#
+64318#Elusive#
+64319#Swift#
+64320#Solid#
+64321#Furious#
+64322#Elusive#
+64323#Swift#
+64324#Solid#
+64325#Furious#
+64326#Elusive#
+64327#Swift#
+64328#Solid#
+64329#Furious#
+64330#Elusive#
+64331#Swift#
+64332#Solid#
+64333#Furious#
+64334#Elusive#
+64335#Swift#
+64336#Solid#
+64337#Swift#
+64338#Solid#
+64339#Furious#
+64340#Elusive#
+64341#Swift#
+64342#Solid#
+64343#Furious#
+64344#Elusive#
+64345#Swift#
+64346#Furious#
+64347#Elusive#
+64348#Swift#
+64349#Solid#
+64350#Furious#
+64351#Elusive#
+64352#Swift#
+64353#Solid#
+64354#Furious#
+64355#Elusive#
+64356#Swift#
+64357#Solid#
+64358#Furious#
+64359#Elusive#
+64360#Swift#
+64361#Solid#
+64362#Furious#
+64363#Elusive#
+64364#Swift#
+64365#Solid#
+64366#Furious#
+64367#Elusive#
+64368#Swift#
+64369#Solid#
+64370#Furious#
+64371#Elusive#
+64372#Swift#
+64373#Furious#
+64374#Elusive#
+64375#Swift#
+64376#Solid#
+64377#Furious#
+64378#Elusive#
+64379#Swift#
+64380#Solid#
+64381#Furious#
+64382#Swift#
+64383#Solid#
+64384#Furious#
+64385#Elusive#
+64386#Swift#
+64387#Solid#
+64388#Furious#
+64389#Elusive#
+64390#Swift#
+64391#Solid#
+64392#Furious#
+64393#Elusive#
+64394#Swift#
+64395#Solid#
+64396#Furious#
+64397#Elusive#
+64398#Swift#
+64399#Solid#
+64400#Furious#
+64401#Swift#
+64402#Solid#
+64403#Furious#
+64404#Elusive#
+64405#Swift#
+64406#Furious#
+64407#Elusive#
+64408#Swift#
+64409#Solid#
+64410#Furious#
+64411#Elusive#
+64412#Swift#
+64413#Furious#
+64414#Elusive#
+64415#Swift#
+64416#Furious#
+64417#Elusive#
+64418#Swift#
+64419#Solid#
+64420#Furious#
+64421#Elusive#
+64422#Furious#
+64423#Swift#
+64424#Solid#
+64425#Furious#
+64426#Elusive#
+64427#Solid#
+64428#Furious#
+64429#Elusive#
+64430#Swift#
+64431#Solid#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -2997,6 +3237,161 @@
 74697#Overload#
 74698#Boomerang#
 74699#Dual Cannon#
+900012#Active Protection#
+900013#Vulcan#
+900014#Mirage#
+900015#Restore#
+900016#All Scan#
+900017#Temporary#
+900018#Overclock#
+900019#Debug#
+900020#System Error#
+900025#Noble#
+900026#Blazing#
+900027#Flaming#
+900028#Searing#
+900029#Flame Eater#
+900030#Firebug#
+900081#Moonlight#
+900082#Foxtail#
+900083#of Growth#
+900084#Creepy#
+900085#Delicate#
+900086#Shooter#
+900087#Truth#
+900088#of Agitation#
+900101#Sorcery#
+900102#Fire Immune#
+900103#Vigor#
+900104#Compassion#
+900105#Sorrow#
+900106#Musician's#
+900107#Dancing#
+900108#Singing#
+900109#of Jitterbug#
+900110#Quick#
+900111#Refreshing#
+900112#Sturdy#
+900113#Frozen#
+900114#Solid#
+900115#Wise#
+900116#Dual Critical#
+900117#Reduce#
+900118#of Pierce#
+900119#of Turtle Shell#
+900120#Recovery#
+900121#Serrasalmus#
+900122#Tidal wave#
+900123#Insect Collector's#
+900124#Hunter's#
+900125#Aqua Benedict#
+900126#Python#
+900147#Intensive#
+900148#Deft#
+900149#Sniper#
+900150#of High Level#
+900151#of Freezing#
+900152#Prompt#
+900157#of Aqua Wood#
+900158#of Windiness#
+900159#Demon Hunter's#
+900160#Dodge#
+900161#Land Blast#
+900162#Soul Steal#
+900163#of Abranchia#
+900164#Koya#
+900165#of Albion#
+900166#Prio#
+900167#Glacial#
+900168#of Padre#
+900169#Infantry#
+900170#of Dust#
+900171#of Sunset#
+900172#Sharp Sword#
+900173#Dusty#
+900174#Sunset#
+900175#Small Hunter#
+900176#of Dirty#
+900177#of Marsh#
+900178#of Zero Guard#
+900179#of Wild Fang#
+900180#Power Brake#
+900181#Bane Band#
+900182#Hammer Shooter#
+900183#Onslaught#
+900249#Airi#
+900250#Anemos#
+900251#Gangster#
+900252#Bully#
+900253#Shoplifter#
+900254#Faymont#
+900255#Ordre#
+900256#Haase#
+900257#Akuma#
+900258#Ifodes#
+900259#Licheniyes#
+900260#Odoric#
+900261#Ju#
+900262#Dwigh#
+900263#Kanavian#
+900264#of Evil Shadow#
+900265#Evil Fanatic#
+900286#Romping#
+900287#of Liniment#
+900288#of Worker#
+900289#Proper#
+900290#of Obsidian#
+900291#Full Charging#
+900292#of Stalagtic#
+900293#Circular#
+900294#of Big Stone#
+900295#of Stone Shooter#
+900296#of Wootan Shooter#
+900297#Wootan Fist#
+900298#of Big Shield#
+900304#Healthy#
+900305#Hell Inferno#
+900306#Fire Dance#
+900307#Heavy Trip#
+900308#Sacred#
+900309#of Holy Power#
+900310#of Immortal#
+900311#Heavy Knuckle#
+900312#Evil Piercing#
+900313#Power Fist#
+900314#Animal Hunter#
+900315#Animal Magic Hunter#
+900316#Anti Poison#
+900317#Natural Piercing#
+900318#of Tiger Power#
+900319#Poison Break#
+900320#Enhanced Fire#
+900321#of Demon#
+900322#Dominator's#
+900323#Coordinator's#
+900324#Brinarnea#
+900325#Muspelheim#
+900326#Destructive#
+900327#Reaper Ankou#
+900328#Corrupted Life's#
+900346#of Howling#
+900347#Crack#
+900348#No wear#
+900349#of Flame Barrier#
+900350#of Dragon Spirit#
+900351#of Dragon Heart#
+900352#Slumber#
+900353#of Demonic Barrier#
+900354#of Deprave#
+900355#Depraved#
+900356#of Frozen Guard#
+900357#of Dirty Glove#
+900358#Breaking#
+900359#Cold Magic#
+900360#Fire Magic#
+900361#Heavy Blade#
+900362#of Queen Spider#
+900363#Doom#
 73001#Weaving#
 73002#Many-Legged#
 73003#Barkbound#
@@ -3512,6 +3907,9 @@
 73536#Undecided#
 73537#Orderly#
 73538#Unanimous#
+73539#Ringleader's#
+73540#Ringleader's#
+73541#Ringleader's#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -3726,6 +4124,356 @@
 73997#Warlord#
 73998#Dreaming#
 73999#Bloodsucking#
+904201#Swift#
+904202#Solid#
+904203#Furious#
+904204#Elusive#
+904205#Swift#
+904206#Solid#
+904207#Furious#
+904208#Elusive#
+904209#Swift#
+904210#Solid#
+904211#Furious#
+904212#Elusive#
+904213#Solid#
+904214#Furious#
+904215#Elusive#
+904216#Swift#
+904217#Solid#
+904218#Furious#
+904219#Elusive#
+904220#Swift#
+904221#Solid#
+904222#Elusive#
+904223#Solid#
+904224#Furious#
+904225#Elusive#
+904226#Swift#
+904227#Solid#
+904228#Furious#
+904229#Elusive#
+904230#Swift#
+904231#Solid#
+904232#Furious#
+904233#Elusive#
+904234#Solid#
+904235#Furious#
+904236#Elusive#
+904237#Swift#
+904238#Solid#
+904239#Furious#
+904240#Elusive#
+904241#Swift#
+904242#Solid#
+904243#Furious#
+904244#Elusive#
+904245#Swift#
+904246#Solid#
+904247#Furious#
+904248#Elusive#
+904249#Swift#
+904250#Solid#
+904251#Furious#
+904252#Elusive#
+904253#Swift#
+904254#Solid#
+904255#Furious#
+904256#Elusive#
+904257#Swift#
+904258#Solid#
+904259#Furious#
+904260#Elusive#
+904261#Swift#
+904262#Solid#
+904263#Furious#
+904264#Elusive#
+904265#Swift#
+904266#Solid#
+904267#Swift#
+904268#Solid#
+904269#Furious#
+904270#Elusive#
+904271#Swift#
+904272#Furious#
+904273#Elusive#
+904274#Swift#
+904275#Solid#
+904276#Furious#
+904277#Elusive#
+904278#Swift#
+904279#Solid#
+904280#Furious#
+904281#Elusive#
+904282#Solid#
+904283#Furious#
+904284#Elusive#
+904285#Swift#
+904286#Solid#
+904287#Furious#
+904288#Elusive#
+904289#Swift#
+904290#Solid#
+904291#Furious#
+904292#Elusive#
+904293#Swift#
+904294#Solid#
+904295#Furious#
+904296#Elusive#
+904297#Swift#
+904298#Solid#
+904299#Furious#
+904300#Elusive#
+904301#Swift#
+904302#Solid#
+904303#Furious#
+904304#Elusive#
+904305#Swift#
+904306#Solid#
+904307#Furious#
+904308#Elusive#
+904309#Swift#
+904310#Solid#
+904311#Elusive#
+904312#Swift#
+904313#Solid#
+904314#Elusive#
+904315#Swift#
+904316#Solid#
+904317#Furious#
+904318#Elusive#
+904319#Swift#
+904320#Solid#
+904321#Furious#
+904322#Elusive#
+904323#Swift#
+904324#Solid#
+904325#Furious#
+904326#Elusive#
+904327#Swift#
+904328#Solid#
+904329#Furious#
+904330#Elusive#
+904331#Swift#
+904332#Solid#
+904333#Furious#
+904334#Elusive#
+904335#Swift#
+904336#Solid#
+904337#Swift#
+904338#Solid#
+904339#Furious#
+904340#Elusive#
+904341#Swift#
+904342#Solid#
+904343#Furious#
+904344#Elusive#
+904345#Swift#
+904346#Furious#
+904347#Elusive#
+904348#Swift#
+904349#Solid#
+904350#Furious#
+904351#Elusive#
+904352#Swift#
+904353#Solid#
+904354#Furious#
+904355#Elusive#
+904356#Swift#
+904357#Solid#
+904358#Furious#
+904359#Elusive#
+904360#Swift#
+904361#Solid#
+904362#Furious#
+904363#Elusive#
+904364#Swift#
+904365#Solid#
+904366#Furious#
+904367#Elusive#
+904368#Swift#
+904369#Solid#
+904370#Furious#
+904371#Elusive#
+904372#Swift#
+904373#Furious#
+904374#Elusive#
+904375#Swift#
+904376#Solid#
+904377#Furious#
+904378#Elusive#
+904379#Swift#
+904380#Solid#
+904381#Furious#
+904382#Swift#
+904383#Solid#
+904384#Furious#
+904385#Elusive#
+904386#Swift#
+904387#Solid#
+904388#Furious#
+904389#Elusive#
+904390#Swift#
+904391#Solid#
+904392#Furious#
+904393#Elusive#
+904394#Swift#
+904395#Solid#
+904396#Furious#
+904397#Elusive#
+904398#Swift#
+904399#Solid#
+904400#Furious#
+904401#Swift#
+904402#Solid#
+904403#Furious#
+904404#Elusive#
+904405#Swift#
+904406#Furious#
+904407#Elusive#
+904408#Swift#
+904409#Solid#
+904410#Furious#
+904411#Elusive#
+904412#Swift#
+904413#Furious#
+904414#Elusive#
+904415#Swift#
+904416#Furious#
+904417#Elusive#
+904418#Swift#
+904419#Solid#
+904420#Furious#
+904421#Elusive#
+904422#Furious#
+904423#Swift#
+904424#Solid#
+904425#Furious#
+904426#Elusive#
+904427#Solid#
+904428#Furious#
+904429#Elusive#
+904430#Swift#
+904431#Solid#
+902001#High Invenom#
+902002#Body Armor#
+902003#of Wild Dogs#
+902004#of Iron Walls#
+902005#of High Walkers#
+902006#of Psychic#
+902007#Solid Brake#
+902076#of Royal Guard#
+902077#of Mechanic#
+902078#Mad Dance#
+902079#Middle Dry#
+902080#Dry#
+902081#of Magician#
+902082#Piercing#
+902083#of Ninja#
+902084#of Holy#
+902085#of Taekwon#
+902086#Heavy Attack#
+902087#of Shadow Cat#
+902088#Crossflower#
+902089#of Assault#
+902090#of Land Power#
+902091#of Gunman#
+902092#of Merchant#
+902093#of Acolite#
+902094#Mad Lethal#
+902095#of Keen#
+902096#Harmony#
+902097#of Thief#
+902098#Ninja#
+902099#of Minor Guard#
+902100#of Major Guard#
+902101#of Rune Knight#
+902102#of Genetic#
+902103#Mermaid#
+902104#of Sorcerer#
+902105#of Warlock#
+902106#Fire Magical#
+902107#Fruit#
+902108#of Shadow Chaser#
+902109#of Guillotine Cross#
+902110#of Kagerou#
+902111#of Oboro#
+902112#of Soul Reaper#
+902113#of Talent#
+902114#Immortal Magical#
+902115#of Arcbishop#
+902116#of Sura#
+902117#of Ranger#
+902118#of Star Master#
+902119#of Rebellion#
+902120#Shoal's#
+902121#Purified Water's#
+902122#Saint#
+902123#Formless'#
+902124#Water Magical#
+902125#of Summoner#
+902140#Enhanced Thunder#
+902141#Mermaid#
+902142#Submarine#
+902143#of Anti-Insect#
+902144#Stabbing#
+902145#of Abyss Witch#
+902146#Fatal Fish#
+902147#Seabed#
+902148#Deep-Sea#
+902149#of Fish Killer#
+902150#of Sword Expert#
+902151#Sea Nightmare#
+902211#Magic Ground#
+902212#Anti Darkness#
+902213#Devil Catch#
+902214#Power Quarter#
+902215#Geothermal#
+902216#High Blast#
+902217#of Burning Fang#
+902218#High Immortal#
+902219#Dark Magical#
+902220#Wolf Scratch#
+902221#Intangible Exorcist#
+902222#High Wind#
+902223#Wolf Tackle#
+902227#Angel Killer#
+902228#Devil Killer#
+902230#Yellow Spawn#
+902231#Royal Spawn#
+902232#Spawn#
+902233#Red Spawn#
+902234#Green Spawn#
+902235#Fray#
+902236#Stubborn#
+902237#Pierce#
+902238#Double Heal#
+902239#Distortion#
+902240#Fatal Heavy#
+902241#Fatal Boned#
+902242#Shrewd#
+902243#Strong Patient#
+902244#of Spiral#
+902245#of Fast Heal#
+902246#of Gigantic Magic Immune#
+902247#of Ghost Killer#
+902248#of Death Witch#
+902249#Formless Destroyer's#
+902250#Demon Slayer's#
+902251#of High Immortal#
+902252#of High Holy Power#
+902253#Venomous#
+902254#of High Mars#
+902255#Gale#
+902256#Hellfire#
+902257#Torrent#
+902258#Deep Darkness#
+902259#Earthquake#
+902260#of High Intelligence#
+902261#of High Lucky#
+902262#Undead Dragon Hunter's#
+902265#Magic Guardman#
+902281#of Water Bug#
 84001#Lucky#
 84002#Vital#
 84003#Hard#
@@ -4052,9 +4800,6 @@
 84388#Soul#
 84389#Elemental#
 84390#Bleeding#
-84391#Snack#
-84393#of Intelligence Switching#
-84394#Divine Cross#
 84400#of Temptation#
 84401#Swift#
 84402#Strange#
@@ -4073,10 +4818,7 @@
 84420#of Comfort#
 84421#Chain Hook#
 84422#Breeze#
-84423#of Sharkia#
 84424#Stony#
-84429#Nessus#
-84431#Stygian#
 84432#Scorching#
 84433#of Ignis#
 84434#Miner's#
@@ -4172,6 +4914,51 @@
 84665#Honey#
 84666#Sugar#
 84667#Wake#
+901014#Mirage#
+901015#Restore#
+901016#All Scan#
+901017#Temporary#
+901018#Overclock#
+901019#Debug#
+901120#Recovery#
+901121#Serrasalmus#
+901123#Insect Collector's#
+901149#Sniper#
+901157#of Aqua Wood#
+901158#of Windiness#
+901159#Demon Hunter's#
+901160#Dodge#
+901161#Land Blast#
+901170#of Dust#
+901171#of Sunset#
+901172#Sharp Sword#
+901173#Dusty#
+901174#Sunset#
+901175#Small Hunter#
+901176#of Dirty#
+901177#of Marsh#
+901178#of Zero Guard#
+901179#of Wild Fang#
+901306#Fire Dance#
+901307#Heavy Trip#
+901308#Sacred#
+901309#of Holy Power#
+901310#of Immortal#
+901311#Heavy Knuckle#
+901312#Evil Piercing#
+901313#Power Fist#
+901314#Animal Hunter#
+901315#Animal Magic Hunter#
+901316#Anti Poison#
+901317#Natural Piercing#
+901354#of Deprave#
+901355#Depraved#
+901356#of Frozen Guard#
+901357#of Dirty Glove#
+901358#Breaking#
+901359#Cold Magic#
+901360#Fire Magic#
+901361#Heavy Blade#
 83001#Weaving#
 83002#Many-Legged#
 83003#Barkbound#
@@ -4612,6 +5399,9 @@
 83535#Three-Line#
 83536#Undecided#
 83537#Orderly#
+83539#Ringleader's#
+83540#Ringleader's#
+83541#Ringleader's#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#
@@ -4809,3 +5599,287 @@
 83996#Totemic#
 83998#Dreaming#
 83999#Bloodsucking#
+905201#Swift#
+905202#Solid#
+905203#Furious#
+905204#Elusive#
+905205#Swift#
+905206#Solid#
+905207#Furious#
+905208#Elusive#
+905209#Swift#
+905210#Solid#
+905211#Furious#
+905212#Elusive#
+905213#Solid#
+905214#Furious#
+905215#Elusive#
+905216#Swift#
+905217#Solid#
+905218#Furious#
+905219#Elusive#
+905220#Swift#
+905221#Solid#
+905222#Elusive#
+905223#Solid#
+905224#Furious#
+905225#Elusive#
+905226#Swift#
+905227#Solid#
+905228#Furious#
+905229#Elusive#
+905230#Swift#
+905231#Solid#
+905232#Furious#
+905233#Elusive#
+905234#Solid#
+905235#Furious#
+905236#Elusive#
+905237#Swift#
+905238#Solid#
+905239#Furious#
+905240#Elusive#
+905241#Swift#
+905242#Solid#
+905243#Furious#
+905244#Elusive#
+905245#Swift#
+905246#Solid#
+905247#Furious#
+905248#Elusive#
+905249#Swift#
+905250#Solid#
+905251#Furious#
+905252#Elusive#
+905253#Swift#
+905254#Solid#
+905255#Furious#
+905256#Elusive#
+905257#Swift#
+905258#Solid#
+905259#Furious#
+905260#Elusive#
+905261#Swift#
+905262#Solid#
+905263#Furious#
+905264#Elusive#
+905265#Swift#
+905266#Solid#
+905267#Swift#
+905268#Solid#
+905269#Furious#
+905270#Elusive#
+905271#Swift#
+905272#Furious#
+905273#Elusive#
+905274#Swift#
+905275#Solid#
+905276#Furious#
+905277#Elusive#
+905278#Swift#
+905279#Solid#
+905280#Furious#
+905281#Elusive#
+905282#Solid#
+905283#Furious#
+905284#Elusive#
+905285#Swift#
+905286#Solid#
+905287#Furious#
+905288#Elusive#
+905289#Swift#
+905290#Solid#
+905291#Furious#
+905292#Elusive#
+905293#Swift#
+905294#Solid#
+905295#Furious#
+905296#Elusive#
+905297#Swift#
+905298#Solid#
+905299#Furious#
+905300#Elusive#
+905301#Swift#
+905302#Solid#
+905303#Furious#
+905304#Elusive#
+905305#Swift#
+905306#Solid#
+905307#Furious#
+905308#Elusive#
+905309#Swift#
+905310#Solid#
+905311#Elusive#
+905312#Swift#
+905313#Solid#
+905314#Elusive#
+905315#Swift#
+905316#Solid#
+905317#Furious#
+905318#Elusive#
+905319#Swift#
+905320#Solid#
+905321#Furious#
+905322#Elusive#
+905323#Swift#
+905324#Solid#
+905325#Furious#
+905326#Elusive#
+905327#Swift#
+905328#Solid#
+905329#Furious#
+905330#Elusive#
+905331#Swift#
+905332#Solid#
+905333#Furious#
+905334#Elusive#
+905335#Swift#
+905336#Solid#
+905337#Swift#
+905338#Solid#
+905339#Furious#
+905340#Elusive#
+905341#Swift#
+905342#Solid#
+905343#Furious#
+905344#Elusive#
+905345#Swift#
+905346#Furious#
+905347#Elusive#
+905348#Swift#
+905349#Solid#
+905350#Furious#
+905351#Elusive#
+905352#Swift#
+905353#Solid#
+905354#Furious#
+905355#Elusive#
+905356#Swift#
+905357#Solid#
+905358#Furious#
+905359#Elusive#
+905360#Swift#
+905361#Solid#
+905362#Furious#
+905363#Elusive#
+905364#Swift#
+905365#Solid#
+905366#Furious#
+905367#Elusive#
+905368#Swift#
+905369#Solid#
+905370#Furious#
+905371#Elusive#
+905372#Swift#
+905373#Furious#
+905374#Elusive#
+905375#Swift#
+905376#Solid#
+905377#Furious#
+905378#Elusive#
+905379#Swift#
+905380#Solid#
+905381#Furious#
+905382#Swift#
+905383#Solid#
+905384#Furious#
+905385#Elusive#
+905386#Swift#
+905387#Solid#
+905388#Furious#
+905389#Elusive#
+905390#Swift#
+905391#Solid#
+905392#Furious#
+905393#Elusive#
+905394#Swift#
+905395#Solid#
+905396#Furious#
+905397#Elusive#
+905398#Swift#
+905399#Solid#
+905400#Furious#
+905401#Swift#
+905402#Solid#
+905403#Furious#
+905404#Elusive#
+905405#Swift#
+905406#Furious#
+905407#Elusive#
+905408#Swift#
+905409#Solid#
+905410#Furious#
+905411#Elusive#
+905412#Swift#
+905413#Furious#
+905414#Elusive#
+905415#Swift#
+905416#Furious#
+905417#Elusive#
+905418#Swift#
+905419#Solid#
+905420#Furious#
+905421#Elusive#
+905422#Furious#
+905423#Swift#
+905424#Solid#
+905425#Furious#
+905426#Elusive#
+905427#Solid#
+905428#Furious#
+905429#Elusive#
+905430#Swift#
+905431#Solid#
+903001#High Invenom#
+903002#Body Armor#
+903003#of Wild Dogs#
+903004#of Iron Walls#
+903005#of High Walkers#
+903006#of Psychic#
+903076#of Royal Guard#
+903077#of Mechanic#
+903101#of Rune Knight#
+903104#of Sorcerer#
+903105#of Warlock#
+903106#Fire Magical#
+903108#of Shadow Chaser#
+903109#of Guillotine Cross#
+903110#of Kagerou#
+903111#of Oboro#
+903112#of Soul Reaper#
+903113#of Talent#
+903114#Immortal Magical#
+903115#of Arcbishop#
+903116#of Sura#
+903117#of Ranger#
+903118#of Star Master#
+903119#of Rebellion#
+903120#Shoal's#
+903121#Purified Water's#
+903122#Saint#
+903123#Formless'#
+903124#Water Magical#
+903125#of Summoner#
+903213#Devil Catch#
+903214#Power Quarter#
+903215#Geothermal#
+903216#High Blast#
+903218#High Immortal#
+903219#Dark Magical#
+903220#Wolf Scratch#
+903221#Intangible Exorcist#
+903222#High Wind#
+903223#Wolf Tackle#
+903240#Fatal Heavy#
+903241#Fatal Boned#
+903242#Shrewd#
+903243#Strong Patient#
+903249#Formless Destroyer's#
+903250#Demon Slayer's#
+903251#of High Immortal#
+903252#of High Holy Power#
+903253#Venomous#
+903254#of High Mars#
+903255#Gale#
+903256#Hellfire#
+903257#Torrent#

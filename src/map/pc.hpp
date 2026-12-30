@@ -40,7 +40,7 @@ enum sc_type : int16;
 
 class MapGuild;
 
-#define MAX_PC_BONUS 50 /// Max bonus, usually used by item bonus
+#define MAX_PC_BONUS 150 /// Max bonus, usually used by item bonus. A full card album boosts over 70 skills (#331)
 #define MAX_PC_FEELHATE 3 /// Max feel hate info
 #define MAX_SPIRITBALL 15 /// Max spirit balls
 #define MAX_DEVOTION 5 /// Max Devotion slots

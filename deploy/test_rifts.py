@@ -51,6 +51,16 @@ class QuickenTests(unittest.TestCase):
         self.assertGreater(len(waits), 1000)
         self.assertLessEqual(max(waits), 40 * rifts.MINUTE)
 
+    def test_kinds_should_have_the_databases_name_when_given_the_written_spawns(self):
+        """A monster is named by its spawn line in the game, and by the database on the site and its card."""
+        kind = re.compile(r'(Swift|Solid|Furious|Elusive) ')
+        spawns = {(int(mob), k[1]) for name, mob in re.findall(
+            r'^\w+,[^\t]*\t(?:boss_)?monster\t([^\t]*)\t(\d+),', rifts.OUT.read_text(encoding='utf-8'), re.M)
+            if (k := kind.match(name))}
+        mobs = rifts.bestiary.monsters()
+        self.assertGreater(len(spawns), 100)
+        self.assertEqual([(mob, k) for mob, k in sorted(spawns) if not mobs[mob]['Name'].startswith(k)], [])
+
     def test_rift_maps_should_all_be_copied_when_given_the_pools(self):
         copied = {name for name, *_ in maps.CLONES}
         self.assertEqual([maps.rift_name(pool, i) for pool, sources in maps.RIFTS.items() for i in range(len(sources))

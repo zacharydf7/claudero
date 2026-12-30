@@ -140,6 +140,13 @@ class FoilTests(unittest.TestCase):
         self.assertEqual(re.search(r'setarray \$@CBFoilOffset, ([\d, ]+);', bounties)[1],
                          ', '.join(str(offset) for _, offset in foils.FOIL.offset))
 
+    def test_originals_should_come_before_their_copies_when_the_server_reads_the_item_file(self):
+        text = foils.ITEM_DB.read_text(encoding='utf-8')
+        here = {m[1]: m.start() for m in re.finditer(r'\n    AegisName: (\S+)', text)}
+        copies = [(m[1], m.start()) for m in re.finditer(r'\n    Original: (\S+)', text)]
+        self.assertGreater(len(copies), 3000)
+        self.assertEqual([name for name, at in copies if here.get(name, 0) > at], [])
+
     def test_copy_descriptions_should_show_the_scripts_chances_and_raised_amounts_when_given_every_copy(self):
         items, aegis = foils.hunt_build.item_table()
         info = foils.ITEM_INFO.read_bytes().decode('cp949')
@@ -149,7 +156,8 @@ class FoilTests(unittest.TestCase):
         number = r'(?<![\w.])[+-]?(\d+(?:\.\d+)?)%?(?!\w|\.\d)'
         # This server's own cards: the translation's text leaves numbers out of some official ones and gives others'
         # once for several bonuses.
-        for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards if card > 4999]:
+        for kind, card in [(kind, card) for kind, cards in foils.copies(items, aegis) for card in cards
+                           if 63000 < card < 65000]:
             script, changes = foils.scale_script(items[card].get('Script', ''), kind)
             self.assertTrue(changes, '%s is no better than its original' % items[card]['Name'])
             entry = re.search(r'\n\t\[%d\] = \{(.*?)\n\t\}' % kind.id(card), info, re.S)[1]

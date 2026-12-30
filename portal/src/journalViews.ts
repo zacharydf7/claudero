@@ -1,8 +1,8 @@
 import { html, raw } from "hono/html";
 import { actName } from "./acts.ts";
 import {
-  type AlbumCopy, cardBonusTexts, christmasBonuses, copyName, mvpCard, rankFrom, setCards, setStage, topRank, tradeCards,
-  tradeOffer, type AlbumData,
+  type AlbumCopy, bossKind, cardBonusTexts, christmasBonuses, copyName, isRiftSet, mvpCard, rankFrom, setCards, setCount,
+  setGives, setStage, topRank, tradeCards, tradeOffer, type AlbumData,
 } from "./album.ts";
 import type { Database } from "./database.ts";
 import { itemLink, monsterLink, riftPill } from "./databaseViews.ts";
@@ -13,6 +13,7 @@ import {
 import type { BestiaryEvent, Streak, WebRequest } from "./store.ts";
 import { CALENDAR } from "./events.ts";
 import { riftClosed, riftState } from "./rifts.ts";
+import { collectionsHref } from "./riftsViews.ts";
 import { count, requestLog, switchInput, switchRules, time } from "./views.ts";
 
 /** The Journal's styles, which other pages share. */
@@ -28,6 +29,7 @@ export const JOURNAL_STYLE = `
   .areas .row { justify-content: space-between; }
   .fold > summary { cursor: pointer; }
   .fold > summary h2 { display: inline; }
+  .fold[id] { scroll-margin-top: calc(var(--bar-h) + .5rem); }
   .fold[open] > summary { margin-bottom: .5rem; }
   .codex-search { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
   .codex-search input[type="search"] { flex: 1 1 200px; }
@@ -72,6 +74,8 @@ export const JOURNAL_STYLE = `
   .pills label { margin: 0; padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 999px;
     font-size: .85rem; font-weight: 400; color: var(--muted); cursor: pointer; }
   .album-views { margin: 0 0 1rem; }
+  .binder-sets { margin-bottom: .75rem; }
+  .binder-sets .pills { margin-top: .5rem; }
   .binder-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
   .binder-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1rem; align-items: start; }
   .spread-head { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center;
@@ -908,14 +912,18 @@ function albumSummary(album: AlbumView, database: Database) {
       ${missing.map(name).join(", ")}.</li>`),
   ].filter((step) => step);
   const total = Object.keys(data.cards).length;
-  const full = actSets.filter(({ s }) => stages[s] >= 4).length;
+  const full = (rifts: boolean) => {
+    const sets = actSets.filter(({ set }) => isRiftSet(data, set) === rifts);
+    return `${sets.filter(({ s }) => stages[s] >= 4).length} of ${sets.length}`;
+  };
   return html`<section class="card" id="album">
     <h2>Card album</h2>
     ${album.error ? html`<p class="error">${album.error}</p>` : ""}
     <div class="summary">
       <div><strong>${count(held.size)} of ${count(total)}</strong> cards in your album
         ${meter(held.size, total, `${held.size} of ${total} cards`)}</div>
-      <div><strong>${full} of ${actSets.length}</strong> area sets full</div>
+      <div><strong>${full(false)}</strong> area sets full</div>
+      <div><strong>${full(true)}</strong> Rift Collections full</div>
       <div><strong>${acts.length} of ${data.acts.length}</strong> acts with every set full</div>
       <div><strong>${count(rank3)}</strong> card${rank3 === 1 ? "" : "s"} at rank 3</div>
       <div><strong>${count(rank4)}</strong> card${rank4 === 1 ? "" : "s"} at rank 4</div>
@@ -988,33 +996,32 @@ function albumStorage(album: AlbumView, database: Database) {
   </section>`;
 }
 
-/** A set's card: its stage, its bonuses, and each of its cards, held at a rank or missing, with any in storage. */
+/** A set's card: its stage, its bonuses, and each of its cards, held at a rank or missing, with any in storage. There
+ * are so many Rift Collections that theirs are folded away. */
 function albumSetCard(album: AlbumView, set: AlbumData["sets"][number], database: Database) {
   const { data, held, stored } = album;
   const stage = setStage(set, held);
   const have = set.regular.filter((card) => held.has(card)).length;
-  const bosses = set.bosses.filter((card) => held.has(card)).length;
   const christmas = set.act === 0 ? christmasBonuses(stage, album.december) : [];
+  const cards = html`<ul class="album-cards">${setCards(set).map((card) => {
+    const item = database.item.get(card);
+    const n = stored.get(card) ?? 0;
+    const boss = set.bosses.includes(card) ? `${bossKind(data, set)}, ` : "";
+    const status = held.has(card) ? `${boss}rank ${rankFrom(data, album.taken(card))}` : `${boss}missing`;
+    return html`<li${held.has(card) ? "" : raw(' class="missing"')}><span>${item ? itemLink(item) : `Card ${card}`
+      }</span><span class="muted">${status}${n ? `, ${n} stored` : ""}</span></li>`;
+  })}</ul>`;
   return html`<section class="card">
     <div class="row" style="justify-content: space-between"><h3 style="margin: 0">${set.name}</h3>
       ${stage === 5 ? html`<span class="badge exalted">Complete</span>`
         : stage === 4 ? html`<span class="badge">Full</span>` : ""}</div>
-    <div class="muted">${have} of ${set.regular.length} cards${set.bosses.length ? `, ${bosses} of ${set.bosses.length}
-      boss card${set.bosses.length === 1 ? "" : "s"}` : ""}</div>
+    <div class="muted">${setCount(data, set, held)}</div>
     ${meter(have, set.regular.length, `${have} of ${set.regular.length} cards`)}
     ${set.act === 0 ? html`<p class="muted" style="margin: .25rem 0">${christmas.length
       ? `${album.december ? "Now, doubled for December" : "Now"}: ${christmas.join(", ")}.`
       : "No bonus yet: it starts at a quarter of its cards."}</p>`
-      : html`<p class="muted" style="margin: .25rem 0">Full: ${set.full}${set.complete
-        ? `; with its boss cards: ${set.complete}` : ""}. Title: ${set.title}.</p>`}
-    <ul class="album-cards">${setCards(set).map((card) => {
-      const item = database.item.get(card);
-      const n = stored.get(card) ?? 0;
-      const boss = set.bosses.includes(card) ? "boss, " : "";
-      const status = held.has(card) ? `${boss}rank ${rankFrom(data, album.taken(card))}` : `${boss}missing`;
-      return html`<li${held.has(card) ? "" : raw(' class="missing"')}><span>${item ? itemLink(item) : `Card ${card}`
-        }</span><span class="muted">${status}${n ? `, ${n} stored` : ""}</span></li>`;
-    })}</ul>
+      : html`<p class="muted" style="margin: .25rem 0">${setGives(data, set)}</p>`}
+    ${isRiftSet(data, set) ? html`<details><summary>Its cards</summary>${cards}</details>` : cards}
     ${albumTrade(album, set, database)}
   </section>`;
 }
@@ -1048,7 +1055,7 @@ function albumTrade(album: AlbumView, set: AlbumData["sets"][number], database: 
 const PAGE_SLEEVES = 9;
 const SPREAD_SLEEVES = 2 * PAGE_SLEEVES;
 
-/** One spread of the binder: a set's cards, or a run of the cards in no set, by name. */
+/** One spread of the binder: a set's cards, or as many as fit, or a run of the cards in no set, by name. */
 interface Spread {
   title: string;
   /** The tab it's under: an act or a heading after the acts, 0 for Christmas or OTHER_CARDS for the cards in no set. */
@@ -1064,12 +1071,12 @@ function binderSpreads(data: AlbumData, database: Database): Spread[] {
   const inSets = new Set(data.sets.flatMap(setCards));
   const others = Object.keys(data.cards).map(Number).filter((card) => !inSets.has(card))
     .sort((a, b) => name(a).localeCompare(name(b)));
-  const runs = Math.ceil(others.length / SPREAD_SLEEVES);
-  return [...sets.map((set) => ({ title: set.name, tab: set.act, cards: setCards(set), set })),
-    ...Array.from({ length: runs }, (_, i) => {
-      const cards = others.slice(i * SPREAD_SLEEVES, (i + 1) * SPREAD_SLEEVES);
-      return { title: `Other cards: ${name(cards[0])} to ${name(cards[cards.length - 1])}`, tab: OTHER_CARDS, cards };
-    })];
+  const runs = (cards: number[]) => Array.from({ length: Math.ceil(cards.length / SPREAD_SLEEVES) }, (_, i) =>
+    cards.slice(i * SPREAD_SLEEVES, (i + 1) * SPREAD_SLEEVES));
+  return [...sets.flatMap((set) => runs(setCards(set)).map((cards, i, { length }) => (
+    { title: length > 1 ? `${set.name} (${i + 1} of ${length})` : set.name, tab: set.act, cards, set }))),
+    ...runs(others).map((cards) => (
+      { title: `Other cards: ${name(cards[0])} to ${name(cards[cards.length - 1])}`, tab: OTHER_CARDS, cards }))];
 }
 
 /** The binder tab of the cards in no set. */
@@ -1086,8 +1093,8 @@ const BINDER_FILTERS: [string, string][] = [["all", "All"], ["held", "Collected"
   ["foil", "Foil"], ["elite", "Elite"]];
 
 /** A card's sleeve: its art and name, and its rank as pips, or a silhouette of its art when the album lacks it. A
- * link to the card's panel, which the page's script loads in place. */
-function binderSleeve(album: AlbumView, database: Database, card: number, boss: boolean, picked: boolean) {
+ * link to the card's panel, which the page's script loads in place. `boss` is the set's bossKind for a boss card. */
+function binderSleeve(album: AlbumView, database: Database, card: number, boss: string, picked: boolean) {
   const item = database.item.get(card);
   const name = item?.name ?? `Card ${card}`;
   const rank = album.held.has(card) ? rankFrom(album.data, album.taken(card)) : 0;
@@ -1098,33 +1105,36 @@ function binderSleeve(album: AlbumView, database: Database, card: number, boss: 
     item?.art ? html`<img src="/img/card/${item.art}.webp" alt="" width="150" height="200" loading="lazy">` : ""}<span
     class="sleeve-name">${name}</span>${rank ? html`<span class="pips" role="img" aria-label="rank ${rank}">${
     "●".repeat(rank)}${"○".repeat(ranks - rank)}</span>` : html`<span class="visually-hidden">, missing</span>`}${
-    boss ? html`<span class="visually-hidden">, boss card</span>` : ""}${
+    boss ? html`<span class="visually-hidden">, ${boss} card</span>` : ""}${
     rank >= 4 ? html`<span class="ribbon">${rank === 5 ? "Elite" : "Foil"}</span>` : ""}</a></li>`;
 }
 
 /** A spread: its heading with the arrows to the spread before and after it, and its two pages of sleeves. */
-function binderSpread(album: AlbumView, database: Database, spreads: Spread[], i: number, picked: number | null) {
+function binderSpread(album: AlbumView, database: Database, spreads: Spread[], i: number, view: JournalView) {
   const { title, tab, cards, set } = spreads[i];
-  const { held } = album;
+  const { data, held } = album;
   const turn = (to: number, label: string, arrow: string) => html`<label for="spread-${
     (to + spreads.length) % spreads.length}" class="page-turn ${arrow === "‹" ? "prev" : "next"}"
     title="${label}"><span aria-hidden="true">${arrow}</span><span class="visually-hidden">${label}</span></label>`;
-  const have = cards.filter((card) => held.has(card)).length;
+  const all = set ? setCards(set) : cards;
+  const have = all.filter((card) => held.has(card)).length;
   const page = (from: number) => {
     const on = cards.slice(from, from + PAGE_SLEEVES);
     return html`<ol class="page">${on.map((card) => binderSleeve(album, database, card,
-      !!set?.bosses.includes(card), card === picked))}${Array.from({ length: PAGE_SLEEVES - on.length },
-      () => html`<li class="empty-sleeve" aria-hidden="true"></li>`)}</ol>`;
+      set?.bosses.includes(card) ? bossKind(data, set) : "", card === view.card))}${
+      Array.from({ length: PAGE_SLEEVES - on.length },
+        () => html`<li class="empty-sleeve" aria-hidden="true"></li>`)}</ol>`;
   };
   const where = tab === OTHER_CARDS ? "Cards in no set"
-    : albumHeadings(album.data).find(([key]) => key === tab)?.[1] ?? "Christmas";
+    : albumHeadings(data).find(([key]) => key === tab)?.[1] ?? "Christmas";
   return html`<div class="pane spread" id="spread-${i}-pane">
     <div class="spread-head">${turn(i - 1, "Previous spread", "‹")}<div><h3>${title}</h3><span class="muted">${where}
-      · spread ${i + 1} of ${spreads.length} · ${have} of ${cards.length} cards</span>${meter(have, cards.length,
-      `${have} of ${cards.length} cards`)}</div>${turn(i + 1, "Next spread", "›")}</div>
+      · spread ${i + 1} of ${spreads.length} · ${have} of ${all.length} cards</span>${meter(have, all.length,
+      `${have} of ${all.length} cards`)}</div>${turn(i + 1, "Next spread", "›")}</div>
     <div class="pages">${page(0)}${page(PAGE_SLEEVES)}</div>
-    ${set ? html`<p class="muted">${set.act ? `Full: ${set.full}${set.complete ? `; with its boss cards: ${
-      set.complete}` : ""}. Title: ${set.title}.` : `Title: ${set.title}.`}</p>` : ""}
+    ${set ? html`<p class="muted">${set.act ? setGives(data, set) : `Title: ${set.title}.`}${
+      isRiftSet(data, set) && view.open.includes("rifts")
+        ? html` <a href="${collectionsHref(set)}">Where its cards drop</a>` : ""}</p>` : ""}
   </div>`;
 }
 
@@ -1151,7 +1161,7 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
   const spareTop = 3;
   const copy = [...album.copies].find(([, c]) => c.card === card && c.rank === rank + 1)?.[0];
   const copyKind = copyName(rank + 1);
-  const kind = set?.bosses.includes(card) ? "boss card" : mvpCard(data, card) ? "MVP card" : "";
+  const kind = set?.bosses.includes(card) ? `${bossKind(data, set)} card` : mvpCard(data, card) ? "MVP card" : "";
   const heading = set && (albumHeadings(data).find(([key]) => key === set.act)?.[1] ?? "Christmas");
   const where = [set ? `${set.name} set, ${heading}` : "In no set", kind,
     has ? `rank ${rank} of ${top}` : "missing"].filter((part) => part).join(" · ");
@@ -1193,9 +1203,9 @@ export function binderPanel(album: AlbumView, database: Database, card: number |
   </div>`;
 }
 
-/** The binder (#137): one spread per set, then the cards in no set, with act tabs and filters as radios that work
- * without the page's script, and the selected card's panel beside it. It opens on the selected card's spread, else
- * the first of the act picked, else the first. */
+/** The binder (#137): each set's spreads, then the cards in no set, with act tabs, the Rift Collections' names and
+ * filters as radios that work without the page's script, and the selected card's panel beside it. It opens on the
+ * selected card's spread, else the first of the act picked, else the first. */
 function albumBinder(album: AlbumView, database: Database, view: JournalView) {
   const spreads = binderSpreads(album.data, database);
   const opened = Math.max(0, view.card !== null ? spreads.findIndex((s) => s.cards.includes(view.card!))
@@ -1217,8 +1227,11 @@ function albumBinder(album: AlbumView, database: Database, view: JournalView) {
         <div class="pills">${BINDER_FILTERS.map(([key, label]) => html`<label for="binder-${key}">${label}</label>`)}
         </div>
       </div>
+      <details class="binder-sets"><summary>Open a Rift Collection</summary><div class="pills">${album.data.sets
+        .filter((set) => isRiftSet(album.data, set)).map((set) => html`<label for="spread-${
+          spreads.findIndex((s) => s.set === set)}">${set.name}</label>`)}</div></details>
       <div class="binder-body">
-        <div>${spreads.map((_, i) => binderSpread(album, database, spreads, i, view.card))}</div>
+        <div>${spreads.map((_, i) => binderSpread(album, database, spreads, i, view))}</div>
         <aside id="binder-panel" aria-live="polite">${binderPanel(album, database, view.card)}</aside>
       </div>
     </div>
@@ -1301,6 +1314,8 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
           ${info ? html`<span class="muted">${full} of ${sets.length} sets full; all of them give ${
             info.bonuses.join(", ")} and the title ${info.title}</span>`
           : act ? html`<span class="muted">${full} of ${sets.length} sets full; they belong to no act</span>` : ""}
+          ${isRiftSet(data, sets[0].set) && view.open.includes("rifts")
+            ? html`<a href="${collectionsHref()}">Where their cards drop</a>` : ""}
         </div>
         <div class="stars-grid">${sets.map(({ set }) => albumSetCard(album, set, database))}</div>
       </section>`;

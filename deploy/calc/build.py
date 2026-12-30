@@ -495,6 +495,7 @@ def marks():
     sets = re.findall(r'callfunc "F_AlbSet", \d+, "[^"]+", "[^"]+", (\d+), \d+, \d+, ([\d,\s]+);', text)
     pairs = [int(n) for n in re.search(r'setarray \.@mob, ([\d,\s]+);', text)[1].split(',')]
     monsters = dict(zip(pairs[::2], pairs[1::2]))
+    regulars = [[int(card) for card in cards.split(',')[:int(count)]] for count, cards in sets]
     return {
         'bestiary': {name: server_array('npc/custom/bestiary.txt', variable) for name, variable in (
             ('marks', 'BestMarks'), ('foundAt', 'BestFoundAt'), ('foundMarks', 'BestFoundMarks'),
@@ -507,7 +508,8 @@ def marks():
         'bounties': {name: server_array('npc/custom/card_bounties.txt', variable) for name, variable in (
             ('levels', 'CBMarkLevels'), ('marks', 'CBMarks'), ('killBounties', 'CBElite'),
             ('near', 'CBNear'))},
-        'sets': [[[int(card), monsters[int(card)]] for card in cards.split(',')[:int(count)]] for count, cards in sets],
+        # The bounties leave the Rift Collections out, so their cards have no monster here.
+        'sets': [[[card, monsters[card]] for card in regular] for regular in regulars if regular[0] in monsters],
     }
 
 

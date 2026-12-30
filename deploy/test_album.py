@@ -137,10 +137,33 @@ class BookTests(unittest.TestCase):
         cards = {item['AegisName']: item['Id'] for db in ('db/re/item_db_etc.yml', 'db/import/item_db.yml')
                  for item in bonuses.load(db) if item.get('Type') == 'Card' and 'AegisName' in item}
         area_sets = sets.area_cards(sets.spawns_by_map(mobs), mobs, cards)
-        self.assertIn(books.item_db_block(books.items([area[1] for area in sets.AREAS])),
-                      books.ITEM_DB.read_text(encoding='utf-8'), stale)
+        self.assertIn(books.item_db_block(books.items()), books.ITEM_DB.read_text(encoding='utf-8'), stale)
         self.assertEqual(books.OUT.read_text(encoding='utf-8'), books.script(books.worn_cards(area_sets, mobs, cards)),
                          stale)
+
+    def test_card_bonuses_should_leave_room_for_gear_when_the_album_is_full(self):
+        # The server keeps this many entries of one bonus2 per character, and drops the rest without telling the player.
+        header = (books.ROOT / 'src/map/pc.hpp').read_text(encoding='utf-8')
+        most = int(re.search(r'#define MAX_PC_BONUS (\d+)', header)[1])
+        script = (books.ROOT / 'npc/custom/album_bonuses.txt').read_text(encoding='utf-8')
+        kinds = re.findall(r'S_Kind, 2, (b\w+), ', script)
+        self.assertGreaterEqual(most, 50 + max(kinds.count(kind) for kind in kinds))
+
+    def test_perfect_dodge_and_speed_should_be_capped_when_a_full_album_passes_what_the_server_takes(self):
+        script = (books.ROOT / 'npc/custom/album_bonuses.txt').read_text(encoding='utf-8')
+        groups = re.findall(r'S_Kind, 1, (bFlee2|bSpeedAddRate), 0, 1, 0, (\d),', script)
+        self.assertEqual(groups, [('bFlee2', '3'), ('bSpeedAddRate', '4')])
+        recount = (books.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+        [caps] = re.findall(r'setarray \.@room\[1\], ([^;]*);', recount)
+        self.assertEqual(caps.split(', '), ['$@AlbBonCap'] * 4)
+
+    def test_spares_should_never_meet_the_loop_guard_when_the_bag_is_full_of_new_cards(self):
+        """Each card of the later ID ranges takes up to 47 loop jumps to look up, and a script may take 2,048."""
+        album = (books.ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')
+        for name, lifted in (('S_Rank', True), ('S_Salvage', True), ('S_Exchange', False)):
+            body = re.search(rf'^{name}:\n(.*?)(?=^S_\w+:$)', album, re.S | re.M)[1]
+            self.assertLess(body.index('freeloop(1);'), body.index('callsub S_Spares;'), name)
+            self.assertEqual('freeloop(0);' not in body, lifted, name)
 
     def test_album_sets_should_give_each_map_its_own_area_set_when_called(self):
         # A Gold Map Star chest gives the Regional Album of the set its map's $@AlbMap_ variable names (stars.txt).
@@ -152,7 +175,7 @@ class BookTests(unittest.TestCase):
             mapped = re.search(r'setd "\$@AlbMap_(\w+)", \$@AlbSets - 1;', line)
             if mapped:
                 found[mapped[1]] = area
-        self.assertEqual(found, {m: name for _, name, _, maps, _ in sets.AREAS for m in maps},
+        self.assertEqual(found, {m: name for _, name, _, maps, _ in sets.AREAS for m in maps or []},
                          'album_sets.txt is stale: run python deploy/album/build.py')
         self.assertIn('getd("$@AlbMap_" + $@StarMaps$[.@i])',
                       (books.ROOT / 'npc/custom/stars.txt').read_text(encoding='utf-8'))
@@ -175,7 +198,11 @@ class BookTests(unittest.TestCase):
         mobs = re.search(r'setarray \.@mob,([^;]+);', script)[1].replace(',', ' ').split()
         mob_of = dict(zip(mobs[::2], mobs[1::2]))
         short = {}
-        for name, count, cards in re.findall(r'"F_AlbSet", \d+, "([^"]+)", "[^"]+", (\d+), \d+, \d+,([^;]+);', script):
+        rifts = len(sets.ACTS) + 1 + sets.GROUPS.index('Rift Collections')    # these are never picked
+        for heading, name, count, cards in re.findall(
+                r'"F_AlbSet", (\d+), "([^"]+)", "[^"]+", (\d+), \d+, \d+,([^;]+);', script):
+            if int(heading) == rifts:
+                continue
             regular = cards.replace(',', ' ').split()[:int(count)]
             common = [card for card in regular if mob_of[card] not in rare]
             if len(common) < 4:

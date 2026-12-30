@@ -40823,6 +40823,18 @@ Body:
         Item: Novice_Poring_Card
         Rate: 1
         StealProtected: true
+  - Id: 2603  # Swift Zombie Slaughter
+    Drops:
+      - Index: 7
+        Item: Swift_Zombie_Slaughter_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2604  # Solid Zombie Prisoner
+    Drops:
+      - Index: 7
+        Item: Solid_Zombie_Prisoner_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2605  # Zombie Master Ringleader
     Drops:
       - Index: 7
@@ -40832,7 +40844,25 @@ Body:
   - Id: 2606  # Furious Zombie
     Drops:
       - Index: 6
-        Item: Zombie_Card
+        Item: Furious_Zombie_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2607  # Elusive Zakudam
+    Drops:
+      - Index: 7
+        Item: Elusive_Zakudam_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2608  # Swift Yoyo
+    Drops:
+      - Index: 7
+        Item: Swift_Yoyo_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2609  # Solid Yoyo
+    Drops:
+      - Index: 7
+        Item: Solid_Yoyo_Card
         Rate: 5
         StealProtected: true
   - Id: 2610  # Wormtail Ringleader
@@ -40841,10 +40871,76 @@ Body:
         Item: Worm_Tail_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2611  # Furious Wootan Fighter
+    Drops:
+      - Index: 7
+        Item: Furious_Wootan_Fighter_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2612  # Elusive Wood Goblin
+    Drops:
+      - Index: 7
+        Item: Elusive_Wood_Goblin_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2613  # Swift Wolf
+    Drops:
+      - Index: 7
+        Item: Swift_Wolf_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2614  # Solid Wind Ghost
+    Drops:
+      - Index: 7
+        Item: Solid_Wind_Ghost_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2615  # Willow Ringleader
     Drops:
       - Index: 7
         Item: Wilow_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2616  # Furious Wild Rose
+    Drops:
+      - Index: 7
+        Item: Furious_Wild_Rose_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2617  # Elusive Evil Nymph
+    Drops:
+      - Index: 7
+        Item: Elusive_Wicked_Nymph_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2618  # Solid Whisper
+    Drops:
+      - Index: 5
+        Item: Solid_Whisper_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2620  # Furious Wanderer
+    Drops:
+      - Index: 6
+        Item: Furious_Wander_Man_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2621  # Elusive Violy
+    Drops:
+      - Index: 7
+        Item: Elusive_Violy_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2622  # Swift Violy
+    Drops:
+      - Index: 7
+        Item: Swift_Violy_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2623  # Solid Violy
+    Drops:
+      - Index: 7
+        Item: Solid_Violy_Card
         Rate: 5
         StealProtected: true
   - Id: 2624  # Venomous Ringleader
@@ -40853,16 +40949,45 @@ Body:
         Item: Venomous_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2625  # Furious Venatu
+    Drops:
+      - Index: 7
+        Item: Furious_Venatu_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2626  # Elusive Vavayaga
+    Drops:
+      - Index: 7
+        Item: Elusive_Vavayaga_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2627  # Swift Vanberk
+    Drops:
+      - Index: 7
+        Item: Swift_Vanberk_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2628  # Solid Vadon
+    Drops:
+      - Index: 7
+        Item: Solid_Vadon_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2629  # Ungoliant Ringleader
     Drops:
       - Index: 7
         Item: Ungoliant_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2631  # Elusive Tiyanak
+    Drops:
+      - Item: Elusive_Tiyanak_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2632  # Solid Thief Bug
     Drops:
       - Index: 7
-        Item: Thief_Bug_Card
+        Item: Solid_Thief_Bug_Card
         Rate: 5
         StealProtected: true
   - Id: 2633  # Thief Bug Ringleader
@@ -40874,7 +40999,25 @@ Body:
   - Id: 2634  # Furious Thief Bug
     Drops:
       - Index: 7
-        Item: Thief_Bug_Card
+        Item: Furious_Thief_Bug_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2635  # Elusive Thara Frog
+    Drops:
+      - Index: 7
+        Item: Elusive_Thara_Frog_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2636  # Swift Teddy Bear
+    Drops:
+      - Index: 7
+        Item: Swift_Teddy_Bear_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2637  # Solid Tatacho
+    Drops:
+      - Index: 7
+        Item: Solid_Tatacho_Card
         Rate: 5
         StealProtected: true
   - Id: 2638  # Tarou Ringleader
@@ -40883,10 +41026,46 @@ Body:
         Item: Tarou_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2639  # Furious Tamruan
+    Drops:
+      - Index: 6
+        Item: Furious_Tamruan_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2640  # Elusive Sting
+    Drops:
+      - Index: 7
+        Item: Elusive_Sting_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2641  # Swift Stem Worm
+    Drops:
+      - Index: 7
+        Item: Swift_Stem_Worm_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2642  # Solid Steel Chonchon
+    Drops:
+      - Index: 7
+        Item: Solid_Steel_Chonchon_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2643  # Stapo Ringleader
     Drops:
       - Index: 7
         Item: Stapo_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2644  # Furious Stalactic Golem
+    Drops:
+      - Index: 7
+        Item: Furious_Stalactic_Golem_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2645  # Elusive Stainer
+    Drops:
+      - Index: 7
+        Item: Elusive_Stainer_Card
         Rate: 5
         StealProtected: true
   - Id: 2646  # Swift Spore
@@ -40895,10 +41074,40 @@ Body:
         Item: Spore_Card
         Rate: 5
         StealProtected: true
+  - Id: 2647  # Solid Solider
+    Drops:
+      - Index: 7
+        Item: Solid_Solider_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2648  # Soldier Skeleton Ringlea
     Drops:
       - Index: 7
         Item: Soldier_Skeleton_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2649  # Furious Soldier Skeleton
+    Drops:
+      - Index: 7
+        Item: Furious_Soldier_Skeleton_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2650  # Elusive Lady Solace
+    Drops:
+      - Index: 7
+        Item: Elusive_Solace_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2651  # Swift Sohee
+    Drops:
+      - Index: 7
+        Item: Swift_Sohee_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2652  # Solid Snowier
+    Drops:
+      - Index: 7
+        Item: Solid_Snowier_Card
         Rate: 5
         StealProtected: true
   - Id: 2653  # Boa Ringleader
@@ -40907,10 +41116,88 @@ Body:
         Item: Snake_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2654  # Furious Smokie
+    Drops:
+      - Index: 7
+        Item: Furious_Smokie_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2655  # Elusive Sleeper
+    Drops:
+      - Index: 7
+        Item: Elusive_Sleeper_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2656  # Swift Sleeper
+    Drops:
+      - Index: 7
+        Item: Swift_Sleeper_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2657  # Solid Skogul
+    Drops:
+      - Index: 7
+        Item: Solid_Skogul_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2658  # Skeleton General Ringleader
+    Drops:
+      - Index: 7
+        Item: Skeleton_General_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2659  # Furious Skeleton General
+    Drops:
+      - Index: 7
+        Item: Furious_Skeleton_General_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2660  # Elusive Skeleton Worker
+    Drops:
+      - Index: 7
+        Item: Elusive_Skel_Worker_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2661  # Swift Siroma
+    Drops:
+      - Index: 6
+        Item: Swift_Siroma_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2662  # Solid Side Winder
+    Drops:
+      - Index: 7
+        Item: Solid_Side_Winder_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2663  # Side Winder Ringleader
     Drops:
       - Index: 7
         Item: Side_Winder_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2664  # Furious Shinobi
+    Drops:
+      - Index: 7
+        Item: Furious_Shinobi_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2665  # Elusive Mistress of Shel
+    Drops:
+      - Index: 6
+        Item: Elusive_Shelter_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2666  # Swift Shellfish
+    Drops:
+      - Index: 7
+        Item: Swift_Shellfish_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2667  # Solid Cecil Damon
+    Drops:
+      - Index: 7
+        Item: Solid_Shecil_Card
         Rate: 5
         StealProtected: true
   - Id: 2668  # Sea Otter Ringleader
@@ -40919,10 +41206,57 @@ Body:
         Item: See_Otter_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2669  # Furious Lamp Rey
+    Drops:
+      - Index: 7
+        Item: Furious_Sedora_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2670  # Elusive Scorpion
+    Drops:
+      - Index: 7
+        Item: Elusive_Scorpion_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2671  # Swift Savage Babe
+    Drops:
+      - Index: 7
+        Item: Swift_Savage_Babe_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2672  # Solid Savage
+    Drops:
+      - Index: 7
+        Item: Solid_Savage_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2673  # Savage Ringleader
     Drops:
       - Index: 7
         Item: Savage_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2674  # Furious Sandman
+    Drops:
+      - Index: 7
+        Item: Furious_Sand_Man_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2675  # Elusive Salamander
+    Drops:
+      - Index: 7
+        Item: Elusive_Salamander_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2676  # Swift Sailor Skeleton
+    Drops:
+      - Item: Swift_Sailor_Skeleton_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2677  # Solid Roween
+    Drops:
+      - Index: 6
+        Item: Solid_Roween_Card
         Rate: 5
         StealProtected: true
   - Id: 2678  # Roda Frog Ringleader
@@ -40931,10 +41265,58 @@ Body:
         Item: Roda_Frog_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2679  # Furious Roda Frog
+    Drops:
+      - Index: 5
+        Item: Furious_Roda_Frog_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2680  # Elusive Rocker
+    Drops:
+      - Index: 7
+        Item: Elusive_Rocker_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2681  # Swift Rideword
+    Drops:
+      - Index: 7
+        Item: Swift_Rideword_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2682  # Solid Rideword
+    Drops:
+      - Index: 7
+        Item: Solid_Rideword_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2683  # Dumpling Child Ringleade
     Drops:
       - Index: 6
         Item: Rice_Cake_Boy_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2684  # Furious Baroness of Retr
+    Drops:
+      - Index: 7
+        Item: Furious_Retribution_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2685  # Elusive Baroness of Retr
+    Drops:
+      - Index: 7
+        Item: Elusive_Retribution_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2686  # Swift Baroness of Retrib
+    Drops:
+      - Index: 7
+        Item: Swift_Retribution_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2687  # Solid Requiem
+    Drops:
+      - Index: 7
+        Item: Solid_Requiem_Card
         Rate: 5
         StealProtected: true
   - Id: 2688  # Remover Ringleader
@@ -40943,10 +41325,40 @@ Body:
         Item: Removal_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2690  # Swift Raydric
+    Drops:
+      - Index: 7
+        Item: Swift_Raydric_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2691  # Solid Raydric
+    Drops:
+      - Index: 7
+        Item: Solid_Raydric_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2692  # Laurell Weinder Ringlead
     Drops:
       - Index: 7
         Item: Rawrel_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2693  # Furious Rake Scaraba
+    Drops:
+      - Index: 6
+        Item: Furious_Rake_Scaraba_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2694  # Elusive Raggler
+    Drops:
+      - Index: 7
+        Item: Elusive_Raggler_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2695  # Swift Rafflesia
+    Drops:
+      - Index: 7
+        Item: Swift_Rafflesia_Card
         Rate: 5
         StealProtected: true
   - Id: 2696  # Poring Ringleader
@@ -40958,19 +41370,25 @@ Body:
   - Id: 2697  # Furious Poring
     Drops:
       - Index: 7
-        Item: Poring_Card
+        Item: Furious_Poring_Card
         Rate: 5
         StealProtected: true
   - Id: 2698  # Elusive Poring
     Drops:
       - Index: 7
-        Item: Poring_Card
+        Item: Elusive_Poring_Card
         Rate: 5
         StealProtected: true
   - Id: 2699  # Swift Poring
     Drops:
       - Index: 7
-        Item: Poring_Card
+        Item: Swift_Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2700  # Solid Porcellio
+    Drops:
+      - Index: 6
+        Item: Solid_Porcellio_Card
         Rate: 5
         StealProtected: true
   - Id: 2701  # Poporing Ringleader
@@ -40982,19 +41400,49 @@ Body:
   - Id: 2702  # Furious Poporing
     Drops:
       - Index: 7
-        Item: Poporing_Card
+        Item: Furious_Poporing_Card
         Rate: 5
         StealProtected: true
   - Id: 2703  # Elusive Poporing
     Drops:
       - Index: 7
-        Item: Poporing_Card
+        Item: Elusive_Poporing_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2704  # Swift Poison Toad
+    Drops:
+      - Index: 7
+        Item: Swift_Poison_Toad_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2705  # Solid Poison Spore
+    Drops:
+      - Index: 7
+        Item: Solid_Poison_Spore_Card
         Rate: 5
         StealProtected: true
   - Id: 2706  # Plasma Ringleader
     Drops:
       - Index: 6
         Item: Plasma_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2707  # Furious Plankton
+    Drops:
+      - Index: 7
+        Item: Furious_Plankton_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2708  # Elusive Pitman
+    Drops:
+      - Index: 7
+        Item: Elusive_Pitman_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2710  # Solid Dark Pinguicula
+    Drops:
+      - Index: 7
+        Item: Solid_Pinguicula_D_Card
         Rate: 5
         StealProtected: true
   - Id: 2711  # Pinguicula Ringleader
@@ -41006,7 +41454,25 @@ Body:
   - Id: 2712  # Furious Picky
     Drops:
       - Index: 7
-        Item: Picky__Card
+        Item: Furious_Picky__Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2713  # Elusive Phen
+    Drops:
+      - Index: 6
+        Item: Elusive_Phen_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2714  # Swift Petite
+    Drops:
+      - Index: 7
+        Item: Swift_Petit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2715  # Solid Petite
+    Drops:
+      - Index: 7
+        Item: Solid_Petit_Card
         Rate: 5
         StealProtected: true
   - Id: 2716  # Penomena Ringleader
@@ -41015,10 +41481,58 @@ Body:
         Item: Penomena_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2717  # Furious Penomena
+    Drops:
+      - Index: 7
+        Item: Furious_Penomena_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2718  # Elusive Peco Peco
+    Drops:
+      - Index: 6
+        Item: Elusive_Pecopeco_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2719  # Swift Pasana
+    Drops:
+      - Index: 6
+        Item: Swift_Pasana_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2720  # Solid Parasite
+    Drops:
+      - Index: 7
+        Item: Solid_Parasite_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2721  # Owl Duke Ringleader
     Drops:
       - Index: 7
         Item: Owl_Duke_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2722  # Furious Orc Warrior
+    Drops:
+      - Index: 7
+        Item: Furious_Ork_Warrior_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2723  # Elusive Orc Zombie
+    Drops:
+      - Index: 3
+        Item: Elusive_Orc_Zombie_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2724  # Swift Orc Skeleton
+    Drops:
+      - Index: 6
+        Item: Swift_Orc_Skeleton_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2725  # Solid Orc Lady
+    Drops:
+      - Index: 7
+        Item: Solid_Orc_Lady_Card
         Rate: 5
         StealProtected: true
   - Id: 2726  # Dame of Sentinel Ringlea
@@ -41027,10 +41541,57 @@ Body:
         Item: Observation_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2727  # Furious Noxious
+    Drops:
+      - Index: 7
+        Item: Furious_Noxious_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2728  # Elusive Novus
+    Drops:
+      - Index: 3
+        Item: Elusive_Novus_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2729  # Swift Novus
+    Drops:
+      - Index: 3
+        Item: Swift_Novus_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2730  # Solid Novus
+    Drops:
+      - Index: 3
+        Item: Solid_Novus_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2731  # Novus Ringleader
     Drops:
       - Index: 3
         Item: Novus_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2732  # Furious Nightmare Terror
+    Drops:
+      - Index: 7
+        Item: Furious_Nightmare_Terror_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2733  # Elusive Wraith Dead (Nig
+    Drops:
+      - Item: Elusive_Ng_Wraith_Dead_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2734  # Furious Wanderer (Nightm
+    Name: Swift Wanderer (Nightm    # the official name has the wrong kind (its AegisName starts with C1)
+    Drops:
+      - Item: Swift_Ng_Wander_Man_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2735  # Solid Nephentes
+    Drops:
+      - Index: 7
+        Item: Solid_Nepenthes_Card
         Rate: 5
         StealProtected: true
   - Id: 2736  # Necromancer Ringleader
@@ -41039,10 +41600,55 @@ Body:
         Item: Necromancer_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2737  # Furious Myst Case
+    Drops:
+      - Index: 7
+        Item: Furious_Mystcase_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2738  # Elusive Muscipular
+    Drops:
+      - Index: 7
+        Item: Elusive_Muscipular_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2739  # Swift Mummy
+    Drops:
+      - Index: 7
+        Item: Swift_Mummy_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2740  # Solid Mummy
+    Drops:
+      - Index: 7
+        Item: Solid_Mummy_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2741  # Muka Ringleader
     Drops:
       - Index: 7
         Item: Muka_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2742  # Furious Incarnation of M
+    Drops:
+      - Item: Furious_Morocc_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2743  # Elusive Incarnation of M
+    Drops:
+      - Item: Elusive_Morocc_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2744  # Swift Incarnation of Mor
+    Drops:
+      - Item: Swift_Morocc_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2745  # Solid Holden
+    Drops:
+      - Index: 4
+        Item: Solid_Mole_Card
         Rate: 5
         StealProtected: true
   - Id: 2746  # Miyabi Doll Ringleader
@@ -41051,10 +41657,46 @@ Body:
         Item: Miyabi_Ningyo_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2748  # Elusive Minorous
+    Drops:
+      - Index: 7
+        Item: Elusive_Minorous_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2749  # Swift Minorous
+    Drops:
+      - Index: 7
+        Item: Swift_Minorous_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2750  # Solid Mineral
+    Drops:
+      - Index: 7
+        Item: Solid_Mineral_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2751  # Miming Ringleader
     Drops:
       - Index: 4
         Item: Miming_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2753  # Elusive Mimic
+    Drops:
+      - Index: 6
+        Item: Elusive_Mimic_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2754  # Swift Metaller
+    Drops:
+      - Index: 7
+        Item: Swift_Metaller_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2755  # Solid Metaling
+    Drops:
+      - Index: 7
+        Item: Solid_Metaling_Card
         Rate: 5
         StealProtected: true
   - Id: 2756  # Metaling Ringleader
@@ -41063,16 +41705,86 @@ Body:
         Item: Metaling_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2757  # Furious Merman
+    Drops:
+      - Index: 7
+        Item: Furious_Merman_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2758  # Elusive Menblatt
+    Drops:
+      - Item: Elusive_Menblatt_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2759  # Swift Medusa
+    Drops:
+      - Index: 7
+        Item: Swift_Medusa_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2760  # Solid Martin
+    Drops:
+      - Index: 7
+        Item: Solid_Martin_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2761  # Marionette Ringleader
     Drops:
       - Index: 7
         Item: Marionette_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2762  # Furious Marin
+    Drops:
+      - Index: 7
+        Item: Furious_Marin_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2763  # Elusive Marduk
+    Drops:
+      - Index: 7
+        Item: Elusive_Marduk_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2764  # Swift Mantis
+    Drops:
+      - Index: 7
+        Item: Swift_Mantis_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2765  # Solid Mandragora
+    Drops:
+      - Index: 7
+        Item: Solid_Mandragora_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2766  # Manananggal Ringleader
+    Drops:
+      - Item: Manananggal_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2767  # Furious Majoruros
+    Drops:
+      - Index: 7
+        Item: Furious_Majoruros_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2768  # Elusive Magnolia
+    Drops:
+      - Index: 7
+        Item: Elusive_Magnolia_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2769  # Swift Magmaring
+    Drops:
+      - Index: 2
+        Item: Swift_Magmaring_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2770  # Solid Lunatic
     Drops:
       - Index: 7
-        Item: Lunatic_Card
+        Item: Solid_Lunatic_Card
         Rate: 5
         StealProtected: true
   - Id: 2771  # Lunatic Ringleader
@@ -41081,10 +41793,58 @@ Body:
         Item: Lunatic_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2772  # Furious Lude
+    Drops:
+      - Index: 7
+        Item: Furious_Lude_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2773  # Elusive Luciola Vespa
+    Drops:
+      - Index: 7
+        Item: Elusive_Luciola_Vespa_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2774  # Swift Loli Ruri
+    Drops:
+      - Index: 7
+        Item: Swift_Loli_Ruri_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2775  # Solid Enchanted Peach Tr
+    Drops:
+      - Index: 6
+        Item: Solid_Live_Peach_Tree_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2776  # Baby Poring Ringleader
     Drops:
       - Index: 7
         Item: Novice_Poring_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2777  # Furious Little Fatum
+    Drops:
+      - Index: 3
+        Item: Furious_Little_Fatum_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2778  # Elusive Jing Guai
+    Drops:
+      - Index: 4
+        Item: Elusive_Li_Me_Mang_Ryang_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2779  # Swift Les
+    Drops:
+      - Index: 7
+        Item: Swift_Les_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2780  # Solid Leib Olmai
+    Drops:
+      - Index: 7
+        Item: Solid_Leib_Olmai_Card
         Rate: 5
         StealProtected: true
   - Id: 2781  # Leaf Cat Ringleader
@@ -41093,10 +41853,46 @@ Body:
         Item: Leaf_Cat_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2784  # Swift Kobold Archer
+    Drops:
+      - Index: 7
+        Item: Swift_Kobold_Archer_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2785  # Solid Kobold
+    Drops:
+      - Index: 7
+        Item: Solid_Kobold_1_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2786  # Knocker Ringleader
     Drops:
       - Index: 7
         Item: Knocker_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2787  # Furious Beetle King
+    Drops:
+      - Index: 5
+        Item: Furious_Kind_Of_Beetle_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2788  # Elusive Kasa
+    Drops:
+      - Index: 7
+        Item: Elusive_Kasa_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2789  # Swift Karakasa
+    Drops:
+      - Index: 7
+        Item: Swift_Karakasa_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2790  # Solid Isis
+    Drops:
+      - Index: 7
+        Item: Solid_Isis_Card
         Rate: 5
         StealProtected: true
   - Id: 2791  # Isilla Ringleader
@@ -41105,16 +41901,52 @@ Body:
         Item: Isilla_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2792  # Furious Injustice
+    Drops:
+      - Index: 7
+        Item: Furious_Injustice_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2793  # Elusive Mi Gao
+    Drops:
+      - Index: 4
+        Item: Elusive_Increase_Soil_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2794  # Swift Ice Titan
+    Drops:
+      - Index: 7
+        Item: Swift_Ice_Titan_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2796  # Yao Jun Ringleader
     Drops:
       - Index: 6
         Item: Hyegun_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2797  # Furious Hunter Fly
+    Drops:
+      - Index: 7
+        Item: Furious_Hunter_Fly_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2798  # Elusive Hornet
     Drops:
       - Index: 7
-        Item: Hornet_Card
+        Item: Elusive_Hornet_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2799  # Swift Uni-horn Scaraba
+    Drops:
+      - Index: 6
+        Item: Swift_Horn_Scaraba_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2800  # Solid Horn
+    Drops:
+      - Index: 7
+        Item: Solid_Horn_Card
         Rate: 5
         StealProtected: true
   - Id: 2801  # Hodremlin Ringleader
@@ -41123,10 +41955,58 @@ Body:
         Item: Hodremlin_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2802  # Furious Hode
+    Drops:
+      - Index: 7
+        Item: Furious_Hode_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2803  # Elusive Hill Wind
+    Drops:
+      - Index: 5
+        Item: Elusive_Hill_Wind_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2804  # Swift Hill Wind
+    Drops:
+      - Index: 5
+        Item: Swift_Hill_Wind_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2805  # Solid High Orc
+    Drops:
+      - Index: 7
+        Item: Solid_High_Orc_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2806  # Harpy Ringleader
     Drops:
       - Index: 6
         Item: Harpy_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2807  # Furious Harpy
+    Drops:
+      - Index: 6
+        Item: Furious_Harpy_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2808  # Elusive Grove
+    Drops:
+      - Index: 7
+        Item: Elusive_Green_Iguana_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2809  # Swift Greatest General
+    Drops:
+      - Index: 7
+        Item: Swift_Greatest_General_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2810  # Solid Grand Peco
+    Drops:
+      - Index: 5
+        Item: Solid_Grand_Peco_Card
         Rate: 5
         StealProtected: true
   - Id: 2811  # Grand Peco Ringleader
@@ -41135,10 +42015,54 @@ Body:
         Item: Grand_Peco_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2812  # Furious Golem
+    Drops:
+      - Index: 7
+        Item: Furious_Golem_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2813  # Elusive Goblin
+    Drops:
+      - Index: 7
+        Item: Elusive_Goblin_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2814  # Swift Goblin
+    Drops:
+      - Index: 7
+        Item: Swift_Goblin_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2815  # Solid Goat
+    Drops:
+      - Index: 6
+        Item: Solid_Goat_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2816  # Goat Ringleader
     Drops:
       - Index: 6
         Item: Goat_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2817  # Furious Dark Hammer Kobo
+    Drops:
+      - Item: Furious_Gld_Kobold_2_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2818  # Elusive Dark Hammer Kobo
+    Drops:
+      - Item: Elusive_Gld_Kobold_2_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2819  # Swift Dark Shadow
+    Drops:
+      - Item: Swift_Gld_Dark_Shadow_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2820  # Solid Dark Shadow
+    Drops:
+      - Item: Solid_Gld_Dark_Shadow_Card
         Rate: 5
         StealProtected: true
   - Id: 2821  # Giant Hornet Ringleader
@@ -41147,10 +42071,52 @@ Body:
         Item: Giant_Honet_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2822  # Furious Ghoul
+    Drops:
+      - Index: 7
+        Item: Furious_Ghoul_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2823  # Elusive Ghoul
+    Drops:
+      - Index: 7
+        Item: Elusive_Ghoul_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2824  # Swift Geographer
+    Drops:
+      - Index: 5
+        Item: Swift_Geographer_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2825  # Solid Geographer
+    Drops:
+      - Index: 5
+        Item: Solid_Geographer_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2826  # Gargoyle Ringleader
     Drops:
       - Index: 6
         Item: Gargoyle_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2827  # Furious Gargoyle
+    Drops:
+      - Index: 6
+        Item: Furious_Gargoyle_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2828  # Elusive Galion
+    Drops:
+      - Index: 4
+        Item: Elusive_Galion_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2829  # Swift Seal
+    Drops:
+      - Index: 7
+        Item: Swift_Fur_Seal_Card
         Rate: 5
         StealProtected: true
   - Id: 2831  # Freezer Ringleader
@@ -41159,10 +42125,28 @@ Body:
         Item: Freezer_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2832  # Furious Ferus
+    Drops:
+      - Index: 7
+        Item: Furious_Ferus__Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2833  # Elusive Familiar
+    Drops:
+      - Index: 7
+        Item: Elusive_Farmiliar_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2834  # Swift False Angel
+    Drops:
+      - Index: 7
+        Item: Swift_Fake_Angel_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2835  # Solid Fabre
     Drops:
       - Index: 7
-        Item: Fabre_Card
+        Item: Solid_Fabre_Card
         Rate: 5
         StealProtected: true
   - Id: 2836  # Fabre Ringleader
@@ -41171,10 +42155,52 @@ Body:
         Item: Fabre_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2837  # Furious Explosion
+    Drops:
+      - Index: 5
+        Item: Furious_Explosion_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2838  # Elusive Evil Druid
+    Drops:
+      - Index: 6
+        Item: Elusive_Evil_Druid_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2839  # Swift Elder Willow
+    Drops:
+      - Index: 7
+        Item: Swift_Elder_Wilow_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2840  # Solid Elder Willow
+    Drops:
+      - Index: 7
+        Item: Solid_Elder_Wilow_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2841  # Echio Ringleader
     Drops:
       - Index: 7
         Item: Echio_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2842  # Furious Dustiness
+    Drops:
+      - Index: 6
+        Item: Furious_Dustiness_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2843  # Swift Dryad
+    Drops:
+      - Index: 7
+        Item: Swift_Dryad_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2844  # Solid Drosera
+    Drops:
+      - Index: 7
+        Item: Solid_Drosera_Card
         Rate: 5
         StealProtected: true
   - Id: 2845  # Drops Ringleader
@@ -41183,10 +42209,58 @@ Body:
         Item: Drops_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2846  # Furious Driller
+    Drops:
+      - Index: 3
+        Item: Furious_Driller_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2847  # Elusive Drainliar
+    Drops:
+      - Index: 7
+        Item: Elusive_Drainliar_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2848  # Swift Dragon Tail
+    Drops:
+      - Index: 5
+        Item: Swift_Dragon_Tail_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2849  # Solid Draco
+    Drops:
+      - Index: 7
+        Item: Solid_Draco_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2850  # Dolomedes Ringleader
     Drops:
       - Index: 7
         Item: Dolomedes_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2851  # Furious Dokebi
+    Drops:
+      - Index: 7
+        Item: Furious_Dokebi_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2852  # Elusive Disguise
+    Drops:
+      - Index: 7
+        Item: Elusive_Disguise_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2853  # Swift Dimik
+    Drops:
+      - Index: 7
+        Item: Swift_Dimik_1_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2854  # Solid Deviruchi
+    Drops:
+      - Index: 7
+        Item: Solid_Deviruchi_Card
         Rate: 5
         StealProtected: true
   - Id: 2855  # Baby Desert Wolf Ringlea
@@ -41195,10 +42269,58 @@ Body:
         Item: Desert_Wolf_Babe_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2856  # Furious Baby Desert Wolf
+    Drops:
+      - Index: 7
+        Item: Furious_Desert_Wolf_B_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2857  # Elusive Deniro
+    Drops:
+      - Index: 7
+        Item: Elusive_Deniro_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2858  # Swift Death Word
+    Drops:
+      - Index: 7
+        Item: Swift_Deathword_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2859  # Solid Death Word
+    Drops:
+      - Index: 7
+        Item: Solid_Deathword_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2860  # Death Word Ringleader
     Drops:
       - Index: 7
         Item: Deathword_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2861  # Furious Dark Priest
+    Drops:
+      - Index: 7
+        Item: Furious_Dark_Priest_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2862  # Elusive Zhu Po Long
+    Drops:
+      - Index: 5
+        Item: Elusive_Dancing_Dragon_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2863  # Swift Creamy
+    Drops:
+      - Index: 7
+        Item: Swift_Creamy_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2864  # Solid Cornutus
+    Drops:
+      - Index: 7
+        Item: Solid_Cornutus_Card
         Rate: 5
         StealProtected: true
   - Id: 2865  # Cookie Ringleader
@@ -41207,16 +42329,73 @@ Body:
         Item: Cookie_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2866  # Furious Constant
+    Drops:
+      - Item: Furious_Constant_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2868  # Swift Coco
+    Drops:
+      - Index: 7
+        Item: Swift_Coco_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2869  # Solid Coco
+    Drops:
+      - Index: 7
+        Item: Solid_Coco_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2870  # Clock Ringleader
     Drops:
       - Index: 7
         Item: Clock_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2871  # Furious Clock
+    Drops:
+      - Index: 7
+        Item: Furious_Clock_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2872  # Elusive Chonchon
     Drops:
       - Index: 7
-        Item: Chonchon_Card
+        Item: Elusive_Chonchon_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2873  # Swift Centipede
+    Drops:
+      - Index: 7
+        Item: Swift_Centipede_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2875  # Celia Ringleader
+    Drops:
+      - Item: Ceila_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2876  # Furious Caterpillar
+    Drops:
+      - Index: 7
+        Item: Furious_Caterpillar_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2877  # Elusive Carat
+    Drops:
+      - Index: 7
+        Item: Elusive_Carat_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2878  # Swift Caramel
+    Drops:
+      - Index: 7
+        Item: Swift_Caramel_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2879  # Solid Bungisngis
+    Drops:
+      - Item: Solid_Bungisngis_Card
         Rate: 5
         StealProtected: true
   - Id: 2880  # Breeze Ringleader
@@ -41225,10 +42404,46 @@ Body:
         Item: Breeze_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2881  # Furious Breeze
+    Drops:
+      - Index: 7
+        Item: Furious_Breeze_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2882  # Elusive Bradium Golem
+    Drops:
+      - Index: 6
+        Item: Elusive_Bradium_Golem_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2883  # Swift Bloody Butterfly
+    Drops:
+      - Index: 7
+        Item: Swift_Blood_Butterfly_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2884  # Bigfoot Ringleader
     Drops:
       - Index: 7
         Item: BigFoot_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2885  # Furious Bathory
+    Drops:
+      - Index: 7
+        Item: Furious_Bathory_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2886  # Elusive Banshee Master
+    Drops:
+      - Index: 7
+        Item: Elusive_Banshee_Master_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2887  # Swift Banshee
+    Drops:
+      - Index: 6
+        Item: Swift_Banshee_Card
         Rate: 5
         StealProtected: true
   - Id: 2889  # Assaulter Ringleader
@@ -41237,10 +42452,64 @@ Body:
         Item: Assulter_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2890  # Furious Argos
+    Drops:
+      - Index: 7
+        Item: Furious_Argos_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2891  # Elusive Argiope
+    Drops:
+      - Index: 6
+        Item: Elusive_Argiope_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2892  # Swift Argiope
+    Drops:
+      - Index: 6
+        Item: Swift_Argiope_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2893  # Solid Arclouze
+    Drops:
+      - Index: 7
+        Item: Solid_Arclouse_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2894  # Arclouze Ringleader
     Drops:
       - Index: 7
         Item: Arclouse_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2895  # Furious Apocalypse
+    Drops:
+      - Index: 7
+        Item: Furious_Apocalips_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2896  # Elusive Antler Scaraba
+    Drops:
+      - Index: 5
+        Item: Elusive_Antler_Scaraba_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2899  # Furious Anolian
+    Drops:
+      - Index: 7
+        Item: Furious_Anolian_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2901  # Swift Angra Mantis
+    Drops:
+      - Index: 4
+        Item: Swift_Angra_Mantis_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2902  # Solid Andre
+    Drops:
+      - Index: 7
+        Item: Solid_Andre_Card
         Rate: 5
         StealProtected: true
   - Id: 2903  # Ancient Mimic Ringleader
@@ -41249,10 +42518,52 @@ Body:
         Item: Ancient_Mimic_Leader_Card
         Rate: 5
         StealProtected: true
+  - Id: 2904  # Furious Anacondaq
+    Drops:
+      - Index: 7
+        Item: Furious_Anacondaq_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2905  # Elusive Ambernite
+    Drops:
+      - Index: 7
+        Item: Elusive_Ambernite_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2907  # Solid Alligator
+    Drops:
+      - Index: 5
+        Item: Solid_Alligator_Card
+        Rate: 5
+        StealProtected: true
   - Id: 2908  # Aliza Ringleader
     Drops:
       - Index: 7
         Item: Aliza_Leader_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2909  # Furious Alicel
+    Drops:
+      - Index: 7
+        Item: Furious_Alicel_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2910  # Elusive Alarm
+    Drops:
+      - Index: 6
+        Item: Elusive_Alarm_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2911  # Swift Agav
+    Drops:
+      - Index: 7
+        Item: Swift_Agav_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 2912  # Solid Acidus
+    Drops:
+      - Index: 7
+        Item: Solid_Acidus__Card
         Rate: 5
         StealProtected: true
   - Id: 2913  # Acidus Ringleader

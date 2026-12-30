@@ -150,9 +150,9 @@ the bestiary and the MVP in Rudus, in the best gear you have.
 
 ## Why go
 
-- **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. Cards found only in
-  rifts belong to no album set, but still count toward the album's bonuses for every card (see the
-  [Card album guide](/guide/album)).
+- **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. They fill 53 sets of
+  your card album, the Rift Collections, each with a title and a bonus of its own (see the
+  [Card album guide](/guide/album#rift-collections)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so
   they're found here too.
 - **Map stars:** every rift map has stars to earn, which raise its drops, and hunting streaks count there too (see the
@@ -170,7 +170,8 @@ Whoever opens the Memory Rift in your camp can teach you to search all of them a
 - Type `@rift` in the game, or choose **Search every rift** at the end of any Memory Rift's list of maps. You can also
   add what you're looking for, as in `@rift orc`.
 - On the site, the Journal gets a [Rifts](/journal?tab=rifts) tab that finds the same maps and shows how much of each map
-  is what you're after.
+  is what you're after. Its [Rift Collections](/journal?tab=rifts&view=collections) page lists the album sets for the
+  rifts' cards, with the monsters and maps each card comes from.
 
 A search takes a monster, a card, a place, or a kind of monster: its race, element or size, `boss` or `mvp`. Every word
 has to fit the same monster, so `fire demon` finds only monsters that are both. `featured` keeps only the
@@ -185,7 +186,7 @@ The bestiary's **Memory Rifts I've entered** lists the rift maps you've visited 
 [Journal](/journal?act=0&area=rifts), pick a rift to see its maps, open ones first, with how many of each map's monsters
 you've discovered and mastered. Then pick a map to see only its monsters. On the site's
 [Database](/database), a rift map or a monster that lives only in rifts shows whether it's open this week, or the
-Monday it opens next.
+Monday it opens next. A rift map's page also names the Rift Collections its cards count toward.
 
 ## Memory Instances
 

@@ -3,7 +3,8 @@
 //= act1_side.txt). Each week, from Monday 00:00 UTC, an account gets three bounties to kill a number of one
 //= monster and one bounty to kill 10 elites of another. The monsters are those of regular cards in the album's sets
 //= the account has started (album_sets.txt's $@AlbMobOf), but for the rare spawns, which come back too slowly to kill
-//= hundreds of and are never elites (#321). Each card it hasn't registered is three times as likely. The
+//= hundreds of and are never elites (#321), and for the Rift Collections, whose monsters come and go with the rifts'
+//= maps (#331). Each card it hasn't registered is three times as likely. The
 //= three kill bounties name ones within $@CBNear levels of the character at the board when there are any. A finished
 //= bounty pays at the board: its monster's card, a foil 10% of the time, or the elite card for the elite
 //= bounty, and Marks. One bounty a week can be swapped for a new one. Kills count from every character on the
@@ -27,7 +28,8 @@ OnInit:
 	$@CBEliteKills = 10;
 	$@CBEliteBoost = 100;
 	$@CBFoil = 10;	// the percent chance a kill bounty's card is its foil
-	setarray $@CBFoilOffset, 70000, 10000;	// what a foil adds to its card's ID (deploy/foils/build.py's FOIL)
+	// What a foil adds to its card's ID, in each card ID range (deploy/foils/build.py's FOIL).
+	setarray $@CBFoilOffset, 70000, 10000, 873000, 602000, 840000;
 	// A bounty pays $@CBMarks by its monster's level: the first at up to $@CBMarkLevels[0], and so on.
 	setarray $@CBMarkLevels, 40, 70, 99;
 	setarray $@CBMarks, 5, 10, 20, 40;
@@ -52,8 +54,8 @@ function	script	F_CardBounties	{
 			next;
 		if (!callfunc("F_CardBountyPick", -1)) {
 			mes "[Bounty Board]";
-			mes "No card bounties for you yet. They name monsters from the areas your card album holds cards of, so"
-				+ " register a card at the Album Keeper first.";
+			mes "No card bounties for you yet. They name monsters from the area sets your card album has started, never"
+				+ " the Rift Collections. Register a card from one of the acts' maps at the Album Keeper first.";
 			close;
 		}
 		#CBWeek = .@week;
@@ -116,12 +118,12 @@ function	script	F_CardBounties	{
 }
 
 // F_CardBountyPick(<bounty>): picks a new target for one bounty, or for all of them with -1, from the regular cards
-// of the album's started sets, but for the rare spawns', a kill bounty's near the attached character's level, and resets
-// its kills. Returns 0 when the album has started no set.
+// of the album's started area sets, but for the rare spawns', a kill bounty's near the attached character's level, and
+// resets its kills. Returns 0 when the album has started none.
 function	script	F_CardBountyPick	{
 	freeloop(1);	// the cards of every started set take more loop jumps than one script run allows
 	for (.@s = 1; .@s < $@AlbSets; .@s++) {
-		if (!(#AlbSet[.@s] + #AlbBoss[.@s]))
+		if (!(#AlbSet[.@s] + #AlbBoss[.@s]) || $@AlbAct[.@s] == $@AlbRifts)
 			continue;
 		for (.@i = $@AlbFirst[.@s]; .@i < $@AlbFirst[.@s] + $@AlbRegular[.@s]; .@i++) {
 			.@card = $@AlbCards[.@i];
@@ -161,10 +163,13 @@ function	script	F_CardBountyPick	{
 	return 1;
 }
 
-// F_CardBountyCopy(<card>, <offsets>): the ID of a card's foil or elite copy, from that copy's two offsets (cards
-// 4001-4999, then 63001-63999).
+// F_CardBountyCopy(<card>, <offsets>): the ID of a card's foil or elite copy, from that copy's offset for each of the
+// album's card ID ranges ($@CardFirst, album.txt).
 function	script	F_CardBountyCopy	{
-	return getarg(0) + getelementofarray(getarg(1), getarg(0) > 4999);
+	for (.@r = getarraysize($@CardFirst) - 1; .@r > 0; .@r--)
+		if (getarg(0) >= $@CardFirst[.@r] && getarg(0) <= $@CardLast[.@r])
+			break;
+	return getarg(0) + getelementofarray(getarg(1), .@r);
 }
 
 // F_CardBountyMarks(<monster>): the Marks a bounty on the monster pays.

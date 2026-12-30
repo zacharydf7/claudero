@@ -8,7 +8,7 @@ import {
   characterPage, charactersPage, currentCrate, learnConfirmPage, resetConfirmPage, resetPrice,
   restockCopyPage, STAT_NAMES, STAT_STEPS, storagePage,
 } from "./accountViews.ts";
-import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, sparesTaken } from "./album.ts";
+import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, setCards, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
 import { type BuildGuide, buildMentions, pickBuilds, STAGES, type StageKey, type Style, STYLES } from "./buildGuides.ts";
 import { type BuildData, buildPage, buildsPage, capsPage, withBuilds } from "./buildGuideViews.ts";
@@ -78,7 +78,7 @@ import { hallTab } from "./hallViews.ts";
 import { ROOT_KEYS, type RootData, rootDepths, rootOpen, rootRecord } from "./root.ts";
 import { rootTab } from "./rootViews.ts";
 import { FEATURED_KEY, FEATURED_WEEK_KEY, REACH_KEY, type RiftData, riftReach, riftSearch, riftsOpen, riftThemes } from "./rifts.ts";
-import { riftsHref, riftsTab } from "./riftsViews.ts";
+import { collectionsPage, mapCollections, riftsHref, riftsTab } from "./riftsViews.ts";
 import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
   parseLootSettings } from "./lootFilter.ts";
 import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepGroups,
@@ -316,7 +316,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const href = `/database/items/${item.id}`;
     return page(c, item.name, withBuilds(withMentions(itemPage(database, itemUses, item, found, holdings,
       obtainable.seen("items", item.id, now()), crafting.randomGear.find(({ items }) => items.includes(item.id)),
-      database.item.get(attunedFrom(crafting, item.id) ?? 0)), wikiIndex, href), builtWith.get(href)));
+      database.item.get(attunedFrom(crafting, item.id) ?? 0),
+      bonuses.album.sets.find((set) => setCards(set).includes(item.id))), wikiIndex, href), builtWith.get(href)));
   });
 
   const wholeNumber = (value: unknown) => (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : null);
@@ -367,9 +368,12 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/database/maps/:map", async (c) => {
     const place = database.place.get(c.req.param("map"));
     if (!place) return page(c, "Not found", messagePage("Not found", "No monsters spawn on a map by that name."), 404);
+    const account = c.get("account");
+    const open = !!account && riftsOpen(await store.accountNumbers(account.accountId, TAB_KEYS));
     const href = `/database/maps/${place.map}`;
     return page(c, place.name, withBuilds(withMentions(mapPage(database, place,
-      await slowSpawns((spawn) => spawn.map === place.map)), wikiIndex, href), builtWith.get(href)));
+      await slowSpawns((spawn) => spawn.map === place.map), mapCollections(database, bonuses.album, place, open)),
+      wikiIndex, href), builtWith.get(href)));
   });
 
   app.get("/adventures", async (c) => {
@@ -692,7 +696,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const open = openTabs(await store.accountNumbers(accountId, TAB_KEYS));
     const tab = error ? "album" : JOURNAL_TABS.filter((t) => !isFeature(t) || open.includes(t))
       .find((t) => t === c.req.query("tab")) ?? "bestiary";
-    if (tab === "rifts") return showRifts(c);
+    if (tab === "rifts") return c.req.query("view") === "collections" ? showCollections(c) : showRifts(c);
     if (tab === "almanac") return showAlmanac(c);
     if (tab === "root") return showRoot(c);
     if (tab === "hall") return showHall(c);
@@ -805,6 +809,16 @@ export function createApp(options: AppOptions): Hono<Env> {
         found: riftSearch(rifts, database, query, { level: who?.baseLevel ?? 1, reach, featured }, now() * 1000),
         favorites: favorites.filter((map) => map in rifts.maps) })),
       error ? 400 : 200, reload);
+  };
+
+  // The Rifts tab's page with the Rift Collections (#331), opened at the ?set= asked for.
+  const showCollections = async (c: Context<Env>) => {
+    const { accountId } = me(c);
+    const [numbers, record, streaks] = await Promise.all([store.accountNumbers(accountId, [...TAB_KEYS, "#AlbC"]),
+      store.accountJournal(accountId), store.accountStreaks(accountId)]);
+    const held = albumCards(bonuses.album, numbers.get("#AlbC") ?? [], events.cardRanges);
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "rifts", open: openTabs(numbers) },
+      now(), collectionsPage(rifts, database, bonuses.album, held, c.req.query("set") ?? "")));
   };
 
   // A button on a map of the Rifts tab: it marks a favorite or takes the mark off, or sends the character that's in the

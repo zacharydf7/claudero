@@ -230,11 +230,12 @@ S_Bonuses:
 	return;
 }
 
-// callfunc("F_PickLine", <lines>, <how many>): lets the player pick one of the lines, 20 to a page since the client
-// cuts a long menu. Returns its index, or -1 for "Never mind".
+// callfunc("F_PickLine", <lines>, <how many>[, <line>]): lets the player pick one of the lines, 20 to a page since the
+// client cuts a long menu, starting on the page of the line given. Returns its index, or -1 for "Never mind".
 function	script	F_PickLine	{
 	.@n = getarg(1);
 	copyarray .@line$, getarg(0), .@n;
+	.@from = getarg(2, 0) / 20 * 20;
 	while (true) {
 		.@menu$ = "";
 		.@last = min(.@from + 20, .@n);

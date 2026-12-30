@@ -51,9 +51,8 @@ class BestiaryTests(unittest.TestCase):
                                for map_name in re.search(rf'\$@BestMaps\$\[{i}\] = "(.*?)"', SPAWNS)[1].split())]
 
         self.assertEqual(len(ringleaders), 61)
-        self.assertEqual({i for i in ringleaders if not any(drop['Item'].endswith('_Leader_Card')
-                                                            for drop in MOBS[i].get('Drops') or [])},
-                         {2658, 2766, 2875})    # the ones without a card of their own (CARDS.md)
+        self.assertEqual([i for i in ringleaders if not any(drop['Item'].endswith('_Leader_Card')
+                                                            for drop in MOBS[i].get('Drops') or [])], [])
         self.assertEqual({SCARCE.get(i) for i in ringleaders}, {3})
         self.assertEqual({MOBS[i]['Name'] for i in SCARCE if bestiary.is_boss(MOBS[i])}, set())
 
@@ -70,10 +69,10 @@ class CardTests(unittest.TestCase):
                         self.assertEqual(drop['Rate'], 5 if gang else 1)
 
     def test_ringleaders_cards_should_beat_their_kinds_when_they_share_a_bonus(self):
-        leaders = {ITEMS[i]['AegisName']: ITEMS[i] for i in range(63463, 63521)}
+        leaders = {ITEMS[i]['AegisName']: ITEMS[i] for i in [*range(63463, 63521), *range(63539, 63542)]}
         dropped = [drop['Item'] for mob in MOBS.values() for drop in mob.get('Drops') or [] if drop['Item'] in leaders]
 
-        self.assertEqual((len(leaders), sorted(dropped)), (58, sorted(leaders)))
+        self.assertEqual((len(leaders), sorted(dropped)), (61, sorted(leaders)))
         for name, leader in leaders.items():
             base = ITEMS[IDS[name.replace('_Leader_Card', '_Card')]]
             with self.subTest(name):

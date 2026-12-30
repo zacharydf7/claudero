@@ -3,27 +3,28 @@ import type { WebRequest } from "./store.ts";
 
 /** The card album (album.txt), as deploy/bonuses/build.py exports it to bonuses.json. */
 export interface AlbumData {
-  /** Each set: its act (0 for the Christmas set, which comes first), name, title, regular and boss cards, and for an
-   * area set the bonus it gives when full and, with boss cards, the bigger one it gives with them in too. */
+  /** Each set: its act (0 for the Christmas set, which comes first), name, title, regular and boss cards (a Rift
+   * Collection's rare ones), and for the others the bonus it gives when full and, with boss cards, the bigger one it
+   * gives with them in too. */
   sets: { act: number; name: string; title: string; regular: number[]; bosses: number[]; full?: string;
     complete?: string }[];
   /** Each act from 1: its name, title, and the bonuses it gives once every one of its sets is full. */
   acts: { name: string; title: string; bonuses: string[] }[];
-  /** The headings after the acts, for the area sets that belong to no act: a set's act is past the last act's. */
+  /** The headings after the acts, for the sets that belong to no act: a set's act is past the last act's. */
   groups: string[];
   /** Each card the album takes, by ID: its monster's element + 10 * its size, + 30 if an MVP drops it. */
   cards: Record<string, number>;
   /** Each kind of card bonus (album_bonuses.txt): its divisor for display, whether it shows as a cut, its capped
-   * group (1 EXP, 2 Item Find), its name and its unit. */
+   * group (1 EXP, 2 Item Find, 3 Perfect Dodge, 4 movement speed), its name and its unit. */
   kinds: { div: number; less: boolean; group: number; text: string; unit: string }[];
   /** Each card's own bonuses, by ID: [kind, value at rank 1, at rank 2, ..., at rank 5]. */
   own: Record<string, number[][]>;
   elements: string[];
   /** The percent against each element with a card in, the percent against a size once `sizeCards` of its cards are
-   * in, the cards for each All stats +1 from MVP cards, the cards for each EXP and Item Find +1%, the most EXP and the
-   * most Item Find the cards' own bonuses give, the spares a card has taken at ranks 1, 2 and 3 and at ranks 4 and 5,
-   * the last two being its foil and elite copies (#158), the spares from one set that trade for a regular card of it,
-   * and what an elite card adds to its card's ID in each card ID range. */
+   * in, the cards for each All stats +1 from MVP cards, the cards for each EXP and Item Find +1%, the most the cards' own
+   * bonuses give of each group in `kinds`, the spares a card has taken at ranks 1, 2 and 3 and at ranks 4 and 5, the
+   * last two being its foil and elite copies (#158), the spares from one set that trade for a regular card of it, and
+   * what an elite card adds to its card's ID in each card ID range. */
   elementBonus: number;
   sizeBonus: number;
   sizeCards: number;
@@ -45,6 +46,27 @@ export const SIZES = ["small", "medium", "large"];
 
 /** A set's cards: its regular ones, then its boss cards. */
 export const setCards = (set: AlbumData["sets"][number]) => [...set.regular, ...set.bosses];
+
+/** Whether a set is one of the Rift Collections, the sets of the Memory Rifts' cards (#331). */
+export const isRiftSet = (data: AlbumData, set: AlbumData["sets"][number]) =>
+  data.groups[set.act - data.acts.length - 1] === "Rift Collections";
+
+/** The address of the binder, opened at a card (#137). */
+export const binderHref = (card: number) => `/journal?tab=album&card=${card}#binder`;
+
+/** What a set's boss cards are called: a Rift Collection's come from scarce monsters too (F_AlbRare). */
+export const bossKind = (data: AlbumData, set: AlbumData["sets"][number]) => (isRiftSet(data, set) ? "rare" : "boss");
+
+/** How many of a set's cards the album holds, such as "3 of 4 cards, 0 of 1 boss card". */
+export function setCount(data: AlbumData, set: AlbumData["sets"][number], held: Set<number>) {
+  const of = (cards: number[]) => `${cards.filter((card) => held.has(card)).length} of ${cards.length}`;
+  return `${of(set.regular)} cards${set.bosses.length ? `, ${of(set.bosses)} ${bossKind(data, set)} card${
+    set.bosses.length === 1 ? "" : "s"}` : ""}`;
+}
+
+/** What any set but the Christmas one gives. */
+export const setGives = (data: AlbumData, set: AlbumData["sets"][number]) => `Full: ${set.full}${set.complete
+  ? `; with its ${bossKind(data, set)} cards: ${set.complete}` : ""}. Title: ${set.title}.`;
 
 /** Whether a card is an MVP's (its kind in `cards` is 30 or more). */
 export const mvpCard = (data: AlbumData, card: number) => data.cards[card] >= 30;
@@ -153,8 +175,7 @@ function kindText(kind: AlbumData["kinds"][number], value: number) {
 export const cardBonusTexts = (data: AlbumData, card: number, rank: number) =>
   (data.own[card] ?? []).map(([kind, ...values]) => kindText(data.kinds[kind], values[rank - 1]));
 
-/** The cards' own bonuses at their ranks, added up by kind in kind order, with EXP and Item Find each capped
- * (F_AlbRecount). */
+/** The cards' own bonuses at their ranks, added up by kind in kind order, with each group capped (F_AlbRecount). */
 export function ownBonuses(data: AlbumData, held: Set<number>, rank: (card: number) => number) {
   const totals = new Map<number, number>();
   for (const card of held) {
@@ -162,7 +183,7 @@ export function ownBonuses(data: AlbumData, held: Set<number>, rank: (card: numb
       totals.set(kind, (totals.get(kind) ?? 0) + values[rank(card) - 1]);
     }
   }
-  const room = [0, data.cap, data.cap];
+  const room = Array<number>(5).fill(data.cap);
   return data.kinds.flatMap((kind, k) => {
     let value = totals.get(k) ?? 0;
     if (kind.group) {

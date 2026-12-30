@@ -85,9 +85,11 @@ class Kind(NamedTuple):
                 '\t-- %s cards, written by deploy/foils/build.py.\r\n' % self.name, '\t-- End of %s cards.\r\n' % lower)
 
 
-FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(63001, 64000), 10000)), 120, 1, 'GREEN_PILLAR',
+FOIL = Kind('Foil', ((range(4001, 5000), 70000), (range(63001, 64000), 10000), (range(27001, 28000), 873000),
+                     (range(300001, 301000), 602000), (range(64201, 64700), 840000)), 120, 1, 'GREEN_PILLAR',
             'each card players can get, with its bonuses about a fifth stronger')
-ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(63001, 64000), 20000)), 140, 2, 'RED_PILLAR',
+ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(63001, 64000), 20000), (range(27001, 28000), 874000),
+                       (range(300001, 301000), 603000), (range(64201, 64700), 841000)), 140, 2, 'RED_PILLAR',
              'each regular card, with its bonuses about two fifths stronger, from elites')
 # Chances, by bonus and argument count: the index of the chance among the arguments after the bonus's name.
 CHANCES = {('bAddEff', 2): 1, ('bAddEff', 3): 1, ('bAddEff2', 2): 1, ('bAddEff2', 3): 1, ('bAddEffWhenHit', 2): 1,

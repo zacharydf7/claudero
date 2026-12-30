@@ -242,7 +242,7 @@ function	script	F_Legacy	{
 			mes "- The first clear of each Memory Instance: " + callfunc("F_InsertComma", $@LegacyMvp) + ".";
 			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
 			mes "- Each album set: " + $@LegacyAlbum[1] + " at half, " + callfunc("F_InsertComma", $@LegacyAlbum[2])
-				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss cards.";
+				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss or rare cards.";
 			mes "Past level 100, a second cycle of bigger bonuses runs up to level 300.";
 			next;
 			break;

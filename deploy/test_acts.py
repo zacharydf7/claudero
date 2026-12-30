@@ -92,7 +92,7 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual((len(found['regular']), found['boss']), (10, [63863, 63864]))
 
     def test_card_ranges_should_pair_each_first_card_with_its_last_when_called(self):
-        self.assertEqual(acts.card_ranges()[0], [4001, 4999])
+        self.assertEqual(acts.card_ranges(), [[4001, 4999], [63001, 63999], [27001, 27999], [300001, 300999], [64201, 64699]])
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(acts.JSON_OUT.read_text(encoding='utf-8'), acts.render(),
