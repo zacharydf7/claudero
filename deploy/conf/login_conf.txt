@@ -5,3 +5,6 @@ new_account: no
 
 // Store passwords as MD5 hashes instead of plain text. The portal checks and sets them the same way.
 use_MD5_passwords: yes
+
+// Wrong passwords never block an address: a few mistyped ones locked a whole household out of the game.
+ipban_dynamic_pass_failure_ban: no
