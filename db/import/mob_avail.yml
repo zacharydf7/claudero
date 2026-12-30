@@ -1049,6 +1049,9 @@ Body:
   # The Limbo guardian, as a rook, until its own sprites are done: its script gives it the other pieces' looks.
   - Mob: WAY_STALEMATE
     Sprite: GOLEM
+  # The Oblivion guardian, until its own sprites are done: pale, and you can see through it.
+  - Mob: WAY_NOBODY
+    Sprite: T_W_O
   # The World Root's guardian, until its own sprite is done
   - Mob: ROOT_OTHER_END
     Sprite: MD_BETA_SCISSORE_NG

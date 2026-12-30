@@ -27,13 +27,18 @@ struct s_family {
 	std::vector<std::pair<std::shared_ptr<s_item_drop>, int32>> left;
 };
 
-/// The families by where they're at home: a map, and the cell that their spawn lines share
-static std::map<std::tuple<int16, int16, int16>, s_family> families;
+/// The families by where they're at home: a map, and the cell that their spawn lines share, or FAMILY_SCRIPTED and the
+/// number a script gave them
+static std::map<std::tuple<int16, int32, int32>, s_family> families;
+constexpr int32 FAMILY_SCRIPTED = -1;
 
 static s_family *family_of(const mob_data &md)
 {
-	return md.db->leaves != LEAVES_NOTHING && md.spawn != nullptr
-		? &families[{ md.spawn->m, md.spawn->x, md.spawn->y }] : nullptr;
+	if (md.db->leaves == LEAVES_NOTHING)
+		return nullptr;
+	if (md.spawn != nullptr)
+		return &families[{ md.spawn->m, md.spawn->x, md.spawn->y }];
+	return md.family != 0 ? &families[{ md.m, FAMILY_SCRIPTED, md.family }] : nullptr;
 }
 
 /// The members of a family that are alive, but for one
@@ -81,6 +86,15 @@ void family_spawn(mob_data &md)
 	family->living.push_back(md.id);
 }
 
+/// A script puts a monster it has called, which has no home, into one of its map's families.
+void family_join(mob_data &md, int32 number)
+{
+	if (md.spawn != nullptr || md.family != 0)
+		return;
+	md.family = number;
+	family_spawn(md);
+}
+
 /// A falling monster's drop stays in the family while somebody's left. Returns whether it does.
 bool family_keeps(mob_data &md, const std::shared_ptr<s_item_drop> &item, int32 rate)
 {
@@ -113,7 +127,13 @@ static void family_share(const mob_data &md, int32 strength, std::vector<mob_dat
 		heir->heir.strength += strength / static_cast<int32>(heirs.size());
 		heir->heir.has |= md.heir.has | 1 << md.db->leaves;
 		heir->heir.coat = std::max(heir->heir.coat, md.db->leaves == LEAVES_COAT ? FAMILY_COAT : md.heir.coat);
-		status_calc_mob(heir, SCO_NONE);
+		if (heir->family != 0 && heir->base_status != nullptr) {
+			// status_calc_mob would make its stats anew, without what a script has given it (setunitdata).
+			family_stats(*heir, *heir->base_status);
+			heir->status.rhw.range = heir->base_status->rhw.range;	// status_calc_bl_ leaves the range as it is
+			status_calc_bl_(heir, status_db.getSCB_BATTLE());
+		} else
+			status_calc_mob(heir, SCO_NONE);
 		if (family_has(*heir, LEAVES_GRUDGE) && killer != nullptr && killer->m == heir->m)
 			mob_target(heir, killer, distance_bl(heir, killer));
 		clif_emotion(*heir, ET_CRY);
@@ -184,7 +204,8 @@ void family_stats(const mob_data &md, status_data &status)
 /// Turns the next step of a monster that has strayed from its family's home back toward it.
 void family_homeward(const mob_data &md, int32 &dx, int32 &dy, int32 most)
 {
-	if (family_of(md) == nullptr || check_distance_blxy(&md, md.spawn->x, md.spawn->y, FAMILY_HOME))
+	if (md.spawn == nullptr || family_of(md) == nullptr
+		|| check_distance_blxy(&md, md.spawn->x, md.spawn->y, FAMILY_HOME))
 		return;
 	dx = std::clamp(md.spawn->x - md.x, -most, most);
 	dy = std::clamp(md.spawn->y - md.y, -most, most);

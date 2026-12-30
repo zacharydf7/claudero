@@ -4373,7 +4373,7 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			break;
 		case SP_UNNOTICED: // bonus bUnnoticed,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
-				sd->bonus.unnoticed = val;
+				sd->bonus.unnoticed = sd->bonus.unnoticed > 0 ? min(sd->bonus.unnoticed, val) : val;
 			break;
 		case SP_NEXT_ROW: // bonus bNextRow,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)

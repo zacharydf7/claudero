@@ -2145,9 +2145,9 @@ Body:
       bonus bAddMaxWeight,3000;
   # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
   # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, Tier 21 to 25, the Strife band, from 60676,
-  # Tier 26 to 30, the Revision band, from 60765, and Tier 31 to 35, the Limbo band, from 60805): the Star Atlas opens a
-  # run from one, on the map and with the modifiers its random options hold. They're armor only so the client shows those
-  # options: no job can wear them.
+  # Tier 26 to 30, the Revision band, from 60765, Tier 31 to 35, the Limbo band, from 60805, and Tier 36 to 40, the
+  # Oblivion band, from 60842): the Star Atlas opens a run from one, on the map and with the modifiers its random options
+  # hold. They're armor only so the client shows those options: no job can wear them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -3457,6 +3457,72 @@ Body:
   - Id: 60809
     AegisName: Waystone_35
     Name: Waystone (Tier 35)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  # The Oblivion band's Waystones, Tier 36 to 40 (#312).
+  - Id: 60842
+    AegisName: Waystone_36
+    Name: Waystone (Tier 36)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60843
+    AegisName: Waystone_37
+    Name: Waystone (Tier 37)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60844
+    AegisName: Waystone_38
+    Name: Waystone (Tier 38)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60845
+    AegisName: Waystone_39
+    Name: Waystone (Tier 39)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60846
+    AegisName: Waystone_40
+    Name: Waystone (Tier 40)
     Type: Armor
     Buy: 2
     Weight: 10
@@ -13363,6 +13429,20 @@ Body:
       bonus bFlee,18;
       skill "SA_ABRACADABRA",3;
       bonus bMatkRate,3;
+  # The Oblivion guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63542
+    AegisName: Nobody_Card
+    Name: Nobody in Particular Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bUnnoticed,6;
+      bonus bMaxHPrate,8+getrefine()/4;
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
     AegisName: The_Other_End_Card
@@ -128865,6 +128945,21 @@ Body:
       bonus bFlee,21;
       skill "SA_ABRACADABRA",3;
       bonus bMatkRate,4;
+  - Id: 73542
+    AegisName: Foil_Nobody_Card
+    Name: Foil Nobody in Particular Card
+    Original: Nobody_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bUnnoticed,6;
+      bonus bMaxHPrate,9+getrefine()/4;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

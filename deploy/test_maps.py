@@ -33,8 +33,12 @@ def copied(chunk):
 class SkiesTests(unittest.TestCase):
     def test_with_skies_should_copy_each_originals_sky_when_it_has_one(self):
         copies = [(name, source) for name, source, *_ in CLONES]
-        known = _chunk_main(SKIES)[1]
-        expected = {f'{name}.rsw': f'{source}.rsw' for name, source in copies if f'{source}.rsw'.encode() in known}
+        known = {name for name in _chunk_main(SKIES)[1] if name}
+        expected = {}
+        for name, source in copies:
+            if f'{source}.rsw'.encode() in known:
+                expected[f'{name}.rsw'] = f'{source}.rsw'
+                known.add(f'{name}.rsw'.encode())    # a copy of the copy gets it too
         self.assertGreater(len(expected), 1)
         self.assertEqual(copied(with_skies(SKIES, copies)), expected)
 

@@ -36,6 +36,23 @@ a6_desk,297,52,0	duplicate(InkPuddle)	#ink12	HIDDEN_NPC,2,2
 a6_desk,350,256,0	duplicate(InkPuddle)	#ink13	HIDDEN_NPC,2,2
 a6_desk,356,161,0	duplicate(InkPuddle)	#ink14	HIDDEN_NPC,2,2
 a6_desk,357,84,0	duplicate(InkPuddle)	#ink15	HIDDEN_NPC,2,2
+// The same on the Waystones' copy of the map (waystones.txt).
+ws_desk,46,186,0	duplicate(InkPuddle)	#wink0	HIDDEN_NPC,2,2
+ws_desk,52,350,0	duplicate(InkPuddle)	#wink1	HIDDEN_NPC,2,2
+ws_desk,92,243,0	duplicate(InkPuddle)	#wink2	HIDDEN_NPC,2,2
+ws_desk,112,121,0	duplicate(InkPuddle)	#wink3	HIDDEN_NPC,2,2
+ws_desk,126,47,0	duplicate(InkPuddle)	#wink4	HIDDEN_NPC,2,2
+ws_desk,157,258,0	duplicate(InkPuddle)	#wink5	HIDDEN_NPC,2,2
+ws_desk,182,168,0	duplicate(InkPuddle)	#wink6	HIDDEN_NPC,2,2
+ws_desk,214,70,0	duplicate(InkPuddle)	#wink7	HIDDEN_NPC,2,2
+ws_desk,255,123,0	duplicate(InkPuddle)	#wink8	HIDDEN_NPC,2,2
+ws_desk,285,189,0	duplicate(InkPuddle)	#wink9	HIDDEN_NPC,2,2
+ws_desk,285,346,0	duplicate(InkPuddle)	#wink10	HIDDEN_NPC,2,2
+ws_desk,286,280,0	duplicate(InkPuddle)	#wink11	HIDDEN_NPC,2,2
+ws_desk,297,52,0	duplicate(InkPuddle)	#wink12	HIDDEN_NPC,2,2
+ws_desk,350,256,0	duplicate(InkPuddle)	#wink13	HIDDEN_NPC,2,2
+ws_desk,356,161,0	duplicate(InkPuddle)	#wink14	HIDDEN_NPC,2,2
+ws_desk,357,84,0	duplicate(InkPuddle)	#wink15	HIDDEN_NPC,2,2
 
 //===== The Front-Runner =====================================
 // He walks his round (.X[], .Y[]) and calls whatever's free to him, up to 20 (Followers, mob_db.yml), until somebody

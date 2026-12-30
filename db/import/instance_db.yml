@@ -229,6 +229,54 @@ Body:
       Map: ws_board
       X: 60
       Y: 26
+  - Id: 156
+    Name: "Waystone: The Long Desk"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_desk
+      X: 330
+      Y: 122
+  - Id: 157
+    Name: "Waystone: Folio"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_folio
+      X: 90
+      Y: 202
+  - Id: 158
+    Name: "Waystone: Underfoot"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_under
+      X: 250
+      Y: 234
+  - Id: 159
+    Name: "Waystone: The Bottom Drawer"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_drawer
+      X: 170
+      Y: 186
+  - Id: 160
+    Name: "Waystone: The Inkwell"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_ink
+      X: 122
+      Y: 106
+  - Id: 161
+    Name: "Waystone: The Blank Page"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_blank
+      X: 50
+      Y: 29
   # --- End of Waystone maps ---
   # The Ventures (npc/custom/ventures.txt), like the acts' instances: no time limit, emptied after five minutes with
   # nobody inside.

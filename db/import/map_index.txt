@@ -513,3 +513,9 @@ a4_rift2_15
 a4_rift2_16
 a6_ink
 a6_house
+ws_desk
+ws_folio
+ws_under
+ws_drawer
+ws_ink
+ws_blank

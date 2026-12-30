@@ -4706,7 +4706,9 @@ const char* npc_parse_duplicate( char* w1, char* w2, char* w3, char* w4, const c
 		npc_timerevent_export(nd, i);
 	}
 
-	if(!strcmp(filepath,"INSTANCING")) //Instance NPCs will use this for commands
+	// Custom: every copy on an instance's map, not just those the instance was made with, belongs to it, so its events
+	// can use the instance's variables.
+	if( mapdata != nullptr )
 		nd->instance_id = mapdata->instance_id;
 
 	nd->u.scr.timerid = INVALID_TIMER;

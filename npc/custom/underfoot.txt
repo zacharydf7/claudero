@@ -81,13 +81,13 @@ function	script	F_LooseEnd	{
 OnTouch:
 	if (!callfunc("F_LooseEnd"))
 		end;
-	disablenpc strnpcinfo(0);
+	disablenpc;	// without its name, so that a run's copies (waystones.txt) mean themselves
 	initnpctimer;
 	end;
 
 OnTimer40000:
 	stopnpctimer;
-	enablenpc strnpcinfo(0);
+	enablenpc;
 	end;
 }
 a6_under,20,14,0	duplicate(LooseEnd)	End of Thread#ue0	4_ROPEPILE,1,1
@@ -108,24 +108,49 @@ a6_under,304,284,0	duplicate(LooseEnd)	End of Thread#ue14	4_ROPEPILE,1,1
 a6_under,376,204,0	duplicate(LooseEnd)	End of Thread#ue15	4_ROPEPILE,1,1
 a6_under,368,16,0	duplicate(LooseEnd)	End of Thread#ue16	4_ROPEPILE,1,1
 a6_under,374,366,0	duplicate(LooseEnd)	End of Thread#ue17	4_ROPEPILE,1,1
+// The same on the Waystones' copy of the map (waystones.txt).
+ws_under,20,14,0	duplicate(LooseEnd)	End of Thread#wue0	4_ROPEPILE,1,1
+ws_under,28,192,0	duplicate(LooseEnd)	End of Thread#wue1	4_ROPEPILE,1,1
+ws_under,36,358,0	duplicate(LooseEnd)	End of Thread#wue2	4_ROPEPILE,1,1
+ws_under,86,98,0	duplicate(LooseEnd)	End of Thread#wue3	4_ROPEPILE,1,1
+ws_under,98,274,0	duplicate(LooseEnd)	End of Thread#wue4	4_ROPEPILE,1,1
+ws_under,116,14,0	duplicate(LooseEnd)	End of Thread#wue5	4_ROPEPILE,1,1
+ws_under,132,178,0	duplicate(LooseEnd)	End of Thread#wue6	4_ROPEPILE,1,1
+ws_under,136,374,0	duplicate(LooseEnd)	End of Thread#wue7	4_ROPEPILE,1,1
+ws_under,192,70,0	duplicate(LooseEnd)	End of Thread#wue8	4_ROPEPILE,1,1
+ws_under,194,248,0	duplicate(LooseEnd)	End of Thread#wue9	4_ROPEPILE,1,1
+ws_under,232,376,0	duplicate(LooseEnd)	End of Thread#wue10	4_ROPEPILE,1,1
+ws_under,274,200,0	duplicate(LooseEnd)	End of Thread#wue11	4_ROPEPILE,1,1
+ws_under,278,14,0	duplicate(LooseEnd)	End of Thread#wue12	4_ROPEPILE,1,1
+ws_under,262,96,0	duplicate(LooseEnd)	End of Thread#wue13	4_ROPEPILE,1,1
+ws_under,304,284,0	duplicate(LooseEnd)	End of Thread#wue14	4_ROPEPILE,1,1
+ws_under,376,204,0	duplicate(LooseEnd)	End of Thread#wue15	4_ROPEPILE,1,1
+ws_under,368,16,0	duplicate(LooseEnd)	End of Thread#wue16	4_ROPEPILE,1,1
+ws_under,374,366,0	duplicate(LooseEnd)	End of Thread#wue17	4_ROPEPILE,1,1
 
 -	script	MouseHoles	-1,{
 OnInit:
-	mobhole "a6_under",70,382;
-	mobhole "a6_under",160,382;
-	mobhole "a6_under",250,382;
-	mobhole "a6_under",345,382;
-	mobhole "a6_under",11,242;
-	mobhole "a6_under",379,77;
-	mobhole "a6_under",379,227;
-	mobhole "a6_under",226,34;
-	mobhole "a6_under",206,189;
-	mobhole "a6_under",312,302;
-	mobhole "a6_under",335,131;
-	mobhole "a6_under",146,247;
-	mobhole "a6_under",80,65;
-	mobhole "a6_under",60,151;
+	callfunc "F_MouseHoles", "a6_under";
 	end;
+}
+
+// F_MouseHoles <map>: Underfoot's mouse holes, on a6_under or a Waystone's copy of it.
+function	script	F_MouseHoles	{
+	mobhole getarg(0),70,382;
+	mobhole getarg(0),160,382;
+	mobhole getarg(0),250,382;
+	mobhole getarg(0),345,382;
+	mobhole getarg(0),11,242;
+	mobhole getarg(0),379,77;
+	mobhole getarg(0),379,227;
+	mobhole getarg(0),226,34;
+	mobhole getarg(0),206,189;
+	mobhole getarg(0),312,302;
+	mobhole getarg(0),335,131;
+	mobhole getarg(0),146,247;
+	mobhole getarg(0),80,65;
+	mobhole getarg(0),60,151;
+	return;
 }
 
 //===== What Did He Lose? ====================================

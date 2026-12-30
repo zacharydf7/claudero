@@ -1737,6 +1737,8 @@
 31855,Redline@WZ_HEAVENDRIVE,attack,91,5,1200,1000,9000,no,target,always,0,,,,,,,
 // The Limbo guardian (npc/custom/waystones.txt). Its moves are its big attacks, so it only hits hard in between.
 31911,Stalemate@NPC_CRITICALSLASH,attack,170,1,1000,500,5000,no,target,always,0,,,,,,6,
+// The Oblivion guardian (npc/custom/waystones.txt). Being forgotten is its big attack, so it only hits hard in between.
+31975,Nobody in Particular@NPC_CRITICALSLASH,attack,170,1,1000,500,5000,no,target,always,0,,,,,,6,
 31916,Elevenses@NPC_COMBOATTACK,attack,171,1,1000,0,5000,yes,target,always,0,,,,,,,
 31917,Blotter@NPC_COMBOATTACK,attack,171,1,1000,0,5000,yes,target,always,0,,,,,,,
 31917,Blotter@NPC_GUIDEDATTACK,attack,172,1,5000,0,5000,no,target,always,0,,,,,,,

@@ -1376,6 +1376,7 @@ OnInit:
 	callsub S_Card, 63539, 246, 3, 5, 7, 10, 12, 55, 2, 3, 5, 6, 8, 67, 2, 3, 5, 6, 8, 4, 1, 2, 3, 4, 5;	// Skeleton General Ringleader Card
 	callsub S_Card, 63540, 10, 1, 2, 3, 4, 5, 13, 2, 4, 6, 8, 10;	// Manananggal Ringleader Card
 	callsub S_Card, 63541, 30, 2, 4, 6, 8, 9, 16, 1, 2, 3, 3, 3;	// Celia Ringleader Card
+	callsub S_Card, 63542, 8, 1, 2, 3, 4, 5;	// Nobody in Particular Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

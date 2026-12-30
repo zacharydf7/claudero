@@ -3947,4 +3947,24 @@ a4_rift2_16.rsw#c_tower2_.rsw#
 a4_rift2_16.gat#c_tower2_.gat#
 a4_rift2_16.gnd#c_tower2_.gnd#
 유저인터페이스\map\a4_rift2_16.bmp#유저인터페이스\map\c_tower2_.bmp#
+ws_desk.rsw#a6_desk.rsw#
+ws_desk.gat#a6_desk.gat#
+ws_desk.gnd#a6_desk.gnd#
+유저인터페이스\map\ws_desk.bmp#유저인터페이스\map\a6_desk.bmp#
+ws_folio.rsw#a6_folio.rsw#
+ws_folio.gat#a6_folio.gat#
+ws_folio.gnd#a6_folio.gnd#
+유저인터페이스\map\ws_folio.bmp#유저인터페이스\map\a6_folio.bmp#
+ws_under.rsw#a6_under.rsw#
+ws_under.gat#a6_under.gat#
+ws_under.gnd#a6_under.gnd#
+유저인터페이스\map\ws_under.bmp#유저인터페이스\map\a6_under.bmp#
+ws_drawer.rsw#a6_drawer.rsw#
+ws_drawer.gat#a6_drawer.gat#
+ws_drawer.gnd#a6_drawer.gnd#
+유저인터페이스\map\ws_drawer.bmp#유저인터페이스\map\a6_drawer.bmp#
+ws_ink.rsw#a6_ink.rsw#
+ws_ink.gat#a6_ink.gat#
+ws_ink.gnd#a6_ink.gnd#
+유저인터페이스\map\ws_ink.bmp#유저인터페이스\map\a6_ink.bmp#
 // --- End of custom maps ---

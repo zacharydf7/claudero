@@ -98,6 +98,20 @@ def early_calls(text):
     return found
 
 
+def early_copies(texts):
+    """The NPCs that a script copies before they're loaded, which leaves the copies out. <texts> are the scripts in the
+    order they load in."""
+    line = re.compile(r'^[^/\s][^\t\n]*\t(?:script(?:\(\w+\))?|\w*shop|duplicate\(([^)\n]+)\))\t([^\t\n]+)\t', re.M)
+    ours = {made[2].split('::')[-1] for text in texts for made in line.finditer(text)}
+    loaded, found = set(), []
+    for text in texts:
+        for made in line.finditer(text):
+            if made[1] in ours - loaded:
+                found.append(made[1])
+            loaded.add(made[2].split('::')[-1])
+    return found
+
+
 def guarded_indexes(text):
     """The indexes in a ?: that seems to keep them from going below 0, because something is taken off them, they're what
     inarray finds, or the choice asks whether they're below 0: both sides are always worked out, and an index below 0
@@ -395,6 +409,18 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_call_a_function_by_name_before_it_is_defined_when_loaded(self):
         self.assertEqual({path.name: early_calls(path.read_text(encoding='utf-8')) for path in SCRIPTS
                           if early_calls(path.read_text(encoding='utf-8'))}, {})
+
+    def test_early_copies_should_find_only_copies_of_later_npcs_when_given_scripts_in_order(self):
+        mill = '-\tscript\tMill::Mill\t-1,{\n\tend;\n}\na,1,1,0\tduplicate(Mill)\tMill#1\t-1\n'
+        shop = '-\tshop\tStall#1\t-1,501:-1\n'
+        copies = ('a,2,2,0\tduplicate(Mill)\tMill#2\t-1\na,3,3,0\tduplicate(Stall#1)\tStall#2\t-1\n'
+                  'b,1,1,0\tduplicate(Official)\tHis\t-1\n')
+        self.assertEqual(early_copies([mill, shop, copies]), [])
+        self.assertEqual(early_copies([copies, mill, shop]), ['Mill', 'Stall#1'])
+
+    def test_scripts_should_not_copy_an_npc_before_it_is_loaded_when_the_server_starts(self):
+        names = re.findall(r'^npc: (npc/custom/\S+\.txt)', (ROOT / 'npc/scripts_custom.conf').read_text(encoding='utf-8'), re.M)
+        self.assertEqual(early_copies([(ROOT / name).read_text(encoding='utf-8') for name in names]), [])
 
     def test_lost_labels_should_find_only_missing_ones_when_given_an_npc_and_its_duplicate(self):
         npc = '-\tscript\tMill\t-1,{\nOnGrind:\n\tend;\n}\na,1,1,0\tduplicate(Mill)\tMill#2\t-1\n'

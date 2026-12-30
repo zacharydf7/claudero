@@ -17,10 +17,11 @@ struct block_list;
 struct s_item_drop;
 struct status_data;
 
-/// The Bottom Drawer's families: monsters with mob_db.yml's Leaves that spawn around the same cell. When one falls, the
-/// others share its strength, and all of them get what it leaves, unless one of them is an elite: then that one gets it
-/// all. What mob_db.yml has it drop waits for the last one, and what scripts pay for a kill (loot.txt) doesn't. Nobody
-/// comes back until the last one has fallen, and then they all do.
+/// The Bottom Drawer's families: monsters with mob_db.yml's Leaves that spawn around the same cell, or that a script
+/// puts together (UMOB_FAMILY). When one falls, the others share its strength, and all of them get what it leaves,
+/// unless one of them is an elite: then that one gets it all. What mob_db.yml has it drop waits for the last one, and
+/// what scripts pay for a kill (loot.txt) doesn't. Nobody comes back until the last one has fallen, and then they all
+/// do.
 
 /// What a monster leaves its family, besides its strength
 enum e_leaves : uint8 {
@@ -68,6 +69,7 @@ struct s_heir {
 };
 
 void family_spawn(mob_data &md);
+void family_join(mob_data &md, int32 number);
 bool family_keeps(mob_data &md, const std::shared_ptr<s_item_drop> &item, int32 rate);
 std::vector<std::pair<std::shared_ptr<s_item_drop>, int32>> family_left(const mob_data &md);
 void family_fallen(mob_data &md, block_list *src);

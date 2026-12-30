@@ -792,7 +792,8 @@ function	script	F_DeepBoss	{
 }
 
 // callfunc("F_DeepBossUp", <monster>, <x>, <y>, "<label>"): spawns a run's boss there, with its HP grown with the party
-// ('BossMult), and its death told to the guide's <label>. Returns its unit.
+// ('BossMult), and its death told to the guide's <label>. Returns its unit. It has 2.1 billion HP at most, about
+// what a signed 32-bit number holds, and takes less damage instead for what's above that.
 function	script	F_DeepBossUp	{
 	monster instance_mapname('Map$), getarg(1), getarg(2), "--ja--", getarg(0), 1, 'Guide$ + "::" + getarg(3),
 		Size_Large;
@@ -803,6 +804,10 @@ function	script	F_DeepBossUp	{
 		callfunc "F_WayBoss", .@boss;
 	getunitdata .@boss, .@b;
 	.@hp = .@b[UMOB_MAXHP] * 'BossMult / 10;
+	if (.@hp > 2100000000) {
+		setunitdata .@boss, UMOB_DAMAGETAKEN, 100 * 2100000000 / .@hp;
+		.@hp = 2100000000;
+	}
 	setunitdata .@boss, UMOB_MAXHP, .@hp;
 	setunitdata .@boss, UMOB_HP, .@hp;
 	return .@boss;

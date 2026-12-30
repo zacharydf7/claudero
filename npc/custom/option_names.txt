@@ -992,6 +992,11 @@ OnInit:
 	.Text$[993] = "Map: The Splash";
 	.Text$[994] = "Map: The Backwater";
 	.Text$[995] = "Map: The Last Second";
+	.Text$[996] = "Map: The Long Desk";
+	.Text$[997] = "Map: Folio";
+	.Text$[998] = "Map: Underfoot";
+	.Text$[999] = "Map: The Bottom Drawer";
+	.Text$[1000] = "Map: The Inkwell";
 	.Family$[0] = "STR, AGI, VIT, INT, DEX, LUK";
 	.Family$[1] = "All Stats";
 	.Family$[2] = "Max HP";

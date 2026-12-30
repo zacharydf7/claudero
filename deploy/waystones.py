@@ -1,17 +1,19 @@
-"""Writes npc/custom/waystone_maps.txt: the Star Atlas's Waystone maps (deploy/maps.py's WAYSTONES, then LIMBO), for the
-run framework in npc/custom/instances.txt. For each map it picks the entrance and spreads the objectives over the ground
-players can walk to from it, and it takes the monsters: an Act 4, 5 or 6 area's own spawns, or a classic floor's
-official ones. The last map is BOARD, where the Limbo band's guardian is faced and nothing else is. It writes:
+"""Writes npc/custom/waystone_maps.txt: the Star Atlas's Waystone maps (deploy/maps.py's WAYSTONES, LIMBO and BOARD, and
+OBLIVION and BLANK), for the run framework in npc/custom/instances.txt. For each map it picks the entrance and
+spreads the objectives over the ground players can walk to from it, and it takes the monsters: an Act 4, 5 or 6 area's
+own spawns, or a classic floor's official ones. BOARD and BLANK are where the Limbo and Oblivion bands' guardians are
+faced, and nothing else is there. It writes:
 - F_WayMap <map>, which sets the map's run variables (its map, monsters, waves, boss and Hell boss, Frost Wells
   and roaming box), and $@WayMap$ and $@WayName$, the maps and their names, in the Atlas's order
 - $@WayBoss and $@WayHellBoss, each map's boss and Hell boss, for the Atlas tree's Two Thrones (atlas.txt)
-- $@WayMapOpt, each map's option, and $@WayLimbo, the first of the Limbo band's maps
+- $@WayMapOpt, each map's option, $@WayLimbo and $@WayOblivion, the first of those bands' maps, and $@WayBoard and
+  $@WayBlank, their guardians'
 - each map's duplicates of DeepGuide, DeepWard, DeepRelic, DeepBrazier and DeepChest, and of the Atlas tree's
   AtlasChest and AtlasVein, which it moves into place, named <name>#<100 + map> so the framework's number after # still
   ends in the relic's or brazier's digit
 - db/import/instance_db.yml's Waystone entries, between their markers
 - the client's text for the first twelve maps' options (127 to 138, in addrandomoptionnametable.lub), "Map: <name>"; the
-  Limbo band's have options of their own, written by deploy/skill_affixes/build.py
+  later bands' have options of their own, written by deploy/skill_affixes/build.py
 - $@WayCatOpt, the catalysts' options in the catalyst items' order (60186 to 60205), and $@WayCatMob1 to
   $@WayCatMob20, the monsters each catalyst brings into a run: the strongest that spawn regularly in the world and
   the acts, of its race or element, that drop a card and aren't bosses; and the catalyst options' client text,
@@ -31,7 +33,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import BOARD, LIMBO, WAYSTONES, read_cache  # noqa: E402
+from maps import BLANK, BOARD, LIMBO, OBLIVION, WAYSTONES, read_cache  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('bestiary_build', ROOT / 'deploy/bestiary/build.py')
 bestiary = importlib.util.module_from_spec(_spec)
@@ -39,7 +41,7 @@ _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/waystone_maps.txt'
 INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
-FIRST_INSTANCE, FIRST_LIMBO = 110, 147
+FIRST_INSTANCE, FIRST_LIMBO, FIRST_OBLIVION = 110, 147, 156
 # Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
 REACH = 70
 # The ground is open for this many cells around the boss, or for as many as the map has, so it doesn't stand in a doorway
@@ -56,7 +58,8 @@ NAME_TABLE = ROOT / 'client-patch/data/luafiles514/lua files/datainfo/addrandomo
 MAP_OPTIONS = ['RACE_IGNORE_DEF_PERCENT_' + race for race in
                ('NOTHING', 'UNDEAD', 'ANIMAL', 'PLANT', 'INSECT', 'FISHS', 'DEVIL', 'HUMAN', 'ANGEL', 'DRAGON')]
 MAP_OPTIONS += ['RACE_IGNORE_MDEF_PERCENT_NOTHING', 'RACE_IGNORE_MDEF_PERCENT_UNDEAD']
-LIMBO_OPTIONS = ['VAR_WAYMAP_' + name.removeprefix('ws_').upper() for name, *_ in LIMBO]
+# The options of the maps that have their own, the Limbo and the Oblivion band's
+OWN_OPTIONS = {name: 'VAR_WAYMAP_' + name.removeprefix('ws_').upper() for name, *_ in [*LIMBO, *OBLIVION]}
 # The catalysts, in their items' order: the client entry each one's option reuses (its ID in
 # db/import/item_randomopt_db.yml), the mob_db field and value it picks monsters by, and its name in the client's text.
 CATALYSTS = [(option, 'Race', race, shown) for option, race, shown in (
@@ -85,10 +88,10 @@ WARD_WALK = 12
 # level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
 HELL_BOSSES = {'ws_heath': 1373, 'ws_abbey': 1039, 'ws_damned': 1630, 'ws_cloud': 1059, 'ws_rime': 1252,
                'ws_temple': 1251, 'ws_clock': 1046}
-# The Limbo band's guardian (npc/custom/waystones.txt, F_WayBoard), where it starts, and the cells of its board
-GUARDIAN = 31911
-BOARD_BOSS = (63, 65)
-BOARD_CELLS = (36, 38, 83, 85)
+# The maps where a band's guardian is faced (npc/custom/waystones.txt, F_WayBoard and F_WayBlank): the guardian, where
+# it starts, the cells its fight goes by, and the area whose monsters it calls
+ARENAS = {BOARD[0]: (31911, (63, 65), (36, 38, 83, 85), 'a6_tarry'),
+          BLANK[0]: (31975, (50, 50), (32, 32, 67, 67), 'a6_folio')}
 INSTANCE_BEGIN = '  # --- Waystone maps, written by deploy/waystones.py ---'
 INSTANCE_END = '  # --- End of Waystone maps ---'
 
@@ -114,8 +117,9 @@ def ward_room(cells, xs, ys, ward):
 def area_monsters(mobs, here, everything):
     """An area's pack monsters and its boss, from its spawns <here> ((monster, count) pairs). The pack monsters are
     its regular ones (not bosses, spawned in groups, at least REGULAR in all, no plants), most common first and at most
-    six. With <everything> (the Limbo band and the Labyrinth), plants and those that spawn one by one count too. The
-    boss is an MVP, else the area's own boss (a monster that spawns alone), else the strongest monster there."""
+    six. With <everything> (the Limbo band, those after it and the Labyrinth), plants and those that spawn one by one
+    count too. The boss is an MVP, else the area's own boss (a monster that spawns alone), else the strongest monster
+    there."""
     regular, total = {}, {}
     for mob, count in here:
         total[mob] = total.get(mob, 0) + count
@@ -261,6 +265,14 @@ def npcs(name, index, title, source, guide, ward, relics, braziers, door):
     return places
 
 
+def instance_number(index):
+    """The ID of a map's entry in instance_db.yml: each band with maps of its own has a run of them."""
+    limbo, oblivion = len(WAYSTONES) + 1, len(WAYSTONES) + len(LIMBO) + 2
+    if index < limbo:
+        return FIRST_INSTANCE + index - 1
+    return FIRST_LIMBO + index - limbo if index < oblivion else FIRST_OBLIVION + index - oblivion
+
+
 def instance(number, name, title, door):
     """A map's entry in instance_db.yml."""
     return [f'  - Id: {number}',
@@ -280,7 +292,21 @@ def main():
     setup, places, instances = [], [], []
     names, shown, bosses, hells = [], [], [], []
     limbo = len(WAYSTONES) + 1
-    for index, (name, source, title, start) in enumerate([*WAYSTONES, *LIMBO], 1):
+    for index, (name, source, title, start) in enumerate([*WAYSTONES, *LIMBO, BOARD, *OBLIVION, BLANK], 1):
+        names.append(name)
+        shown.append(title.split(': ', 1)[1])
+        if name in ARENAS:
+            # One spot of each kind, out of the way: only the guide and the chest are ever shown there.
+            guardian, boss_at, field, area = ARENAS[name]
+            pool, _boss = area_monsters(mobs, found[area], True)
+            away = (10, 10)
+            setup += case(index, name, title, pool, mobs, guardian, guardian, boss_at, [boss_at] * 4, field)
+            places += npcs(name, index, title, source, (start[0] + 4, start[1] + 2), away, [away] * 10, [away] * 4,
+                           start)
+            instances += instance(instance_number(index), name, title, start)
+            bosses.append(0)
+            hells.append(0)
+            continue
         pool, boss = area_monsters(mobs, found[source], index >= limbo)
         assert len(pool) >= 4, f'{name}: fewer than four regular monsters on {source}'
 
@@ -306,30 +332,18 @@ def main():
                      if c != door)
 
         hell = boss if index >= limbo or mobs[boss].get('MvpExp', 0) else HELL_BOSSES[name]
-        names.append(name)
-        shown.append(title.split(': ', 1)[1])
         bosses.append(boss)
         hells.append(hell)
         setup += case(index, name, title, pool, mobs, boss, hell, boss_at, wells, roam)
         places += npcs(name, index, title, source, guide, ward, relics, braziers, door)
-        instances += instance(FIRST_INSTANCE + index - 1 if index < limbo else FIRST_LIMBO + index - limbo, name, title,
-                              door)
-    # The guardian's board has one spot of each kind, out of the way: only the guide and the chest are ever shown there.
-    # The monsters it calls are Tarry's.
-    name, source, title, door = BOARD
-    index += 1
-    pool, _boss = area_monsters(mobs, found['a6_tarry'], True)
-    away = (10, 10)
-    setup += case(index, name, title, pool, mobs, GUARDIAN, GUARDIAN, BOARD_BOSS, [BOARD_BOSS] * 4, BOARD_CELLS)
-    places += npcs(name, index, title, source, (door[0] + 4, door[1] + 2), away, [away] * 10, [away] * 4, door)
-    instances += instance(FIRST_LIMBO + index - limbo, name, title, door)
-    names.append(name)
-    shown.append(title.split(': ', 1)[1])
+        instances += instance(instance_number(index), name, title, door)
 
     pools = catalyst_pools(mobs)
     options = {name: int(i) for i, name in re.findall(r'- Id: (\d+)\s+Option: (\w+)',
                                                        OPTION_DB.read_text(encoding='utf-8'))}
     catalyst_ids = {option: options[option] for option, *_ in CATALYSTS}
+    first = dict(zip(names, MAP_OPTIONS))
+    map_ids = [0 if name in ARENAS else options[OWN_OPTIONS.get(name) or first[name]] for name in names]
     OUT.write_text('\n'.join([
         '//===== Waystone maps =========================================',
         '//= Written by deploy/waystones.py: the Star Atlas\'s Waystone maps (npc/custom/waystones.txt), with their',
@@ -342,9 +356,12 @@ def main():
         'OnInit:',
         f'\tsetarray $@WayMap$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in names)};',
         f'\tsetarray $@WayName$[1], {", ".join(f"{chr(34)}{n}{chr(34)}" for n in shown)};',
-        f'\tsetarray $@WayMapOpt[1], {", ".join(str(options[option]) for option in MAP_OPTIONS + LIMBO_OPTIONS)};',
+        '\t// No Waystone leads to a guardian\'s map, so those have no option and no boss of their own.',
+        f'\tsetarray $@WayMapOpt[1], {", ".join(map(str, map_ids))};',
         f'\t$@WayLimbo = {limbo};\t// the first of the maps for Tiers 31 to 35',
-        f'\t$@WayBoard = {index};\t// the board their guardian is faced on',
+        f'\t$@WayBoard = {names.index(BOARD[0]) + 1};\t// the board their guardian is faced on',
+        f'\t$@WayOblivion = {names.index(OBLIVION[0][0]) + 1};\t// the first of the maps for Tiers 36 to 40',
+        f'\t$@WayBlank = {names.index(BLANK[0]) + 1};\t// the sheet of paper their guardian is faced on',
         f'\tsetarray $@WayBoss[1], {", ".join(map(str, bosses))};',
         f'\tsetarray $@WayHellBoss[1], {", ".join(map(str, hells))};',
         f'\tsetarray $@WayCatOpt[1], {", ".join(str(catalyst_ids[option]) for option, *_ in CATALYSTS)};',

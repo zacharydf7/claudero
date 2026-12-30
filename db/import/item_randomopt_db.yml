@@ -4005,5 +4005,25 @@ Body:
     Option: VAR_WAYMAP_LAST
     Script: |
       end;
+  - Id: 996
+    Option: VAR_WAYMAP_DESK
+    Script: |
+      end;
+  - Id: 997
+    Option: VAR_WAYMAP_FOLIO
+    Script: |
+      end;
+  - Id: 998
+    Option: VAR_WAYMAP_UNDER
+    Script: |
+      end;
+  - Id: 999
+    Option: VAR_WAYMAP_DRAWER
+    Script: |
+      end;
+  - Id: 1000
+    Option: VAR_WAYMAP_INK
+    Script: |
+      end;
 
   # End of the generated skill bonuses

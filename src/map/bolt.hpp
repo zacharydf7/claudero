@@ -45,9 +45,13 @@ struct s_bolt {
 	t_tick shown = 0; ///< When its shine was last shown
 	t_tick spilled = 0; ///< When it last spilled a coin
 	int32 coins = 0; ///< How many it has spilled
+	t_tick errand = 0; ///< Until when a script has it wait at a cell instead of fighting (bolt_errand), or 0
+	int16 errand_x = 0, errand_y = 0; ///< That cell
 };
 
 void bolt_hole(int16 m, int16 x, int16 y);
+void bolt_forget(int16 m);
+bool bolt_errand(mob_data &md, int16 x, int16 y, t_tick time);
 bool bolt_wants(const flooritem_data &fitem);
 void bolt_hurt(mob_data &md, block_list *src);
 bool bolt_run(mob_data &md, t_tick tick);

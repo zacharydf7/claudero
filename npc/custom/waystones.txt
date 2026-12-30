@@ -4,7 +4,7 @@
 //= Paragon (paragon.txt) and has beaten Act 5, or whose account has opened the Atlas's Waystones before (#WayOpen).
 //= The runs use the act instances' framework (instances.txt). The Rift objective (F_DeepRift) is here, and the act
 //= runs use it too.
-//= - A Waystone ($@WayItem, one item for each tier from 1 to 35) holds its map and up to four modifiers in its random
+//= - A Waystone ($@WayItem, one item for each tier from 1 to 40) holds its map and up to four modifiers in its random
 //=   options: option $@WayMapOpt[<map>] for the map (value 1), then $@WayModOpt + <modifier> with its value. They
 //=   are armor that no job can wear, so the client shows the options, whose text is in the client's
 //=   addrandomoptionnametable.lub. A catalyst takes a modifier's slot: option $@WayCatOpt[<catalyst>] (value 1). A
@@ -22,8 +22,10 @@
 //=   (F_WayYoke) in place of Havoc's traits. Its guardian answers a Tier 25 Waystone, for the fifth, and opens the
 //=   Revision band, Tiers 26 to 30, whose packs come in drafts that get better (F_WayDraft) in place of Strife's trait.
 //=   Its guardian answers a Tier 30 Waystone, for the sixth, and opens the Limbo band, Tiers 31 to 35, on maps of its
-//=   own (F_WayAnyMap), where each pack has an Early monster (F_WayEarly) in place of Revision's drafts. Its guardian
-//=   answers a Tier 35 Waystone, for the seventh.
+//=   own (F_WayMaps), where each pack has an Early monster (F_WayEarly) in place of Revision's drafts. Its guardian
+//=   answers a Tier 35 Waystone, for the seventh, and opens the Oblivion band, Tiers 36 to 40, on maps of its own
+//=   again, where each pack has an Acting monster, and whoever's first takes its place when it falls (F_WayActing,
+//=   WayPlace). Its guardian answers a Tier 40 Waystone, for the eighth.
 //= - A run holds what the Atlas tree of whoever opened its Waystone adds to it (atlas.txt).
 //= - The Atlas uses up a Waystone for each run. It always opens a plain Tier 1 for free, and sells a plain Waystone
 //=   of any tier up to one past the account's best clear (#WayBest) for Marks.
@@ -46,7 +48,7 @@
 OnInit:
 	setarray $@WayItem[1], 60209, 60210, 60211, 60212, 60213, 60474, 60475, 60476, 60477, 60478, 60546, 60547,
 		60548, 60549, 60550, 60551, 60552, 60553, 60554, 60555, 60676, 60677, 60678, 60679, 60680, 60765, 60766,
-		60767, 60768, 60769, 60805, 60806, 60807, 60808, 60809;
+		60767, 60768, 60769, 60805, 60806, 60807, 60808, 60809, 60842, 60843, 60844, 60845, 60846;
 	$@WayModOpt = 139;
 	// The modifiers, in option order: Swarming, Hardened, Savage, Hasty, Evasive, Armored, Accurate and Timed, with the
 	// lowest and highest value a Waystone rolls. Timed's value is the minutes to clear the run in for its bonus. Their
@@ -59,11 +61,12 @@ OnInit:
 	// ones, which raise nothing), and the account variable that counts its kills (its classes go in the
 	// same name with "Job$" added) for the Honors, then its brief's advice, what it shouts at 75%, 50% and 25% of its
 	// HP, and the announcement at 50% (%s is its name).
-	setarray $@WayGuardBand$[1], "Dread", "Hell", "Inferno", "Havoc", "Strife", "Revision", "Limbo";
-	setarray $@WayGuardian[1], 31424, 31549, 31597, 31636, 31711, 31855, 31911;	// Dreadmare to Stalemate
-	setarray $@WayShard[1], 31425, 31550, 0, 0, 0, 0, 0;	// Dread Shards, Hellfire Braziers
+	setarray $@WayGuardBand$[1], "Dread", "Hell", "Inferno", "Havoc", "Strife", "Revision", "Limbo", "Oblivion";
+	// Dreadmare to Nobody in Particular
+	setarray $@WayGuardian[1], 31424, 31549, 31597, 31636, 31711, 31855, 31911, 31975;
+	setarray $@WayShard[1], 31425, 31550, 0, 0, 0, 0, 0, 0;	// Dread Shards, Hellfire Braziers
 	setarray $@WayGuardVar$[1], "#WayGuardian", "#WayHellGuardian", "#WayInfernoGuardian", "#WayHavocGuardian",
-		"#WayStrifeGuardian", "#WayRevisionGuardian", "#WayLimboGuardian";
+		"#WayStrifeGuardian", "#WayRevisionGuardian", "#WayLimboGuardian", "#WayOblivionGuardian";
 	setarray $@WayGuardBrief$[1], "At half health it raises Dread Shards that mend it, so break them.",
 		"It changes its element as it weakens, and at half health it lights Hellfire Braziers that shield it, so put " +
 		"them out. When its meteors mark the ground, step out of the circle before they fall.",
@@ -80,22 +83,27 @@ OnInit:
 		"on, it changes its mind 2 seconds after each order, and only the second one counts.",
 		"It plays chess, by the rules. It becomes a piece, and marks its own square and every square that piece can " +
 		"take. 4 seconds later it takes one: anybody on a marked square or off the board loses 35% of their HP. " +
-		"Then it's your move. It stands still for 3 seconds, or for 6 if it took nobody.";
+		"Then it's your move. It stands still for 3 seconds, or for 6 if it took nobody.",
+		"It forgets things. It marks a field, and 4 seconds later there's nothing there anymore: anybody on it loses " +
+		"35% of their HP, and standing on it costs 4% a second from then on. A name lies in the middle of each blank " +
+		"field. Stand on it for 2 seconds, and the field's back. The guardian then takes half again as much " +
+		"damage for 6 seconds.";
 	setarray $@WayGuardShout75$[1], "Sleep, and dream of me.", "My flesh burns away. I remain!", "Hotter. HOTTER!",
 		"The sky is mine. You only stand under it.", "Pull! All of you, PULL!",
-		"I have some notes.", "Ah. You've played before.";
+		"I have some notes.", "Ah. You've played before.", "I had people for this, once.";
 	setarray $@WayGuardShout50$[1], "The dread holds me together!", "Burn for me, braziers!",
 		"Your water is steam to me!", "Once was a warning!", "It bounces, if you throw it hard enough!",
-		"No. No! This is all WRONG!", "Then I suppose she'd better come out.";
+		"No. No! This is all WRONG!", "Then I suppose she'd better come out.", "What was I saying?";
 	setarray $@WayGuardShout25$[1], "Wake up, then. Wake up screaming!", "Feel the firestorm!",
 		"Then we all burn together!", "I'll bring the sky down on you!",
 		"Everything breaks! I only have to keep swinging!", "It's due TODAY!",
-		"We could call it a draw. No? No.";
+		"We could call it a draw. No? No.", "Don't go. I'll only forget you were here.";
 	setarray $@WayGuardRaise$[1], "Dread Shards are mending %s! Break them!",
 		"Hellfire Braziers are shielding %s! Put them out!", "%s has boiled two of the Frost Wells dry!",
 		"%s dives twice now, the second time across the first!",
 		"%s's hammer comes down twice now!", "%s changes its mind now! Do what it says last!",
-		"%s plays the queen now, too! She moves like a rook and a bishop in one!";
+		"%s plays the queen now, too! She moves like a rook and a bishop in one!",
+		"%s forgets two fields at a time now!";
 	// What each band sets, from band 1 (F_WayBand).
 	// Third-class gear outgrows the power curve, which comes from the acts' monsters, so from Inferno up a run's
 	// monsters get this percent of its HP and ATK (F_WayScale). A map's boss gets the HP but not the ATK, since its own
@@ -105,21 +113,22 @@ OnInit:
 	// often the map's own uniques drop (loot.txt), a kill's EXP floor at the band's first tier and what each tier adds
 	// to it (F_WayKill), about a monster's of the run's level in the third-class areas, and the Tempering Stone in the
 	// chest (F_WayChest).
-	setarray $@WayBandHp, 100, 100, 100, 250, 250, 250, 2000, 2000;
-	setarray $@WayBandAtk, 100, 100, 100, 190, 190, 190, 200, 200;
+	setarray $@WayBandHp, 100, 100, 100, 250, 250, 250, 2000, 2000, 2000;
+	setarray $@WayBandAtk, 100, 100, 100, 190, 190, 190, 200, 200, 200;
 	$@WayBandOwn = 200;	// monsters of this level and up already have what fourth classes need, so they get neither
-	setarray $@WayBandLeast[1], 0, 0, 0, 41000, 41000, 41000, 41000;
-	setarray $@WayBandDrop[1], 3, 3, 5, 5, 5, 5, 5;
-	setarray $@WayBandFloor[1], 17500, 35000, 330000, 720000, 1040000, 1950000, 3450000;
-	setarray $@WayBandFloorUp[1], 3500, 3500, 85000, 60000, 32500, 240000, 575000;
-	setarray $@WayBandStone[1], 0, 0, 60538, 60556, 60578, 60728, 60782;	// Soulfall's to Standstill
+	setarray $@WayBandLeast[1], 0, 0, 0, 41000, 41000, 41000, 41000, 41000;
+	setarray $@WayBandDrop[1], 3, 3, 5, 5, 5, 5, 5, 5;
+	setarray $@WayBandFloor[1], 17500, 35000, 330000, 720000, 1040000, 1950000, 3450000, 8350000;
+	setarray $@WayBandFloorUp[1], 3500, 3500, 85000, 60000, 32500, 240000, 575000, 1200000;
+	setarray $@WayBandStone[1], 0, 0, 60538, 60556, 60578, 60728, 60782, 60815;	// Soulfall's to the Vacancy's
 	// The chest's EXP at each tier, and its Tempering Stones. From Tier 11 up the EXP is about ten minutes' hunting in
 	// the area of the run's level.
 	setarray $@WayExp[1], 1000000, 1500000, 2000000, 2500000, 3000000, 3500000, 4000000, 4500000, 5000000, 5500000,
 		9000000, 12000000, 16000000, 22000000, 30000000, 41000000, 56000000, 76000000, 104000000, 117000000,
 		119000000, 124000000, 130000000, 135000000, 140000000, 245000000, 275000000, 305000000, 335000000, 365000000,
-		430000000, 490000000, 550000000, 620000000, 690000000;
-	setarray $@WayStones[11], 3, 4, 5, 6, 7, 3, 4, 5, 6, 7, 5, 5, 6, 6, 7, 5, 5, 6, 6, 7, 5, 5, 6, 6, 7;
+		430000000, 490000000, 550000000, 620000000, 690000000, 1000000000, 1150000000, 1290000000, 1430000000,
+		1580000000;
+	setarray $@WayStones[11], 3, 4, 5, 6, 7, 3, 4, 5, 6, 7, 5, 5, 6, 6, 7, 5, 5, 6, 6, 7, 5, 5, 6, 6, 7, 5, 5, 6, 6, 7;
 	// The Hell band (Tiers 6 to 10): the percent of its monsters that come as elites with three modifiers, the percent
 	// chance each player is cast at every 2 seconds (F_WayCast), and the elements a third of a run's kinds of monster
 	// resist by half (F_WayResist).
@@ -176,6 +185,38 @@ OnInit:
 	$@WayBoardX = 36;
 	$@WayBoardY = 38;
 	$@WaySquare = 6;
+	// The Oblivion band (Tiers 36 to 40): how each of its maps works, from $@WayOblivion on; what an Acting monster is
+	// called, by how many have had its place; how many places can be vacant at once, for how many seconds, and how many
+	// cells away they come running from; for how many seconds whoever takes one has the damage, and the others stand
+	// around (WayPlace); and how many monsters are a family (F_WayKin).
+	setarray $@WayOblivionMap$, "Step in a puddle of ink, and your boots draw a line. Run a ring around monsters, " +
+		"and what's inside is cut off.",
+		"What a monster wears is its job. The hat comes off when it's half beaten, and you can put it on.",
+		"Pick up a loose end, and walk up to monsters to tie them together. Whatever picks up your loot runs for a " +
+		"mouse hole with it.",
+		"The monsters in a pack are a family. When one falls, the others get everything it had, and the last one has " +
+		"it all.",
+		"Every minute somebody makes a motion, and the monsters vote on it. If it's carried, it holds for everybody, " +
+		"you too, until the next count. Whoever falls doesn't vote.";
+	setarray $@WayActing$[1], "Acting", "Acting x2", "Acting x3";
+	$@WayPlaces = 8;
+	$@WayVacantFor = 6;
+	$@WayVacantReach = 9;
+	$@WayOfficeFor = 20;
+	$@WayIdleFor = 3;
+	$@WayFamily = 6;
+	// Nobody in Particular, the Oblivion guardian (F_WayBlank): the corner of its sheet's nine fields and their size,
+	// what they're called, from the southwest along the rows, and what it says when it forgets one and when somebody
+	// remembers.
+	$@WayBlankX = 32;
+	$@WayBlankY = 32;
+	$@WayFieldSize = 12;
+	setarray $@WayField$, "southwest", "south", "southeast", "west", "middle", "east", "northwest", "north",
+		"northeast";
+	setarray $@WayForget$, "What was this one for?", "There was something here.", "Somebody asked me for this. Who?",
+		"It can't have been important.";
+	setarray $@WayRecall$, "Oh. Oh, that was me, wasn't it?", "Yes. I remember that. I was happy.",
+		"That's my handwriting.";
 	// The least and most HP a map's boss has at level 99, raised along the power curve to the run's (F_WayBoss). The
 	// most is the Dread guardian's, and what $@WayBandHp adds to it makes the later guardians'.
 	$@WayBossLow = 300000;
@@ -203,9 +244,26 @@ function	script	F_WayRoll	{
 	return;
 }
 
+// F_WayMaps <tier>, <first>, <last>: sets the two variables to the first and the last map a Waystone of the tier can
+// lead to. The Limbo band and the Oblivion band have maps of their own.
+function	script	F_WayMaps	{
+	if (getarg(0) > 35) {
+		set getarg(1), $@WayOblivion;
+		set getarg(2), $@WayBlank - 1;
+	} else if (getarg(0) > 30) {
+		set getarg(1), $@WayLimbo;
+		set getarg(2), $@WayBoard - 1;
+	} else {
+		set getarg(1), 1;
+		set getarg(2), $@WayLimbo - 1;
+	}
+	return;
+}
+
 // callfunc("F_WayAnyMap", <tier>): a random map a Waystone of the tier can lead to.
 function	script	F_WayAnyMap	{
-	return getarg(0) > 30 ? rand($@WayLimbo, $@WayBoard - 1) : rand(1, $@WayLimbo - 1);
+	callfunc "F_WayMaps", getarg(0), .@first, .@last;
+	return rand(.@first, .@last);
 }
 
 // F_WayGive <tier>, <map>, <modifiers>: gives the attached player a Waystone of the tier, as F_WayRoll rolls it, for
@@ -333,8 +391,8 @@ function	script	F_WayLevel	{
 	return 98 + 4 * getarg(0);
 }
 
-// callfunc("F_WayBand", <tier>): a tier's band: 1 Dread, 2 Hell, 3 Inferno, 4 Havoc, 5 Strife, 6 Revision or 7 Limbo,
-// five tiers each. The World Root goes on past the last tier (world_root.txt), and stays in the last band.
+// callfunc("F_WayBand", <tier>): a tier's band: 1 Dread, 2 Hell, 3 Inferno, 4 Havoc, 5 Strife, 6 Revision, 7 Limbo or
+// 8 Oblivion, five tiers each. The World Root goes on past the last tier (world_root.txt), and stays in the last band.
 function	script	F_WayBand	{
 	return min((getarg(0) + 4) / 5, getarraysize($@WayBandFloor) - 1);
 }
@@ -425,6 +483,9 @@ function	script	F_WayStart	{
 	} else if (.@band == 7)
 		instance_announce 0, "Limbo. Every pack has Early monsters in it. Kill one, and the others around it stop for " +
 			$@EarlyStop / 1000 + " seconds, and pay twice if what you hit them with then kills them.", bc_map, "0xFFB366";
+	else if (.@band == 8)
+		instance_announce 0, "Oblivion. Every pack has Acting monsters in it. Kill one, and its place is vacant for " +
+			$@WayVacantFor + " seconds. Take it yourself, or somebody else will.", bc_map, "0xFFB366";
 	// Hell's resistance pays as one more modifier would (ENDGAME.md's immunity rule).
 	'RewardExp = $@WayExp['WayTier];
 	'RewardExp = 'RewardExp * (10 + 'WayMods + ('WayResist > 0)) / 10;
@@ -449,7 +510,7 @@ function	script	F_WayStart	{
 // db/import/attr_fix.yml): Neutral, Water, Fire and Wind become immune to something at level 2 and Earth and Ghost at
 // level 3, so their level is capped there; Poison, Holy, Dark and Undead are immune at every level, so Poison becomes
 // Earth and the rest Neutral 1. Spawns that set their own element afterward (the Feast's kinglets) are optional. A
-// monster that has aged since (F_WayLimbo) is raised again, as hurt as it is: 'WayAs is what each was.
+// monster that has become another kind since (F_WayAgain) is raised again, as hurt as it is: 'WayAs is what each was.
 function	script	F_WayScale	{
 	.@to = 'WayLevel;
 	.@band = callfunc("F_WayBand", 'WayTier);
@@ -648,9 +709,9 @@ function	script	F_WayLocked	{
 		return;
 	mes "[" + getarg(1) + "]";
 	.@g = callfunc("F_WayBand", getarg(0)) - 1;
-	mes (.@g == 2 ? "An " : "A ") + $@WayGuardBand$[.@g + 1] + " Waystone won't open for your account yet. Beat the " +
-		$@WayGuardBand$[.@g] + " guardian first: a Tier " + 5 * .@g + " Waystone calls it once you've cleared Tier " +
-		5 * .@g + ".";
+	mes (.@g == 2 || .@g == 7 ? "An " : "A ") + $@WayGuardBand$[.@g + 1] + " Waystone won't open for your account " +
+		"yet. Beat the " + $@WayGuardBand$[.@g] + " guardian first: a Tier " + 5 * .@g + " Waystone calls it once " +
+		"you've cleared Tier " + 5 * .@g + ".";
 	close;
 }
 
@@ -735,12 +796,15 @@ function	script	F_WayWhirl	{
 }
 
 // F_WayPacked <monster>: a pack's monster just came in. A Strife run yokes it (F_WayYoke), a Revision run makes it part
-// of a draft (F_WayDraft), and in a Limbo run every third is Early (F_WayEarly). Elites, bosses, what can't attack and
-// what gives no kill rewards stay out of it. F_RunHalf (instances.txt) calls it, and for full packs F_MinePack,
-// F_CarAmbush and F_CarStorm (ventures.txt).
+// of a draft (F_WayDraft), in a Limbo run every third is Early (F_WayEarly), and in an Oblivion run every third is
+// Acting (F_WayActing), and the others can have its place ('Post, -1). Elites, bosses, what can't attack and what gives
+// no kill rewards stay out of it. F_RunHalf (instances.txt) calls it, and for full packs F_MinePack, F_CarAmbush and
+// F_CarStorm (ventures.txt).
 function	script	F_WayPacked	{
 	if ('WayTier <= 20)
 		return;
+	if ('WayTier > 35)
+		callfunc "F_WayKin", getarg(0);
 	getunitdata getarg(0), .@new;
 	if (.@new[UMOB_ELITE] || !(.@new[UMOB_MODE] & MD_CANATTACK) || !.@new[UMOB_KILLEVENT]
 		|| (.@new[UMOB_MODE] & $@BossModes) == $@BossModes)
@@ -749,10 +813,15 @@ function	script	F_WayPacked	{
 		callfunc "F_WayYoke", getarg(0);
 	else if ('WayTier <= 30)
 		callfunc "F_WayDraft", getarg(0);
-	else if ('Packed++ % 3 == 0) {
-		'Early[getarg(0)] = 1;
-		callfunc "F_WayEarly", getarg(0);
-	}
+	else if ('WayTier <= 35) {
+		if ('Packed++ % 3 == 0) {
+			'Early[getarg(0)] = 1;
+			callfunc "F_WayEarly", getarg(0);
+		}
+	} else if ('Packed++ % 3)
+		'Post[getarg(0)] = -1;
+	else
+		callfunc "F_WayActing", getarg(0), 1;
 	return;
 }
 
@@ -798,25 +867,111 @@ function	script	F_WayStops	{
 function	script	F_WayLimbo	{
 	freeloop(1);
 	callfunc "F_WayPaysEnd", 2;
-	.@map$ = instance_mapname('Map$);
-	if (getmapflag(.@map$, MF_AGING)) {
-		.@n = getmapunits(BL_MOB, .@map$, .@gids);
-		for (.@i = 0; .@i < .@n; .@i++) {
-			getunitdata .@gids[.@i], .@u;
-			if (!'WayAs[.@gids[.@i]] || .@u[UMOB_MOBID] == 'WayAs[.@gids[.@i]] || .@u[UMOB_HP] <= 0)
-				continue;
-			$@mobid[0] = .@gids[.@i];
-			callfunc "F_WayScale", 1;
-			if (.@gids[.@i] == 'Hunted[0]) {	// the Alpha keeps its ten times the HP (atlas.txt)
-				getunitdata .@gids[.@i], .@u;
-				setunitdata .@gids[.@i], UMOB_MAXHP, .@u[UMOB_MAXHP] * 'BossMult;
-				setunitdata .@gids[.@i], UMOB_HP, .@u[UMOB_HP] * 'BossMult;
-			}
-			if ('Early[.@gids[.@i]])
-				callfunc "F_WayEarly", .@gids[.@i];
-		}
-	}
+	if (getmapflag(instance_mapname('Map$), MF_AGING))
+		callfunc "F_WayAgain";
 	callfunc "F_WayTags";
+	return;
+}
+
+// F_WayAgain: raises what has become another kind of monster (followed.hpp, age.hpp) to the run's level again, since it
+// has that kind's own stats now.
+function	script	F_WayAgain	{
+	freeloop(1);
+	.@n = getmapunits(BL_MOB, instance_mapname('Map$), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@u;
+		if (!'WayAs[.@gids[.@i]] || .@u[UMOB_MOBID] == 'WayAs[.@gids[.@i]] || .@u[UMOB_HP] <= 0)
+			continue;
+		$@mobid[0] = .@gids[.@i];
+		callfunc "F_WayScale", 1;
+		if (.@gids[.@i] == 'Hunted[0]) {	// the Alpha keeps its ten times the HP (atlas.txt)
+			getunitdata .@gids[.@i], .@u;
+			setunitdata .@gids[.@i], UMOB_MAXHP, .@u[UMOB_MAXHP] * 'BossMult;
+			setunitdata .@gids[.@i], UMOB_HP, .@u[UMOB_HP] * 'BossMult;
+		}
+		if ('Early[.@gids[.@i]])
+			callfunc "F_WayEarly", .@gids[.@i];
+	}
+	return;
+}
+
+// F_WayKin <monster>: in an Oblivion run, those that come in together are a family, up to $@WayFamily of them, if their
+// kind leaves anything (Leaves in mob_db.yml), as the Bottom Drawer's do around their homes (family.hpp). 'Kin is the
+// last family's number, 'KinOf how many it has, and 'KinAt, 'KinX and 'KinY when and where the last of them came in.
+function	script	F_WayKin	{
+	getunitdata getarg(0), .@u;
+	if (gettimetick(0) - 'KinAt > 500 || 'KinOf >= $@WayFamily ||
+			distance(.@u[UMOB_X], .@u[UMOB_Y], 'KinX, 'KinY) > 12) {
+		'Kin++;
+		'KinOf = 0;
+	}
+	'KinOf++;
+	'KinAt = gettimetick(0);
+	'KinX = .@u[UMOB_X];
+	'KinY = .@u[UMOB_Y];
+	setunitdata getarg(0), UMOB_FAMILY, 'Kin;
+	return;
+}
+
+// F_WayActing <monster>, <holder>: somebody has to do it, and in an Oblivion run it's this one now (ENDGAME.md, section
+// 7): the place's first, second or third <holder> ('Post). It's 30% faster and hits 20% harder. Whoever has it from
+// somebody else has all its HP again, and gives twice the EXP and drops, or three times from the third on.
+function	script	F_WayActing	{
+	'Post[getarg(0)] = getarg(1);
+	getunitdata getarg(0), .@u;
+	setunitname getarg(0), "Acting " + getmonsterinfo(.@u[UMOB_MOBID], MOB_NAME);
+	setunitdata getarg(0), UMOB_SPEED, .@u[UMOB_SPEED] * 10 / 13;
+	setunitdata getarg(0), UMOB_AMOTION, .@u[UMOB_AMOTION] * 10 / 13;	// the delay can't be shorter than the motion
+	setunitdata getarg(0), UMOB_ADELAY, .@u[UMOB_ADELAY] * 10 / 13;
+	callfunc "F_WayStronger", getarg(0), 6, 5;
+	if (getarg(1) == 1)
+		return;
+	setunitdata getarg(0), UMOB_HP, .@u[UMOB_MAXHP];
+	setunitdata getarg(0), UMOB_EXPRATE, .@u[UMOB_EXPRATE] * getarg(1);
+	setunitdata getarg(0), UMOB_DROPRATE, .@u[UMOB_DROPRATE] * getarg(1);
+	showscript $@WayActing$[getarg(1)], getarg(0);
+	return;
+}
+
+// F_WayVacant <run>, <unit>, <x>, <y>: a monster has died there in an Oblivion run (F_WayKill). If it was Acting, its
+// place is vacant now, unless it was the third to have it: one of the $@WayPlaces copies of WayPlace shows it and sees
+// who gets it. They're made again on each of the Labyrinth's floors. 'PlaceOf[<its ID>] is how many have had the place,
+// or 0 for a copy that's free.
+function	script	F_WayVacant	{
+	.@run = getarg(0);
+	.@post = getinstancevar('Post[getarg(1)], .@run);
+	if (.@post < 1 || .@post > 2 || !getarg(2))
+		return;
+	.@map$ = strcharinfo(3);
+	if (getinstancevar('PlaceMap$, .@run) != .@map$) {
+		setinstancevar 'PlaceMap$, .@map$, .@run;
+		for (.@k = 0; .@k < $@WayPlaces; .@k++)
+			setinstancevar 'Place$[.@k], duplicate("WayPlace", .@map$, getarg(2), getarg(3), "#wv" + .@map$ + .@k,
+				HIDDEN_WARP_NPC), .@run;
+	}
+	for (.@k = 0; .@k < $@WayPlaces; .@k++) {
+		.@npc$ = getinstancevar('Place$[.@k], .@run);
+		.@id = getnpcid(0, .@npc$);
+		if (getinstancevar('PlaceOf[.@id], .@run))
+			continue;
+		setinstancevar 'PlaceOf[.@id], .@post, .@run;
+		movenpc .@npc$, getarg(2), getarg(3);
+		donpcevent .@npc$ + "::OnVacant";
+		return;
+	}
+	return;
+}
+
+// F_WayOblivion: every 2 seconds in an Oblivion run (F_WayCast): an elite that has taken a small god's place is raised
+// to the run's level again, and every 6 seconds the word is shown over the Acting ones. And what gets away down a mouse
+// hole (Underfoot) dies for nobody, so when it was the last of its pack, the objective is told here.
+function	script	F_WayOblivion	{
+	callfunc "F_WayAgain";
+	callfunc "F_WayTags";
+	if ('State != 1 || mobcount(instance_mapname('Map$), 'Guide$ + "::OnRunMobDead"))
+		return;
+	if ('ObjFunc$ == "F_DeepHold" || ('ObjFunc$ == "F_DeepRift" && !'RiftStage))
+		callfunc 'ObjFunc$, "dead";
 	return;
 }
 
@@ -930,7 +1085,7 @@ function	script	F_WayYokes	{
 }
 
 // F_WayTags: every 6 seconds in a run from Strife up, what a monster is, over the ones near each player: yoked, which
-// draft, or Early. It's called every 2.
+// draft, Early, or Acting. It's called every 2.
 function	script	F_WayTags	{
 	if ('TagTick++ % 3)
 		return;
@@ -942,7 +1097,7 @@ function	script	F_WayTags	{
 		getmapxy .@m$, .@x, .@y, BL_PC, .@aid[.@i];
 		.@c = getareaunits(BL_MOB, .@map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@near);
 		for (.@j = 0; .@j < .@c; .@j++) {
-			if ('Yoke[.@near[.@j]] <= 0 && !'DraftOf[.@near[.@j]] && !'Early[.@near[.@j]])
+			if ('Yoke[.@near[.@j]] <= 0 && !'DraftOf[.@near[.@j]] && !'Early[.@near[.@j]] && 'Post[.@near[.@j]] <= 0)
 				continue;
 			if (inarray(.@show, .@near[.@j]) < 0) {
 				.@show[.@shown] = .@near[.@j];
@@ -954,6 +1109,8 @@ function	script	F_WayTags	{
 		.@p = 'DraftOf[.@show[.@i]];
 		if (.@p)
 			showscript $@WayDraft$['DraftIs[.@p - 1]], .@show[.@i];
+		else if ('Post[.@show[.@i]])
+			showscript $@WayActing$['Post[.@show[.@i]]], .@show[.@i];
 		else
 			showscript 'Early[.@show[.@i]] ? "Early" : "Yoked", .@show[.@i];
 	}
@@ -1061,7 +1218,8 @@ function	script	F_WayDrafted	{
 // run, one time in four ($@WayHellCast) a monster within 9 cells casts a bolt of its element at them, Soul Strike for
 // the elements without one, at a level that grows with the tier. In an Inferno run, an elite among them casts the run's
 // MVP skill ('WayChamp) where the player stands, just as often: a cast of 2 to 3 seconds, which hits don't interrupt.
-// Players' summons and monsters that can't attack (an objective's totems) don't cast.
+// Players' summons, monsters that can't attack (an objective's totems) and those on their way to a vacant place don't
+// cast.
 function	script	F_WayCast	{
 	.@map$ = instance_mapname('Map$);
 	.@band = callfunc("F_WayBand", 'WayTier);
@@ -1075,6 +1233,8 @@ function	script	F_WayCast	{
 		callfunc "F_WayTags";
 	else if (.@band == 7)
 		callfunc "F_WayLimbo";
+	else if (.@band == 8)
+		callfunc "F_WayOblivion";
 	.@lv = min(10, 'WayTier - 3);
 	.@n = getmapunits(BL_PC, .@map$, .@pcs);
 	for (.@p = 0; .@p < .@n; .@p++) {
@@ -1089,7 +1249,7 @@ function	script	F_WayCast	{
 		for (.@i = 0; .@i < .@a; .@i++) {
 			getunitdata .@mobs[.@i], .@u;
 			.@master = .@u[UMOB_MASTERAID];
-			if (.@u[UMOB_HP] > 0 && .@u[UMOB_MODE] & MD_CANATTACK) {
+			if (.@u[UMOB_HP] > 0 && .@u[UMOB_MODE] & MD_CANATTACK && !'RunsFor[.@mobs[.@i]]) {
 				if (.@u[UMOB_ELITE] == 1)
 					.@elite[.@e++] = .@mobs[.@i];
 				if (!.@master)
@@ -1121,7 +1281,7 @@ function	script	F_WayCast	{
 // Timed's bonus.
 function	script	F_WayBrief	{
 	mes "^0000FFTier " + 'WayTier + "^000000: monsters at level " + callfunc("F_WayLevel", 'WayTier) +
-		('WayTier > 30 && 'WayTier < 35 ? " or higher." : ".");
+		('WayTier > 30 && 'WayTier % 5 ? " or higher." : ".");
 	mes "^777777(" + callfunc("F_WayRec", 'WayTier, 'WayMod, 'WayModVal, 'WayMods) + ")^000000";
 	for (.@k = 0; .@k < 'WayMods; .@k++)
 		mes "^CC3333" + callfunc("F_WayModText", 'WayMod[.@k], 'WayModVal[.@k]) + "^000000";
@@ -1155,6 +1315,14 @@ function	script	F_WayBrief	{
 			"twice the EXP and drops.";
 		if ('Way >= $@WayLimbo && 'Way < $@WayBoard)
 			mes "^CC3333" + $@WayName$['Way] + ":^000000 " + $@WayLimboMap$['Way - $@WayLimbo];
+	} else if (.@band == 8) {
+		mes "^CC3333Oblivion:^000000 one in every three monsters in a pack is Acting. It's faster and stronger. When " +
+			"it falls, its place is vacant for " + $@WayVacantFor + " seconds, and every ordinary monster within " +
+			$@WayVacantReach + " cells runs for it. The first one there has the job: its HP is full again, and it " +
+			"gives twice the EXP and drops, or three times if it's the third to have it. Stand on the spot yourself, " +
+			"and it's yours: you deal 20% more damage for " + $@WayOfficeFor + " seconds.";
+		if ('Way >= $@WayOblivion && 'Way < $@WayBlank)
+			mes "^CC3333" + $@WayName$['Way] + ":^000000 " + $@WayOblivionMap$['Way - $@WayOblivion];
 	} else if ('WayAfflict)
 		mes "^CC3333Inferno:^000000 " + $@WayAfflict$['WayAfflict] + " Elites cast " + $@WayChampText$['WayChamp] + ".";
 	else if (.@band == 3)
@@ -1307,14 +1475,16 @@ S_Pack:
 //   immune to anything (F_WayScale).
 // Pyrehowl, the Inferno guardian, has Frost Wells around it instead (F_WayHeat), Skyrender, the Havoc guardian, dives
 // at its foes (F_WayDive), Ironmaul, the Strife guardian, throws its hammer and has to fetch it (F_WayHammer), Redline,
-// the Revision guardian, gives orders (F_WayOrder), and Stalemate, the Limbo guardian, plays chess (F_WayBoard).
+// the Revision guardian, gives orders (F_WayOrder), Stalemate, the Limbo guardian, plays chess (F_WayBoard), and Nobody
+// in Particular, the Oblivion guardian, forgets the ground they stand on (F_WayBlank).
 function	script	F_WayGuardian	{
 	.@do$ = getarg(0);
 	.@g = 'Guard;
 	.@name$ = getmonsterinfo($@WayGuardian[.@g], MOB_NAME);
 	.@title$ = .@name$ + ", the " + $@WayGuardBand$[.@g] + " guardian";
 	if (.@do$ == "brief")
-		mes .@title$ + (.@g == 7 ? ", is still at its game. End it. " : ", has followed you into this memory. Kill it. ") +
+		mes .@title$ + (.@g == 8 ? ", has had the desk all along, and nobody noticed. Kill it. " :
+			.@g == 7 ? ", is still at its game. End it. " : ", has followed you into this memory. Kill it. ") +
 			$@WayGuardBrief$[.@g];
 	else if (.@do$ == "goal")
 		return "Kill " + .@title$ + "!";
@@ -1331,6 +1501,8 @@ function	script	F_WayGuardian	{
 			callfunc "F_WayHammer", "start";
 		else if (.@g == 7)
 			callfunc "F_WayBoard", "start";
+		else if (.@g == 8)
+			callfunc "F_WayBlank", "start";
 	} else if (.@do$ == "mark")
 		callfunc "F_DeepBoss", "mark";
 	else if (.@do$ == "dead") {
@@ -1340,6 +1512,8 @@ function	script	F_WayGuardian	{
 			disablenpc 'Hammer$;
 		else if (.@g == 7)
 			callfunc "F_WayBoard", "dead";
+		else if (.@g == 8)
+			callfunc "F_WayBlank", "dead";
 		callfunc "F_DeepBoss", "dead";
 	} else if (.@do$ == "tick") {
 		if (!unitexists('Boss))
@@ -1710,10 +1884,14 @@ S_Mark:
 // takes half again as much damage for 6 seconds ('Pleased, in ticks).
 function	script	F_WayOrder	{
 	'OrderTick++;
+	if (!'BossTakes) {
+		getunitdata 'Boss, .@b;
+		'BossTakes = .@b[UMOB_DAMAGETAKEN];	// less than 100 when its HP was over F_DeepBossUp's limit
+	}
 	if ('Pleased) {
 		'Pleased--;
 		if (!'Pleased)
-			setunitdata 'Boss, UMOB_DAMAGETAKEN, 100;
+			setunitdata 'Boss, UMOB_DAMAGETAKEN, 'BossTakes;
 	}
 	.@map$ = instance_mapname('Map$);
 	.@name$ = getmonsterinfo($@WayGuardian[6], MOB_NAME);
@@ -1755,7 +1933,7 @@ function	script	F_WayOrder	{
 	setunitdata 'Boss, UMOB_MODE, getmonsterinfo($@WayGuardian[6], MOB_MODE);
 	if (.@right && !.@wrong) {
 		'Pleased = 3;
-		setunitdata 'Boss, UMOB_DAMAGETAKEN, 150;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 'BossTakes * 3 / 2;
 		instance_announce 0, .@name$ + " : Better. (It takes half again as much damage for 6 seconds.)", bc_map,
 			"0x66CCFF";
 	}
@@ -1872,6 +2050,136 @@ S_Y:
 S_Square:
 	return cap_value((getarg(1) - $@WayBoardY) / $@WaySquare, 0, 7) * 8 +
 		cap_value((getarg(0) - $@WayBoardX) / $@WaySquare, 0, 7);
+}
+
+// F_WayBlank "start"|"second"|"dead": Nobody in Particular's fight, on a sheet of nine fields, counted from the
+// southwest along the rows ($@WayField$). Every 16 seconds, or 12 once it's at 25% of its HP, it stands still and marks
+// a field, or two from half its HP, the first of them under somebody. 4 seconds later they're blank: whoever's on one
+// loses 35% of their HP, and from then on 4% every second on it. The last whole field stays. A name lies in the middle
+// of each blank one ('Name$, copies of WayName), and once somebody has stood within a cell of it for 2 seconds ('Stood,
+// in seconds), the field's back, and it takes half again as much damage for 6 seconds ('Recalled, in seconds). 'Field
+// is 0 for a whole field, 1 for a marked one and 2 for a blank one, shown by copies of WaySquare in its corners
+// ('Corner$), and the margin belongs to the field beside it. #wayblank calls "second".
+function	script	F_WayBlank	{
+	freeloop(1);
+	.@map$ = instance_mapname('Map$);
+	if (getarg(0) == "start") {
+		for (.@f = 0; .@f < 9; .@f++) {
+			'Name$[.@f] = duplicate("WayName", .@map$, callsub(S_X, .@f), callsub(S_Y, .@f),
+				"Somebody's Name#" + .@map$ + .@f, 4_EP18_PAPERS);
+			for (.@c = 0; .@c < 4; .@c++)
+				'Corner$[4 * .@f + .@c] = duplicate("WaySquare", .@map$, callsub(S_X, .@f) - (.@c % 2 ? -5 : 6),
+					callsub(S_Y, .@f) - (.@c / 2 ? -5 : 6), "#wn" + .@map$ + .@f + .@c, 4_ENERGY_RED);
+			callsub S_Set, .@f, 0;
+		}
+		getunitdata 'Boss, .@b;
+		'BossTakes = .@b[UMOB_DAMAGETAKEN];	// less than 100 when its HP was over F_DeepBossUp's limit
+		return;
+	}
+	if (getarg(0) == "dead") {
+		'Forgets = 0;
+		for (.@f = 0; .@f < 9; .@f++)
+			callsub S_Set, .@f, 0;
+		return;
+	}
+	if (!callfunc("F_Alive", 'Boss))
+		return;
+	.@name$ = getmonsterinfo($@WayGuardian[8], MOB_NAME);
+	if ('Recalled) {
+		'Recalled--;
+		if (!'Recalled)
+			setunitdata 'Boss, UMOB_DAMAGETAKEN, 'BossTakes;
+	}
+	'BlankTick++;
+	.@now = 'Forgets && 'BlankTick >= 4;
+	.@n = getmapunits(BL_PC, .@map$, .@aid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aid[.@i]) || getmapxy(.@m$, .@x, .@y, BL_PC, .@aid[.@i]))
+			continue;
+		.@alive[.@living++] = .@aid[.@i];
+		.@f = callsub(S_Field, .@x, .@y);
+		if (.@now && 'Field[.@f] == 1)
+			callfunc "F_Struck", .@aid[.@i], 35, .@name$ + " : Were you standing there?";
+		if ('Field[.@f] != 2)
+			continue;
+		if (distance(.@x, .@y, callsub(S_X, .@f), callsub(S_Y, .@f)) <= 1)
+			.@on[.@f] = true;
+		attachrid .@aid[.@i];
+		percentheal -F_Marked(4), 0;
+		detachrid;
+	}
+	for (.@f = 0; .@f < 9; .@f++) {
+		if (.@now && 'Field[.@f] == 1)
+			callsub S_Set, .@f, 2;
+		else if ('Field[.@f] == 2) {
+			'Stood[.@f] = .@on[.@f] ? 'Stood[.@f] + 1 : 0;
+			if ('Stood[.@f] > 2) {	// they stepped on it up to a second before the first of these
+				callsub S_Set, .@f, 0;
+				.@back = true;
+			}
+		}
+		if (!'Field[.@f])
+			.@whole[.@wholes++] = .@f;
+	}
+	if (.@now) {
+		'Forgets = 0;
+		setunitdata 'Boss, UMOB_MODE, getmonsterinfo($@WayGuardian[8], MOB_MODE);
+	}
+	if (.@back) {
+		'Recalled = 6;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 'BossTakes * 3 / 2;
+		instance_announce 0, .@name$ + " : " + $@WayRecall$[rand(getarraysize($@WayRecall$))] +
+			" (It takes half again as much damage for 6 seconds.)", bc_map, "0x66CCFF";
+	}
+	if ('Forgets || !.@living || 'BlankTick < ('Phase == 3 ? 12 : 16))
+		return;
+	'BlankTick = 0;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@alive[rand(.@living)];
+	.@k = inarray(.@whole, callsub(S_Field, .@x, .@y));
+	for (.@i = 'Phase >= 2 ? 2 : 1; .@i && .@wholes > 1; .@i--) {
+		if (.@k < 0)
+			.@k = rand(.@wholes);
+		callsub S_Set, .@whole[.@k], 1;
+		.@which$ += ('Forgets ? " and " : "") + $@WayField$[.@whole[.@k]];
+		'Forgets++;
+		.@wholes--;
+		.@whole[.@k] = .@whole[.@wholes];
+		.@k = -1;
+	}
+	if (!'Forgets)	// it never forgets the last one
+		return;
+	callfunc "F_BossHold", 'Boss;
+	instance_announce 0, .@name$ + " : " + $@WayForget$[rand(getarraysize($@WayForget$))] + " (The " + .@which$ +
+		" field" + ('Forgets > 1 ? "s go" : " goes") + " blank in 4 seconds!)", bc_map, "0xFF6600";
+	return;
+
+// S_Set <field>, <state>: makes a field whole (0), marked (1) or blank (2), and shows it.
+S_Set:
+	'Field[getarg(0)] = getarg(1);
+	'Stood[getarg(0)] = 0;
+	for (.@c = 4 * getarg(0); .@c < 4 * getarg(0) + 4; .@c++) {
+		if (getarg(1)) {
+			setnpcdisplay 'Corner$[.@c], getarg(1) == 1 ? 4_ENERGY_RED : 4_ENERGY_WHITE;
+			enablenpc 'Corner$[.@c];
+		} else
+			disablenpc 'Corner$[.@c];
+	}
+	if (getarg(1) == 2)
+		enablenpc 'Name$[getarg(0)];
+	else
+		disablenpc 'Name$[getarg(0)];
+	return;
+
+// S_X <field>, S_Y <field>: the middle of a field.
+S_X:
+	return $@WayBlankX + getarg(0) % 3 * $@WayFieldSize + $@WayFieldSize / 2;
+S_Y:
+	return $@WayBlankY + getarg(0) / 3 * $@WayFieldSize + $@WayFieldSize / 2;
+
+// S_Field <x>, <y>: the field nearest to a point.
+S_Field:
+	return cap_value((getarg(1) - $@WayBlankY) / $@WayFieldSize, 0, 2) * 3 +
+		cap_value((getarg(0) - $@WayBlankX) / $@WayFieldSize, 0, 2);
 }
 
 // Ironmaul's hammer, where it lies (F_WayHammer copies it).
@@ -1995,8 +2303,9 @@ function	script	F_WayFinds	{
 // (killhook.txt). In a Waystone run, a kill whose EXP falls short of the tier's floor ($@WayBandFloor) tops up the
 // party's EXP, shared out as the party's members on the map, at the monster's <exp rate> (half for a run's packs,
 // F_RunHalf in instances.txt), an elite in a Havoc run leaves a whirl (F_WayWhirl), a yoked monster in a Strife run
-// lets its partner loose (F_WayLoose), a Revision run's counts for its pack (F_WayDrafted), and an Early one in a Limbo
-// run stops what's around it (F_WayStops). In Tarry's run every $@WayTownEach-th gives somebody a second. Outside the
+// lets its partner loose (F_WayLoose), a Revision run's counts for its pack (F_WayDrafted), an Early one in a Limbo run
+// stops what's around it (F_WayStops), and an Acting one in an Oblivion run leaves its place (F_WayVacant). In Tarry's
+// run every $@WayTownEach-th gives somebody a second, and in the Inkwell's each shows how the vote stands. Outside the
 // instances a monster of level 105 or higher anywhere, or any on Act 5's maps or Act 4's, Act 5's and Soulfall's Memory
 // Rifts, drops a Waystone 1 time in 1000, an elite 1 in 40, a boss 1 in 10 and an MVP 1 in 4, times its <drop rate>,
 // for a killer who has reached Paragon (and each such party member there while personal loot is on, F_LootRollers in
@@ -2019,6 +2328,11 @@ function	script	F_WayKill	{
 			callfunc "F_WayDrafted", .@id, killedgid;
 		else if (.@band == 7)
 			callfunc "F_WayStops", .@id, killedgid, getarg(1), getarg(2);
+		else if (.@band == 8)
+			callfunc "F_WayVacant", .@id, killedgid, getarg(1), getarg(2);
+		if (getinstancevar('Calling, .@id))
+			showscript "Aye " + motionvotes(strcharinfo(3), VOTES_AYE) + " : Nay " +
+				motionvotes(strcharinfo(3), VOTES_NAY), getcharid(3), SELF;
 		if (getinstancevar('Map$, .@id) == "ws_tarry") {
 			.@seconds = getinstancevar('TownKills, .@id) + 1;
 			setinstancevar 'TownKills, .@seconds, .@id;
@@ -2236,6 +2550,8 @@ function	script	F_WayAtlas	{
 		.@guardian = .@c == 2 ? .@g : 0;
 		if (.@guardian == 7)
 			.@way = $@WayBoard;
+		else if (.@guardian == 8)
+			.@way = $@WayBlank;
 		.@idx = @inventorylist_idx[callfunc("F_WayStill", .@sig$, "Star Atlas")];
 		break;
 	case 2:
@@ -2413,8 +2729,8 @@ S_Work:
 	if (.@c == 5) {
 		mes "Corruption is final: no shard works a corrupted Waystone. Its chest holds two more finds, and the " +
 			"corruption may also raise it a tier, " + (callfunc("F_AtlasHas", #AtlasTree, "Steady Hands") ? ""
-			: "lower it one, ") + "or push two modifiers past their highest roll." + (.@tier == 30 || .@tier == 31 ?
-			" Going between Tiers 30 and 31 changes its map, too." : "");
+			: "lower it one, ") + "or push two modifiers past their highest roll." + (.@tier >= 30 && .@tier % 5 < 2 ?
+			" Going between Tiers " + .@tier / 5 * 5 + " and " + (.@tier / 5 * 5 + 1) + " changes its map, too." : "");
 		next;
 		if (select("Corrupt it:Not now") == 2)
 			close;
@@ -2477,8 +2793,9 @@ S_Work:
 			.@done$ = "The corruption pushed two of its modifiers past their highest roll.";
 		} else
 			.@done$ = "The corruption left only its mark.";
-		if ((.@tier > 30) != (.@way >= $@WayLimbo)) {	// the Limbo band has maps of its own
-			.@way = callfunc("F_WayAnyMap", .@tier);
+		callfunc "F_WayMaps", .@tier, .@first, .@last;
+		if (.@way < .@first || .@way > .@last) {
+			.@way = rand(.@first, .@last);
 			.@done$ += " It leads to " + $@WayName$[.@way] + " now.";
 		}
 		break;
@@ -2544,9 +2861,8 @@ S_Save:
 
 // S_Map <tier>: the player's pick of the maps a Waystone of the tier can lead to.
 S_Map:
-	.@first = getarg(0) > 30 ? $@WayLimbo : 1;
-	.@end = getarg(0) > 30 ? $@WayBoard : $@WayLimbo;
-	for (.@m = .@first; .@m < .@end; .@m++)
+	callfunc "F_WayMaps", getarg(0), .@first, .@last;
+	for (.@m = .@first; .@m <= .@last; .@m++)
 		.@menu$ += $@WayName$[.@m] + ":";
 	return .@first - 1 + select(.@menu$);
 
@@ -2585,7 +2901,174 @@ ws_tarry,1,1,0	script	#waytown_0	HIDDEN_NPC,{
 ws_tarry,1,1,0	duplicate(#waytown_0)	#waytown_1	HIDDEN_NPC
 ws_tarry,1,1,0	duplicate(#waytown_0)	#waytown_2	HIDDEN_NPC
 
-// A square that Stalemate can take (F_WayBoard copies it).
+// A square that Stalemate can take (F_WayBoard copies it), and a corner of a field that Nobody in Particular is
+// forgetting or has forgotten (F_WayBlank).
 -	script	WaySquare	-1,{
+	end;
+}
+
+// The Oblivion band's maps are copies of the Vacancy's, and what happens there happens in a run too. Most of it is the
+// monsters' own (hats.hpp, bolt.hpp, family.hpp and followed.hpp), and here's what it needs from the map: Underfoot's
+// mouse holes and the Inkwell's motions. The puddles and the loose ends are beside the ones they're copies of
+// (long_desk.txt and underfoot.txt), which load after this file.
+ws_under,1,1,0	script	#wayholes	HIDDEN_NPC,{
+	end;
+
+OnInstanceInit:
+	callfunc "F_MouseHoles", instance_mapname("ws_under");
+	end;
+}
+
+// The Inkwell's motions, as on a6_ink (InkMotions in inkwell.txt), for this run alone: every minute one of the sisters'
+// is called, by turns, and counted 25 seconds later. The first comes 5 seconds after the run begins, or as soon as
+// there's anybody who has a vote.
+ws_ink,1,1,0	script	#waymotions	HIDDEN_NPC,{
+	end;
+
+OnInstanceInit:
+	'Beat = 55;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	.@map$ = instance_mapname("ws_ink");
+	if ('State > 1) {	// the run's over, and so is whatever they've carried
+		'Calling = false;
+		callfunc "F_InkClose", .@map$;
+		stopnpctimer;
+		end;
+	}
+	initnpctimer;
+	if (!'State)
+		end;
+	if ('Beat == 0) {
+		motioncall .@map$, true;
+		if (motionvotes(.@map$, VOTES_AYE) + motionvotes(.@map$, VOTES_NAY) == 0) {
+			motioncall .@map$, false;
+			end;
+		}
+		if (!getarraysize('Turns))
+			setarray 'Turns, 1, 2, 3, 4, 5, 6, 7;	// from 1, since an array of nothing but 0 is empty
+		.@k = rand(getarraysize('Turns));
+		'Motion = 'Turns[.@k] - 1;
+		deletearray 'Turns[.@k], 1;
+		'Calling = true;
+		instance_announce 0, $@InkSister$['Motion] + " moves " + $@InkMotion$['Motion] + ". Aye " +
+			motionvotes(.@map$, VOTES_AYE) + ", Nay " + motionvotes(.@map$, VOTES_NAY) + ", and 25 seconds to go.",
+			bc_map, "0xFFE070";
+	} else if ('Beat == 25) {
+		'Calling = false;
+		callfunc "F_InkCount", .@map$, 'Motion, motionvotes(.@map$, VOTES_AYE);
+	}
+	'Beat = ('Beat + 1) % 60;
+	end;
+}
+
+// A vacant place (F_WayVacant copies it and opens it). Four times a second for up to $@WayVacantFor seconds ('PlaceAge,
+// in quarters) it sees who gets it. Whoever can have it and is within $@WayVacantReach cells runs for it
+// ('RunsFor[<unit>] is its ID). From the second second on it goes to a player who stands right on it, or else to the
+// first of the others to get there, and when the time's up, to whoever's closest. A player who has taken it deals 20%
+// more damage for $@WayOfficeFor seconds, and those who came for nothing stand around for $@WayIdleFor.
+-	script	WayPlace	HIDDEN_WARP_NPC,{
+	end;
+
+OnVacant:
+	'PlaceAge[getnpcid(0)] = 0;
+	npctalk "VACANT";
+OnTimer250:
+	freeloop(1);
+	.@me = getnpcid(0);
+	.@age = 'PlaceAge[.@me]++;
+	.@left = 4 * $@WayVacantFor - .@age;
+	getmapxy .@map$, .@x, .@y, BL_NPC;
+	if (.@left && .@age % 4 == 0) {
+		specialeffect EF_READYPORTAL2;
+		.@n = getareaunits(BL_MOB, .@map$, .@x - $@WayVacantReach, .@y - $@WayVacantReach, .@x + $@WayVacantReach,
+			.@y + $@WayVacantReach, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@gid = .@gids[.@i];
+			if ('Post[.@gid] >= 0 || ('RunsFor[.@gid] && 'RunsFor[.@gid] != .@me))
+				continue;
+			// What's frozen, tied or cut off with ink stays where it is, and can come once it's free.
+			'RunsFor[.@gid] = errand(.@gid, .@x, .@y, 250 * .@left) ? .@me : 0;
+		}
+	}
+	if (.@age < 4) {
+		initnpctimer;
+		end;
+	}
+	.@reach = .@left ? 0 : $@WayVacantReach;	// right on it
+	.@far = .@reach + 1;
+	.@n = getareaunits(BL_PC, .@map$, .@x - .@reach, .@y - .@reach, .@x + .@reach, .@y + .@reach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+		if (isdead(.@aids[.@i]) || distance(.@x, .@y, .@px, .@py) >= .@far)
+			continue;
+		.@far = distance(.@x, .@y, .@px, .@py);
+		.@who = .@aids[.@i];
+	}
+	if (.@left && !.@who)
+		.@far = 2;	// a monster waits beside the cell when there's another on it
+	.@n = getmapunits(BL_MOB, .@map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		if ('RunsFor[.@gid] != .@me)
+			continue;
+		.@came[.@coming++] = .@gid;
+		getunitdata .@gid, .@u;
+		if (distance(.@x, .@y, .@u[UMOB_X], .@u[UMOB_Y]) >= .@far)
+			continue;
+		if (!errand(.@gid, .@x, .@y, 1000))	// it's dead, or something holds it
+			continue;
+		.@far = distance(.@x, .@y, .@u[UMOB_X], .@u[UMOB_Y]);
+		.@next = .@gid;
+	}
+	if (.@left && !.@who && !.@next) {
+		initnpctimer;
+		end;
+	}
+	stopnpctimer;
+	for (.@i = 0; .@i < .@coming; .@i++) {
+		'RunsFor[.@came[.@i]] = 0;
+		if (.@next || !.@who) {
+			errand(.@came[.@i], 0, 0, 0);
+			continue;
+		}
+		getunitdata .@came[.@i], .@u;
+		errand(.@came[.@i], .@u[UMOB_X], .@u[UMOB_Y], 1000 * $@WayIdleFor);
+	}
+	if (.@next)
+		callfunc "F_WayActing", .@next, 'PlaceOf[.@me] + 1;
+	else if (.@who) {
+		attachrid .@who;
+		bonus_script "{ bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; }", $@WayOfficeFor,
+			BSF_REM_ON_DEAD | BSF_REM_ON_LOGOUT | BSF_FORCE_REPLACE, 1, EFST_PLUSATTACKPOWER;
+		specialeffect2 EF_ENHANCE;
+		showscript "In Office", .@who;
+		dispbottom "The place is yours. For " + $@WayOfficeFor + " seconds you deal 20% more damage.", 0xFFE070;
+		detachrid;
+	}
+	'PlaceOf[.@me] = 0;
+	end;
+}
+
+// Nobody in Particular's sheet of paper: its fight goes by the second (F_WayBlank).
+ws_blank,1,1,0	script	#wayblank	HIDDEN_NPC,{
+	end;
+
+OnInstanceInit:
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if ('State == 1)
+		callfunc "F_WayBlank", "second";
+	end;
+}
+
+// The name in the middle of a blank field (F_WayBlank copies it).
+-	script	WayName	-1,{
+	dispbottom "It's a name, half rubbed out. Stand on it, and it'll come back to somebody.", 0xFFCC66;
 	end;
 }

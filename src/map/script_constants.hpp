@@ -4183,6 +4183,7 @@
 	export_constant(UMOB_ECHOED);
 	export_constant(UMOB_GOBACK);
 	export_constant(UMOB_GOLD);
+	export_constant(UMOB_FAMILY);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

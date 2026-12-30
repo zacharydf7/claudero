@@ -2345,19 +2345,18 @@ in depth; a few starting points:
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
-  dungeons from the Memory Rifts), or of the Standstill's five from Tier 31 up, for a character with Paragon who has
-  beaten Act 5. A Waystone is one item per tier (1 to 35, each band of five opened by the guardian of the one before)
-  whose random options hold its map and up to four modifiers (more monsters, or monsters with more HP, attack, speed,
-  FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98 + 4 per tier. A fifth
-  objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP and finds that grow
-  with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three times as often. The
-  Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's best clear for Marks.
-  Monsters on Act 5's maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and those of level 105 and up
-  anywhere ones of about their own level, elites and bosses far more often than the rest. The Atlas also works Waystones
-  with the shards, and with catalysts that bring monsters of a race or element with cards; a Corruption Shard is final
-  and may change the tier. The Atlas and the run's
-  brief show each Waystone's recommended attack and defense power (F_WayRec), from its tier and its Hardened, Armored,
-  Savage and Hasty modifiers; advice only.
+  dungeons from the Memory Rifts), of the Standstill's five from Tier 31 up or of the Vacancy's from Tier 36 up, for a
+  character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 40, each band of five opened by the
+  guardian of the one before) whose random options hold its map and up to four modifiers (more monsters, or monsters
+  with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98
+  plus 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP
+  and finds that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three
+  times as often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's
+  best clear for Marks. Monsters on Act 5's maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and those of
+  level 105 and up anywhere ones of about their own level, elites and bosses far more often than the rest. The Atlas
+  also works Waystones with the shards, and with catalysts that bring monsters of a race or element with cards; a
+  Corruption Shard is final and may change the tier. The Atlas and the run's brief show each Waystone's recommended
+  attack and defense power (F_WayRec), from its tier and its Hardened, Armored, Savage and Hasty modifiers; advice only.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.
   Each share of a Waystone chest uses one while any are left: twice the draws and finds, plus a cache the player picks
   (a top-tier weapon, armor piece or accessory with 3 or 4 bonuses, a charm, a card of the run's monsters, or rare
@@ -2406,6 +2405,18 @@ in depth; a few starting points:
   and ATK, so those of level 200 and up skip the band's raise ($@WayBandOwn). One of every three pack monsters is Early
   (F_WayEarly): when it dies, what's around it stops for 5 seconds and pays twice (F_WayStops).
   Its guardian, Stalemate, plays chess on a board of its own (F_WayBoard), and earns the ninth Honor, Limbo's Tempo.
+- The Oblivion band (npc/custom/waystones.txt, #312): Waystone Tiers 36 to 40 (items 60842-60846, monsters at level 242
+  to 258), opened by killing the Limbo guardian, on copies of the Vacancy's five maps. What happens there is mostly the
+  monsters' own (followers, hats, ink, threads and votes), and the script adds the puddles, the loose ends and mouse
+  holes, families from what comes in together (F_WayKin, with setunitdata's UMOB_FAMILY) and the Inkwell's motions for
+  the run's own map (#waymotions), and raises an elite that takes a small god's place to the run's level again
+  (F_WayAgain). One of every three pack monsters is Acting (F_WayActing). When it dies, its place is vacant for 6
+  seconds (F_WayVacant), and a copy of WayPlace sends whoever can have it there with the custom errand command: a
+  monster on an errand walks to its cell and doesn't attack or cast on the way, and what can't move stays put. The first
+  one there has the job, with all its HP and twice the pay, or three times for the third to hold it. A player on the
+  cell takes it instead. Its guardian, Nobody in Particular, forgets the fields of the sheet it's fought on
+  (F_WayBlank), and earns the eleventh Honor, Oblivion's Waiver. A guardian whose HP would pass 2.1 billion with a party
+  keeps 2.1 billion and takes less damage instead (F_DeepBossUp).
 - The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
   hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
   and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its

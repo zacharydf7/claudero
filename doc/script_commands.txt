@@ -7315,6 +7315,7 @@ The Unique name of the new duplicated NPC is returned on success. An empty strin
 NOTE:
 	Duplicates will always have the same NPC variables as the original NPC.
 	Editing a NPC variable in a duplicate or the original NPC will change it for the others.
+	A duplicate on an instance's map belongs to that instance, so its events can use the instance's variables.
 
 ---------------------------------------
  
@@ -8942,6 +8943,15 @@ are gone (src/map/bolt.hpp).
 
 ---------------------------------------
 
+*errand(<GID>,<x>,<y>,<milliseconds>)
+
+Has a monster drop what it's doing, go to a cell and wait there without fighting until <milliseconds> are up.
+0 of them ends its errand. Returns false if it doesn't go: it can't walk, it's immune to statuses, something
+has frozen it, tied it, cut it off or hired it, or there's no way there. It turns to whoever is close again as
+soon as its errand ends, and also when any of that happens to it on the way (src/map/bolt.hpp).
+
+---------------------------------------
+
 *gild(<kills>,<range>)
 
 Turns one of the ordinary monsters within <range> cells of the attached player golden: it's bigger and
@@ -9254,6 +9264,8 @@ Parameters (indexes) for monsters are:
 	UMOB_HIRED_BY (read only: the GID of the player it works for since they gave it a hat, or 0)
 	UMOB_THREAD (read only: the number of the thread it's tied to, or 0)
 	UMOB_GOLD (read only: how many kills' worth of loot a golden monster has (gild), or 0)
+	UMOB_FAMILY (the number of the family a monster with mob_db.yml's Leaves is in, or 0. Setting it puts one that a
+		script has called into that family of its map, for good)
 	UMOB_CUT_OFF (read only: the number of the ring of ink that cuts the monster off, SC_CUT_OFF, or 0)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)

@@ -17,11 +17,11 @@ from dataclasses import dataclass
 
 # How many Honors a character slots. Slots come with the second Honor's phase (ENDGAME.md, section 19); until then
 # every earned Honor applies, so there must be no more Honors than this.
-SLOTS = 10
+SLOTS = 11
 # The most slots a character can reach, and the power (deploy/power/build.py) the strongest Honors that fill them may
 # add: about half of a full Paragon board as it scored before #184 (360); a third class's 50 points now score about
 # 438 (deploy/test_paragon.py).
-MAX_SLOTS = 10
+MAX_SLOTS = 11
 BUDGET = 180
 
 # Each feat: the condition, on the attached account's variables, that says it's done, and how the player earns it.
@@ -40,6 +40,8 @@ FEATS = {
                           "(the Star Atlas offers the fight once you've cleared Tier 30)"),
     'limbo_guardian': ('#WayLimboGuardian > 0', 'Kill the Limbo guardian, Stalemate, in a Tier 35 Waystone run '
                        "(the Star Atlas offers the fight once you've cleared Tier 35)"),
+    'oblivion_guardian': ('#WayOblivionGuardian > 0', 'Kill the Oblivion guardian, Nobody in Particular, in a Tier 40 '
+                          "Waystone run (the Star Atlas offers the fight once you've cleared Tier 40)"),
     'root_25': ('#RootBest >= 25', 'Finish floor 25 of the World Root (Dagny in Selvage shows you the way down)'),
     'root_50': ('#RootBest >= 50', 'Finish floor 50 of the World Root (Dagny in Selvage shows you the way down)'),
     'hall_course': ('#HallCourses > 0', 'Win ten trials in one run of the Proving Hall (Goll in Selvage lets you in)'),
@@ -72,4 +74,5 @@ HONORS = [
           'bonus bAspdRate,3; bonus bVariableCastrate,-3;'),
     Honor(10, "Goll's Good Word", 'Damage and magic damage against normal monsters +4%', 'hall_course',
           'bonus2 bAddClass,Class_Normal,4; bonus2 bMagicAddClass,Class_Normal,4;'),
+    Honor(11, "Oblivion's Waiver", 'SP cost of skills -4%', 'oblivion_guardian', 'bonus bUseSPrate,-4;'),
 ]

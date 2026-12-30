@@ -48,7 +48,7 @@ OnTimer1000:
 	.Empty = getmapusers(.Map$) ? 0 : .Empty + 1;
 	if ($@QuorumSits || .Empty >= .EmptyFor) {
 		if (.Beat != .Every - .Settle && !$@QuorumSits)
-			callsub S_Close;
+			callfunc "F_InkClose", .Map$;
 		.Beat = .Every - .Settle;
 		.Calling = false;
 		end;
@@ -93,22 +93,8 @@ S_Ayes:
 
 // S_Count: whether it's carried.
 S_Count:
-	.@aye = callsub(S_Ayes);
-	.@nay = motionvotes(.Map$, VOTES_NAY);
-	callsub S_Close;
-	if (.@aye > .@nay)
-		setmapflag .Map$, MF_MOTION, $@InkBit[.Now];
-	soundeffectall "effect\\ef_bash.wav", 0, .Map$;
-	mapannounce .Map$, .@aye > .@nay ? "Carried, " + .@aye + " to " + .@nay + ". " + $@InkHolds$[.Now] +
-		", until the next count." : "Lost, " + .@aye + " to " + .@nay + "." + (.@aye == .@nay ? " A tie is a no." : ""),
-		bc_map, .@aye > .@nay ? 0x99FF99 : 0xFFAA66;
-	return;
-
-// S_Close: the vote is over, and so is what held before it.
-S_Close:
+	callfunc "F_InkCount", .Map$, .Now, callsub(S_Ayes);
 	.Calling = false;
-	motioncall .Map$, false;
-	removemapflag .Map$, MF_MOTION;
 	return;
 
 // S_Order: the Sergeant-at-Arms closest to whoever has been the loudest this minute comes over for a word.
@@ -149,6 +135,35 @@ S_Order:
 	return;
 }
 
+// F_InkCount <map>, <motion>, <ayes>: the vote on it is over, and if it's carried, it holds there until the next count.
+// A Waystone's Inkwell (#waymotions, waystones.txt) counts this way as well.
+function	script	F_InkCount	{
+	.@aye = getarg(2);
+	.@nay = motionvotes(getarg(0), VOTES_NAY);
+	callfunc "F_InkClose", getarg(0);
+	if (.@aye > .@nay)
+		setmapflag getarg(0), MF_MOTION, $@InkBit[getarg(1)];
+	soundeffectall "effect\\ef_bash.wav", 0, getarg(0);
+	mapannounce getarg(0), .@aye > .@nay ? "Carried, " + .@aye + " to " + .@nay + ". " + $@InkHolds$[getarg(1)] +
+		", until the next count." : "Lost, " + .@aye + " to " + .@nay + "." + (.@aye == .@nay ? " A tie is a no." : ""),
+		bc_map, .@aye > .@nay ? 0x99FF99 : 0xFFAA66;
+	return;
+}
+
+// F_InkClose <map>: there's no vote on there, and nothing that was carried holds.
+function	script	F_InkClose	{
+	motioncall getarg(0), false;
+	removemapflag getarg(0), MF_MOTION;
+	return;
+}
+
+// callfunc("F_InkVotes"): whether the attached player is where they vote, on a6_ink or a Waystone's copy of it.
+function	script	F_InkVotes	{
+	.@map$ = strcharinfo(3);
+	return .@map$ == "a6_ink" || .@map$ == instance_mapname("ws_ink", instance_id(IM_CHAR)) ||
+		.@map$ == instance_mapname("ws_ink", instance_id(IM_PARTY));
+}
+
 // F_InkKill <monster>, <account IDs of everybody it counts for>, <how many> (F_VacantKill, vacancy.txt): shows the
 // attached player where the vote stands now, and counts for the Sergeant-at-Arms and for Counting Heads.
 function	script	F_InkKill	{
@@ -183,7 +198,7 @@ function	script	F_InkKill	{
 	end;
 
 OnUse:
-	if (strcharinfo(3) == "a6_ink") {
+	if (callfunc("F_InkVotes")) {
 		dispbottom "In here they'd want to vote on it.", 0xFFAA66;
 		end;
 	}
@@ -199,7 +214,7 @@ OnUse:
 	next;
 	.@k = select("That the first blow count double:That nobody be kept waiting:That everybody hit harder:" +
 		"That heals count double:Put it away");
-	if (.@k == 5 || !countitem(60837) || getstatus(SC_MOTION) || strcharinfo(3) == "a6_ink")
+	if (.@k == 5 || !countitem(60837) || getstatus(SC_MOTION) || callfunc("F_InkVotes"))
 		close;
 	delitem 60837, 1;
 	sc_start SC_MOTION, .@for * 60000, $@InkBit[.@k];

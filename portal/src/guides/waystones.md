@@ -1,7 +1,7 @@
 # Waystones
 
-The first endgame mode: runs through memories of seventeen maps at thirty-five tiers, all stronger than anything in
-the acts, with modifiers that make a run harder and pay more.
+The first endgame mode: runs through memories of twenty-two maps at forty tiers, all stronger than anything in the
+acts, with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
@@ -12,9 +12,9 @@ characters can use them without beating Act 5.
 The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Waystones for 10 Marks per tier, up to one
 tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread
 guardian opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), the Inferno guardian Tiers 16 to 20
-(Havoc), the Havoc guardian Tiers 21 to 25 (Strife), the Strife guardian Tiers 26 to 30 (Revision), and the Revision
-guardian Tiers 31 to 35 (Limbo). A Waystone is used up when its run opens. The run belongs to your party: the others go
-in by talking to the Atlas and choosing **Go back in**.
+(Havoc), the Havoc guardian Tiers 21 to 25 (Strife), the Strife guardian Tiers 26 to 30 (Revision), the Revision
+guardian Tiers 31 to 35 (Limbo), and the Limbo guardian Tiers 36 to 40 (Oblivion). A Waystone is used up when its run
+opens. The run belongs to your party: the others go in by talking to the Atlas and choosing **Go back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
@@ -22,8 +22,8 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart, 25 to 30 in the Unmade and 28 to 35 in the Standstill.
-  High-level monsters in the Memory Rifts count too.
+  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart, 25 to 30 in the Unmade, 28 to 35 in the Standstill
+  and 33 to 40 in the Vacancy. High-level monsters in the Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's, Act 5's and Soulfall's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -31,17 +31,18 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25, 218 at Tier 30 and 238 at Tier 35. Their attack, HIT, FLEE
-and HP rise in proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters get even more HP
-and attack, to keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The Atlas shows each
-tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to yours. That's
-advice only: nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25, 218 at Tier 30, 238 at Tier 35 and 258 at Tier 40. Their
+attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters
+get even more HP and attack, to keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The
+Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to
+yours. That's advice only: nothing stops you from going in under it.
 
 From Tier 1 to 30, the twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt,
 Allfather's Temple, Glast Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Tiers 31
-to 35 have five maps of their own: the Standing Sea, Tarry, the Splash, the Backwater and the Last Second. If
-corruption moves a Waystone from Tier 30 to 31, or from 31 to 30, it leads to a random map from its new tier's list.
-Each run picks one of five objectives:
+to 35 have five maps of their own: the Standing Sea, Tarry, the Splash, the Backwater and the Last Second. So do Tiers
+36 to 40: the Long Desk, Folio, Underfoot, the Bottom Drawer and the Inkwell. If corruption moves a Waystone between
+Tiers 30 and 31, or between Tiers 35 and 36, it leads to a random map from its new tier's list. Each run picks one of
+five objectives:
 
 - **Hold the ward** against waves of monsters.
 - **Bring back five star shards** scattered across the map.
@@ -357,6 +358,61 @@ up and lands when it goes on.
 
 Below 25% of its HP it does that every 12 seconds. At 75% and 25% it calls monsters from Tarry, with Early ones among
 them. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a Tier 35
-Waystone back. Beating Stalemate earns your account an Honor.
+Waystone back. Beating Stalemate earns your account an Honor and opens the Oblivion band.
+
+## The Oblivion band
+
+Tiers 36 to 40 are for fourth classes in gear from the Vacancy, and lead through memories of its five areas. A run keeps
+the other Hell traits, but each map's boss is the area's own. There are no Early monsters. Oblivion is about who has the
+job:
+
+- **Somebody's Acting:** one in every three monsters in a pack is Acting. The word is in its name, and shows over its
+  head now and then. It's 30% faster and hits 20% harder.
+- **When it falls, its place is vacant for 6 seconds.** The spot lights up, and every ordinary monster within 9 cells
+  drops what it's doing and runs for it. They don't attack on the way.
+- **The first one there has the job:** it's Acting now, with all its HP, and gives twice the EXP and drops. When that
+  one falls, its place is vacant too, and the next to get it gives three times the EXP and drops. It ends there.
+- **Or take the place yourself.** Stand right on the spot, or be the closest when the 6 seconds are over. Then nobody
+  gets it, those who came for nothing stand around for 3 seconds, and you deal 20% more damage for 20.
+
+So it's up to you: take the place, let them have it and get paid for it, or use the moment when they're all on their way
+to the same spot. What's frozen, tied up or cut off with ink stays where it is.
+
+Each map also does what it does in the Vacancy:
+
+- **The Long Desk:** step in a puddle of ink, and your boots draw a line. Run a ring around monsters, and what's inside
+  is cut off.
+- **Folio:** what a monster wears is its job. The hat comes off when it's half beaten, and you can put it on.
+- **Underfoot:** pick up a loose end, and walk up to monsters to tie them together. Whatever picks up your loot runs for
+  a mouse hole with it.
+- **The Bottom Drawer:** the monsters in a pack are a family. When one falls, the others get everything it had, and the
+  last one has it all.
+- **The Inkwell:** every minute somebody makes a motion, and the monsters vote on it. If it's carried, it holds for
+  everybody, you too, until the next count. Whoever falls doesn't vote.
+
+The [Vacancy guide](/guide/vacancy) has the details. Monsters that are already above the tier's level stay at their own,
+so the Inkwell's are the toughest at first. EXP from kills is topped up to about what a monster in the Vacancy gives,
+and the chest's EXP is worth about ten minutes of hunting there. A full run also gives 5 Vacancy Tempering Stones at
+Tier 36, up to 7 at Tier 40, and the map's own uniques drop five times as often. Empowered Ventures and the Labyrinth
+run at these tiers too, with Acting monsters in their packs.
+
+## The Oblivion guardian
+
+Once your account has cleared Tier 40, you can use a Tier 40 Waystone to face Nobody in Particular, the Oblivion
+guardian: choose **Face the Oblivion guardian with it** when the Atlas opens it. It has had the desk all along, and
+nobody noticed. The fight is on a sheet of paper with nine fields, whatever map the Waystone leads to. The guardian
+forgets things, and it's friendly about it.
+
+- **It forgets.** Every 16 seconds it stands still and marks a field, under one of you when it can. 4 seconds later
+  there's nothing there anymore. Whoever's on the field then loses 35% of their HP, and standing on a blank field costs
+  4% a second from then on.
+- **You remember.** A name lies in the middle of each blank field. Stand on it for 2 seconds, and the field's back. The
+  guardian takes 50% more damage for the next 6 seconds, so save your best skills for then.
+- **From half its HP on,** it forgets two fields at a time. The last one always stays.
+
+Below 25% of its HP it does that every 12 seconds. At 75% and 25% it calls monsters from Folio, with Acting ones among
+them. If there are two of you, one can remember while the other fights. The first time your account beats it each day,
+its chest gives twice the EXP. The chest always gives a Tier 40 Waystone back. Beating Nobody in Particular earns your
+account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

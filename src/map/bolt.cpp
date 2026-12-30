@@ -44,6 +44,12 @@ void bolt_hole(int16 m, int16 x, int16 y)
 	here.steps.clear();
 }
 
+/// Forgets a map's mouse holes, because an instance's map is gone and its ID goes to the next one.
+void bolt_forget(int16 m)
+{
+	holes.erase(m);
+}
+
 static bool bolt_free(int16 m, int32 x, int32 y)
 {
 	return map_getcell(m, x, y, CELL_CHKPASS) != 0;
@@ -193,9 +199,55 @@ static bool bolt_away(mob_data &md, t_tick tick)
 	return true;
 }
 
-/// What a monster that runs does instead of anything else. Returns whether it's running.
+/// Whether a monster can be sent on an errand: it can walk, and nobody has frozen it, tied it, cut it off or hired it.
+static bool bolt_sendable(const mob_data &md)
+{
+	return status_has_mode(&md.status, MD_CANMOVE) && !status_has_mode(&md.status, MD_STATUSIMMUNE)
+		&& md.sc.cant.move == 0 && !md.sc.hasSCE(SC_CUT_OFF) && md.thread == 0 && md.hats.boss == 0
+		&& md.faith.trails == 0 && !md.bolt.running;
+}
+
+/// Has a monster drop whatever it's doing and go to a cell, and wait there without fighting until the time is up. No
+/// time ends its errand. Returns false if it doesn't go: something holds it (bolt_sendable), or there's no way there.
+bool bolt_errand(mob_data &md, int16 x, int16 y, t_tick time)
+{
+	if (time <= 0) {
+		md.bolt.errand = 0;
+		return true;
+	}
+	if (md.prev == nullptr || status_isdead(md) || !bolt_sendable(md)
+		|| !path_search(nullptr, md.m, md.x, md.y, x, y, 0, CELL_CHKNOPASS))
+		return false;
+	md.bolt.errand = gettick() + time;
+	md.bolt.errand_x = x;
+	md.bolt.errand_y = y;
+	md.target_id = 0;
+	unit_stop_attack(&md);
+	return true;
+}
+
+/// Sees to a monster's errand. Returns whether it's still on it: it isn't once something holds it.
+static bool bolt_sent(mob_data &md, t_tick tick)
+{
+	const int16 x = md.bolt.errand_x, y = md.bolt.errand_y;
+
+	if (md.bolt.errand == 0)
+		return false;
+	if (DIFF_TICK(tick, md.bolt.errand) >= 0 || !bolt_sendable(md)) {
+		md.bolt.errand = 0;
+		return false;
+	}
+	md.target_id = md.attacked_id = md.norm_attacked_id = 0;
+	if (!check_distance_blxy(&md, x, y, 1) && !(unit_is_walking(&md) && md.ud.to_x == x && md.ud.to_y == y))
+		unit_walktoxy(&md, x, y, 0);
+	return true;
+}
+
+/// What a monster that runs, or is on an errand, does instead of anything else. Returns whether it does.
 bool bolt_run(mob_data &md, t_tick tick)
 {
+	if (bolt_sent(md, tick))
+		return true;
 	if (md.bolt.gold > 0) {
 		if (DIFF_TICK(tick, md.bolt.shown) >= GOLD_SHINES) {
 			md.bolt.shown = tick;

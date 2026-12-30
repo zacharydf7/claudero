@@ -25358,6 +25358,60 @@ Body:
       - Item: Stalemate_Card
         Rate: 1
         StealProtected: true
+  # The Oblivion guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayBlank): the boss at the end of the Waystones'
+  # Oblivion band, faced on a blank page with a Tier 40 Waystone. The run raises it to the tier's level (F_WayScale), and
+  # its script makes it forget the page a field at a time.
+  - Id: 31975
+    AegisName: WAY_NOBODY
+    Name: Nobody in Particular
+    Level: 99
+    Hp: 100000000
+    BaseExp: 12500000
+    JobExp: 8750000
+    MvpExp: 6250000
+    Attack: 2800
+    Attack2: 1200
+    Defense: 180
+    MagicDefense: 120
+    Str: 180
+    Agi: 120
+    Vit: 160
+    Int: 130
+    Dex: 190
+    Luk: 100
+    AttackRange: 3
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Angel
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 960
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Vacancy_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Vacancy_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Nobody_Card
+        Rate: 1
+        StealProtected: true
   # The World Root's guardian on every 25th floor (world_root.txt), raised to the floor's level
   - Id: 31856
     AegisName: ROOT_OTHER_END

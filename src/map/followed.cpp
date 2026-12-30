@@ -300,12 +300,15 @@ static bool followed_succeeded(const mob_data &god, const std::vector<mob_data *
 
 	mob_data &heir = **elite;
 	const int32 target_id = heir.target_id;
+	const uint16 droprate = heir.droprate, exprate = heir.exprate;
 
 	heir.faith = {};
 	heir.master_id = 0;
 	heir.level = 0;	// status_calc_mob gives it the god's
 	mob_class_change(&heir, god.mob_id);
 	heir.status.hp = heir.status.max_hp;
+	heir.droprate = droprate;
+	heir.exprate = exprate;
 	heir.target_id = target_id;
 	gods.insert(heir.id);
 	for (mob_data *md : followers) {

@@ -2005,4 +2005,10 @@ a4_rift2_15.rsw#bgm\\124.mp3#
 a4_rift2_16.rsw#bgm\\60.mp3#
 a6_ink.rsw#bgm\\95.mp3#
 a6_house.rsw#bgm\\62.mp3#
+ws_desk.rsw#bgm\\140.mp3#
+ws_folio.rsw#bgm\\70.mp3#
+ws_under.rsw#bgm\\58.mp3#
+ws_drawer.rsw#bgm\\101.mp3#
+ws_ink.rsw#bgm\\95.mp3#
+ws_blank.rsw#bgm\\101.mp3#
 // --- End of custom maps ---

@@ -738,3 +738,8 @@
 993 WAYMAP splash
 994 WAYMAP back
 995 WAYMAP last
+996 WAYMAP desk
+997 WAYMAP folio
+998 WAYMAP under
+999 WAYMAP drawer
+1000 WAYMAP ink

@@ -2993,6 +2993,7 @@ int32 map_delinstancemap(int32 m)
 	mapdata->block_mob = nullptr;
 
 	map_free_questinfo(mapdata);
+	bolt_forget(m);
 	mapdata->damage_adjust = {};
 	mapdata->initMapFlags();
 	mapdata->skill_damage.clear();

@@ -1861,4 +1861,10 @@ a4_rift2_15.rsw#Memory Rift: Underground Bunker#
 a4_rift2_16.rsw#Memory Rift: Twisted Clock Tower F2#
 a6_ink.rsw#The Inkwell#
 a6_house.rsw#House Rules#
+ws_desk.rsw#Waystone: The Long Desk#
+ws_folio.rsw#Waystone: Folio#
+ws_under.rsw#Waystone: Underfoot#
+ws_drawer.rsw#Waystone: The Bottom Drawer#
+ws_ink.rsw#Waystone: The Inkwell#
+ws_blank.rsw#Waystone: The Blank Page#
 // --- End of custom maps ---

@@ -498,6 +498,7 @@ struct mob_data : public block_list {
 	s_hats hats; // Custom: what it wears, and whom it works for (hats.hpp)
 	s_bolt bolt; // Custom: how it's getting away (bolt.hpp)
 	s_heir heir; // Custom: what its family has left it (family.hpp)
+	int32 family; // Custom: the number of the family a script has put it in (UMOB_FAMILY), or 0
 	s_vote vote; // Custom: its vote on the motion that has been called (motions.hpp)
 	int32 thread; // Custom: the thread it's tied to, or 0 (thread.hpp)
 	s_faith faith; // Custom: the god it believes in, or how many believe in it (followed.hpp)

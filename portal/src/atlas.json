@@ -11,7 +11,8 @@
   "#WayHavocGuardian",
   "#WayStrifeGuardian",
   "#WayRevisionGuardian",
-  "#WayLimboGuardian"
+  "#WayLimboGuardian",
+  "#WayOblivionGuardian"
  ],
  "branches": [
   "Monsters",

@@ -417,7 +417,7 @@ S_Scales:
 	// What hits them is as strong as an area their defense is made for.
 	'Lv = cap_value(@power_defense / 20, 150, $@PowerLast);
 	'WayLevel = 'Lv;		// for the allies their Favors call (F_LabAlly)
-	'Tier = cap_value(((@power_attack + @power_defense) / 40 - 96) / 4, 1, min(35, #WayBest + 1));
+	'Tier = cap_value(((@power_attack + @power_defense) / 40 - 96) / 4, 1, min(40, #WayBest + 1));
 	callsub S_Say, "Goll : You weigh " + callfunc("F_InsertComma", 'W1) + " a second against one, and " +
 		callfunc("F_InsertComma", 'WN) + " against eight. So does everything in here now.";
 	callsub S_Doors;

@@ -659,7 +659,7 @@ function	script	F_RootGrow	{
 // F_RootDone <pay>: the floor is behind everybody on it: its EXP, and their records.
 function	script	F_RootDone	{
 	callfunc "F_RootCount";
-	.@exp = $@WayExp[min('WayTier, 35)] + 70000000 * max(0, 'WayTier - 35);
+	.@exp = $@WayExp[min('WayTier, 40)] + 150000000 * max(0, 'WayTier - 40);
 	.@exp = .@exp / 100 * getarg(0);
 	.@n = getmapunits(BL_PC, instance_mapname('Map$), .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {

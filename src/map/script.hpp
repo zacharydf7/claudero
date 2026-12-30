@@ -541,6 +541,7 @@ enum unitdata_mobtypes {
 	UMOB_ECHOED,
 	UMOB_GOBACK,
 	UMOB_GOLD,
+	UMOB_FAMILY,
 };
 
 enum unitdata_homuntypes {

@@ -31,7 +31,7 @@ MOBS = {mob['Id']: mob for mob in yaml.safe_load((ROOT / 'db/import/mob_db.yml')
 BOXES = [tuple(map(int, box)) for box in
          re.findall(rf'^{MAP},(\d+),(\d+),(\d+),(\d+)\tmonster\t[^\t]+\t(\d+),(\d+)', ACT, re.M)]
 THINGS = places(MAP, UNDER + ACT)
-HOLES = [tuple(map(int, at)) for at in re.findall(rf'mobhole "{MAP}",(\d+),(\d+);', UNDER)]
+HOLES = [tuple(map(int, at)) for at in re.findall(r'mobhole getarg\(0\),(\d+),(\d+);', UNDER)]
 NEEDLES = list(zip(numbers('.NX', FIGHT), numbers('.NY', FIGHT)))
 BOSS = number('.X', FIGHT), number('.Y', FIGHT)
 PIN_CELLS = list(zip(numbers('.X[1]', CRADLE), numbers('.Y[1]', CRADLE)))

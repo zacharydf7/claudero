@@ -17,13 +17,13 @@ Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vaul
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
 a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Proving Hall
-(a6_prove), the Long Game (ws_board) and the acts' instances (a1_deep to a5_deep) are maps of our own, built from
-official tiles and models.
+(a6_prove), the Long Game (ws_board), the Blank Page (ws_blank) and the acts' instances (a1_deep to a5_deep) are maps of
+our own, built from official tiles and models.
 Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
-soul, sky, forge, unmade, root, still, vacant and deep folders of texture/ and model/. All but the manor take only their
-music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy
-of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the client has none for, are drawn
-from their grounds' textures, and so is un_bunker's, from above."""
+soul, sky, forge, unmade, root, still, vacant, blank and deep folders of texture/ and model/. All but the manor take
+only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed
+as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the client has none for,
+are drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path
@@ -252,6 +252,17 @@ LIMBO = [
     ("ws_last", "a6_last", "Waystone: The Last Second", None),
 ]
 BOARD = ("ws_board", "alberta", "Waystone: The Long Game", (60, 26))
+# The Oblivion band's own (Tiers 36 to 40): the Vacancy's five areas, and the sheet of paper its guardian forgets, a map
+# of our own with the Bottom Drawer's music. The desk's start has five puddles of ink within reach, and Underfoot's
+# three loose ends and two holes; the other three have the most ground.
+OBLIVION = [
+    ("ws_desk", "a6_desk", "Waystone: The Long Desk", (330, 122)),
+    ("ws_folio", "a6_folio", "Waystone: Folio", (90, 202)),
+    ("ws_under", "a6_under", "Waystone: Underfoot", (250, 234)),
+    ("ws_drawer", "a6_drawer", "Waystone: The Bottom Drawer", (170, 186)),
+    ("ws_ink", "a6_ink", "Waystone: The Inkwell", (122, 106)),
+]
+BLANK = ("ws_blank", "kh_mansion", "Waystone: The Blank Page", (50, 29))
 
 # The Ventures' maps (npc/custom/ventures.txt, INSTANCES.md), after the Waystone maps for the same reason: the Poring
 # King's Feast takes place in a village overrun by Porings near Hunter's Rest, and the Forgotten Mines in a collapsed
@@ -510,6 +521,9 @@ CLONES += [("a6_ink", "kh_mansion", "The Inkwell", 95)]
 
 # The Vacancy's instance (#312), last for the same reason, with Comodo's casino's music.
 CLONES += [("a6_house", "cmd_in02", "House Rules", None)]
+
+# The Oblivion band's Waystone maps and its guardian's sheet, last for the same reason.
+CLONES += [(name, source, shown, None) for name, source, shown, _ in [*OBLIVION, BLANK]]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

@@ -121,7 +121,9 @@ only once it reaches Ascendancy (see the [Ascendancy guide](/guide/ascendancy)).
 - **Revision's Eye:** P.ATK and S.MATK +3. Kill the Revision guardian, Redline, in a Tier 30 Waystone run (the Star
   Atlas offers the fight once you've cleared Tier 30). Killing it also opens Waystone Tiers 31 to 35.
 - **Limbo's Tempo:** ASPD +3% and Variable Cast Time -3%. Kill the Limbo guardian, Stalemate, in a Tier 35 Waystone run
-  (the Star Atlas offers the fight once you've cleared Tier 35).
+  (the Star Atlas offers the fight once you've cleared Tier 35). Killing it also opens Waystone Tiers 36 to 40.
+- **Oblivion's Waiver:** SP cost of skills -4%. Kill the Oblivion guardian, Nobody in Particular, in a Tier 40 Waystone
+  run (the Star Atlas offers the fight once you've cleared Tier 40).
 - **Root's Comfort:** HP recovered from skills and healing items +10%. Finish floor 25 of the World Root (Dagny in
   Selvage shows you the way down).
 - **Lantern's Company:** Damage taken from normal monsters -5%. Finish floor 50 of the World Root (Dagny in Selvage

@@ -50,7 +50,8 @@ class PictureTests(unittest.TestCase):
                 self.assertRegex(pages, rf'!\[[^\]]*at {x}, {y}\.\]\(/img/wiki/{name}\.webp\)')
 
     def test_pages_should_give_only_places_from_the_scripts_when_given_a_maps_walkthrough(self):
-        # A walkthrough also sends players to the other maps of its act, so a place on any of them will do.
+        # A walkthrough also sends players to the other maps of its act, so a place on any of them will do. Mouse holes
+        # get their map from whoever calls F_MouseHoles.
         scripts = [line for path in (ROOT / 'npc/custom').glob('*.txt')
                    for line in path.read_text(encoding='utf-8', errors='replace').splitlines()]
         for page in (ROOT / 'portal/src/wiki').glob('*.md'):
@@ -58,7 +59,8 @@ class PictureTests(unittest.TestCase):
             maps = re.search(r'^Maps: (a\d_)', text, re.M)
             if not maps:
                 continue
-            placed = {tuple(at) for line in scripts if maps[1] in line for at in re.findall(r'(?<=,)(\d+),\s?(\d+)', line)}
+            placed = {tuple(at) for line in scripts if maps[1] in line or 'mobhole' in line
+                      for at in re.findall(r'(?<=,)(\d+),\s?(\d+)', line)}
             placed |= {at for name, spots in CHESTS.items() if name.startswith(maps[1]) for at in spots}
             self.assertEqual({at for at in re.findall(r'\b(\d{1,3}), (\d{1,3})\b', text)} - placed, set(), page.stem)
 
