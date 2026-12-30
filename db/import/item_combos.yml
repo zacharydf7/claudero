@@ -1609,6 +1609,15 @@ Body:
       bonus bMRes,15;
   - Combos:
       - Combo:
+          - Aye_Card
+          - Nay_Card
+          - Whip_Card
+    Script: |
+      bonus bFirstBlow,10;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+  - Combos:
+      - Combo:
           - Ticker_Card
           - Ratchet_Card
           - Winder_Card

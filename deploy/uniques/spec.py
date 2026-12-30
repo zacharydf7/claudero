@@ -6740,6 +6740,18 @@ if (.@now >= @grownext) {
          'less from them', 'bonus bLearns,(getrefine() >= 15 ? 35 : 25);'),
         ('Max HP +3300, after-cast delay -10%', 'bonus bMaxHP,3300; bonus bDelayRate,-10;'),
     ], step='35% more damage and 17% less taken', jobs='all', exclusive=True),
+    Unique(61773, 'Sunday Best', 2320, 235, [], 'The one you only wear once a week. Today will do.', [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ("The seven sisters' blessings. Today's is three times as big:", 'callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);'),
+        ('Monday: Max HP +3%, Max SP +3%', None),
+        ('Tuesday: RES +10, MRES +10', None),
+        ('Wednesday: cast time -3%, after-cast delay -3%', None),
+        ('Thursday: ATK +3%, MATK +3%', None),
+        ('Friday: healing given +5%, healing received +5%', None),
+        ('Saturday: damage taken from melee and ranged attacks -2%', None),
+        ('Sunday: critical rate +3, critical damage +3%', None),
+        ('Max HP +3300', 'bonus bMaxHP,3300;'),
+    ], step="today's is four times as big", jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

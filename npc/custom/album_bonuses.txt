@@ -1283,6 +1283,12 @@ OnInit:
 	callsub S_Card, 63530, 1, 1, 2, 3, 4, 5, 30, 3, 6, 9, 12, 15, 37, 1, 2, 3, 4, 5;	// Family Dog Card
 	callsub S_Card, 63531, 32, 1, 2, 3, 4, 5, 74, 1, 2, 3, 4, 5;	// Hand-Me-Down Card
 	callsub S_Card, 63532, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Executor Card
+	callsub S_Card, 63533, 6, 1, 2, 3, 4, 4;	// Aye Card
+	callsub S_Card, 63534, 78, 1, 2, 3, 4, 5;	// Nay Card
+	callsub S_Card, 63535, 21, 1, 2, 3, 4, 5, 26, -1, -2, -3, -4, -5;	// Whip Card
+	callsub S_Card, 63536, 31, 1, 2, 3, 4, 5;	// Abstention Card
+	callsub S_Card, 63537, 8, 1, 2, 3, 4, 5;	// Sergeant-at-Arms Card
+	callsub S_Card, 63538, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Quorum Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

@@ -1847,3 +1847,18 @@ Body:
     Sprite: IMMORTAL_CORPS3
   - Mob: A6_EXECUTOR
     Sprite: EP16_2_H_HUNTER_EV
+  # The Inkwell (#312). The two gloves stand in until their own are done.
+  - Mob: A6_AYE
+    Sprite: EM_ANGELING
+  - Mob: A6_NAY
+    Sprite: EM_DEVILING
+  - Mob: A6_WHIP
+    Sprite: EP14_MORS_MOB2
+  - Mob: A6_ABSTENTION
+    Sprite: NYDHOG_MEMORY1_2
+  - Mob: A6_SERGEANT
+    Sprite: EP16_2_MM_CUTIE
+  - Mob: A6_SISTER
+    Sprite: AIRA
+  - Mob: A6_QUORUM
+    Sprite: AIRA

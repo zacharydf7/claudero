@@ -124,6 +124,11 @@ And once you've finished **Five Wills**, in the Bottom Drawer, one more:
 - **Seed cake:** you get twice the extra EXP from monsters there that have been left something, and a Forged Will lasts 5
   minutes instead of 3, on every map. Takes 5 Returned Letter and 5 Biscuit Crumb.
 
+And once you've finished **Counting Heads**, in the Inkwell, one more:
+
+- **Free lunch:** what you bring to the Board there starts with 10 votes for it, and a Private Motion lasts 5 minutes instead of
+  3, on every map but that one. Takes 5 Folded Ballot and 5 Biscuit Crumb.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

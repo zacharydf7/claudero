@@ -82,7 +82,7 @@ class TrainingGroundsTest(unittest.TestCase):
                     levels[(mob['Level'] - 1) // 10].add(mob['Level'])
         # A band's middle says little until maps have most of its levels.
         bands = {band: found for band, found in bands.items() if len(levels[band]) > 3}
-        self.assertEqual(25, len(bands))
+        self.assertEqual(26, len(bands))
         for band, found in bands.items():
             for name, values in zip(('Hp', 'Dps'), zip(*found)):
                 ratio = median(typical(name)[band * 10:band * 10 + 10]) / median(values)

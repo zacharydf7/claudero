@@ -181,6 +181,8 @@ OnInit:
 	setarray .Cost31933, 60826, 40;	// The Loose End
 	// The Bottom Drawer (a6_drawer): Returned Letter
 	setarray .Cost31939, 60832, 40;	// The Executor
+	// The Inkwell (a6_ink): Folded Ballot
+	setarray .Cost31946, 60836, 60;	// The Quorum
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

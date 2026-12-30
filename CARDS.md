@@ -1177,6 +1177,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Family Dog | The Bottom Drawer | Shoes | AGI +8; FLEE +30; Movement speed +5% |
 | Hand-Me-Down | The Bottom Drawer | Shield | Damage taken from melee attacks -8%; Damage taken from Demi-Human monsters -8% |
 | Executor | The Bottom Drawer | Accessory | For 20 seconds after you kill a monster, you deal 12% more damage to its race and take 6% less from it; ATK +5%; MATK +5% |
+| Aye | The Inkwell | Headgear | All stats +4; Damage to monsters that still have all of their HP +15% |
+| Nay | The Inkwell | Shield | Damage taken from Formless monsters -8%; RES +25; MRES +25 |
+| Whip | The Inkwell | Accessory | Attack speed +5%; After-cast delay -5% |
+| Abstention | The Inkwell | Shoes | Perfect dodge +8; MRES +40 |
+| Sergeant-at-Arms | The Inkwell | Armor | Max HP +10%; RES +30 |
+| Quorum | The Inkwell | Weapon | Damage to monsters that still have all of their HP +40%; ATK +5%; MATK +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1259,6 +1265,7 @@ cards and the bonus.
 | Shelf Mark | Folio | Filing Clerk, Dog-Ear, Bookend | Physical and magic damage +4%; Damage taken from all monsters -4% |
 | Same Old Dust | Underfoot | Odd Sock, Dust Bunny, Pins and Needles | Damage to monsters on a thread +8% |
 | Next of Kin | The Bottom Drawer | Great-Uncle, Old Flame, Hand-Me-Down | Max HP +6%; RES +15; MRES +15 |
+| The Ayes Have It | The Inkwell | Aye, Nay, Whip | Damage to monsters that still have all of their HP +10%; ATK +4%; MATK +4% |
 
 ## Ringleaders' cards (#329)
 

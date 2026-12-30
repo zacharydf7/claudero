@@ -56,7 +56,7 @@ ARCHIVES = {
     # The Standstill, the Vacancy, and Selvage, which leads to both. Every other minimap is here too, to keep patch.grf
     # under its size limit: this is the smallest archive.
     "still.grf": re.compile(
-        r"data/(a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer)\.(gat|gnd|rsw)|texture/유저인터페이스/map/.+\.bmp"
+        r"data/(a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink)\.(gat|gnd|rsw)|texture/유저인터페이스/map/.+\.bmp"
         r"|(texture|model)/(still|vacant)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

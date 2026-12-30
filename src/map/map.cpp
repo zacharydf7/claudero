@@ -52,6 +52,7 @@
 #include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
+#include "motions.hpp"
 #include "navi.hpp"
 #include "npc.hpp"
 #include "party.hpp"
@@ -4953,6 +4954,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_ECHO:
 		case MF_AGING:
 		case MF_GOBACK:
+		case MF_MOTION:
 			if (status) {
 				nullpo_retr(false, args);
 
@@ -5503,6 +5505,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_thread();
 	do_init_bolt();
 	do_init_family();
+	do_init_motions();
 	do_init_ink();
 	do_init_quest();
 	do_init_achievement();

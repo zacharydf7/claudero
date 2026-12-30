@@ -2907,6 +2907,138 @@ a6_drawer,279,157,4,4	monster	Family Dog	31937,2,5000,3000
 a6_drawer,279,157,4,4	monster	Hand-Me-Down	31938,1,5000,3000
 a6_drawer,232,150,0,0	boss_monster	The Executor	31939,1,3600000,600000
 
+//===== The Inkwell ==========================================
+// As many Ayes as Nays, and an even number of each around every Whip (InkMotions, inkwell.txt). The Quorum is under the
+// pen, and nobody sees it until its turn comes (QuorumFight).
+a6_ink,112,76,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,112,76,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,112,76,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,128,75,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,128,75,4,4	monster	Nay	31941,3,5000,3000
+a6_ink,79,98,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,79,98,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,79,98,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,79,98,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,90,85,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,90,85,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,90,85,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,90,85,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,56,90,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,56,90,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,56,90,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,78,67,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,78,67,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,78,67,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,33,85,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,33,85,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,33,85,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,68,45,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,68,45,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,68,45,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,79,138,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,79,138,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,79,138,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,79,138,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,75,122,4,4	monster	Aye	31940,3,5000,3000
+a6_ink,75,122,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,57,151,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,57,151,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,57,151,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,51,120,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,51,120,4,4	monster	Nay	31941,3,5000,3000
+a6_ink,39,166,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,39,166,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,39,166,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,39,166,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,30,121,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,30,121,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,30,121,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,30,121,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,108,164,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,108,164,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,108,164,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,93,157,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,93,157,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,93,157,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,93,157,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,105,188,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,105,188,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,105,188,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,75,175,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,75,175,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,75,175,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,105,212,4,4	monster	Aye	31940,3,5000,3000
+a6_ink,105,212,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,56,190,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,56,190,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,56,190,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,147,156,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,147,156,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,147,156,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,147,156,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,132,164,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,132,164,4,4	monster	Nay	31941,3,5000,3000
+a6_ink,164,175,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,164,175,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,164,175,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,135,189,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,135,189,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,135,189,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,135,189,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,183,189,4,4	monster	Aye	31940,3,5000,3000
+a6_ink,183,189,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,135,212,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,135,212,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,135,212,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,166,122,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,166,122,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,166,122,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,162,138,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,162,138,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,162,138,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,162,138,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,190,120,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,190,120,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,190,120,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,184,151,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,184,151,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,184,151,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,210,121,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,210,121,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,210,121,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,202,166,4,4	monster	Aye	31940,3,5000,3000
+a6_ink,202,166,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,150,85,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,150,85,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,150,85,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,160,99,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,160,99,4,4	monster	Nay	31941,3,5000,3000
+a6_ink,163,65,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,163,65,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,163,65,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,163,65,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,182,90,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,182,90,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,182,90,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,173,44,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,173,44,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,173,44,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,206,85,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,206,85,4,4	monster	Aye	31940,2,5000,3000
+a6_ink,206,85,4,4	monster	Nay	31941,2,5000,3000
+a6_ink,150,182,4,4	monster	Whip	31942,1,5000,3000
+a6_ink,150,182,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,150,182,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,150,182,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,187,135,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,187,135,4,4	monster	Abstention	31943,1,5000,3000
+a6_ink,187,135,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,187,135,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,53,135,4,4	monster	Sergeant-at-Arms	31944,1,5000,3000
+a6_ink,53,135,4,4	monster	Aye	31940,1,5000,3000
+a6_ink,53,135,4,4	monster	Nay	31941,1,5000,3000
+a6_ink,120,111,0,0	boss_monster	The Quorum	31946,1,7200000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -2915,24 +3047,28 @@ a6_drawer,232,150,0,0	boss_monster	The Executor	31939,1,3600000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer";
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
-		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251;
+		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
+		"The Inkwell";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
+		251;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
+		255;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
-	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt), and
-	// the Bottom Drawer with What Did He Lose? (underfoot.txt).
+	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt),
+	// the Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618;
+		90616, 90618, 90619;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136;
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
+		103;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20;
 	end;
 }
 
@@ -2954,6 +3090,7 @@ a6_desk,222,170,4	duplicate(Waypoint)	Waypoint#512	1_JOURNEY_STONE_D,3,3
 a6_folio,180,164,4	duplicate(Waypoint)	Waypoint#513	1_JOURNEY_STONE_D,3,3
 a6_under,95,223,4	duplicate(Waypoint)	Waypoint#514	1_JOURNEY_STONE_D,3,3
 a6_drawer,50,140,4	duplicate(Waypoint)	Waypoint#515	1_JOURNEY_STONE_D,3,3
+a6_ink,103,24,4	duplicate(Waypoint)	Waypoint#516	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -2963,7 +3100,8 @@ a6_drawer,50,140,4	duplicate(Waypoint)	Waypoint#515	1_JOURNEY_STONE_D,3,3
 // The way from there to Tarry is the Barrel, from Tarry up to the Splash the end of its road (tarry.txt), and from the
 // Splash down to the Backwater the steps by its crater (splash.txt). Under the paper's lifted corner, in the west of
 // Selvage, it's the Long Desk, the ribbon in that one's west goes down to Folio, and the gap behind the last book on
-// Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt).
+// Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt),
+// and in the east of that the ink has come through from the Inkwell (drawer.txt).
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -2988,6 +3126,7 @@ a6_folio,22,300,0	warp	a6_folio_desk	1,1,a6_desk,24,214
 a6_folio,337,61,0	warp	a6_folio_under	1,1,a6_under,32,238
 a6_under,22,238,0	warp	a6_under_folio	1,1,a6_folio,328,56
 a6_drawer,13,150,0	warp	a6_drawer_under	1,1,a6_under,364,300
+a6_ink,120,26,0	warp	a6_ink_drawer	1,1,a6_drawer,275,118
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

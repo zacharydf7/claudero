@@ -2547,6 +2547,20 @@ QuestInfoList[90619] = {
 	},
 	Summary = "The Bottom Drawer"
 }
+QuestInfoList[90620] = {
+	Title = "Who Gets the Pen: Counting Heads",
+	Description = {
+		"Toggle gets the pen if four of the seven sisters in the Inkwell put up their hands for her. Each of them has a box at the back of the room, and your map marks them. Listen to each one: she wants something, and there may be something that she can't stand. Promise four of them what they want, and do it. Some of them want opposite things, so you can't promise both of them, but you can always take a promise back. What they've told you is in your quest log, and what you still have to do is on your map. Then tell After You, in the cloakroom."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[90621] = {
+	Title = "Who Gets the Pen: The Pen",
+	Description = {
+		"The seven sisters have to sit, and somebody has to get past all seven of them, one at a time. Ring the Bell by the pen, in the middle of the Inkwell. If they've just gone home, After You, in the cloakroom, can hold the door for you. When they're beaten, talk to Toggle at the pen. What you tell her there is for good, but the reward's the same either way."
+	},
+	Summary = "The Inkwell"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -3309,6 +3323,13 @@ QuestInfoList[96079] = {
 	},
 	Summary = "The Vacancy"
 }
+QuestInfoList[96080] = {
+	Title = "Hat: Little Feather Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Little Feather Hat for 120 Folded Ballot, 5 Gavel and 1,050,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Vacancy"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3768,6 +3789,55 @@ QuestInfoList[97113] = {
 		"Odd. As far from Signe as he could get. It was about the boat."
 	},
 	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97114] = {
+	Title = "Counting Heads: Mona",
+	Description = {
+		"Wants not one sound before noon. The Bell is the trouble: pull her bed sock over it. Can't stand Thora cracking forty nuts at sunup, or Sunna being rung in with twelve strokes."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97115] = {
+	Title = "Counting Heads: Tyra",
+	Description = {
+		"Wants three crooked benches measured, so that they can be nailed down straight. There's one hammer, the Sergeants have it as evidence, and it's to stay there until she needs it. So nobody is to give it back to somebody who cracks nuts with it."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97116] = {
+	Title = "Counting Heads: Oda",
+	Description = {
+		"Wants to know what's behind the two doors, Aye's in the east and Nay's in the west. Put your ear to both. Friga has the keys, and says it's nobody's business."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97117] = {
+	Title = "Counting Heads: Thora",
+	Description = {
+		"Wants her nut hammer back. The Sergeants-at-Arms have it as evidence, and it falls out when you've beaten three of them. She cracks her nuts at sunup, no matter who's asleep. Tyra wants the same hammer for her benches."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97118] = {
+	Title = "Counting Heads: Friga",
+	Description = {
+		"Wants four lanterns lit on the north side, so that everybody finds their way home when Friday's dance is over. A dance has to stop, and somebody should tell Sunna. And nobody is to listen at the doors."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97119] = {
+	Title = "Counting Heads: Lauga",
+	Description = {
+		"Wants four socks back that have blown off her lines. She doesn't mind what the others want."
+	},
+	Summary = "The Inkwell"
+}
+QuestInfoList[97120] = {
+	Title = "Counting Heads: Sunna",
+	Description = {
+		"Wants it to go on being Sunday: a slip put up at the Board, and then ten of the Nays beaten. And when the sun comes up, the Bell is to be rung, loud, and everybody goes on dancing, and nobody goes home."
+	},
+	Summary = "The Inkwell"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

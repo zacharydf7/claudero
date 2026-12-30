@@ -647,7 +647,7 @@ function	script	F_BiscuitMarks	{
 	next;
 	if (@bite <= 0 || checkquest(99013) != 1)
 		close;
-	callfunc "F_SideDone", 99013, "#VacancyLegacy", 4, 250, "The Last Biscuit";
+	callfunc "F_SideDone", 99013, "#VacancyLegacy", 2048, 250, "The Last Biscuit";
 	@bite = 0;
 	callfunc "F_SkySidePay", 60815;
 	callfunc "F_BiscuitMarks";

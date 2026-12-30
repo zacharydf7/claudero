@@ -8958,6 +8958,20 @@ it has none (UMOB_GOBACK isn't 1).
 
 ---------------------------------------
 
+*motioncall "<map>",<open>;
+
+Calls a motion on a map when <open> is true: from then on, whoever is there and has mob_db.yml's Votes has a vote on it,
+and shows it. When <open> is false, the vote is over (src/map/motions.hpp).
+
+---------------------------------------
+
+*motionvotes("<map>",<side>)
+
+Returns how many votes there are for the motion that has been called on a map (VOTES_AYE) or against it (VOTES_NAY).
+Setting what has passed is up to the script, with MF_MOTION and the MOTION_ constants.
+
+---------------------------------------
+
 *unitwarp <GID>,"<map name>",<x>,<y>;
 
 This command will warp a <GID> to the specified map and coordinates.

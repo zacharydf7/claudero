@@ -88,6 +88,8 @@ class PictureTests(unittest.TestCase):
                     head = cells
                 elif not cells:
                     head = []
+                elif head and cells[head.index('Weak to')].startswith('It depends'):
+                    continue    # its script gives it another element as it goes
                 elif head and (mob := mobs.get((cells[0], cells[1]))):
                     weak = {element for element in ELEMENTS if damage.get((mob['Element'], mob['ElementLevel'],
                                                                            element), 100) >= 125}

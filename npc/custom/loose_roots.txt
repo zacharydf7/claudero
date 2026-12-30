@@ -924,6 +924,10 @@ function	script	F_SelvageGrows	{
 		cloakoffnpcself "Candle#gr";
 	if (#VacancyLegacy & 128)
 		cloakoffnpcself "Mailbox#gr";
+	if (#VacancyLegacy & 1024)
+		cloakoffnpcself "The Page#gr";	// inkwell.txt
+	if (checkquest(90621) == 2 && #A6Pen == 1)
+		cloakonnpcself "Toggle#a6";	// she's behind the desk now (inkwell.txt)
 	callfunc "F_LivStands";	// last_second.txt
 	return;
 }

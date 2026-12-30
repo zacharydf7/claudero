@@ -32568,6 +32568,294 @@ Body:
       - Item: Executor_Card
         Rate: 1
         StealProtected: true
+  # The Inkwell (npc/custom/inkwell.txt, #312). They vote on motions (Votes, src/map/motions.hpp).
+  - Id: 31940
+    AegisName: A6_AYE
+    Name: Aye
+    Level: 251
+    Hp: 8400000
+    BaseExp: 820000
+    JobExp: 1057800
+    Attack: 5900
+    Attack2: 590
+    Defense: 600
+    MagicDefense: 28
+    Resistance: 150
+    MagicResistance: 150
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 336
+    Ai: 13
+    Votes: Aye
+    Drops:
+      - Item: Folded_Ballot
+        Rate: 2800
+      - Item: Aye_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31941
+    AegisName: A6_NAY
+    Name: Nay
+    Level: 252
+    Hp: 9000000
+    BaseExp: 880000
+    JobExp: 1135200
+    Attack: 6100
+    Attack2: 610
+    Defense: 640
+    MagicDefense: 30
+    Resistance: 170
+    MagicResistance: 170
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 336
+    Ai: 13
+    Votes: Nay
+    Drops:
+      - Item: Folded_Ballot
+        Rate: 2800
+      - Item: Nay_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31942
+    AegisName: A6_WHIP
+    Name: Whip
+    Level: 254
+    Hp: 17500000
+    BaseExp: 1720000
+    JobExp: 2218800
+    Attack: 6600
+    Attack2: 660
+    Defense: 780
+    MagicDefense: 36
+    Resistance: 210
+    MagicResistance: 210
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 1100
+    ClientAttackMotion: 576
+    DamageMotion: 432
+    Ai: 13
+    Followers: 4
+    Votes: Whip
+    Drops:
+      - Item: Folded_Ballot
+        Rate: 4500
+      - Item: Whip_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31943
+    AegisName: A6_ABSTENTION
+    Name: Abstention
+    Level: 253
+    Hp: 10500000
+    BaseExp: 1080000
+    JobExp: 1393200
+    Attack: 5600
+    Attack2: 2700
+    Defense: 620
+    MagicDefense: 44
+    Resistance: 80
+    MagicResistance: 360
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 190
+    AttackDelay: 1500
+    AttackMotion: 1100
+    ClientAttackMotion: 576
+    DamageMotion: 432
+    Ai: 05
+    Votes: Abstain
+    Drops:
+      - Item: Folded_Ballot
+        Rate: 3500
+      - Item: Abstention_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31944
+    AegisName: A6_SERGEANT
+    Name: Sergeant-at-Arms
+    Level: 255
+    Hp: 23500000
+    BaseExp: 1950000
+    JobExp: 2515500
+    Attack: 7900
+    Attack2: 790
+    Defense: 1060
+    MagicDefense: 24
+    Resistance: 420
+    MagicResistance: 100
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1600
+    AttackMotion: 1200
+    ClientAttackMotion: 576
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Folded_Ballot
+        Rate: 5000
+      - Item: Sergeant_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31945
+    AegisName: A6_SISTER
+    Name: Sister
+    Level: 253
+    Hp: 230000000
+    BaseExp: 0
+    JobExp: 0
+    Attack: 8000
+    Attack2: 3400
+    Defense: 880
+    MagicDefense: 50
+    Resistance: 220
+    MagicResistance: 220
+    Str: 262
+    Agi: 262
+    Vit: 172
+    Int: 254
+    Dex: 316
+    Luk: 160
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+  - Id: 31946
+    AegisName: A6_QUORUM
+    Name: The Quorum
+    Level: 255
+    Hp: 1750000000
+    BaseExp: 12500000
+    JobExp: 16125000
+    MvpExp: 4500000
+    Attack: 8900
+    Attack2: 3800
+    Defense: 1020
+    MagicDefense: 60
+    Resistance: 250
+    MagicResistance: 250
+    Str: 270
+    Agi: 270
+    Vit: 178
+    Int: 260
+    Dex: 322
+    Luk: 164
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Vacancy_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Gavel
+        Rate: 10000
+      - Item: Folded_Ballot
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 4000
+      - Item: Vacancy_Tempering_Stone
+        Rate: 5000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Sunday_Best
+        Rate: 150
+      - Item: Quorum_Card
+        Rate: 1
+        StealProtected: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

@@ -1562,6 +1562,15 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bLearns,8;
+  - Id: 18541
+    Slots: 1
+    Defense: 4
+    Weight: 100
+    EquipLevelMin: 251
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bFirstBlow,12;
   - Id: 5422
     Slots: 1
     Defense: 4
@@ -3826,6 +3835,44 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 1173
+  # The Inkwell (npc/custom/inkwell.txt, #312)
+  - Id: 60836
+    AegisName: Folded_Ballot
+    Name: Folded Ballot
+    Type: Etc
+    Buy: 4200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # A motion of your own, on any other map, until you leave it (PrivateMotion, inkwell.txt; src/map/motions.hpp)
+  - Id: 60837
+    AegisName: Private_Motion
+    Name: Private Motion
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      doevent "PrivateMotion::OnUse";
+  - Id: 60838
+    AegisName: Gavel
+    Name: Gavel
+    Type: Etc
+    Buy: 12000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60839
+    AegisName: C_Little_Feather_Hat
+    Name: Costume Little Feather Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 715
   # The Standing Sea (npc/custom/standing_sea.txt, #308)
   - Id: 60778
     AegisName: Still_Water
@@ -13171,6 +13218,87 @@ Body:
       BuyingStore: true
     Script: |
       bonus bLearns,12;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  # The Inkwell's cards (mob_db.yml, inkwell.txt)
+  - Id: 63533
+    AegisName: Aye_Card
+    Name: Aye Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,4;
+      bonus bFirstBlow,15;
+  - Id: 63534
+    AegisName: Nay_Card
+    Name: Nay Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Formless,8;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 63535
+    AegisName: Whip_Card
+    Name: Whip Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAspdRate,5;
+      bonus bDelayrate,-5;
+  - Id: 63536
+    AegisName: Abstention_Card
+    Name: Abstention Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee2,8;
+      bonus bMRes,40;
+  - Id: 63537
+    AegisName: Sergeant_Card
+    Name: Sergeant-at-Arms Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bRes,30;
+  - Id: 63538
+    AegisName: Quorum_Card
+    Name: The Quorum Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFirstBlow,40;
       bonus bAtkRate,5;
       bonus bMatkRate,5;
   # The Other End's card (mob_db.yml, world_root.txt).
@@ -40182,6 +40310,25 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bLearns,(getrefine() >= 15 ? 35 : 25);
       bonus bMaxHP,3300; bonus bDelayRate,-10;
+  - Id: 61773
+    AegisName: Sunday_Best
+    Name: Sunday Best
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 187
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);
+      bonus bMaxHP,3300;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -92515,6 +92662,46 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bLearns,(getrefine() >= 15 ? 35 : 25);
       bonus bMaxHP,3300; bonus bDelayRate,-10;
+  - Id: 687732
+    AegisName: Sunday_Best_S2
+    Original: Sunday_Best
+    Name: Sunday Best
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 187
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);
+      bonus bMaxHP,3300;
+  - Id: 687733
+    AegisName: Sunday_Best_S3
+    Original: Sunday_Best
+    Name: Sunday Best
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 187
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);
+      bonus bMaxHP,3300;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -120596,6 +120783,98 @@ Body:
       bonus bLearns,12;
       bonus bAtkRate,6;
       bonus bMatkRate,6;
+  - Id: 73533
+    AegisName: Foil_Aye_Card
+    Name: Foil Aye Card
+    Original: Aye_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,5;
+      bonus bFirstBlow,15;
+  - Id: 73534
+    AegisName: Foil_Nay_Card
+    Name: Foil Nay Card
+    Original: Nay_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,9;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 73535
+    AegisName: Foil_Whip_Card
+    Name: Foil Whip Card
+    Original: Whip_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAspdRate,6;
+      bonus bDelayrate,-6;
+  - Id: 73536
+    AegisName: Foil_Abstention_Card
+    Name: Foil Abstention Card
+    Original: Abstention_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee2,9;
+      bonus bMRes,40;
+  - Id: 73537
+    AegisName: Foil_Sergeant_Card
+    Name: Foil Sergeant-at-Arms Card
+    Original: Sergeant_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bRes,30;
+  - Id: 73538
+    AegisName: Foil_Quorum_Card
+    Name: Foil The Quorum Card
+    Original: Quorum_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFirstBlow,40;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -138220,6 +138499,82 @@ Body:
     Script: |
       bonus bNearAtkDef,11;
       bonus2 bSubRace,RC_DemiHuman,11;
+  - Id: 83533
+    AegisName: Elite_Aye_Card
+    Name: Elite Aye Card
+    Original: Aye_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,6;
+      bonus bFirstBlow,15;
+  - Id: 83534
+    AegisName: Elite_Nay_Card
+    Name: Elite Nay Card
+    Original: Nay_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Formless,11;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 83535
+    AegisName: Elite_Whip_Card
+    Name: Elite Whip Card
+    Original: Whip_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,7;
+      bonus bDelayrate,-7;
+  - Id: 83536
+    AegisName: Elite_Abstention_Card
+    Name: Elite Abstention Card
+    Original: Abstention_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee2,11;
+      bonus bMRes,40;
+  - Id: 83537
+    AegisName: Elite_Sergeant_Card
+    Name: Elite Sergeant-at-Arms Card
+    Original: Sergeant_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bRes,30;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -142266,6 +142621,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 84;
+  - Id: 62135
+    AegisName: Album_TheInkwell
+    Name: The Inkwell Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 85;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -195793,6 +196158,25 @@ Body:
          autobonus3 "{ bonus2 bSkillAtk,\"RL_HAMMER_OF_GOD\",25; }",1000,10000,"RL_C_MARKER";
          bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-4000;
       }
+  - Id: 859822
+    AegisName: Little_Fhat_S2
+    Original: Little_Fhat
+    Name: Little Feather Hat
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 251
+    Refineable: true
+    View: 715
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bFirstBlow,12;
   # End of socketed gear.
 
 

@@ -1172,6 +1172,13 @@ to the next, so a new player always knows where to go and never has to look up a
   has the strength go to whoever killed it, for any monster on any map, and bLearns remembers its race (SC_LEARNED).
 - The Bottom Drawer (#312, drawer.txt): the Executor reads out what goes to which of four places, and what nobody claims is
   hers, through UMOB_DAMAGETAKEN and her ATK.
+- Motions (#312, motions.hpp): rules for everybody on a map, a bit each in MF_MOTION, which keeps SC_MOTION on whoever's
+  there. inkwell.txt's InkMotions calls them (motioncall) and counts (motionvotes) those with mob_db.yml's Votes that
+  were there and are still alive. PrivateMotion gives a player SC_MOTION on any other map, and then the first blow and the
+  harder hits hold for both sides of their fights. bFirstBlow is a first blow of one's own.
+- The Quorum (#312, inkwell.txt): one MVP in seven bodies. Six are A6_SISTERs with a day's name, looks and element, and the
+  boss waits under the pen (F_BossHide) until today's turn. .Does and .Might keep what each has been left.
+- Sunday Best's bonuses depend on the day (F_DaysBlessing), so SundayBest recalculates whoever wears it at midnight.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
   creatures follow a list of points (.WayX) and fight whoever hits them.

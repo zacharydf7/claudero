@@ -27,7 +27,7 @@ import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
 } from "./craftingViews.ts";
 import { BOARD_KEYS, type ActRespawn, type ActsData, logWithFeatures } from "./acts.ts";
-import { actsPage, listedRespawns } from "./actsViews.ts";
+import { actsPage, listedRespawns, PAGE_ACT } from "./actsViews.ts";
 import { QUEST_SHOWS, questsPage, questZones } from "./questsViews.ts";
 import { CALENDAR, calendarEvents, eventState, type EventsData } from "./events.ts";
 import { eventsPage, gameDay } from "./eventsViews.ts";
@@ -1285,12 +1285,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const allActs = c.req.query("respawns") === "all";
     const spawnMaps = acts.acts.filter((a) => allActs || a.act === act)
       .flatMap((a) => listedRespawns(a.respawns, database).map((r) => r.map));
-    const [entries, features, progress, respawns, themes] = await Promise.all([
-      character ? store.characterQuests(accountId, character.charId) : [], store.accountNumbers(accountId, ["#Features"]),
-      store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)]), featuredRifts()]);
-    const log = logWithFeatures(acts.acts.flatMap((a) => a.quests), entries, features.get("#Features")?.[0] ?? 0);
+    const [entries, numbers, progress, respawns, themes] = await Promise.all([
+      character ? store.characterQuests(accountId, character.charId) : [],
+      store.accountNumbers(accountId, ["#Features", "#A6Pen"]), store.accountActs(accountId),
+      store.respawnTimers([...new Set(spawnMaps)]), featuredRifts()]);
+    const log = logWithFeatures(acts.acts.flatMap((a) => a.quests), entries, numbers.get("#Features")?.[0] ?? 0);
+    const lines = act === PAGE_ACT && numbers.get("#A6Pen")?.[0] ? await store.serverTexts("A6Page") : null;
     return page(c, "Acts", actsPage(acts, database, { act, characters, character, log, progress, allActs, respawns,
-      themes }));
+      themes, lines }));
   });
 
   // The calendar events, with one of the account's characters' progress (chosenCharacter) and the account's.

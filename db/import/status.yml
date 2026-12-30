@@ -354,6 +354,12 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  # Read by npc/custom/inkwell.txt: the Board's motions and PrivateMotion
+  - Status: Camp_Lunch
+    Icon: EFST_BUCHEDENOEL
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # Read by npc/custom/area_tools.txt (F_Marked)
   - Status: Camp_Roll
     Icon: EFST_MAGIC_CANDY
@@ -427,6 +433,20 @@ Body:
       NoClearance: true
       NoBanishingBuster: true
       OverlapIgnoreLevel: true
+  # The motions that hold on a map, a bit for each (src/map/motions.hpp). A player's bonuses are all worked out again, but
+  # a monster's stats aren't, so that it keeps those that setunitdata gave it.
+  - Status: Motion
+    Icon: EFST_GOLDENE_FERSE
+    CalcFlags:
+      Speed: true
+      Aspd: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      OverlapIgnoreLevel: true
+      RemoveOnMapWarp: true
   # How many of a fallen god's followers trail a player, who hits harder for each (src/map/followed.hpp)
   - Status: Following
     Icon: EFST_PLUSATTACKPOWER

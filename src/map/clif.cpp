@@ -46,6 +46,7 @@
 #include "map.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
+#include "motions.hpp"
 #include "npc.hpp"
 #include "party.hpp"
 #include "pc.hpp"
@@ -10148,6 +10149,8 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 						safesnprintf(packet.title, NAME_LENGTH, "Inherited +%d%%", md->heir.strength * FAMILY_HARDER / FAMILY_OWN);
 					else if (md->bolt.gold > 0)	// bolt.hpp
 						safesnprintf(packet.title, NAME_LENGTH, "Worth %d", md->bolt.gold);
+					else if (const uint8 side = motion_side(*md); side != VOTES_NEVER)	// motions.hpp
+						safesnprintf(packet.title, NAME_LENGTH, side == VOTES_AYE ? "Votes aye" : "Votes nay");
 					packet.groupId = ud->group_id;
 				}
 #endif

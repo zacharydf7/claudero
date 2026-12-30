@@ -33,6 +33,7 @@
 #include "map.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
+#include "motions.hpp"
 #include "npc.hpp"
 #include "path.hpp"
 #include "pc.hpp"
@@ -2008,6 +2009,8 @@ int32 status_heal(block_list *bl,int64 hhp,int64 hsp, int64 hap, int32 flag)
 
 		if (!(flag&8) && bl->type == BL_MOB && hp > 0)
 			hp = static_cast<int32>(followed_crumbs(*bl, hp));
+		if (!(flag&8) && hp > 0 && motion_rules(*bl) & MOTION_HEALS)
+			hp = static_cast<int32>(std::min<int64>(static_cast<int64>(hp) * 2, INT32_MAX));
 
 		if((uint32)hp > status->max_hp - status->hp)
 			hp = status->max_hp - status->hp;
@@ -4632,6 +4635,7 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 				run_script( scdb->script, 0, sd->id, 0 );
 			}
 		}
+		motion_bonuses(*sd);	// Custom
 	}
 
 	if (!calc_permanent)
@@ -7086,6 +7090,8 @@ void status_calc_bl_main(block_list& bl, std::bitset<SCB_MAX> flag)
 			temp = b_status->adelay * min(status->aspd_rate, 1000) / 1000;
 			if (const status_change_entry* stations = sc->getSCE(SC_FORGE_BREAK); stations != nullptr && stations->val1 & 4)
 				temp += temp / 4;	// Custom: the forge's Bellows are broken
+			if (motion_rules(bl) & MOTION_QUICK)
+				temp = 0;	// Custom: no longer than the attack itself, which caps it below
 			status->adelay = cap_value(temp, AMOTION_DIVIDER_NOPC * status->amotion, MIN_ASPD);
 		}
 	}
@@ -8884,6 +8890,7 @@ static uint16 status_calc_speed(block_list *bl, status_change *sc, int32 speed)
 		speed = max(speed, 200);
 	if( sc->getSCE(SC_WALKSPEED) && sc->getSCE(SC_WALKSPEED)->val1 > 0 ) // ChangeSpeed
 		speed = speed * 100 / sc->getSCE(SC_WALKSPEED)->val1;
+	speed = motion_speed(*bl, speed);	// Custom
 
 	return (uint16)cap_value(speed, MIN_WALK_SPEED, MAX_WALK_SPEED);
 }
@@ -11476,6 +11483,8 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 
 	view_data* vd = status_get_viewdata(bl);
 	std::bitset<SCB_MAX> calc_flag = scdb->calc_flag;
+	if (type == SC_MOTION && bl->type == BL_PC)	// Custom: it's worth bonuses to a player (motion_bonuses)
+		calc_flag = status_db.getSCB_ALL();
 	int32 tick_time = 0;
 
 	if(!(flag&SCSTART_LOADED)) // &4 - Do not parse val settings when loading SCs
@@ -14196,6 +14205,8 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 	map_session_data* sd = BL_CAST( BL_PC, bl );
 	view_data* vd = status_get_viewdata( bl );
 	std::bitset<SCB_MAX> calc_flag = scdb->calc_flag;
+	if (type == SC_MOTION && bl->type == BL_PC)	// Custom: it's worth bonuses to a player (motion_bonuses)
+		calc_flag = status_db.getSCB_ALL();
 	status_data* status = status_get_status_data(*bl);
 
 	switch(type) {

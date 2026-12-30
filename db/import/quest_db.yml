@@ -1121,6 +1121,10 @@ Body:
     Title: "Who Gets the Pen: What Did He Lose?"
   - Id: 90619
     Title: "Who Gets the Pen: Five Wills"
+  - Id: 90620
+    Title: "Who Gets the Pen: Counting Heads"
+  - Id: 90621
+    Title: "Who Gets the Pen: The Pen"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1395,6 +1399,8 @@ Body:
     Title: "Hat: Drooping Bunny"
   - Id: 96079
     Title: "Hat: Black Veil"
+  - Id: 96080
+    Title: "Hat: Little Feather Hat"
   - Id: 96075
     Title: "Hat: Time Keeper Hat"
   - Id: 96074
@@ -1558,6 +1564,20 @@ Body:
     Title: "Who's Who: Gunnar"
   - Id: 97113
     Title: "Who's Who: Odd"
+  - Id: 97114
+    Title: "Counting Heads: Mona"
+  - Id: 97115
+    Title: "Counting Heads: Tyra"
+  - Id: 97116
+    Title: "Counting Heads: Oda"
+  - Id: 97117
+    Title: "Counting Heads: Thora"
+  - Id: 97118
+    Title: "Counting Heads: Friga"
+  - Id: 97119
+    Title: "Counting Heads: Lauga"
+  - Id: 97120
+    Title: "Counting Heads: Sunna"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

@@ -139,6 +139,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Loose End, and the Hatter offers it once you've finished **What Did He Lose?**.
 - **Black Veil:** 120 Returned Letter and 5 Wax Seal, plus 1,000,000 zeny. Both drop in the Bottom Drawer, the second one from
   the Executor, and the Hatter offers it once you've finished **Five Wills**.
+- **Little Feather Hat:** 120 Folded Ballot and 5 Gavel, plus 1,050,000 zeny. Both drop in the Inkwell, the second one from the
+  Quorum, and the Hatter offers it once you've finished **Counting Heads**.
 
 ## Costumes
 

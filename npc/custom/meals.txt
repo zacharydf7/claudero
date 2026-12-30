@@ -19,19 +19,20 @@
 //= and MRES, and a soup that gives its eater some. After Slack Water there's a third, for stopped time (#308),
 //= after What Were They Doing? a fourth, against marked attacks, and after In What Order? a fifth, for hits that land
 //= twice. After Position Vacant there's one that spoils other people's meals (#312), after Proof of Existence one that
-//= calls monsters over, after What Did He Lose? one that makes threads longer, and after Five Wills one for whoever
-//= inherits. Act 1's cook is the one with the Spoiled Rations quest (act1_side.txt); the others are below. Meals use
-//= their own statuses or ones the Cash Shop's items don't (#54), so they stack with the +10 stat foods, resist potions,
-//= Battle Manuals and Bubble Gum. A stew is ordinary stat food, which stacks with the Cash Shop's; experience, drops
-//= and the broth's resist use SC_CAMP_EXP, SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and
-//= SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL,
-//= Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT, Skyfall's SC_CAMP_GALE and SC_CAMP_CLOUD, the Forge's Heart's
-//= SC_CAMP_COAL and SC_CAMP_LOAF, the Unmade's SC_CAMP_NOODLE and SC_CAMP_SHELL, and the Standstill's SC_CAMP_FOAM,
-//= SC_CAMP_ROLL, SC_CAMP_PUDDING, SC_CAMP_CHEESE and SC_CAMP_SECONDS, and the Vacancy's SC_CAMP_CRUMB, SC_CAMP_SOUP,
-//= SC_CAMP_THREAD and SC_CAMP_CAKE. All but the resist survive death (some through db/import/status.yml). A meal can be
-//= eaten again while its statuses are active, which starts its hour over (#75), but not while one of them is stronger
-//= than the meal's, whatever gave it: the meal would be wasted, or for ATK and MATK (which ignore levels) would replace
-//= the stronger effect with a weaker one.
+//= calls monsters over, after What Did He Lose? one that makes threads longer, after Five Wills one for whoever
+//= inherits, and after Counting Heads one for whoever has a motion. Act 1's cook is the one with the Spoiled Rations
+//= quest (act1_side.txt); the others are below. Meals use their own statuses or ones the Cash Shop's items don't
+//= (#54), so they stack with the +10 stat foods, resist potions, Battle Manuals and Bubble Gum. A stew is ordinary
+//= stat food, which stacks with the Cash Shop's; experience, drops and the broth's resist use SC_CAMP_EXP,
+//= SC_CAMP_DROP and SC_CAMP_WARD, Emberfall's dishes SC_CAMP_FORGE and SC_CAMP_ASH, the Glassfall's SC_CAMP_GLASS and
+//= SC_CAMP_STORM, the Tidefall's SC_CAMP_KELP and SC_CAMP_PEARL, Soulfall's SC_CAMP_MARROW and SC_CAMP_LIGHT,
+//= Skyfall's SC_CAMP_GALE and SC_CAMP_CLOUD, the Forge's Heart's SC_CAMP_COAL and SC_CAMP_LOAF, the Unmade's
+//= SC_CAMP_NOODLE and SC_CAMP_SHELL, and the Standstill's SC_CAMP_FOAM, SC_CAMP_ROLL, SC_CAMP_PUDDING, SC_CAMP_CHEESE
+//= and SC_CAMP_SECONDS, and the Vacancy's SC_CAMP_CRUMB, SC_CAMP_SOUP, SC_CAMP_THREAD, SC_CAMP_CAKE and SC_CAMP_LUNCH.
+//= All but the resist survive death (some through db/import/status.yml). A meal can be eaten again while its statuses
+//= are active, which starts its hour over (#75), but not while one of them is stronger than the meal's, whatever gave
+//= it: the meal would be wasted, or for ATK and MATK (which ignore levels) would replace the stronger effect with a
+//= weaker one.
 //============================================================
 
 // callfunc "F_CampMeal", <act>: the menu of that act's Camp Cook. A player's usual is a bit for each dish in
@@ -158,8 +159,12 @@ function	script	F_CampMeal	{
 	// with. family.hpp and F_ForgedWill (drawer.txt) are what it does.
 	setarray .@drawer, 60832, 60812;
 	.@drawerOpen = .@camp == 6 && checkquest(90619) == 2;
+	// The Inkwell's, after Counting Heads (90620): five Folded Ballots, and five Biscuit Crumbs. The Board and
+	// PrivateMotion (inkwell.txt) are what it does.
+	setarray .@ink, 60836, 60812;
+	.@inkOpen = .@camp == 6 && checkquest(90620) == 2;
 	// Every dish and the menu's options after them.
-	.@dishes = 30;
+	.@dishes = 31;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
@@ -504,6 +509,19 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_CAKE;
 			setarray .@val[.@s], 1;
 			break;
+		case 30:
+			.@name$[.@d] = "Free lunch";
+			.@short$[.@d] = "Your motions start 10 Ayes ahead";
+			.@effect$[.@d] = "10 votes for whatever you bring to the Board in the Inkwell, before anybody's asked, " +
+				"and 2 minutes more out of a Private Motion (there's no such thing as a free lunch, and it's " +
+				"delicious)";
+			.@inkDish[.@d] = 1;
+			.@ia[.@d] = .@ink[0];
+			.@ib[.@d] = .@ink[1];
+			.@zeny[.@d] = .@vacantZeny;
+			setarray .@sc[.@s], SC_CAMP_LUNCH;
+			setarray .@val[.@s], 1;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
@@ -516,7 +534,8 @@ function	script	F_CampMeal	{
 			&& (!.@vacantDish[.@d] || .@vacantOpen)
 			&& (!.@folioDish[.@d] || .@folioOpen)
 			&& (!.@underDish[.@d] || .@underOpen)
-			&& (!.@drawerDish[.@d] || .@drawerOpen);
+			&& (!.@drawerDish[.@d] || .@drawerOpen)
+			&& (!.@inkDish[.@d] || .@inkOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))

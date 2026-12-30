@@ -290,6 +290,12 @@ a6_drawer,160,147,0	script	Blotter#a6	CLEAR_NPC,{
 		"up the ends of the last lines that he wrote. The wrong way around:^000000";
 	mes "\"^0000FFsgniht gnikam ta retteb...^000000\"";
 	mes "\"^0000FF.enim t'nsi ti...^000000\"";
+	if (checkquest(90621) == 2) {	// Toggle has said how to read it (inkwell.txt)
+		mes "^777777You rub a pencil over the third line, sideways, and very lightly. And there it is, white on " +
+			"gray, under the thumb:^000000";
+		mes "\"^0000FF.llafnevE ta ,yhtims eht ot enoG^000000\"";
+		close;
+	}
 	mes "^777777There's a third line under that, but somebody's thumb has been over it. And then there's " +
 		"nothing.^000000";
 	if (checkquest(90619) != 1 || A6Wills & 64)
@@ -737,4 +743,18 @@ function	script	F_ExecutorPay	{
 			" more " + getitemname(60834) + (.@more == 1 ? "" : "s") + " for you.", 0xFFE070;
 	}
 	return;
+}
+
+//===== The Inkwell ==========================================
+// The way up to the Inkwell, for whoever found his will (90619).
+a6_drawer,285,118,0	script	Lid#a6d	WARPNPC,1,1,{
+OnTouch:
+	if (checkquest(90619) == 2) {
+		warp "a6_ink", 120, 35;
+		end;
+	}
+	mes "^777777The front of the drawer, and a crack of candlelight over it. There's a goose feather to climb. From " +
+		"up there you can hear a great many people clear their throats.^000000";
+	mes "^777777(They let you in once you've finished Five Wills.)^000000";
+	close;
 }

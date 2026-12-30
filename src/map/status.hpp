@@ -1566,6 +1566,8 @@ enum sc_type : int16 {
 	SC_FORGED_WILL,	// family.hpp
 	SC_LEARNED,
 	SC_CAMP_CAKE,	// another meal (family.hpp)
+	SC_MOTION,	// motions.hpp
+	SC_CAMP_LUNCH,	// another meal (npc/custom/inkwell.txt)
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

@@ -60,6 +60,7 @@
 #include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
+#include "motions.hpp"
 #include "npc.hpp"
 #include "party.hpp"
 #include "path.hpp"
@@ -20541,6 +20542,36 @@ BUILDIN_FUNC(inkboots)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Calls a motion on a map, so that everybody there who votes has a vote on it, or is done with it (motions.hpp).
+///
+/// motioncall "<map>",<open>;
+BUILDIN_FUNC(motioncall)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+
+	if (m < 0) {
+		ShowError("buildin_motioncall: Unknown map %s.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	motion_call(m, script_getnum(st, 3) != 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// The votes for (VOTES_AYE) or against (VOTES_NAY) the motion that has been called on a map.
+///
+/// motionvotes("<map>",<side>) -> <int>
+BUILDIN_FUNC(motionvotes)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+
+	if (m < 0) {
+		ShowError("buildin_motionvotes: Unknown map %s.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	script_pushint(st, motion_votes(m, static_cast<uint8>(script_getnum(st, 3))));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Sends a monster back to its image right away, whole (goback.hpp). Returns whether it had one.
 ///
 /// unitgoback(<unit_id>) -> <bool>
@@ -29490,6 +29521,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(mobhole,"sii"),
 	BUILDIN_DEF(gild,"ii"),
 	BUILDIN_DEF(unitgoback,"i"),
+	BUILDIN_DEF(motioncall,"si"),
+	BUILDIN_DEF(motionvotes,"si"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),
 	BUILDIN_DEF(unitslide,"iii"),

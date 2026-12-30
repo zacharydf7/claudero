@@ -11326,6 +11326,32 @@
      "counters": []
     },
     {
+     "id": 90620,
+     "title": "Who Gets the Pen: Counting Heads",
+     "kind": "main",
+     "daily": null,
+     "giver": "After You",
+     "place": "The Inkwell",
+     "area": "The Inkwell",
+     "description": "Toggle gets the pen if four of the seven sisters in the Inkwell put up their hands for her. Each of them has a box at the back of the room, and your map marks them. Listen to each one: she wants something, and there may be something that she can't stand. Promise four of them what they want, and do it. Some of them want opposite things, so you can't promise both of them, but you can always take a promise back. What they've told you is in your quest log, and what you still have to do is on your map. Then tell After You, in the cloakroom.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 90621,
+     "title": "Who Gets the Pen: The Pen",
+     "kind": "main",
+     "daily": null,
+     "giver": "After You",
+     "place": "The Inkwell",
+     "area": "The Inkwell",
+     "description": "The seven sisters have to sit, and somebody has to get past all seven of them, one at a time. Ring the Bell by the pen, in the middle of the Inkwell. If they've just gone home, After You, in the cloakroom, can hold the door for you. When they're beaten, talk to Toggle at the pen. What you tell her there is for good, but the reward's the same either way.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11755,6 +11781,16 @@
      "minutes": [
       60,
       70
+     ]
+    },
+    {
+     "map": "a6_ink",
+     "place": "The Inkwell",
+     "mob": 31946,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
      ]
     }
    ]

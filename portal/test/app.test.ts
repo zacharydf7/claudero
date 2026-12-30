@@ -2464,6 +2464,17 @@ test("acts_ShouldListEveryActsRespawns_WhenAskedForAllActs", async () => {
   assert.match(body, /href="\/acts\?act=2&amp;respawns=all">Act 2<\/a>/);
 });
 
+test("acts_ShouldShowThePagesLines_WhenTheAccountHasSeenWhatBecameOfThePen", async () => {
+  const { get, signIn, store } = setup(undefined, undefined, undefined, { database: loadDatabase(), acts: loadActs() });
+  store.serverTextArrays.set("A6Page", ["Buttons & <b>string</b> - Tester"]);
+  const cookie = await signIn();
+  assert.doesNotMatch(await (await get("/acts?act=6", cookie)).text(), /The page<\/h2>/);
+  store.accountNumberVars.set(2000000, new Map([["#A6Pen", [2]]]));
+  assert.match(await (await get("/acts?act=6", cookie)).text(),
+    /The page<\/h2>[^]*?<li>Buttons &amp; &lt;b&gt;string&lt;\/b&gt; - Tester<\/li>/);
+  assert.doesNotMatch(await (await get("/acts?act=1", cookie)).text(), /The page<\/h2>/);
+});
+
 test("actsAndQuests_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
   for (const path of ["/acts", "/quests"]) {
     const response = await setup().get(path);
@@ -4097,7 +4108,7 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, itemId: 63804 }, { ...STACK, itemId: 4001, amount: 2 }, { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,267<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 1,273<\/strong> cards in your album/);
   assert.match(body,
     /Register:<\/strong> 2 cards in your\s+storage and lockers are new to your album: Card 63804, Poring Card\./);
   assert.match(body,
@@ -4206,7 +4217,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1267);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1273);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

@@ -2141,6 +2141,50 @@ tbl_custom = {
 		ClassNum = 1173,
 		costume = true
 	},
+	[60836] = {
+		unidentifiedDisplayName = "Folded Ballot",
+		unidentifiedResourceName = "매끈한종이",
+		unidentifiedDescriptionName = { "It's folded twice, and nobody's supposed to look. It says 'yes, but.'", "From most of what lives in the Inkwell. Small Print, in the cloakroom there, makes a Private Motion out of 10 of them, and the Board takes 5 for a motion of your own.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Folded Ballot",
+		identifiedResourceName = "매끈한종이",
+		identifiedDescriptionName = { "It's folded twice, and nobody's supposed to look. It says 'yes, but.'", "From most of what lives in the Inkwell. Small Print, in the cloakroom there, makes a Private Motion out of 10 of them, and the Board takes 5 for a motion of your own.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60837] = {
+		unidentifiedDisplayName = "Private Motion",
+		unidentifiedResourceName = "독립인증서",
+		unidentifiedDescriptionName = { "You move it, you're for it, and it's carried.", "For 3 minutes or until you leave the map, one of these holds for you: the first blow counts double, nobody is kept waiting, everybody hits harder, or heals count double. The first blow and the harder hits work both ways: whatever you fight gets the same.", "From Small Print, in the Inkwell's cloakroom. It works on every map but that one.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Private Motion",
+		identifiedResourceName = "독립인증서",
+		identifiedDescriptionName = { "You move it, you're for it, and it's carried.", "For 3 minutes or until you leave the map, one of these holds for you: the first blow counts double, nobody is kept waiting, everybody hits harder, or heals count double. The first blow and the harder hits work both ways: whatever you fight gets the same.", "From Small Print, in the Inkwell's cloakroom. It works on every map but that one.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60838] = {
+		unidentifiedDisplayName = "Gavel",
+		unidentifiedResourceName = "금색망치",
+		unidentifiedDescriptionName = { "Order.", "From the Quorum in the Inkwell: the last sister always drops one, and everybody who helped gets 1 more if she'd only been left 3 motions, or 2 more if it was only 2. Toggle gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Gavel",
+		identifiedResourceName = "금색망치",
+		identifiedDescriptionName = { "Order.", "From the Quorum in the Inkwell: the last sister always drops one, and everybody who helped gets 1 more if she'd only been left 3 motions, or 2 more if it was only 2. Toggle gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60839] = {
+		unidentifiedDisplayName = "Costume Little Feather Hat",
+		unidentifiedResourceName = "리틀페더햇",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Little Feather Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Little Feather Hat",
+		identifiedResourceName = "리틀페더햇",
+		identifiedDescriptionName = { "A costume the Hatter made from a Little Feather Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 715,
+		costume = true
+	},
 	[60778] = {
 		unidentifiedDisplayName = "Still Water",
 		unidentifiedResourceName = "티어드롭",
@@ -10796,6 +10840,17 @@ tbl_custom = {
 		identifiedResourceName = "망토",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Every family has one.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00For 20 seconds after you kill a monster, you deal 25% more damage to monsters of its race, and take 12% less from them^000000", "^C47A00Max HP +3300, after-cast delay -10%^000000", "^2E8B57At +15: 35% more damage and 17% less taken^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61773] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunday Best",
+		identifiedResourceName = "포멀드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "The one you only wear once a week. Today will do.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00The seven sisters' blessings. Today's is three times as big:^000000", "^C47A00Monday: Max HP +3%, Max SP +3%^000000", "^C47A00Tuesday: RES +10, MRES +10^000000", "^C47A00Wednesday: cast time -3%, after-cast delay -3%^000000", "^C47A00Thursday: ATK +3%, MATK +3%^000000", "^C47A00Friday: healing given +5%, healing received +5%^000000", "^C47A00Saturday: damage taken from melee and ranged attacks -2%^000000", "^C47A00Sunday: critical rate +3, critical damage +3%^000000", "^C47A00Max HP +3300^000000", "^2E8B57At +15: today's is four times as big^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
 		ClassNum = 0,
 		costume = false
 	},
@@ -37758,6 +37813,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[687732] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunday Best",
+		identifiedResourceName = "포멀드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "The one you only wear once a week. Today will do.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00The seven sisters' blessings. Today's is three times as big:^000000", "^C47A00Monday: Max HP +3%, Max SP +3%^000000", "^C47A00Tuesday: RES +10, MRES +10^000000", "^C47A00Wednesday: cast time -3%, after-cast delay -3%^000000", "^C47A00Thursday: ATK +3%, MATK +3%^000000", "^C47A00Friday: healing given +5%, healing received +5%^000000", "^C47A00Saturday: damage taken from melee and ranged attacks -2%^000000", "^C47A00Sunday: critical rate +3, critical damage +3%^000000", "^C47A00Max HP +3300^000000", "^2E8B57At +15: today's is four times as big^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[687733] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Sunday Best",
+		identifiedResourceName = "포멀드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "The one you only wear once a week. Today will do.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00The seven sisters' blessings. Today's is three times as big:^000000", "^C47A00Monday: Max HP +3%, Max SP +3%^000000", "^C47A00Tuesday: RES +10, MRES +10^000000", "^C47A00Wednesday: cast time -3%, after-cast delay -3%^000000", "^C47A00Thursday: ATK +3%, MATK +3%^000000", "^C47A00Friday: healing given +5%, healing received +5%^000000", "^C47A00Saturday: damage taken from melee and ranged attacks -2%^000000", "^C47A00Sunday: critical rate +3, critical damage +3%^000000", "^C47A00Max HP +3300^000000", "^2E8B57At +15: today's is four times as big^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -59674,6 +59751,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73533] = {
+		unidentifiedDisplayName = "Foil Aye Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +5", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Aye Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +5", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73534] = {
+		unidentifiedDisplayName = "Foil Nay Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -9%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Nay Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -9%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73535] = {
+		unidentifiedDisplayName = "Foil Whip Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +6%", "After-cast delay -6%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Whip Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +6%", "After-cast delay -6%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73536] = {
+		unidentifiedDisplayName = "Foil Abstention Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Perfect dodge +9", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Abstention Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Perfect dodge +9", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73537] = {
+		unidentifiedDisplayName = "Foil Sergeant-at-Arms Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Sergeant-at-Arms Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73538] = {
+		unidentifiedDisplayName = "Foil The Quorum Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to monsters that still have all of their HP +40%", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Quorum Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to monsters that still have all of their HP +40%", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75490,6 +75633,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83533] = {
+		unidentifiedDisplayName = "Elite Aye Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +6", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Aye Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +6", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83534] = {
+		unidentifiedDisplayName = "Elite Nay Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -11%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Nay Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -11%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83535] = {
+		unidentifiedDisplayName = "Elite Whip Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +7%", "After-cast delay -7%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Whip Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +7%", "After-cast delay -7%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83536] = {
+		unidentifiedDisplayName = "Elite Abstention Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Perfect dodge +11", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Abstention Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Perfect dodge +11", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83537] = {
+		unidentifiedDisplayName = "Elite Sergeant-at-Arms Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +14%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Sergeant-at-Arms Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +14%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -78810,6 +79008,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Bottom Drawer Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Bottom Drawer with one card still tucked inside.", "Opens into a random regular card from the Bottom Drawer set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62135] = {
+		unidentifiedDisplayName = "The Inkwell Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Inkwell with one card still tucked inside.", "Opens into a random regular card from the Inkwell set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Inkwell Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Inkwell with one card still tucked inside.", "Opens into a random regular card from the Inkwell set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -132651,6 +132860,17 @@ tbl_custom = {
 		ClassNum = 18,
 		costume = false
 	},
+	[859822] = {
+		unidentifiedDisplayName = "Little Feather Hat",
+		unidentifiedResourceName = "리틀페더햇",
+		unidentifiedDescriptionName = { "The feather's off something that used to be a lot bigger.", "RES +25", "MRES +25", "Damage to monsters that still have all of their HP +12%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 251^000000" },
+		identifiedDisplayName = "Little Feather Hat",
+		identifiedResourceName = "리틀페더햇",
+		identifiedDescriptionName = { "The feather's off something that used to be a lot bigger.", "RES +25", "MRES +25", "Damage to monsters that still have all of their HP +12%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 251^000000" },
+		slotCount = 2,
+		ClassNum = 715,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -133389,6 +133609,17 @@ tbl_override = {
 		identifiedDescriptionName = { "A fox's tail held in the teeth. Moon Foxes are said to grow a new one by the next full moon. The Act 1 camp's Hatter can sew one.", "AGI +2", "FLEE +8", "Perfect Dodge +1", "Class:^6666CC Headgear^000000", "Defense:^0000FF 0^000000", "Position:^6666CC Lower^000000", "Weight:^009900 10^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 711,
+		costume = false
+	},
+	[18541] = {
+		unidentifiedDisplayName = "Little Feather Hat",
+		unidentifiedResourceName = "리틀페더햇",
+		unidentifiedDescriptionName = { "The feather's off something that used to be a lot bigger.", "RES +25", "MRES +25", "Damage to monsters that still have all of their HP +12%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 251^000000" },
+		identifiedDisplayName = "Little Feather Hat",
+		identifiedResourceName = "리틀페더햇",
+		identifiedDescriptionName = { "The feather's off something that used to be a lot bigger.", "RES +25", "MRES +25", "Damage to monsters that still have all of their HP +12%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 251^000000" },
+		slotCount = 1,
+		ClassNum = 715,
 		costume = false
 	},
 	[5971] = {
@@ -138309,6 +138540,72 @@ tbl_override = {
 		identifiedDisplayName = "The Executor Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "For 20 seconds after you kill a monster, you deal 12% more damage to monsters of its race, and take 6% less from them", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63533] = {
+		unidentifiedDisplayName = "Aye Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +4", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Aye Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +4", "Damage to monsters that still have all of their HP +15%", "^2E8B57The Ayes Have It set, with the Nay and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63534] = {
+		unidentifiedDisplayName = "Nay Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Formless monsters -8%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Nay Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Formless monsters -8%", "RES +25", "MRES +25", "^2E8B57The Ayes Have It set, with the Aye and Whip Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63535] = {
+		unidentifiedDisplayName = "Whip Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Attack speed +5%", "After-cast delay -5%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Whip Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Attack speed +5%", "After-cast delay -5%", "^2E8B57The Ayes Have It set, with the Aye and Nay Cards: Damage to monsters that still have all of their HP +10%, ATK +4%, MATK +4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63536] = {
+		unidentifiedDisplayName = "Abstention Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Perfect dodge +8", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Abstention Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Perfect dodge +8", "MRES +40", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63537] = {
+		unidentifiedDisplayName = "Sergeant-at-Arms Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +10%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Sergeant-at-Arms Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +10%", "RES +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63538] = {
+		unidentifiedDisplayName = "The Quorum Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to monsters that still have all of their HP +40%", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Quorum Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to monsters that still have all of their HP +40%", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

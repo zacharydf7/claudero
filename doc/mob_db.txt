@@ -283,6 +283,9 @@ burns whoever's close. 'Distance': it hits from 9 cells away. 'Grudge': it's fas
 one. 'Coat': the next five hits don't reach it. While the owner of the coat lives, it lends it to whoever has the least HP
 left. None of them respawns until all of them are dead.
 
+Votes: How the monster votes on a motion that a script has called (custom, src/map/motions.hpp). 'Aye' or 'Nay'. 'Whip': one
+of the two by chance, and so does everybody within 9 cells. 'Abstain': not at all, and neither does anybody within 4 cells.
+
 Swaps: Whether a monster with Followers trades places with one of them when a hit takes 5% of its HP or more, once every
 4 seconds at most (custom, src/map/followed.hpp).
 

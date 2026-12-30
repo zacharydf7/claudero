@@ -134,10 +134,10 @@ class MusicTests(unittest.TestCase):
 
     def test_events_should_bring_back_their_maps_own_track_when_they_end(self):
         tracks = {name: track for name, _, _, track in CLONES}
-        self.assertEqual(len(self.EVENTS), 3)
+        self.assertEqual(len(self.EVENTS), 4)
         for name, text in self.EVENTS.items():
             back, = re.findall(r'\.MapBGM\$ = "([^"]+)"', text)
-            self.assertIn(back, [tracks[area] for area in re.findall(r'\.Map\$ = "(\w+)"', text)], name)
+            self.assertIn(back, [str(tracks[area]) for area in re.findall(r'\.Map\$ = "(\w+)"', text)], name)
 
 
 if __name__ == '__main__':

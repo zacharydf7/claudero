@@ -46,7 +46,13 @@ export interface ActsView {
   respawns: RespawnTimer[];
   /** The week's featured maps. */
   themes: Map<string, Theme>;
+  /** What players have written on the page in Selvage, on PAGE_ACT's page for an account that has seen what became of
+   * the pen. */
+  lines: string[] | null;
 }
+
+/** The act whose camp the page hangs in (The Page, npc/custom/inkwell.txt). */
+export const PAGE_ACT = 6;
 
 const actsHref = (act: number, charId: number | undefined, allActs: boolean) =>
   `/acts?act=${act}${charId ? `&char=${charId}` : ""}${allActs ? "&respawns=all" : ""}`;
@@ -117,6 +123,11 @@ function respawnCard(data: ActsData, view: ActsView, database: Database) {
     <script>${raw(RESPAWN_SCRIPT)}</script></section>`;
 }
 
+const pageCard = (lines: string[]) => html`<section class="card"><h2>The page</h2>
+    <p class="muted">It hangs in Selvage, and there's room on it for everybody. Write your line there.</p>
+    ${lines.length ? html`<ul>${lines.map((line) => html`<li>${line}</li>`)}</ul>`
+      : html`<p>Nobody has written anything yet.</p>`}</section>`;
+
 /** How far the account and the chosen character have come in an act, and when its slow spawns are back. */
 export function actsPage(data: ActsData, database: Database, view: ActsView) {
   const charId = view.character?.charId;
@@ -147,5 +158,6 @@ export function actsPage(data: ActsData, database: Database, view: ActsView) {
       <p class="muted">Areas and waypoints count for the whole account, quests for ${view.character?.name
         ?? "each character"}. Everything here is as the game last saved it.</p>
     </section>
+    ${view.lines ? pageCard(view.lines) : ""}
     ${respawnCard(data, view, database)}`;
 }

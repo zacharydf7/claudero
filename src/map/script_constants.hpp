@@ -548,6 +548,7 @@
 	export_constant(MF_AGING);
 	export_constant(MF_GOBACK);
 	export_constant(MF_FEATURED);
+	export_constant(MF_MOTION);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -895,6 +896,7 @@
 	export_constant2("bTieNearest", SP_TIE_NEAREST);
 	export_constant2("bTiedRate", SP_TIED_RATE);
 	export_constant2("bLearns", SP_LEARNS);
+	export_constant2("bFirstBlow", SP_FIRST_BLOW);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -2077,6 +2079,8 @@
 	export_constant(SC_FORGED_WILL);
 	export_constant(SC_LEARNED);
 	export_constant(SC_CAMP_CAKE);
+	export_constant(SC_MOTION);
+	export_constant(SC_CAMP_LUNCH);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
@@ -4157,6 +4161,15 @@
 	export_constant(UMOB_HAT);
 	export_constant(UMOB_HIRED_BY);
 	export_constant(UMOB_THREAD);
+	export_constant(MOTION_SLOW);
+	export_constant(MOTION_FIRST);
+	export_constant(MOTION_QUICK);
+	export_constant(MOTION_HARD);
+	export_constant(MOTION_HEALS);
+	export_constant(MOTION_RESTLESS);
+	export_constant(MOTION_LEAVES);
+	export_constant(VOTES_AYE);
+	export_constant(VOTES_NAY);
 	export_constant(HAT_NONE);
 	export_constant(HAT_NURSE);
 	export_constant(HAT_BAILIFF);

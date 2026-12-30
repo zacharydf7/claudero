@@ -523,6 +523,14 @@ theme 1 there are more elites, with 2 twice as many ordinary monsters, and with 
 
 ---------------------------------------
 
+*motion	<motions>
+
+What the monsters of a map have voted for holds on it, for players and monsters (src/map/motions.hpp), a bit for each:
+1 nobody runs, 2 the first blow counts double, 4 nobody is kept waiting, 8 everybody hits harder, 16 heals count double,
+32 nobody stands still, 64 whoever falls leaves more. Scripts set it (npc/custom/inkwell.txt).
+
+---------------------------------------
+
 *dropbonus	<percent>
 
 Monsters on a map drop their items <percent>% more often, like the item drop bonuses from

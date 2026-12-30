@@ -107,6 +107,7 @@ AREAS = [
     (12, 'Folio', 'Whoever Wears the Hat', ['a6_folio'], ('size', 'Small', 8)),
     (12, 'Underfoot', 'Finders Keepers', ['a6_under'], ('race', 'Formless', 8)),
     (12, 'The Bottom Drawer', 'Family Matters', ['a6_drawer'], ('race', 'DemiHuman', 8)),
+    (12, 'The Inkwell', 'Order, Order', ['a6_ink'], ('race', 'Angel', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

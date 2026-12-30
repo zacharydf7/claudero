@@ -1,0 +1,1601 @@
+//===== EvermoreRO Script ====================================
+//= The Inkwell (a6_ink, act6.txt, #312), the last map of the Vacancy, levels 251 to 255: the small gods' parliament, on
+//= what's left of the Allfather's ink.
+//= - Motions (InkMotions, src/map/motions.hpp): every minute one of the seven sisters moves something, whoever's alive
+//=   votes on it, and what's carried holds for everybody until the next count. The Board takes a player's motion for
+//=   Folded Ballots, and a Private Motion has one hold for a player on any other map (PrivateMotion).
+//= - The Sergeant-at-Arms comes for whoever has beaten the most of them in that minute.
+//= - The Quorum, the boss (QuorumFight): all seven sisters, one at a time, and today's is the last.
+//= - Counting Heads (90620), part five of Who Gets the Pen: promises to four of the sisters, some of whom want opposite
+//=   things. A6Heads has a bit for each sister that the player has promised something, A6Heard one for each they've
+//=   listened to, and A6Deeds one for each thing they've done about it (InkSister's .Mask), which they keep even if
+//=   they take the promise back.
+//= - The Pen (90621), part six: A6Quorum is whether the player has beaten the Quorum for it. #A6Pen is what became of
+//=   the pen, for good: 1 if Toggle took it, 2 if nobody did. $A6Page$ has the lines that players have written on the
+//=   page, and $A6PageBy whose each is (F_ThePage).
+//============================================================
+a6_ink	mapflag	loadevent
+a6_ink	mapflag	nobranch	// its MVP is in the middle of it
+
+//===== Motions ==============================================
+// Every .Every seconds one is called, and counted .Vote seconds later.
+-	script	InkMotions	-1,{
+OnInit:
+	.Map$ = "a6_ink";
+	.Every = 60;
+	.Vote = 25;
+	.Loud = 5;	// how many somebody has to beat in a minute before the Sergeant-at-Arms comes for them
+	.EmptyFor = 10;	// a Fly Wing takes whoever uses it off the map for a moment
+	.Settle = 5;	// how long the monsters get to take their places when somebody comes in, before the first motion
+	.Sergeant = 31944;
+	// The sisters from Monday to Sunday, what each of them moves, how it reads once it's carried, and its bit
+	// (e_motion)
+	setarray $@InkSister$, "Mona", "Tyra", "Oda", "Thora", "Friga", "Lauga", "Sunna";
+	setarray $@InkMotion$, "that nobody run", "that the first blow count double", "that nobody be kept waiting",
+		"that everybody hit harder", "that heals count double", "that nobody stand still", "that whoever falls leave " +
+		"more";
+	setarray $@InkHolds$, "Nobody runs", "The first blow counts double", "Nobody is kept waiting", "Everybody hits " +
+		"harder",
+		"Heals count double", "Nobody stands still", "Whoever falls leaves more";
+	setarray $@InkBit, MOTION_SLOW, MOTION_FIRST, MOTION_QUICK, MOTION_HARD, MOTION_HEALS, MOTION_RESTLESS,
+		MOTION_LEAVES;
+	.Empty = .EmptyFor;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Empty = getmapusers(.Map$) ? 0 : .Empty + 1;
+	if ($@QuorumSits || .Empty >= .EmptyFor) {
+		if (.Beat != .Every - .Settle && !$@QuorumSits)
+			callsub S_Close;
+		.Beat = .Every - .Settle;
+		.Calling = false;
+		end;
+	}
+	if (.Beat == 0)
+		callsub S_Call;
+	else if (.Beat == .Vote)
+		callsub S_Count;
+	else if (.Beat == .Vote + 20)
+		callsub S_Order;
+	.Beat = (.Beat + 1) % .Every;
+	end;
+
+// S_Call: the next motion, a player's from the Board if there is one, or else one of the sisters' by turns.
+S_Call:
+	.Minute++;
+	if (getarraysize($@InkAsked)) {
+		.Now = $@InkAsked[0] - 1;
+		.Extra = $@InkFed[0];
+		.@who$ = $@InkAsker$[0];
+		deletearray $@InkAsked[0], 1;
+		deletearray $@InkFed[0], 1;
+		deletearray $@InkAsker$[0], 1;
+	} else {
+		if (!getarraysize(.Turns))
+			setarray .Turns, 1, 2, 3, 4, 5, 6, 7;	// from 1, since an array of nothing but 0 is empty
+		.@k = rand(getarraysize(.Turns));
+		.Now = .Turns[.@k] - 1;
+		.Extra = 0;
+		.@who$ = $@InkSister$[.Now];
+		deletearray .Turns[.@k], 1;
+	}
+	motioncall .Map$, true;
+	.Calling = true;
+	mapannounce .Map$, .@who$ + " moves " + $@InkMotion$[.Now] + ". Aye " + callsub(S_Ayes) + ", Nay " +
+		motionvotes(.Map$, VOTES_NAY) + ", and " + .Vote + " seconds to go.", bc_map, 0xFFE070;
+	return;
+
+// S_Ayes: the votes for it, with those that a player's lunch has paid for.
+S_Ayes:
+	return motionvotes(.Map$, VOTES_AYE) + .Extra;
+
+// S_Count: whether it's carried.
+S_Count:
+	.@aye = callsub(S_Ayes);
+	.@nay = motionvotes(.Map$, VOTES_NAY);
+	callsub S_Close;
+	if (.@aye > .@nay)
+		setmapflag .Map$, MF_MOTION, $@InkBit[.Now];
+	soundeffectall "effect\\ef_bash.wav", 0, .Map$;
+	mapannounce .Map$, .@aye > .@nay ? "Carried, " + .@aye + " to " + .@nay + ". " + $@InkHolds$[.Now] +
+		", until the next count." : "Lost, " + .@aye + " to " + .@nay + "." + (.@aye == .@nay ? " A tie is a no." : ""),
+		bc_map, .@aye > .@nay ? 0x99FF99 : 0xFFAA66;
+	return;
+
+// S_Close: the vote is over, and so is what held before it.
+S_Close:
+	.Calling = false;
+	motioncall .Map$, false;
+	removemapflag .Map$, MF_MOTION;
+	return;
+
+// S_Order: the Sergeant-at-Arms closest to whoever has been the loudest this minute comes over for a word.
+S_Order:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	.@most = .Loud - 1;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp && @inkMinute == .Minute && @inkKills > .@most) {
+			.@most = @inkKills;
+			.@who = .@aids[.@i];
+		}
+		detachrid;
+	}
+	if (!.@who)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	.@near = 1000;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != .Sergeant || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .@x, .@y);
+		if (.@far < .@near) {
+			.@near = .@far;
+			.@gid = .@gids[.@i];
+		}
+	}
+	if (!.@gid)
+		return;
+	unitwarp .@gid, .Map$, .@x, .@y;
+	unitattack .@gid, .@who;
+	unittalk .@gid, getunitname(.@gid) + " : Order! Order!";
+	attachrid .@who;
+	dispbottom "You've beaten " + .@most + " of them this minute. The Sergeant-at-Arms would like a word.", 0xFFAA66;
+	detachrid;
+	return;
+}
+
+// F_InkKill <monster>, <account IDs of everybody it counts for>, <how many> (F_VacantKill, vacancy.txt): shows the
+// attached player where the vote stands now, and counts for the Sergeant-at-Arms and for Counting Heads.
+function	script	F_InkKill	{
+	if (getarg(0) == 31946) {
+		callfunc "F_QuorumPay", getarg(1), getarg(2);
+		return;
+	}
+	if (@inkMinute != getvariableofnpc(.Minute, "InkMotions")) {
+		@inkMinute = getvariableofnpc(.Minute, "InkMotions");
+		@inkKills = 0;
+	}
+	@inkKills++;
+	if (getvariableofnpc(.Calling, "InkMotions"))
+		showscript "Aye " + (motionvotes("a6_ink", VOTES_AYE) + getvariableofnpc(.Extra, "InkMotions")) + " : Nay " +
+			motionvotes("a6_ink", VOTES_NAY), getcharid(3), SELF;
+	if (getarg(0) != 31941 && getarg(0) != 31944)
+		return;
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		if (getarg(0) == 31941)
+			callfunc "F_InkBeat", 6, "A6Nays", $@InkNays, 1 << 16, "Nays";
+		else
+			callfunc "F_InkBeat", 3, "A6Sergeants", $@InkSergeants, 1 << 14, "Sergeants-at-Arms";
+	}
+	return;
+}
+
+// A Private Motion: one that holds for whoever uses it until it runs out or they leave the map, and if it's about hits,
+// for whatever they fight as well (motions.hpp). The item sends them here, since its own script can't wait for an
+// answer.
+-	script	PrivateMotion	-1,{
+	end;
+
+OnUse:
+	if (strcharinfo(3) == "a6_ink") {
+		dispbottom "In here they'd want to vote on it.", 0xFFAA66;
+		end;
+	}
+	if (getstatus(SC_MOTION)) {
+		dispbottom "One motion at a time.", 0xFFAA66;
+		end;
+	}
+	.@for = getstatus(SC_CAMP_LUNCH) ? 5 : 3;
+	mes "[Private Motion]";
+	mes "\"I move...\" ^777777The rest is blank.^000000";
+	mes "^777777(It holds for " + .@for + " minutes or until you leave this map. The first blow and the harder hits " +
+		"work both ways: whatever you fight gets the same.)^000000";
+	next;
+	.@k = select("That the first blow count double:That nobody be kept waiting:That everybody hit harder:" +
+		"That heals count double:Put it away");
+	if (.@k == 5 || !countitem(60837) || getstatus(SC_MOTION) || strcharinfo(3) == "a6_ink")
+		close;
+	delitem 60837, 1;
+	sc_start SC_MOTION, .@for * 60000, $@InkBit[.@k];
+	specialeffect2 EF_BLESSING;
+	dispbottom "Carried, 1 to 0. For " + .@for + " minutes: " + $@InkHolds$[.@k] + ".", 0x99FF99;
+	close;
+}
+
+// F_InkDay: whose day it is, from 0 for Monday's sister to 6 for Sunday's. While they sit it stays the one they sat
+// down on, who's the last to get up.
+function	script	F_InkDay	{
+	if ($@QuorumSits)
+		return getvariableofnpc(.Today, "QuorumFight");
+	return (gettime(DT_DAYOFWEEK) + 6) % 7;
+}
+
+// F_DaysBlessing <times>: Sunday Best's bonuses (deploy/uniques/spec.py), a small one for each day of the week, from
+// Monday to Sunday, and today's so many times as big.
+function	script	F_DaysBlessing	{
+	setarray .@size[1], 1, 1, 1, 1, 1, 1, 1;
+	.@size[(gettime(DT_DAYOFWEEK) + 6) % 7 + 1] = getarg(0);
+	bonus bMaxHPrate,3 * .@size[1];
+	bonus bMaxSPrate,3 * .@size[1];
+	bonus bRes,10 * .@size[2];
+	bonus bMRes,10 * .@size[2];
+	bonus bVariableCastrate,-3 * .@size[3];
+	bonus bDelayrate,-3 * .@size[3];
+	bonus bAtkRate,3 * .@size[4];
+	bonus bMatkRate,3 * .@size[4];
+	bonus bHealPower,5 * .@size[5];
+	bonus bHealPower2,5 * .@size[5];
+	bonus bNearAtkDef,2 * .@size[6];
+	bonus bLongAtkDef,2 * .@size[6];
+	bonus bCritical,3 * .@size[7];
+	bonus bCritAtkRate,3 * .@size[7];
+	return;
+}
+
+// It's another day for whoever has it on.
+-	script	SundayBest	-1,{
+	end;
+
+OnClock0000:
+	addrid(0);
+	if (isequipped(61773))
+		recalculatestat;
+	end;
+}
+
+//===== The Cloakroom ========================================
+a6_ink,97,26,5	script	Point of Order#a6	4_F_FAIRYKID2,{
+	mes "[Point of Order]";
+	mes "Point of order! ^777777She has a very small flag, and she puts it up.^000000 You haven't been announced. " +
+		"^777777She puts it down again.^000000 You have now.";
+	next;
+	switch (select("What are they voting on?:Who votes how?:What's the Sergeant for?:Can I bring a motion?:Leave")) {
+	case 1:
+		mes "[Point of Order]";
+		mes "Everything. ^0000FFOnce a minute^000000 one of the seven sisters moves something. That nobody run. That " +
+			"heals count double. Then there are 25 seconds, and then it's counted.";
+		mes "If there are ^0000FFmore Ayes than Nays^000000, it's carried, and it holds until the next count. For " +
+			"^0000FFeverybody^000000 in the room. Them and you.";
+		next;
+		mes "[Point of Order]";
+		mes "They come in even numbers, so it always hangs by a thread. ^0000FFOnly those who are alive when it's " +
+			"counted have a vote.^000000 ^777777She looks at your weapon.^000000 I'm only telling you the rules.";
+		break;
+	case 2:
+		mes "[Point of Order]";
+		mes "The white gloves say ^0000FFAye^000000, and the black ones say ^0000FFNay^000000. Always. Don't ask " +
+			"them why. It holds things up.";
+		mes "A ^0000FFWhip^000000 votes one way or the other, and everybody within nine cells of it votes with it. " +
+			"Beat the Whip, and they're themselves again.";
+		next;
+		mes "[Point of Order]";
+		mes "An ^0000FFAbstention^000000 doesn't vote, and nobody within four cells of it does, either. It's very " +
+			"restful. And an ^0000FFHonorable^000000 member has ^0000FFthree votes^000000, on account of the title.";
+		break;
+	case 3:
+		mes "[Point of Order]";
+		mes "Order! ^777777The flag goes up, and down.^000000 Once a minute he has a word with whoever's been making " +
+			"the most noise. That's whoever has beaten the most of them, ^0000FFfive or more^000000. He'll come " +
+			"straight to you, wherever you are.";
+		break;
+	case 4:
+		mes "[Point of Order]";
+		mes "At the ^0000FFBoard^000000, north of the Floor. Five Folded Ballots, and it goes before the room next. " +
+			"They'll still vote on it. It isn't a shop.";
+		mes "Or see ^0000FFSmall Print^000000, over there, about a private one.";
+		break;
+	}
+	close;
+}
+
+// Private Motions, for .Ballots Folded Ballots each
+a6_ink,108,31,3	script	Small Print#a6	4_M_FAIRYKID5,{
+	mes "[Small Print]";
+	mes "^777777He's about as tall as your thumb, and he talks as if he were being read out at the end of " +
+		"something.^000000 Small god of the small print terms may apply how can I help you.";
+	next;
+	switch (select("I'd like a motion of my own:What does it do?:Leave")) {
+	case 1:
+		mes "[Small Print]";
+		mes "That's ^0000FF" + .Ballots + " Folded Ballots^000000 for one ^0000FFPrivate Motion^000000. You'd have " +
+			"enough for " + F_Have(60836) / .Ballots + ". How many?";
+		next;
+		input .@n, 0, 1000;
+		mes "[Small Print]";
+		.@n = min(.@n, F_Have(60836) / .Ballots);
+		if (!.@n)
+			mes "No obligation. ^777777He seems disappointed. He likes an obligation.^000000";
+		else if (!checkweight(60837, .@n))
+			mes "The bearer has to be able to carry it. Put something down first.";
+		else {
+			callfunc "F_Take", 60836, .@n * .Ballots;
+			getitem 60837, .@n;
+			mes "Sign here and here and initial there. ^777777You sign. It's a very small line.^000000";
+		}
+		break;
+	case 2:
+		mes "[Small Print]";
+		mes "It's a motion with one member, and that's you. You pick one: that the ^0000FFfirst blow^000000 count " +
+			"double, that ^0000FFnobody be kept waiting^000000, that everybody ^0000FFhit harder^000000, or that " +
+			"^0000FFheals^000000 count double.";
+		mes "It's good for ^0000FFthree minutes^000000 on one map. Anywhere but in here.";
+		next;
+		mes "[Small Print]";
+		mes "It says \"everybody,\" and it means it. If it's the first blow or the harder hits, ^0000FFwhatever hits " +
+			"you gets it too.^000000 ^777777He coughs.^000000 Nobody ever reads that part.";
+	}
+	close;
+
+OnInit:
+	.Ballots = 10;
+	end;
+}
+
+a6_ink,87,31,5	script	Toggle#a6i	4_F_FAIRYKID4,{
+	mes "[Toggle]";
+	if (checkquest(90621) == 2) {
+		mes #A6Pen == 1 ? "I'm only here for my coat. I've got a desk now. ^777777She says it again, to the " +
+			"coat.^000000" :
+			"It's still standing there. Look. Everybody goes past it on tiptoe now. ^777777So does she.^000000";
+		close;
+	}
+	switch (checkquest(90620)) {
+	case -1:
+		mes "They gave me a number for my coat. ^777777She hasn't got a coat. She's holding the number very " +
+			"tightly.^000000 It's forty-one.";
+		mes "Ask ^0000FFAfter You^000000. He knows how it's done.";
+		break;
+	case 1:
+		mes "I've asked them. I went all the way around. They looked over my head, and then they looked down, and " +
+			"then they asked who let me in.";
+		mes "You ask. ^0000FFYou're tall.^000000";
+		break;
+	default:
+		mes checkquest(90621) == 1 && A6Quorum ? "I was just coming! ^777777She isn't moving.^000000 I'm already " +
+			"there. I can do that. It's only the me that's here who's scared." :
+			"Four! I'm not going to look. Tell me when they've sat down. No. ^0000FFDon't tell me.^000000";
+	}
+	close;
+}
+
+// How the Quorum works, and the last two parts of the story
+a6_ink,112,39,3	script	After You#a6	4_M_FAIRYKID6,{
+	mes "[After You]";
+	switch (checkquest(90621)) {
+	case 1:
+		callsub S_Sitting;
+	case 2:
+		mes #A6Pen == 1 ? "After her. ^777777He's holding a door that isn't there, for somebody who went through it " +
+			"a while ago.^000000 I've never held one for an ^0000FFAllfather^000000 before. She said thank you!" :
+			"Fourteen hundred motions a day, and they've never once agreed. And then ^0000FFnobody^000000 took it, " +
+			"and everybody was for it. ^777777He shakes his head, and holds the door for you.^000000";
+		close;
+	}
+	switch (checkquest(90620)) {
+	case -1:
+		if (checkquest(90619) != 2) {
+			mes "After you. No, no. ^0000FFAfter you.^000000 ^777777There isn't a door.^000000";
+			close;
+		}
+		callsub S_Heads;
+	case 1:
+		callsub S_Promises;
+	}
+	callsub S_Quorum;
+
+// S_Heads: part five starts.
+S_Heads:
+	mes "After you. ^777777He's holding a door open. There isn't a door.^000000 You'd be the one with the button " +
+		"girl. She's been around to all seven of them, and they were very polite about it.";
+	next;
+	mes "[After You]";
+	mes "Here's how it goes. ^0000FFSeven sisters^000000, one for each day. They move everything that gets moved in " +
+		"here. And nobody gets that ^0000FFpen^000000 unless ^0000FFfour of them^000000 put up their hands.";
+	mes "^777777(" + callfunc("F_PowerLine", 251, 255) + ")^000000";
+	next;
+	mes "[After You]";
+	mes "And they will! It's easy. Each of them wants something, so ^0000FFpromise it to her, and do it^000000. " +
+		"^777777He leans over.^000000 Only, they don't all want the same thing. Some of them want the " +
+		"^0000FFopposite^000000.";
+	mes "So listen to them first, and then promise. You can always take a promise back. It's a parliament.";
+	next;
+	if (select("I'll go and listen:Not now") == 2) {
+		mes "[After You]";
+		mes "After you, then. ^777777He holds the way out for you as well.^000000";
+		close;
+	}
+	setquest 90620;
+	A6Heads = A6Heard = A6Deeds = A6Nays = A6Sergeants = 0;
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	mes "[After You]";
+	mes "They've got a box each, up at the back, all the way around. I've put them on your map. Monday's is right " +
+		"over there, with the curtains. ^0000FFShe isn't a morning person.^000000";
+	close;
+
+// S_Promises: how many have been kept.
+S_Promises:
+	.@kept = callfunc("F_HeadsKept");
+	if (.@kept >= $@InkHeads)
+		callsub S_Four;
+	mes "I'm counting ^0000FF" + .@kept + " of " + $@InkHeads + "^000000. ^777777He counts them again, in case it's " +
+		"gone up.^000000";
+	for (.@k = 0; .@k < 7; .@k++) {
+		if (A6Heads & 1 << .@k)
+			mes "- ^0000FF" + $@InkSister$[.@k] + "^000000: " + (callfunc("F_InkWish", .@k) ? "kept" : "promised");
+	}
+	mes "What they've told you is in your quest log.";
+	close;
+
+// S_Four: four promises kept.
+S_Four:
+	mes "One, two, three. ^777777He's got to use the other hand.^000000 ^0000FFFour.^000000 Four! That's more than " +
+		"three! I've held the door for a lot of majorities, and I've never seen one with a ^0000FFbutton^000000 on it.";
+	next;
+	if (!callfunc("F_ChairReward", "After You", 60815))
+		close;
+	completequest 90620;
+	for (.@k = 97114; .@k <= 97120; .@k++)
+		callfunc "F_ClueNotes", .@k, false;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 512, 300, "Who Gets the Pen";
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	mes "[After You]";
+	mes "That's the hands. Now somebody has to get them all to ^0000FFsit down^000000. Ask me about it. Go on, after " +
+		"you.";
+	close;
+
+// S_Quorum: how the boss works, and part six for whoever has the votes.
+S_Quorum:
+	mes "After you. ^777777He bows. He's very good at it.^000000 They come here on their own and they go on their " +
+		"own. But it only counts when all seven ^0000FFsit^000000. That's a Quorum.";
+	next;
+	mes "[After You]";
+	mes "It doesn't happen by itself. Somebody has to ring the ^0000FFBell^000000, over by the pen. And then there's " +
+		"an old rule. If you want something from the chair, you've got to ^0000FFget past all seven^000000. One at a " +
+		"time.";
+	next;
+	mes "[After You]";
+	mes "^0000FFYou say who's next: hit her.^000000 What she moves holds for as long as she's up. And when she's " +
+		"beaten, the two who are still sitting ^0000FFon either side of her^000000 take it over, and get stronger, " +
+		"too.";
+	mes "^0000FFToday's sister is always the last.^000000 So think about who sits next to her. The less she's been " +
+		"left, the more she leaves you.";
+	if (checkquest(90620) != 2 || checkquest(90621) != -1)
+		close;
+	next;
+	if (select("I'll ring it, for Toggle:Not now") == 2)
+		close;
+	setquest 90621;
+	A6Quorum = 0;
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	mes "[After You]";
+	mes "Then I'll see that she's at the pen when they're done. If they've just risen, come and tell me. I'm good " +
+		"with ^0000FFdoors^000000.";
+	close;
+
+// S_Sitting: part six is under way.
+S_Sitting:
+	if (A6Quorum) {
+		mes "They're voting! They're really voting! ^777777He's whispering, and he's hopping.^000000 She's at the " +
+			"^0000FFpen^000000. Go on. After you.";
+		close;
+	}
+	if ($@QuorumSits || getvariableofnpc(.Boss, "QuorumFight")) {
+		mes "Ring the ^0000FFBell^000000, by the pen. Hit whoever you'd like to talk to next. And today's sister is " +
+			"^0000FF" + $@InkSister$[callfunc("F_InkDay")] + "^000000. She'll be the last.";
+		close;
+	}
+	mes "They've risen. ^777777He looks at the seven empty chairs, and then at you, and then over his " +
+		"shoulder.^000000 But the door hasn't quite shut yet. I could ^0000FFhold it^000000 for you.";
+	next;
+	if (select("Hold it:Not yet") == 2)
+		close;
+	if ($@QuorumSits || getvariableofnpc(.Boss, "QuorumFight"))
+		close;
+	monster "a6_ink", 120, 111, "--ja--", 31946, 1;
+	$@TombSummon[31946] = $@mobid[0];
+	mes "[After You]";
+	mes "^777777He puts one foot out, and leans back, and holds on to nothing with both hands.^000000 One moment, " +
+		"ladies! ^0000FFThere's one more on the list!^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90619) == 2 && checkquest(90620) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90620) == 1 && callfunc(\"F_HeadsKept\") >= $@InkHeads";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90620) == 2 && checkquest(90621) == -1";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_ink") {
+		callfunc "F_HeadMarks";
+		if (checkquest(90621) == 1 && A6Quorum)
+			cloakoffnpcself "Toggle#a6p";
+	}
+	end;
+}
+
+//===== Counting Heads =======================================
+// F_InkWish <sister>: whether the attached player has done what she wants.
+function	script	F_InkWish	{
+	.@mask = getvariableofnpc(.Mask[getarg(0)], "InkSister");
+	return (A6Deeds & .@mask) == .@mask;
+}
+
+// F_HeadsKept: how many of the sisters the attached player has promised something, and done it.
+function	script	F_HeadsKept	{
+	for (.@k = 0; .@k < 7; .@k++) {
+		if (A6Heads & 1 << .@k)
+			.@kept += callfunc("F_InkWish", .@k);
+	}
+	return .@kept;
+}
+
+// F_InkDeed <sister>, <bit>, <text>: the attached player has done one more thing that they've promised a sister. Tells
+// them so, or that it was the last. Returns false when they haven't promised it, or had done it already.
+function	script	F_InkDeed	{
+	if (checkquest(90620) != 1 || !(A6Heads & 1 << getarg(0)) || A6Deeds & getarg(1))
+		return false;
+	A6Deeds |= getarg(1);
+	specialeffect2 EF_STEAL;
+	if (callfunc("F_InkWish", getarg(0)))
+		callfunc "F_InkKept", getarg(0);
+	else
+		dispbottom "Counting Heads: " + getarg(2), 0x99CCFF;
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	return true;
+}
+
+// F_InkKept <sister>: tells the attached player that a promise is kept.
+function	script	F_InkKept	{
+	.@kept = callfunc("F_HeadsKept");
+	dispbottom "Counting Heads: " + $@InkSister$[getarg(0)] + " has what she wanted. That's " + .@kept + " of " +
+		$@InkHeads + " promises kept" + (.@kept >= $@InkHeads ? ". Tell After You, in the cloakroom." : "."),
+		.@kept >= $@InkHeads ? 0xFFE070 : 0x99CCFF;
+	return;
+}
+
+// F_InkBeat <sister>, "<variable>", <how many>, <bit>, <what>: the attached player has beaten one more of those that a
+// promise is about, which the variable counts.
+function	script	F_InkBeat	{
+	if (checkquest(90620) != 1 || !(A6Heads & 1 << getarg(0)) || A6Deeds & getarg(3))
+		return;
+	if (getarg(0) == 6 && !(A6Deeds & 1 << 15))	// the slip comes first
+		return;
+	setd getarg(1), getd(getarg(1)) + 1;
+	if (getd(getarg(1)) >= getarg(2))
+		callfunc "F_InkDeed", getarg(0), getarg(3), "";
+	else
+		dispbottom "Counting Heads: " + getd(getarg(1)) + " of " + getarg(2) + " " + getarg(4) + ".", 0x99CCFF;
+	return;
+}
+
+// F_HeadMarks: on the attached player's minimap, the sisters they haven't listened to yet, and what they've promised
+// the others and haven't done.
+function	script	F_HeadMarks	{
+	.@on = checkquest(90620) == 1;
+	callfunc "F_SpotMarks", "InkSister", 7, .@on ? 127 & ~A6Heard : 0, 121, 0xFFCC44;
+	.@do = ~A6Deeds;
+	callfunc "F_SpotMarks", "Sock#sk", 4, .@on && A6Heads & 32 ? .@do & 15 : 0, 130, 0x99CCFF;
+	callfunc "F_SpotMarks", "Lantern#ln", 4, .@on && A6Heads & 16 ? .@do >> 4 & 15 : 0, 135, 0xFF99CC;
+	callfunc "F_SpotMarks", "Bench#bn", 3, .@on && A6Heads & 2 ? .@do >> 8 & 7 : 0, 140, 0xCCFFCC;
+	callfunc "F_SpotMarks", "InkDoor", 2, .@on && A6Heads & 4 ? .@do >> 11 & 3 : 0, 145, 0xCC99FF;
+	.@pen = checkquest(90621) == 1;
+	viewpoint (.@on && A6Heads & 1 && .@do & 1 << 13) || (.@pen && !A6Quorum) ? 1 : 2, 128, 126, 150, 0xFFE070;
+	viewpoint .@on && A6Heads & 64 && .@do & 1 << 15 ? 1 : 2, 113, 148, 151, 0xFFFFFF;
+	viewpoint .@pen && A6Quorum ? 1 : 2, 117, 110, 152, 0xFFE070;
+	return;
+}
+
+// The sisters in their boxes, from Monday to Sunday (#si<number>). Each has what she says to anybody (.Hello$), what
+// she wants (.Wants$), what she can't abide (.Hates$), how she takes a promise (.Yes$), what's still to do (.Going$),
+// and what she says when it's done (.Thanks$). .PairA[] and .PairB[] are the pairs who want the opposite, with why it
+// can't be both (.Clash$).
+-	script	InkSister	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "si", ""));
+	.@bit = 1 << .@k;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Hello$[.@k];
+	if (checkquest(90620) != 1) {
+		if (callfunc("F_InkDay") == .@k)
+			mes "^777777(It's her day. When the Quorum sits, she's the last.)^000000";
+		close;
+	}
+	next;
+	mes "[" + strnpcinfo(1) + "]";
+	if (A6Heads & .@bit) {
+		if (callfunc("F_InkWish", .@k)) {
+			mes .Thanks$[.@k];
+			mes "^777777(She'll put her hand up for Toggle.)^000000";
+			close;
+		}
+		mes .Going$[.@k];
+		next;
+		if (select("I'm on it:I take my promise back") == 1)
+			close;
+		A6Heads &= ~.@bit;
+		callfunc "F_HeadMarks";
+		questinfo_refresh;
+		mes "[" + strnpcinfo(1) + "]";
+		mes "They all do. ^777777She doesn't seem surprised. (What you've already done for her stays done.)^000000";
+		close;
+	}
+	mes .Wants$[.@k];
+	next;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Hates$[.@k];
+	if (!(A6Heard & .@bit)) {
+		A6Heard |= .@bit;
+		callfunc "F_ClueNotes", 97114 + .@k, true;
+		callfunc "F_HeadMarks";
+	}
+	next;
+	if (select("I promise:I'll think about it") == 2)
+		close;
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@other = .PairA[.@i] == .@k ? .PairB[.@i] : .PairA[.@i];
+		if ((.PairA[.@i] != .@k && .PairB[.@i] != .@k) || !(A6Heads & 1 << .@other))
+			continue;
+		mes "[" + strnpcinfo(1) + "]";
+		mes "But you've promised ^0000FF" + $@InkSister$[.@other] + "^000000. " + .Clash$[.@i];
+		.@take$ += (.@take$ == "" ? "" : " and ") + $@InkSister$[.@other];
+		.@bad |= 1 << .@other;
+	}
+	if (.@bad) {
+		next;
+		if (select("Then I'll take it back from " + .@take$ + ":Then I can't promise you") == 2)
+			close;
+		A6Heads &= ~.@bad;
+	}
+	A6Heads |= .@bit;
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	mes "[" + strnpcinfo(1) + "]";
+	mes .Yes$[.@k];
+	close2;
+	if (callfunc("F_InkWish", .@k))	// from an earlier promise
+		callfunc "F_InkKept", .@k;
+	end;
+
+OnInit:
+	$@InkHeads = 4;
+	$@InkSergeants = 3;
+	$@InkNays = 10;
+	setarray .Mask, 1 << 13, 7 << 8, 3 << 11, 1 << 14, 15 << 4, 15, 3 << 15;
+	setarray .PairA, 0, 0, 1, 2, 4;
+	setarray .PairB, 6, 3, 3, 4, 6;
+	setarray .Clash$, "It can't be quiet until noon ^0000FFand^000000 ring at sunup.",
+		"Nobody sleeps through ^0000FFforty nuts^000000.", "There's only ^0000FFone hammer^000000.",
+		"Either somebody finds out what's behind those doors, or ^0000FFnobody^000000 does.",
+		"A dance stops, or it ^0000FFdoesn't^000000.";
+	setarray .Hello$,
+		"^777777The blanket's up to her nose.^000000 If you've come to tell me that nobody likes me, there's a line. " +
+		"It's every Monday.",
+		"^777777She straightens a sheet of paper that was already straight. She has one glove on.^000000 A wolf has " +
+		"the other one. It was in the contract.",
+		"^777777She looks at you through three pairs of glasses, one after the other. The third one seems to be for " +
+			"you.^000000 I know what you had for breakfast.",
+		"HELLO! ^777777It takes a while to come back from the other side of the room.^000000 THIS IS ME WHISPERING.",
+		"^777777Hundreds of keys, on one ring. She puts her hand over them.^000000 You'll be wanting to know what's " +
+		"behind the doors. No.",
+		"Mind your head. And wipe your feet. ^777777She hands you a towel. You aren't wet. She waits.^000000",
+		"Is it Monday yet? ^777777She lifts her hat, and looks at you from under it.^000000 No? Then there's no hurry.";
+	setarray .Wants$,
+		"I'd put my hand up. If I were awake. ^0000FFNot one sound before noon^000000, that's all I want. It's the " +
+			"^0000FFBell^000000. Go and pull my bed sock over it.",
+		"Three of the benches in this room are ^0000FFcrooked^000000. Measure them for me, and I'll have them nailed " +
+		"down straight. There's ^0000FFone hammer^000000 in here, and the Sergeants are keeping it as evidence. " +
+		"That's where it stays until I need it.",
+		"I know everything, and there are ^0000FFtwo doors^000000. Aye's in the east, and Nay's in the west. They go " +
+		"in, and they come out with their minds made up. ^0000FFWhat's behind them?^000000 Put your ear to both, and " +
+		"tell me.",
+		"THEY TOOK MY ^0000FFHAMMER^000000. The Sergeants did. \"Evidence,\" they said. Of WHAT? It's for " +
+		"^0000FFNUTS^000000! Shake " + $@InkSergeants + " of them, and it'll fall out.",
+		"There's a dance on Friday. There always is. Light my ^0000FFfour lanterns^000000, out on the north side, so " +
+		"that everybody finds their way home when it's ^0000FFover^000000.",
+		"Something's blown ^0000FFfour socks^000000 off my lines. In here! There isn't any wind in here. It's all " +
+		"the talking. Would you bring them back?",
+		"I'd like it to ^0000FFgo on being Sunday^000000. Put a slip up at the ^0000FFBoard^000000 for me, and then " +
+		"talk to " +
+			$@InkNays + " of the ^0000FFNays^000000 about it. With whatever you've got there.";
+	setarray .Hates$,
+		"And don't talk to me about ^0000FFnuts^000000. Thora cracks forty of them, at sunup, every single day. And " +
+			"^0000FFSunna^000000 wants to be rung in. With twelve strokes. ^777777The blanket goes up.^000000",
+		"So nobody is to go and give it back to somebody who cracks ^0000FFnuts^000000 with it. I've read the law on " +
+		"that. I wrote it.",
+		"^0000FFFriga^000000 has the keys. ^777777She says it the way you'd say that Friga has the measles.^000000 " +
+		"And she says that it's nobody's business. ^0000FFEverything's^000000 my business.",
+		"Tyra wants it for her ^0000FFBENCHES^000000. And it has to be ^0000FFat sunup^000000! You can't start a day " +
+		"without nuts. If somebody's trying to sleep, that's THEIR problem.",
+		"That's what makes it a dance. It has to ^0000FFstop^000000. Somebody should tell Sunna. And I won't have " +
+		"anybody ^0000FFlistening at doors^000000, not for all the glasses in the world.",
+		"That's all. ^777777She shakes out a robe that's no bigger than a stamp.^000000 I don't mind what the others " +
+		"want. It all ends up in the wash.",
+		"And when the sun comes up, ring the ^0000FFBell^000000, loud. And everybody goes on dancing, and " +
+		"^0000FFnobody goes home^000000. That isn't much to ask, is it?";
+	setarray .Yes$,
+		"^777777A hand comes out from under the blanket, with a sock in it. It's enormous.^000000 Quietly.",
+		"^777777She gives you a ruler. It's longer than you are.^000000 To a hair, please.",
+		"^777777She takes off all three pairs.^000000 Both of them. Aye and Nay. And don't knock.",
+		"GOOD! ^777777A nut falls off the table and rolls away.^000000 They're the big ones with the staffs!",
+		"^777777She gives you a taper, and waits until you've stopped looking at the keys.^000000 Mind the feathers.",
+		"There's a yellow one, and a red one, and two that were white once. ^777777She thinks about it.^000000 Don't " +
+		"wear them.",
+		"^777777She writes it down for you on a slip. It takes her most of the afternoon.^000000 There.";
+	setarray .Going$,
+		"I can still hear it. ^0000FFIt's humming.^000000 It's in the middle, next to the pen.",
+		"Three benches. I've marked them on your map. ^777777She's holding a pencil at a right angle.^000000",
+		"And? ^777777She's leaning so far out of her box that one of the ravens has hold of her belt.^000000 Both " +
+		"doors. I'll wait. I ^0000FFhate^000000 waiting.",
+		"HAVE YOU GOT IT? It's got a dent in it. That's from a WALNUT.",
+		"Four lanterns, on the north side. ^777777She's cut out a paper moon while you were gone.^000000",
+		"^777777She counts what's on the line, and looks under it.^000000 There were four of them.",
+		"The Board first, and then the Nays. ^777777Her hat's over her face.^000000 It's all right. It's still Sunday.";
+	setarray .Thanks$,
+		"^777777Nothing. And then, from a long way down:^000000 ...aye.",
+		"Four degrees, two degrees, and six. ^777777She shuts her eyes.^000000 Six! I ^0000FFknew^000000 it. You " +
+		"have my vote. In writing.",
+		"They're both... ^777777She puts on a pair of glasses, and takes them off.^000000 It's the ^0000FFsame " +
+		"room^000000? There's one room, and it's got two doors? ^777777She laughs until a raven falls off.^000000 " +
+		"Oh, you've got my vote.",
+		"MY HAMMER! ^777777She cracks a nut. Somewhere on the other side of the room a bench falls over.^000000 " +
+		"YOU'VE GOT MY VOTE! AND A NUT!",
+		"Look at that. You can see them from the door. ^777777For a moment her hand isn't on the keys.^000000 I'll " +
+		"put my hand up. And then you'll have to come and dance.",
+		"All four! ^777777She holds one up to the light, and there's a hole in it, and she's got a needle in her " +
+		"mouth already. She nods.^000000",
+		"Did they say yes? ^777777She moves over, and there's room in the hammock.^000000 It doesn't matter. " +
+			"^0000FFYou asked.^000000 Nobody ever asks.";
+	end;
+}
+a6_ink,99,39,5	duplicate(InkSister)	Mona#si0::InkSister0	2443
+a6_ink,54,61,5	duplicate(InkSister)	Tyra#si1::InkSister1	2444
+a6_ink,36,137,5	duplicate(InkSister)	Oda#si2::InkSister2	2445
+a6_ink,85,198,5	duplicate(InkSister)	Thora#si3::InkSister3	2446
+a6_ink,157,198,3	duplicate(InkSister)	Friga#si4::InkSister4	2447
+a6_ink,204,138,3	duplicate(InkSister)	Lauga#si5::InkSister5	2448
+a6_ink,184,60,3	duplicate(InkSister)	Sunna#si6::InkSister6	2449
+
+// Lauga's socks
+-	script	InkSock	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "sk", ""));
+	.@n = callfunc("F_BitCount", (A6Deeds | 1 << .@k) & 15);
+	if (!callfunc("F_InkDeed", 5, 1 << .@k, "a sock. " + .@n + " of 4.")) {
+		mes "^777777A sock, about as long as your hand. It smells of soap, and it has blown a long way from where it " +
+			"belongs.^000000";
+		close;
+	}
+	end;
+}
+a6_ink,210,164,0	duplicate(InkSock)	Sock#sk0	CLEAR_NPC
+a6_ink,173,175,0	duplicate(InkSock)	Sock#sk1	CLEAR_NPC
+a6_ink,140,60,0	duplicate(InkSock)	Sock#sk2	CLEAR_NPC
+a6_ink,76,152,0	duplicate(InkSock)	Sock#sk3	CLEAR_NPC
+
+// Friga's lanterns, and the light that whoever has lit one sees
+-	script	InkLantern	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ln", ""));
+	.@n = callfunc("F_BitCount", (A6Deeds | 16 << .@k) & 240);
+	if (!callfunc("F_InkDeed", 4, 16 << .@k, "a lantern. " + .@n + " of 4.")) {
+		mes "^777777A paper lantern on a stick." + (A6Deeds & 16 << .@k ? " It's lit." : " It isn't lit. It isn't " +
+			"Friday.") +
+			"^000000";
+		close;
+	}
+	cloakoffnpcself "#lnl" + .@k;
+	end;
+}
+a6_ink,150,170,0	duplicate(InkLantern)	Lantern#ln0	CLEAR_NPC
+a6_ink,128,172,0	duplicate(InkLantern)	Lantern#ln1	CLEAR_NPC
+a6_ink,169,173,0	duplicate(InkLantern)	Lantern#ln2	CLEAR_NPC
+a6_ink,121,194,0	duplicate(InkLantern)	Lantern#ln3	CLEAR_NPC
+
+a6_ink,150,170,4	script	#lnl0	4_ENERGY_YELLOW,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_ink" && checkquest(90620) == 1 && A6Deeds & 16 << atoi(replacestr(strnpcinfo(2), "lnl",
+		"")))
+		cloakoffnpcself strnpcinfo(0);
+	end;
+}
+a6_ink,128,172,4	duplicate(#lnl0)	#lnl1	4_ENERGY_RED
+a6_ink,169,173,4	duplicate(#lnl0)	#lnl2	4_ENERGY_BLUE
+a6_ink,121,194,4	duplicate(#lnl0)	#lnl3	4_ENERGY_WHITE
+
+// Tyra's benches
+-	script	InkBench	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "bn", ""));
+	setarray .@off$, "four degrees", "two degrees", "six degrees";
+	.@n = callfunc("F_BitCount", (A6Deeds | 256 << .@k) & 1792);
+	if (!callfunc("F_InkDeed", 1, 256 << .@k, .@off$[.@k] + " off. " + .@n + " of 3 benches.")) {
+		mes "^777777A bench. It's a little crooked, but you'd have to know.^000000";
+		close;
+	}
+	end;
+}
+a6_ink,115,173,0	duplicate(InkBench)	Bench#bn0	CLEAR_NPC
+a6_ink,166,73,0	duplicate(InkBench)	Bench#bn1	CLEAR_NPC
+a6_ink,66,175,0	duplicate(InkBench)	Bench#bn2	CLEAR_NPC
+
+// The two doors that Oda wants to know about
+-	script	InkDoor	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "lb", ""));
+	mes "^777777A door as tall as a tower, with " + (.@k ? "NAY on it, and a black curtain" : "AYE on it, and a " +
+		"white curtain") +
+		". It isn't for you. It says so, in very small letters.^000000";
+	if (checkquest(90620) != 1 || !(A6Heads & 4) || A6Deeds & 2048 << .@k)
+		close;
+	next;
+	if (select("Put your ear to it:Leave it") == 2)
+		close;
+	mes .@k ? "^777777Teacups. Somebody is telling a story about a horse. And then a voice you know, a white " +
+		"glove's:^000000 \"No, no, you're standing on ^0000FFour^000000 side.\"" : "^777777Teacups. Somebody is " +
+		"telling a story about a horse. Everybody's laughing. And it's an odd thing, but you could swear that some " +
+		"of them are ^0000FFNays^777777.^000000";
+	close2;
+	callfunc "F_InkDeed", 2, 2048 << .@k, "one of the two doors. It's very lively in there.";
+	end;
+}
+a6_ink,216,104,0	duplicate(InkDoor)	Aye Door#lb0::InkDoor0	CLEAR_NPC
+a6_ink,24,104,0	duplicate(InkDoor)	Nay Door#lb1::InkDoor1	CLEAR_NPC
+
+//===== The Board ============================================
+a6_ink,113,149,0	script	Board#a6	CLEAR_NPC,{
+	mes "^777777A slate, in a frame. MOTION, it says, and under that there are two rows of chalk marks.^000000";
+	if ($@QuorumSits)
+		mes "^0000FFTHE QUORUM IS SITTING. NO OTHER BUSINESS.^000000";
+	else {
+		if (getvariableofnpc(.Calling, "InkMotions"))
+			mes "Before the room: ^0000FF" + $@InkMotion$[getvariableofnpc(.Now, "InkMotions")] + "^000000. Aye " +
+				(motionvotes("a6_ink", VOTES_AYE) + getvariableofnpc(.Extra, "InkMotions")) + ", Nay " +
+				motionvotes("a6_ink", VOTES_NAY) + ".";
+		.@holds = getmapflag("a6_ink", MF_MOTION);
+		if (.@holds)
+			mes "Carried: ^0000FF" + $@InkHolds$[inarray($@InkBit, .@holds)] + "^000000.";
+		else
+			mes "Nothing has been carried.";
+	}
+	for (.@i = 0; .@i < getarraysize($@InkAsked); .@i++)
+		mes "Then: " + $@InkMotion$[$@InkAsked[.@i] - 1] + " (" + $@InkAsker$[.@i] + ").";
+	.@slip = checkquest(90620) == 1 && A6Heads & 64 && !(A6Deeds & 1 << 15);
+	next;
+	switch (select("Bring a motion (" + .Ballots + " " + getitemname(60836) + "s):" + (.@slip ? "Put up Sunna's slip" :
+	"") +
+		":Leave")) {
+	case 1:
+		break;
+	case 2:
+		mes "\"^0000FFTHAT IT GO ON BEING SUNDAY.^000000\" ^777777You put it up with chalk dust and hope. Behind you " +
+			"something in black clears its throat.^000000";
+		close2;
+		callfunc "F_InkDeed", 6, 1 << 15, "the slip's up. Now beat " + $@InkNays + " Nays.";
+		end;
+	case 3:
+		close;
+	}
+	if (getarraysize($@InkAsked) >= .Most) {
+		mes "^777777There's no room left on it. Somebody has to vote on something first.^000000";
+		close;
+	}
+	if (F_Have(60836) < .Ballots) {
+		mes "^777777You haven't got " + .Ballots + " " + getitemname(60836) + "s, even counting your storage.^000000";
+		close;
+	}
+	mes "^777777\"I move...\"^000000";
+	next;
+	.@k = select($@InkMotion$[0], $@InkMotion$[1], $@InkMotion$[2], $@InkMotion$[3], $@InkMotion$[4], $@InkMotion$[5],
+		$@InkMotion$[6], "nothing, after all");
+	if (.@k == 8 || F_Have(60836) < .Ballots || getarraysize($@InkAsked) >= .Most)
+		close;
+	callfunc "F_Take", 60836, .Ballots;
+	.@at = getarraysize($@InkAsked);
+	$@InkAsked[.@at] = .@k;
+	$@InkAsker$[.@at] = strcharinfo(0);
+	$@InkFed[.@at] = getstatus(SC_CAMP_LUNCH) ? .Lunch : 0;
+	mes "^777777It's up. It goes before the room " + (.@at ? "after those above it" : "next") + "." + ($@InkFed[.@at] ?
+		" You've still got crumbs on you from that lunch, and " + .Lunch + " hands go up before anybody's asked." :
+		"") +
+		"^000000";
+	close;
+
+OnInit:
+	.Ballots = 5;
+	.Most = 3;
+	.Lunch = 10;
+	end;
+}
+
+a6_ink,122,222,0	script	Last Stair#a6	CLEAR_NPC,{
+	mes "^777777The barbs of the feather lean against the wall like the rungs of a ladder, and go up, and out, into " +
+		"the candlelight. The lowest of them is a little too high.^000000";
+	if (checkquest(90621) == 2)
+		mes "^777777There's a thumbprint on it. It's going ^0000FFup^777777.^000000";
+	close;
+}
+
+//===== The Quorum ===========================================
+// All seven sisters take their seats (.SX[], .SY[], Monday first) when somebody rings the Bell, or when somebody has
+// paid for it at the gravestone or After You has held the door. One of them is up at a time: whoever's hit first while
+// nobody is, or anyone after .WaitFor seconds, and today's is always the last. She's the one who's really the boss.
+// - Whoever's up has her own motion on the map, and those of the sisters she sat next to when they fell: each fallen
+//   one leaves hers, .Harder percent more ATK and .Tougher percent less damage to the closest one still there on either
+//   side. What she has been left herself doesn't go any further.
+// - Every .Cycle seconds she does what she does, and then what they did, by turns, .Lead[] seconds after it shows
+//   (S_Show): 0 Mona yawns, and whoever's within .Yawn cells of her nods off. 1 Tyra draws a line through somebody. 2
+//   Oda sends letters to where up to three people stand. 3 Thora jumps to where somebody stands. 4 Friga needs somebody
+//   to stand on the spot that's marked, or she's twice .Heals percent better, since heals count double then. 5 Lauga
+//   wrings it out: it's only dry within .Dry cells of her. 6 Sunna shines at everybody she's looking at.
+// Everybody who helped gets a Gavel more if the last one was left only three motions, or two more if it was two
+// (F_QuorumPay).
+-	script	QuorumFight	-1,{
+OnInit:
+	.Map$ = "a6_ink";
+	.Mob = 31946;
+	.Sister = 31945;
+	.X = 120;
+	.Y = 120;
+	.WaitX = 120;
+	.WaitY = 111;
+	.Range = 33;
+	setarray .SX, 120, 102, 97, 110, 130, 143, 138;
+	setarray .SY, 96, 105, 125, 141, 141, 125, 105;
+	setarray .Element, ELE_DARK, ELE_NEUTRAL, ELE_WIND, ELE_EARTH, ELE_HOLY, ELE_WATER, ELE_FIRE;
+	.Look = 2443;	// Monday's, and the others' after it
+	.Harder = 12;
+	.Tougher = 10;
+	.WaitFor = 20;
+	.Cycle = 8;
+	setarray .Lead, 3, 2, 2, 3, 6, 3, 3;
+	.Yawn = 5;
+	.Yawned = 20;	// what each of them costs, in percent of whoever's Max HP
+	.Struck = 40;
+	.Letter = 2;
+	.Lettered = 35;
+	.Jump = 4;
+	.Jumped = 45;
+	.Heals = 2;
+	.Away = 9;	// how far from her the spot is at most, each way, and how close to it somebody has to stand
+	.Held = 2;
+	.Dry = 3;
+	.Soaked = 40;
+	.Shone = 40;
+	.IdleFor = 60;
+	.MapBGM$ = "95";	// the map's own (deploy/maps.py)
+	.FightBGM$ = "108";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last) {
+		callsub S_Rise;
+		if (.Boss && .Boss == $@TombSummon[.Mob])
+			callsub S_Sit;
+	}
+	if (!$@QuorumSits)
+		return;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			callsub S_Rise;
+			mapannounce .Map$, "Nobody's left to talk to. The Quorum rises.", bc_map, 0xFFAA66;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.Up) {
+		if (!callfunc("F_Alive", .Gid[.Up - 1]))
+			callsub S_Fell, .Up - 1;
+	}
+	if (!.Up) {
+		callsub S_Next;
+		return;
+	}
+	.@gid = .Gid[.Up - 1];
+	getunitdata .@gid, .@mob;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range)
+		unitslide .@gid, .WaitX, .WaitY;
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .@gid, .@near;
+	if (++.Beat == 1)
+		callsub S_Show, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@near;
+	else if (.Beat == 1 + .Lead[.Act])
+		callsub S_Do, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_MAXHP];
+	if (.Beat >= .Cycle)
+		.Beat = 0;
+	return;
+
+// OnBell: somebody has rung it.
+OnBell:
+	if (.Boss && !$@QuorumSits)
+		callsub S_Sit;
+	end;
+
+// S_Sit: everybody takes a seat.
+S_Sit:
+	.Today = callfunc("F_InkDay");
+	$@QuorumSits = true;
+	.Left = 7;
+	motioncall .Map$, false;
+	callsub S_Holds, 0;
+	setmapflag .Map$, mf_noteleport;
+	for (.@k = 0; .@k < 7; .@k++) {
+		.Fallen[.@k] = .Might[.@k] = 0;
+		.Does[.@k] = 1 << .@k;
+		monster .Map$, .SX[.@k], .SY[.@k], $@InkSister$[.@k], .Sister, 1;
+		.Gid[.@k] = $@mobid[0];
+		setunitdata .Gid[.@k], UMOB_CLASS, .Look + .@k;
+		setunitdata .Gid[.@k], UMOB_ELETYPE, .Element[.@k];
+		callsub S_Seated, .@k;
+	}
+	soundeffectall "se_prtchbell_03.wav", 0, .Map$;
+	playBGMall .FightBGM$, .Map$;
+	mapannounce .Map$, "The Bell. Seven chairs scrape. \"Who wants to go first?\" Hit the one you want. " +
+		$@InkSister$[.Today] + " is last today.", bc_map, 0xFFE070;
+	return;
+
+// S_Seated <sister>: she sits, and nothing can hurt her until it's her turn.
+S_Seated:
+	unitstopattack .Gid[getarg(0)];
+	unitstopwalk .Gid[getarg(0)], USW_FORCE_STOP;
+	setunitdata .Gid[getarg(0)], UMOB_MODE, 0;
+	setunitdata .Gid[getarg(0)], UMOB_DMGIMMUNE, 1;
+	setunitdata .Gid[getarg(0)], UMOB_HP, getmonsterinfo(.Sister, MOB_MAXHP);
+	return;
+
+// S_Next: nobody's up. Whoever's been hit is next, and after a while anybody.
+S_Next:
+	if (.Left == 1) {
+		callsub S_Up, .Today;
+		return;
+	}
+	.Waited++;
+	for (.@k = 0; .@k < 7; .@k++) {
+		if (.@k == .Today || .Fallen[.@k])
+			continue;
+		.@gid = .Gid[.@k];
+		if (.Waited == 1) {
+			setunitdata .@gid, UMOB_DMGIMMUNE, 0;
+			setunitdata .@gid, UMOB_HPMARK, getmonsterinfo(.Sister, MOB_MAXHP) / 100 * 99;
+			continue;
+		}
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+			callsub S_Up, .@k;
+			return;
+		}
+		.@could[.@n++] = .@k;
+	}
+	if (.Waited >= .WaitFor)
+		callsub S_Up, .@could[rand(.@n)];
+	return;
+
+// S_Up <sister>: it's her turn. The others stay where they are.
+S_Up:
+	.@who = getarg(0);
+	for (.@k = 0; .@k < 7; .@k++) {
+		if (.@k != .@who && !.Fallen[.@k])
+			callsub S_Seated, .@k;
+	}
+	if (.@who == .Today) {	// from here on it's the boss who plays her part
+		removemonster .Gid[.@who];
+		.Gid[.@who] = .Boss;
+		callfunc "F_BossShow", .Boss, .Map$, .SX[.@who], .SY[.@who];
+		setunitdata .Boss, UMOB_CLASS, .Look + .@who;
+		setunitdata .Boss, UMOB_ELETYPE, .Element[.@who];
+	} else {
+		setunitdata .Gid[.@who], UMOB_HPMARK, 0;
+		setunitdata .Gid[.@who], UMOB_DMGIMMUNE, 0;
+		setunitdata .Gid[.@who], UMOB_MODE, getmonsterinfo(.Sister, MOB_MODE);
+	}
+	.@mob = .@who == .Today ? .Mob : .Sister;
+	.@more = 100 + .Harder * .Might[.@who];
+	setunitdata .Gid[.@who], UMOB_ATKMIN, getmonsterinfo(.@mob, MOB_ATKMIN) * .@more / 100;
+	setunitdata .Gid[.@who], UMOB_ATKMAX, getmonsterinfo(.@mob, MOB_ATKMAX) * .@more / 100;
+	setunitdata .Gid[.@who], UMOB_DAMAGETAKEN, 100 - .Tougher * .Might[.@who];
+	.Up = .@who + 1;
+	.Beat = .Waited = 0;
+	.Act = .@who + 6;	// so that hers comes first
+	for (.@k = 0; .@k < 7; .@k++) {
+		if (.Does[.@who] & 1 << .@k) {
+			.@holds |= $@InkBit[.@k];
+			.@say$ += (.@say$ == "" ? "" : ". ") + $@InkHolds$[.@k];
+		}
+	}
+	callsub S_Holds, .@holds;
+	mapannounce .Map$, $@InkSister$[.@who] + " gets up. " + .@say$ + ".", bc_map, 0xFFB366;
+	return;
+
+// S_Holds <motions>: what holds on the map now.
+S_Holds:
+	if (getarg(0))
+		setmapflag .Map$, MF_MOTION, getarg(0);
+	else
+		removemapflag .Map$, MF_MOTION;
+	return;
+
+// S_Fell <sister>: the closest ones still there on either side of her take over.
+S_Fell:
+	.@who = getarg(0);
+	.Fallen[.@who] = true;
+	.Left--;
+	.Up = 0;
+	callsub S_Holds, 0;
+	for (.@step = 1; .@step < 7; .@step += 5) {
+		.@k = (.@who + .@step) % 7;
+		while (.Fallen[.@k])
+			.@k = (.@k + .@step) % 7;
+		if (.Does[.@k] & 1 << .@who)	// there's only one left
+			continue;
+		.Does[.@k] |= 1 << .@who;
+		.Might[.@k]++;
+		.@heirs$ += (.@heirs$ == "" ? "" : " and ") + $@InkSister$[.@k];
+	}
+	mapannounce .Map$, $@InkSister$[.@who] + " sits down. " + .@heirs$ + " will take it from there: " +
+		$@InkMotion$[.@who] + "." + (.Left > 2 ? " Who's next?" : ""), bc_map, 0xFFE070;
+	return;
+
+// S_Show <sister>, <x>, <y>, <somebody who's there>: what she's about to do.
+S_Show:
+	.@who = .Up - 1;
+	do
+		.Act = (.Act + 1) % 7;
+	while (!(.Does[.@who] & 1 << .Act));
+	.@name$ = $@InkSister$[.@who];
+	switch (.Act) {
+	case 0:
+		unittalk getarg(0), .@name$ + " : (She yawns. It's catching, up close.)";
+		callsub S_Flash, EF_SLEEPATTACK, getarg(1), getarg(2);
+		break;
+	case 1:
+		getmapxy .@m$, .@x, .@y, BL_PC, getarg(3);
+		if (.@x == getarg(1) && .@y == getarg(2))
+			.@y--;
+		.LX = getarg(1);
+		.LY = getarg(2);
+		.LEnd = callfunc("F_LineMark", .Map$, .LX, .LY, .@x - .LX, .@y - .LY, 18, "#qrmark");
+		unittalk getarg(0), .@name$ + " : (She holds up a ruler.)";
+		break;
+	case 2:
+		.Marks = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#qrmark", .MX, .MY);
+		unittalk getarg(0), .@name$ + " : You've got mail.";
+		break;
+	case 3:
+		getmapxy .@m$, .MX, .MY, BL_PC, getarg(3);
+		movenpc "#qrmark0", .MX, .MY;
+		specialeffect EF_LOCKON, AREA, "#qrmark0";
+		unittalk getarg(0), .@name$ + " : MIND YOUR HEADS!";
+		break;
+	case 4:
+		do {
+			.MX = getarg(1) + rand(-.Away, .Away);
+			.MY = getarg(2) + rand(-.Away, .Away);
+		} while (distance(.MX, .MY, getarg(1), getarg(2)) < 5 || !checkcell(.Map$, .MX, .MY, cell_chkpass));
+		movenpc "#qrmark0", .MX, .MY;
+		specialeffect EF_LOCKON, AREA, "#qrmark0";
+		viewpointmap .Map$, 0, .MX, .MY, 160, 0xFF99CC;
+		unittalk getarg(0), .@name$ + " : Would somebody stand there and hold that shut for me?";
+		break;
+	case 5:
+		unittalk getarg(0), .@name$ + " : Come here if you want to stay dry.";
+		callsub S_Flash, EF_WATERBALL3, getarg(1), getarg(2);
+		break;
+	case 6:
+		unittalk getarg(0), .@name$ + " : Look at me.";
+		callsub S_Flash, EF_FLASHER, getarg(1), getarg(2);
+	}
+	return;
+
+// S_Flash <effect>, <x>, <y>: shows it there.
+S_Flash:
+	movenpc "#qrher", getarg(1), getarg(2);
+	specialeffect getarg(0), AREA, "#qrher";
+	return;
+
+// S_Do <sister>, <x>, <y>, <max HP>: and there it is.
+S_Do:
+	switch (.Act) {
+	case 0:
+		.@n = getareaunits(BL_PC, .Map$, getarg(1) - .Yawn, getarg(2) - .Yawn, getarg(1) + .Yawn, getarg(2) + .Yawn,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			callfunc "F_Struck", .@aids[.@i], .Yawned, "You nod off. When one of them yawns, get " + (.Yawn + 1) +
+				" cells away.";
+			sc_start SC_SLEEP, 5000, 1, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		}
+		break;
+	case 1:
+		callfunc "F_Line", .Map$, .LX, .LY, .LEnd / 1000, .LEnd % 1000, .Struck, "She draws the line there. Don't " +
+			"stand on the marks.";
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_EARTHSPIKE, AREA, "#qrmark" + .@i;
+		break;
+	case 2:
+		for (.@i = 0; .@i < .Marks; .@i++) {
+			specialeffect EF_SUI_EXPLOSION, AREA, "#qrmark" + .@i;
+			callfunc "F_Burst", .Map$, .MX[.@i], .MY[.@i], .Letter, .Lettered, "It's addressed to where you stand. " +
+				"Don't be there.";
+		}
+		break;
+	case 3:
+		unitslide getarg(0), .MX, .MY;
+		specialeffect EF_CRASHEARTH, AREA, "#qrmark0";
+		callfunc "F_Burst", .Map$, .MX, .MY, .Jump, .Jumped, "She jumps. Get " + (.Jump + 1) + " cells away from " +
+			"the mark.";
+		break;
+	case 4:
+		viewpointmap .Map$, 2, .MX, .MY, 160, 0xFF99CC;
+		if (getareaunits(BL_PC, .Map$, .MX - .Held, .MY - .Held, .MX + .Held, .MY + .Held, .@aids)) {
+			mapannounce .Map$, "Somebody's holding it. It stays shut.", bc_map, 0x99FF99;
+			break;
+		}
+		unitheal getarg(0), getarg(3) / 100 * .Heals;
+		mapannounce .Map$, "Nobody stood on the mark to hold it, and it's open. She's feeling much better.", bc_map,
+			0xFFAA66;
+		break;
+	case 5:
+		.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (distance(.@x, .@y, getarg(1), getarg(2)) > .Dry)
+				callfunc "F_Struck", .@aids[.@i], .Soaked, "You're soaked. When she calls you over, stand within " +
+					.Dry + " cells of her.";
+		}
+		callsub S_Flash, EF_WATERFALL, getarg(1), getarg(2);
+		break;
+	case 6:
+		.@n = callfunc("F_Facing", getarg(0), .Map$, .Range, false, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			callfunc "F_Struck", .@aids[.@i], .Shone, "You looked. Get behind her.";
+			sc_start SC_BLIND, 5000, 1, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		}
+		callsub S_Flash, EF_GRANDCROSS, getarg(1), getarg(2);
+	}
+	return;
+
+// S_Rise: the chairs are empty again, because it's over or because nobody's there. The boss waits for the next time.
+S_Rise:
+	if ($@QuorumSits) {
+		for (.@k = 0; .@k < 7; .@k++) {
+			if (.Gid[.@k] != .Boss && callfunc("F_Alive", .Gid[.@k]))
+				removemonster .Gid[.@k];
+			.Gid[.@k] = 0;
+		}
+		callsub S_Holds, 0;
+		removemapflag .Map$, mf_noteleport;
+		playBGMall .MapBGM$, .Map$;
+		$@QuorumSits = false;
+	}
+	.Up = .Beat = .Waited = .Idle = 0;
+	if (.Boss) {
+		setunitdata .Boss, UMOB_HP, getmonsterinfo(.Mob, MOB_MAXHP);
+		callfunc "F_BossHide", .Boss, .Map$, .WaitX, .WaitY;
+	}
+	return;
+}
+a6_ink,1,1,0	script	#qrmark0	HIDDEN_NPC,{
+	end;
+}
+a6_ink,1,1,0	duplicate(#qrmark0)	#qrmark1	HIDDEN_NPC
+a6_ink,1,1,0	duplicate(#qrmark0)	#qrmark2	HIDDEN_NPC
+a6_ink,1,1,0	duplicate(#qrmark0)	#qrher	HIDDEN_NPC
+
+// F_QuorumPay <account IDs>, <how many>: a Gavel more for everybody who helped, for each step under four motions that
+// the last sister was left, and the pen for whoever came for it (90621).
+function	script	F_QuorumPay	{
+	.@today = getvariableofnpc(.Today, "QuorumFight");
+	.@left = getvariableofnpc(.Might[.@today], "QuorumFight");
+	.@more = max(0, 4 - .@left);
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		if (.@more) {
+			callfunc "F_GiveOrDrop", 60838, .@more;
+			dispbottom "She'd only been left " + .@left + " motions. That's " + .@more + " more " + getitemname(60838) +
+				(.@more == 1 ? "" : "s") + " for you.", 0xFFE070;
+		}
+		if (checkquest(90621) != 1 || A6Quorum)
+			continue;
+		A6Quorum = 1;
+		cloakoffnpcself "Toggle#a6p";
+		callfunc "F_HeadMarks";
+		dispbottom "The Pen: all seven of them get up, and dust each other off, and put up their hands. Toggle's at " +
+			"the pen.",
+			0xFFE070;
+	}
+	return;
+}
+
+a6_ink,128,127,0	script	The Bell#a6	CLEAR_NPC,{
+	if (checkquest(90620) == 1 && A6Heads & 1 && !(A6Deeds & 1 << 13)) {
+		mes "^777777A bell, as tall as you are, on a thread from the pen. It's humming, very quietly, all by " +
+			"itself.^000000";
+		next;
+		if (select("Pull Mona's sock over it:Leave it") == 2)
+			close;
+		mes "^777777It fits. It even has room for a second bell. The humming stops, and three benches away somebody " +
+			"says \"Oh, thank goodness.\"^000000";
+		close2;
+		callfunc "F_InkDeed", 0, 1 << 13, "";
+		end;
+	}
+	mes "^777777A bell, as tall as you are, on a thread from the pen. A card hangs from it: \"FOR THE QUORUM. ONE " +
+		"PULL.\"^000000";
+	if ($@QuorumSits) {
+		mes "^777777They're sitting. You've got their attention.^000000";
+		close;
+	}
+	if (!getvariableofnpc(.Boss, "QuorumFight")) {
+		mes "^777777They've been, and they've gone home. The gravestone on the Floor says when they sit again, and " +
+			"it would take a pile of Folded Ballots to call them back.^000000";
+		close;
+	}
+	mes "^777777Seven sisters, one after the other, and you say who's next: hit her. Whoever falls leaves her motion " +
+		"to the two beside her. ^0000FF" + $@InkSister$[callfunc("F_InkDay")] + "^777777 is last today. " +
+		"Nobody can teleport in here until they're done.^000000";
+	next;
+	if (select("Ring it:Leave it") == 1)
+		donpcevent "QuorumFight::OnBell";
+	close;
+}
+
+//===== The Pen ==============================================
+a6_ink,120,113,0	script	The Pen#a6	CLEAR_NPC,{
+	mes "^777777His pen. It's as thick as an old tree, and it's standing up all by itself in the last of the ink. " +
+		"The nib is gold. Somebody has worn a thumb into the shaft.^000000";
+	if (checkquest(90621) == 2)
+		mes #A6Pen == 1 ? "^777777There's a very small thumb right next to it now.^000000" :
+			"^777777There's a sign on a string: \"PLEASE BORROW. PLEASE BRING BACK.\"^000000";
+	close;
+}
+
+// Where it's decided. Only those who have beaten the Quorum for it see her.
+a6_ink,117,110,5	script	Toggle#a6p	4_F_FAIRYKID4,{
+	mes "[Toggle]";
+	if (checkquest(90621) != 1 || !A6Quorum) {
+		mes "Shh. ^777777She's looking up at it.^000000";
+		close;
+	}
+	mes "Did you see? ^777777She's whispering. In here it goes all the way around the room and comes back.^000000 " +
+		"They fell down, every one of them, and then they got up again, and they ^0000FFput up their hands^000000.";
+	mes "Seven. I only needed four.";
+	next;
+	mes "[Toggle]";
+	mes "^777777She has walked up to the pen. She's about as tall as the nib.^000000 I had a speech. It was about " +
+		"buttons. ^0000FFNobody asked for it.^000000 They just said, \"There you are, then.\"";
+	next;
+	select "And now?";
+	mes "[Toggle]";
+	mes "Now I've got to write something. ^777777She puts her hand on it, and takes it away.^000000 You read me what " +
+		"he wrote. \"The page is blank because ^0000FFit isn't mine^000000.\" I've thought about it the whole time. " +
+		"If it isn't his...";
+	next;
+	if (#A6Pen) {
+		mes "[Toggle]";
+		mes "But we've had this talk, haven't we? You had another coat on. ^777777She looks at your left " +
+			"cuff.^000000 ^0000FFIt's you, though.^000000 And we know how it goes.";
+		.@pick = #A6Pen;
+		next;
+	} else {
+		mes "[Toggle]";
+		mes "If I take it, I'd sit behind that desk, and there'd be a light on. And I'd ^0000FFwrite to you^000000. " +
+			"I'd write very small.";
+		mes "And if nobody does, it's just a pen. And I'd ^0000FFgo home^000000, to the corner under the ribbon, and " +
+			"look for buttons, and you'd come by.";
+		next;
+		mes "[Toggle]";
+		mes "I can't tell which one I'd rather. ^777777She looks at you, and goes on looking at you.^000000 You say. " +
+			"You're my follower. ^0000FFThat's what it's for.^000000";
+		mes "^777777(The reward's the same either way, and your choice is for good.)^000000";
+		next;
+		.@pick = select("Take it. You'd be good at it.:Leave it there. It's nobody's.:I need to think.");
+		if (.@pick == 3) {
+			mes "[Toggle]";
+			mes "Take your time. ^777777She sits down on the edge of the ink.^000000 It's been six hundred years.";
+			close;
+		}
+	}
+	mes "[Toggle]";
+	if (.@pick == 1) {
+		mes "^777777She puts both arms around it, and pulls. All seven of them hold their breath. And it comes up " +
+			"out of the ink as if it had been waiting to be asked.^000000";
+		mes "It's ^0000FFlight^000000. It's so light! Why did nobody say?";
+		next;
+		mes "[Toggle]";
+		mes "^777777She writes one word. It takes her a while, and her tongue's sticking out.^000000 There. That's " +
+			"you. \"^0000FF" + strcharinfo(0) + "^000000.\" Is that how you spell it?";
+		mes "And that's where I stop. If the page isn't his, it isn't mine, either. ^0000FFThere's room on it for " +
+			"everybody.^000000";
+	} else {
+		mes "^777777She takes her hand off it, one finger at a time. The pen doesn't move. And all around the room " +
+			"seven people let out a breath that they must have been holding for six hundred years.^000000";
+		mes "Then it stays. And if somebody wants to write something down, they can come and ^0000FFborrow^000000 it.";
+		next;
+		mes "[Toggle]";
+		mes "I'm keeping the page, though. ^777777She has it under her arm already. It's a lot bigger than she " +
+			"is.^000000 If it isn't his, it isn't mine, either. ^0000FFThere's room on it for everybody.^000000";
+	}
+	next;
+	mes "[Toggle]";
+	mes "I'm going to put it up at home, in ^0000FFSelvage^000000, on the wall, where people go past. And you'll " +
+		"write something on it. ^0000FFOne line.^000000 It can be about anything. It doesn't have to be about buttons.";
+	next;
+	mes "[Toggle]";
+	mes "And the ^0000FFblotter^000000, in the drawer! There's a third line on it, and somebody put their thumb " +
+		"there. Did you try a ^0000FFpencil^000000? You rub it over, sideways, and then you see where he pressed " +
+		"down. I do that with everything.";
+	next;
+	if (!callfunc("F_ChairReward", "Toggle", 60815))
+		close;
+	if (checkquest(90621) != 1)
+		close;
+	completequest 90621;
+	if (!#A6Pen) {
+		#A6Pen = .@pick;
+		#A6PenDay = gettimetick(2) / 86400;
+	}
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 1024, 500, "Who Gets the Pen";
+	callfunc "F_HeadMarks";
+	questinfo_refresh;
+	announce #A6Pen == 1 ? "Somewhere under everything a pen begins to write. It has gone to Toggle, small god of " +
+	"lost buttons." :
+		"Somewhere under everything seven people have agreed on something. The pen stays where it is, for whoever " +
+		"needs it.",
+		bc_all, 0x99CCFF;
+	mes "[Toggle]";
+	mes "^777777She looks up at the light over the rim, and at the pen, and at you.^000000 You looked for one once. " +
+		"A shirt, left cuff. ^777777She holds out her hand, and there's a button in it.^000000 ^0000FFI found " +
+		"it.^000000";
+	close2;
+	cloakonnpcself "Toggle#a6p";
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// Toggle behind the desk, for a character who has finished The Pen that way. Then she's gone from her corner in Selvage
+// (F_SelvageGrows, loose_roots.txt).
+a6_desk,214,177,5	script	Toggle#a6d	4_F_FAIRYKID4,{
+	mes "[Toggle]";
+	switch (rand(3)) {
+	case 0:
+		mes "I'm in charge. ^777777She says it quietly, in case somebody hears.^000000 I'm down here because I " +
+			"dropped something. I'm looking. It's what I'm good at.";
+		break;
+	case 1:
+		mes "They all want to know what I'm going to do about ^0000FFeverything^000000. I said I'd start with one " +
+			"thing.";
+		break;
+	default:
+		mes "Did you get my ^0000FFletter^000000? There's one a day. It's in the mailbox, in Selvage. I had to stand " +
+			"on a crate!";
+	}
+	callfunc "F_ToggleTrade";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_desk" && checkquest(90621) == 2 && #A6Pen == 1)
+		cloakoffnpcself "Toggle#a6d";
+	end;
+}
+
+// F_ToggleTells: one new thing from Toggle for each day since the pen was given away, seven in all: a letter if she
+// took it, or what she says if nobody did. Returns "" when there's nothing new.
+function	script	F_ToggleTells	{
+	if (#A6Told >= 7 || gettimetick(2) / 86400 - #A6PenDay < #A6Told)
+		return "";
+	if (#A6Pen == 1)
+		setarray .@text$,
+			"The chair is too low, and then it's too high. Tally brought cushions. He brought four, and then he " +
+			"brought the other four. I can see over the edge now. It's a very big desk!",
+			"Everybody comes with something to sign. I read all of it. They weren't ready for that. Elevenses fell " +
+			"asleep, and I signed him, too.",
+			"Somebody asked me for rain, and somebody else asked for no rain. It was the same street. I've sent " +
+			"them each other's addresses.",
+			"The Registrar asked what my hat's going to be. I said that I haven't got one. She went very quiet, and " +
+			"then she took off one of hers. IT FITS.",
+			"I found all of the ends. You know, of the threads. It's very nice under here when you know where you're " +
+			"going. Weepers says hello. He's not crying. He's got something in his eye, he says. It's a needle.",
+			"I still find buttons. I thought I'd have to stop. There's nobody who can tell me to stop! There were " +
+			"nine today. One was in the inkwell. I don't know whose it is. It's very warm.",
+			"I've counted, and I've got two followers now. The second one's Nodd. He says that it's only on " +
+			"weekdays.\" ^777777And under that, very small:^000000 \"You're still the first.";
+	else
+		setarray .@text$,
+			"It's the first day of nobody. ^777777She has a list.^000000 The sun came up. The desk's still there. " +
+			"Nobody fell off. I'm going to look again tomorrow.",
+			"Somebody ^0000FFborrowed^000000 it! It was one of the Nays. It wrote down what it wanted for supper, " +
+			"and it brought it back, and it wiped the nib.",
+			"Tally counted who's in charge. He counted twice. He got ^0000FFeverybody^000000, and then he got " +
+			"everybody again. He's gone to lie down.",
+			"The line's gone! They all got up. They'd been in it for so long that they'd forgotten what they did " +
+			"before. Ajar went home, and he left the door open, and it was ^0000FFhis^000000 door.",
+			"The Registrar crossed out \"Allfather\" on the form, and then she couldn't think of a word. So now it " +
+			"just says ^0000FF\"Name.\"^000000",
+			"I found nine buttons. One was in the inkwell. It's very warm. I don't know whose it is, so I've put a " +
+			"card with it, in case ^0000FFhe^000000 comes by.",
+			"I've counted, and I've got two followers now. The second one's Nodd. He says that it's only on " +
+			"weekdays. ^777777She looks at you.^000000 You're still the first.";
+	#A6Told++;
+	return .@text$[#A6Told - 1];
+}
+
+// The page that nobody owns, in Selvage, for whoever has seen what became of the pen. Everybody has one line on it, and
+// the site shows them all, on the Unmade's Acts page (pageCard in portal/src/actsViews.ts).
+a6_camp,27,104,4	script	The Page#gr	4_BOARD3,{
+	mes "^777777A page, as big as a door, pinned to the edge of the world with four buttons. At the top, in letters " +
+		"that were never in a hurry, there's half a sentence, and then there's room.^000000";
+	next;
+	switch (select("Read it:Write your line:Leave")) {
+	case 1:
+		.@n = getarraysize($A6PageBy);
+		if (!.@n) {
+			mes "^777777Nobody has written anything yet.^000000";
+			close;
+		}
+		for (.@i = 0; .@i < .@n; .@i++) {
+			mes "\"^0000FF" + $A6Page$[.@i] + "^000000\"";
+			if (.@i % .Lines == .Lines - 1 && .@i < .@n - 1)
+				next;
+		}
+		close;
+	case 2:
+		mes "^777777One line, up to " + .Long + " letters. It'll be here and on the server's site for everybody to " +
+			"read, with your name after it. You can change it whenever you like.^000000";
+		next;
+		input .@line$;
+		.@line$ = replacestr(replacestr(.@line$, "^", ""), "\"", "'");
+		if (getstrlen(.@line$) > .Long)
+			.@line$ = substr(.@line$, 0, .Long - 1);
+		if (getstrlen(replacestr(.@line$, " ", "")) == 0) {
+			mes "^777777You hold the pencil for a while. It can wait.^000000";
+			close;
+		}
+		mes "\"^0000FF" + .@line$ + "^000000\"";
+		next;
+		if (select("Write it down:Not like that") == 2)
+			close;
+		.@at = inarray($A6PageBy, getcharid(3));
+		if (.@at < 0)
+			.@at = getarraysize($A6PageBy);
+		$A6PageBy[.@at] = getcharid(3);
+		$A6Page$[.@at] = .@line$ + " - " + strcharinfo(0);
+		mes "^777777The page takes it at once, as if it had been thirsty.^000000";
+	}
+	close;
+
+OnInit:
+	.Long = 70;
+	.Lines = 5;
+	cloakonnpc;
+	end;
+}

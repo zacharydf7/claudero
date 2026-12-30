@@ -1606,6 +1606,7 @@ int32 mob_spawn (mob_data *md)
 	followed_spawn(*md);
 	hats_spawn(*md);
 	family_spawn(*md);
+	md->vote = {};
 	md->thread = 0;
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
@@ -4112,6 +4113,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					luck);
 				if (it->type == IT_CARD && featured_theme(md->m) == FEATURED_LUCKY)
 					drop_rate *= FEATURED_CARDS;
+				if (motion_rules(*md) & MOTION_LEAVES)
+					drop_rate += drop_rate * MOTION_MORE / 100;
 
 				const int32 rolls = bolt_rolls(*md, *it, drop_rate);
 
@@ -4488,6 +4491,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	}
 	followed_free(*md);
 	family_fallen(*md, src);
+	motion_fallen(*md);
 	followed_fallen(*md, src);
 	hats_fallen(*md);
 
@@ -5868,6 +5872,7 @@ s_mob_db::s_mob_db()
 	this->pricks = 0;
 	this->swaps = false;
 	this->goes_back = false;
+	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
 	this->title = {};
@@ -6396,6 +6401,23 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			return 0;
 		}
 		mob->bolts = where == "Hole" ? BOLT_HOLE : BOLT_AWAY;
+	}
+
+	if (this->nodeExists(node, "Votes")) {
+		static const std::unordered_map<std::string, e_votes> kinds = { { "Aye", VOTES_AYE }, { "Nay", VOTES_NAY },
+			{ "Whip", VOTES_WHIP }, { "Abstain", VOTES_ABSTAIN } };
+		std::string how;
+
+		if (!this->asString(node, "Votes", how))
+			return 0;
+
+		const auto kind = kinds.find(how);
+
+		if (kind == kinds.end()) {
+			this->invalidWarning(node["Votes"], "Unknown way to vote %s.\n", how.c_str());
+			return 0;
+		}
+		mob->votes = kind->second;
 	}
 
 	if (this->nodeExists(node, "Leaves")) {

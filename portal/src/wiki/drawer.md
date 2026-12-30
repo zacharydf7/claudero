@@ -115,6 +115,6 @@ She always drops a Wax Seal. Everybody who helped gets one more for each third o
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Bottom Drawer's chests
-- **The first:** At 263, 21, at 14, 275, at 136, 144 or at 261, 267.
-- **The second:** At 276, 146, at 280, 89 or at 273, 213.
+- **The first:** At 282, 36, at 14, 275, at 21, 21 or at 195, 200.
+- **The second:** At 276, 278, at 282, 160 or at 271, 96.
 :::

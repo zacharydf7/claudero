@@ -511,3 +511,4 @@ a4_rift2_13
 a4_rift2_14
 a4_rift2_15
 a4_rift2_16
+a6_ink

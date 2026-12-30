@@ -13,6 +13,7 @@
 
 #include "bolt.hpp" // struct s_bolt
 #include "family.hpp" // struct s_heir
+#include "motions.hpp" // struct s_vote
 #include "followed.hpp" // struct s_faith
 #include "hats.hpp" // struct s_hats
 #include "status.hpp" // struct status data, struct status_change
@@ -338,6 +339,7 @@ struct s_mob_db {
 	uint16 pricks; // Custom: the percent of their Max HP that a hit with a short-range weapon costs whoever hits it
 	bool swaps; // Custom: whether a small god trades places with a follower when it's hit hard (followed.hpp)
 	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
+	uint8 votes; // Custom: how it votes on a motion (e_votes in motions.hpp)
 	int32 group_id;
 	std::string title;
 
@@ -496,6 +498,7 @@ struct mob_data : public block_list {
 	s_hats hats; // Custom: what it wears, and whom it works for (hats.hpp)
 	s_bolt bolt; // Custom: how it's getting away (bolt.hpp)
 	s_heir heir; // Custom: what its family has left it (family.hpp)
+	s_vote vote; // Custom: its vote on the motion that has been called (motions.hpp)
 	int32 thread; // Custom: the thread it's tied to, or 0 (thread.hpp)
 	s_faith faith; // Custom: the god it believes in, or how many believe in it (followed.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both

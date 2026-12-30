@@ -5571,7 +5571,8 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 		case MF_ECHO:
 		case MF_AGING:
 		case MF_GOBACK:
-		case MF_FEATURED: {
+		case MF_FEATURED:
+		case MF_MOTION: {
 				union u_mapflag_args args = {};
 
 				if (sscanf(w4, "%11d", &args.flag_val) < 1)

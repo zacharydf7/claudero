@@ -1,8 +1,8 @@
 # The Vacancy
 
 The Allfather put down his pen in the middle of a page, left his desk, and never came back. The next page is blank, and
-every small god there is wants the job. This is where fourth classes hunt from level 235. Its first four areas, the
-Long Desk, Folio, Underfoot and the Bottom Drawer, take you to level 251. The rest of the Vacancy isn't open yet.
+every small god there is wants the job. This is where fourth classes hunt from level 235. Its five areas, the
+Long Desk, Folio, Underfoot, the Bottom Drawer and the Inkwell, take you to level 255.
 
 You get in from [Selvage](/guide/unmade), under the lifted corner of paper in the west. Toggle, small god of lost buttons,
 is standing next to it. Start with her quest, **Position Vacant**, once you're level 230 and have finished Slack Water. It
@@ -213,20 +213,60 @@ light up, and you've got a few seconds.
 She always drops a Wax Seal, and everybody who helped gets one more for each third of the fight in which somebody claimed something
 at every reading and nobody got her debts. Toggle gives you 3 Vacancy Tempering Stones for one.
 
+## The Inkwell
+
+Levels 251 to 255. It's the small gods' parliament, in what's left of his ink. Once you've finished **Five Wills**, there's a
+feather to climb in the east of the Bottom Drawer. There's a waypoint in the cloakroom, in the south, at 103, 24.
+
+### Motions
+
+**Once a minute one of seven sisters moves something, and 25 seconds later it's counted.** If there are more Ayes (white gloves)
+than Nays (black gloves), it holds for everybody on the map until the next count. For them and for you.
+
+- **That nobody run:** everybody walks slowly.
+- **That the first blow count double:** hits on anybody who still has all of their HP do twice the damage.
+- **That nobody be kept waiting:** you attack 35% faster, and wait half as long for a cast and after it.
+- **That everybody hit harder:** 30% more damage, both ways.
+- **That heals count double.**
+- **That nobody stand still:** after 3 seconds in one place you lose 4% of your Max HP a second. So do they.
+- **That whoever falls leave more:** monsters drop 50% more often.
+
+Only those who are alive when it's counted have a vote. So if you like what's been moved, beat Nays, and if you don't, beat
+Ayes. A **Whip** makes everybody within 9 cells vote with it, until you beat it. An **Honorable** member, the elite here, has 3
+votes. And whoever beats the most monsters in a minute, 5 or more, gets a visit from a **Sergeant-at-Arms**.
+
+**The Board,** north of the middle, puts your own motion before the room for 5 Folded Ballots. **A Private Motion** needs no
+vote. Small Print, in the cloakroom, makes one out of 10 Folded Ballots. You pick one: the first blow counts double, nobody's
+kept waiting, everybody hits harder, or heals count double. It works on any map but the Inkwell, for 3 minutes or
+until you change maps. The first blow and the harder hits work both ways: whatever you fight gets the same.
+
+### The Quorum
+
+The Vacancy's MVP. It's there again about 2 hours after it falls. Ring the Bell by the pen, and all seven sisters sit down.
+**You say who's next: hit her.** What she moves holds while she's up. When she falls, the two beside her take over her motion
+and what she does, and get stronger each time. Today's sister is always the last.
+
+- **So think about who sits next to her.** She always drops a Gavel, and everybody who helped gets 1 more if she'd only
+  been left 3 motions, or 2 more if it was only 2. Toggle gives you 3 Vacancy Tempering Stones for each.
+- **What each of them does** changes with who she is: they yawn, draw lines, send letters, jump, need a hand, splash or shine. It
+  always shows a few seconds before.
+
 ## What it's good for
 
 - **Vacancy Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Vacancy](/guide/crafting).
 - **Zeny,** from Underfoot.
 - **Six cards from each area,** with a set of three in each: Congregation (Elevenses, Blotter and Paper Tiger), Shelf Mark
-  (Filing Clerk, Dog-Ear and Bookend), Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles) and Next of Kin (Great-Uncle,
-  Old Flame and Hand-Me-Down).
+  (Filing Clerk, Dog-Ear and Bookend), Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles), Next of Kin (Great-Uncle,
+  Old Flame and Hand-Me-Down) and The Ayes Have It (Aye, Nay and Whip).
 - **Platform Shoes,** from the Front-Runner, for any class: you hit harder for every enemy near you.
 - **The Registrar's Three Hats,** for any class: all three jobs at once, on every map.
 - **Strings Attached,** from the Loose End, for any class: what you hit is tied to whatever's nearest, on every map.
 - **Black Sheep,** from the Executor, for any class: what you've just killed teaches you how to kill the next one of its race.
-- **The Teacup Hat, the Linguistic Book Hat, the Drooping Bunny** and **the Black Veil,** from [the Hatter](/guide/hatter) in
-  Selvage, and **squid-ink crumble, alphabet soup, one long noodle** and **seed cake**, from the [cook](/guide/camp) there.
+- **Sunday Best,** from the Quorum, for any class: a small blessing for each day of the week, and today's is three times as big.
+- **The Teacup Hat, the Linguistic Book Hat, the Drooping Bunny, the Black Veil** and **the Little Feather Hat,** from
+  [the Hatter](/guide/hatter) in Selvage, and **squid-ink crumble, alphabet soup, one long noodle, seed cake** and **free
+  lunch**, from the [cook](/guide/camp) there.
 
 ## Quests
 
@@ -235,7 +275,9 @@ at every reading and nobody got her debts. Toggle gives you 3 Vacancy Tempering 
    three gods have to sign for her, and none of them will say what they want for it. Its second, **Proof of Existence**, is
    in Folio: her favorite button has had four keepers, and most of them need somebody in the right hat first. In its third,
    **What Did He Lose?**, you look for something in Underfoot, and you don't know what it looks like down there. In its fourth,
-   **Five Wills**, there are five wills in the Bottom Drawer, and only one of them is his.
+   **Five Wills**, there are five wills in the Bottom Drawer, and only one of them is his. In its fifth, **Counting Heads**,
+   seven sisters in the Inkwell want seven things, and some of those are opposites. And in its last, **The Pen**, you say
+   what becomes of it.
 3. **The Last Biscuit** (Manners, in the candidates' camp, once you've finished Position Vacant): everything that sees it
    wants a bite.
 4. **Long Overdue** (Shush, in Folio, once you've started Proof of Existence): you've had a book out for six hundred years.
@@ -247,5 +289,5 @@ at every reading and nobody got her debts. Toggle gives you 3 Vacancy Tempering 
 7. **Who's Who** (Whatsername, in the Bottom Drawer): five names, five people in a family picture, and what's written on the
    backs of the portraits around it.
 
-The walkthroughs of [the Long Desk](/wiki/long-desk), [Folio](/wiki/folio), [Underfoot](/wiki/underfoot) and [the Bottom
-Drawer](/wiki/drawer) take you through all of them.
+The walkthroughs of [the Long Desk](/wiki/long-desk), [Folio](/wiki/folio), [Underfoot](/wiki/underfoot), [the Bottom
+Drawer](/wiki/drawer) and [the Inkwell](/wiki/inkwell) take you through all of them.

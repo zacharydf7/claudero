@@ -99,11 +99,12 @@ def early_calls(text):
 
 
 def guarded_indexes(text):
-    """The indexes in a ?: that seems to keep them from going below 0, because something is taken off them or the
-    choice asks whether they're below 0: both sides are always worked out, and an index below 0 ends the script."""
+    """The indexes in a ?: that seems to keep them from going below 0, because something is taken off them, they're what
+    inarray finds, or the choice asks whether they're below 0: both sides are always worked out, and an index below 0
+    ends the script."""
     code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
     found = [index[1] for choice in re.finditer(r'\?[^;{}]*:[^;{}]*', code)
-             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*)\]', choice[0])]
+             for index in re.finditer(r'[$@.\'\w]\[([^\[\]]* - \d[^\[\]]*|inarray\([^\[\]]*\))\]', choice[0])]
     return found + [asked[1] for asked in re.finditer(r'([$@.\'\w]+) (?:<|>=) 0 \?([^;{}]*:[^;{}]*)', code)
                     if f'[{asked[1]}]' in asked[2]]
 
@@ -117,13 +118,15 @@ def guarded_rolls(text):
 
 
 def unguarded_indexes(text):
-    """The indexes in a condition that also asks whether they're below 0: || and && always look at both sides, and an
-    index below 0 ends the script."""
+    """The indexes in a condition that also asks whether they're below 0, or take 1 off what it asks is above 0: || and
+    && always look at both sides, and an index below 0 ends the script."""
     code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
     conditions = [', '.join(arguments(code, asked.end())) for asked in re.finditer(r'\b(?:if|while) \(', code)]
     return [asked[1] for condition in conditions
             for asked in re.finditer(r"([$@.'\w]+) (?:< 0|== -1|>= 0|> -1|!= -1) (?:\|\||&&)", condition)
-            if f'[{asked[1]}]' in condition]
+            if f'[{asked[1]}]' in condition] + [
+            index[1] for condition in conditions for index in re.finditer(r"\[([$@.'\w]+) - \d+\]", condition)
+            if re.search(rf"(?<![$@.'\w]){re.escape(index[1])} (?:> 0 )?&&|!{re.escape(index[1])} \|\|", condition)]
 
 
 def stale_bonuses(text):
@@ -231,6 +234,16 @@ def shared_arrays(texts):
     return sorted(name for name in set().union(*filled) if sum(name in names for names in written) > 1)
 
 
+def shared_bits(text):
+    """The bits of an area's Legacy variable that two quests are paid for: whoever has finished one never gets the
+    other's."""
+    users = {}
+    for i, (quest, variable, bit) in enumerate(re.findall(
+            r'callfunc "(?:F_AreaLegacy"|F_SideDone", (\d+)), ("#\w+"), ([^,]+),', text)):
+        users.setdefault((variable.strip('"'), bit), set()).add(quest or i)
+    return [f'{variable} {bit}' for (variable, bit), quests in users.items() if len(quests) > 1]
+
+
 def bare_items(text, names):
     """The items given to an item command by a name of theirs without quotes."""
     found = []
@@ -320,6 +333,7 @@ class ScriptTrapTests(unittest.TestCase):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])
         self.assertEqual(guarded_indexes('mes .@n < 7 ? .A$[.@n] : .B$[(.@n - 7) * 3];'), ['(.@n - 7) * 3'])
         self.assertEqual(guarded_indexes('.@a = .@n < 0 ? 0 : .A[.@n];\n.@b = .@n >= 0 ? .B[.@n] : 0;'), ['.@n', '.@n'])
+        self.assertEqual(guarded_indexes('mes .@n ? .A$[inarray(.B, .@n)] : "";'), ['inarray(.B, .@n)'])
         self.assertEqual(guarded_indexes('return .@n < 0 ? 0 : .A[max(.@n, 0)];'), [])
         self.assertEqual(guarded_indexes('if (.@n)\n\tmes .Name$[.@n - 1];\nmes .@n ? .A$[.@n + 1] : "";'), [])
 
@@ -338,6 +352,9 @@ class ScriptTrapTests(unittest.TestCase):
 
     def test_unguarded_indexes_should_find_only_what_can_go_below_0_when_given_conditions(self):
         self.assertEqual(unguarded_indexes('if (.@m < 0 || !$@T[.@m] || .@n)\n\tend;'), ['.@m'])
+        self.assertEqual(unguarded_indexes('if (.Up && .Gid[.Up - 1])\n\tend;\nif (!.@n || .A[.@n - 1])\n\tend;'),
+                         ['.Up', '.@n'])
+        self.assertEqual(unguarded_indexes('if (.@n > 1 && .A[.@n - 1])\n\tend;'), [])
         self.assertEqual(unguarded_indexes('if (.@m >= 0 && .@n)\n\t.A[.@m]++;\nif (.@m < 0)\n\tend;'), [])
 
     def test_scripts_should_not_guard_an_index_in_its_own_condition_when_loaded(self):
@@ -402,6 +419,17 @@ class ScriptTrapTests(unittest.TestCase):
             self.assertCountEqual(lost_steps(text, counter), kept, counter)
         # Let Them Scream and Quiet, Please count kills in the quest itself, which only starting it over takes back.
         self.assertNotIn('erasequest', (ROOT / 'npc/custom/spore_hollow.txt').read_text(encoding='utf-8'))
+
+    def test_shared_bits_should_find_only_those_of_two_quests_when_given_calls(self):
+        area, side = 'callfunc "F_AreaLegacy", "#A", {}, 300, "x";', 'callfunc "F_SideDone", {}, "#A", {}, 100, "x";'
+        self.assertEqual(shared_bits(area.format(4) + side.format(7, 4)), ['#A 4'])
+        self.assertEqual(shared_bits(area.format(1) * 2 + side.format(7, 2) + side.format(8, 2)), ['#A 1', '#A 2'])
+        self.assertEqual(shared_bits(side.format(7, 4) * 2 + area.format(8)), [])    # one quest with two endings
+
+    def test_quests_should_have_a_legacy_bit_of_their_own_when_every_script_is_loaded(self):
+        text = '\n'.join(path.read_text(encoding='utf-8') for path in SCRIPTS)
+        self.assertGreater(len(re.findall('"F_AreaLegacy"|"F_SideDone"', text)), 150)
+        self.assertEqual(shared_bits(text), [])
 
     def test_pumpkin_wraiths_should_attack_on_sight_only_when_an_event_calls_them(self):
         monsters = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')

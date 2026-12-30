@@ -62,8 +62,9 @@ item on the board.
   a hat and a dish. Then Underfoot, the band's zeny map: threads that tie monsters together, thieves and coins that run
   away, a boss who's all knots, the story's third part, two quests, a hat and a dish. Then the Bottom Drawer: families
   whose last member inherits everything, a will that has it left to a player instead, a boss who reads out who gets what,
-  the story's fourth part, a quest, a hat and a dish. Then the Inkwell with its MVP, uniques for the fourth classes, two
-  instances, Waystone Tiers 36 to 40 and a Memory Rift.
+  the story's fourth part, a quest, a hat and a dish. Then the Inkwell: a parliament whose motions hold for everybody
+  in the room, seven sisters to beat in an order of the player's choice, the end of the story and a page with a line from
+  every account. Then uniques for the fourth classes, two instances, Waystone Tiers 36 to 40 and a Memory Rift.
 - Under the Standstill (#308): the World Root's fourth ground, where the second somebody stands in sticks and stops the
   monsters around them, and blue candles for its hundredth floor. And a fourth map for the Unmade's Memory Rift, Amicitia
   General Lab, for levels 227 to 230.

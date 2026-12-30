@@ -49,6 +49,9 @@ BONUS = {
     # The percent more damage to the race that was killed last, and half as much less from it, for 20 seconds: a crowd of
     # one kind keeps it going, a mixed one doesn't.
     'bLearns': 1.2,
+    # The percent more damage to whatever still has all of its HP: only the first of the hits that a kill takes, and more of
+    # it the sooner things fall.
+    'bFirstBlow': .35,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

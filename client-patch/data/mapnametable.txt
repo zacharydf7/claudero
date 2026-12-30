@@ -1856,4 +1856,5 @@ a4_rift2_13.rsw#Memory Rift: Prontera Dungeon#
 a4_rift2_14.rsw#Memory Rift: Nightmare Glastheim F2#
 a4_rift2_15.rsw#Memory Rift: Underground Bunker#
 a4_rift2_16.rsw#Memory Rift: Twisted Clock Tower F2#
+a6_ink.rsw#The Inkwell#
 // --- End of custom maps ---

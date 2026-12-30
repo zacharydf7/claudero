@@ -239,6 +239,9 @@
     <ClInclude Include="mob.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="motions.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="navi.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -407,6 +410,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="mob.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="motions.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="navi.cpp">

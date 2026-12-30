@@ -1750,6 +1750,12 @@
 63530#Loyal#
 63531#Hand-Me-Down#
 63532#Final#
+63533#Affirmative#
+63534#Contrary#
+63535#Three-Line#
+63536#Undecided#
+63537#Orderly#
+63538#Unanimous#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3500,6 +3506,12 @@
 73530#Loyal#
 73531#Hand-Me-Down#
 73532#Final#
+73533#Affirmative#
+73534#Contrary#
+73535#Three-Line#
+73536#Undecided#
+73537#Orderly#
+73538#Unanimous#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4595,6 +4607,11 @@
 83529#Distant#
 83530#Loyal#
 83531#Hand-Me-Down#
+83533#Affirmative#
+83534#Contrary#
+83535#Three-Line#
+83536#Undecided#
+83537#Orderly#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#
