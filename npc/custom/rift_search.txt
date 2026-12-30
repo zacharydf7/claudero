@@ -1,0 +1,409 @@
+//===== The rifts' search ====================================
+//= @rift (#299) finds a map in any Memory Rift (rifts.txt) by its name, a monster, a card, a kind such as "fire demon",
+//= "mvp" or levels such as "90-110", and takes the player there from any camp or town. The camps' rift menus and the
+//= site's Rifts page find the same maps: all of them read what deploy/rifts.py wrote down for each ($@RiftFind$), by the
+//= same rules (F_RiftFind here, riftSearch in portal/src/rifts.ts).
+//= - Something in Mind (98014) teaches it, and opens it for the account: bit 128 of #Features. RiftMind$ is the map a
+//=   character in the quest last got to by a search, RiftMind is how much they've beaten on such maps, and @riftmind says
+//=   that a guide has explained it since they logged in.
+//= - Favorites are in the table rift_favorite, which the site changes as well.
+//============================================================
+
+-	script	RiftSearch	-1,{
+OnInit:
+	$@RiftPage = 8;		// maps on a page
+	$@RiftFavorites = 10;	// the most an account can have
+	$@RiftMindKills = 10;
+	query_sql "CREATE TABLE IF NOT EXISTS `rift_favorite` (`account_id` INT UNSIGNED NOT NULL, `map` VARCHAR(16) NOT " +
+		"NULL, `added` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`account_id`, `map`))";
+	bindatcmd "rift", strnpcinfo(3) + "::OnCommand";
+	end;
+
+OnCommand:
+	if (!callfunc("F_RiftKnown")) {
+		dispbottom "Once you've finished The Road Out, whoever opens the Memory Rift in any camp can teach you that.",
+			0xFFAA66;
+		end;
+	}
+	if (.@atcmd_numparameters)
+		callfunc "F_RiftResults", implode(.@atcmd_parameters$, " ");
+	else
+		callfunc "F_RiftAsk";
+	end;
+}
+
+// F_RiftKnown: whether the attached player can search the rifts: their account has learned it, or this character is
+// just being taught.
+function	script	F_RiftKnown	{
+	return #Features & 128 || checkquest(98014) == 1;
+}
+
+//===== What a search finds ==================================
+// F_RiftWords <text>, <words$>, <levels>: fills <words$> with the words to look for in lower case, without anything
+// that isn't a letter or a digit and without a plural's s, and <levels> with the lowest and highest level when the text
+// has some, such as "90-110" or "90-". Returns the number of words.
+function	script	F_RiftWords	{
+	explode(.@typed$, strtolower(getarg(0)), " ");
+	for (.@i = 0; .@i < getarraysize(.@typed$); .@i++) {
+		.@w$ = .@typed$[.@i];
+		.@long = getstrlen(.@w$);
+		.@dash = strpos(.@w$, "-");
+		if (.@dash > 0 && atoi(.@w$) > 0) {
+			.@to = .@dash < .@long - 1 ? atoi(substr(.@w$, .@dash + 1, .@long - 1)) : 999;
+			if (.@to > 0) {
+				setarray getarg(2), atoi(.@w$), .@to;
+				continue;
+			}
+		}
+		.@word$ = "";
+		for (.@j = 0; .@j < .@long; .@j++) {
+			if (strpos("abcdefghijklmnopqrstuvwxyz0123456789", charat(.@w$, .@j)) >= 0)
+				.@word$ += charat(.@w$, .@j);
+		}
+		.@long = getstrlen(.@word$);
+		if (.@long > 3 && charat(.@word$, .@long - 1) == "s")
+			.@word$ = substr(.@word$, 0, .@long - 2);
+		if (.@word$ != "")
+			set getelementofarray(getarg(1), .@n++), .@word$;
+	}
+	return .@n;
+}
+
+// F_RiftFind <text>, <maps>, <keys>: fills <maps> with the maps that the text finds, as indexes into $@RiftMaps$, and
+// returns how many. The highest of <keys> is the one to show first: where the attached player can go this week comes
+// before anywhere else, then what has more of it, then what's nearer to their level. All of the words have to start a
+// word in the same entry of $@RiftFind$, which is a monster's or the map's name. No text at all finds where they can go.
+function	script	F_RiftFind	{
+	freeloop(1);
+	.@words = callfunc("F_RiftWords", getarg(0), .@word$, .@level);
+	.@reached = callfunc("F_RiftsReached");
+	for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++) {
+		if (!(.@reached & 1 << .@act))
+			continue;
+		.@k = callfunc("F_RiftOpen", .@act, .@r);
+		while (.@k)
+			.@open[.@r[--.@k]] = true;
+	}
+	.@maps = getarraysize($@RiftMaps$);
+	for (.@m = 0; .@m < .@maps; .@m++) {
+		if (.@level[1] && ($@RiftLevel[.@m] < .@level[0] || $@RiftLevel[.@m] > .@level[1]))
+			continue;
+		if (!.@words && !.@level[1] && !.@open[.@m])
+			continue;
+		.@share = 0;
+		if (.@words) {
+			// Most maps don't have all of the words anywhere, which is quick to see.
+			for (.@w = 0; .@w < .@words && strpos($@RiftFind$[.@m], " " + .@word$[.@w]) >= 0; .@w++) ;
+			if (.@w < .@words)
+				continue;
+			.@hit = false;
+			deletearray .@entry$;
+			explode(.@entry$, $@RiftFind$[.@m], "|");
+			for (.@e = 0; .@e < getarraysize(.@entry$); .@e++) {
+				for (.@w = 0; .@w < .@words && strpos(.@entry$[.@e], " " + .@word$[.@w]) >= 0; .@w++) ;
+				if (.@w < .@words)
+					continue;
+				.@hit = true;
+				.@share += atoi(substr(.@entry$[.@e], strpos(.@entry$[.@e], ":") + 1, getstrlen(.@entry$[.@e]) - 1));
+			}
+			if (!.@hit)
+				continue;
+		}
+		set getelementofarray(getarg(1), .@n), .@m;
+		.@off = $@RiftLevel[.@m] - BaseLevel;
+		if (.@off < 0)
+			.@off = -.@off;
+		set getelementofarray(getarg(2), .@n), .@open[.@m] * 1000000 + .@share * 1000 + 999 - .@off;
+		.@n++;
+	}
+	return .@n;
+}
+
+// F_RiftWhy <map>: why the attached player can't step onto a rift map right now, or nothing if they can.
+function	script	F_RiftWhy	{
+	.@act = callfunc("F_RiftPool", getarg(0));
+	if (!callfunc("F_RiftReached", .@act))
+		return $@RiftPool$[.@act] + "'s Memory Rift has this map, but that rift isn't open to you yet.";
+	.@when = callfunc("F_RiftWhen", getarg(0));
+	if (.@when)
+		return "This map opens on Monday, " + callfunc("F_RiftDay", .@when) + ".";
+	if (!getmapflag(strcharinfo(3), MF_TOWN))
+		return "The rifts only open to you in a camp or a town.";
+	if (Hp < 1)
+		return "You can't go anywhere while you're down.";
+	return "";
+}
+
+// F_RiftGo <map>: takes the attached player onto a rift map, once F_RiftWhy has nothing to say about it.
+function	script	F_RiftGo	{
+	.@m = getarg(0);
+	setd "#RiftSeen_" + $@RiftMaps$[.@m], 1;	// for the bestiary's Memory Rifts list
+	if (checkquest(98014) == 1)
+		RiftMind$ = $@RiftMaps$[.@m];
+	warp $@RiftMaps$[.@m], $@RiftX[.@m], $@RiftY[.@m];
+	return;
+}
+
+//===== What a player sees ===================================
+// F_RiftAsk: asks the attached player what they're looking for, with their favorites to pick from.
+function	script	F_RiftAsk	{
+	.@n = query_sql("SELECT `map` FROM `rift_favorite` WHERE `account_id` = " + getcharid(3) + " ORDER BY `added`, " +
+		"`map`",
+		.@map$);
+	mes "[Memory Rifts]";
+	mes "Think of a ^0000FFmonster^000000, a ^0000FFplace^000000, a ^0000FFkind^000000 such as \"fire demon\", or " +
+		"^0000FFlevels^000000 such as \"90-110\".";
+	mes "^777777(You can also add it to the command, as in @rift orc." + (.@n ? " Your favorites are below." : "") +
+		")^000000";
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@m = inarray($@RiftMaps$, .@map$[.@i]);
+		if (.@m < 0)
+			continue;
+		.@to[.@k++] = .@m;
+		.@menu$ += callfunc("F_RiftLine", .@m) + ":";
+	}
+	.@pick = select("Search:Where can I go this week?:" + .@menu$ + "Leave");
+	if (.@pick == 1) {
+		input .@typed$;
+		clear;
+		callfunc "F_RiftResults", .@typed$;
+	}
+	if (.@pick == 2) {
+		clear;
+		callfunc "F_RiftResults", "";
+	}
+	if (.@pick < .@k + 3) {
+		clear;
+		callfunc "F_RiftMap", .@to[.@pick - 3], "";
+		clear;
+		callfunc "F_RiftAsk";
+	}
+	close;
+}
+
+// F_RiftResults <text>: lists what the text finds, a page at a time, and ends the conversation.
+function	script	F_RiftResults	{
+	.@n = callfunc("F_RiftFind", getarg(0), .@map, .@key);
+	.@words = callfunc("F_RiftWords", getarg(0), .@word$, .@level);
+	if (.@words || .@level[1])
+		.@for$ = getarg(0);
+	if (!.@n) {
+		mes "[Memory Rifts]";
+		mes "Nothing in any rift for ^0000FF" + .@for$ + "^000000.";
+		mes "^777777(Try part of the name, or fewer words.)^000000";
+		if (select("Search again:Leave") == 1) {
+			clear;
+			callfunc "F_RiftAsk";
+		}
+		close;
+	}
+	// In order, best first
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@best = inarray(.@key, max(.@key));
+		.@to[.@i] = .@map[.@best];
+		.@key[.@best] = -1;
+	}
+	while (true) {
+		.@shown = min($@RiftPage, .@n - .@page * $@RiftPage);
+		.@menu$ = "";
+		for (.@i = 0; .@i < .@shown; .@i++)
+			.@menu$ += callfunc("F_RiftLine", .@to[.@page * $@RiftPage + .@i]) + ":";
+		.@more = (.@page + 1) * $@RiftPage < .@n;
+		mes "[Memory Rifts]";
+		mes (.@for$ == "" ? "Open to you this week" : "^0000FF" + .@for$ + "^000000") + ": " + .@n +
+			(.@n == 1 ? " map" : " maps") + (.@n > $@RiftPage ? ", showing " + (.@page * $@RiftPage + 1) + " to " +
+			(.@page * $@RiftPage + .@shown) : "") + ".";
+		mes "^777777(The number after the name is the level. A map with a date opens that Monday, and a locked one " +
+			"is in a rift that isn't open to you yet.)^000000";
+		.@pick = select(.@menu$ + (.@more ? "More" : "") + ":" + (.@page ? "Back" : "") + ":Search again:Leave") - 1;
+		clear;
+		if (.@pick < .@shown)
+			callfunc "F_RiftMap", .@to[.@page * $@RiftPage + .@pick], getarg(0);
+		else if (.@pick == .@shown)
+			.@page++;
+		else if (.@pick == .@shown + 1)
+			.@page--;
+		else if (.@pick == .@shown + 2)
+			callfunc "F_RiftAsk";
+		else
+			close;
+	}
+}
+
+// F_RiftLine <map>: a rift map in a menu, which cuts lines at 46 letters: its name, its level, and that the attached
+// player can't get to its rift, the day it opens, or whether it has an MVP.
+function	script	F_RiftLine	{
+	.@line$ = $@RiftNames$[getarg(0)] + " (" + $@RiftLevel[getarg(0)] + ")";
+	if (!callfunc("F_RiftReached", callfunc("F_RiftPool", getarg(0))))
+		return .@line$ + ", locked";
+	.@when = callfunc("F_RiftWhen", getarg(0));
+	if (.@when)
+		return .@line$ + ", " + callfunc("F_RiftDay", .@when);
+	return .@line$ + ($@RiftBoss[getarg(0)] ? ", MVP" : "");
+}
+
+// F_RiftMap <map>, <text>: one rift map: what lives there, with what the text looks for first, a way in, and the
+// player's mark on it. It returns when they go back.
+function	script	F_RiftMap	{
+	.@m = getarg(0);
+	.@words = callfunc("F_RiftWords", getarg(1), .@word$, .@level);
+	explode(.@entry$, $@RiftFind$[.@m], "|");
+	for (.@e = 1; .@e < getarraysize(.@entry$); .@e++) {	// the first is the map's own
+		.@mob = atoi(.@entry$[.@e]);
+		for (.@w = 0; .@w < .@words && strpos(.@entry$[.@e], " " + .@word$[.@w]) >= 0; .@w++) ;
+		.@is = .@words && .@w == .@words;
+		.@name$ = (.@is ? "^0000FF" : "") + getmonsterinfo(.@mob, MOB_NAME) + (.@is ? "^000000" : "");
+		if (.@is)
+			.@wanted$[.@a++] = .@name$;
+		else
+			.@other$[.@b++] = .@name$;
+	}
+	copyarray .@wanted$[.@a], .@other$[0], .@b;
+	if (.@a + .@b > 8)
+		deletearray .@wanted$[8];
+	while (true) {
+		.@why$ = callfunc("F_RiftWhy", .@m);
+		.@mine = query_sql("SELECT 1 FROM `rift_favorite` WHERE `account_id` = " + getcharid(3) + " AND `map` = '" +
+			$@RiftMaps$[.@m] + "'", .@one);
+		mes "[" + $@RiftNames$[.@m] + "]";
+		mes "Level " + $@RiftLevel[.@m] + ", power " + callfunc("F_MapPower", $@RiftMaps$[.@m], $@RiftLevel[.@m],
+			$@RiftLevel[.@m]) + ". Yours is " + callfunc("F_Power", 0) + ".";
+		mes implode(.@wanted$, ", ") + (.@a + .@b > 8 ? " and more." : ".");
+		if (.@why$ != "")
+			mes "^777777" + .@why$ + "^000000";
+		.@pick = select((.@why$ == "" ? "Go there" : "") + ":" + (.@mine ? "Take it off your favorites" :
+			"Add it to your favorites") + ":Back");
+		clear;
+		if (.@pick == 3)
+			return;
+		if (.@pick == 2) {
+			if (.@mine)
+				query_sql "DELETE FROM `rift_favorite` WHERE `account_id` = " + getcharid(3) + " AND `map` = '" +
+					$@RiftMaps$[.@m] + "'";
+			else if (query_sql("SELECT 1 FROM `rift_favorite` WHERE `account_id` = " + getcharid(3), .@all) >=
+				$@RiftFavorites) {
+				mes "[" + $@RiftNames$[.@m] + "]";
+				mes "You have " + $@RiftFavorites + " favorites, the most you can keep. Take one off first.";
+				next;
+			} else
+				query_sql "INSERT IGNORE INTO `rift_favorite` (`account_id`, `map`) VALUES (" + getcharid(3) + ", '" +
+					$@RiftMaps$[.@m] + "')";
+			continue;
+		}
+		if (callfunc("F_RiftWhy", .@m) != "")
+			continue;
+		close2;
+		callfunc "F_RiftGo", .@m;
+		end;
+	}
+}
+
+// F_WebRiftGo "<map> <time>": the site's Go. It has to come within a minute, so that nobody is taken anywhere when they
+// log in the next day.
+function	script	F_WebRiftGo	{
+	explode(.@asked$, getarg(0), " ");
+	.@m = inarray($@RiftMaps$, .@asked$[0]);
+	if (.@m < 0 || !callfunc("F_RiftKnown"))
+		return "The rift doesn't know that map.";
+	if (gettimetick(2) > atoi(.@asked$[1]) + 60)
+		return "That took too long, so you're still where you were. Try again.";
+	.@why$ = callfunc("F_RiftWhy", .@m);
+	if (.@why$ != "")
+		return .@why$;
+	@web_ok = 1;
+	callfunc "F_RiftGo", .@m;
+	return "Off you go: " + $@RiftNames$[.@m] + ".";
+}
+
+//===== Something in Mind ====================================
+// F_RiftOffer {<asked>}: gives the attached character Something in Mind once the account has finished The Wooden Guard,
+// unless another feature's quest is under way (F_FeatureQuests), and takes it away once the account has finished it.
+// With <asked> 1, for a player who's talking to a guide, all it takes is The Road Out (90001).
+function	script	F_RiftOffer	{
+	.@has = checkquest(98014);
+	if (#Features & 128) {
+		if (.@has == 1)
+			erasequest 98014;
+		callfunc "F_RiftsReached";	// for the site
+		return;
+	}
+	if (.@has != -1 || checkquest(90001) != 2)
+		return;
+	if (getarg(0, 0)) {
+		setquest 98014;
+		return;
+	}
+	if (!(#Features & 64))
+		return;
+	for (.@q = 98001; .@q <= 98013; .@q++)
+		if (checkquest(.@q) == 1)
+			return;
+	setquest 98014;
+	dispbottom "Whoever opens your camp's Memory Rift has something to show you. Your quest log says what.", 0x99DD77;
+	return;
+}
+
+// F_RiftQuest "<guide>": Something in Mind, for the guide a player is talking to.
+function	script	F_RiftQuest	{
+	callfunc "F_RiftOffer", 1;
+	if (checkquest(98014) != 1)
+		return;
+	mes "[" + getarg(0) + "]";
+	if (RiftMind < $@RiftMindKills) {
+		if (@riftmind) {
+			mes "Say it: ^0000FF@rift^000000, and what you have in mind. Go there, and beat ^0000FF" + $@RiftMindKills +
+				"^000000 of whatever lives there." + (RiftMind ? " You've beaten " + RiftMind + " so far." : "");
+			next;
+			return;
+		}
+		@riftmind = true;
+		mes "Most people step into the Memory Rift and take what the week gives them. They never think to " +
+			"^0000FFask^000000.";
+		next;
+		mes "[" + getarg(0) + "]";
+		mes "It's made of what somebody remembers. So have something in mind, and say it: ^0000FF@rift^000000, and " +
+			"then a ^0000FFmonster^000000, a ^0000FFplace^000000, a kind such as ^0000FFfire demon^000000, or levels " +
+			"such as ^0000FF20-30^000000.";
+		mes "Pick a map that's open, tell it to take you there, and beat ^0000FF" + $@RiftMindKills + "^000000 of " +
+			"whatever lives there. Then come and tell me whether it listened.";
+		next;
+		return;
+	}
+	mes "So it listened. I thought it might.";
+	mes "It'll take you from any camp and any town now, whenever you ask. And mark the places you like as " +
+		"^0000FFfavorites^000000. Then they'll be the first thing it shows you.";
+	completequest 98014;
+	#Features |= 128;
+	RiftMind = 0;
+	RiftMind$ = "";
+	questinfo_refresh;
+	getexp 600, 400;
+	callfunc "F_LegacyAddXP", 100, "Something in Mind";
+	callfunc "F_FeatureQuests";
+	close;
+}
+
+// F_RiftMarks: the marks over a guide who opens the Memory Rift, for whoever has Something in Mind.
+function	script	F_RiftMarks	{
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(98014) == 1 && RiftMind < $@RiftMindKills";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(98014) == 1 && RiftMind >= $@RiftMindKills";
+	return;
+}
+
+// F_RiftKill (a kill hook, killhook.txt): Something in Mind counts what everybody in it beats on the map they searched
+// for.
+function	script	F_RiftKill	{
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(98014) != 1 || strcharinfo(3) != RiftMind$ || RiftMind >= $@RiftMindKills)
+			continue;
+		RiftMind++;
+		showscript "Something in Mind: " + RiftMind + " of " + $@RiftMindKills, getcharid(3), SELF;
+		if (RiftMind < $@RiftMindKills)
+			continue;
+		questinfo_refresh;
+		dispbottom "Something in Mind: that's " + $@RiftMindKills + ". Tell the guide who opens the Memory Rift, in " +
+			"any camp.", 0xFFE070;
+	}
+	return;
+}

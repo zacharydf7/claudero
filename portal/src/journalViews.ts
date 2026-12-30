@@ -127,17 +127,17 @@ const tick = () => countdowns.forEach(el => {
 tick();
 setInterval(tick, 1000);`;
 
-export const JOURNAL_TABS = ["bestiary", "stars", "album", "almanac", "root", "hall"] as const;
+export const JOURNAL_TABS = ["bestiary", "stars", "album", "rifts", "almanac", "root", "hall"] as const;
 export type JournalTab = (typeof JOURNAL_TABS)[number];
 /** The tabs that a feature's quest opens. */
-export type FeatureTab = Extract<JournalTab, "almanac" | "root" | "hall">;
+export type FeatureTab = Extract<JournalTab, "rifts" | "almanac" | "root" | "hall">;
 
 /** What the Journal page shows: its tab, and the act it's narrowed to (0 for monsters outside the acts, or the
  * Christmas set), if any. */
 export interface JournalView {
   tab: JournalTab;
-  /** The tabs of features the account has opened: the garden's Almanac (#242), the World Root's and the Proving
-   * Hall's. */
+  /** The tabs of features the account has opened: the rifts' search (#299), the garden's Almanac (#242), the World
+   * Root's and the Proving Hall's. */
   open: FeatureTab[];
   act: number | null;
   /** On the Bestiary tab: the act area (its map) the monsters are narrowed to, or for act 0 one of the elsewhereKeys,
@@ -1310,14 +1310,16 @@ function albumTab(album: AlbumView, database: Database, view: JournalView) {
 }
 
 /** The Journal around one tab's `body`: the account's hunting streaks as of its characters' last saves, and the tabs,
- * with those of the features in `open` (almanacTab in gardenViews.ts, rootTab in rootViews.ts, hallTab in hallViews.ts). */
+ * with those of the features in `open` (riftsTab in riftsViews.ts, almanacTab in gardenViews.ts, rootTab in rootViews.ts,
+ * hallTab in hallViews.ts). */
 export function journalFrame(journal: JournalData, database: Database, record: JournalRecord, streaks: Streak[],
   shown: { tab: JournalTab; open: FeatureTab[] }, nowSeconds: number, body: unknown) {
   const tab = (name: JournalTab, label: string) => html`<a href="/journal?tab=${name}"${shown.tab === name
     ? raw(' class="here" aria-current="page"') : ""}>${label}</a>`;
   return html`<style>${raw(JOURNAL_STYLE)}</style>
     <nav class="tabs" aria-label="Journal">${tab("bestiary", "Bestiary")}${tab("stars", "Map Stars")}${
-      tab("album", "Album")}${shown.open.includes("almanac") ? tab("almanac", "Almanac") : ""}${
+      tab("album", "Album")}${shown.open.includes("rifts") ? tab("rifts", "Rifts") : ""}${
+      shown.open.includes("almanac") ? tab("almanac", "Almanac") : ""}${
       shown.open.includes("root") ? tab("root", "World Root") : ""}${
       shown.open.includes("hall") ? tab("hall", "Proving Hall") : ""}</nav>
     ${body}

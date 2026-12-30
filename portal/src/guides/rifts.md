@@ -106,6 +106,22 @@ the bestiary and the MVP in Rudus, in the best gear you have.
 
 ## Finding a map
 
+Whoever opens the Memory Rift in your camp can teach you to search all of them at once, in a short quest called
+**Something in Mind**. After that:
+
+- Type `@rift` in the game, or choose **Search every rift** at the end of any Memory Rift's list of maps. You can also
+  add what you're looking for, as in `@rift orc`.
+- On the site, the Journal gets a [Rifts](/journal?tab=rifts) tab that finds the same maps and shows how much of each map
+  is what you're after.
+
+A search takes a monster, a card, a place, or a kind of monster: its race, element or size, `boss` or `mvp`. Every word
+has to fit the same monster, so `fire demon` finds only monsters that are both. Levels such as `90-110`, or `150-` for 150
+and up, keep only maps of those levels, alone or with other words.
+
+The maps you can get to this week come first. A map that opens later shows the Monday it does, and a locked one is in a
+rift that isn't open to you yet. **Go there** takes you to an open map from any camp or town, without a walk to its rift.
+You can also keep up to 10 favorites, shared between the game and the site. Both list them before you search.
+
 The bestiary's **Memory Rifts I've entered** lists the rift maps you've visited and their monsters. On the site's
 [Journal](/journal?act=0&area=rifts), pick a rift to see its maps, open ones first, with how many of each map's monsters
 you've discovered and mastered. Then pick a map to see only its monsters. On the site's

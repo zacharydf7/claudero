@@ -329,6 +329,7 @@ function	script	F_ActBossKill	{
 		attachrid getelementofarray(getarg(4), .@i);
 		if (!getd(.@open$)) {
 			setd .@open$, 1;
+			callfunc "F_RiftsReached";
 			dispbottom "The way to " + getd("$@A" + .@act + "Names$[0]") + " is open: the Caravan Master in "
 				+ getd("$@A" + (.@act - 1) + "Names$[0]") + " can take you there.";
 		}

@@ -18,6 +18,7 @@ import { loadCrafting, type CraftingData } from "../src/crafting.ts";
 import type { HuntData } from "../src/hunt.ts";
 import { loadGarden } from "../src/garden.ts";
 import { loadHall } from "../src/hall.ts";
+import { loadRifts } from "../src/rifts.ts";
 import { loadRoot } from "../src/root.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { FRONT_MONSTERS } from "../src/journalViews.ts";
@@ -251,6 +252,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     garden: loadGarden(),
     root: loadRoot(),
     hall: loadHall(),
+    rifts: loadRifts(),
     acts: ACTS,
     events: EVENTS,
     obtainable: OBTAINABLE,
@@ -3131,6 +3133,78 @@ test("worldRoot_ShouldShowDepthsAndLetters_WhenItsQuestIsDone", async () => {
   assert.match(body, /floor 17<\/strong>[^]*start from floors 1, 6 and 11\./);
   assert.match(body, /<th>Alone<\/th><th>3 players<\/th>[^]*<td>17<\/td><td>6<\/td>/);
   assert.match(body, /Floor 5<\/span><br>“Please stop knocking\.”[^]*Floor 10<\/span><br><span class="muted">You haven't read/);
+});
+
+test("rifts_ShouldShowTheBestiary_WhenItsQuestIsNotDone", async () => {
+  const { get, post, signIn } = setup();
+  const cookie = await signIn();
+  assert.doesNotMatch(await (await get("/journal?tab=rifts", cookie)).text(), /What do you have in mind/);
+  assert.equal((await post("/journal/rifts/favorite", { map: "a1_rift068", on: "1" }, cookie)).status, 404);
+});
+
+const RIFTS_KNOWN = new Map([["#Features", [128]]]);
+
+test("rifts_ShouldListMatchesWithTheirShares_WhenGivenASearch", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  const body = await (await get("/journal?tab=rifts&q=payon+f9", cookie)).text();
+  assert.match(body, /class="here" aria-current="page">Rifts<\/a>/);
+  assert.match(body, /Maps for “payon f9”[^]*1 map[^]*href="\/database\/maps\/a1_rift068">Payon Forest F9<\/a><\/td><td>32</);
+  assert.doesNotMatch(body, />Go there<\/button>/);
+  const none = await (await get("/journal?tab=rifts&q=zzz", cookie)).text();
+  assert.match(none, /Nothing in any rift fits/);
+});
+
+test("rifts_ShouldLockAMap_WhenTheCharacterHasNotReachedItsRift", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: true }];
+  const ship = async () => (await get("/journal?tab=rifts&q=sunken+ship+b2", cookie)).text();
+  const locked = await ship();
+  assert.match(locked, />Sunken Ship B2<\/a>[^]*<span class="pill muted">Locked<\/span>/);
+  assert.doesNotMatch(locked, />Go there<\/button>/);
+  store.characterArrayVars.set(CHARACTER.charId, new Map([["RiftReach", [1 << 1 | 1 << 2]]]));
+  assert.doesNotMatch(await ship(), />Locked</);
+});
+
+test("rifts_ShouldKeepAFavoriteOnTop_WhenItsMarkedUpToTheLimit", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  const mark = (map: string, on: string) =>
+    post("/journal/rifts/favorite", { map, q: "payon", ...on ? { on } : {} }, cookie);
+  assert.equal((await mark("a1_rift068", "1")).headers.get("location"), "/journal?tab=rifts&q=payon");
+  assert.match(await (await get("/journal?tab=rifts", cookie)).text(),
+    /Your favorites[^]*Take Payon Forest F9 off your favorites/);
+  await mark("a1_rift068", "");
+  assert.deepEqual(await store.riftFavorites(2000000), []);
+  for (let i = 100; i < 110; i++) await mark(`a1_rift${i}`, "1");
+  const full = await mark("a1_rift068", "1");
+  assert.equal(full.status, 400);
+  assert.match(await full.text(), /You have 10 favorites/);
+  assert.equal((await store.riftFavorites(2000000)).length, 10);
+});
+
+test("rifts_ShouldAskTheGameToSendTheCharacterThere_WhenOneIsInTheGame", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  assert.match(await (await post("/journal/rifts/go", { map: "a1_rift068" }, cookie)).text(),
+    /None of your characters is in the game/);
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: true }];
+  assert.match(await (await get("/journal?tab=rifts&q=payon", cookie)).text(), />Go there<\/button>/);
+  await post("/journal/rifts/go", { map: "a1_rift069" }, cookie);
+  await post("/journal/rifts/go", { map: "a1_rift068" }, cookie);
+  const waiting = store.requests.filter((r) => r.kind === "RiftGo");
+  assert.equal(waiting.length, 1);    // the second takes the first one's place
+  waiting[0].createdAt = new Date();
+  assert.match(waiting[0].arg, /^a1_rift068 \d+$/);
+  assert.match(await (await get("/journal?tab=rifts", cookie)).text(), /Opening the rift…/);
+  Object.assign(waiting[0], { state: "refused", message: "This map opens on Monday, Feb 8.", doneAt: new Date() });
+  assert.match(await (await get("/journal?tab=rifts", cookie)).text(), /class="error">This map opens on Monday, Feb 8\./);
 });
 
 test("provingHall_ShouldShowTheBestiary_WhenItsQuestIsNotDone", async () => {

@@ -414,6 +414,18 @@ export class MariaDbStore implements Store {
       : "DELETE FROM portal_bestiary_pin WHERE account_id = ? AND mob_id = ?", [accountId, monster]);
   }
 
+  // npc/custom/rift_search.txt creates rift_favorite and changes it as well.
+  async riftFavorites(accountId: number): Promise<string[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT map FROM rift_favorite WHERE account_id = ? ORDER BY added, map", [accountId]);
+    return rows.map((row) => String(row.map));
+  }
+
+  async setRiftFavorite(accountId: number, map: string, marked: boolean): Promise<void> {
+    await this.pool.query(marked ? "INSERT IGNORE INTO rift_favorite (account_id, map) VALUES (?, ?)"
+      : "DELETE FROM rift_favorite WHERE account_id = ? AND map = ?", [accountId, map]);
+  }
+
   async accountStreaks(accountId: number): Promise<Streak[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT c.name, c.online, m.value AS map, k.value AS kills, l.value AS last, o.value AS off FROM `char` c "

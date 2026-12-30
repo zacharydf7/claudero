@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { actName } from "./acts.ts";
 import type { Database } from "./database.ts";
+import { hasFeature } from "./garden.ts";
 
 const WEEK = 604800;
 // The rotation's weeks start on Monday at 00:00 UTC: 1 January 1970 was a Thursday (npc/custom/rifts.txt).
@@ -43,3 +45,72 @@ export function riftState(db: Database, map: string, now = Date.now()): RiftStat
 /** A date as "Dec 21", in UTC like the rotation. */
 export const riftDate = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric",
   timeZone: "UTC" });
+
+/**
+ * A rift map as the search knows it: its name, its rift's number in the game, its level, and what finds it: for each
+ * monster its share of the map in percent and the words for it, and first, with 0 for the monster, the map's own names.
+ */
+export type RiftMap = {
+  name: string; rift: number; level: number; finds: [monster: number, share: number, words: string][];
+};
+/** Every rift map (deploy/rifts.py), and the most favorites an account can have. */
+export type RiftData = { favorites: number; maps: Record<string, RiftMap> };
+export const loadRifts = (): RiftData => JSON.parse(readFileSync(new URL("./rifts.json", import.meta.url), "utf8"));
+
+/** Something in Mind opens the search, in the game and here (npc/custom/rift_search.txt). */
+const RIFT_FEATURE = 128;
+export const riftsOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, RIFT_FEATURE);
+
+/** The character's variable with a bit for each rift they can get to, which the game keeps for us (F_RiftsReached). */
+export const REACH_KEY = "RiftReach";
+/** What a character has reached who hasn't been in the game since: Act 1's rift. */
+const FIRST_RIFT = 1 << 1;
+export const riftReach = (arrays: Map<string, number[]>) => arrays.get(REACH_KEY)?.[0] ?? FIRST_RIFT;
+
+/** The words of a search without a plural's s or anything that isn't a letter or a digit, and its levels ("90-110"). */
+function riftWords(text: string) {
+  const words: string[] = [];
+  let levels = [0, Infinity];
+  for (const typed of text.toLowerCase().split(/\s+/)) {
+    const range = /^([1-9]\d*)-([1-9]\d*)?$/.exec(typed.replace(/[^\w-]/g, ""));
+    if (range) levels = [Number(range[1]), Number(range[2] ?? Infinity)];
+    const word = range ? "" : typed.replace(/[^a-z0-9]/g, "").replace(/(?<=...)s$/, "");
+    if (word) words.push(word);
+  }
+  return { words, levels };
+}
+
+/**
+ * A map a search found: the monsters it was found by, the most numerous first, whether the character can't get to its
+ * rift yet, and whether they can get to the map this week.
+ */
+export interface FoundRift {
+  map: string; monsters: [monster: number, share: number][]; share: number; locked: boolean; open: boolean;
+}
+
+/** Whether a character with that reach (riftReach) can't get to a map's rift, and whether they can go there now. */
+export function riftAccess({ maps }: RiftData, db: Database, map: string, reach: number, now = Date.now()) {
+  const locked = !(reach & 1 << maps[map].rift);
+  return { locked, open: !locked && riftState(db, map, now)?.open !== "later" };
+}
+
+/**
+ * The rift maps a search finds, as @rift finds them in the game (F_RiftFind in npc/custom/rift_search.txt): those the
+ * character can get to this week first, then those with more of it, then those nearer to their level. Without a word
+ * or a level, it's where they can go.
+ */
+export function riftSearch(data: RiftData, db: Database, text: string,
+  { level, reach }: { level: number; reach: number }, now = Date.now()): FoundRift[] {
+  const { maps } = data;
+  const { words, levels: [from, to] } = riftWords(text);
+  const all = !words.length && !from;
+  return Object.entries(maps).flatMap(([map, rift]) => {
+    const { locked, open } = riftAccess(data, db, map, reach, now);
+    const by = words.length ? rift.finds.filter(([, , found]) => words.every((word) => ` ${found}`.includes(` ${word}`)))
+      : [];
+    if (rift.level < from || rift.level > to || (words.length && !by.length) || (all && !open)) return [];
+    return [{ map, locked, open, share: by.reduce((sum, [, share]) => sum + share, 0),
+      monsters: by.flatMap(([monster, share]): [number, number][] => monster ? [[monster, share]] : []) }];
+  }).sort((a, b) => Number(b.open) - Number(a.open) || b.share - a.share
+    || Math.abs(maps[a.map].level - level) - Math.abs(maps[b.map].level - level));
+}

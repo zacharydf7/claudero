@@ -46,7 +46,7 @@ function	script	F_DrillOffer	{
 	}
 	if (.@has != -1 || checkquest(90001) != 2)
 		return;
-	for (.@q = 98001; .@q <= 98012; .@q++)
+	for (.@q = 98001; .@q <= 98014; .@q++)
 		if (checkquest(.@q) == 1)
 			return;
 	setquest 98013;

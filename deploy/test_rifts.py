@@ -1,4 +1,5 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
+import json
 import re
 import unittest
 from collections import Counter
@@ -58,6 +59,37 @@ class QuickenTests(unittest.TestCase):
         for band, (_, name) in maps.BAND_RIFTS.items():
             prefix = maps.rift_name(band, 0)[:-2]
             self.assertIn(f'"{prefix}"))\n\t\treturn "Memory Rift ({name.removeprefix("The ")})";', bestiary)
+
+
+class SearchTests(unittest.TestCase):
+    script = rifts.OUT.read_text(encoding='utf-8')
+    site = json.loads(rifts.FINDS.read_text(encoding='utf-8'))
+
+    def test_finds_should_name_each_monsters_share_kind_and_card_when_given_a_maps_counts(self):
+        mobs = {1: {'Name': "Baphomet Jr.", 'Race': 'Demon', 'Element': 'Dark', 'Size': 'Small',
+                    'Drops': [{'Item': 'Apple'}, {'Item': 'Baphomet__Card'}]},
+                2: {'Name': 'Maya', 'Race': 'Insect', 'Element': 'Earth', 'Size': 'Large', 'Class': 'Boss', 'MvpExp': 9}}
+        self.assertEqual(rifts.finds(['Ant Hell F2', 'anthell02'], {2: 1, 1: 3}, mobs, {'Baphomet__Card': 'Bapho Jr. Card'}),
+                         [(0, 101, 'ant hell f2 anthell02'), (1, 75, 'baphomet jr demon dark shadow small bapho card'),
+                          (2, 25, 'maya insect earth large boss mvp')])
+
+    def test_script_and_site_should_find_the_same_maps_in_the_same_order_when_given_the_written_files(self):
+        maps_of = re.findall(r'\$@RiftMaps\$\[(\d+)\] = "(\w+)"', self.script)
+        self.assertEqual([name for _, name in maps_of], list(self.site['maps']))
+        found = re.findall(r'\$@RiftFind\$\[\d+\] = "(.*)";', self.script)
+        self.assertEqual(found, ['|'.join(f'{mob}:{share} {words}' for mob, share, words in entry['finds'])
+                                 for entry in self.site['maps'].values()])
+
+    def test_feature_quests_should_come_one_at_a_time_when_something_in_mind_is_under_way(self):
+        script = (rifts.ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
+        offers = script.split('F_FeatureQuests\t{')[1].split('\n}')[0]
+        self.assertRegex(offers, r'checkquest\(98014\) == 1\)\n\t\treturn;\n\tsetquest 98001;')
+        self.assertIn('for (.@q = 98001; .@q <= 98014; .@q++)',
+                      (rifts.ROOT / 'npc/custom/training_grounds.txt').read_text(encoding='utf-8'))
+
+    def test_menu_lines_should_fit_when_given_the_longest_name_and_date(self):
+        for name, entry in self.site['maps'].items():
+            self.assertLessEqual(len(f'{entry["name"]} ({entry["level"]}), Jan 25'), 46, name)
 
 
 if __name__ == '__main__':

@@ -80,6 +80,7 @@ export class MemoryStore implements Store {
   /** Accounts' bestiary progress, newest first, and pinned monsters, by account id. */
   bestiaryEvents = new Map<number, BestiaryEvent[]>();
   pins = new Map<number, number[]>();
+  favorites = new Map<number, string[]>();
   private clock = Date.UTC(2026, 11, 1);
 
   addAccount(userid: string, password: string, extra: Partial<Account> = {}): Account {
@@ -211,6 +212,15 @@ export class MemoryStore implements Store {
     if (pinned !== pins.includes(monster)) {
       this.pins.set(accountId, pinned ? [...pins, monster] : pins.filter((id) => id !== monster));
     }
+  }
+
+  async riftFavorites(accountId: number) {
+    return this.favorites.get(accountId) ?? [];
+  }
+
+  async setRiftFavorite(accountId: number, map: string, marked: boolean) {
+    const others = (await this.riftFavorites(accountId)).filter((name) => name !== map);
+    this.favorites.set(accountId, marked ? [...others, map] : others);
   }
 
   async addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string) {

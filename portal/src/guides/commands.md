@@ -32,6 +32,9 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.
 - `@bestiary`: the monsters your account has killed, and what each one's bestiary tier shows and gives.
 - `@adventure`: the Ventures you can run now and where to find them. See the [Ventures guide](/guide/ventures).
+- `@rift`: searches every Memory Rift for a map and, from a camp or a town, takes you there. Type it alone or with what
+  you're looking for, as in `@rift orc`. Finish **Something in Mind** first. See the [Memory Rifts
+  guide](/guide/rifts#finding-a-map).
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.

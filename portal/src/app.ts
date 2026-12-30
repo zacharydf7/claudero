@@ -77,6 +77,8 @@ import { HALL_KEYS, type HallData, hallBests, hallOpen, hallRecord } from "./hal
 import { hallTab } from "./hallViews.ts";
 import { ROOT_KEYS, type RootData, rootDepths, rootOpen, rootRecord } from "./root.ts";
 import { rootTab } from "./rootViews.ts";
+import { REACH_KEY, type RiftData, riftReach, riftSearch, riftsOpen } from "./rifts.ts";
+import { riftsHref, riftsTab } from "./riftsViews.ts";
 import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
   parseLootSettings } from "./lootFilter.ts";
 import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepGroups,
@@ -119,6 +121,7 @@ export interface AppOptions {
   root: RootData;
   /** The Proving Hall's trials, from hall.json. */
   hall: HallData;
+  rifts: RiftData;
   /** Each act's quests, from acts.json. */
   acts: ActsData;
   /** The calendar events' quests, slow spawns and album sets, from events.json. */
@@ -190,11 +193,14 @@ const ALBUM_KINDS: WebRequest["kind"][] = ["AlbumRegister", "AlbumRank", "AlbumT
 const GARDEN_KINDS: WebRequest["kind"][] = ["Garden"];
 /** The game saves a character just after it marks a request done, so the page reloads this long after. */
 const SAVING_SECONDS = 5;
+/** How long the Rifts tab shows what came of a "Go there". The game refuses one that's a minute old (F_WebRiftGo). */
+const RIFT_GO_SECONDS = 60;
 
 export function createApp(options: AppOptions): Hono<Env> {
   const {
-    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, hall, acts,
-    events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds, serverName, secret,
+    store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, hall,
+    rifts, acts, events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds,
+    serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const originals = new Map(crafting.originals);
@@ -664,10 +670,10 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   const TAB_KEYS = [...GARDEN_KEYS, ...ROOT_KEYS, ...HALL_KEYS];
   const isFeature = (tab: JournalTab): tab is FeatureTab =>
-    tab === "almanac" || tab === "root" || tab === "hall";
+    tab === "rifts" || tab === "almanac" || tab === "root" || tab === "hall";
   const openTabs = (numbers: Map<string, number[]>): FeatureTab[] =>
-    [...gardenOpen(numbers) ? ["almanac" as const] : [], ...rootOpen(numbers) ? ["root" as const] : [],
-      ...hallOpen(numbers) ? ["hall" as const] : []];
+    [...riftsOpen(numbers) ? ["rifts" as const] : [], ...gardenOpen(numbers) ? ["almanac" as const] : [],
+      ...rootOpen(numbers) ? ["root" as const] : [], ...hallOpen(numbers) ? ["hall" as const] : []];
 
   // The Journal's tabs, each narrowed to one act if `act` names one of its filters: 0 is the bestiary's monsters
   // outside the acts or the album's Christmas set, and from 6 on the Map Stars' other regions. `show`
@@ -681,6 +687,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const open = openTabs(await store.accountNumbers(accountId, TAB_KEYS));
     const tab = error ? "album" : JOURNAL_TABS.filter((t) => !isFeature(t) || open.includes(t))
       .find((t) => t === c.req.query("tab")) ?? "bestiary";
+    if (tab === "rifts") return showRifts(c);
     if (tab === "almanac") return showAlmanac(c);
     if (tab === "root") return showRoot(c);
     if (tab === "hall") return showHall(c);
@@ -772,6 +779,48 @@ export function createApp(options: AppOptions): Hono<Env> {
     return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "hall", open: openTabs(numbers) },
       now(), hallTab(hall, hallRecord(hall, numbers), hallBests(characters, best))));
   };
+
+  // The Journal's Rifts tab (#299), once the account has finished Something in Mind. A refused favorite or "Go there"
+  // shows its `error` on the search it came from (`query`).
+  const showRifts = async (c: Context<Env>, error: string | null = null, query = (c.req.query("q") ?? "").trim()) => {
+    const { accountId } = me(c);
+    const [numbers, characters, record, streaks, favorites, all] = await Promise.all([
+      store.accountNumbers(accountId, TAB_KEYS), store.accountCharacters(accountId), store.accountJournal(accountId),
+      store.accountStreaks(accountId), store.riftFavorites(accountId), store.webRequests(accountId, REQUESTS_READ)]);
+    const online = characters.find((ch) => ch.online) ?? null;
+    const request = online && all.find((r) => r.kind === "RiftGo" && r.charId === online.charId);
+    const last = request && now() - request.createdAt.getTime() / 1000 < RIFT_GO_SECONDS ? request : null;
+    // Whom the maps are for: the character that's in the game, or the highest one
+    const who = online ?? characters.toSorted((a, b) => b.baseLevel - a.baseLevel)[0];
+    const reach = riftReach(who ? await store.characterArrays(accountId, who.charId, [REACH_KEY]) : new Map());
+    const reload = !error && last && settling(last) ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "rifts", open: openTabs(numbers) },
+      now(), riftsTab(rifts, database, { query, reach, online, last, error, all: c.req.query("all") === "1",
+        found: riftSearch(rifts, database, query, { level: who?.baseLevel ?? 1, reach }, now() * 1000),
+        favorites: favorites.filter((map) => map in rifts.maps) })),
+      error ? 400 : 200, reload);
+  };
+
+  // A button on a map of the Rifts tab: it marks a favorite or takes the mark off, or sends the character that's in the
+  // game there.
+  app.post("/journal/rifts/:do{favorite|go}", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const map = String(form.map), query = String(form.q ?? "").trim();
+    if (!riftsOpen(await store.accountNumbers(accountId, TAB_KEYS)) || !Object.hasOwn(rifts.maps, map)) return notFound(c);
+    if (c.req.param("do") === "favorite") {
+      if (form.on && (await store.riftFavorites(accountId)).length >= rifts.favorites) {
+        return showRifts(c, `You have ${rifts.favorites} favorites, the most you can keep. Take one off first.`, query);
+      }
+      await store.setRiftFavorite(accountId, map, !!form.on);
+      return c.redirect(riftsHref(query));
+    }
+    const online = (await store.accountCharacters(accountId)).find((ch) => ch.online);
+    if (!online) return showRifts(c, "None of your characters is in the game.", query);
+    await store.cancelWebRequests(accountId, online.charId, null, ["RiftGo"]);
+    await store.addWebRequest(accountId, online.charId, "RiftGo", `${map} ${Math.floor(now())}`);
+    return c.redirect(riftsHref(query));
+  });
 
   app.get("/journal", (c) => showJournal(c));
 

@@ -1564,18 +1564,19 @@ OnInstanceInit:
 // character's materials crate (trades.txt). It returns when the player picks the instance; the others and "Not now" end
 // the conversation.
 function	script	F_GuideMenu	{
+	callfunc "F_RiftQuest", getarg(1);
 	mes "[" + getarg(1) + "]";
 	mes getarg(2);
 	next;
-	if (getarg(0) == 3 && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"))) {
+	if (getarg(0) == 3 && callfunc("F_RiftReached", 6)) {
 		.@band = 6;
 		.@name$ = "the Tidefall";
-	} else if (getarg(0) == 5 && !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_isles"))) {
+	} else if (getarg(0) == 5 && callfunc("F_RiftReached", 7)) {
 		.@band = 7;
 		.@name$ = "Skyfall";
 	}
 	if (getarg(0) == 5)
-		.@forge = !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_works"));
+		.@forge = callfunc("F_RiftReached", 8);
 	switch (select(getarg(3) + ":Step into the Memory Rift:" + (.@band ? "Step into " + .@name$ + "'s Memory Rift" : "")
 		+ ":" + (.@forge ? "Step into the Forge's Heart's Memory Rift" : "")
 		+ ":Memory Instances:Choose a materials crate:Not now")) {
@@ -1622,6 +1623,10 @@ a1_camp,59,63,7	script	Old Delver	4_M_DWARF,{
 		close;
 	callfunc "F_DeepEnter", "a1_deep", "Rotwood Depths", "Old Delver";
 	end;
+
+OnInit:
+	callfunc "F_RiftMarks";
+	end;
 }
 
 a1_deep,116,104,2	duplicate(DeepGuide)	Delver Rook#1	4_M_EINMINER
@@ -1662,6 +1667,10 @@ a2_camp,59,63,7	script	Tomb Digger	4_M_MOCASS1,{
 	if (select("Go down:Not now") == 2)
 		close;
 	callfunc "F_DeepEnter", "a2_deep", "Sphinx Vaults", "Tomb Digger";
+	end;
+
+OnInit:
+	callfunc "F_RiftMarks";
 	end;
 }
 
@@ -1704,6 +1713,10 @@ a3_camp,59,63,7	script	Pearl Diver	4_F_UMWOMAN,{
 		close;
 	callfunc "F_DeepEnter", "a3_deep", "Coral Depths", "Pearl Diver";
 	end;
+
+OnInit:
+	callfunc "F_RiftMarks";
+	end;
 }
 
 a3_deep,50,90,4	duplicate(DeepGuide)	Diver Maren#3	4_M_SEAMAN
@@ -1744,6 +1757,10 @@ a4_camp,59,63,7	script	Turnkey	4_M_NFDEADMAN2,{
 		close;
 	callfunc "F_DeepEnter", "a4_deep", "Gallows Jail", "Turnkey";
 	end;
+
+OnInit:
+	callfunc "F_RiftMarks";
+	end;
 }
 
 a4_deep,46,38,4	duplicate(DeepGuide)	Warden Vess#4	4_F_NFDEADMGCIAN
@@ -1783,6 +1800,10 @@ a5_camp,59,63,7	script	Wyrm Hunter	4_M_HUOLDARMY,{
 	if (select("Go in:Not now") == 2)
 		close;
 	callfunc "F_DeepEnter", "a5_deep", "Hoard Hollow", "Wyrm Hunter";
+	end;
+
+OnInit:
+	callfunc "F_RiftMarks";
 	end;
 }
 

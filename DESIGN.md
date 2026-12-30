@@ -331,6 +331,18 @@ random, so gear keeps improving between drops and there's a reason to keep every
   teaches elements: the Drill Master hands over the fire converters for its second test. It's a feature quest like The
   Under-Gardener, and the two never run at once.
 
+## The rifts' search
+
+- `@rift` (npc/custom/rift_search.txt, #299) and the Journal's Rifts tab find a map in any Memory Rift by name, monster,
+  card, kind or level, and go there. It comes before the rifts open more than ten maps a week, since a list of all 318
+  would be no use to anybody.
+- deploy/rifts.py writes what each map is found by, once for the game ($@RiftFind$ in rift_maps.txt) and once for the site
+  (portal/src/rifts.json). Both search it by the same rules: every word starts a word of the same monster or of the map's
+  names. Nothing about what's in a map is typed in by hand, so a rift map with new monsters only needs a rerun.
+- Going from any town saves the walk, not the climb: a rift still has to be open to the character, and the map this week.
+- Something in Mind (98014) teaches it. The log gives it after The Wooden Guard, one feature at a time, but a guide
+  gives it to anybody who asks.
+
 ## Refining
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.

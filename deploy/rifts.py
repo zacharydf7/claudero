@@ -13,11 +13,15 @@ It also lists each act's maps for the rift, in the order the weekly rotation wor
 the act, so a week's maps come from all over the act's levels. The third-class bands' rifts (BAND_RIFTS) come after the
 acts', each with its exits in the camp that opens it.
 
-Rerun it after changing RIFTS or official spawns, then rerun deploy/bestiary/build.py and deploy/stars/build.py, from
-anywhere:
+And it writes what the rifts' search (#299) goes through: what lives on each map (finds), for the game and, in
+portal/src/rifts.json, for the site.
+
+Rerun it after changing RIFTS, official spawns or a monster that lives there, then rerun deploy/bestiary/build.py and
+deploy/stars/build.py, from anywhere:
 python deploy/rifts.py
 """
 import importlib.util
+import json
 import random
 import re
 import sys
@@ -34,6 +38,8 @@ bestiary = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bestiary)
 
 OUT = ROOT / 'npc/custom/rift_maps.txt'
+FINDS = ROOT / 'portal/src/rifts.json'
+SEARCH = ROOT / 'npc/custom/rift_search.txt'
 # Where each act's exits land: beside the camp's instance guide (instances.txt), who opens its Memory Rift. Theirs stand
 # on the same cell in every act's camp, and Torhild has Selvage's.
 CAMP = {6: (60, 80)}
@@ -90,6 +96,40 @@ def quicken(line, mobs, few):
     return f"{head}{'boss_' if rare else ''}monster{tail},{delay}{f',{more}' if more else ''}{rest}"
 
 
+# What a search can call a race or an element besides its name
+ALSO = {'Demihuman': 'human', 'Dark': 'shadow'}
+CARD = re.compile(r'^    AegisName: (\S+_Card)\n    Name: (.+)$', re.M)
+OWN_NAME = 101    # a map's own name counts for more than anything that lives there, which has a percent
+
+
+def plain(text):
+    """The text as a search sees it (F_RiftWords in rift_search.txt, riftWords in portal/src/rifts.ts)."""
+    return re.sub(r'[^a-z0-9 ]', '', text.lower())
+
+
+def card_names():
+    """{a card's AegisName: its name}"""
+    return {aegis: name.strip('"\'') for path in (*sorted((ROOT / 'db/re').glob('item_db_*.yml')),
+                                                 ROOT / 'db/import/item_db.yml')
+            for aegis, name in CARD.findall(path.read_text(encoding='utf-8').replace('\r\n', '\n'))}
+
+
+def finds(names, counts, mobs, cards):
+    """What a search finds a map by, as (monster, share, words): its names, with 0 for the monster, and for each kind of
+    monster its share of the map in percent and every word for it: its name, race, element and size, whether it's a boss
+    or an MVP, and its card."""
+    found = [(0, OWN_NAME, ' '.join(dict.fromkeys(plain(' '.join(names)).split())))]
+    total = sum(counts.values())
+    for mob_id, n in sorted(counts.items(), key=lambda c: (-c[1], c[0])):
+        mob = mobs[mob_id]
+        race, element = mob.get('Race', 'Formless'), mob.get('Element', 'Neutral')
+        words = [mob['Name'], race, ALSO.get(race, ''), element, ALSO.get(element, ''), mob.get('Size', 'Small')]
+        words += ['boss'] * (mob.get('Class') == 'Boss') + ['mvp'] * (mob.get('MvpExp', 0) > 0)
+        words += [cards.get(drop['Item'], '') for drop in mob.get('Drops') or []]
+        found.append((mob_id, round(100 * n / total), ' '.join(dict.fromkeys(plain(' '.join(words)).split()))))
+    return found
+
+
 def walkable(cells, xs, ys, x, y):
     return 0 <= x < xs and 0 <= y < ys and cells[x + y * xs] == 0
 
@@ -130,7 +170,7 @@ def main():
     if empty:
         raise SystemExit(f'Renewal has no spawns on these rift maps, so add them to CLASSIC: {empty}')
 
-    rifts, lines, spawn_lines = [], [], 0
+    rifts, lines, spawn_lines, living = [], [], 0, {}
     for act, sources in RIFTS.items():
         for i, source in enumerate(sources):
             name = rift_name(act, i)
@@ -174,6 +214,7 @@ def main():
             counts = Counter()
             for _, mob, n in here:
                 counts[mob] += n
+            living[name] = {mob: n for mob, n in counts.items() if mob in mobs}
             few = {mob for mob, n in counts.items() if n <= FEW}
             lines += [SPAWN_MAP.sub(lambda m: name + m[2], quicken(line, mobs, few)) for line, _, _ in here]
 
@@ -212,18 +253,27 @@ def main():
             '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them, and',
             '\t// a third-class band\'s after the acts\'. $@RiftPool$: whose rift it is.',
             '\t// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an',
-            '\t// MVP spawns there.',
+            '\t// MVP spawns there. $@RiftFind$: what the search finds it by, "|<monster>:<percent of the map> <words>"',
+            '\t// for each kind of monster, and first the map\'s own names, with 0 for the monster (rift_search.txt).',
             '\tsetarray $@RiftPool$[1], %s;' % ', '.join(f'"{BAND_RIFTS[a][1] if a in BAND_RIFTS else f"Act {a}"}"'
                                                          for a in RIFTS),
             '\tsetarray $@RiftStart[1], %s;' % ', '.join(str(start[a]) for a in RIFTS),
             '\tsetarray $@RiftCount[1], %s;' % ', '.join(str(len(RIFTS[a])) for a in RIFTS)]
+    cards, searched = card_names(), {}
     for i, (act, name, source, (x, y), level, boss) in enumerate(order):
         title = names[source].replace('"', '\\"')
+        searched[name] = finds([names[source], rift_title(source, shown), source], living[name], mobs, cards)
         head.append('\t$@RiftMaps$[%d] = "%s"; $@RiftNames$[%d] = "%s"; $@RiftX[%d] = %d; $@RiftY[%d] = %d; '
                     '$@RiftLevel[%d] = %d;%s' % (i, name, i, title, i, x, i, y, i, level,
                                                 ' $@RiftBoss[%d] = 1;' % i if boss else ''))
+        entries = '|'.join(f'{mob}:{share} {words}' for mob, share, words in searched[name])
+        head.append(f'\t$@RiftFind$[{i}] = "{entries}";')
     head += ['\tend;', '}']
     OUT.write_text('\n'.join(head + lines) + '\n', encoding='utf-8', newline='\n')
+    most = int(re.search(r'\$@RiftFavorites = (\d+);', SEARCH.read_text(encoding='utf-8'))[1])
+    FINDS.write_text('{"favorites": %d, "maps": {\n' % most + ',\n'.join(
+        f' {json.dumps(name)}: {json.dumps({"name": names[source], "rift": act, "level": level, "finds": searched[name]})}'
+        for act, name, source, _, level, _ in order) + '\n}}\n', encoding='utf-8', newline='\n')
     print('%d maps, %d spawn lines' % (len(rifts), spawn_lines))
 
 

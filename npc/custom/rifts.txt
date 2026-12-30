@@ -9,16 +9,21 @@
 //= only renewal fills, opened by Vinehaven's guide, Skyreach's for the next two, and Torhild in Selvage.
 //============================================================
 
+-	script	MemoryRifts	-1,{
+OnInit:
+	$@RiftWeekly = 10;	// maps open each week
+	end;
+}
+
 // F_RiftOpen <act>, <maps>: fills <maps> with the maps the act's rift opens onto this week, as indexes into $@RiftMaps$
 // ordered by level, and returns how many there are.
 function	script	F_RiftOpen	{
-	.@weekly = 10;	// maps open each week
 	.@start = $@RiftStart[getarg(0)];
 	.@count = $@RiftCount[getarg(0)];
-	.@shown = min(.@weekly, .@count);
-	.@week = (gettimetick(2) + 3 * 86400) / 604800;	// as in F_CardBountyWeek: 1 January 1970 was a Thursday
+	.@shown = min($@RiftWeekly, .@count);
+	.@week = callfunc("F_CardBountyWeek");
 	for (.@k = 0; .@k < .@shown; .@k++) {
-		.@r = .@start + (.@week * .@weekly + .@k) % .@count;
+		.@r = .@start + (.@week * $@RiftWeekly + .@k) % .@count;
 		for (.@j = .@k; .@j > 0; .@j--) {
 			if ($@RiftLevel[.@open[.@j - 1]] <= $@RiftLevel[.@r])
 				break;
@@ -28,6 +33,58 @@ function	script	F_RiftOpen	{
 	}
 	copyarray getarg(1), .@open, .@shown;
 	return .@shown;
+}
+
+// F_RiftPool <map>: whose rift a map is in, by its index in $@RiftMaps$: an act's or a band's number, as in F_MemoryRift.
+function	script	F_RiftPool	{
+	for (.@act = 1; getarg(0) >= $@RiftStart[.@act] + $@RiftCount[.@act]; .@act++) ;
+	return .@act;
+}
+
+// F_RiftReached <act>: whether the attached character can get to that rift: an act's or the Unmade's once its camp is
+// open to them, and the bands' that the camps of Acts 3 and 5 open once their first area is.
+function	script	F_RiftReached	{
+	callfunc "F_CampsOpen";
+	switch (getarg(0)) {
+	case 1:
+		return true;
+	case 6:
+		return A3Open && !callfunc("F_ActLocked", 3, inarray($@A3Maps$, "a3_tide01"));
+	case 7:
+		return A5Open && !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_isles"));
+	case 8:
+		return A5Open && !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_works"));
+	case 9:
+		return A6Open;
+	}
+	return getd("A" + getarg(0) + "Open");
+}
+
+// F_RiftsReached: the rifts the attached character can get to, a bit for each. RiftReach keeps them for the site.
+function	script	F_RiftsReached	{
+	for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++) {
+		if (callfunc("F_RiftReached", .@act))
+			.@reached |= 1 << .@act;
+	}
+	RiftReach = .@reached;
+	return .@reached;
+}
+
+// F_RiftWhen <map>: when a rift map opens next, in seconds since 1970, or 0 when it's open now.
+function	script	F_RiftWhen	{
+	.@act = callfunc("F_RiftPool", getarg(0));
+	.@count = $@RiftCount[.@act];
+	.@place = getarg(0) - $@RiftStart[.@act];
+	.@now = callfunc("F_CardBountyWeek");
+	// In a week the maps from (the week * $@RiftWeekly) on are open, around the rift's list.
+	for (.@week = .@now; (.@place - .@week * $@RiftWeekly % .@count + .@count) % .@count >= $@RiftWeekly; .@week++) ;
+	return .@week == .@now ? 0 : .@week * 604800 - 3 * 86400;
+}
+
+// F_RiftDay <time>: the day a rift map opens, such as "Jan 5".
+function	script	F_RiftDay	{
+	.@noon = getarg(0) + 43200;	// the same day wherever the server is
+	return gettimestr("%b ", 8, .@noon) + atoi(gettimestr("%d", 8, .@noon));
 }
 
 // F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's, 8 for the Forge's
@@ -52,8 +109,12 @@ function	script	F_MemoryRift	{
 		mes "^777777(All " + .@count + " are open.)^000000";
 	mes "^777777(Each map shows the power it takes; yours is " + .@power + ".)^000000";
 	next;
-	.@k = select(.@menu$ + "Leave it") - 1;
-	if (.@k == .@shown)
+	.@k = select(.@menu$ + (callfunc("F_RiftKnown") ? "Search every rift" : "") + ":Leave it") - 1;
+	if (.@k == .@shown) {
+		clear;
+		callfunc "F_RiftAsk";
+	}
+	if (.@k > .@shown)
 		close;
 	.@r = .@open[.@k];
 	setd "#RiftSeen_" + $@RiftMaps$[.@r], 1;	// for the bestiary's Memory Rifts list

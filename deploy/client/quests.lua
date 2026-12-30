@@ -4391,6 +4391,13 @@ QuestInfoList[98013] = {
 	},
 	Summary = "The Training Grounds"
 }
+QuestInfoList[98014] = {
+	Title = "Something in Mind",
+	Description = {
+		"In every camp somebody opens the ^0000FFMemory Rift^000000. Ask any of them about it. Then type ^0000FF@rift^000000 and what you're looking for, such as ^0000FF@rift plant^000000. Pick a map that's open, choose ^0000FFGo there^000000 from a camp or a town, and beat any 10 monsters on it. Then tell whoever opens the rift in any camp how it went."
+	},
+	Summary = "Any camp"
+}
 QuestInfoList[98008] = {
 	Title = "The Lodgers: Something Next Door",
 	Description = {

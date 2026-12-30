@@ -1443,6 +1443,8 @@ Body:
     Title: Company
   - Id: 98013
     Title: The Wooden Guard
+  - Id: 98014
+    Title: Something in Mind
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

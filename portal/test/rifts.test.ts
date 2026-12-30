@@ -4,7 +4,7 @@ import { listedRespawns } from "../src/actsViews.ts";
 import { indexDatabase, type DbMap, type DbMonster } from "../src/database.ts";
 import { itemPage, mapPage, monsterPage } from "../src/databaseViews.ts";
 import type { ItemUses } from "../src/items.ts";
-import { riftDate, riftState } from "../src/rifts.ts";
+import { loadRifts, type RiftData, riftDate, riftReach, riftSearch, riftState } from "../src/rifts.ts";
 
 const maps = (act: number, n: number) => Array.from({ length: n }, (_, i) => `a${act}_rift${i}`);
 // Act 1's 25 maps open ten at a time, so no map stays open two weeks running; Act 3's 15 overlap by five each week.
@@ -94,4 +94,59 @@ test("listedRespawns_ShouldLeaveOutClosedRifts_WhenGivenAnActsSlowSpawns", (t) =
   const spawn = (map: string) => ({ map, place: map, mob: 1002, amount: 1, minutes: [30, 50] as [number, number] });
   assert.deepEqual(listedRespawns([spawn("a1_fild01"), spawn("a1_rift0"), spawn("a1_rift5")], DB).map((s) => s.map),
     ["a1_fild01", "a1_rift0"]);
+});
+
+// Four of the maps in DB on NOW: Act 1's map 0 and the Tidefall's are open, and Act 1's maps 5 and 15 aren't.
+const RIFTS: RiftData = { favorites: 10, maps: {
+  a1_rift15: { name: "Orc Dungeon F1", rift: 1, level: 42, finds: [[0, 101, "orc dungeon f1 orcsdun01"],
+    [1152, 90, "orc skeleton undead medium card"]] },
+  a1_rift5: { name: "Geffen Field 10", rift: 1, level: 43, finds: [[0, 101, "geffen field 10 geffild10"],
+    [1023, 60, "orc warrior demihuman human earth medium card"], [1273, 30, "orc lady demihuman human earth medium card"]] },
+  a1_rift0: { name: "Geffen Field 3", rift: 1, level: 20, finds: [[0, 101, "geffen field 3 geffild03"],
+    [1023, 5, "orc warrior demihuman human earth medium card"], [1115, 0, "eddga brute fire large mvp card"]] },
+  a3_rift2_00: { name: "Glast Heim", rift: 6, level: 100, finds: [[0, 101, "glast heim glchurch"],
+    [1115, 1, "eddga brute fire large mvp card"], [1132, 80, "khalitzburg undead shadow large card"]] },
+} };
+const REACHED = 1 << 1 | 1 << 6;
+const found = (text: string, level = 50, reach = REACHED) => riftSearch(RIFTS, DB, text, { level, reach }, NOW);
+
+test("riftSearch_ShouldPutOpenMapsAndThenTheMostOfItFirst_WhenGivenAName", () => {
+  assert.deepEqual(found("Orcs").map(({ map, share, open }) => [map, share, open]),
+    [["a1_rift0", 5, true], ["a1_rift15", 191, false], ["a1_rift5", 90, false]]);
+  assert.deepEqual(found("orc")[2].monsters, [[1023, 60], [1273, 30]]);
+});
+
+test("riftSearch_ShouldWantEveryWordInOneMonster_WhenGivenAKind", () => {
+  assert.deepEqual(found("fire mvp").map(({ map }) => map), ["a3_rift2_00", "a1_rift0"]);
+  assert.deepEqual(found("shadow mvp"), []);
+});
+
+test("riftSearch_ShouldKeepToTheLevels_WhenGivenARange", () => {
+  assert.deepEqual(found("42-43").map(({ map }) => map), ["a1_rift5", "a1_rift15"]);
+  assert.deepEqual(found("90- khalitz").map(({ map }) => map), ["a3_rift2_00"]);
+  assert.deepEqual(found("90-110 orc"), []);
+  assert.deepEqual(found("90-110, khalitz").map(({ map }) => map), ["a3_rift2_00"]);
+});
+
+test("riftSearch_ShouldShowWhatsOpenNearestTheLevelFirst_WhenGivenNothing", () => {
+  assert.deepEqual(found("", 90).map(({ map }) => map), ["a3_rift2_00", "a1_rift0"]);
+  assert.deepEqual(found(" ", 20).map(({ map }) => map), ["a1_rift0", "a3_rift2_00"]);
+});
+
+test("riftSearch_ShouldPutLockedMapsBehindOpenOnes_WhenTheCharacterHasNotReachedTheirRift", () => {
+  assert.deepEqual(found("fire mvp", 100, 1 << 1).map(({ map, locked, open }) => [map, locked, open]),
+    [["a1_rift0", false, true], ["a3_rift2_00", true, false]]);
+  assert.deepEqual(found("", 100, 1 << 1).map(({ map }) => map), ["a1_rift0"]);
+});
+
+test("riftReach_ShouldBeActOnesRift_WhenTheGameHasNotSavedAny", () => {
+  assert.equal(riftReach(new Map()), 1 << 1);
+  assert.equal(riftReach(new Map([["RiftReach", [6]]])), 6);
+});
+
+test("riftSearch_ShouldFindAMapByItsOwnNames_WhenGivenItsNumberOrItsOldId", () => {
+  const { maps } = loadRifts();
+  const names = (text: string) => riftSearch(loadRifts(), DB, text, { level: 50, reach: REACHED }, NOW).map(({ map }) => maps[map].name);
+  assert.deepEqual(names("ra_fild07"), ["Oz Gorge (ra_fild07)"]);
+  assert.deepEqual(names("Payon Forest F9"), ["Payon Forest F9"]);
 });

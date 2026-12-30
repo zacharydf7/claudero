@@ -14,7 +14,8 @@ ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]|getarg\([^()]
 # writes of theirs that a check just before them keeps from lowering the count.
 KEPT_STEPS = dict.fromkeys(('A1Charges', 'A1Walked', 'A2Breath', 'A2Every', 'A2Gorgons', 'A2Lamps', 'A2Passed',
                             'A2Water', 'A3Four', 'A3Pilot', 'A3Rung', 'A4Pyres', 'A5Runes'), ())
-KEPT_STEPS |= {'A2QuietWalk': ['A2QuietWalk = 1'], 'A3EggMarks': ['A3EggMarks = .@mark + 1']}
+KEPT_STEPS |= {'A2QuietWalk': ['A2QuietWalk = 1'], 'A3EggMarks': ['A3EggMarks = .@mark + 1'],
+               'RiftMind': ['RiftMind = 0']}
 
 
 def arguments(text, start):

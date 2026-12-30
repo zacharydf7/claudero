@@ -180,7 +180,8 @@ export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTrie
 /** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant, for the east house,
  * which The Lodgers opens, and for the account's first plant in a friend's guest pot. */
 const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE, VISIT_FEATURE] = [1, 4, 8, 32];
-const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
+/** Whether the account has met a feature: `bit` of #Features (F_FeatureQuests in npc/custom/under_gardener.txt). */
+export const hasFeature = (numbers: Map<string, number[]>, bit: number) => ((numbers.get("#Features")?.[0] ?? 0) & bit) > 0;
 export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers, GARDEN_FEATURE);
 /** Whether the account has planted in somebody's guest pot or heard about a visitor of its own, so that nobody who plays
  * alone sees the visiting page. */

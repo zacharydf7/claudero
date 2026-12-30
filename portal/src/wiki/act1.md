@@ -1,9 +1,9 @@
 # Act 1: The Greenwood
-Updated: 2026-12-26
+Updated: 2026-12-29
 Kind: quest
 
-The story of Act 1 from the first task in Hunter's Rest to the Moonlit Lady, in order, plus two quests to do along the way: The Wooden
-Guard and The Lost Caravan. Where the caravan's crates lie stays hidden until you click.
+The story of Act 1 from the first task in Hunter's Rest to the Moonlit Lady, in order, plus three quests to do along the way: The Wooden
+Guard, Something in Mind and The Lost Caravan. Where the caravan's crates lie stays hidden until you click.
 
 :::fold The short version
 - Talk to the Camp Elder in Hunter's Rest, at 80, 98. He gives you one task at a time.
@@ -59,6 +59,20 @@ count your damage.
 
 Any two different elements count. You get 5 Elemental Converters of each kind and, once for your account, 100 Legacy XP. Once one
 of your characters has finished it, your others don't get the quest, but they can use the grounds just the same.
+
+## Something in Mind
+
+Memory Rifts have hundreds of maps, and this is how you learn to search them. It turns up in your quest log once you've finished The Wooden
+Guard. To get it sooner, talk to whoever opens the Memory Rift in any camp, any time after The Road Out. In Hunter's Rest that's the Old
+Delver, at 59, 63.
+
+1. Type `@rift` and a monster, a place or a kind of monster, such as `@rift plant` or `@rift small insect`.
+2. Pick a map that's open, with no date and no "locked" after it, and choose **Go there**. You have to be in a camp or a town.
+3. Beat any 10 monsters there. If you search again and go to a different map, the count carries on there.
+4. Tell the Old Delver, or whoever opens the rift in any other camp.
+
+You get 100 Legacy XP, once for your account. From then on `@rift` works for all of your characters, and the
+Journal has a [Rifts tab](/journal?tab=rifts) that searches them too.
 
 ## The Lost Caravan
 

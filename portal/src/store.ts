@@ -61,7 +61,7 @@ export interface WebRequest {
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "RelicBuy" | "RelicDust"
     | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair" | "Crate"
-    | "AtlasTake" | "AtlasDrop" | "Garden";
+    | "AtlasTake" | "AtlasDrop" | "Garden" | "RiftGo";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";
@@ -360,6 +360,10 @@ export interface Store {
   bestiaryPins(accountId: number): Promise<number[]>;
   /** Pins a monster to the account's Bestiary, or unpins it; pinning a pinned monster changes nothing. */
   setBestiaryPin(accountId: number, monster: number, pinned: boolean): Promise<void>;
+  /** The rift maps the account marked as favorites, on the site or in the game, in the order it marked them. */
+  riftFavorites(accountId: number): Promise<string[]>;
+  /** Marks a rift map as the account's favorite, or takes the mark off; marking a marked one changes nothing. */
+  setRiftFavorite(accountId: number, map: string, marked: boolean): Promise<void>;
   addWebRequest(accountId: number, charId: number, kind: WebRequest["kind"], arg: string): Promise<void>;
   /** The account's latest requests, newest first: at most `limit`, and every one still pending besides. */
   webRequests(accountId: number, limit: number): Promise<WebRequest[]>;

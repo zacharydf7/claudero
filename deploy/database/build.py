@@ -126,8 +126,8 @@ def acts():
 
 
 def rift_weekly():
-    """How many of an act's rift maps open each week (.@weekly in npc/custom/rifts.txt)."""
-    return int(re.search(r'\.@weekly = (\d+);', (ROOT / 'npc/custom/rifts.txt').read_text(encoding='utf-8'))[1])
+    """How many of an act's rift maps open each week ($@RiftWeekly in npc/custom/rifts.txt)."""
+    return int(re.search(r'\$@RiftWeekly = (\d+);', (ROOT / 'npc/custom/rifts.txt').read_text(encoding='utf-8'))[1])
 
 
 def mob_looks(mobs):

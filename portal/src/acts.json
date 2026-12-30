@@ -2704,6 +2704,20 @@
      "items": [],
      "counters": [],
      "feature": 64
+    },
+    {
+     "id": 98014,
+     "title": "Something in Mind",
+     "kind": "side",
+     "daily": null,
+     "giver": "Old Delver",
+     "place": "Hunter's Rest",
+     "area": "Any camp",
+     "description": "In every camp somebody opens the ^0000FFMemory Rift^000000. Ask any of them about it. Then type ^0000FF@rift^000000 and what you're looking for, such as ^0000FF@rift plant^000000. Pick a map that's open, choose ^0000FFGo there^000000 from a camp or a town, and beat any 10 monsters on it. Then tell whoever opens the rift in any camp how it went.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 128
     }
    ],
    "respawns": [
