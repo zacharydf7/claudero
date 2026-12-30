@@ -1184,6 +1184,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Abstention | The Inkwell | Shoes | Perfect dodge +8; MRES +40 |
 | Sergeant-at-Arms | The Inkwell | Armor | Max HP +10%; RES +30 |
 | Quorum | The Inkwell | Weapon | Damage to monsters that still have all of their HP +40%; ATK +5%; MATK +5% |
+| Turnsole | Evenfall | Weapon | Damage to monsters that aren't facing you +12%; MATK +5% |
+| Late Marrow | Evenfall | Shield | Damage taken from Plant monsters -8%; RES +25; MRES +25 |
+| Drayman | Evenfall | Armor | Max HP +11%; MRES +30 |
+| Dusk Sprout | Evenfall | Accessory | Healing received +15%; Max SP +10% |
+| Nightjar | Evenfall | Shoes | Damage to monsters that aren't facing you +8%; Perfect dodge +6 |
+| The Weathercock | Evenfall | Headgear | Damage to monsters that aren't facing you +25%; ATK +4%; MATK +4% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1267,6 +1273,7 @@ cards and the bonus.
 | Same Old Dust | Underfoot | Odd Sock, Dust Bunny, Pins and Needles | Damage to monsters on a thread +8% |
 | Next of Kin | The Bottom Drawer | Great-Uncle, Old Flame, Hand-Me-Down | Max HP +6%; RES +15; MRES +15 |
 | The Ayes Have It | The Inkwell | Aye, Nay, Whip | Damage to monsters that still have all of their HP +10%; ATK +4%; MATK +4% |
+| Long Shadows | Evenfall | Turnsole, Drayman, Nightjar | Damage to monsters that aren't facing you +8%; ATK +4%; MATK +4% |
 
 ## Ringleaders' cards (#329)
 

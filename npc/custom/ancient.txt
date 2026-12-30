@@ -1,0 +1,69 @@
+//===== EvermoreRO Script ====================================
+//= Ancient uniques (#313): one in 20 of the uniques that monsters of level 255 and up drop (loot.txt) is Ancient. It has
+//= one bonus more than it could have, rolled like a crafted one, which an Essence can replace (crafting.txt), and if its
+//= own bonuses roll, they're at the top of their ranges or up to 20% past it. The endgame uniques' don't.
+//= The client has no place to show that extra bonus (item_ancient in src/map/itemdb.hpp), so the finder is told what it
+//= is, @ancient lists it for everything in the bag, and the portal shows it with the item.
+//============================================================
+-	script	Ancients	-1,{
+OnInit:
+	$@AncientLevel = 255;
+	$@AncientOdds = 20;
+	bindatcmd "ancient", strnpcinfo(3) + "::OnCommand";
+	end;
+
+OnCommand:
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@id = callfunc("F_AncientParam", @inventorylist_option_parameter2[.@i], @inventorylist_option_parameter3[.@i]);
+		if (!.@id)
+			continue;
+		.@found++;
+		dispbottom (@inventorylist_refine[.@i] ? "+" + @inventorylist_refine[.@i] + " " : "") +
+			getitemname(@inventorylist_id[.@i]) + (@inventorylist_equip[.@i] ? " (worn)" : "") + ": " +
+			callfunc("F_OptionText", .@id, callfunc("F_AncientParam", @inventorylist_option_parameter4[.@i],
+			@inventorylist_option_parameter5[.@i])), 0xFFC860;
+	}
+	if (!.@found)
+		dispbottom "You aren't carrying anything Ancient. When a monster of level " + $@AncientLevel + " or higher drops " +
+			"a unique, one in " + $@AncientOdds + " is.";
+	end;
+}
+
+// F_AncientParam <low>, <high>: the number that two of an item's params hold, a byte each (item_ancient in itemdb.cpp).
+function	script	F_AncientParam	{
+	.@number = (getarg(0) & 255) | (getarg(1) & 255) << 8;
+	return .@number > 32767 ? .@number - 65536 : .@number;
+}
+
+// F_MakeAncient <unique>, <monster level>, <ids>, <values>, <params>: makes one in 20 of the uniques that drop at these
+// levels Ancient: raises its rolled bonuses, in <ids> and <values> (F_RollUnique), and puts its extra one in <params>.
+function	script	F_MakeAncient	{
+	if (getarg(1) < $@AncientLevel || rand($@AncientOdds))
+		return;
+	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), getarg(0)), " ");
+	.@count = getarraysize(getarg(2));
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@id[.@i] = getelementofarray(getarg(2), .@i);
+		.@top = atoi(.@range$[.@i * 3 + 2]);
+		set getelementofarray(getarg(3), .@i), rand(.@top, .@top * 120 / 100);
+	}
+	for (.@step = 0; getgearstep(.@step + 1, "Level") && getgearstep(.@step + 1, "Level") <= getarg(1); .@step++);
+	callfunc "F_AddBonuses", getarg(0), .@id, .@value, 1, true, "", .@step;
+	set getelementofarray(getarg(4), 1), .@id[.@count] & 255;
+	set getelementofarray(getarg(4), 2), .@id[.@count] >> 8;
+	set getelementofarray(getarg(4), 3), .@value[.@count] & 255;
+	set getelementofarray(getarg(4), 4), .@value[.@count] >> 8 & 255;
+	return;
+}
+
+// F_AncientFound <params>: tells the finder of a unique with these params that it's Ancient, if it is.
+function	script	F_AncientFound	{
+	.@id = callfunc("F_AncientParam", getelementofarray(getarg(0), 1), getelementofarray(getarg(0), 2));
+	if (!.@id)
+		return;
+	announce "It's Ancient! It has one more bonus: " + callfunc("F_OptionText", .@id, callfunc("F_AncientParam",
+		getelementofarray(getarg(0), 3), getelementofarray(getarg(0), 4))) + ". Type @ancient to see it again.", bc_self,
+		0xFFC860;
+	return;
+}

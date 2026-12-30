@@ -13,6 +13,7 @@
     { "key": "forge", "name": "The Forge's Heart", "minLevel": 185, "maxLevel": 200, "classes": "third", "entry": 31640, "reference": 31641, "boss": 31646 },
     { "key": "unmade", "name": "The Unmade", "minLevel": 200, "maxLevel": 215, "classes": "fourth", "entry": 31759, "reference": 31770, "boss": 31774 },
     { "key": "standstill", "name": "The Standstill", "minLevel": 215, "maxLevel": 235, "classes": "fourth", "entry": 31866, "reference": 31894, "boss": 31902 },
-    { "key": "vacancy", "name": "The Vacancy", "minLevel": 235, "maxLevel": 255, "classes": "fourth", "entry": 31917, "reference": 31917, "boss": 31921 }
+    { "key": "vacancy", "name": "The Vacancy", "minLevel": 235, "maxLevel": 255, "classes": "fourth", "entry": 31917, "reference": 31917, "boss": 31921 },
+    { "key": "anvil", "name": "The Last Anvil", "minLevel": 255, "maxLevel": 275, "classes": "fourth", "entry": 31960, "reference": 31960, "boss": 31964 }
   ]
 }

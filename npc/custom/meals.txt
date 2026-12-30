@@ -163,8 +163,12 @@ function	script	F_CampMeal	{
 	// PrivateMotion (inkwell.txt) are what it does.
 	setarray .@ink, 60836, 60812;
 	.@inkOpen = .@camp == 6 && checkquest(90620) == 2;
+	// Evenfall's, after No Such Address (90624): five Scraps of Dusk for the color, and five Biscuit Crumbs. struck.cpp is
+	// what it does.
+	setarray .@even, 60847, 60812;
+	.@evenOpen = .@camp == 6 && checkquest(90624) == 2;
 	// Every dish and the menu's options after them.
-	.@dishes = 31;
+	.@dishes = 32;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
@@ -522,6 +526,18 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_LUNCH;
 			setarray .@val[.@s], 1;
 			break;
+		case 31:
+			.@name$[.@d] = "Smith's breakfast";
+			.@short$[.@d] = "Monsters stay Struck for 9 seconds, not 6";
+			.@effect$[.@d] = "9 seconds of Struck instead of 6 to monsters hit by a Hallmarked one's blow, if the blow " +
+				"was meant for you (two eggs, bacon, and it's served at sunset)";
+			.@evenDish[.@d] = 1;
+			.@ia[.@d] = .@even[0];
+			.@ib[.@d] = .@even[1];
+			.@zeny[.@d] = .@vacantZeny;
+			setarray .@sc[.@s], SC_CAMP_BREAKFAST;
+			setarray .@val[.@s], 1;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
@@ -535,7 +551,8 @@ function	script	F_CampMeal	{
 			&& (!.@folioDish[.@d] || .@folioOpen)
 			&& (!.@underDish[.@d] || .@underOpen)
 			&& (!.@drawerDish[.@d] || .@drawerOpen)
-			&& (!.@inkDish[.@d] || .@inkOpen);
+			&& (!.@inkDish[.@d] || .@inkOpen)
+			&& (!.@evenDish[.@d] || .@evenOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))

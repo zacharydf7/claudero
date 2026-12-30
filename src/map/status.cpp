@@ -27,6 +27,7 @@
 #include "elemental.hpp"
 #include "goback.hpp"
 #include "guild.hpp"
+#include "evening.hpp"
 #include "hats.hpp"
 #include "homunculus.hpp"
 #include "itemdb.hpp"
@@ -2235,6 +2236,10 @@ bool status_check_skilluse(const block_list* src, const block_list* target, uint
 	const status_change *sc = status_get_sc(src);
 	const status_change *tsc = status_get_sc(target);
 
+	// Custom: what it doesn't see, it can't aim at (evening.hpp)
+	if (flag != 2 && src != nullptr && target != nullptr && !evening_sees(*src, *target))
+		return false;
+
 	if (!skill_id) { // Normal attack checks.
 		if (sc && sc->cant.attack)
 			return false;
@@ -2493,7 +2498,7 @@ bool status_check_visibility(const block_list* src, const block_list* target, bo
 			view_range = 1;
 	}
 
-	if (src->m != target->m || !check_distance_bl(src, target, view_range))
+	if (src->m != target->m || !check_distance_bl(src, target, view_range) || !evening_sees(*src, *target))
 		return false;
 
 	if ( src->type == BL_NPC) // NPCs don't care for the rest
@@ -3020,6 +3025,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->bolt.gold > 0)
 		flag |= 512;
 
+	if (md->hallmark.on)
+		flag |= 1024;
+
 	if (!flag) { // No special status required.
 		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
 		// recalculates everything.
@@ -3339,6 +3347,11 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (flag&256) { // What its family has left it (family.hpp)
 		family_stats(*md, *status);
 		md->status.rhw.range = status->rhw.range;	// status_calc_bl_ doesn't copy the range
+	}
+
+	if (flag&1024) { // Hallmarked ones (struck.hpp)
+		status->max_hp = static_cast<uint32>(std::min<int64>(static_cast<int64>(status->max_hp) * HALLMARK_WORTH, INT32_MAX));
+		status->hp = status->max_hp;
 	}
 
 	if (flag&512) { // Golden ones (bolt.hpp)
@@ -4592,8 +4605,10 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		
 		if (sd->inventory_data[index]) {
 			current_refine_scale = pc_refine_scale( sd, sd->inventory.u.items_inventory[index].equip, true );
-			for (uint8 j = 0; j < MAX_ITEM_RDM_OPT; j++) {
-				int16 opt_id = sd->inventory.u.items_inventory[index].option[j].id;
+			for (uint8 j = 0; j <= MAX_ITEM_RDM_OPT; j++) {
+				const item &worn = sd->inventory.u.items_inventory[index];
+				// Custom: an Ancient's bonus comes last (item_ancient)
+				int16 opt_id = j < MAX_ITEM_RDM_OPT ? worn.option[j].id : item_ancient(worn).id;
 
 				if (!opt_id)
 					continue;
@@ -9326,7 +9341,7 @@ static int16 status_calc_res(block_list *bl, status_change *sc, int32 res)
 	if (sc->getSCE(SC_TOXIN_OF_MANDARA))
 		res -= sc->getSCE(SC_TOXIN_OF_MANDARA)->val2;
 
-	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) ? 0 : (int16)cap_value(res, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) || sc->hasSCE(SC_STRUCK) ? 0 : (int16)cap_value(res, 0, SHRT_MAX);
 }
 
 /**
@@ -9350,7 +9365,7 @@ static int16 status_calc_mres(block_list *bl, status_change *sc, int32 mres)
 	if (sc->getSCE(SC_GEF_NOCTURN))
 		mres -= sc->getSCE(SC_GEF_NOCTURN)->val2;
 
-	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) ? 0 : (int16)cap_value(mres, 0, SHRT_MAX);
+	return sc->hasSCE(SC_SOFT) || sc->hasSCE(SC_STOPPED) || sc->hasSCE(SC_STRUCK) ? 0 : (int16)cap_value(mres, 0, SHRT_MAX);
 }
 
 /**

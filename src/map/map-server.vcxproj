@@ -225,7 +225,10 @@
     <ClInclude Include="followed.hpp" />
     <ClInclude Include="hats.hpp" />
     <ClInclude Include="bolt.hpp" />
+    <ClInclude Include="evening.hpp" />
     <ClInclude Include="featured.hpp" />
+    <ClInclude Include="shadow.hpp" />
+    <ClInclude Include="struck.hpp" />
     <ClInclude Include="thread.hpp" />
     <ClInclude Include="ink.hpp" />
     <ClInclude Include="goback.hpp" />
@@ -1531,7 +1534,10 @@
     <ClCompile Include="followed.cpp" />
     <ClCompile Include="hats.cpp" />
     <ClCompile Include="bolt.cpp" />
+    <ClCompile Include="evening.cpp" />
     <ClCompile Include="featured.cpp" />
+    <ClCompile Include="shadow.cpp" />
+    <ClCompile Include="struck.cpp" />
     <ClCompile Include="thread.cpp" />
     <ClCompile Include="ink.cpp" />
     <ClCompile Include="goback.cpp" />

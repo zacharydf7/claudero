@@ -2561,6 +2561,20 @@ QuestInfoList[90621] = {
 	},
 	Summary = "The Inkwell"
 }
+QuestInfoList[90623] = {
+	Title = "The Last Blow: Mind the Blow",
+	Description = {
+		"Nearly There, on the lane in the southwest of Selvage, wants to see you do three things down in Evenfall. Pin a creature: stand on its shadow, which falls to the east, and it can't move. Get a Hallmarked one to bring its blow down on at least two of them: stand in the middle, wait for the mark on the ground, and walk out. And beat one while it's Struck, in the first seconds after such a blow has hit it. Then go back to Nearly There."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[90624] = {
+	Title = "The Last Blow: No Such Address",
+	Description = {
+		"Nearly There would like to know whether the Allfather ever got to Evenfall. Ask around: your map marks everybody you can ask, and what you've heard is in your quest log. They're honest people, and nobody knows him by that name. Have a look at their shadows, too. If somebody won't show you his, find out what would bring him out into the sun."
+	},
+	Summary = "Evenfall"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2672,6 +2686,13 @@ QuestInfoList[99017] = {
 		"Whatsername, at the Front in the Bottom Drawer, has five names for the five people in the back row of a family picture, and can't put them together. The picture lies among the portraits, north of the middle. Five of the portraits around it have something written on their backs. Your map marks them all, and your quest log keeps what they say. When you know who's who, tell Whatsername. She can feel how many are right."
 	},
 	Summary = "The Bottom Drawer"
+}
+QuestInfoList[99018] = {
+	Title = "Home Before Dark",
+	Description = {
+		"Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall."
+	},
+	Summary = "Evenfall"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3323,6 +3344,13 @@ QuestInfoList[96079] = {
 	},
 	Summary = "The Vacancy"
 }
+QuestInfoList[96081] = {
+	Title = "Hat: Straw Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Straw Hat for 120 Scrap of Dusk, 5 Gilt Feather and 1,100,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[96080] = {
 	Title = "Hat: Little Feather Hat",
 	Description = {
@@ -3845,6 +3873,48 @@ QuestInfoList[90622] = {
 		"Window 2, in the middle of Folio, has a folder about you with one blank page in it. Take the page to Burin, next to the page on the wall in the west of Selvage. He cuts a keystone into it: one of two rules made for your class. Then beat 40 monsters on the Vacancy's maps with it: the Long Desk, Folio, Underfoot, the Bottom Drawer or the Inkwell. Only what you strike down yourself counts. Then take the page back to Window 2. Once the quest is done, you can change the keystone for free at any time."
 	},
 	Summary = "Folio"
+}
+QuestInfoList[97121] = {
+	Title = "No Such Address: Bettany",
+	Description = {
+		"An Allfather? No. There's only Harbard, at the smithy, who has nobody. He never comes for his bread: she leaves it on his sill, where it's dark. Her shadow has a rolling pin under one arm. So does she."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[97122] = {
+	Title = "No Such Address: Mossop",
+	Description = {
+		"Harbard can't abide a squeak. The one time Mossop let the weathercock go dry, Harbard was out in the road in the sun, in his apron. So Mossop oils it every evening. Mossop's shadow has a little can in its hand, but he doesn't: he must have put it down somewhere."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[97123] = {
+	Title = "No Such Address: Rufus Tine",
+	Description = {
+		"Harbard shoes the horse from the doorway, and never takes one step out of it. It's lighter out here, Rufus said. \"That's what's the matter with it,\" said Harbard. Rufus's shadow leans on a pitchfork. So does he."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[97124] = {
+	Title = "No Such Address: Lettie",
+	Description = {
+		"Everything that's addressed to the Allfather goes back: no such address. Harbard told her once that he's out, if anybody writes, and he was pleased to hear that nobody had. Her shadow has a hat with a bird on it. The bird is made of straw."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[97125] = {
+	Title = "No Such Address: Grandad Poole",
+	Description = {
+		"He used to feel somebody looking at him from up there. It stopped about when Harbard moved in. The one time Harbard came to the pond, he stayed under the willow, and he was talking to his own shoulder. Two birds stand by Grandad's shadow. They're ducks."
+	},
+	Summary = "Evenfall"
+}
+QuestInfoList[97126] = {
+	Title = "No Such Address: Harbard",
+	Description = {
+		"He says he doesn't know any Allfather. He does gates and hinges. He hasn't got a shadow to look at: he's standing in the smithy's, and when you step to the side, so does he. Sun's bad for the iron, he says."
+	},
+	Summary = "Evenfall"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

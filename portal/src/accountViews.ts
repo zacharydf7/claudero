@@ -130,8 +130,9 @@ export function stackCell(database: Database, stack: ItemStack) {
     html`${i ? ", " : ""}${card ? itemLink(card) : "a card"}`)}</span>` : "";
   const state = html`${stack.identified ? "" : html` <span class="muted">(unidentified)</span>`}${stack.broken
     ? html` <span class="down">(broken)</span>` : ""}`;
-  const options = stack.options.length ? html`<ul class="options">${stack.options.map(([id, value]) =>
-    html`<li>${optionText(database, id, value)}</li>`)}</ul>` : "";
+  const options = stack.options.length || stack.ancient ? html`<ul class="options">${stack.options.map(([id, value]) =>
+    html`<li>${optionText(database, id, value)}</li>`)}${stack.ancient
+    ? html`<li>Ancient: ${optionText(database, ...stack.ancient)}</li>` : ""}</ul>` : "";
   return html`${stack.refine ? `+${stack.refine} ` : ""}${name}${stack.step ? ` (${gearStepName(stack.step)})`
     : ""}${withCards}${state}${options}`;
 }

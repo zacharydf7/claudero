@@ -224,6 +224,8 @@ export interface ItemStack {
   cards: number[];
   /** [random option ID, value] for each random option it rolled. */
   options: [number, number][];
+  /** An Ancient's extra bonus (npc/custom/ancient.txt), as one of those. */
+  ancient?: [number, number];
   /** Its unique ID, as text since it can pass 2^53; starting items all share 0. */
   uniqueId: string;
   /** Marked as a favorite in the bag, which keeps the Salvager off it. */

@@ -36,7 +36,7 @@ test("parseGuide_ShouldThrow_WhenGivenNoTitle", () => {
 
 test("loadGuides_ShouldLoadEveryGuide_WhenCalled", () => {
   assert.deepEqual(loadGuides().map((guide) => guide.slug),
-    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "vacancy", "hall", "reckoning", "commands", "camp", "loot", "garden", "gathering", "shadow-gear", "training", "masterworks",
+    ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "vacancy", "anvil", "hall", "reckoning", "commands", "camp", "loot", "garden", "gathering", "shadow-gear", "training", "masterworks",
       "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory", "ascendancy",
       "ventures", "waystones", "rifts", "relics", "christmas"]);
 });
@@ -380,11 +380,11 @@ test("lootGuide_ShouldGiveTheAreaStonesDropRate_WhenGivenEveryThirdClassArea", (
   const script = readFileSync(new URL("../../npc/custom/loot.txt", import.meta.url), "utf8");
   const loot = readFileSync(new URL("../src/guides/loot.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const [kills, forge, vacancy] = loot.match(new RegExp(": about one kill in (\\d+), or one in (\\d+) at the Forge's Heart "
-    + "and in the Unmade and one in (\\d+) in the Vacancy, but"))!.slice(1).map(Number);
+    + "and in the Unmade and one in (\\d+) in the Vacancy and the Last Anvil, but"))!.slice(1).map(Number);
   const chance = Number(script.match(/\.BandStoneChance = (\d+);/)![1]);  // out of 10,000
   const rates = script.match(/setarray \.MaterialRate,(.*);/)![1].split(",").map(Number).slice(5);
   for (const [i, rate] of rates.entries()) {
-    const said = i === 5 || i === 6 ? forge : i === 8 ? vacancy : kills;
+    const said = i === 5 || i === 6 ? forge : i >= 8 ? vacancy : kills;
     assert.ok(Math.abs(10000 / (chance * rate / 100) / said - 1) < 0.06, `one in ${said} at ${rate}%`);
   }
 });

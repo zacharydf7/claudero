@@ -3861,6 +3861,17 @@ bool itemdb_isstackable2( const item_data *id );
 #define itemdb_isstackable(nameid) itemdb_isstackable2(itemdb_search(nameid))
 bool itemdb_isNoEquip( const item_data *id, uint16 m);
 
+/// Custom: an Ancient item (#313) has one bonus more than the MAX_ITEM_RDM_OPT that items have room for. It's kept in the
+/// params of the others but for the first one's, which has the Artisan's locks (crafting.txt), so it's saved and
+/// handed on wherever they are. The client doesn't show it.
+struct s_ancient {
+	uint16 id = 0; ///< The random option, or 0 for an item that isn't Ancient
+	int16 value = 0;
+};
+
+s_ancient item_ancient( const item& it );
+void item_make_ancient( item& it, const s_ancient& bonus );
+
 bool itemdb_parse_roulette_db(void);
 
 void itemdb_gen_itemmoveinfo();

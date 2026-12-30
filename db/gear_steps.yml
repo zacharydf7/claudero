@@ -89,3 +89,11 @@ Body:
     Stats: 90
     Range: 200
     Bonus: 50
+  - Step: 10
+    Name: Anvil
+    Level: 255
+    Stone: 60850
+    Stones: 6
+    Stats: 100
+    Range: 225
+    Bonus: 55

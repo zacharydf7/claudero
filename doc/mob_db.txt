@@ -234,6 +234,20 @@ once in 30 seconds, and 'Sheds' for one that no ink holds within 3 cells of.
 
 ---------------------------------------
 
+Shadow: How many cells the monster's shadow reaches to the east of it, on maps with the mapflag 'shadows' (custom,
+src/map/shadow.hpp), where whoever stands on it pins the monster. 0 is for one with no shadow to stand on. (Default: the
+mapflag's number, one fewer for a small monster and one more for a large one)
+
+---------------------------------------
+
+Evening: What the monster makes of the low sun, on maps with the mapflag 'shadows' (custom, src/map/evening.hpp). 'Faces':
+it looks at the sun, so it only sees what's west of it. 'Mends': it goes and stands on the shadow of the monster near it
+that's hurt worst, and gives it 6% of its HP a second from there, or a boss 1%. 'Drops': it waits out of sight until a
+player is close, drops onto their shadow and stands on it. 'Treads': a player can't walk while it stands on their shadow,
+for 2.5 seconds at most.
+
+---------------------------------------
+
 GoesBack: Whether the monster goes back to where it was first hurt, with all its HP, once it's down to a third of it, on
 maps with the mapflag 'goback'. (Default: false)
 

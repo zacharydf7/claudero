@@ -1260,7 +1260,7 @@ test("materialRows_ShouldKeepEachSupplyWithinTheRule_WhenGivenTheSavedBenchmarks
 
 test("refineTimes_ShouldReachPlus15InAboutTenHoursAndPlus20InAboutThirtyMore_WhenGivenTheSavedBenchmarks", () => {
   const times = refineTimes(game, materialRows(game, readJson("./benchmarks.json")));
-  assert.equal(times.length, 18);
+  assert.equal(times.length, 20);
   for (const { band, to, median } of times) {
     const goal = to === 15 ? 10 : 30;
     assert.ok(median >= goal * 0.8 && median <= goal * 1.2, `${band} to +${to}: ${median} hours`);
@@ -1276,15 +1276,15 @@ test("savedMarks_ShouldHaveEveryBandsIncome_WhenThePaceReportIsUpToDate", () => 
 test("marksIncome_ShouldBeASteadyStreamThatMakesPurchasesAChoice_WhenGivenTheSavedBenchmarks", () => {
   const rows = marksIncome(game, readJson("./benchmarks.json"));
   assert.equal(rows.length, BANDS.length);
-  const vacancy = readFileSync(new URL("../../npc/custom/vacancy.txt", import.meta.url), "utf8");
-  const vacantMaps = vacancy.match(/setarray \$@VacantMaps\$, (.*);/)![1].split(",").length;
+  const anvil = readFileSync(new URL("../../npc/custom/anvil.txt", import.meta.url), "utf8");
+  const anvilMaps = anvil.match(/setarray \$@AnvilMaps\$, (.*);/)![1].split(",").length;
   for (const { band, perHour, chase, wantsOverIncome } of rows) {
     // A 20-Mark Battle Manual takes about an hour, and no less than a fifth under it. The Standstill is at the top, with
     // the most cards to find and many scarce monsters (#327): a band past 25 needs lower pay, not a higher limit.
     assert.ok(perHour >= 15 && perHour <= 25, `${band}: ${perHour} Marks an hour`);
-    // About 40 hours, but less in the first acts, which have the lowest prices. The Vacancy has fewer cards to find
-    // while the first of its maps is its only one (#312).
-    const firstMapOnly = band === "vacancy" && vacantMaps === 1;
+    // About 40 hours, but less in the first acts, which have the lowest prices. The Last Anvil has fewer cards to
+    // find while the first of its maps is its only one (#313).
+    const firstMapOnly = band === "anvil" && anvilMaps === 1;
     assert.ok(chase.hours <= (firstMapOnly ? 50 : 40 * 1.1), `${band}: ${chase.hours} hours to its dearest unique`);
     assert.ok(wantsOverIncome >= 2, `${band}: ${wantsOverIncome} times its income`);
   }

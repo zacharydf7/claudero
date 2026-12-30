@@ -69,6 +69,7 @@
 #include "pet.hpp"
 #include "quest.hpp"
 #include "storage.hpp"
+#include "struck.hpp"
 #include "thread.hpp"
 
 using namespace rathena;
@@ -273,6 +274,8 @@ struct Script_Config script_config = {
 	"OnNPCKillEvent", //kill_mob_event_name
 	"OnNPCSlideEvent", //slide_mob_event_name (Custom)
 	"OnPCInkRingEvent", //ink_ring_event_name (Custom)
+	"OnPCPinEvent", //pin_event_name (Custom)
+	"OnPCBlowEvent", //blow_event_name (Custom)
 	"OnPCLoginEvent", //login_event_name
 	"OnPCLogoutEvent", //logout_event_name
 	"OnPCLoadMapEvent", //loadmap_event_name
@@ -7054,7 +7057,7 @@ BUILDIN_FUNC(viewpointmap) {
  * @param x First position of random option id array from the script
  **/
 static bool script_getitem_randomoption(struct script_state *st, map_session_data* sd, struct item *it, const char *funcname, int32 x) {
-	int32 i, opt_id_n;
+	int32 i;
 	struct script_data *opt_id = script_getdata(st,x);
 	struct script_data *opt_val = script_getdata(st,x+1);
 	struct script_data *opt_param = script_getdata(st,x+2);
@@ -7124,8 +7127,6 @@ static bool script_getitem_randomoption(struct script_state *st, map_session_dat
 	}
 
 	opt_id_ref = reference_getref(opt_id);
-	opt_id_n = script_array_highest_key(st, sd, opt_id_var, opt_id_ref);
-
 	opt_val_ref = reference_getref(opt_val);
 	opt_param_ref = reference_getref(opt_param);
 
@@ -7137,7 +7138,7 @@ static bool script_getitem_randomoption(struct script_state *st, map_session_dat
 	opt_val_idx = reference_getindex(opt_val);
 	opt_param_idx = reference_getindex(opt_param);
 	
-	for (i = 0; i < opt_id_n && i < MAX_ITEM_RDM_OPT; i++) {
+	for (i = 0; i < MAX_ITEM_RDM_OPT; i++) {	// Custom: all of them, since an Ancient's params go past its last bonus (item_ancient)
 		it->option[i].id = (int16)get_val2_num( st, reference_uid( opt_id_id, opt_id_idx + i ), opt_id_ref );
 		it->option[i].value = (int16)get_val2_num( st, reference_uid( opt_val_id, opt_val_idx + i ), opt_val_ref );
 		it->option[i].param = (char)get_val2_num( st, reference_uid( opt_param_id, opt_param_idx + i ), opt_param_ref );
@@ -19562,6 +19563,8 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_THREAD, md->thread);
 			getunitdata_sub(UMOB_GOLD, md->bolt.gold);
 			getunitdata_sub(UMOB_FAMILY, md->family);
+			getunitdata_sub(UMOB_FOUGHT, DIFF_TICK(md->fight.hurt, md->fight.began));
+			getunitdata_sub(UMOB_STRUCK, md->sc.hasSCE(SC_STRUCK));
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -20771,6 +20774,61 @@ BUILDIN_FUNC(drawthread)
 			to.push_back(id);
 	}
 	clif_thread(*src, to);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Marks the ground around a cell and brings a blow down there (struck.hpp), which leaves what it hits Struck. <GID> is
+/// any unit on that map: the mark goes when it does. The mark reaches <cells> from its middle and shows for <warns>
+/// milliseconds. The blow takes <hurts> percent of a player's Max HP.
+///
+/// strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>}}};
+BUILDIN_FUNC(strikeground)
+{
+	block_list *owner = map_id2bl(script_getnum(st, 2));
+
+	if (owner == nullptr) {
+		ShowError("buildin_strikeground: Unit %d doesn't exist.\n", script_getnum(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	s_hammer blow;
+
+	blow.m = owner->m;
+	blow.x = static_cast<int16>(script_getnum(st, 3));
+	blow.y = static_cast<int16>(script_getnum(st, 4));
+	if (script_hasdata(st, 5))
+		blow.cells = script_getnum(st, 5);
+	if (script_hasdata(st, 6))
+		blow.warns = script_getnum(st, 6);
+	if (script_hasdata(st, 7))
+		blow.hurts = script_getnum(st, 7);
+	return struck_blow(*owner, blow) ? SCRIPT_CMD_SUCCESS : SCRIPT_CMD_FAILURE;
+}
+
+/// The shade of a building on a map with MF_SHADOWS, in which nothing has a shadow of its own (shadow.hpp).
+///
+/// shadeground("<map>",<x1>,<y1>,<x2>,<y2>);
+BUILDIN_FUNC(shadeground)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+
+	if (m < 0) {
+		ShowError("buildin_shadeground: Unknown map %s.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	shadow_shade_add(m, { static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
+		static_cast<int16>(script_getnum(st, 5)), static_cast<int16>(script_getnum(st, 6)) });
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Whether a cell lies in a building's shade (shadeground).
+///
+/// inshade("<map>",<x>,<y>)
+BUILDIN_FUNC(inshade)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+
+	script_pushint(st, m >= 0 && shadow_shade(m, static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4))));
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -25688,6 +25746,12 @@ BUILDIN_FUNC(has_hateffect) {
 BUILDIN_FUNC(getrandomoptinfo) {
 	map_session_data *sd;
 	int32 val;
+	if (current_equip_opt_index == MAX_ITEM_RDM_OPT && current_equip_item_index != -1 && script_rid2sd(sd)) {	// Custom: an Ancient's
+		const s_ancient bonus = item_ancient(sd->inventory.u.items_inventory[current_equip_item_index]);
+
+		script_pushint(st, script_getnum(st, 2) == ROA_ID ? bonus.id : script_getnum(st, 2) == ROA_VALUE ? bonus.value : 0);
+		return SCRIPT_CMD_SUCCESS;
+	}
 	if (script_rid2sd(sd) && current_equip_item_index != -1 && current_equip_opt_index != -1 && sd->inventory.u.items_inventory[current_equip_item_index].option[current_equip_opt_index].id) {
 		int32 param = script_getnum(st, 2);
 
@@ -25798,7 +25862,8 @@ BUILDIN_FUNC(setrandomoption) {
 		log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
 		sd->inventory.u.items_inventory[i].option[index].id = id;
 		sd->inventory.u.items_inventory[i].option[index].value = value;
-		sd->inventory.u.items_inventory[i].option[index].param = param;
+		if (index == 0)	// Custom: the other options' params hold an Ancient's bonus (item_ancient), which stays
+			sd->inventory.u.items_inventory[i].option[index].param = param;
 		log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
 		// Updated in place, like repair, rather than taken off, handed back and put on again, which showed the
 		// player a "taken off", "You got" and "put on" line for every option set.
@@ -25811,6 +25876,47 @@ BUILDIN_FUNC(setrandomoption) {
 	ShowError("buildin_setrandomoption: No item equipped at pos %d (CID=%d/AID=%d).\n", pos, sd->status.char_id, sd->status.account_id);
 	script_pushint(st, 0);
 	return SCRIPT_CMD_FAILURE;
+}
+
+/// Makes a worn item Ancient with this extra bonus, or stops it with the ID 0 (item_ancient in itemdb.hpp).
+///
+/// setancient(<equipment slot>,<id>,<value>);
+BUILDIN_FUNC(setancient) {
+	map_session_data *sd;
+	const int32 pos = script_getnum(st, 2), id = script_getnum(st, 3);
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	const int32 i = equip_index_check(pos) ? pc_checkequip(sd, equip_bitmask[pos]) : -1;
+
+	if (i < 0 || (id != 0 && !random_option_db.exists(static_cast<uint16>(id)))) {
+		ShowError("buildin_setancient: No item at slot %d, or no random option %d.\n", pos, id);
+		return SCRIPT_CMD_FAILURE;
+	}
+	log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
+	item_make_ancient(sd->inventory.u.items_inventory[i], { static_cast<uint16>(id), static_cast<int16>(script_getnum(st, 4)) });
+	log_pick_pc(sd, LOG_TYPE_SCRIPT, -1, &sd->inventory.u.items_inventory[i]);
+	status_calc_pc(sd, SCO_NONE);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// The extra bonus of a worn item that's Ancient: its random option (ROA_ID, 0 for one that isn't) or its value
+/// (ROA_VALUE).
+///
+/// getancient(<equipment slot>,<type>)
+BUILDIN_FUNC(getancient) {
+	map_session_data *sd;
+	const int32 pos = script_getnum(st, 2);
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	const int32 i = equip_index_check(pos) ? pc_checkequip(sd, equip_bitmask[pos]) : -1;
+	const s_ancient bonus = i < 0 ? s_ancient{} : item_ancient(sd->inventory.u.items_inventory[i]);
+
+	script_pushint(st, script_getnum(st, 3) == ROA_ID ? bonus.id : bonus.value);
+	return SCRIPT_CMD_SUCCESS;
 }
 
 /// Returns the number of stat points needed to change the specified stat by val.
@@ -29538,6 +29644,9 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(inkboots,"ii?"),
 	BUILDIN_DEF(looseend,"ii?"),
 	BUILDIN_DEF(tiethread,"iii*"),
+	BUILDIN_DEF(strikeground,"iii???"),
+	BUILDIN_DEF(shadeground,"siiii"),
+	BUILDIN_DEF(inshade,"sii"),
 	BUILDIN_DEF(drawthread,"i*"),
 	BUILDIN_DEF(laythread,"i*"),
 	BUILDIN_DEF(mobhole,"sii"),
@@ -29738,6 +29847,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getrandomoptinfo, "i"),
 	BUILDIN_DEF(getequiprandomoption, "iii?"),
 	BUILDIN_DEF(setrandomoption,"iiiii?"),
+	BUILDIN_DEF(setancient,"iii"),
+	BUILDIN_DEF(getancient,"ii"),
 	BUILDIN_DEF(needed_status_point,"ii?"),
 	BUILDIN_DEF(needed_trait_point, "ii?"),
 	BUILDIN_DEF(jobcanentermap,"s?"),

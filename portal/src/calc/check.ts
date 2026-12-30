@@ -22,7 +22,7 @@ export type SavedCharacter = {
   traits: number[];
   /** Its inventory, with what it wears marked by `equip`. */
   items: Array<{ itemId: number; equip: number; refine: number; step: number; broken: boolean;
-    cards: number[]; options: [number, number][] }>;
+    cards: number[]; options: [number, number][]; ancient?: [number, number] }>;
   skills: Map<number, number>;
   /** training.txt's JobTrained bits: 1 for the first class left at job 50, 2 for the transcendent one. */
   jobTrained: number;
@@ -69,7 +69,8 @@ export function characterBuild(game: Game, character: SavedCharacter): Build {
     const row: InventoryRow = { nameid: item.itemId, equip: item.equip, refine: item.refine,
       enchantgrade: item.step, card0: item.cards[0] ?? 0, card1: item.cards[1] ?? 0, card2: item.cards[2] ?? 0,
       card3: item.cards[3] ?? 0 };
-    item.options.forEach(([id, value], i) => {
+    // An Ancient's extra bonus is its sixth.
+    [...item.options, ...item.ancient ? [item.ancient] : []].forEach(([id, value], i) => {
       row[`option_id${i}`] = id;
       row[`option_val${i}`] = value;
     });

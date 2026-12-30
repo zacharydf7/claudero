@@ -1,4 +1,6 @@
-"""Run with: python -m unittest discover -s deploy -p "test_*.py" """
+"""One test needs Lua: python -m pip install lupa
+
+Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import hashlib
 import importlib
 import json
@@ -10,6 +12,11 @@ from pathlib import Path
 from unittest import mock
 
 from translation import SYSTEM_NAMES
+
+try:
+    from lupa.lua51 import LuaRuntime
+except ImportError:
+    LuaRuntime = None
 
 build_patch = importlib.import_module("build-patch")
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +39,15 @@ class BuildPatchTests(unittest.TestCase):
             left = [name for name in left if name not in taken]
 
         self.assertLess(sum((DATA.parent / name).stat().st_size for name in left), 50_000_000)
+
+    @unittest.skipUnless(LuaRuntime, "needs Lua: python -m pip install lupa")
+    def test_our_quests_and_achievements_should_load_when_the_client_reads_them(self):
+        """A mistake in one of these files costs every player the whole list, the official entries included."""
+        for name, table in (("quests", "QuestInfoList"), ("achievements", "achievement_tbl")):
+            lua = LuaRuntime()
+            lua.execute(f"{table} = {{}}")
+            lua.execute((ROOT / f"deploy/client/{name}.lua").read_text(encoding="utf-8"))
+            self.assertGreater(len(list(lua.globals()[table])), 0)
 
     def test_main_should_list_each_file_as_it_is_on_disk_when_it_runs_again_after_a_change(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -607,6 +607,7 @@ enum _sp {
 	SP_TIE_NEAREST, SP_TIED_RATE, // 2130-2131
 	SP_LEARNS, SP_FIRST_BLOW, // 2132-2133
 	SP_PAGE, SP_PAGE_RUNE, // 2134-2135
+	SP_FROM_BEHIND = 2136,
 };
 
 enum _look {
@@ -722,6 +723,8 @@ enum e_mapflag : int16 {
 	MF_AGING, // Monsters age in gold water and get younger in silver, by <value> (e_aging in age.hpp)
 	MF_GOBACK, // Monsters go back to where they were first hurt, and players every <value> seconds (goback.hpp)
 	MF_FEATURED, // A Memory Rift's map with a theme (e_featured in featured.hpp) this week
+	MF_SHADOWS, // Everything throws a shadow <value> cells long, and is pinned by who stands on it (shadow.hpp)
+	MF_HALLMARK, // One monster in every pack is Hallmarked (struck.hpp)
 	MF_MOTION, // The motions that have been passed there, a bit for each e_motion (motions.hpp)
 	MF_MAX
 };

@@ -1127,6 +1127,10 @@ Body:
     Title: "Who Gets the Pen: The Pen"
   - Id: 90622
     Title: Your Name Here
+  - Id: 90623
+    Title: "The Last Blow: Mind the Blow"
+  - Id: 90624
+    Title: "The Last Blow: No Such Address"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1159,6 +1163,8 @@ Body:
     Title: The Other Sock
   - Id: 99017
     Title: Who's Who
+  - Id: 99018
+    Title: Home Before Dark
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1401,6 +1407,8 @@ Body:
     Title: "Hat: Drooping Bunny"
   - Id: 96079
     Title: "Hat: Black Veil"
+  - Id: 96081
+    Title: "Hat: Straw Hat"
   - Id: 96080
     Title: "Hat: Little Feather Hat"
   - Id: 96075
@@ -1580,6 +1588,18 @@ Body:
     Title: "Counting Heads: Lauga"
   - Id: 97120
     Title: "Counting Heads: Sunna"
+  - Id: 97121
+    Title: "No Such Address: Bettany"
+  - Id: 97122
+    Title: "No Such Address: Mossop"
+  - Id: 97123
+    Title: "No Such Address: Rufus Tine"
+  - Id: 97124
+    Title: "No Such Address: Lettie"
+  - Id: 97125
+    Title: "No Such Address: Grandad Poole"
+  - Id: 97126
+    Title: "No Such Address: Harbard"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

@@ -30,9 +30,10 @@ class ActQuestTests(unittest.TestCase):
         # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's, and
         # A2Vex counts what Vex Calloway owes a character all over Act 2. A6Signed and A6Carried go with Toggle's form,
         # which she hands out in Selvage, to the gods and things on the Long Desk. She also starts and ends What Did He
-        # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot.
+        # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
+        # address in Selvage is looked for in Evenfall (A6Address).
         shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took',
-                  'A6Button'}
+                  'A6Button', 'A6Address'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

@@ -52,6 +52,9 @@ BONUS = {
     # The percent more damage to whatever still has all of its HP: only the first of the hits that a kill takes, and more of
     # it the sooner things fall.
     'bFirstBlow': .35,
+    # The percent more damage from where a monster isn't looking. It turns to whoever it fights, so alone it takes a pinned
+    # one, a summon or a trap, or whatever's after somebody else.
+    'bFromBehind': .35,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

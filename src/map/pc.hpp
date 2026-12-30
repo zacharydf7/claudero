@@ -645,6 +645,8 @@ public:
 	std::deque<s_moment> past; // Custom: where they were in the last seconds (goback.hpp)
 	t_tick went_back; // Custom: when a hit that would have killed them last put them back, 0 for never
 	s_still still; // Custom: for maps with MF_STANDSTILL
+	int32 pins = 0; // Custom: the monster whose shadow they stand on (shadow.hpp)
+	s_trodden trodden; // Custom: what stands on theirs (evening.hpp)
 	s_ink ink; // Custom: the line their boots are drawing (ink.hpp)
 	t_tick pricked = 0; // Custom: when something with Pricks last hurt them (mob_prick)
 	int32 laid_thread = 0; // Custom: the thread on the floor that a script has laid for them (thread.hpp)
@@ -733,6 +735,7 @@ public:
 		int32 tie_nearest, tied_rate; // bTieNearest, bTiedRate: the percent of a hit that the monster nearest to its target takes, and the percent more damage to monsters on a thread (thread.hpp)
 		int32 learns; // bLearns: the percent more damage to monsters of the race that was killed last (family.hpp)
 		int32 first_blow; // bFirstBlow: the percent more damage to monsters with all of their HP (motions.hpp)
+		int32 from_behind; // bFromBehind: the percent more damage to monsters that don't face their attacker (evening.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)

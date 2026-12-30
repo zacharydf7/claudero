@@ -33226,6 +33226,298 @@ Body:
     Ai: 01
     Modes:
       CanAttack: false
+  # Evenfall (npc/custom/evenfall.txt, #313), where the sun is low and everything throws a long shadow (Shadow and Evening,
+  # src/map/shadow.hpp and evening.hpp). The three children only run away (Home Before Dark).
+  - Id: 31959
+    AegisName: A6_TURNSOLE
+    Name: Turnsole
+    Level: 255
+    Hp: 10800000
+    BaseExp: 1180000
+    JobExp: 1522200
+    Attack: 5700
+    Attack2: 2750
+    Defense: 620
+    MagicDefense: 44
+    Resistance: 80
+    MagicResistance: 380
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1300
+    AttackMotion: 768
+    ClientAttackMotion: 432
+    DamageMotion: 432
+    Ai: 05
+    Evening: Faces
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 3500
+      - Item: Turnsole_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31960
+    AegisName: A6_LATE_MARROW
+    Name: Late Marrow
+    Level: 255
+    Hp: 4900000
+    BaseExp: 440000
+    JobExp: 567600
+    Attack: 5800
+    Attack2: 580
+    Defense: 460
+    MagicDefense: 16
+    Resistance: 60
+    MagicResistance: 60
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 900
+    AttackMotion: 800
+    ClientAttackMotion: 432
+    DamageMotion: 288
+    Ai: 13
+    Shadow: 0
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 1800
+      - Item: Late_Marrow_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31961
+    AegisName: A6_DRAYMAN
+    Name: Drayman
+    Level: 258
+    Hp: 25000000
+    BaseExp: 2250000
+    JobExp: 2902500
+    Attack: 8300
+    Attack2: 830
+    Defense: 1080
+    MagicDefense: 26
+    Resistance: 420
+    MagicResistance: 100
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1600
+    AttackMotion: 1200
+    ClientAttackMotion: 672
+    DamageMotion: 288
+    Ai: 13
+    Shadow: 5
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 5000
+      - Item: Drayman_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31962
+    AegisName: A6_DUSK_SPROUT
+    Name: Dusk Sprout
+    Level: 256
+    Hp: 8400000
+    BaseExp: 880000
+    JobExp: 1135200
+    Attack: 5400
+    Attack2: 540
+    Defense: 580
+    MagicDefense: 34
+    Resistance: 150
+    MagicResistance: 150
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1200
+    AttackMotion: 768
+    ClientAttackMotion: 288
+    DamageMotion: 576
+    Ai: 13
+    Evening: Mends
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 2800
+      - Item: Dusk_Sprout_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31963
+    AegisName: A6_NIGHTJAR
+    Name: Nightjar
+    Level: 257
+    Hp: 11000000
+    BaseExp: 1250000
+    JobExp: 1612500
+    Attack: 6400
+    Attack2: 640
+    Defense: 640
+    MagicDefense: 30
+    Resistance: 180
+    MagicResistance: 180
+    Str: 258
+    Agi: 258
+    Vit: 156
+    Int: 170
+    Dex: 302
+    Luk: 118
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 900
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 13
+    Evening: Drops
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 3500
+      - Item: Nightjar_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31964
+    AegisName: A6_WEATHERCOCK
+    Name: The Weathercock
+    Level: 259
+    Hp: 2100000000
+    BaseExp: 10500000
+    JobExp: 13545000
+    Attack: 9000
+    Attack2: 3900
+    Defense: 1040
+    MagicDefense: 62
+    Resistance: 240
+    MagicResistance: 240
+    Str: 270
+    Agi: 270
+    Vit: 178
+    Int: 260
+    Dex: 322
+    Luk: 164
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Evening: Treads
+    Drops:
+      - Item: Gilt_Feather
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Fair_Weather_Friend
+        Rate: 150
+      - Item: Weathercock_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31965
+    AegisName: A6_TAG_1
+    Name: Wick
+    Level: 1
+    Hp: 1000
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 120
+    DamageMotion: 288
+    Shadow: 3
+    Modes:
+      CanMove: true
+  - Id: 31966
+    AegisName: A6_TAG_2
+    Name: Tansy
+    Level: 1
+    Hp: 1000
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 120
+    DamageMotion: 288
+    Shadow: 3
+    Modes:
+      CanMove: true
+  - Id: 31967
+    AegisName: A6_TAG_3
+    Name: Osk
+    Level: 1
+    Hp: 1000
+    ChaseRange: 12
+    Size: Small
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 120
+    DamageMotion: 288
+    Shadow: 3
+    Modes:
+      CanMove: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

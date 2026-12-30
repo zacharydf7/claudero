@@ -1021,6 +1021,16 @@ OnPCInkRingEvent:
 This special label triggers for the player whose line of ink ('inkboots') has closed a ring. '@InkCaught' is how many
 monsters are inside. It runs even while the player has a dialog open, so it must not pause.
 
+OnPCPinEvent:
+
+This special label triggers for the player who has just pinned a monster by standing on its shadow (src/map/shadow.hpp).
+'@PinnedGid' is that monster's GID. It runs even while the player has a dialog open, so it must not pause.
+
+OnPCBlowEvent:
+
+This special label triggers for the player on whom a Hallmarked monster brought its blow down (src/map/struck.hpp), when
+it hits monsters. '@BlowHit' is how many. It runs even while the player has a dialog open, so it must not pause.
+
 OnPCLoadMapEvent:
 
 This special label triggers when a player steps in a map marked with the
@@ -8940,6 +8950,31 @@ the one they laid before. Without any cells it only takes that one away.
 
 ---------------------------------------
 
+*shadeground "<map>",<x1>,<y1>,<x2>,<y2>;
+
+The cells from <x1>,<y1> to <x2>,<y2> lie in a building's shade, on a map with the mapflag 'shadows'.
+Nothing in there has a shadow of its own, so nothing can be pinned, and nothing drops onto a player
+(src/map/shadow.hpp).
+
+---------------------------------------
+
+*inshade("<map>",<x>,<y>)
+
+Returns whether that cell lies in a building's shade (shadeground).
+
+---------------------------------------
+
+*strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>}}};
+
+Marks the ground around a cell and brings a blow down there, which leaves the monsters and players it
+hits Struck (SC_STRUCK: no RES and no MRES) and takes <hurts> percent of a player's Max HP (default
+35). The mark reaches <cells> cells from its middle (default 2) and shows for <warns> milliseconds first
+(default 1500). <GID> is any unit on that map, and the mark goes when it does (src/map/struck.hpp).
+Somebody a script struck has a val2 of 0 in SC_STRUCK, and after a Hallmarked monster's blow it's the
+player that blow was meant for.
+
+---------------------------------------
+
 *mobhole "<map>",<x>,<y>;
 
 Adds a mouse hole to a map: monsters with 'Bolts: Hole' in mob_db.yml run to the nearest one and
@@ -9280,6 +9315,9 @@ Parameters (indexes) for monsters are:
 	UMOB_ECHOED (read only: 1 while an echo lands on the monster, on a map with MF_ECHO, also when that kills it)
 	UMOB_GOBACK (read only: 1 while a monster with GoesBack has an image to go back to, on a map with MF_GOBACK, 2 when it's
 		about to, 3 once it has or can't anymore)
+	UMOB_STRUCK (read only: whether the monster is Struck, SC_STRUCK, also in its kill's events)
+	UMOB_FOUGHT (read only: the milliseconds between the first and the last hit of the fight it's in. 30 seconds without
+		one end a fight)
 
 -----
 
@@ -11639,7 +11677,23 @@ index parameter can be 0 to MAX_ITEM_RDM_OPT-1 (default 0-4).
 
 ID - ID of random option. See db/item_randomopt_db.yml for constants.
 Value - Value of random option
-Param - Parameter of random option
+Param - Parameter of random option. Only the first one's (index 0) is set: the others' hold an
+        Ancient item's extra bonus (setancient)
+
+---------------------------------------
+
+*setancient(<equipment slot>,<id>,<value>);
+
+Makes the item the attached player wears in <equipment slot> Ancient, with this random option as an
+extra bonus after its own, or stops it with the ID 0. The client doesn't show it (item_ancient in
+src/map/itemdb.cpp).
+
+---------------------------------------
+
+*getancient(<equipment slot>,<type>)
+
+Returns the extra bonus of an Ancient item that the attached player wears: its random option's ID for
+ROA_ID, 0 if the item isn't Ancient, or its value for ROA_VALUE.
 
 ---------------------------------------
 

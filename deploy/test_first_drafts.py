@@ -13,8 +13,8 @@ from test_skyfall import reachable
 
 ROOT = Path(__file__).resolve().parents[1]
 NPC = ROOT / 'npc/custom'
-SCRIPT, ACT, HOOKS, ROOTS, STILL, VACANCY = ((NPC / f'{name}.txt').read_text(encoding='utf-8') for name in (
-    'first_drafts', 'act6', 'killhook', 'loose_roots', 'standstill', 'vacancy'))
+SCRIPT, ACT, HOOKS, ROOTS, STILL, VACANCY, ANVIL = ((NPC / f'{name}.txt').read_text(encoding='utf-8') for name in (
+    'first_drafts', 'act6', 'killhook', 'loose_roots', 'standstill', 'vacancy', 'anvil'))
 MAP = 'a6_draft'
 ARRIVAL = (132, 65)
 KINDS = range(31785, 31790)
@@ -94,9 +94,9 @@ class FirstDraftsTests(unittest.TestCase):
         [listed] = re.findall(r'setarray \.Cards,(.*?);', STORY, re.S)
         ids = {item.get('AegisName'): item['Id'] for item in
                yaml.safe_load((ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8'))['Body']}
-        # The Standstill and the Vacancy have their own cards
+        # The Standstill, the Vacancy and the Last Anvil have their own cards
         later = ''.join(re.search(rf'setarray \$@{name}Maps\$, (.*?);', script, re.S)[1]
-                        for name, script in (('Still', STILL), ('Vacant', VACANCY)))
+                        for name, script in (('Still', STILL), ('Vacant', VACANCY), ('Anvil', ANVIL)))
         spawned = {int(mob) for name, mob in re.findall(
             r'^(a6_\w+),\d+,\d+,\d+,\d+\tmonster\t[^\t]+\t(\d+)', ACT, re.M) if f'"{name}"' not in later}
         cards = {ids[drop['Item']] for mob in spawned for drop in MOBS[mob].get('Drops', [])

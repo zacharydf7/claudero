@@ -1,0 +1,808 @@
+//===== EvermoreRO Script ====================================
+//= Evenfall (a6_even, act6.txt, #313), the first map of the Last Anvil, levels 255 to 259: the last village on the
+//= road, in the last hour of light.
+//= - Long shadows (src/map/shadow.hpp, evening.hpp): whoever stands on a creature's shadow pins it, and some of what
+//=   lives here has its own use for a shadow. In a building's shade nothing has one (shadeground).
+//= - No Such Address (90624), part one of The Last Blow: five villagers, a smith who never comes out of the shade, and
+//=   the one thing that he can't leave alone. A6Address has a bit for each villager asked about the smith (1 to 16), one
+//=   for each whose shadow the player has looked at (32 to 512), and 1024 for the smith's, 2048 for the oil can taken,
+//=   4096 for the smith seen in the sun and 8192 for the can put back. A6Harbard is what the player called him: 1 for
+//=   Allfather, 2 for Harbard.
+//= - Home Before Dark (99018): three children who won't come in. A6Home has a bit for each that the player has caught.
+//= - Lull keeps an evening in a jar (F_OpenJar, anvil.txt) for Scraps of Dusk.
+//= - The Weathercock, the boss (WeatherFight).
+//============================================================
+a6_even	mapflag	loadevent
+a6_even	mapflag	shadows	3
+a6_even	mapflag	hallmark
+
+-	script	EvenShade	-1,{
+OnInit:
+	// The shade of the chapel, the smithy and the six houses, from the map's baked light
+	shadeground "a6_even", 137, 208, 145, 219;
+	shadeground "a6_even", 117, 221, 135, 221;
+	shadeground "a6_even", 135, 217, 147, 219;
+	shadeground "a6_even", 270, 242, 278, 247;
+	shadeground "a6_even", 279, 244, 286, 245;
+	shadeground "a6_even", 157, 232, 168, 244;
+	shadeground "a6_even", 169, 237, 175, 246;
+	shadeground "a6_even", 176, 241, 180, 243;
+	shadeground "a6_even", 169, 233, 175, 234;
+	shadeground "a6_even", 209, 241, 223, 249;
+	shadeground "a6_even", 209, 237, 213, 250;
+	shadeground "a6_even", 191, 250, 194, 254;
+	shadeground "a6_even", 214, 240, 219, 251;
+	shadeground "a6_even", 188, 254, 203, 254;
+	shadeground "a6_even", 254, 224, 259, 233;
+	shadeground "a6_even", 249, 223, 253, 229;
+	shadeground "a6_even", 236, 223, 241, 226;
+	shadeground "a6_even", 246, 228, 248, 233;
+	shadeground "a6_even", 253, 230, 264, 232;
+	shadeground "a6_even", 157, 147, 168, 156;
+	shadeground "a6_even", 157, 144, 161, 146;
+	shadeground "a6_even", 228, 153, 244, 163;
+	shadeground "a6_even", 236, 164, 243, 165;
+	shadeground "a6_even", 231, 152, 234, 165;
+	shadeground "a6_even", 245, 161, 250, 162;
+	shadeground "a6_even", 276, 158, 289, 166;
+	shadeground "a6_even", 266, 157, 273, 160;
+	shadeground "a6_even", 290, 164, 295, 166;
+	shadeground "a6_even", 279, 167, 291, 167;
+	shadeground "a6_even", 146, 213, 171, 216;
+	end;
+}
+
+//===== What there is to look at =============================
+a6_even,188,214,4	script	Supper#ev	CLEAR_NPC,{
+	mes "^777777A long table, with a white cloth on it, set for twelve. The bread's still warm. There's a card at " +
+		"every place, and they're all blank.^000000";
+	close;
+}
+a6_even,206,202,4	script	Well#ev	CLEAR_NPC,{
+	mes "^777777A long way down there's a bit of sky, the color of a peach, and somebody looking over the edge. " +
+		"Behind them it's the other half of the sky, and that one's dark blue.^000000";
+	close;
+}
+a6_even,305,186,4	script	The Door#ev	CLEAR_NPC,{
+	mes "^777777A wall, as far as you can see both ways, and a door in it. There's a brass plate where the handle " +
+		"goes, and ^0000FFfour holes for four screws^777777. There isn't a handle.^000000";
+	mes "^777777Somebody oils the hinges.^000000";
+	close;
+}
+a6_even,193,30,4	script	Mill Road#ev	2_BOARD1,{
+	mes "\"^0000FFTO THE MILL.^000000 UNDER WATER. BACK WHEN IT GOES DOWN.\"";
+	mes "^777777Under it, smaller: \"It's going down.\" And under that, in the first hand: \"It is not.\"^000000";
+	close;
+}
+
+//===== No Such Address ======================================
+// F_EvenMarks: whoever there's still to ask in No Such Address, and where the children of Home Before Dark play, on the
+// attached player's minimap.
+function	script	F_EvenMarks	{
+	.@asks = checkquest(90624) == 1 && !(A6Address & 8192);
+	setarray .@who$, "Bettany#ev", "Mossop#ev", "Rufus Tine#ev", "Lettie#ev", "Grandad Poole#ev";
+	for (.@k = 0; .@k < 5; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@who$[.@k];
+		viewpoint .@asks && (A6Address & 33 << .@k) != 33 << .@k ? 1 : 2, .@x, .@y, 171 + .@k, 0xFFCC44;
+	}
+	viewpoint .@asks && !(A6Address & 3072) ? 1 : 2, 274, 243, 176, 0xFFCC44;
+	viewpoint .@asks && A6Address & 2048 && !(A6Address & 4096) ? 1 : 2, 266, 229, 177, 0xFFE070;
+	viewpoint .@asks && A6Address & 4096 ? 1 : 2, 148, 210, 178, 0xFFCC44;
+	for (.@k = 0; .@k < 3; .@k++)
+		viewpoint checkquest(99018) == 1 && !(A6Home & 1 << .@k) ? 1 : 2, $@KidX[.@k], $@KidY[.@k], 181 + .@k, 0x99CCFF;
+	return;
+}
+
+// F_EvenStands: where the attached player sees Harbard, in the shade or out in the sun, and the children, at the table
+// once they're home.
+function	script	F_EvenStands	{
+	.@out = checkquest(90624) == 1 && A6Address & 2048 && !(A6Address & 4096);
+	if (.@out) {
+		cloakonnpcself "Harbard#ev";
+		cloakoffnpcself "Harbard#sun";
+	} else {
+		cloakoffnpcself "Harbard#ev";
+		cloakonnpcself "Harbard#sun";
+	}
+	if (checkquest(99018) == 2) {
+		cloakoffnpcself "Wick#ht";
+		cloakoffnpcself "Tansy#ht";
+		cloakoffnpcself "Osk#ht";
+	}
+	return;
+}
+
+// F_AskAround <number>, "<name>", "<about an Allfather>", "<about the smith>", "<their shadow>": one of the villagers
+// while No Such Address is on. Returns whether it is.
+function	script	F_AskAround	{
+	if (checkquest(90624) != 1 || A6Address & 4096)
+		return false;
+	.@k = getarg(0);
+	mes "[" + getarg(1) + "]";
+	mes getarg(2);
+	while (true) {
+		next;
+		.@ask = select("What about the smith?:Look at " + (.@k == 0 || .@k == 3 ? "her" : "his") + " shadow:Good " +
+			"evening") - 1;
+		if (.@ask == 2)
+			break;
+		if (.@ask)
+			mes getarg(4);
+		else {
+			mes "[" + getarg(1) + "]";
+			mes getarg(3);
+		}
+		if (A6Address & (.@ask ? 32 : 1) << .@k)
+			continue;
+		A6Address |= (.@ask ? 32 : 1) << .@k;
+		if ((A6Address & 33 << .@k) == 33 << .@k) {
+			callfunc "F_ClueNotes", 97121 + .@k, true;
+			callfunc "F_EvenMarks";
+		}
+	}
+	return true;
+}
+
+a6_even,198,226,4	script	Bettany#ev	4_F_HUWOMAN,{
+	if (callfunc("F_AskAround", 0, "Bettany",
+		"An ^0000FFAllfather^000000? We've got fathers. We've got one each. ^777777She dusts the flour off her " +
+			"hands.^000000 And then there's Harbard, who hasn't got anybody. What would he want with a thing like " +
+			"that?",
+		"He never comes for his bread. I leave it on his sill, and the money's always there already. \"Put it where " +
+			"it's ^0000FFdark^000000,\" he says. It's bread. It doesn't mind!",
+		"^777777It's long, and it's round in the middle, and it has a rolling pin under one arm. So does she.^000000")) {
+		if (checkquest(99018) == 2)
+			close;
+		next;	// she has something to ask for herself
+	}
+	mes "[Bettany]";
+	switch (checkquest(99018)) {
+	case -1:
+		callsub S_Meet;
+	case 1:
+		if (A6Home == 7)
+			callsub S_Home;
+		mes "Have you got them? ^777777She looks behind you.^000000 They're quick. ^0000FFCome at them from the " +
+			"east^000000, and step on their shadow. They know it's over when somebody's on their shadow. That's the " +
+			"rule.";
+		mes "^777777(That's " + callfunc("F_BitCount", A6Home) + " of 3. Where the others play is on your map.)^000000";
+		close;
+	}
+	mes "They ate two loaves, and they've gone out again. ^777777She looks at the sun. It looks back.^000000 It " +
+		"isn't dark. I did say, before dark.";
+	close;
+
+S_Meet:
+	mes "Supper's ready. ^777777She says it over your shoulder, to nobody, and quite loudly.^000000 It's been ready " +
+		"for years. And do they come in? ^0000FF\"It's not dark yet!\"^000000 And they're right. That's the awful " +
+		"thing.";
+	next;
+	mes "[Bettany]";
+	mes "Wick's in the barley. Tansy's down by the sunflowers. And Osk's at the pond, and he's not supposed to be. " +
+		"^0000FFYou'll never catch one by the collar^000000, I've tried.";
+	mes "But there's a rule. They made it up, so they keep it. ^0000FFIf somebody's standing on your shadow, you're " +
+		"caught.^000000";
+	next;
+	if (select("I'll bring them in:Not now") == 2)
+		close;
+	setquest 99018;
+	A6Home = 0;
+	callfunc "F_EvenMarks";
+	questinfo_refresh;
+	mes "[Bettany]";
+	mes "They stop when they're out of breath. It isn't often. And if they say I said they could stay out, ^0000FFI " +
+		"didn't.^000000";
+	close;
+
+S_Home:
+	mes "^777777There are three of them at the table, with three spoons, and nobody has told them to wash their " +
+		"hands.^000000 Look at that. Would you look at that. I've had to heat that soup up four thousand times.";
+	next;
+	callfunc "F_SideDone", 99018, "#AnvilLegacy", 4, 250, "Home Before Dark";
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 500000;
+	getitem 60850, 3;	// Anvil Tempering Stone
+	callfunc "F_EvenStands";
+	callfunc "F_EvenMarks";
+	questinfo_refresh;
+	mes "[Bettany]";
+	mes "They'll be out again as soon as I turn around. ^777777She doesn't turn around.^000000 Take something. No, " +
+		"take ^0000FFsomething^000000.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90623) != -1 && checkquest(99018) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99018) == 1 && A6Home == 7";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_even") {
+		callfunc "F_EvenMarks";
+		callfunc "F_EvenStands";
+	}
+	end;
+}
+
+a6_even,150,206,5	script	Mossop#ev	4_M_HUGRANFA,{
+	if (callfunc("F_AskAround", 1, "Mossop",
+		"An ^0000FFAllfather^000000? In the chapel? ^777777He thinks about it.^000000 There's a bucket, and there's " +
+			"the rope for the bell, and there's me. I do the sweeping. I'd have swept around him.",
+		"Harbard? He'll do you a hinge. Most of one. What he can't abide is a ^0000FFsqueak^000000. I let the " +
+			"weathercock go dry once, and he was out in the middle of the road before it had turned around twice. " +
+			"^0000FFIn the sun!^000000 In his apron! So I oil it, every evening. And it's always evening.",
+		"^777777It's thin, and bent over, and it's holding a little can by the handle. His own hands are empty. He " +
+			"must have ^0000FFput it down somewhere^777777.^000000"))
+		close;
+	mes "[Mossop]";
+	if (checkquest(90624) == 2)
+		mes "Somebody's been at my oil can. It was back where I'd left it, but the handle was facing the other way. " +
+			"^777777He looks at you for a bit.^000000 I don't mind. It got him out of the house.";
+	else
+		mes "Mind the step. There's nothing wrong with it. I just like people to mind it.";
+	close;
+}
+a6_even,138,250,6	script	Rufus Tine#ev	4_M_HUMAN_01,{
+	if (callfunc("F_AskAround", 2, "Rufus Tine",
+		"An ^0000FFAllfather^000000? What does he drive? You'd know a man by his horse. ^777777You tell him about " +
+			"the horse. He counts the legs, on his fingers, and he starts again on the other hand.^000000 No. I'd " +
+			"have noticed that.",
+		"Harbard does my shoes. The horse's. ^0000FFAlways in the doorway^000000, never one step out of it. I said " +
+			"to him, it's lighter out here. He says, \"That's what's the matter with it.\"",
+		"^777777It's leaning on a pitchfork. A moment later, so is he.^000000"))
+		close;
+	mes "[Rufus Tine]";
+	mes "One more load, and then I'm done for the day. ^777777He looks at the field, and at the sun.^000000 I've " +
+		"been saying that for some time.";
+	close;
+}
+a6_even,210,201,3	script	Lettie#ev	4_F_HUGIRL,{
+	if (callfunc("F_AskAround", 3, "Lettie",
+		"I do the mail. ^777777She holds up a letter, with a crown on it, and another one, and then a whole " +
+			"sack.^000000 \"To the ^0000FFAllfather^000000, Evenfall.\" No such address! They all go back. Somebody " +
+			"writes to him every day. Isn't that sad?",
+		"There's never anything for Harbard. He asked me once. \"^0000FFIf anybody writes, I'm out.^000000\" I said, " +
+			"nobody's written. And you should have seen his face. He was so ^0000FFpleased^000000!",
+		"^777777A wide hat! And there's a bird on it! ^000000And then she takes the hat off, to scratch her head. " +
+			"The bird's made of straw."))
+		close;
+	mes "[Lettie]";
+	mes checkquest(90624) == 2 ? "Harbard sent a letter! It was only a bill, for a hinge. But ^0000FFhe wrote it " +
+		"outside^000000. There was pollen on it." :
+		"I know everybody's handwriting. It's not reading other people's letters. It's reading their envelopes.";
+	close;
+}
+a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
+	if (callfunc("F_AskAround", 4, "Grandad Poole",
+		"An ^0000FFAllfather^000000. ^777777He pulls in his line. There's no hook on it.^000000 I used to feel " +
+			"somebody looking at me. From up there, the whole time, all my life. And one day it stopped. About when " +
+			"Harbard moved in.",
+		"He came down here, the once. Wanted to know if there was anything in the pond. He stood ^0000FFunder the " +
+			"willow^000000 the whole time, and he was talking to somebody. Not to me. To ^0000FFhis shoulder^000000.",
+		"^777777There are two birds next to it, one on each side! They're ducks. They've each brought a shadow of " +
+			"their own.^000000"))
+		close;
+	mes "[Grandad Poole]";
+	mes "There's nothing in there. I know there's nothing in there. ^0000FFIf I put a hook on, I'd only catch " +
+		"it.^000000";
+	close;
+}
+
+// What to call him, once his shadow has said it
+-	script	HarbardTalk	-1,{
+	mes "[Harbard]";
+	if (checkquest(90624) == 2) {
+		switch (rand(3)) {
+		case 0:
+			mes A6Harbard == 1 ? "You again. ^777777He doesn't put the file down, but he moves over, so that you can " +
+				"see what he's doing.^000000 Don't say it. ^0000FFI know what you called me.^000000" :
+				"Evening. ^777777He moves over, so that you can see what he's doing.^000000 You can stand there, if " +
+				"you like. You don't talk. I like that.";
+			break;
+		case 1:
+			mes "Nearly done. ^777777It's a hinge. He turns it over, and then he puts it on a shelf, with the " +
+				"others. There are a lot of shelves.^000000 The last bit's the hard bit. After that it's just a hinge.";
+			break;
+		default:
+			mes "The mill's still under water. ^0000FFI'll need somebody down there when it isn't.^000000 It pays in " +
+				"bread. It's good bread.";
+		}
+		close;
+	}
+	if (checkquest(90624) != 1) {
+		mes "We're shut. ^777777He's filing something small, in the shade, and he doesn't look up.^000000 We're " +
+			"always about to open.";
+		close;
+	}
+	mes "^777777He's filing something small. He keeps one eye on it, and that's all of them.^000000 No. I don't know " +
+		"any ^0000FFAllfather^000000. I do gates. I do hinges. There's a chair I ought to finish. ^0000FFI'm " +
+		"Harbard.^000000";
+	next;
+	if (select("Look at his shadow:Good evening") == 2)
+		close;
+	mes "^777777He hasn't got one. ^0000FFHe's standing in the smithy's^777777, and who's to say what's whose in " +
+		"there? You take a step to the side, to see better. He takes one, too.^000000";
+	if (!(A6Address & 1024)) {
+		A6Address |= 1024;
+		callfunc "F_ClueNotes", 97126, true;
+		callfunc "F_EvenMarks";
+	}
+	next;
+	mes "[Harbard]";
+	mes "Sun's bad for the iron.";
+	close;
+}
+a6_even,274,243,4	duplicate(HarbardTalk)	Harbard#ev	1_M_SMITH
+
+a6_even,148,211,4	script	Oil Can#ev	4_WOODBOX,{
+	mes "^777777A box at the foot of the steeple, with a little oil can in it, and a string around the handle. " +
+		"Somebody has scratched into the lid: \"MOSSOP'S. PUT IT BACK.\"^000000";
+	if (checkquest(90624) != 1 || A6Address & 8192)
+		close;
+	next;
+	if (A6Address & 2048 && !(A6Address & 4096)) {
+		mes "^777777The can's in your bag. Over your head the weathercock turns, and it's " +
+			"^0000FFhorrible^777777.^000000";
+		close;
+	}
+	if (A6Address & 4096) {
+		if (select("Put the can back:Not yet") == 2)
+			close;
+		mes "^777777You climb up and give the weathercock a drop, and then you put the can back. The weathercock turns, " +
+			"and it doesn't say a word. All over the village, people take their fingers out of their ears.^000000";
+		A6Address |= 8192;
+		callfunc "F_EvenMarks";
+		questinfo_refresh;
+		close2;
+		dispbottom "No Such Address: he's in. Go and tell Nearly There, on the lane in Selvage.", 0xFFE070;
+		end;
+	}
+	if (select("Put the can in your bag:Leave it") == 2)
+		close;
+	A6Address |= 2048;
+	mes "^777777You put the can in your bag. A bit of wind comes up. On the steeple, the weathercock starts to turn, " +
+		"and it ^0000FFsqueaks^777777. It's the worst sound you've ever heard. It goes on for the whole of a " +
+		"turn.^000000";
+	close2;
+	soundeffect "se_door01.wav", 0;
+	callfunc "F_EvenStands";
+	callfunc "F_EvenMarks";
+	dispbottom "Over by the smithy a door bangs. Somebody's out in the road, in the sun.", 0xFFE070;
+	end;
+}
+
+a6_even,266,229,3	script	Harbard#sun	1_M_SMITH,{
+	mes "[Harbard]";
+	mes "^0000FFWho's had the oil?^000000 ^777777He's standing in the middle of the road, with his apron on and one " +
+		"hand over his ear. He's looking up at the steeple.^000000 Eleven hundred years I've listened to people ask " +
+		"me for things. I can listen to that. I can't listen to ^0000FFthat^000000.";
+	next;
+	select "Look at his shadow";
+	mes "^777777It lies all the way across the road. ^0000FFIt has a wide hat on.^777777 He doesn't. And " +
+		"^0000FFthere's a bird on each of its shoulders^777777, and one of them turns its head, and has a look at " +
+		"you. There's nothing on his shoulders at all.^000000";
+	next;
+	mes "[Harbard]";
+	mes "^777777He looks where you're looking. He looks at it for quite a while.^000000 I told those two to stay at " +
+		"home.";
+	next;
+	A6Harbard = select("Good evening, Allfather.:Nice evening, Harbard.");
+	mes "[Harbard]";
+	if (A6Harbard == 1)
+		mes "^0000FFIt's Harbard here.^000000 ^777777He isn't angry. He sounds like somebody who's been asked to " +
+			"come back in to work.^000000 I've been that other one. There was no end to it.";
+	else
+		mes "^777777He lets his breath out. It takes some time.^000000 It is, isn't it? ^0000FFIt's been nice for " +
+			"years.^000000";
+	next;
+	mes "[Harbard]";
+	mes "I'm not going back to that desk. You'll want to know why. And if I tell you that I won't say, you'll want " +
+		"to know even more. I know how that goes. ^0000FFI gave an eye for it once.^000000";
+	next;
+	mes "[Harbard]";
+	mes "There's work at the mill, when the water's gone down. South road. ^0000FFI talk better when somebody else " +
+		"is working.^000000 And put that can back. He'll fret.";
+	A6Address |= 4096;
+	close2;
+	callfunc "F_EvenStands";
+	callfunc "F_EvenMarks";
+	dispbottom "No Such Address: put Mossop's oil can back, at the foot of the steeple.", 0xFFE070;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== Home Before Dark =====================================
+// The three children, each around a place of their own: Wick in the barley (a6_even,104,276), Tansy by the sunflowers
+// (a6_even,60,112) and Osk at the pond (a6_even,252,122). They run from whoever comes close, a bit faster than a walk, and
+// stop for breath now and then. Nothing can hurt them.
+-	script	HomeRun	-1,{
+OnInit:
+	setarray $@EvenKids, 31965, 31966, 31967;
+	setarray $@KidX, 104, 60, 252;
+	setarray $@KidY, 276, 112, 122;
+	setarray .Name$, "Wick", "Tansy", "Osk";
+	.Roams = 12;
+	.Sees = 7;
+	.Runs = 7;	// how many times they change course before they have to stop
+	.Pants = 5;
+	initnpctimer;
+	end;
+
+OnTimer400:
+	initnpctimer;
+	if (!getmapusers("a6_even"))
+		end;
+	freeloop(1);
+	for (.@k = 0; .@k < 3; .@k++)
+		callsub S_Child, .@k;
+	end;
+
+S_Child:
+	.@k = getarg(0);
+	if (!unitexists(.Gid[.@k])) {
+		monster "a6_even", $@KidX[.@k], $@KidY[.@k], .Name$[.@k], $@EvenKids[.@k], 1;
+		.Gid[.@k] = $@mobid[0];
+		setunitdata .Gid[.@k], UMOB_DMGIMMUNE, 1;
+		return;
+	}
+	if (.Pant[.@k]) {
+		.Pant[.@k]--;
+		return;
+	}
+	getunitdata .Gid[.@k], .@kid;
+	.@x = .@kid[UMOB_X];
+	.@y = .@kid[UMOB_Y];
+	.@n = getareaunits(BL_PC, "a6_even", .@x - .Sees, .@y - .Sees, .@x + .Sees, .@y + .Sees, .@aids);
+	unitstopwalk .Gid[.@k], USW_FORCE_STOP;	// or it wouldn't take another way before it has gone all of this one
+	.@near = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+		.@d = distance(.@x, .@y, .@px, .@py);
+		if (.@d >= .@near)
+			continue;
+		.@near = .@d;
+		.@dx = .@x - .@px;
+		.@dy = .@y - .@py;
+	}
+	if (!.@n) {
+		.Ran[.@k] = 0;
+		if (distance(.@x, .@y, $@KidX[.@k], $@KidY[.@k]) > 4)
+			unitwalk .Gid[.@k], $@KidX[.@k], $@KidY[.@k];
+		return;
+	}
+	if (++.Ran[.@k] > .Runs) {
+		.Ran[.@k] = 0;
+		.Pant[.@k] = .Pants;
+		unittalk .Gid[.@k], .Name$[.@k] + " : Wait! Wait. I've got a stitch in my side.";
+		return;
+	}
+	// Straight away from whoever's closest, or to one side of that when there's something in the way
+	.@sx = .@dx > 0 ? 1 : .@dx < 0 ? -1 : 0;
+	.@sy = .@dy > 0 ? 1 : .@dy < 0 ? -1 : 0;
+	if (!.@sx && !.@sy)
+		.@sx = 1;
+	setarray .@tx[1], .@sx, .@sx, .@sy ? 0 : .@sx, .@sy, -.@sy;
+	setarray .@ty[1], .@sy, .@sy ? 0 : 1, .@sy ? .@sy : -1, -.@sx, .@sx;
+	for (.@i = 1; .@i < 6; .@i++) {
+		.@gx = .@x + .@tx[.@i] * 5;
+		.@gy = .@y + .@ty[.@i] * 5;
+		if (distance(.@gx, .@gy, $@KidX[.@k], $@KidY[.@k]) > .Roams || !checkcell("a6_even", .@gx, .@gy, cell_chkpass))
+			continue;
+		if (unitwalk(.Gid[.@k], .@gx, .@gy))
+			return;
+	}
+	unitwalk .Gid[.@k], $@KidX[.@k], $@KidY[.@k];
+	return;
+}
+
+// F_KidCaught <monster>, <GID>: the attached player stands on a child's shadow (AnvilRegion, anvil.txt).
+function	script	F_KidCaught	{
+	.@k = inarray($@EvenKids, getarg(0));
+	setarray .@name$, "Wick", "Tansy", "Osk";
+	if (checkquest(99018) != 1 || A6Home & 1 << .@k) {
+		unittalk getarg(1), .@name$[.@k] + " : That's not fair. We're not playing with you.";
+		return;
+	}
+	setarray .@says$, "You came from behind! All right. Is there soup?", "You're on my shadow! That's it, then. I " +
+		"was winning.",
+		"I wasn't in the pond. I'm only wet.";
+	unittalk getarg(1), .@name$[.@k] + " : " + .@says$[.@k];
+	A6Home |= 1 << .@k;
+	callfunc "F_EvenMarks";
+	dispbottom "Home Before Dark: " + .@name$[.@k] + " is going in. " + (A6Home == 7 ? "That's all three. Go back to " +
+		"Bettany, behind the supper table." : "That's " + callfunc("F_BitCount", A6Home) + " of 3."), A6Home == 7 ?
+		0xFFE070 : 0x99CCFF;
+	questinfo_refresh;
+	return;
+}
+
+a6_even,183,213,0	script	Wick#ht	4_M_KID1,{
+	mes "[Wick]";
+	mes "I'm only resting. ^777777He's got a spoon in each hand.^000000 It's still not dark.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_even,186,213,0	script	Tansy#ht	4_F_KID2,{
+	mes "[Tansy]";
+	mes "There's twelve plates. I've counted. ^0000FFWho are they for?^000000 Nobody'll say. I think nobody knows.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_even,191,213,0	script	Osk#ht	4_M_KID2,{
+	mes "[Osk]";
+	mes "There's a fish in the pond. I'm not allowed to tell Grandad. ^777777He puts a finger to his lips. It's got " +
+		"soup on it.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== Lull =================================================
+a6_even,179,216,5	script	Lull#ev	4_F_FAIRYKID,{
+	.@scraps = 10;
+	mes "[Lull]";
+	mes "Shh. ^777777She's putting a fork straight.^000000 Small god of ^0000FFthe bit before supper^000000. When " +
+		"it's all on the table and nobody's sat down yet. I've never had it last this long. I'm quite tired.";
+	next;
+	.@have = F_Have(60847);
+	mes "[Lull]";
+	mes "The edges come off, you know. Of the evening. ^0000FFBring me " + .@scraps + " " + getitemname(60847) +
+		"^000000, and I'll put some by in a ^0000FFjar^000000. You can let it out wherever you like. It's evening " +
+		"there for a minute.";
+	mes "^777777(You have " + .@have + ".)^000000";
+	.@jars = .@have / .@scraps;
+	if (!.@jars)
+		close;
+	next;
+	switch (select("One jar:" + (.@jars > 1 ? "All " + .@jars + " that they make" : "") + ":Not now")) {
+	case 1:
+		.@jars = 1;
+		break;
+	case 3:
+		close;
+	}
+	mes "[Lull]";
+	if (!checkweight(60848, .@jars)) {
+		mes "You've got your hands full. Put something down. Quietly.";
+		close;
+	}
+	F_Take(60847, .@jars * .@scraps);
+	getitem 60848, .@jars;
+	mes "There. ^777777She screws the lid on. It goes on glowing.^000000 Don't shake it.";
+	close;
+}
+
+//===== The Weathercock ======================================
+// He's on the steeple, and what's on the green is his shadow. For the first half of the fight it lies where it lies and
+// turns with the wind, and whoever's on the side his beak points to gets it. Then he comes down, and he's after theirs.
+// In a building's shade, and the steeple's reaches onto the green, he can't find anybody's: he turns around and looks
+// for it, and he takes more from behind (EVENING_BLIND_SIDE, evening.hpp).
+-	script	WeatherFight	-1,{
+OnInit:
+	.Map$ = "a6_even";
+	.Mob = 31964;
+	.Flat = 2023;	// his shadow's look: a Dark Shadow, until he has one of his own
+	.X = 182;
+	.Y = 200;
+	.Range = 24;
+	.Falls = 50;	// the percent of his HP at which he comes down
+	.Turns = 9;	// the seconds between two turns of the wind
+	.Reach = 15;
+	.Cells = 2;	// the blows: how far from their middle they reach, how long they show first and what they take
+	.Warns = 1500;
+	.Hurts = 35;
+	.Blows = 8;
+	.Looks = 4;	// how long he looks for a shadow that he's lost, and how long it takes until he can lose one again
+	.Loses = 14;
+	.IdleFor = 60;
+	setarray .DX, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .DY, 1, 1, 0, -1, -1, -1, 0, 1;
+	setarray .Wind$, "north", "northwest", "west", "southwest", "south", "southeast", "east", "northeast";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		mapannounce .Map$, "Something on the green has moved. It's the shadow of the weathercock, and it's not the " +
+			"wind.", bc_map,
+			0xFFB366;
+	}
+	if (!.@near) {
+		// Nobody's left standing, but somebody's still there: his beak has killed them.
+		if (!.Down && getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range))
+			.Pecked = true;
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.Down)
+		callsub S_Down, .@near, .@mob[UMOB_TARGETID], .@mob[UMOB_X], .@mob[UMOB_Y];
+	else if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Falls)
+		callsub S_Falls, .@near;
+	else
+		callsub S_Up, .@mob[UMOB_X], .@mob[UMOB_Y];
+	.Beat++;
+	return;
+
+// S_Up <x>, <y>: another second of him up on the steeple.
+S_Up:
+	.@beat = .Beat % .Turns;
+	if (.@beat == 0) {
+		.Dir = (.Dir + (rand(2) ? 1 : 7) * rand(1, 3)) % 8;
+		setunitdata .Boss, UMOB_LOOKDIR, .Dir;
+		unittalk .Boss, "The Weathercock : (The wind turns him to the " + .Wind$[.Dir] + ".)";
+		soundeffectall "se_field_wind_01.wav", 0, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range;
+	}
+	if (.@beat % 3 == 0) {
+		for (.@i = 0; .@i < 3; .@i++) {
+			movenpc "#wcbeak" + .@i, getarg(0) + .DX[.Dir] * (.@i + 1) * 3, getarg(1) + .DY[.Dir] * (.@i + 1) * 3;
+			specialeffect EF_LOCKON, AREA, "#wcbeak" + .@i;
+		}
+	}
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .Reach, getarg(1) - .Reach, getarg(0) + .Reach, getarg(1) + .Reach,
+		.@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@alive = !isdead();
+		// By his beak, not by something Hallmarked. Whoever it kills isn't Struck anymore.
+		if (!.@alive || (getstatus(SC_STRUCK) && !getstatus(SC_STRUCK, 2)))
+			.Pecked = true;
+		detachrid;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (.@alive && .@beat && .@beat % 2 == 0 && .@beat < 7 && .@blows < 4 &&
+			callsub(S_Ahead, .@x - getarg(0), .@y - getarg(1)) && !inshade(.Map$, .@x, .@y)) {
+			strikeground .Boss, .@x, .@y, .Cells, .Warns, .Hurts;
+			.@blows++;
+		}
+	}
+	return;
+
+// S_Ahead <x>, <y>: whether something that far from him is on the side his beak points to, within 45 degrees.
+S_Ahead:
+	.@ahead = getarg(0) * .DX[.Dir] + getarg(1) * .DY[.Dir];
+	return .@ahead > 0 && 2 * .@ahead * .@ahead >= (getarg(0) * getarg(0) + getarg(1) * getarg(1)) *
+		(.DX[.Dir] * .DX[.Dir] + .DY[.Dir] * .DY[.Dir]);
+
+// S_Falls <account ID>: he comes down.
+S_Falls:
+	.Down = true;
+	.Beat = 0;
+	setunitdata .Boss, UMOB_CLASS, .Mob;
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	setunitdata .Boss, UMOB_HPMARK, 0;
+	specialeffect EF_EARTHHIT, AREA, .Boss;
+	mapannounce .Map$, "The weathercock comes down off the steeple. \"That's MINE. Give me YOURS.\"", bc_map, 0xFF6644;
+	unitattack .Boss, getarg(0);
+	return;
+
+// S_Down <somebody close>, <who he's after>, <x>, <y>: another second of him on the green.
+S_Down:
+	if (.Looking) {
+		if (--.Looking)
+			return;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+		unitattack .Boss, getarg(0);
+		return;
+	}
+	if (!getarg(1))
+		unitattack .Boss, getarg(0);
+	else {
+		getmapxy .@m$, .@x, .@y, BL_PC, getarg(1);
+		if (.@m$ == .Map$ && inshade(.Map$, .@x, .@y) && gettimetick(2) >= .LostAt + .Loses) {
+			.LostAt = gettimetick(2);
+			.Looking = .Looks;
+			callfunc "F_BossHold", .Boss;
+			setunitdata .Boss, UMOB_LOOKDIR, callsub(S_Away, .@x - getarg(2), .@y - getarg(3));
+			unittalk .Boss, "The Weathercock : Where is it? You had one a moment ago!";
+			return;
+		}
+	}
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (getstatus(SC_PINNED))
+			.@held = true;
+		if (!isdead())
+			.@who[.@living++] = .@aids[.@i];
+		detachrid;
+	}
+	if (.@held) {
+		.Trod = true;
+		return;	// nobody could get out of the way of a blow
+	}
+	if (.Beat % .Blows != .Blows - 2)
+		return;
+	for (.@i = 0; .@living && .@i < 3; .@i++) {
+		.@k = rand(.@living);
+		getmapxy .@m$, .@x, .@y, BL_PC, .@who[.@k];
+		strikeground .Boss, .@x, .@y, .Cells, .Warns, .Hurts;
+		deletearray .@who[.@k], 1;
+		.@living--;
+	}
+	return;
+
+// S_Away <x>, <y>: the way to look for him to have his back to something that far from him.
+S_Away:
+	.@wide = getarg(0) < 0 ? -getarg(0) : getarg(0);
+	.@high = getarg(1) < 0 ? -getarg(1) : getarg(1);
+	.@x = .@wide * 2 < .@high ? 0 : getarg(0) > 0 ? -1 : 1;
+	.@y = .@high * 2 < .@wide ? 0 : getarg(1) > 0 ? -1 : 1;
+	for (.@d = 0; .@d < 8; .@d++) {
+		if (.DX[.@d] == .@x && .DY[.@d] == .@y)
+			return .@d;
+	}
+	return 0;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.Fighting = .Idle = .Beat = .Down = .Looking = .LostAt = .Pecked = .Trod = false;
+	if (!.Boss)
+		return;
+	getunitdata .Boss, .@mob;
+	callfunc "F_BossHold", .Boss;
+	setunitdata .Boss, UMOB_CLASS, .Flat;
+	setunitdata .Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Falls;
+	.Dir = rand(8);
+	setunitdata .Boss, UMOB_LOOKDIR, .Dir;
+	return;
+}
+a6_even,1,1,0	script	#wcbeak0	HIDDEN_NPC,{
+	end;
+}
+a6_even,1,1,0	duplicate(#wcbeak0)	#wcbeak1	HIDDEN_NPC
+a6_even,1,1,0	duplicate(#wcbeak0)	#wcbeak2	HIDDEN_NPC
+
+// F_WeatherPay <account ids>, <count>: a Gilt Feather more if nobody was under the Weathercock's beak while he was up
+// there, and one more if he never stood on anybody's shadow, for everybody who helped to beat him.
+function	script	F_WeatherPay	{
+	.@pecked = getvariableofnpc(.Pecked, "WeatherFight");
+	.@trod = getvariableofnpc(.Trod, "WeatherFight");
+	.@more = !.@pecked + !.@trod;
+	.@for$ = .@pecked ? "He never got to stand on anybody's shadow" : .@trod ? "His beak didn't hit anybody while he " +
+		"was up there" :
+		"His beak didn't hit anybody, and he never got to stand on anybody's shadow";
+	for (.@i = 0; .@more && .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60849, .@more;
+		dispbottom .@for$ + ". That's " + .@more + " more " + getitemname(60849) + (.@more == 1 ? "" : "s") + " for " +
+			"you.",
+			0xFFE070;
+	}
+	return;
+}

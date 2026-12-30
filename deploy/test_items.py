@@ -42,6 +42,12 @@ class ItemUseTests(unittest.TestCase):
         self.assertIn({'how': 'Hatter', 'where': 'Every camp', 'item': 60137, 'amount': 1, 'zeny': 20000,
                        'note': 'turns the hat into its costume'}, self.rows('uses', 5147))
 
+    def test_hatter_should_know_everything_about_each_hat_when_given_his_lists(self):
+        hatter = (items.ROOT / 'npc/custom/hatter.txt').read_text(encoding='utf-8')
+        hats = len(items.array(hatter, 'Hats'))
+        for name in ('Where$', 'Mats$', 'Zeny', 'Costume'):
+            self.assertEqual(len(items.array(hatter, name)), hats, name)
+
     def test_written_file_should_list_a_crafters_gear_and_moonlit_work_when_given_ilses_mail(self):
         mail = {'how': 'Ilse', 'where': 'Moonlit Hollows F1', 'cost': [[60424, 30], [60427, 10]]}
         self.assertIn(mail, self.rows('sources', 60441))
@@ -68,7 +74,7 @@ class ItemUseTests(unittest.TestCase):
 
     def test_written_file_should_list_every_band_stone_for_each_level_past_ten_when_given_the_refiner(self):
         levels = [f'refining to +{level}' for level in range(11, 21)]
-        for stone in (60420, 60421, 60422, 60538, 60556, 60578, 60728, 60782, 60815):
+        for stone in (60420, 60421, 60422, 60538, 60556, 60578, 60728, 60782, 60815, 60850):
             self.assertEqual([r['name'] for r in self.rows('uses', stone) if r['how'] == 'Refiner'], levels)
         self.assertIn({'how': 'Artisan', 'where': 'Every camp', 'name': 're-forging gear into Glassfall', 'amount': 6},
                       self.rows('uses', 60421))

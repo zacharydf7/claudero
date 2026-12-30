@@ -136,6 +136,13 @@ const toAttachment = (row: RowDataPacket): Attachment => ({
   contentType: row.content_type,
 });
 
+/** An Ancient's extra bonus from the params of its last four options, a byte each (item_ancient in src/map/itemdb.cpp). */
+export function ancientOf(row: { [param: `option_parm${number}`]: number | undefined }): [number, number] | undefined {
+  const [low, high, valueLow, valueHigh] = [1, 2, 3, 4].map((i) => (row[`option_parm${i}`] ?? 0) & 255);
+  const value = valueLow | valueHigh << 8;
+  return low | high ? [low | high << 8, value > 32767 ? value - 65536 : value] : undefined;
+}
+
 // A row of rAthena's inventory, cart_inventory or storage table.
 const toItemStack = (row: RowDataPacket): ItemStack => ({
   itemId: row.nameid,
@@ -148,6 +155,7 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   cards: [row.card0, row.card1, row.card2, row.card3],
   options: [0, 1, 2, 3, 4].filter((i) => row[`option_id${i}`])
     .map((i) => [row[`option_id${i}`], row[`option_val${i}`]] as [number, number]),
+  ancient: ancientOf(row),
   uniqueId: row.unique_text,
   // Only the inventory table has a favorite column.
   favorite: Boolean(row.favorite),

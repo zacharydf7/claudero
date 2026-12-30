@@ -1602,6 +1602,10 @@ int32 mob_spawn (mob_data *md)
 	if (md->spawn)
 		mob_roll_elite(*md);
 	md->bolt = {};
+	md->fight = {};
+	md->shadow = {};
+	hallmark_spawn(*md);
+	evening_spawn(*md);
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
@@ -2328,6 +2332,9 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 	if (md->ud.skilltimer != INVALID_TIMER)
 		return false;
 
+	// Custom: it hasn't dropped yet (evening.hpp)
+	if (evening_waits(*md))
+		return false;
 	// Custom: it trails whoever beat its god
 	if (md->faith.trails != 0) {
 		followed_trail(*md, md->faith.trails);
@@ -3441,6 +3448,11 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 		if (map_session_data* sd = BL_CAST(BL_PC, src); sd != nullptr)
 			sd->last_hit_tick = gettick();
 	}
+	if (const t_tick now = gettick(); src != nullptr) {	// Custom: UMOB_FOUGHT
+		if (md->fight.hurt == 0 || DIFF_TICK(now, md->fight.hurt) > MOB_FIGHT_REST)
+			md->fight.began = now;
+		md->fight.hurt = now;
+	}
 
 	mob_elite_damaged(*md);
 	mob_footing(*md, src);
@@ -3521,6 +3533,8 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 		drop_rate = drop_rate * battle_config.elite_drop_rate / 100 * mob_elite_reward_rate(*md) / 100;
 	else if (md && md->elite == MOBELITE_MINION)
 		drop_rate = drop_rate * battle_config.elite_minion_drop_rate / 100 * mob_elite_reward_rate(*md) / 100;
+	if (md != nullptr && md->hallmark.on)	// Custom: struck.hpp
+		drop_rate *= HALLMARK_WORTH;
 
 	if (src) {
 		if (battle_config.drops_by_luk) // Drops affected by luk as a fixed increase [Valaris]
@@ -3822,6 +3836,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			bonus += STOPPED_EXP;
 		bonus += followed_exp(*md);	// Custom: what still stood by it (followed.hpp)
 		bonus += family_exp(*md, src);	// Custom: what it had been left (family.hpp)
+		if (md->sc.hasSCE(SC_STRUCK))	// Custom: struck.hpp
+			bonus += STRUCK_EXP;
 
 		for( i = 0; i < md->dmglog.size(); i++ ){
 			const s_dmglog& entry = md->dmglog[i];
@@ -3867,6 +3883,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				per *= battle_config.elite_exp_rate / 100. * mob_elite_reward_rate(*md) / 100.;
 			else if (md->elite == MOBELITE_MINION)
 				per *= battle_config.elite_minion_exp_rate / 100. * mob_elite_reward_rate(*md) / 100.;
+			if (md->hallmark.on)	// Custom: struck.hpp
+				per *= HALLMARK_WORTH;
 
 			if( entry.flag == MDLF_PET )
 				per *= battle_config.pet_attack_exp_rate/100.;
@@ -5873,6 +5891,8 @@ s_mob_db::s_mob_db()
 	this->pricks = 0;
 	this->swaps = false;
 	this->goes_back = false;
+	this->shadow = SHADOW_BY_SIZE;
+	this->evening = EVENING_NONE;
 	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6461,6 +6481,29 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 	if (this->nodeExists(node, "GoesBack") && !this->asBool(node, "GoesBack", mob->goes_back))
 		return 0;
+
+	if (this->nodeExists(node, "Evening")) {
+		static const std::unordered_map<std::string, e_evening> kinds = { { "Faces", EVENING_FACES },
+			{ "Mends", EVENING_MENDS }, { "Drops", EVENING_DROPS }, { "Treads", EVENING_TREADS } };
+		std::string what;
+
+		if (!this->asString(node, "Evening", what))
+			return 0;
+		if (const auto found = kinds.find(what); found != kinds.end())
+			mob->evening = found->second;
+		else {
+			this->invalidWarning(node["Evening"], "Unknown thing to do in the evening %s.\n", what.c_str());
+			return 0;
+		}
+	}
+
+	if (this->nodeExists(node, "Shadow")) {
+		uint16 length;
+
+		if (!this->asUInt16(node, "Shadow", length))
+			return 0;
+		mob->shadow = static_cast<int8>(std::min<uint16>(length, INT8_MAX));
+	}
 
 	if (this->nodeExists(node, "GroupId")) {
 		uint16 group_id;

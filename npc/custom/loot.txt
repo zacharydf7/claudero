@@ -330,7 +330,9 @@ S_Roll:
 			continue;
 		deletearray .@uid;
 		deletearray .@uvalue;
+		deletearray .@uparam;
 		callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+		callfunc "F_MakeAncient", .@unique, .@level, .@uid, .@uvalue, .@uparam;
 		@DropMob = 0;
 		makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid, .@uvalue,
 			.@uparam, true, .@owner, max(1, .@chance);
@@ -338,6 +340,7 @@ S_Roll:
 		.@got$ = "#Drop_" + .@mob + "[" + .@unique + "]";
 		setd .@got$, getd(.@got$) + 1;
 		callfunc "F_ChaseFound", .@unique, .UniqueTier[.@unique], false;
+		callfunc "F_AncientFound", .@uparam;
 	}
 
 	// Coinsplitter doubles the chance of zeny.
@@ -431,13 +434,16 @@ S_Roll:
 				+ (.ChaseThird[.@t] && .@level >= .ChaseThird[.@t]));
 			if (rand(1000000) < .@roll * (.@pity >= 2 * .@expected ? 2 : 1) || .@pity >= 3 * .@expected) {
 				.@unique = callfunc("F_ChaseItem", .@t, .@level, false);
-				// Its rolled bonuses (uniques.txt)
+				// Its rolled bonuses (uniques.txt), or an Ancient's (ancient.txt)
 				deletearray .@uid;
 				deletearray .@uvalue;
+				deletearray .@uparam;
 				callfunc "F_RollUnique", .@unique, .@uid, .@uvalue;
+				callfunc "F_MakeAncient", .@unique, .@level, .@uid, .@uvalue, .@uparam;
 				makeitem3 callfunc("F_RandomSlots", .@unique), 1, "this", .@x, .@y, 0, 0, 0, 0, 0, 0, 0, .@uid,
 					.@uvalue, .@uparam, true, .@owner, max(1, .@roll / 100);
 				callfunc "F_ChaseFound", .@unique, .@t, false;
+				callfunc "F_AncientFound", .@uparam;
 			}
 		}
 		if (.SetLow[.@t] && .@level >= .SetLow[.@t] && rand(1000000) < .@chance * .SetRate / 100) {
@@ -623,10 +629,10 @@ OnInit:
 	setarray .RefineStoneChance,    31,    27,    42,    31,    48;
 	.SealItem = 60056;
 	.SealChance = 17;
-	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125,   140,   160,   185,   200,   215,   235;
-	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   114,   117,   122,   122,   130,   125,   115,   106;
-	setarray .SealRate,       36,  36,  36,  72, 133,   211,   203,   217,   217,   217,   240,   215,   215,   198;
-	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422, 60538, 60556, 60578, 60728, 60782, 60815;
+	setarray .MaterialLevel,   1,  33,  57,  73,  87,   105,   112,   125,   140,   160,   185,   200,   215,   235,   255;
+	setarray .MaterialRate,  100, 106, 114, 125, 133,   118,   114,   117,   122,   122,   130,   125,   115,   106,   107;
+	setarray .SealRate,       36,  36,  36,  72, 133,   211,   203,   217,   217,   217,   240,   215,   215,   198,   186;
+	setarray .BandStones,      0,   0,   0,   0,   0, 60420, 60421, 60422, 60538, 60556, 60578, 60728, 60782, 60815, 60850;
 	.BandStoneChance = 60;
 	.BandStoneBossChance = 1000;
 	.BandStoneMvpChance = 4000;
@@ -714,9 +720,9 @@ OnInit:
 		61743, 61744, 61745, 61746, 61747, 61748, 61749, 61750, 61751, 61752, 61753, 61754, 61755, 61756, 61757,
 		61758, 61759, 61760, 61761, 61762, 61763, 61769, 61770, 61771, 61772, 61773, 61774, 61775, 61776, 61777,
 		61778, 61779, 61780, 61781, 61782, 61783, 61784, 61785, 61786, 61787, 61788, 61789, 61790, 61791, 61792,
-		61793, 61794, 61795, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203,
-		61204, 61205, 61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733, 61734,
-		61735, 61736;
+		61793, 61794, 61795, 61796, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202,
+		61203, 61204, 61205, 61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733,
+		61734, 61735, 61736;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -768,9 +774,9 @@ OnInit:
 		  215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,
 		  215,   215,   215,   215,   215,   215,   235,   235,   235,   235,   235,   235,   235,   235,   235,
 		  235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,
-		  235,   235,   235,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,
-		   76,    80,    85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,    44,
-		   46,    43;
+		  235,   235,   235,   255,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,
+		   72,    76,    80,    85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,
+		   44,    46,    43;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.
@@ -1207,6 +1213,7 @@ OnInit:
 	.Exclusive[61773] = 1;	// Sunday Best
 	.Exclusive[61794] = 1;	// Loaded Dice
 	.Exclusive[61795] = 1;	// Marching Orders
+	.Exclusive[61796] = 1;	// Fair-Weather Friend
 	.Exclusive[61725] = 1;	// Hymnal Locket
 	.Exclusive[61726] = 1;	// Ledger of Coin
 	.Exclusive[61727] = 1;	// Viper's Tooth Charm

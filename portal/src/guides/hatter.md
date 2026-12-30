@@ -141,6 +141,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   the Executor, and the Hatter offers it once you've finished **Five Wills**.
 - **Little Feather Hat:** 120 Folded Ballot and 5 Gavel, plus 1,050,000 zeny. Both drop in the Inkwell, the second one from the
   Quorum, and the Hatter offers it once you've finished **Counting Heads**.
+- **Straw Hat:** 120 Scrap of Dusk and 5 Gilt Feather, plus 1,100,000 zeny. Both drop in Evenfall, the second one from the
+  Weathercock, and the Hatter offers it once you've finished **No Such Address**.
 
 ## Costumes
 

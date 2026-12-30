@@ -2222,7 +2222,8 @@ function	script	F_WithSlots	{
 // attack on a weapon, or Kyrie Eleison cast when hit on body armor or a shield. The Artisan makes them from shards and
 // Shard Dust, taking those from Kafra storage too (F_Have, F_Take), and sets one into worn gear that has room for
 // another bonus and no Essence yet. Its value rolls in the crafted range for the item's tier, like a shard's bonus.
-// Uniques, set items and mythics keep their fixed power, and corrupted items can't change.
+// Uniques, set items and mythics keep their fixed power, and corrupted items can't change. An Ancient unique's extra bonus
+// (ancient.txt) gives way to one.
 -	script	Essences#camp	-1,{
 OnTalk:
 	mes "[Artisan]";
@@ -2316,9 +2317,10 @@ L_Set:
 	.@slot = .@slots[.@pick];
 	.@item = getequipid(.@slot);
 	.@base = originalitem(.@item);
-	if (callfunc("F_FixedPower", .@base)) {
+	.@ancient = getancient(.@slot, ROA_ID);
+	if (callfunc("F_FixedPower", .@base) && !.@ancient) {
 		mes "[Artisan]";
-		mes "Uniques, set items and mythics have fixed power. An Essence won't take to them.";
+		mes "Uniques, set items and mythics have fixed power. An Essence won't take to them, unless it's an Ancient unique.";
 		close;
 	}
 	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
@@ -2336,15 +2338,19 @@ L_Set:
 			close;
 		}
 	}
-	.@count = .@i;
+	.@count = .@ancient ? 3 : .@i;
 	if (.@count >= 4) {
 		mes "[Artisan]";
 		mes "That " + getequipname(.@slot) + " has no room for another bonus. An Essence takes one of its 4.";
 		close;
 	}
 	mes "[Artisan]";
-	mes "I'll set the " + getitemname(.Essence[.@e]) + " into your " + getequipname(.@slot) + ". It takes one of the "
-		+ "item's bonus slots, and a Turmoil Shard can still reroll it away unless you lock it.";
+	if (.@ancient)
+		mes "I'll set the " + getitemname(.Essence[.@e]) + " into your " + getequipname(.@slot) + ". It replaces the "
+			+ "item's Ancient bonus, " + callfunc("F_OptionText", .@ancient, getancient(.@slot, ROA_VALUE)) + ".";
+	else
+		mes "I'll set the " + getitemname(.Essence[.@e]) + " into your " + getequipname(.@slot) + ". It takes one of the "
+			+ "item's bonus slots, and a Turmoil Shard can still reroll it away unless you lock it.";
 	next;
 	if (select("Set it:Never mind") == 2)
 		close;
@@ -2357,7 +2363,10 @@ L_Set:
 	.@value = callfunc("F_BonusValue", .Option[.@e],
 		callfunc("F_RollTier", callfunc("F_ItemTier", .@item, .@step), .@step), .@count + 1 >= 3, 1, .@step);
 	F_Take(.Essence[.@e], 1);
-	setrandomoption(.@slot, .@count, .Option[.@e], .@value, 0);
+	if (.@ancient)
+		setancient .@slot, .Option[.@e], .@value;
+	else
+		setrandomoption(.@slot, .@count, .Option[.@e], .@value, 0);
 	specialeffect2 EF_REFINEOK;
 	mes "[Artisan]";
 	mes "Done. Take a look.";

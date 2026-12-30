@@ -166,6 +166,7 @@ AREAS = [
     (13, 'Verus', 'Scrap Dealer', None, ('size', 'Small', 4)),
     (13, 'Outlaws and Jailers', 'Quick Draw', None, ('crit', None, 2)),
     (13, 'Gray Wolf Forest and Oz', 'Yellow Brick', None, ('res', 'Bleeding', 20)),
+    (12, 'Evenfall', 'Golden Hour', ['a6_even'], ('race', 'Plant', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

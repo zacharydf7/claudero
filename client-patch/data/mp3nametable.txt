@@ -2013,4 +2013,5 @@ ws_ink.rsw#bgm\\95.mp3#
 ws_blank.rsw#bgm\\101.mp3#
 a6_rift1_04.rsw#bgm\\124.mp3#
 a6_rift1_05.rsw#bgm\\85.mp3#
+a6_even.rsw#bgm\\99.mp3#
 // --- End of custom maps ---

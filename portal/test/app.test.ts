@@ -26,6 +26,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/locke
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import { loadYourPage } from "../src/yourPage.ts";
+import { ancientOf } from "../src/mariadb.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
@@ -1282,7 +1283,7 @@ test("crafting_ShouldCountFailuresAndAnyThirdClassAreasStones_WhenRefiningPastPl
   // +11 works 25% of the time, and each of the two failures adds 5%.
   assert.match(card, /<td>35%, including 10% for failing its last 2 tries<\/td>/);
   assert.match(card, /the seal is used up\. Its next try&#39;s chance goes up by 5%\.<\/td>/);
-  assert.match(card, /item 60420, item 60421, item 60422, item 60538, item 60556, item 60578, item 60728, item 60782 or item 60815 ×2 <span class="muted">\(3 → 1\)<\/span>/);
+  assert.match(card, /item 60420, item 60421, item 60422, item 60538, item 60556, item 60578, item 60728, item 60782, item 60815 or item 60850 ×2 <span class="muted">\(3 → 1\)<\/span>/);
   assert.match(card, /<input type="checkbox" name="seal" value="1" checked> Use a/);
 });
 
@@ -3026,6 +3027,23 @@ test("storage_ShouldShowKafraStorageAndTheLockers_WhenGivenABoughtLocker", async
   assert.match(body, /aria-current="page">Kafra storage<\/a><a href="\/storage\?tab=4">Gear Locker<\/a><a href="\/storage\?tab=5">Potions<\/a><a href="\/storage\?tab=new">Buy a locker<\/a><\/nav>/);
 });
 
+test("storage_ShouldShowTheExtraBonus_WhenAUniqueIsAncient", async () => {
+  const { get, signIn, store } = setup();
+  store.storages.set(2000000, [{ ...STACK, itemId: 1201, options: [[1, 5]], ancient: [3, 9] }]);
+  const body = await (await get("/storage", await signIn())).text();
+  assert.match(body, /<ul class="options"><li>[^<]+<\/li><li>Ancient: [^<]*9[^<]*<\/li><\/ul>/);
+});
+
+test("ancientOf_ShouldReadTheBonusFromTheLastFourParams_WhenTheyHoldOne", () => {
+  // setancient in the game puts bonus 1003 at -5 this way.
+  assert.deepEqual(ancientOf({ option_parm0: 1, option_parm1: 235, option_parm2: 3, option_parm3: 251,
+    option_parm4: 255 }), [1003, -5]);
+  // The column is a signed byte.
+  assert.deepEqual(ancientOf({ option_parm1: -21, option_parm2: 3, option_parm3: 44, option_parm4: 1 }), [1003, 300]);
+  assert.equal(ancientOf({ option_parm0: 17, option_parm1: 0, option_parm2: 0, option_parm3: 0, option_parm4: 0 }),
+    undefined);
+});
+
 test("storage_ShouldReturnNotFound_WhenGivenALockerTheAccountHasNotBought", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
@@ -4185,8 +4203,8 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,625<\/strong> cards in your album/);
-  assert.match(body, /<strong>0 of 85<\/strong> area sets full</);
+  assert.match(body, /<strong>2 of 1,631<\/strong> cards in your album/);
+  assert.match(body, /<strong>0 of 86<\/strong> area sets full</);
   assert.match(body, /<strong>0 of 53<\/strong> Rift Collections full</);
   assert.match(body, new RegExp(/Register:<\/strong> 3 cards in your\s+storage and lockers are new to your /.source
     + /album: Card 4515, Card 63804, Poring Card\./.source));
@@ -4297,7 +4315,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1625);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1631);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

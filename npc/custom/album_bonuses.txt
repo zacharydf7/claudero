@@ -1377,6 +1377,12 @@ OnInit:
 	callsub S_Card, 63540, 10, 1, 2, 3, 4, 5, 13, 2, 4, 6, 8, 10;	// Manananggal Ringleader Card
 	callsub S_Card, 63541, 30, 2, 4, 6, 8, 9, 16, 1, 2, 3, 3, 3;	// Celia Ringleader Card
 	callsub S_Card, 63542, 8, 1, 2, 3, 4, 5;	// Nobody in Particular Card
+	callsub S_Card, 63544, 16, 1, 2, 3, 4, 5;	// Turnsole Card
+	callsub S_Card, 63545, 80, 1, 2, 3, 4, 5;	// Late Marrow Card
+	callsub S_Card, 63546, 8, 2, 3, 4, 5, 6;	// Drayman Card
+	callsub S_Card, 63547, 10, 1, 2, 3, 4, 5;	// Dusk Sprout Card
+	callsub S_Card, 63548, 31, 1, 2, 3, 4, 5;	// Nightjar Card
+	callsub S_Card, 63549, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Weathercock Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

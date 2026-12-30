@@ -417,6 +417,44 @@ Body:
       NoClearance: true
       NoBanishingBuster: true
       RemoveOnMapWarp: true
+  # Somebody stands on its shadow, so it can't walk (src/map/shadow.hpp)
+  - Status: Pinned
+    States:
+      NoMove: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+  # Everything close to them throws a long shadow (src/map/shadow.hpp)
+  - Status: Evening
+    Icon: EFST_SUNSET_SUN
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
+  # What they hit stays Struck for longer (src/map/struck.hpp)
+  - Status: Camp_Breakfast
+    Icon: EFST_STEAMPACK
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+  # A blow from the Last Anvil has hit it: no RES and no MRES for a while (src/map/struck.hpp)
+  - Status: Struck
+    Icon: EFST_BROKENARMOR
+    CalcFlags:
+      Res: true
+      Mres: true
+    Opt3:
+      Overthrust: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # Whatever they kill leaves its strength to them, and they know the race of what they killed last (src/map/family.hpp)
   - Status: Forged_Will
     Icon: EFST_DA_CONTRACT

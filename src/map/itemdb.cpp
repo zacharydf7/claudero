@@ -4467,6 +4467,22 @@ static int32 itemdb_read_sqldb(void) {
 	return 0;
 }
 
+/// Custom: an Ancient item's extra bonus.
+s_ancient item_ancient( const item& it ){
+	static_assert( MAX_ITEM_RDM_OPT >= 5, "An Ancient item's bonus takes the params of four options after the first." );
+	const auto byte = [&it]( int32 i ){ return static_cast<uint8>( it.option[i].param ); };
+
+	return { static_cast<uint16>( byte( 1 ) | byte( 2 ) << 8 ), static_cast<int16>( byte( 3 ) | byte( 4 ) << 8 ) };
+}
+
+/// Custom: gives an item an Ancient's extra bonus, or takes it away with the ID 0.
+void item_make_ancient( item& it, const s_ancient& bonus ){
+	it.option[1].param = static_cast<char>( bonus.id & 0xFF );
+	it.option[2].param = static_cast<char>( bonus.id >> 8 );
+	it.option[3].param = static_cast<char>( bonus.value & 0xFF );
+	it.option[4].param = static_cast<char>( static_cast<uint16>( bonus.value ) >> 8 );
+}
+
 /** Check if the item is restricted by item_noequip.txt
 * @param id Item that will be checked
 * @param m Map ID

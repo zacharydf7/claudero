@@ -51,6 +51,18 @@ def late_arrays(text):
     return found
 
 
+def loose_bits(text):
+    """The bit tests next to a == or != without brackets of their own: the comparison is worked out first, so
+    .Bits & 3 == 3 is .Bits & 1."""
+    code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
+    inner, parts = re.compile(r'\([^()\[\]]*\)|\[[^()\[\]]*\]'), []
+    while found := inner.findall(code):
+        parts += found
+        code = inner.sub('x', code)
+    return [part.strip() for piece in [*parts, code] for part in re.split(r'&&|\|\||[?:,;{}()\[\]]|(?<![=!<>])=(?!=)', piece)
+            if re.search(r'[=!]=', part) and re.search(r'[&|^]', part)]
+
+
 def lost_rewards(text):
     """The bosses given a mode of 0 while they can still be hurt, which takes their immunities and an MVP's reward
     too (F_BossHold)."""
@@ -347,6 +359,15 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_read_a_variable_they_step_when_loaded(self):
         self.assertEqual([(path.name, line) for path in SCRIPTS
                           for line in stepped_reads(path.read_text(encoding='utf-8'))], [])
+
+    def test_loose_bits_should_find_only_bare_bit_tests_when_given_comparisons(self):
+        self.assertEqual(loose_bits('if (.@b & 33 << .@k == 33 << .@k)\n\tmes .@a && .@b & 3 != 3 ? "& ==" : "";'),
+                         ['.@b & 33 << .@k == 33 << .@k', '.@b & 3 != 3'])
+        self.assertEqual(loose_bits('if ((.@b & 3) == 3 || .@b & 4 && .@c == 1 || f(.@b & 1) == 2)\n\t.@b |= 4;'), [])
+
+    def test_scripts_should_bracket_a_bit_test_when_they_compare_it(self):
+        for path in SCRIPTS:
+            self.assertEqual(loose_bits(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_guarded_indexes_should_find_only_what_can_go_below_0_when_given_choices(self):
         self.assertEqual(guarded_indexes('mes .@n ? .Name$[.@n - 1] : "Nobody - 1";'), ['.@n - 1'])

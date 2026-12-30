@@ -190,8 +190,12 @@ function	script	F_BestKill	{
 		copyarray .@here[0], getelementofarray(getarg(1), 0), .@n;
 	} else
 		.@n = callfunc("F_PartyHere", .@here);
+	if (getmonsterinfo(.@mob, MOB_MVPEXP) > 0)
+		getunitdata killedgid, .@unit;
 	for (.@i = 0; .@i < .@n; .@i++) {
 		attachrid .@here[.@i];
+		if (.@unit[UMOB_MOBID] == .@mob)
+			callfunc "F_BossRecord", .@mob, .@unit[UMOB_FOUGHT], .@unit[UMOB_LEVEL];
 		// Every kill, for the portal's monster pages (#119), starting from the bestiary's count: #BestKill stops at the
 		// last tier.
 		if (!#BestSlain[.@mob])
@@ -206,6 +210,20 @@ function	script	F_BestKill	{
 		callfunc "F_LegacyKill", .@mob, getarg(4, .@n), getarg(3, 100);
 	}
 	attachrid .@here[0];
+	return;
+}
+
+// F_BossRecord <monster>, <milliseconds>, <level>: keeps the attached player's account's best time against a boss, with the
+// class that did it, and the highest level the boss had when they beat it, which a Waystone's tier raises.
+function	script	F_BossRecord	{
+	.@mob = getarg(0);
+	.@ms = max(getarg(1) + 0, 1);
+	if (!#BossBest[.@mob] || .@ms < #BossBest[.@mob]) {
+		#BossBest[.@mob] = .@ms;
+		#BossBestJob[.@mob] = Class;
+	}
+	if (getarg(2) > #BossLevel[.@mob])
+		#BossLevel[.@mob] = getarg(2);
 	return;
 }
 
@@ -821,6 +839,9 @@ function	script	F_BestEntry	{
 		mes "^009900" + $@BestTierName$[.@tier] + ": " + callfunc("F_BestPerks", .@tier) + ".^000000";
 	mes "Kills: " + .@kills + (.@tier < getarraysize(getd(.@at$)) ? ". " + $@BestTierName$[.@tier + 1] + " at "
 		+ getd(.@at$ + "[" + .@tier + "]") + "." : ", every tier reached.");
+	if (#BossBest[.@mob])
+		mes "Best time: " + callfunc("F_VenTime", (#BossBest[.@mob] + 999) / 1000) + ", as "
+			+ callfunc("F_InsertArticle", jobname(#BossBestJob[.@mob])) + ". Highest level beaten: " + #BossLevel[.@mob] + ".";
 	next;
 	return;
 }

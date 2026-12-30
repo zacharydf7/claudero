@@ -1,0 +1,316 @@
+//===== EvermoreRO Script ====================================
+//= The Last Anvil (#313), levels 255 to 275: the Allfather went back to being a smith, in a village where it's always
+//= evening. What its maps share is here:
+//= - Struck and Hallmarked (src/map/struck.hpp): one monster in every pack winds up, and what its blow hits has no RES or
+//=   MRES for a while, its own friends included.
+//= - Finished ones (AnvilRegion), the region's elites: he hasn't finished many.
+//= - Mind the Blow (90623), the quest that opens the region, from Nearly There at the end of Selvage's lane. A6Blow has a
+//=   bit for each thing he asks for: something pinned by its shadow (1), something beaten while it's Struck (2) and a
+//=   blow that has hit at least two others (4).
+//= - No Such Address (90624), the first part of The Last Blow, goes on in Evenfall (evenfall.txt).
+//= #AnvilLegacy has a bit for each of the region's quests that has given its Legacy XP.
+//============================================================
+
+-	script	AnvilRegion	-1,{
+OnInit:
+	setarray $@AnvilMaps$, "a6_even";
+	$@BlowHits = 2;
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	initnpctimer;
+	freeloop(1);
+	for (.@m = 0; .@m < getarraysize($@AnvilMaps$); .@m++) {
+		if (!getmapusers($@AnvilMaps$[.@m]))
+			continue;
+		.@n = getmapunits(BL_MOB, $@AnvilMaps$[.@m], .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_ELITE] == 1)
+				callfunc "F_EliteName", .@gids[.@i], "Finished";
+		}
+	}
+	end;
+
+// A player has pinned something by its shadow (shadow.hpp).
+OnPCPinEvent:
+	if (inarray($@AnvilMaps$, strcharinfo(3)) < 0)
+		end;
+	getunitdata @PinnedGid, .@mob;
+	if (inarray($@EvenKids, .@mob[UMOB_MOBID]) >= 0) {
+		callfunc "F_KidCaught", .@mob[UMOB_MOBID], @PinnedGid;
+		end;
+	}
+	callsub S_Party, 1;
+	end;
+
+// A Hallmarked monster's blow, meant for a player, has hit monsters (struck.hpp).
+OnPCBlowEvent:
+	if (inarray($@AnvilMaps$, strcharinfo(3)) >= 0 && @BlowHit >= $@BlowHits)
+		callsub S_Party, 4;
+	end;
+
+// S_Party <bit>: Mind the Blow counts it for everybody in the attached player's party who's there.
+S_Party:
+	.@n = callfunc("F_PartyHere", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_BlowDone", getarg(0);
+	}
+	return;
+}
+
+// F_AnvilKill (a kill hook, killhook.txt): what Mind the Blow wants to see, and what the Weathercock (evenfall.txt) left
+// for how he was beaten.
+function	script	F_AnvilKill	{
+	if (inarray($@AnvilMaps$, strcharinfo(3)) < 0)
+		return;
+	if (getarg(0) == 31964) {
+		callfunc "F_WeatherPay", getarg(4), getarg(5);
+		return;
+	}
+	getunitdata killedgid, .@mob;
+	for (.@i = 0; .@mob[UMOB_STRUCK] && .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_BlowDone", 2;
+	}
+	return;
+}
+
+// F_BlowDone <bit>: the attached player has shown Nearly There one of the things he asked for.
+function	script	F_BlowDone	{
+	if (checkquest(90623) != 1 || A6Blow & getarg(0))
+		return;
+	A6Blow |= getarg(0);
+	setarray .@what$[1], "pinned by its shadow", "beaten while it was Struck", "", "a blow, on somebody else's head";
+	dispbottom "Mind the Blow: " + .@what$[getarg(0)] + ". " + (A6Blow == 7 ? "That's all three. Go back to Nearly " +
+		"There, on the lane in the southwest of Selvage." : "That's " + callfunc("F_BitCount", A6Blow) + " of 3."),
+		A6Blow == 7 ? 0xFFE070 : 0x99CCFF;
+	questinfo_refresh;
+	return;
+}
+
+// F_OpenJar: the attached player lets the evening out of a Jar of Evening.
+function	script	F_OpenJar	{
+	if (getmapflag(strcharinfo(3), MF_SHADOWS) > 0) {
+		dispbottom "It's evening here already. Leave the lid on.", 0xFFAA66;
+		return;
+	}
+	if (getstatus(SC_EVENING)) {
+		dispbottom "The last one hasn't set yet.", 0xFFAA66;
+		return;
+	}
+	delitem 60848, 1;
+	sc_start SC_EVENING, 60000, 1;
+	specialeffect2 EF_TWILIGHT1;
+	dispbottom "It's evening around you for a minute. Everything throws a long shadow to the east: stand on a " +
+		"monster's, and it can't move. Not a boss's.", 0xFFB366;
+	return;
+}
+
+//===== Selvage's lane =======================================
+// F_NearlyTrade: Nearly There gives Anvil Tempering Stones for what the region's bosses leave, if the attached player has
+// any of it.
+function	script	F_NearlyTrade	{
+	.@stones = 3;
+	if (!F_Have(60849))
+		return;
+	mes "Is that ^0000FFoff the steeple?^000000 I look at that thing all day. It's how you know you're close. I'd " +
+		"give you ^0000FF" + .@stones + " " + getitemname(60850) + "s^000000 for a feather.";
+	next;
+	if (select("Give him a Gilt Feather:Keep it") == 2)
+		return;
+	mes "[Nearly There]";
+	if (!checkweight(60850, .@stones)) {
+		mes "They're heavy. Put something down first. It isn't far.";
+		return;
+	}
+	F_Take(60849, 1);
+	getitem 60850, .@stones;
+	mes "^777777He sticks it in the ground next to his foot. It turns, and it points down the lane.^000000 That way. " +
+		"I knew that.";
+	return;
+}
+
+a6_camp,39,47,3	script	Nearly There#a6	4_M_FAIRYKID,{
+	mes "[Nearly There]";
+	switch (checkquest(90623)) {
+	case -1:
+		if (checkquest(90621) != 2 || BaseLevel < .Level) {
+			mes "Nearly there. ^777777He says it to you, and then to the signpost, and then to his own feet.^000000 " +
+				"Just a bit further. It's always just a bit further.";
+			mes "^777777(He has something to ask you from level " + .Level + ", once you've finished The Pen.)^000000";
+			close;
+		}
+		callsub S_Meet;
+	case 1:
+		if (A6Blow == 7)
+			callsub S_Shown;
+		mes "How's it going? Don't tell me. ^0000FFNearly there.^000000";
+		if (!(A6Blow & 1))
+			mes "- ^0000FFPin one^000000: stand on its shadow. They all fall to the east.";
+		if (!(A6Blow & 4))
+			mes "- Get a ^0000FFHallmarked^000000 one to bring its blow down on ^0000FFat least " + $@BlowHits +
+				" of them^000000. Stand where they are, and then don't.";
+		if (!(A6Blow & 2))
+			mes "- Beat one while it's ^0000FFStruck^000000, before it's found its armor again.";
+		close;
+	}
+	switch (checkquest(90624)) {
+	case -1:
+		callsub S_Address;
+	case 1:
+		if (A6Address & 8192)
+			callsub S_Found;
+		mes "Nobody there's called that? Then he's called something else. ^0000FFIt's the light you want.^000000 It " +
+			"comes in so low there that you can see what everybody's carrying.";
+		mes "^777777(What you've heard is in your quest log, and whoever you haven't asked yet is on your map.)^000000";
+		close;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "People ask me what's at the end. I say, a door. They say, and behind that? ^777777He shrugs. It takes " +
+			"him a while. He's tired.^000000 I only do the last bit.";
+		break;
+	case 1:
+		mes "Do you know who prays to me? Children, mostly. In the back of a cart. They only ever ask the one thing.";
+		break;
+	default:
+		mes "See one that says ^0000FFFinished^000000? He finished that one. There are only ever a few, and " +
+			"they know it.";
+	}
+	callfunc "F_NearlyTrade";
+	close;
+
+S_Meet:
+	mes "Nearly there! ^777777He looks at your boots, and then he takes his own off, and looks into them.^000000 " +
+		"That's me, by the way. Small god of ^0000FFthe last bit of the road^000000. Everybody believes in me, for " +
+		"about a mile.";
+	next;
+	mes "[Nearly There]";
+	mes "You've read the blotting paper. ^0000FFGone to the smithy, at Evenfall.^000000 It's down there. I've walked " +
+		"people to the end of this lane for six hundred years, and nobody's ever asked me whose address it is.";
+	next;
+	select "What's down there?";
+	mes "[Nearly There]";
+	mes "The last village on the road. The sun's been going down on it for years, and it ^0000FFhasn't gotten any " +
+		"farther than that^000000. So everything there throws a shadow as long as a ladder, off to the east.";
+	mes "^0000FFStand on a creature's shadow, and it can't take a step.^000000 It can still bite, mind.";
+	next;
+	mes "[Nearly There]";
+	mes "And whoever made those creatures was proud of a few. There's one in every pack with his mark on it. " +
+		"^0000FFHallmarked.^000000 It winds up, a mark shows on the ground, and then it comes down on " +
+		"^0000FFwhoever's in there. Its own friends, too.^000000";
+	mes "What it hits is ^0000FFStruck^000000: no armor worth the name, for " + .Struck + " seconds. That's when you " +
+		"want to hit it. That goes for you as well.";
+	next;
+	mes "[Nearly There]";
+	mes "So don't run from it. Stand in the middle of them, wait for the mark, and then ^0000FFwalk out^000000. " +
+		"You'll think you won't make it. You're nearly there. That's all I ever tell anybody.";
+	next;
+	mes "[Nearly There]";
+	mes "Show me. ^0000FFPin one by its shadow. Get a blow to land on at least " + $@BlowHits + " of them. And beat " +
+		"one that's Struck.^000000 Then I'll tell you what I'd like to know.";
+	mes "^777777(" + callfunc("F_PowerLine", 255, 259) + ")^000000";
+	next;
+	if (select("I'll show you:Not now") == 2)
+		close;
+	setquest 90623;
+	A6Blow = 0;
+	questinfo_refresh;
+	mes "[Nearly There]";
+	mes "Down the lane. It's not far. ^777777He sits down on the milestone.^000000 I'll be here. I'm always about " +
+		"here.";
+	close;
+
+S_Shown:
+	mes "I saw the dust. ^777777He stands up, and sits down again.^000000 You stood right under it! And then you " +
+		"weren't there! I've been telling people to keep walking all my life, and nobody's ever done it on purpose.";
+	next;
+	if (!callfunc("F_ChairReward", "Nearly There", 60850))
+		close;
+	completequest 90623;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 1, 300, "Mind the Blow";
+	questinfo_refresh;
+	mes "[Nearly There]";
+	mes "Rest your feet a minute. I'm not finished. ^0000FFI'm never finished, I'm only nearly.^000000";
+	close;
+
+S_Address:
+	mes "Here's what I'd like to know. ^777777He pulls his knees up.^000000 All those people I've walked down here. " +
+		"^0000FFDid any of them get there?^000000 I don't go in. I'm the last bit of the road. In there it isn't " +
+		"road anymore.";
+	next;
+	mes "[Nearly There]";
+	mes "The one with the wide hat came by. A long time ago. He'd left his pen behind, and he looked so pleased. " +
+		"\"Is it far?\" he says. ^0000FFI said, nearly there.^000000 And he never came back past me. So he's in there.";
+	mes "Would you ask for him? Just to know that he's in.";
+	mes "^777777(" + callfunc("F_PowerLine", 255, 259) + ")^000000";
+	next;
+	if (select("I'll ask for him:Not now") == 2)
+		close;
+	setquest 90624;
+	A6Address = 0;
+	questinfo_refresh;
+	mes "[Nearly There]";
+	mes "They're nice there. They'll tell you anything you like. ^0000FFBut everybody's shadow falls where you can " +
+		"see it^000000, and those don't say anything they don't mean.";
+	close;
+
+S_Found:
+	mes "Was he in?";
+	next;
+	select "He was in.";
+	mes "[Nearly There]";
+	mes "^777777He doesn't say anything. He puts his boots back on, first the one, and then the other, and he ties " +
+		"them both.^000000 So they get there. ^0000FFThey do get there.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Nearly There", 60850))
+		close;
+	completequest 90624;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 2, 300, "No Such Address";
+	for (.@k = 0; .@k < 6; .@k++)
+		callfunc "F_ClueNotes", 97121 + .@k, false;
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Nearly There]";
+	mes A6Harbard == 1 ? "And you said it to his face? And he said he was somebody else. Well. ^0000FFThat's what " +
+		"the last bit's for.^000000 It's where people decide who's going to knock." :
+		"And you let him be Harbard? ^777777He nods for some time.^000000 That's the kindest thing you can do for " +
+		"somebody who's walked that far.";
+	next;
+	mes "[Nearly There]";
+	mes "He's got a job for you at the mill? Then you'll be coming past here again. ^0000FFThe mill road's under " +
+		"water^000000, but it's going down. It's nearly gone down.";
+	close;
+
+OnInit:
+	.Level = 250;
+	.Struck = 6;	// STRUCK_LASTS (struck.hpp), in seconds
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90621) == 2 && checkquest(90623) == -1 && BaseLevel >= " + .Level;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90623) == 1 && A6Blow == 7";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90623) == 2 && checkquest(90624) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90624) == 1 && A6Address & 8192";
+	end;
+}
+
+a6_camp,42,43,4	script	Signpost#a6	CLEAR_NPC,{
+	mes "^777777One arm, and it points down the lane. \"EVENFALL. NEARLY THERE.\" The second line's in another hand, " +
+		"and lower down.^000000";
+	if (checkquest(90624) == 2)
+		mes "^777777There's a new nail in it, and it doesn't wobble anymore. Somebody has been here with a hammer, " +
+			"and he's left it at one nail out of two.^000000";
+	close;
+}
+
+// What the story brings to the lane (F_SelvageGrows, loose_roots.txt, by #AnvilLegacy): Harbard has mended the lamp.
+a6_camp,33,46,4	script	Lamp#gr	4_ENERGY_YELLOW,{
+	mes "^777777A lamp by the bench. It used to be broken. There's a label on the handle: \"Nearly done. H.\" It's " +
+		"lit.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}

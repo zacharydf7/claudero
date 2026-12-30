@@ -164,6 +164,8 @@ struct Script_Config {
 	const char *kill_mob_event_name;
 	const char *slide_mob_event_name;
 	const char *ink_ring_event_name;
+	const char *pin_event_name;
+	const char *blow_event_name;
 	const char *login_event_name;
 	const char *logout_event_name;
 	const char *loadmap_event_name;
@@ -542,6 +544,8 @@ enum unitdata_mobtypes {
 	UMOB_GOBACK,
 	UMOB_GOLD,
 	UMOB_FAMILY,
+	UMOB_FOUGHT,
+	UMOB_STRUCK,
 };
 
 enum unitdata_homuntypes {

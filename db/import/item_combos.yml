@@ -1609,6 +1609,15 @@ Body:
       bonus bMRes,15;
   - Combos:
       - Combo:
+          - Turnsole_Card
+          - Drayman_Card
+          - Nightjar_Card
+    Script: |
+      bonus bFromBehind,8;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+  - Combos:
+      - Combo:
           - Aye_Card
           - Nay_Card
           - Whip_Card

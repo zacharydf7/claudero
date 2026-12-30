@@ -4399,6 +4399,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.first_blow += val;
 			break;
+		case SP_FROM_BEHIND: // bonus bFromBehind,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.from_behind += val;
+			break;
 		case SP_LEARNS: // bonus bLearns,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.learns += val;
@@ -9241,6 +9245,13 @@ void pc_gainexp(map_session_data *sd, block_list *src, t_exp base_exp, t_exp job
 
 	if (!(exp_flag&2))
 		pc_calcexp(sd, &base_exp, &job_exp, src);
+
+	// Custom: what an account's characters earn at the highest level there is, for what comes after it (#313)
+	if (sd->status.base_level >= MAX_LEVEL && base_exp > 0 && !(exp_flag&2)) {
+		static const int32 earned = add_str("#ExpAtCap");
+
+		pc_setaccountreg(sd, earned, util::safe_addition_cap<int64>(pc_readaccountreg(sd, earned), base_exp, INT64_MAX));
+	}
 
 	nextb = pc_nextbaseexp(sd);
 	nextj = pc_nextjobexp(sd);

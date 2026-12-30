@@ -3039,6 +3039,297 @@ a6_ink,53,135,4,4	monster	Aye	31940,1,5000,3000
 a6_ink,53,135,4,4	monster	Nay	31941,1,5000,3000
 a6_ink,120,111,0,0	boss_monster	The Quorum	31946,1,7200000,600000
 
+//===== Evenfall =============================================
+// Packs that share a cell, and in each of them one is Hallmarked (struck.hpp): Late Marrows everywhere, more Turnsoles in
+// the sunflowers, Draymen in the barley and Dusk Sprouts by the pond. Nothing spawns on the green, where the Weathercock is
+// (WeatherFight, evenfall.txt), or around the supper table.
+a6_even,224,333,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,224,333,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,224,333,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,278,331,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,278,331,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,278,331,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,44,316,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,44,316,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,44,316,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,66,310,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,66,310,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,84,323,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,84,323,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,84,323,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,106,325,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,106,325,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,106,325,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,123,309,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,123,309,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,123,309,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,145,317,4,4	monster	Late Marrow	31960,5,5000,3000
+a6_even,145,317,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,164,329,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,164,329,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,164,329,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,186,329,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,186,329,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,186,329,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,203,312,4,4	monster	Late Marrow	31960,5,5000,3000
+a6_even,203,312,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,229,308,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,229,308,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,247,321,4,4	monster	Nightjar	31963,2,5000,3000
+a6_even,247,321,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,274,308,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,274,308,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,274,308,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,304,304,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,304,304,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,304,304,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,29,286,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,29,286,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,50,291,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,50,291,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,50,291,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,72,282,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,72,282,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,72,282,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,100,285,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,100,285,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,100,285,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,122,284,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,122,284,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,147,295,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,147,295,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,147,295,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,171,277,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,171,277,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,171,277,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,182,300,4,4	monster	Late Marrow	31960,5,5000,3000
+a6_even,182,300,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,210,289,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,210,289,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,210,289,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,225,272,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,225,272,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,240,289,4,4	monster	Nightjar	31963,2,5000,3000
+a6_even,240,289,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,260,280,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,260,280,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,260,280,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,282,288,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,282,288,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,282,288,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,42,268,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,42,268,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,42,268,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,61,254,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,61,254,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,61,254,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,85,261,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,85,261,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,85,261,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,117,262,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,117,262,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,148,255,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,148,255,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,174,255,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,174,255,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,174,255,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,199,261,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,199,261,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,236,250,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,236,250,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,276,257,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,276,257,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,300,261,4,4	monster	Nightjar	31963,2,5000,3000
+a6_even,300,261,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,76,222,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,76,222,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,76,222,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,97,238,4,4	monster	Drayman	31961,2,5000,3000
+a6_even,97,238,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,97,238,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,105,215,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,105,215,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,105,215,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,119,240,4,4	monster	Late Marrow	31960,4,5000,3000
+a6_even,119,240,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,133,223,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,133,223,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,133,223,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,162,218,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,162,218,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,220,226,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,220,226,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,258,218,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,258,218,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,258,218,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,284,237,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,284,237,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,284,237,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,291,212,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,291,212,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,291,212,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,56,198,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,56,198,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,56,198,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,98,193,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,98,193,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,98,193,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,143,196,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,143,196,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,160,182,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,160,182,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,228,183,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,228,183,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,228,183,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,236,204,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,236,204,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,257,193,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,257,193,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,257,193,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,289,186,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,289,186,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,289,186,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,40,177,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,40,177,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,77,177,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,77,177,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,77,177,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,77,177,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,102,165,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,102,165,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,102,165,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,124,180,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,124,180,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,147,159,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,147,159,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,147,159,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,172,164,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,172,164,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,206,162,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,206,162,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,247,166,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,247,166,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,247,166,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,269,169,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,269,169,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,269,169,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,298,165,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,298,165,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,298,165,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,49,136,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,49,136,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,71,150,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,71,150,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,71,150,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,71,150,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,93,127,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,93,127,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,93,127,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,126,143,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,126,143,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,173,142,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,173,142,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,173,142,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,197,140,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,197,140,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,220,137,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,220,137,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,220,137,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,240,145,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,240,145,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,240,145,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,251,126,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,251,126,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,251,126,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,273,125,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,273,125,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,273,125,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,279,149,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,279,149,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,279,149,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,300,135,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,300,135,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,300,135,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,20,95,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,20,95,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,20,95,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,20,95,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,30,115,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,30,115,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,30,115,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,67,118,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,67,118,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,78,99,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,78,99,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,78,99,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,78,99,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,116,104,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,116,104,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,116,104,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,151,109,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,151,109,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,151,109,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,172,117,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,172,117,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,172,117,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,205,118,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,205,118,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,241,106,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,241,106,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,241,106,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,311,107,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,311,107,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,311,107,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,41,88,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,41,88,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,45,66,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,45,66,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,45,66,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,45,66,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,69,78,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,69,78,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,69,78,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,95,85,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,95,85,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,105,64,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,105,64,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,105,64,4,4	monster	Late Marrow	31960,1,5000,3000
+a6_even,105,64,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,121,83,4,4	monster	Turnsole	31959,3,5000,3000
+a6_even,121,83,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,121,83,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,154,86,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,154,86,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,154,86,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,177,90,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,177,90,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,177,90,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,192,72,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,192,72,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,210,84,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,210,84,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,210,84,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,232,82,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,232,82,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,232,82,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,257,64,4,4	monster	Drayman	31961,1,5000,3000
+a6_even,257,64,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,257,64,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,292,66,4,4	monster	Dusk Sprout	31962,2,5000,3000
+a6_even,292,66,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,292,66,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,315,83,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,315,83,4,4	monster	Turnsole	31959,1,5000,3000
+a6_even,315,83,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,77,58,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,77,58,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,181,49,4,4	monster	Nightjar	31963,1,5000,3000
+a6_even,181,49,4,4	monster	Late Marrow	31960,3,5000,3000
+a6_even,199,34,4,4	monster	Turnsole	31959,2,5000,3000
+a6_even,199,34,4,4	monster	Late Marrow	31960,2,5000,3000
+a6_even,199,34,4,4	monster	Dusk Sprout	31962,1,5000,3000
+a6_even,182,200,0,0	boss_monster	The Weathercock	31964,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -3047,28 +3338,29 @@ a6_ink,120,111,0,0	boss_monster	The Quorum	31946,1,7200000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink";
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
-		"The Inkwell";
+		"The Inkwell", "Evenfall";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251;
+		251, 255;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255;
+		255, 259;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
 	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt),
-	// the Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt).
+	// the Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
+	// Anvil opens with Mind the Blow (anvil.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619;
+		90616, 90618, 90619, 90623;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink";
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20;
+		103, 214;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172;
 	end;
 }
 
@@ -3091,6 +3383,7 @@ a6_folio,180,164,4	duplicate(Waypoint)	Waypoint#513	1_JOURNEY_STONE_D,3,3
 a6_under,95,223,4	duplicate(Waypoint)	Waypoint#514	1_JOURNEY_STONE_D,3,3
 a6_drawer,50,140,4	duplicate(Waypoint)	Waypoint#515	1_JOURNEY_STONE_D,3,3
 a6_ink,103,24,4	duplicate(Waypoint)	Waypoint#516	1_JOURNEY_STONE_D,3,3
+a6_even,214,176,4	duplicate(Waypoint)	Waypoint#517	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -3101,7 +3394,8 @@ a6_ink,103,24,4	duplicate(Waypoint)	Waypoint#516	1_JOURNEY_STONE_D,3,3
 // Splash down to the Backwater the steps by its crater (splash.txt). Under the paper's lifted corner, in the west of
 // Selvage, it's the Long Desk, the ribbon in that one's west goes down to Folio, and the gap behind the last book on
 // Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt),
-// and in the east of that the ink has come through from the Inkwell (drawer.txt).
+// and in the east of that the ink has come through from the Inkwell (drawer.txt). Down the lane in the southwest of
+// Selvage it's Evenfall. Its road south, to the mill, isn't open yet.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -3127,6 +3421,8 @@ a6_folio,337,61,0	warp	a6_folio_under	1,1,a6_under,32,238
 a6_under,22,238,0	warp	a6_under_folio	1,1,a6_folio,328,56
 a6_drawer,13,150,0	warp	a6_drawer_under	1,1,a6_under,364,300
 a6_ink,120,26,0	warp	a6_ink_drawer	1,1,a6_drawer,275,118
+a6_camp,15,36,0	warp	a6_camp_even	1,1,a6_even,28,190
+a6_even,18,190,0	warp	a6_even_camp	1,1,a6_camp,22,38
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

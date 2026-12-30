@@ -1183,6 +1183,23 @@ to the next, so a new player always knows where to go and never has to look up a
   harder hits hold for both sides of their fights. bFirstBlow is a first blow of one's own.
 - The Quorum (#312, inkwell.txt): one MVP in seven bodies. Six are A6_SISTERs with a day's name, looks and element, and the
   boss waits under the pen (F_BossHide) until today's turn. .Does and .Might keep what each has been left.
+- Struck (#313, struck.cpp): a blow marks the ground and lands a moment later on monsters and players alike. SC_STRUCK
+  takes away RES and MRES, and a monster that falls Struck gives 20% more EXP. MF_HALLMARK makes one monster of every
+  pack (the same spawn cell) Hallmarked, which keeps bringing blows down, and strikeground does it from a script.
+- Shadows (#313, shadow.cpp): on maps with MF_SHADOWS a player who stands on a monster's shadow pins it (SC_PINNED), one
+  at a time, for five seconds at most. A monster's Shadow in mob_db.yml is its length, or 0 for one that can't be pinned.
+- Ancient gear (#313, item_ancient in itemdb.cpp): a sixth bonus, kept in the params of a random option's slots two to
+  five. Whatever copies an item's options copies it too, as long as it copies the params. setancient and getancient.
+- Which uniques are Ancient (#313, ancient.txt): loot.txt asks F_MakeAncient at both of its unique drops. A unique of level
+  100 and up rolls no bonuses, so for those Ancient means the sixth bonus alone.
+- Evenfall (#313, evenfall.txt, evening.cpp): a monster's Evening in mob_db.yml is what it does with the low sun: Faces
+  (it looks at it, so it doesn't see what's east of it), Mends (from others' shadows), Drops (onto a player's) or Treads
+  (on a player's). shadeground marks where nobody has a shadow. The Weathercock is one monster that WeatherFight turns and
+  then has walk: only his look and his mode change at half his HP. Harbard, the smith, leaves the shade for a squeak in No
+  Such Address, and the name he's given there stays in A6Harbard.
+- At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
+- Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
+  highest level it had. UMOB_FOUGHT is how long the fight took.
 - Sunday Best's bonuses depend on the day (F_DaysBlessing), so SundayBest recalculates whoever wears it at midnight.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The

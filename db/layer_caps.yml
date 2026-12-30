@@ -390,3 +390,30 @@ Body:
     MagicReduction: 40
     AccountDamage: 20
     AccountToughness: 20
+  # The Last Anvil
+  - Level: 255
+    Race: 255
+    Size: 235
+    Element: 205
+    Class: 50
+    Skill: 460
+    AtkRate: 40
+    Range: 180
+    CritDamage: 60
+    Patk: 40
+    MagicRace: 340
+    MagicSize: 225
+    MagicElement: 215
+    MagicClass: 50
+    MagicSkillElement: 290
+    MatkRate: 40
+    Smatk: 40
+    SubRace: 40
+    SubElement: 45
+    SubSize: 40
+    SubClass: 40
+    Melee: 40
+    Ranged: 40
+    MagicReduction: 40
+    AccountDamage: 20
+    AccountToughness: 20

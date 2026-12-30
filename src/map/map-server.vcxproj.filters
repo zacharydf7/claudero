@@ -197,10 +197,19 @@
     <ClInclude Include="hats.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="evening.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="featured.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="bolt.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shadow.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="struck.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="thread.hpp">
@@ -373,10 +382,19 @@
     <ClCompile Include="hats.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="evening.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="featured.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="bolt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="shadow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="struck.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="thread.cpp">

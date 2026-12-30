@@ -54,7 +54,7 @@ export function buildFromRows(game: Game, row: CharacterRow, inventory: Inventor
   for (const item of inventory) {
     const slot = slotOf(item.equip);
     if (!slot || !game.items.has(item.nameid)) continue;
-    const options = [0, 1, 2, 3, 4].map((i) => ({ id: item[`option_id${i}`], value: item[`option_val${i}`] }))
+    const options = [0, 1, 2, 3, 4, 5].map((i) => ({ id: item[`option_id${i}`], value: item[`option_val${i}`] }))
       .filter((option) => option.id > 0);
     const cards = [item.card0, item.card1, item.card2, item.card3].filter((card) => game.items.get(card)?.type === "Card");
     equipment.push({ slot, item: item.nameid, refine: item.refine, step: item.enchantgrade, cards, options });

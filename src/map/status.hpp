@@ -1568,6 +1568,10 @@ enum sc_type : int16 {
 	SC_CAMP_CAKE,	// another meal (family.hpp)
 	SC_MOTION,	// motions.hpp
 	SC_CAMP_LUNCH,	// another meal (npc/custom/inkwell.txt)
+	SC_STRUCK,	// struck.hpp
+	SC_PINNED,	// shadow.hpp
+	SC_EVENING,	// shadow.hpp
+	SC_CAMP_BREAKFAST,	// another meal (struck.hpp)
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

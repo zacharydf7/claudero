@@ -24,6 +24,7 @@
 #include "clif.hpp"
 #include "echo.hpp"
 #include "elemental.hpp"
+#include "evening.hpp"
 #include "followed.hpp"
 #include "hats.hpp"
 #include "guild.hpp"
@@ -2307,6 +2308,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 	damage = hats_damage(*bl, damage);
 	damage = family_damage(*src, *bl, damage);
 	damage = motion_damage(*src, *bl, damage);
+	damage = evening_damage(*src, *bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
 		if (!battle_status_block_damage(src, bl, tsc, d, damage, skill_id, skill_lv)) // Statuses that reduce damage to 0.

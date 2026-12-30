@@ -1877,3 +1877,22 @@ Body:
     Sprite: EP18_MD_GUARD_B
   - Mob: A6_CORPORAL_SLOP
     Sprite: EP17_2_BETA_CLEANER_B
+  # Evenfall (#313). The spirit stands in until the Weathercock's own sprite is done.
+  - Mob: A6_TURNSOLE
+    Sprite: YELL_FLOWER
+  - Mob: A6_LATE_MARROW
+    Sprite: EVENT_GOURD
+  - Mob: A6_DRAYMAN
+    Sprite: ORC_XMAS
+  - Mob: A6_DUSK_SPROUT
+    Sprite: GARDEN_KEEPER
+  - Mob: A6_NIGHTJAR
+    Sprite: GARDEN_WATCHER
+  - Mob: A6_WEATHERCOCK
+    Sprite: WISH_MAIDEN
+  - Mob: A6_TAG_1
+    Sprite: 4_M_KID1
+  - Mob: A6_TAG_2
+    Sprite: 4_F_KID2
+  - Mob: A6_TAG_3
+    Sprite: 4_M_KID2

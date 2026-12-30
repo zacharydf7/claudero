@@ -7346,6 +7346,13 @@ OnMarchingOrder:
 		showscript "Too late.", getcharid(3), SELF;
 	}
 	end;''', jobs='all', exclusive=True, look=2411),
+    # Evenfall's, from the Weathercock (npc/custom/evenfall.txt). evening.cpp is what bFromBehind does.
+    Unique(61796, 'Fair-Weather Friend', 2611, 255, [], "It's always behind you. As long as the sun's out.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ("25% more damage to monsters that aren't facing you. They turn to whoever they fight, unless they're pinned or "
+         "stunned", 'bonus bFromBehind,getrefine() >= 15 ? 30 : 25;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='30% more', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

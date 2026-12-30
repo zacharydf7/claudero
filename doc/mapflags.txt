@@ -531,6 +531,22 @@ What the monsters of a map have voted for holds on it, for players and monsters 
 
 ---------------------------------------
 
+*shadows	<cells>
+
+The sun is low in the west: every monster throws its shadow <cells> cells to the east, one fewer for a small monster and
+one more for a large one, or as many as its own Shadow says (mob_db). A player who stands on it pins the monster for up
+to 5 seconds, so it can't walk. Bosses can't be pinned (src/map/shadow.hpp).
+
+---------------------------------------
+
+*hallmark
+
+One monster in every pack, the monsters that spawn around the same cell, is Hallmarked: it has twice the HP and gives
+twice the EXP and drops, and while it fights it keeps bringing blows down on whoever it's after, marked on the ground
+first (src/map/struck.hpp).
+
+---------------------------------------
+
 *dropbonus	<percent>
 
 Monsters on a map drop their items <percent>% more often, like the item drop bonuses from

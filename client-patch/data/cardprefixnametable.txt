@@ -1750,6 +1750,12 @@
 63530#Loyal#
 63531#Hand-Me-Down#
 63532#Final#
+63544#Sunward#
+63545#Overripe#
+63546#Laden#
+63547#Twilit#
+63548#Swooping#
+63549#Windblown#
 63533#Affirmative#
 63534#Contrary#
 63535#Three-Line#
@@ -3913,6 +3919,12 @@
 73540#Ringleader's#
 73541#Ringleader's#
 73542#Overlooked#
+73544#Sunward#
+73545#Overripe#
+73546#Laden#
+73547#Twilit#
+73548#Swooping#
+73549#Windblown#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5405,6 +5417,11 @@
 83539#Ringleader's#
 83540#Ringleader's#
 83541#Ringleader's#
+83544#Sunward#
+83545#Overripe#
+83546#Laden#
+83547#Twilit#
+83548#Swooping#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

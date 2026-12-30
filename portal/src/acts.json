@@ -11365,6 +11365,39 @@
      "counters": []
     },
     {
+     "id": 90623,
+     "title": "The Last Blow: Mind the Blow",
+     "kind": "main",
+     "daily": null,
+     "giver": "Nearly There",
+     "place": "Selvage",
+     "area": "Evenfall",
+     "description": "Nearly There, on the lane in the southwest of Selvage, wants to see you do three things down in Evenfall. Pin a creature: stand on its shadow, which falls to the east, and it can't move. Get a Hallmarked one to bring its blow down on at least two of them: stand in the middle, wait for the mark on the ground, and walk out. And beat one while it's Struck, in the first seconds after such a blow has hit it. Then go back to Nearly There.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Blow",
+       "count": 3,
+       "label": "blow",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 90624,
+     "title": "The Last Blow: No Such Address",
+     "kind": "main",
+     "daily": null,
+     "giver": "Nearly There",
+     "place": "Selvage",
+     "area": "Evenfall",
+     "description": "Nearly There would like to know whether the Allfather ever got to Evenfall. Ask around: your map marks everybody you can ask, and what you've heard is in your quest log. They're honest people, and nobody knows him by that name. Have a look at their shadows, too. If somebody won't show you his, find out what would bring him out into the sun.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11633,6 +11666,26 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99018,
+     "title": "Home Before Dark",
+     "kind": "side",
+     "daily": null,
+     "giver": "Bettany",
+     "place": "Evenfall",
+     "area": "Evenfall",
+     "description": "Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Home",
+       "count": 3,
+       "label": "home",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11824,6 +11877,16 @@
      "minutes": [
       120,
       130
+     ]
+    },
+    {
+     "map": "a6_even",
+     "place": "Evenfall",
+     "mob": 31964,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
      ]
     }
    ]

@@ -1562,6 +1562,15 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bLearns,8;
+  - Id: 5062
+    Slots: 1
+    Defense: 4
+    Weight: 100
+    EquipLevelMin: 255
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bFromBehind,10;
   - Id: 18541
     Slots: 1
     Defense: 4
@@ -3901,6 +3910,55 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 1173
+  # Evenfall (npc/custom/evenfall.txt, #313)
+  - Id: 60847
+    AegisName: Scrap_Of_Dusk
+    Name: Scrap of Dusk
+    Type: Etc
+    Buy: 4400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Evening around whoever opens it, on any other map (SC_EVENING, src/map/shadow.hpp)
+  - Id: 60848
+    AegisName: Jar_Of_Evening
+    Name: Jar of Evening
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      callfunc "F_OpenJar";
+  - Id: 60849
+    AegisName: Gilt_Feather
+    Name: Gilt Feather
+    Type: Etc
+    Buy: 12500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60850
+    AegisName: Anvil_Tempering_Stone
+    Name: Anvil Tempering Stone
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Trade:
+      NoSell: true
+  - Id: 60851
+    AegisName: C_Evening_Straw_Hat
+    Name: Costume Evening Straw Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 146
   # The Inkwell (npc/custom/inkwell.txt, #312)
   - Id: 60836
     AegisName: Folded_Ballot
@@ -13443,6 +13501,87 @@ Body:
     Script: |
       bonus bUnnoticed,6;
       bonus bMaxHPrate,8+getrefine()/4;
+  # Evenfall's cards (mob_db.yml, evenfall.txt)
+  - Id: 63544
+    AegisName: Turnsole_Card
+    Name: Turnsole Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFromBehind,12;
+      bonus bMatkRate,5;
+  - Id: 63545
+    AegisName: Late_Marrow_Card
+    Name: Late Marrow Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Plant,8;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 63546
+    AegisName: Drayman_Card
+    Name: Drayman Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bMRes,30;
+  - Id: 63547
+    AegisName: Dusk_Sprout_Card
+    Name: Dusk Sprout Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bHealpower2,15;
+      bonus bMaxSPrate,10;
+  - Id: 63548
+    AegisName: Nightjar_Card
+    Name: Nightjar Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFromBehind,8;
+      bonus bFlee2,6;
+  - Id: 63549
+    AegisName: Weathercock_Card
+    Name: The Weathercock Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFromBehind,25;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
   # What motherlodes leave (npc/custom/gathering.txt, which does all that it does)
   - Id: 63543
     AegisName: Overgrown_Patch_Card
@@ -41026,6 +41165,23 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61795; }";
       bonus bMaxHP,3300; bonus bSpeedRate,10;
+  - Id: 61796
+    AegisName: Fair_Weather_Friend
+    Name: Fair-Weather Friend
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bFromBehind,getrefine() >= 15 ? 30 : 25;
+      bonus bMaxHP,3500;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -94542,6 +94698,44 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61795; }";
       bonus bMaxHP,3300; bonus bSpeedRate,10;
+  - Id: 687961
+    AegisName: Fair_Weather_Friend_S1
+    Original: Fair_Weather_Friend
+    Name: Fair-Weather Friend
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bFromBehind,getrefine() >= 15 ? 30 : 25;
+      bonus bMaxHP,3500;
+  - Id: 687962
+    AegisName: Fair_Weather_Friend_S2
+    Original: Fair_Weather_Friend
+    Name: Fair-Weather Friend
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bFromBehind,getrefine() >= 15 ? 30 : 25;
+      bonus bMaxHP,3500;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -128973,6 +129167,98 @@ Body:
     Script: |
       bonus bUnnoticed,6;
       bonus bMaxHPrate,9+getrefine()/4;
+  - Id: 73544
+    AegisName: Foil_Turnsole_Card
+    Name: Foil Turnsole Card
+    Original: Turnsole_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFromBehind,12;
+      bonus bMatkRate,6;
+  - Id: 73545
+    AegisName: Foil_Late_Marrow_Card
+    Name: Foil Late Marrow Card
+    Original: Late_Marrow_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,9;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 73546
+    AegisName: Foil_Drayman_Card
+    Name: Foil Drayman Card
+    Original: Drayman_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,13;
+      bonus bMRes,30;
+  - Id: 73547
+    AegisName: Foil_Dusk_Sprout_Card
+    Name: Foil Dusk Sprout Card
+    Original: Dusk_Sprout_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bHealpower2,15;
+      bonus bMaxSPrate,12;
+  - Id: 73548
+    AegisName: Foil_Nightjar_Card
+    Name: Foil Nightjar Card
+    Original: Nightjar_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFromBehind,8;
+      bonus bFlee2,7;
+  - Id: 73549
+    AegisName: Foil_Weathercock_Card
+    Name: Foil The Weathercock Card
+    Original: Weathercock_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFromBehind,25;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -153425,6 +153711,82 @@ Body:
       bonus bFlee,25;
       skill "SA_ABRACADABRA",3;
       bonus bMatkRate,5;
+  - Id: 83544
+    AegisName: Elite_Turnsole_Card
+    Name: Elite Turnsole Card
+    Original: Turnsole_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFromBehind,12;
+      bonus bMatkRate,7;
+  - Id: 83545
+    AegisName: Elite_Late_Marrow_Card
+    Name: Elite Late Marrow Card
+    Original: Late_Marrow_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Plant,11;
+      bonus bRes,25;
+      bonus bMRes,25;
+  - Id: 83546
+    AegisName: Elite_Drayman_Card
+    Name: Elite Drayman Card
+    Original: Drayman_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus bMRes,30;
+  - Id: 83547
+    AegisName: Elite_Dusk_Sprout_Card
+    Name: Elite Dusk Sprout Card
+    Original: Dusk_Sprout_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHealpower2,15;
+      bonus bMaxSPrate,14;
+  - Id: 83548
+    AegisName: Elite_Nightjar_Card
+    Name: Elite Nightjar Card
+    Original: Nightjar_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFromBehind,8;
+      bonus bFlee2,8;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -163112,6 +163474,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 138;
+  - Id: 62189
+    AegisName: Album_Evenfall
+    Name: Evenfall Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 139;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -216658,6 +217030,25 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bFirstBlow,12;
+  - Id: 859832
+    AegisName: Straw_Hat_S2
+    Original: Straw_Hat
+    Name: Straw Hat
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    View: 146
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bFromBehind,10;
   # End of socketed gear.
 
 

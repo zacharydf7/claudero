@@ -781,8 +781,9 @@ function	script	F_RolledScale	{
 	return callfunc("F_RefineScale", min(.@refine, 10)) * callfunc("F_StepScale", getarg(0), getarg(2, 0)) / 100;
 }
 
-// callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items, on a
-// unique or mythic raised by its refine, as the engine does for the bonuses it applies (F_RolledScale).
+// callfunc("F_EquippedBonus", <id>): the sum of the bonus <id>'s values over the attached player's equipped items, an
+// Ancient's extra one included (ancient.txt), on a unique or mythic raised by its refine, as the engine does for the
+// bonuses it applies (F_RolledScale).
 function	script	F_EquippedBonus	{
 	setarray .@slots, EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW, EQI_HAND_R, EQI_HAND_L, EQI_ARMOR, EQI_GARMENT, EQI_SHOES,
 		EQI_ACC_L, EQI_ACC_R, EQI_SHADOW_WEAPON, EQI_SHADOW_SHIELD, EQI_SHADOW_ARMOR, EQI_SHADOW_SHOES, EQI_SHADOW_ACC_R,
@@ -807,6 +808,10 @@ function	script	F_EquippedBonus	{
 					* callfunc("F_RolledScale", getequipid(.@slot), getequiprefinerycnt(.@slot),
 					getenchantgrade(.@slot)) + 50) / 100;
 		}
+		if (getancient(.@slot, ROA_ID) == getarg(0))
+			.@sum += (getancient(.@slot, ROA_VALUE)
+				* callfunc("F_RolledScale", getequipid(.@slot), getequiprefinerycnt(.@slot),
+				getenchantgrade(.@slot)) + 50) / 100;
 	}
 	return .@sum;
 }

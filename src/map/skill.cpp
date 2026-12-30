@@ -12099,6 +12099,19 @@ std::shared_ptr<s_skill_unit_group> skill_initunitgroup(block_list* src, int32 c
 	return group;
 }
 
+/// Custom: starts a group of units on the ground that do nothing but show (state.picture), until somebody deletes it.
+std::shared_ptr<s_skill_unit_group> skill_initpicture(block_list &owner, int32 count, int32 unit_id)
+{
+	// The skill is only there because a group needs one
+	std::shared_ptr<s_skill_unit_group> group = skill_initunitgroup(&owner, count, SC_MANHOLE, 1, unit_id, -1, -1);
+
+	if (group != nullptr) {
+		group->bl_flag = BL_NUL;
+		group->state.picture = 1;
+	}
+	return group;
+}
+
 /**
  * Remove skill unit group
  * @param group

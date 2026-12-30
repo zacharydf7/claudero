@@ -61,8 +61,11 @@
 #include "pc.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "evening.hpp"
+#include "shadow.hpp"
 #include "stopped.hpp"
 #include "storage.hpp"
+#include "struck.hpp"
 #include "thread.hpp"
 #include "trade.hpp"
 
@@ -4956,6 +4959,7 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 		case MF_ECHO:
 		case MF_AGING:
 		case MF_GOBACK:
+		case MF_SHADOWS:
 		case MF_MOTION:
 			if (status) {
 				nullpo_retr(false, args);
@@ -5510,6 +5514,9 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_family();
 	do_init_motions();
 	do_init_ink();
+	do_init_struck();
+	do_init_shadow();
+	do_init_evening();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();
