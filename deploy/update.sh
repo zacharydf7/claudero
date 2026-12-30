@@ -20,6 +20,15 @@ for flag in "$@"; do
 done
 dc() { deploy/compose.sh "$@"; }
 
+# Two updates at once write the same patch files, and the manifest then gives the checksum of a half-written one, which
+# keeps every player's launcher from updating (#332). The second one waits, because <old-commit> is only right for its
+# own release.
+exec 9>deploy/generated/update.lock
+if ! flock -n 9; then
+    echo ">> Waiting for the update that's already running"
+    flock 9
+fi
+
 changed="$(git diff --name-only "$old" HEAD)"
 if [ "$(cat deploy/generated/servers-url 2>/dev/null)" != "$(deploy/servers-url.sh)" ]; then fetch=1; restart=1; fi
 if grep -qE '^(conf/|db/|npc/|deploy/conf/|deploy/docker-compose\.prod\.yml)' <<<"$changed"; then restart=1; fi
