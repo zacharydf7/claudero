@@ -344,6 +344,11 @@ function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record:
   area: ReturnType<typeof bestiaryAreas>[number]) {
   const { regular, done, needed, rare, rareDone } = areaMastery(bestiary, record, area.map);
   const goal = done < needed ? regular : rare;
+  // An area stays Devoted or Exalted when it gains a monster later. With its bosses and rare spawns done first, the last
+  // regular monster turns it Exalted right away.
+  const level = record.devoted.get(area.map) ?? 0;
+  const next = level >= (rare.length ? 2 : 1) ? "" : level === 1 || goal === rare ? ", for Exalted"
+    : rare.length && rareDone === rare.length ? ", for Devoted and Exalted" : ", for Devoted";
   const targets = closestToTop(bestiary, record, goal).slice(0, GUIDE_TARGETS);
   const bosses = rare.some((monster) => monster.kind === "boss");
   const rares = rare.some((monster) => monster.kind === "rare");
@@ -352,8 +357,8 @@ function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record:
     <div class="summary">
       <div><strong>${done} of ${needed}</strong> regular monsters at Mastery IV, for Devoted
         ${meter(done, needed, `${done} of ${needed} regular monsters at Mastery IV`)}</div>
-      ${rare.length ? html`<div><strong>${rareDone} of ${rare.length}</strong> bosses and rare spawns at Mastery IV,
-        for Exalted ${meter(rareDone, rare.length,
+      ${rare.length ? html`<div><strong>${rareDone} of ${rare.length}</strong> bosses and rare spawns at Mastery IV${
+        level === 2 ? "" : "; Exalted needs the regular monsters too"} ${meter(rareDone, rare.length,
           `${rareDone} of ${rare.length} bosses and rare spawns at Mastery IV`)}</div>` : ""}
     </div>
     <p class="muted">Once this area turns Devoted, hunting streaks here reach +${stars.streakMaxDevoted}% instead of
@@ -362,7 +367,7 @@ function areaGuide(bestiary: Bestiary, stars: Stars, database: Database, record:
       200% more often and roll at least two modifiers, and about 1 in ${bestiary.echoChance} of those you kill here
       calls up an Echo of one of this area's ${bosses ? "bosses" : "rare spawns"}.`
       : " It has no bosses or rare spawns, so Devoted is as far as it goes."}</p>
-    <h3>Hunt next${targets.length ? `, for ${goal === regular ? "Devoted" : "Exalted"}` : ""}</h3>
+    <h3>Hunt next${targets.length ? next : ""}</h3>
     ${targets.length ? html`<ul class="star-goals">${targets.map(({ monster, left }) => html`<li><a
       href="${panelHref(view, monster.id)}">${monsterName(database, monster.id)}</a>${monster.kind === "normal" ? ""
       : monster.kind === "boss" ? " (boss)" : " (rare spawn)"}: ${count(left)} more ${left === 1 ? "kill" : "kills"}

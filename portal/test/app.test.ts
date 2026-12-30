@@ -3705,13 +3705,18 @@ test("journal_ShouldGuideTheAreaTowardDevotedThenExalted_WhenGivenAnArea", async
     assert.match(body, /<h2>Act 1: Greenwood Road<\/h2>/);
     assert.doesNotMatch(body, /<h2>Areas<\/h2>/);
     assert.match(body, /<strong>0 of 2<\/strong> regular monsters at Mastery IV, for Devoted/);
-    assert.match(body, /<strong>0 of 1<\/strong> bosses and rare spawns at Mastery IV,\s+for Exalted/);
+    assert.match(body,
+      /<strong>0 of 1<\/strong> bosses and rare spawns at Mastery IV; Exalted needs the regular monsters too/);
     assert.match(body, /hunting streaks here reach \+\d+% instead of\s+\+\d+%, elites come 100% more often and rare/);
     // With no boss, the Echo is one of its rare spawns.
     assert.match(body, /about 1 in \d+ of those you kill here\s+calls up an Echo of one of this area's rare spawns\./);
     // Those closest to Mastery IV come first.
     assert.match(body, /Hunt next, for Devoted<\/h3>\s*<ul class="star-goals"><li><a\s+href="[^"]*monster=1006#/);
     assert.match(body, /Monster 1006<\/a>: 5 more kills\s+for Mastery IV<\/li><li>[^]*?Poring<\/a>: 10 more kills/);
+    // With its bosses and rare spawns done first, the regular monsters still missing are for both.
+    store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1006, 995], [1005, 100]]) });
+    assert.match(await guide(),
+      /Hunt next, for Devoted and Exalted<\/h3>\s*<ul class="star-goals"><li><a[^>]*>Monster 1006/);
     // Once it's Devoted, its bosses and rare spawns are next.
     store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1006, 1000], [1005, 60]]),
       devoted: new Map([["a1_fild01", 1]]) });
@@ -3721,6 +3726,16 @@ test("journal_ShouldGuideTheAreaTowardDevotedThenExalted_WhenGivenAnArea", async
     store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1006, 1000], [1005, 100]]),
       devoted: new Map([["a1_fild01", 2]]) });
     assert.match(await guide(), /<h3>Hunt next<\/h3>\s*<p>Every monster here is at Mastery IV\.<\/p>/);
+    // A Devoted area that has gained a regular monster since needs it for Exalted.
+    store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1006, 995], [1005, 60]]),
+      devoted: new Map([["a1_fild01", 1]]) });
+    assert.match(await guide(), /Hunt next, for Exalted<\/h3>\s*<ul class="star-goals"><li><a[^>]*>Monster 1006/);
+    // An Exalted area that has gained a monster since is still Exalted.
+    store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1006, 995], [1005, 100]]),
+      devoted: new Map([["a1_fild01", 2]]) });
+    body = await guide();
+    assert.doesNotMatch(body, /Exalted needs|Hunt next, for/);
+    assert.match(body, /<h3>Hunt next<\/h3>\s*<ul class="star-goals"><li><a[^>]*>Monster 1006/);
   } finally {
     JOURNAL.bestiary.monsters.splice(-2);
   }
@@ -3729,6 +3744,10 @@ test("journal_ShouldGuideTheAreaTowardDevotedThenExalted_WhenGivenAnArea", async
   assert.match(den, /\+\d+% and elites come 100% more often\. It has no bosses or rare spawns, so Devoted is as far/);
   // The summary counts the areas Devoted, Exalted ones among them.
   assert.match(await (await get("/journal", cookie)).text(), /<strong>1<\/strong> area Devoted \(1 Exalted\)/);
+  // Without bosses or rare spawns, Devoted is as far as it goes.
+  store.journals.set(2000000, { ...journalRecord([]), devoted: new Map([["a1_den", 1]]) });
+  assert.match(await (await get("/journal?act=1&area=a1_den", cookie)).text(),
+    /<h3>Hunt next<\/h3>\s*<ul class="star-goals">/);
 });
 
 test("journal_ShouldIgnoreTheArea_WhenGivenOneOutsideTheActOrWithoutMonsters", async () => {
