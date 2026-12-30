@@ -98,6 +98,11 @@ all-race experience and renewal's POW and SPL, All Stats and Shard Find on those
 names for HP and SP drain, attack speed and cast time reworded, the corruptions (npc/custom/crafting.txt) on
 renewal's STA to MRES and normal physical damage dealt and received, and the drain, elemental magic damage and
 corruption damage names shortened to fit the item tooltip.
+[EquipmentPropertiesOrder.lub](../client-patch/data/luafiles514/lua%20files/EquipmentProperties/EquipmentPropertiesOrder.lub)
+is the translation's names for bonuses in the chat, when gear goes on or comes off, and in the Equipment Properties
+window, with rows for the same changes at its end, which `python deploy/options/build.py` writes. It comes from
+[translation.py](translation.py)'s commit and is newer than the one in `new.grf`, which reads fixed casting times from
+the wrong argument. When you take a newer translation, copy its file over this one and run that again.
 [skilldescript.lub](../client-patch/data/luafiles514/lua%20files/skillinfoz/skilldescript.lub) is the translation's
 skill descriptions (from `new.grf`) with the damage this server deals where theirs differed: after changing a skill's
 damage, or updating the client, edit and run `python deploy/skill_descriptions/build.py`.
