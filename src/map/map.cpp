@@ -35,6 +35,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "current.hpp"
 #include "duel.hpp"
 #include "echo.hpp"
 #include "elemental.hpp"
@@ -5517,6 +5518,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_struck();
 	do_init_shadow();
 	do_init_evening();
+	do_init_current();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

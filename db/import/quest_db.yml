@@ -1131,6 +1131,8 @@ Body:
     Title: "The Last Blow: Mind the Blow"
   - Id: 90624
     Title: "The Last Blow: No Such Address"
+  - Id: 90625
+    Title: "The Last Blow: Hired Hand"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1165,6 +1167,8 @@ Body:
     Title: Who's Who
   - Id: 99018
     Title: Home Before Dark
+  - Id: 99019
+    Title: Short Measure
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1407,6 +1411,8 @@ Body:
     Title: "Hat: Drooping Bunny"
   - Id: 96079
     Title: "Hat: Black Veil"
+  - Id: 96082
+    Title: "Hat: Kerchief"
   - Id: 96081
     Title: "Hat: Straw Hat"
   - Id: 96080
@@ -1600,6 +1606,8 @@ Body:
     Title: "No Such Address: Grandad Poole"
   - Id: 97126
     Title: "No Such Address: Harbard"
+  - Id: 97127
+    Title: "Hired Hand: The Order Book"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

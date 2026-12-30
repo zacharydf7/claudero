@@ -8975,6 +8975,28 @@ player that blow was meant for.
 
 ---------------------------------------
 
+*setcurrent "<map>",<x1>,<y1>,<x2>,<y2>,<dx>,<dy>,<cells>,<every>;
+
+Makes the cells from <x1>,<y1> to <x2>,<y2> running water, which carries players and monsters <cells>
+cells every <every> quarters of a second. <dx> and <dy> are the way it runs, -1, 0 or 1 each. Where two
+of them overlap, only the first one laid down counts (src/map/current.hpp).
+
+---------------------------------------
+
+*washunits "<map>",<x1>,<y1>,<x2>,<y2>,<dx>,<dy>;
+
+Throws everybody and everything from <x1>,<y1> to <x2>,<y2> <dx> and <dy> cells away at once, over
+whatever stands between. What running water doesn't carry stays.
+
+---------------------------------------
+
+*pourpail;
+
+Pours running water out in front of the attached player, 5 cells wide and 10 long, which brings the
+monsters in it to them for 15 seconds.
+
+---------------------------------------
+
 *mobhole "<map>",<x>,<y>;
 
 Adds a mouse hole to a map: monsters with 'Bolts: Hole' in mob_db.yml run to the nearest one and

@@ -11,7 +11,9 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "battle.hpp"
 #include "clif.hpp"
+#include "current.hpp"
 #include "map.hpp"
 #include "mob.hpp"
 #include "npc.hpp"
@@ -80,6 +82,17 @@ static void struck_erase(const s_coming &mark)
 	}
 }
 
+/// What a player's gear adds against a monster that's Struck (bStruckRate)
+int64 struck_damage(const block_list &src, const block_list &bl, int64 damage)
+{
+	const map_session_data *sd = BL_CAST(BL_PC, battle_get_master(&src));
+	const mob_data *md = BL_CAST(BL_MOB, &bl);
+
+	if (sd == nullptr || md == nullptr || sd->bonus.struck_rate == 0 || !md->sc.hasSCE(SC_STRUCK))
+		return damage;
+	return damage + damage * sd->bonus.struck_rate / 100;
+}
+
 /// What a blow does to one of those under it. Returns 1 for a monster.
 static int32 struck_under(block_list *bl, va_list ap)
 {
@@ -103,6 +116,7 @@ static int32 struck_under(block_list *bl, va_list ap)
 		}
 		return 0;
 	}
+	current_flatten(*BL_CAST(BL_MOB, bl));
 	return 1;
 }
 

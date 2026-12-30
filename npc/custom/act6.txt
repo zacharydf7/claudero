@@ -3330,6 +3330,399 @@ a6_even,199,34,4,4	monster	Late Marrow	31960,2,5000,3000
 a6_even,199,34,4,4	monster	Dusk Sprout	31962,1,5000,3000
 a6_even,182,200,0,0	boss_monster	The Weathercock	31964,1,3600000,600000
 
+//===== The Hammermill =======================================
+// Packs that share a cell, one of them Hallmarked, as in Evenfall: Grist everywhere, Croakers and Pinches by the race and
+// the pond, Mill Oxen on the roads and Rising Dough around the yard. Nothing spawns on the millstone, where Menja is, and
+// her sister with her (MillFight, hammermill.txt).
+a6_mill,156,305,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,156,305,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,186,326,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,186,326,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,186,326,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,200,301,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,200,301,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,243,302,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,243,302,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,85,290,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,85,290,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,85,290,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,93,271,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,93,271,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,105,289,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,105,289,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,105,289,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,141,293,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,141,293,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,141,293,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,172,292,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,172,292,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,193,277,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,193,277,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,219,273,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,219,273,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,219,273,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,224,299,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,224,299,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,239,276,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,239,276,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,262,299,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,262,299,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,262,299,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,263,277,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,263,277,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,281,290,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,281,290,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,292,274,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,292,274,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,292,274,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,74,268,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,74,268,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,74,268,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,91,251,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,91,251,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,109,246,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,109,246,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,109,246,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,113,269,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,113,269,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,113,269,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,130,246,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,130,246,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,139,270,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,139,270,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,139,270,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,150,251,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,150,251,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,167,269,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,167,269,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,174,249,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,174,249,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,174,249,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,209,256,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,209,256,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,243,249,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,243,249,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,275,255,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,275,255,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,275,255,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,295,255,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,295,255,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,295,255,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,15,236,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,15,236,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,15,236,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,36,239,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,36,239,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,36,239,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,40,219,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,40,219,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,58,240,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,58,240,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,58,240,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,63,222,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,63,222,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,63,222,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,84,222,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,84,222,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,103,223,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,103,223,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,103,223,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,118,211,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,118,211,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,118,211,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,174,220,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,174,220,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,174,220,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,189,238,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,189,238,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,213,224,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,213,224,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,227,239,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,227,239,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,227,239,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,245,224,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,245,224,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,245,224,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,265,239,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,265,239,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,265,239,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,274,222,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,274,222,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,274,222,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,303,238,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,303,238,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,303,238,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,323,211,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,323,211,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,325,230,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,325,230,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,325,230,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,64,187,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,64,187,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,79,204,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,79,204,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,104,198,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,104,198,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,104,198,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,136,183,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,136,183,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,136,183,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,143,205,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,143,205,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,143,205,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,156,191,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,156,191,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,187,198,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,187,198,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,204,206,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,204,206,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,206,185,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,206,185,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,226,207,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,226,207,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,226,207,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,230,186,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,230,186,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,230,186,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,247,206,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,247,206,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,247,206,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,250,184,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,250,184,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,250,184,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,273,201,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,273,201,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,273,201,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,294,189,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,294,189,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,294,189,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,302,206,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,302,206,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,302,206,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,317,193,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,317,193,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,317,193,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,337,197,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,337,197,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,337,197,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,57,157,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,57,157,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,57,157,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,74,170,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,74,170,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,87,154,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,87,154,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,87,154,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,98,176,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,98,176,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,106,158,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,106,158,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,106,158,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,117,175,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,117,175,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,151,165,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,151,165,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,151,165,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,177,180,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,177,180,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,177,180,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,210,154,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,210,154,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,274,168,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,274,168,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,274,168,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,304,172,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,304,172,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,339,165,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,339,165,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,339,165,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,54,138,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,54,138,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,71,124,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,71,124,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,71,124,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,88,135,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,88,135,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,109,135,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,109,135,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,109,135,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,126,146,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,126,146,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,144,140,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,144,140,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,144,140,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,225,136,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,225,136,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,243,128,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,243,128,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,243,128,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,266,134,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,266,134,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,266,134,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,296,125,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,296,125,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,296,125,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,308,140,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,308,140,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,337,141,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,337,141,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,337,141,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,88,97,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,88,97,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,93,115,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,93,115,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,93,115,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,112,113,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,112,113,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,116,93,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,116,93,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,116,93,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,138,91,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,138,91,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,138,91,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,143,120,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,143,120,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,143,120,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,164,101,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,164,101,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,164,101,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,180,116,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,180,116,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,180,116,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,198,91,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,198,91,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,198,91,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,210,106,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,210,106,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,237,100,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,237,100,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,255,105,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,255,105,4,4	monster	Pinch	31971,2,5000,3000
+a6_mill,255,105,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,272,115,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,272,115,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,272,115,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,274,96,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,274,96,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,274,96,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,299,106,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,299,106,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,323,116,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,323,116,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,323,116,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,342,120,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,342,120,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,342,120,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,54,61,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,54,61,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,54,61,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,71,79,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,71,79,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,71,79,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,81,60,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,81,60,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,81,60,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,108,74,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,108,74,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,108,74,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,127,75,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,127,75,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,127,75,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,178,88,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,178,88,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,178,88,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,193,74,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,193,74,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,193,74,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,209,60,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,209,60,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,213,80,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,213,80,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,213,80,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,239,81,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,239,81,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,239,81,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,266,78,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,266,78,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,295,85,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,295,85,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,295,85,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,309,71,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,309,71,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,309,71,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,328,87,4,4	monster	Mill Ox	31972,2,5000,3000
+a6_mill,328,87,4,4	monster	Grist	31968,2,5000,3000
+a6_mill,23,39,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,23,39,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,23,39,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,34,55,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,34,55,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,34,55,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,42,37,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,42,37,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,42,37,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,68,46,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,68,46,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,68,46,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,88,37,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,88,37,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,88,37,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,104,54,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,104,54,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,104,54,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,109,31,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,109,31,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,123,54,4,4	monster	Croaker	31970,2,5000,3000
+a6_mill,123,54,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,123,54,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,138,40,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,138,40,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,153,53,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,153,53,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,153,53,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,168,40,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,168,40,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,186,54,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,186,54,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,207,34,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,207,34,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,207,34,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,227,59,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,227,59,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,242,41,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,242,41,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,254,57,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,254,57,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,254,57,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,276,42,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,276,42,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,281,60,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,281,60,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,281,60,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,297,49,4,4	monster	Rising Dough	31969,1,5000,3000
+a6_mill,297,49,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,297,49,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,43,17,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,43,17,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,71,15,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,71,15,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,71,15,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,134,19,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,134,19,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,154,18,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,154,18,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,181,15,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,181,15,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,181,15,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,205,15,4,4	monster	Grist	31968,3,5000,3000
+a6_mill,205,15,4,4	monster	Pinch	31971,1,5000,3000
+a6_mill,224,18,4,4	monster	Rising Dough	31969,2,5000,3000
+a6_mill,224,18,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,256,25,4,4	monster	Mill Ox	31972,1,5000,3000
+a6_mill,256,25,4,4	monster	Croaker	31970,1,5000,3000
+a6_mill,256,25,4,4	monster	Grist	31968,1,5000,3000
+a6_mill,176,157,0,0	boss_monster	Menja	31974,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -3338,29 +3731,31 @@ a6_even,182,200,0,0	boss_monster	The Weathercock	31964,1,3600000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even";
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
+		"a6_mill";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
-		"The Inkwell", "Evenfall";
+		"The Inkwell", "Evenfall", "The Hammermill";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251, 255;
+		251, 255, 259;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255, 259;
+		255, 259, 263;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
 	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt),
 	// the Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
-	// Anvil opens with Mind the Blow (anvil.txt).
+	// Anvil opens with Mind the Blow (anvil.txt), and the Hammermill with No Such Address.
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619, 90623;
+		90616, 90618, 90619, 90623, 90624;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even";
+		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
+		"a6_mill";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103, 214;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172;
+		103, 214, 190;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172, 258;
 	end;
 }
 
@@ -3384,6 +3779,7 @@ a6_under,95,223,4	duplicate(Waypoint)	Waypoint#514	1_JOURNEY_STONE_D,3,3
 a6_drawer,50,140,4	duplicate(Waypoint)	Waypoint#515	1_JOURNEY_STONE_D,3,3
 a6_ink,103,24,4	duplicate(Waypoint)	Waypoint#516	1_JOURNEY_STONE_D,3,3
 a6_even,214,176,4	duplicate(Waypoint)	Waypoint#517	1_JOURNEY_STONE_D,3,3
+a6_mill,190,262,4	duplicate(Waypoint)	Waypoint#518	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -3395,7 +3791,7 @@ a6_even,214,176,4	duplicate(Waypoint)	Waypoint#517	1_JOURNEY_STONE_D,3,3
 // Selvage, it's the Long Desk, the ribbon in that one's west goes down to Folio, and the gap behind the last book on
 // Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt),
 // and in the east of that the ink has come through from the Inkwell (drawer.txt). Down the lane in the southwest of
-// Selvage it's Evenfall. Its road south, to the mill, isn't open yet.
+// Selvage it's Evenfall, and at the end of its road south the Hammermill, whose bridge road to the barn isn't open yet.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -3423,6 +3819,8 @@ a6_drawer,13,150,0	warp	a6_drawer_under	1,1,a6_under,364,300
 a6_ink,120,26,0	warp	a6_ink_drawer	1,1,a6_drawer,275,118
 a6_camp,15,36,0	warp	a6_camp_even	1,1,a6_even,28,190
 a6_even,18,190,0	warp	a6_even_camp	1,1,a6_camp,22,38
+a6_even,190,18,0	warp	a6_even_mill	2,1,a6_mill,176,312
+a6_mill,176,322,0	warp	a6_mill_even	2,1,a6_even,190,27
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

@@ -1896,3 +1896,18 @@ Body:
     Sprite: 4_F_KID2
   - Mob: A6_TAG_3
     Sprite: 4_M_KID2
+  # The Hammermill (#313), until its own sprites are done
+  - Mob: A6_GRIST
+    Sprite: VENOM_BUG
+  - Mob: A6_RISING_DOUGH
+    Sprite: EVENT_RICECAKE
+  - Mob: A6_CROAKER
+    Sprite: DR_RODA_FROG
+  - Mob: A6_PINCH
+    Sprite: E_VADON_X
+  - Mob: A6_MILL_OX
+    Sprite: G_COWRAIDERS3
+  - Mob: A6_FENJA
+    Sprite: MM_SARAH
+  - Mob: A6_MENJA
+    Sprite: EP16_2_E_BOLKOBA

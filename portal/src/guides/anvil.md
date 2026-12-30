@@ -1,8 +1,8 @@
 # The Last Anvil
 
 At the end of the lane out of Selvage there's a village where it's always the last hour of the day, and in its smithy
-somebody makes things that he never quite finishes. This is where fourth classes hunt from level 255. Its first area,
-Evenfall, takes you to level 259, and more of the road opens later.
+somebody makes things that he never quite finishes. This is where fourth classes hunt from level 255. Evenfall takes you to
+level 259 and the Hammermill to 263, and more of the road opens later.
 
 You get in from [Selvage](/guide/unmade), down the lane in the southwest. Nearly There, small god of the last bit of the
 road, is sitting on it. Start with his quest, **Mind the Blow**, once you're level 250 and have finished The Pen. It teaches
@@ -51,6 +51,31 @@ He always drops a Gilt Feather, and everybody who helped gets one more if nobody
 to hold anybody. Once you've finished No Such Address, Nearly There gives you 3 Anvil Tempering Stones for one, and a Straw Hat
 takes five.
 
+## The Hammermill
+
+Levels 259 to 263, at the end of Evenfall's road south. The waypoint takes you here once you've finished No Such Address. It's at 190,
+262, on the road down from the village.
+
+- **The race carries whatever's in it.** It runs around the mill under three great hammers, and what's under one is Struck. Get
+  into the water with a pack behind you, climb out at the stepping stones right before the hammer, and let the pack ride
+  on. The water stands still under the hammer, so everything waits there for the blow.
+- **Grist** weighs nothing, so the water carries it twice as far.
+- **Rising Dough** rises when you hit it. After three hits it's too heavy for the water, until a blow knocks it flat.
+- **Croakers** pull you closer from 7 cells away, and most of them sit across the water.
+- **Pinches** hold you for 2 seconds. In the race that's a long time.
+- **Mill Oxen** wade through as if the water weren't there.
+- **A Pailful of the Race,** from Hob Groat for 40 Bolted Flour once you've finished Short Measure, brings 15 seconds of running
+  water to any map. It carries monsters to your feet.
+
+### Fenja and Menja
+
+Two sisters turn the great millstone, with a bar between them. On the stone the bar comes around, and off the stone they throw
+things at you. Each sits down at 3% of her HP, and if her sister isn't down as well within 20 seconds, she's pulled up again.
+Keep them even, and bring them down together. They come back about an hour after Menja falls.
+
+Each always drops a Worn Spindle, and everybody who helped gets one more if nobody was ever pulled up, and one more if nothing
+hit anybody. Once you've finished Hired Hand, One More gives you 3 Anvil Tempering Stones for one, and a Kerchief takes five.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.
@@ -66,15 +91,20 @@ takes five.
 - **Anvil Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the last
   step](/guide/crafting).
 - **Ancient uniques.**
-- **Six cards,** with a set of three: Long Shadows (Turnsole, Nightjar and Drayman).
+- **Thirteen cards,** with three sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and Mill
+  Ox) and Once More Around (Fenja and Menja).
 - **Fair-Weather Friend,** from the Weathercock, for any class: 25% more damage to anything that isn't facing you.
-- **The Straw Hat,** from [the Hatter](/guide/hatter) in Selvage, and **a smith's breakfast,** from the [cook](/guide/camp)
-  there.
+- **Work Song,** from Fenja and Menja, for any class: use three different skills in a row, and a hammer comes down where the
+  third one lands.
+- **The Straw Hat** and **the Kerchief,** from [the Hatter](/guide/hatter) in Selvage, and **a smith's breakfast** and
+  **buttered dumplings,** from the [cook](/guide/camp) there.
 
 ## Quests
 
 1. **Mind the Blow** (Nearly There): learn about shadows and blows.
 2. **No Such Address** (Nearly There): did the Allfather ever get here? Nobody knows that name, but everybody has a shadow.
 3. **Home Before Dark** (Bettany, in Evenfall, once you've started Mind the Blow): three children, and supper's getting cold.
+4. **Hired Hand** (Harbard, in Evenfall, after No Such Address): one shift at the mill, for one answer.
+5. **Short Measure** (Hob Groat, in the Hammermill, after Mind the Blow): every sack's a cup short in the morning.
 
-[Evenfall's walkthrough](/wiki/evenfall) takes you through all of them.
+[Evenfall's walkthrough](/wiki/evenfall) and [the Hammermill's](/wiki/hammermill) take you through all of them.

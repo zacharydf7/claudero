@@ -1383,6 +1383,13 @@ OnInit:
 	callsub S_Card, 63547, 10, 1, 2, 3, 4, 5;	// Dusk Sprout Card
 	callsub S_Card, 63548, 31, 1, 2, 3, 4, 5;	// Nightjar Card
 	callsub S_Card, 63549, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// The Weathercock Card
+	callsub S_Card, 63550, 30, 5, 9, 14, 18, 23, 1, 1, 2, 3, 4, 5;	// Grist Card
+	callsub S_Card, 63551, 8, 1, 2, 3, 4, 5;	// Rising Dough Card
+	callsub S_Card, 63552, 100, 2, 3, 5, 6, 8, 16, 1, 2, 3, 4, 4;	// Croaker Card
+	callsub S_Card, 63553, 18, 2, 3, 4, 5, 6;	// Pinch Card
+	callsub S_Card, 63554, 2, 1, 2, 3, 4, 5, 28, 1, 2, 3, 4, 5;	// Mill Ox Card
+	callsub S_Card, 63555, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4;	// Fenja Card
+	callsub S_Card, 63556, 26, -1, -2, -3, -4, -5, 21, 1, 2, 3, 4, 5, 37, 1, 2, 3, 4, 5;	// Menja Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

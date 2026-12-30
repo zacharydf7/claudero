@@ -1198,6 +1198,14 @@ to the next, so a new player always knows where to go and never has to look up a
   (on a player's). shadeground marks where nobody has a shadow. The Weathercock is one monster that WeatherFight turns and
   then has walk: only his look and his mode change at half his HP. Harbard, the smith, leaves the shade for a squeak in No
   Such Address, and the name he's given there stays in A6Harbard.
+- Running water (#313, current.cpp): a script lays it down in bands (setcurrent), each a box, a way and a pace, and
+  current_timer moves whatever stands in one every beat of 250 ms. A player's own walk goes on in between, so clicking on
+  the bank works. A monster's Current in mob_db.yml is what it has to do with it: Light, Swells (three hits, and it's too
+  heavy; a blow flattens it), Wades, Grips (holds a player it hits, with SC_PINNED) or Reels (pulls one closer).
+  washunits throws everything out of a hammer's bed over the sill, and pourpail lays down a band that dries up.
+- The Hammermill (#313, hammermill.txt): its bands come from the map's own source (mill.py in the art folder), so they
+  have to be read from there again if the race moves. MillRace drops the three hammers in turn with strikeground.
+  MillFight walks Fenja and Menja around the stone. Only Menja has a spawn, and Fenja comes and goes with her.
 - At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
 - Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
   highest level it had. UMOB_FOUGHT is how long the fight took.

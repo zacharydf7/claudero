@@ -1609,6 +1609,22 @@ Body:
       bonus bMRes,15;
   - Combos:
       - Combo:
+          - Grist_Card
+          - Rising_Dough_Card
+          - Mill_Ox_Card
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bRes,20;
+      bonus bHealpower2,10;
+  - Combos:
+      - Combo:
+          - Fenja_Card
+          - Menja_Card
+    Script: |
+      bonus bStruckRate,10;
+      bonus bDelayrate,-4;
+  - Combos:
+      - Combo:
           - Turnsole_Card
           - Drayman_Card
           - Nightjar_Card

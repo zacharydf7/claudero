@@ -43,6 +43,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "current.hpp"
 #include "date.hpp" // date type enum, date_get()
 #include "elemental.hpp"
 #include "goback.hpp"
@@ -20832,6 +20833,57 @@ BUILDIN_FUNC(inshade)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Has water carry whatever is in a box of cells: <cells> cells every <every> quarters of a second, in the way that <dx>
+/// and <dy> point (current.hpp).
+///
+/// setcurrent "<map>",<x1>,<y1>,<x2>,<y2>,<dx>,<dy>,<cells>,<every>;
+BUILDIN_FUNC(setcurrent)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+	const int32 cells = script_getnum(st, 9), every = script_getnum(st, 10);
+
+	if (m < 0 || cells < 1 || every < 1) {
+		ShowError("buildin_setcurrent: Map %s, %d cells every %d.\n", script_getstr(st, 2), cells, every);
+		return SCRIPT_CMD_FAILURE;
+	}
+	current_add(m, { static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
+		static_cast<int16>(script_getnum(st, 5)), static_cast<int16>(script_getnum(st, 6)),
+		static_cast<int8>(script_getnum(st, 7)), static_cast<int8>(script_getnum(st, 8)), static_cast<int16>(cells),
+		static_cast<uint16>(every) });
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Throws everything in a box of water <dx> and <dy> cells away at once, over whatever stands between (current.hpp).
+///
+/// washunits "<map>",<x1>,<y1>,<x2>,<y2>,<dx>,<dy>;
+BUILDIN_FUNC(washunits)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+
+	if (m < 0) {
+		ShowError("buildin_washunits: Unknown map %s.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	current_wash(m, { static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
+		static_cast<int16>(script_getnum(st, 5)), static_cast<int16>(script_getnum(st, 6)),
+		static_cast<int8>(script_getnum(st, 7)), static_cast<int8>(script_getnum(st, 8)) });
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Pours a pail of running water out in front of the attached player, which brings the monsters in it to them for a while
+/// (current.hpp).
+///
+/// pourpail;
+BUILDIN_FUNC(pourpail)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	current_pour(*sd);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Shows a thread on the floor for a player, from each of these cells to the next (thread.hpp), instead of the one they
 /// laid before. Without any cells it only takes that one away.
 ///
@@ -29647,6 +29699,9 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(strikeground,"iii???"),
 	BUILDIN_DEF(shadeground,"siiii"),
 	BUILDIN_DEF(inshade,"sii"),
+	BUILDIN_DEF(setcurrent,"siiiiiiii"),
+	BUILDIN_DEF(washunits,"siiiiii"),
+	BUILDIN_DEF(pourpail,""),
 	BUILDIN_DEF(drawthread,"i*"),
 	BUILDIN_DEF(laythread,"i*"),
 	BUILDIN_DEF(mobhole,"sii"),

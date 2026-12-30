@@ -248,6 +248,14 @@ for 2.5 seconds at most.
 
 ---------------------------------------
 
+Current: What the monster has to do with running water, which carries it as far as anybody (custom, src/map/current.hpp).
+'Light': it's carried twice as far. 'Swells': it rises with the hits it takes, and the third time it's too heavy to carry,
+until a marked blow (strikeground) knocks it flat again. 'Wades': it isn't carried at all. A monster that can't be knocked
+back isn't either. 'Grips': whoever it hits can't walk for 2 seconds, once every 8, though water still carries them.
+'Reels': whoever it hits is pulled up to 4 cells closer to it, once every 5 seconds.
+
+---------------------------------------
+
 GoesBack: Whether the monster goes back to where it was first hurt, with all its HP, once it's down to a third of it, on
 maps with the mapflag 'goback'. (Default: false)
 

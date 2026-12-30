@@ -13,7 +13,7 @@
 
 -	script	AnvilRegion	-1,{
 OnInit:
-	setarray $@AnvilMaps$, "a6_even";
+	setarray $@AnvilMaps$, "a6_even", "a6_mill";
 	$@BlowHits = 2;
 	initnpctimer;
 	end;
@@ -61,13 +61,17 @@ S_Party:
 	return;
 }
 
-// F_AnvilKill (a kill hook, killhook.txt): what Mind the Blow wants to see, and what the Weathercock (evenfall.txt) left
-// for how he was beaten.
+// F_AnvilKill (a kill hook, killhook.txt): what Mind the Blow wants to see, and what the Weathercock (evenfall.txt) and
+// the mill's sisters (hammermill.txt) leave for how they were beaten.
 function	script	F_AnvilKill	{
 	if (inarray($@AnvilMaps$, strcharinfo(3)) < 0)
 		return;
 	if (getarg(0) == 31964) {
 		callfunc "F_WeatherPay", getarg(4), getarg(5);
+		return;
+	}
+	if (getarg(0) == 31973 || getarg(0) == 31974) {
+		callfunc "F_MillPay", getarg(0), getarg(4), getarg(5);
 		return;
 	}
 	getunitdata killedgid, .@mob;
@@ -281,8 +285,8 @@ S_Found:
 		"somebody who's walked that far.";
 	next;
 	mes "[Nearly There]";
-	mes "He's got a job for you at the mill? Then you'll be coming past here again. ^0000FFThe mill road's under " +
-		"water^000000, but it's going down. It's nearly gone down.";
+	mes "He's got a job for you at the mill? Then you'll be coming past here again. ^0000FFThe mill road was " +
+		"under water^000000, but it's gone down. Nearly.";
 	close;
 
 OnInit:
@@ -304,10 +308,21 @@ a6_camp,42,43,4	script	Signpost#a6	CLEAR_NPC,{
 	close;
 }
 
-// What the story brings to the lane (F_SelvageGrows, loose_roots.txt, by #AnvilLegacy): Harbard has mended the lamp.
+// What the story brings to the lane (F_SelvageGrows, loose_roots.txt, by #AnvilLegacy): Harbard has mended the lamp, and
+// after his shift at the mill One More sends a loaf up.
 a6_camp,33,46,4	script	Lamp#gr	4_ENERGY_YELLOW,{
 	mes "^777777A lamp by the bench. It used to be broken. There's a label on the handle: \"Nearly done. H.\" It's " +
 		"lit.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,36,45,4	script	Bread#gr	4_WOODBOX,{
+	mes "^777777A box on the bench, with half a loaf in it, still warm. There's a note: \"For whoever's sitting here. I made one " +
+		"more than I needed. O. M.\" There's another note under it: \"And one more.\" Under the loaf there's another " +
+		"loaf.^000000";
 	close;
 
 OnInit:

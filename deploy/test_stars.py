@@ -54,6 +54,21 @@ class StarTests(unittest.TestCase):
     def test_rift_maps_should_have_no_chests_or_quests_when_given_the_written_stars(self):
         self.assertEqual([row['map'] for row in self.RIFTS if row['chests'] or row['quests']], [])
 
+    def test_chests_should_keep_away_from_arrivals_when_given_the_warps(self):
+        text = stars.OUT.read_text(encoding='utf-8')
+        maps = dict(re.findall(r'\$@StarMaps\$\[(\d+)\] = "([^"]+)"', text))
+        stride = int(re.search(r'\$@StarSpotStride = (\d+);', text)[1])
+        numbers = lambda row: map(int, row.split(', '))
+        spots = {(maps[str(int(at) // stride // 2)], spot) for at, xs, ys in re.findall(
+            r'setarray \$@StarSpotX\[(\d+)\], ([\d, ]+); setarray \$@StarSpotY\[\d+\], ([\d, ]+);', text)
+            for spot in zip(numbers(xs), numbers(ys))}
+        warps = [m for path in (stars.ROOT / 'npc/custom').glob('*.txt')
+                 for line in path.read_text(encoding='utf-8', errors='replace').splitlines() if (m := stars.WARP.match(line))]
+        arrivals = {(m[2], (int(m[3]), int(m[4]))) for m in warps if m[1] != m[2]}
+        self.assertGreater(len(arrivals), 200)
+        self.assertEqual([(name, spot) for name, spot in spots for there, at in arrivals if name == there
+                          and max(abs(spot[0] - at[0]), abs(spot[1] - at[1])) < stars.APART], [])
+
     def test_quick_should_go_by_the_kills_in_half_an_hour_when_given_spawns(self):
         self.assertFalse(stars.quick([(1, 3)], 50))
         self.assertFalse(stars.quick([(4, 3)], 50))

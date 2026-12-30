@@ -70,7 +70,9 @@ item on the board.
   never finishes anything. First its groundwork: blows that mark the ground and take the RES off whatever they hit, shadows
   to stand on, a place on items for an Ancient's extra bonus, and the monsters' records. Then the lane out of Selvage and
   Evenfall: five monsters, a boss who starts out as a shadow, the story's first two parts, a quest, a hat, a dish, the
-  tenth re-forging step and the first Ancient uniques.
+  tenth re-forging step and the first Ancient uniques. Then the Hammermill: running water under three hammers, five
+  monsters that each have their own way with it, two bosses in one fight, the story's third part, a quest, a hat, a dish
+  and a pail of the water for any other map.
 - Waystone Tiers 36 to 40 (#312), on the Vacancy's five maps with everything that happens there, where one monster of
   each three is Acting, and whoever's first takes its place when it falls, and a guardian who forgets the ground the
   players stand on.

@@ -2251,6 +2251,50 @@ tbl_custom = {
 		ClassNum = 146,
 		costume = true
 	},
+	[60853] = {
+		unidentifiedDisplayName = "Bolted Flour",
+		unidentifiedResourceName = "나방의날개가루",
+		unidentifiedDescriptionName = { "It's been through a cloth, so there's nothing in it but flour. It moves when you aren't looking.", "From most of what lives in the Hammermill. Once you've found out who's been robbing him, Hob Groat fills a pail of the race for 40 of them.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bolted Flour",
+		identifiedResourceName = "나방의날개가루",
+		identifiedDescriptionName = { "It's been through a cloth, so there's nothing in it but flour. It moves when you aren't looking.", "From most of what lives in the Hammermill. Once you've found out who's been robbing him, Hob Groat fills a pail of the race for 40 of them.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60854] = {
+		unidentifiedDisplayName = "Worn Spindle",
+		unidentifiedResourceName = "실패",
+		unidentifiedDescriptionName = { "Two hands have gone around this for eleven hundred years. You can see where the thumbs were.", "Fenja and Menja, on the millstone in the Hammermill, always drop one each. Once you've finished Hired Hand, One More, by the hammer in the north, gives you 3 Anvil Tempering Stones for it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Worn Spindle",
+		identifiedResourceName = "실패",
+		identifiedDescriptionName = { "Two hands have gone around this for eleven hundred years. You can see where the thumbs were.", "Fenja and Menja, on the millstone in the Hammermill, always drop one each. Once you've finished Hired Hand, One More, by the hammer in the north, gives you 3 Anvil Tempering Stones for it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60855] = {
+		unidentifiedDisplayName = "Pailful of the Race",
+		unidentifiedResourceName = "양동이",
+		unidentifiedDescriptionName = { "Mind the lid. It wants to go downhill.", "For 15 seconds, water runs toward you over a strip of ground 5 cells wide and 10 cells long, in front of you. It carries monsters to you, though not bosses or anything that can't be knocked back. Once a minute.", "From Hob Groat in the Hammermill.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pailful of the Race",
+		identifiedResourceName = "양동이",
+		identifiedDescriptionName = { "Mind the lid. It wants to go downhill.", "For 15 seconds, water runs toward you over a strip of ground 5 cells wide and 10 cells long, in front of you. It carries monsters to you, though not bosses or anything that can't be knocked back. Once a minute.", "From Hob Groat in the Hammermill.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60856] = {
+		unidentifiedDisplayName = "Costume Kerchief",
+		unidentifiedResourceName = "스카프",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Kerchief.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Kerchief",
+		identifiedResourceName = "스카프",
+		identifiedDescriptionName = { "A costume the Hatter made from a Kerchief.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 343,
+		costume = true
+	},
 	[60836] = {
 		unidentifiedDisplayName = "Folded Ballot",
 		unidentifiedResourceName = "매끈한종이",
@@ -11237,6 +11281,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It's always behind you. As long as the sun's out.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A0025% more damage to monsters that aren't facing you. They turn to whoever they fight, unless they're pinned or stunned^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 30% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
+		costume = false
+	},
+	[61797] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Work Song",
+		identifiedResourceName = "햇",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't get it out of your head. Neither could they.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you use three different skills in a row, a hammer comes down where the third one lands, and monsters within 2 cells of it are Struck for 6 seconds, with no RES or MRES. Once every 10 seconds^000000", "^C47A0015% more damage to Struck monsters^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: once every 6 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 16,
 		costume = false
 	},
 	[61192] = {
@@ -38715,6 +38770,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[687971] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Work Song",
+		identifiedResourceName = "햇",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't get it out of your head. Neither could they.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you use three different skills in a row, a hammer comes down where the third one lands, and monsters within 2 cells of it are Struck for 6 seconds, with no RES or MRES. Once every 10 seconds^000000", "^C47A0015% more damage to Struck monsters^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: once every 6 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 16,
+		costume = false
+	},
+	[687972] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Work Song",
+		identifiedResourceName = "햇",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't get it out of your head. Neither could they.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you use three different skills in a row, a hammer comes down where the third one lands, and monsters within 2 cells of it are Struck for 6 seconds, with no RES or MRES. Once every 10 seconds^000000", "^C47A0015% more damage to Struck monsters^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: once every 6 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 16,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -64225,6 +64302,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73550] = {
+		unidentifiedDisplayName = "Foil Grist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +54", "AGI +9", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Grist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +54", "AGI +9", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73551] = {
+		unidentifiedDisplayName = "Foil Rising Dough Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rising Dough Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73552] = {
+		unidentifiedDisplayName = "Foil Croaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Water magic damage +18%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Croaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Water magic damage +18%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73553] = {
+		unidentifiedDisplayName = "Foil Pinch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +14", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pinch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +14", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73554] = {
+		unidentifiedDisplayName = "Foil Mill Ox Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "RES +40", "VIT +9", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mill Ox Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "RES +40", "VIT +9", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73555] = {
+		unidentifiedDisplayName = "Foil Fenja Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +20%", "ATK +5%", "MATK +5%", "^2E8B57Once More Around set, with the Menja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Fenja Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +20%", "ATK +5%", "MATK +5%", "^2E8B57Once More Around set, with the Menja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73556] = {
+		unidentifiedDisplayName = "Foil Menja Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "After-cast delay -9%", "Attack speed +9%", "Movement speed +12%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Menja Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "After-cast delay -9%", "Attack speed +9%", "Movement speed +12%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -86374,6 +86528,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83550] = {
+		unidentifiedDisplayName = "Elite Grist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +63", "AGI +11", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Grist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +63", "AGI +11", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83551] = {
+		unidentifiedDisplayName = "Elite Rising Dough Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Rising Dough Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83552] = {
+		unidentifiedDisplayName = "Elite Croaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Water magic damage +21%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Croaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Water magic damage +21%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83553] = {
+		unidentifiedDisplayName = "Elite Pinch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +16", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Pinch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +16", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83554] = {
+		unidentifiedDisplayName = "Elite Mill Ox Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "RES +40", "VIT +11", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Mill Ox Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "RES +40", "VIT +11", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -94346,6 +94555,17 @@ tbl_custom = {
 		identifiedDisplayName = "Evenfall Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from Evenfall with one card still tucked inside.", "Opens into a random regular card from the Evenfall set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62190] = {
+		unidentifiedDisplayName = "The Hammermill Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Hammermill with one card still tucked inside.", "Opens into a random regular card from the Hammermill set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Hammermill Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Hammermill with one card still tucked inside.", "Opens into a random regular card from the Hammermill set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -148209,6 +148429,17 @@ tbl_custom = {
 		ClassNum = 146,
 		costume = false
 	},
+	[859842] = {
+		unidentifiedDisplayName = "Kerchief",
+		unidentifiedResourceName = "스카프",
+		unidentifiedDescriptionName = { "It keeps the flour out of your hair. There's still some in it.", "RES +25", "MRES +25", "Damage to Struck monsters +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 259^000000" },
+		identifiedDisplayName = "Kerchief",
+		identifiedResourceName = "스카프",
+		identifiedDescriptionName = { "It keeps the flour out of your hair. There's still some in it.", "RES +25", "MRES +25", "Damage to Struck monsters +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 259^000000" },
+		slotCount = 2,
+		ClassNum = 343,
+		costume = false
+	},
 	-- End of socketed gear.
 	-- The kinds' cards, written by deploy/cards/kinds.py.
 	[64201] = {
@@ -151501,6 +151732,17 @@ tbl_override = {
 		identifiedDescriptionName = { "It keeps the sun out of your eyes. It has to. The sun isn't going anywhere.", "RES +25", "MRES +25", "Damage to monsters that aren't facing you +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 255^000000" },
 		slotCount = 1,
 		ClassNum = 146,
+		costume = false
+	},
+	[5322] = {
+		unidentifiedDisplayName = "Kerchief",
+		unidentifiedResourceName = "스카프",
+		unidentifiedDescriptionName = { "It keeps the flour out of your hair. There's still some in it.", "RES +25", "MRES +25", "Damage to Struck monsters +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 259^000000" },
+		identifiedDisplayName = "Kerchief",
+		identifiedResourceName = "스카프",
+		identifiedDescriptionName = { "It keeps the flour out of your hair. There's still some in it.", "RES +25", "MRES +25", "Damage to Struck monsters +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 259^000000" },
+		slotCount = 1,
+		ClassNum = 343,
 		costume = false
 	},
 	[18541] = {
@@ -156498,6 +156740,83 @@ tbl_override = {
 		identifiedDisplayName = "The Weathercock Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage to monsters that aren't facing you +25%", "ATK +4%", "MATK +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63550] = {
+		unidentifiedDisplayName = "Grist Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +45", "AGI +8", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Grist Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +45", "AGI +8", "^2E8B57Daily Bread set, with the Rising Dough and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63551] = {
+		unidentifiedDisplayName = "Rising Dough Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rising Dough Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%, and 1% more for every 3 refines of the armor", "^2E8B57Daily Bread set, with the Grist and Mill Ox Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63552] = {
+		unidentifiedDisplayName = "Croaker Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Water magic damage +15%", "MATK +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Croaker Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Water magic damage +15%", "MATK +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63553] = {
+		unidentifiedDisplayName = "Pinch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pinch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +8%", "CRIT +12", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63554] = {
+		unidentifiedDisplayName = "Mill Ox Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "RES +40", "VIT +8", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mill Ox Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "RES +40", "VIT +8", "You can't be knocked back", "^2E8B57Daily Bread set, with the Grist and Rising Dough Cards: Max HP +5%, RES +20, Healing received +10%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63555] = {
+		unidentifiedDisplayName = "Fenja Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +20%", "ATK +4%", "MATK +4%", "^2E8B57Once More Around set, with the Menja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Fenja Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +20%", "ATK +4%", "MATK +4%", "^2E8B57Once More Around set, with the Menja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63556] = {
+		unidentifiedDisplayName = "Menja Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "After-cast delay -8%", "Attack speed +8%", "Movement speed +10%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Menja Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "After-cast delay -8%", "Attack speed +8%", "Movement speed +10%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

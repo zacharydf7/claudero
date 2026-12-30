@@ -493,6 +493,10 @@ function	script	F_AlbAreaSets	{
 	// Evenfall: a6_even
 	callfunc "F_AlbSet", 12, "Evenfall", "Golden Hour", 5, 0, 0, 63544, 63545, 63547, 63548, 63546, 63549;
 	setd "$@AlbMap_a6_even", $@AlbSets - 1;
+	// The Hammermill: a6_mill
+	callfunc "F_AlbSet", 12, "The Hammermill", "Fresh from the Mill", 5, 0, 0, 63550, 63551, 63552, 63553, 63554, 63555,
+		63556;
+	setd "$@AlbMap_a6_mill", $@AlbSets - 1;
 	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
 	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
 	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";
@@ -757,22 +761,25 @@ function	script	F_AlbAreaSets	{
 	$@AlbComplete$[.@first + 137] = "+30% resistance to Bleeding instead.";
 	$@AlbFull$[.@first + 138] = "+8% damage against Plants.";
 	$@AlbComplete$[.@first + 138] = "+12% damage against Plants instead.";
+	$@AlbFull$[.@first + 139] = "+8% damage against Formless.";
+	$@AlbComplete$[.@first + 139] = "+12% damage against Formless instead.";
 	setarray $@AlbSBFirst[.@first], 0, 2, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 26, 28, 29, 31,
 		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 62, 63, 64, 65, 67,
 		68, 69, 71, 72, 73, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
 		101, 102, 103, 105, 107, 109, 111, 113, 115, 117, 118, 120, 121, 122, 123, 125, 126, 128, 130, 131, 133, 134,
 		136, 138, 140, 141, 143, 144, 146, 148, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 161, 163, 164, 166,
-		167, 168, 169, 171, 173, 175, 177, 178, 179, 180, 181, 183, 184, 185, 187, 188, 189;
+		167, 168, 169, 171, 173, 175, 177, 178, 179, 180, 181, 183, 184, 185, 187, 188, 189, 191;
 	setarray $@AlbSBCount[.@first], 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1,
 		1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1,
 		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2,
-		1, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2;
+		1, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2,
+		2;
 	setarray $@AlbSBForm, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2,
 		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2,
 		1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2,
 		2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2,
 		2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1,
-		2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2;
+		2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2;
 	setarray $@AlbSBType, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bResEff, bAddRace, bMagicAddRace, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubEle, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle,
@@ -793,7 +800,7 @@ function	script	F_AlbAreaSets	{
 		bAddEle, bMagicAddEle, bAddEle, bMagicAddEle, bSubEle, bAddEle, bMagicAddEle, bSubRace, bHealPower,
 		bCritAtkRate, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bAddRace, bMagicAddRace,
 		bAtkRate, bMatkRate, bSubEle, bAspdRate, bAddSize, bMagicAddSize, bSubEle, bSubEle, bAddSize, bMagicAddSize,
-		bCritical, bResEff, bAddRace, bMagicAddRace;
+		bCritical, bResEff, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace;
 	setarray $@AlbSBArg, RC_Insect, RC_Insect, RC_Plant, RC_Plant, Eff_Poison, RC_Brute, RC_Brute, Ele_Ghost, RC_Fish,
 		RC_Fish, Ele_Undead, Ele_Undead, Ele_Fire, Eff_Curse, RC_Insect, 0, Ele_Wind, Ele_Water, RC_Undead, RC_Undead,
 		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
@@ -810,13 +817,13 @@ function	script	F_AlbAreaSets	{
 		Ele_Wind, Eff_Sleep, RC_Plant, 0, RC_Fish, Ele_Earth, Ele_Earth, Ele_Water, Ele_Water, Ele_Fire, Ele_Poison,
 		Ele_Poison, RC_Formless, 0, 0, Ele_Ghost, Ele_Ghost, RC_Angel, RC_Angel, Ele_Neutral, Ele_Neutral, RC_Formless,
 		RC_Formless, 0, 0, Ele_Dark, 0, Size_Medium, Size_Medium, Ele_Water, Ele_Ghost, Size_Small, Size_Small, 0,
-		Eff_Bleeding, RC_Plant, RC_Plant;
+		Eff_Bleeding, RC_Plant, RC_Plant, RC_Formless, RC_Formless;
 	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
 		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000,
 		4, 4, 8, 8, 4, 4, 8, 8, 4, 4, 8, 8, 8, 8, 6, 6, 8, 8, 5, -4, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, -5, 5, 5, 5,
 		5, 5, 2, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 5, 5, 4, 5, 5, 4, 4, 8, 5, 5, 4, 4, 4, 5, 5, 4, 5, 5, 2, 5, 5, 4,
 		4, 5, 5, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, -3, 2000, 2, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-		5, 5, 4, 4, 5, 5, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 2, 2000, 8, 8;
+		5, 5, 4, 4, 5, 5, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 2, 2000, 8, 8, 8, 8;
 	// Each regular card and its monster, for the weekly card bounties (card_bounties.txt).
 	setarray .@mob, 63801, 31117, 63803, 31119, 63804, 31120, 63807, 31123, 63810, 31126, 63811, 31127, 63812, 31128,
 		63813, 31129, 63815, 31131, 63816, 31132, 63819, 31135, 63824, 31140, 63821, 31137, 63823, 31139, 63825, 31141,
@@ -889,7 +896,8 @@ function	script	F_AlbAreaSets	{
 		63447, 31900, 63448, 31901, 63451, 31916, 63452, 31917, 63453, 31918, 63454, 31919, 63455, 31920, 63458, 31923,
 		63457, 31922, 63459, 31924, 63461, 31926, 63460, 31925, 63521, 31928, 63522, 31929, 63523, 31930, 63524, 31931,
 		63525, 31932, 63527, 31934, 63528, 31935, 63529, 31936, 63530, 31937, 63531, 31938, 63535, 31942, 63533, 31940,
-		63534, 31941, 63537, 31944, 63536, 31943, 63546, 31961, 63548, 31963, 63545, 31960, 63544, 31959, 63547, 31962;
+		63534, 31941, 63537, 31944, 63536, 31943, 63546, 31961, 63548, 31963, 63545, 31960, 63544, 31959, 63547, 31962,
+		63550, 31968, 63551, 31969, 63554, 31972, 63553, 31971, 63552, 31970;
 	for (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)
 		$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];
 	freeloop(0);

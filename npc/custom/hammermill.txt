@@ -1,0 +1,798 @@
+//===== EvermoreRO Script ====================================
+//= The Hammermill (a6_mill, act6.txt, #313), the second map of the Last Anvil, levels 259 to 263: a water mill that
+//= nobody ever told to stop.
+//= - The race (MillRace): water that carries whatever is in it (setcurrent, src/map/current.hpp) under three hammers, and
+//=   what's under one when it falls is Struck (struck.hpp). What each monster does about the water is its Current in
+//=   mob_db.yml.
+//= - Hired Hand (90625), part three of The Last Blow, from Harbard (evenfall.txt). A6Hired is 1 once One More has given the
+//=   player their iron. A6Iron has a bit for each blow that a piece has had (1 to 32, in F_Irons' order), one for having
+//=   fished it out of the pool again (64 to 2048), 4096 for the order book seen and 8192 for what it's all for.
+//= - Short Measure (99019), Hob Groat's flour: A6Measure has a bit for each thing that's been looked at.
+//= - Hob Groat fills a Pailful of the Race for Bolted Flour (F_PourPail).
+//= - Fenja and Menja, the bosses (MillFight).
+//============================================================
+a6_mill	mapflag	loadevent
+a6_mill	mapflag	hallmark
+
+//===== The race =============================================
+// On the map, unseen, because a blow falls on the map of whatever strikes it.
+a6_mill,132,231,0	script	MillRace	-1,{
+OnInit:
+	// The race from the sluice to the pond (mill.py's bands): a box, the way the water runs, how far it carries
+	// something, and every how many quarters of a second. Where two overlap, the first one has it. In a hammer's bed
+	// it stands still, so whatever has drifted in waits there for the blow.
+	setcurrent "a6_mill", 28, 228, 45, 234, 1, 0, 1, 1;
+	setcurrent "a6_mill", 46, 228, 47, 234, 1, 0, 12, 1;
+	setcurrent "a6_mill", 56, 228, 98, 234, 1, 0, 1, 1;
+	setcurrent "a6_mill", 99, 228, 122, 234, 1, 0, 2, 1;
+	setcurrent "a6_mill", 123, 228, 128, 234, 1, 0, 1, 1;
+	setcurrent "a6_mill", 137, 228, 169, 234, 1, 0, 1, 2;
+	setcurrent "a6_mill", 170, 228, 171, 234, 1, 0, 12, 1;
+	setcurrent "a6_mill", 181, 228, 277, 234, 1, 0, 1, 1;
+	setcurrent "a6_mill", 290, 219, 290, 228, 0, -1, 1, 1;
+	setcurrent "a6_mill", 278, 219, 289, 228, 1, -1, 1, 1;
+	setcurrent "a6_mill", 278, 229, 284, 235, 1, -1, 1, 1;
+	setcurrent "a6_mill", 284, 181, 290, 218, 0, -1, 1, 1;
+	setcurrent "a6_mill", 284, 156, 290, 180, 0, -1, 2, 1;
+	setcurrent "a6_mill", 284, 150, 290, 155, 0, -1, 1, 1;
+	setcurrent "a6_mill", 284, 110, 290, 141, 0, -1, 1, 2;
+	setcurrent "a6_mill", 284, 108, 290, 109, 0, -1, 12, 1;
+	setcurrent "a6_mill", 284, 80, 290, 98, 0, -1, 1, 1;
+	setcurrent "a6_mill", 278, 71, 278, 79, 0, -1, 1, 1;
+	setcurrent "a6_mill", 279, 70, 290, 79, -1, -1, 1, 1;
+	setcurrent "a6_mill", 278, 65, 285, 69, -1, -1, 1, 1;
+	setcurrent "a6_mill", 238, 64, 277, 70, -1, 0, 1, 1;
+	setcurrent "a6_mill", 236, 64, 237, 70, -1, 0, 12, 1;
+	setcurrent "a6_mill", 191, 64, 227, 70, -1, 0, 1, 1;
+	setcurrent "a6_mill", 166, 64, 190, 70, -1, 0, 2, 1;
+	setcurrent "a6_mill", 160, 64, 165, 70, -1, 0, 1, 1;
+	setcurrent "a6_mill", 118, 64, 151, 70, -1, 0, 1, 2;
+	setcurrent "a6_mill", 78, 64, 117, 70, -1, 0, 1, 1;
+	setcurrent "a6_mill", 62, 52, 77, 71, -1, -1, 1, 1;
+
+	// The three hammers in the order the water gets to them: the middle of each one's bed, where the bed washes out to,
+	// and the way the water runs
+	setarray .X, 132, 287, 156;
+	setarray .Y, 231, 146, 67;
+	setarray .DX, 1, 0, -1;
+	setarray .DY, 0, -1, 0;
+	.Cells = 3;	// how far a hammer reaches from the middle of its bed
+	.Warns = 1500;	// how long before it falls its mark shows
+	.Hears = 14;	// from how far away you hear it
+	.Out = 11;	// how far the water throws what was under it
+	// Hired Hand's six blows: which piece each is for, under which hammer, and where each piece's begin (F_Irons)
+	setarray $@Iron$, "plate", "pin", "bar";
+	setarray $@IronPiece, 0, 1, 1, 2, 2, 2;
+	setarray $@IronHammer, 0, 1, 2, 0, 1, 2;
+	setarray $@IronFirst, 0, 1, 3, 6;
+	initnpctimer;
+	end;
+
+// One, two, three, and round again every five seconds, like the song. Nobody has ever told them to stop.
+OnTimer1650:
+	setnpctimer 0;
+	if (!getmapusers("a6_mill"))
+		end;
+	callsub S_Falls, (.Beat + 2) % 3;
+	callsub S_Lifts, .Beat;
+	.Beat = (.Beat + 1) % 3;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_mill")
+		callfunc "F_MillMarks";
+	end;
+
+// S_Lifts <hammer>: it's on its way down. Whoever is in there can see it coming.
+S_Lifts:
+	.@h = getarg(0);
+	if (getareaunits(BL_PC, "a6_mill", .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears, .Y[.@h] + .Hears))
+		strikeground getnpcid(0), .X[.@h], .Y[.@h], .Cells, .Warns;
+	return;
+
+// S_Falls <hammer>: it has landed, and the water takes what was under it over the sill.
+S_Falls:
+	.@h = getarg(0);
+	soundeffectall "black_hammerfall.wav", 0, "a6_mill", .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears, .Y[.@h] +
+		.Hears;
+	washunits "a6_mill", .X[.@h] - .Cells, .Y[.@h] - .Cells, .X[.@h] + .Cells, .Y[.@h] + .Cells, .DX[.@h] * .Out,
+		.DY[.@h] * .Out;
+	return;
+}
+
+//===== Hired Hand ===========================================
+// F_Irons <hammer>, <what for>: the iron of Hired Hand. <what for> 0: the bits of the pieces that this hammer (0 flat,
+// 1 long, 2 round) comes next for. 1: those in its pool. 2, for any hammer: those the attached player is carrying.
+function	script	F_Irons	{
+	for (.@s = 0; .@s < 6; .@s++) {
+		.@p = $@IronPiece[.@s];
+		if (!(A6Iron & 1 << .@s)) {
+			if (!.@next[.@p])
+				.@next[.@p] = .@s + 1;
+		} else if (!(A6Iron & 64 << .@s))
+			.@wet[.@p] = .@s + 1;
+	}
+	for (.@p = 0; .@p < 3; .@p++) {
+		.@s = (getarg(1) == 1 ? .@wet[.@p] : .@next[.@p]) - 1;
+		if (getarg(1) == 2)
+			.@bits |= (!.@wet[.@p]) << .@p;
+		else if (.@s >= 0 && !(getarg(1) == 0 && .@wet[.@p])) {
+			if ($@IronHammer[.@s] == getarg(0))
+				.@bits |= 1 << .@p;
+		}
+	}
+	return .@bits;
+}
+
+a6_mill,132,221,4	script	One More#ml	4_M_DWARF,{
+	mes "[One More]";
+	switch (checkquest(90625)) {
+	case -1:
+		mes "You can't stand there, the hammer's about to ^777777(it comes down, and for a moment there isn't " +
+			"anything else)^000000. I always say it too late. Well, you're standing now.";
+		next;
+		mes "[One More]";
+		mes "^0000FFOne More.^000000 Small god of. You've said you're going to stop, and then you do one more? " +
+			"That's me. I've been here since they put the wheels in.";
+		if (checkquest(90624) == 2)
+			mes "Harbard sent you? No, he'd have said. He doesn't say a lot, but he'd have said.";
+		close;
+	case 1:
+		break;
+	default:
+		mes "A door handle. ^777777He shakes his head, very slowly.^000000 I had it down as a spoon.";
+		callsub S_Trade;
+		close;
+	}
+	if (!A6Hired)
+		callsub S_Start;
+	if (A6Iron & 8192) {
+		mes "A ^0000FFdoor handle^000000. ^777777He shakes his head.^000000 You take it to Harbard. Go on. I'll " +
+			"just do one more.";
+		close;
+	}
+	if (A6Iron & 4096)
+		callsub S_Book;
+	if ((A6Iron & 4032) == 4032)
+		callsub S_Done;
+	.@left = 6 - callfunc("F_BitCount", A6Iron & 4032);
+	mes "^777777He looks at what you've got, and he turns it over.^000000 " + .@left + " more under a hammer. " +
+		"^0000FFIt's on the sheet^000000, what they're for, and it's on the hammers, what they do. And they come out " +
+		"in the pool, so mind your —";
+	mes "^777777(The hammer comes down.)^000000";
+	mes "— and that.";
+	close;
+
+S_Start:
+	mes "From the smithy? ^777777He takes the pencil from behind his ear. It's been there so long that there's a " +
+		"dent.^000000 Good, you've got arms. Harbard's order. It's three pieces today. It's always been three pieces " +
+		"today.";
+	next;
+	mes "[One More]";
+	mes "Three hammers. ^0000FFThis one makes it flat, the one in the east makes it long, and the one in the south " +
+		"makes it round.^000000 It says so on them. You put your iron on the feeding stone, and the water does the " +
+		"rest.";
+	mes "And then you get it out of the pool. ^777777He looks at your boots.^000000 It's never the ones with the " +
+		"good boots who ask.";
+	next;
+	mes "[One More]";
+	mes "Here's the sheet. ^0000FFA plate, flat, for behind a hand. A pin, long, and then round. And a bar: flat " +
+		"first, then long, and round where you'd hold it.^000000 ^777777He puts all three into your arms. They're " +
+		"heavier than they look.^000000 In that order, mind. You can't make a thing round and then flat.";
+	A6Hired = 1;
+	callfunc "F_MillMarks";
+	next;
+	mes "[One More]";
+	mes "And when you're done, there's one more. ^777777He laughs, and then he stops, and looks at his hands.^000000";
+	close;
+
+S_Done:
+	mes "Plate. Pin. Bar. ^777777He puts them down next to each other on the sill, and he moves the bar a bit to the " +
+		"left, and he looks at them for longer than he needs to.^000000";
+	next;
+	mes "[One More]";
+	mes "I've been writing these down for him since before there was a south hammer. ^0000FFI've never asked.^000000 " +
+		"You don't, do you? You think, I'll ask when this one's done.";
+	A6Iron |= 4096;
+	callfunc "F_ClueNotes", 97127, true;
+	callfunc "F_MillMarks";
+	next;
+	mes "[One More]";
+
+S_Book:
+	mes "Here's the book. ^777777It's as thick as a loaf, and it's all the same hand. He's put a finger in it.^000000";
+	mes "\"^0000FFA plate, as wide as a palm. Leave room for a thumb.^000000\"";
+	mes "\"^0000FFA pin, square in the middle, so that whatever's on it turns whatever it's in.^000000\"";
+	mes "\"^0000FFA spring, a weak one. It should come back up by itself.^000000\"";
+	next;
+	mes "[One More]";
+	mes "\"^0000FFA bar, a hand long, bent, and smooth. Everybody's going to have hold of it.^000000\"";
+	mes "\"^0000FFThe same again, the other way around, for the other side.^000000\"";
+	mes "\"^0000FFNo lock.^000000\" ^777777That's been underlined, twice, and the second time the pencil went " +
+		"through.^000000";
+	next;
+	.@guess = select("A sword:A crank:A crown:A spoon:A door handle:I'll have to think");
+	mes "[One More]";
+	setarray .@no$[1],
+		"With a spring in it? ^777777He makes a small stabbing movement, and lets it come back up by itself.^000000 " +
+		"No.",
+		"I thought that. For a well. But you'd only want the one, and ^0000FFhe wants the same again for the other " +
+			"side^000000. The other side of what?",
+		"Everybody's going to have hold of it. ^777777He thinks about that.^000000 I'd like to see it. But no.",
+		"That's what I've got down. ^777777He shows you. It says \"SPOON?\" It has been rubbed out and written in " +
+			"again, quite a few times.^000000 It's the plate I can't get past. What's a spoon want with a plate? No. " +
+			"Don't.";
+	if (.@guess == 6) {
+		mes "Take your time. I'll just do these.";
+		close;
+	}
+	if (.@guess != 5) {
+		mes .@no$[.@guess];
+		close;
+	}
+	mes "^777777He opens his mouth. The hammer comes down. He waits until it's quite finished, and that's new.^000000";
+	mes "Behind a hand. On a square pin. And it comes back up. ^777777He's holding the bar, and his hand has gone " +
+		"around it all by itself.^000000 ^0000FFIt's a door handle.^000000";
+	next;
+	mes "[One More]";
+	mes "Eleven hundred years, for a ^0000FFdoor handle^000000? I could have made him one in an afternoon. ^777777He " +
+		"looks at the book.^000000 And then he'd have had it.";
+	next;
+	mes "[One More]";
+	mes "You take it to him. Go on. I'll just do one more.";
+	A6Iron |= 8192;
+	callfunc "F_MillMarks";
+	questinfo_refresh;
+	close;
+
+S_Trade:
+	.@have = callfunc("F_Have", 60854);
+	if (!.@have)
+		return;
+	next;
+	mes "[One More]";
+	mes "Is that one of theirs? They go through those. ^0000FFOne Worn Spindle, three stones^000000, if you're " +
+		"finished with it.";
+	next;
+	.@n = select("Trade one:Trade all " + .@have + ":Keep them");
+	if (.@n == 3)
+		close;
+	.@n = .@n == 1 ? 1 : .@have;
+	callfunc "F_Take", 60854, .@n;
+	callfunc "F_GiveOrDrop", 60850, .@n * 3;
+	mes "[One More]";
+	mes "And one for the — no. That's all of them.";
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90625) == 1 && !A6Hired";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90625) == 1 && (A6Iron & 12224) == 4032";
+	end;
+}
+
+// F_Feed <hammer>: the feeding stone in front of one of the three.
+function	script	F_Feed	{
+	.@h = getarg(0);
+	setarray .@says$, "FLAT", "LONG", "ROUND";
+	mes "^777777A flat stone, worn hollow in the middle, that tips toward the water. On the post of the hammer " +
+		"there's an iron sign: \"^0000FF" + .@says$[.@h] + "^777777\".^000000";
+	if (checkquest(90625) != 1 || !A6Hired)
+		close;
+	.@have = callfunc("F_Irons", .@h, 2);
+	if ((A6Iron & 63) == 63 || !.@have) {
+		mes "^777777You aren't carrying anything to put on it.^000000";
+		close;
+	}
+	next;
+	for (.@p = 0; .@p < 3; .@p++) {
+		if (.@have & 1 << .@p) {
+			.@which[.@n] = .@p;
+			.@menu$ += "The " + $@Iron$[.@p] + ":";
+			.@n++;
+		}
+	}
+	.@k = select(.@menu$ + "Nothing");
+	if (.@k > .@n)
+		close;
+	.@p = .@which[.@k - 1];
+	if (!(callfunc("F_Irons", .@h, 0) & 1 << .@p)) {
+		// What's wrong with each one under each hammer, by the hammer and the piece
+		setarray .@no$,
+			"A plate's flat, and it's as flat as it's going to get.", "Flat? It's for something to turn on.",
+			"It's flat enough already.",
+			"A long plate. For a hand with a lot of fingers.", "It's long. Any longer and it'll come out of the " +
+			"other side.",
+			"Flat first, then long, and once each. The sheet has it in that order.",
+			"A round plate. You could eat off it. That's not what it's for.",
+			"Long first, then round, and once each. A short round pin's a marble.",
+			"It says so on the sheet: flat first, then long, and round where you'd hold it.";
+		mes "^777777" + .@no$[.@h * 3 + .@p] + " You take it off again before the water has it.^000000";
+		close;
+	}
+	for (.@s = $@IronFirst[.@p]; A6Iron & 1 << .@s; .@s++);
+	A6Iron |= 1 << .@s;
+	mes "^777777You put it on the stone. The stone tips, the water has it, and the hammer comes down. ^0000FFIt's " +
+		"gone over the sill, into the pool.^000000";
+	callfunc "F_MillMarks";
+	close2;
+	soundeffect "black_hammerfall.wav", 0;
+	dispbottom "Hired Hand: get it out of the pool below the hammer.", 0x99CCFF;
+	end;
+}
+a6_mill,125,226,4	script	Feeding Stone#n	CLEAR_NPC,{
+	callfunc "F_Feed", 0;
+}
+a6_mill,282,153,4	script	Feeding Stone#e	CLEAR_NPC,{
+	callfunc "F_Feed", 1;
+}
+a6_mill,163,73,4	script	Feeding Stone#s	CLEAR_NPC,{
+	callfunc "F_Feed", 2;
+}
+
+// F_Fish <hammer>: whatever Hired Hand has in the pool below it.
+function	script	F_Fish	{
+	if (checkquest(90625) == 1)
+		.@in = callfunc("F_Irons", getarg(0), 1);
+	if (!.@in) {
+		mes "^777777Brown water, going around. Something that looks like a sock goes past, and then it goes past " +
+			"again.^000000";
+		close;
+	}
+	progressbar "ffff00", 2;
+	for (.@p = 0; .@p < 3; .@p++) {
+		if (!(.@in & 1 << .@p))
+			continue;
+		for (.@s = $@IronFirst[.@p]; .@s < $@IronFirst[.@p + 1]; .@s++) {
+			if (A6Iron & 1 << .@s)
+				A6Iron |= 64 << .@s;
+		}
+		.@got$ += (.@got$ == "" ? "" : " and ") + "the " + $@Iron$[.@p];
+	}
+	.@n = callfunc("F_BitCount", A6Iron & 4032);
+	callfunc "F_MillMarks";
+	questinfo_refresh;
+	dispbottom "Hired Hand: you've got " + .@got$ + " out. " + (.@n == 6 ? "That was the last blow. Take it all to " +
+		"One More, by the hammer in the north." : "That's " + .@n + " of 6 blows."), .@n == 6 ? 0xFFE070 : 0x99CCFF;
+	end;
+}
+a6_mill,143,227,4	script	The Pool#n	CLEAR_NPC,{
+	callfunc "F_Fish", 0;
+}
+a6_mill,283,135,4	script	The Pool#e	CLEAR_NPC,{
+	callfunc "F_Fish", 1;
+}
+a6_mill,145,71,4	script	The Pool#s	CLEAR_NPC,{
+	callfunc "F_Fish", 2;
+}
+
+// F_MillMarks: what's next in Hired Hand and Short Measure, on the attached player's minimap.
+function	script	F_MillMarks	{
+	.@on = checkquest(90625) == 1;
+	.@works = .@on && A6Hired && !(A6Iron & 4096);
+	viewpoint .@on && (!A6Hired || (A6Iron & 4032) == 4032) && !(A6Iron & 8192) ? 1 : 2, 132, 221, 184, 0xFFE070;
+	setarray .@who$, "#n", "#e", "#s";
+	for (.@h = 0; .@h < 3; .@h++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Feeding Stone" + .@who$[.@h];
+		viewpoint .@works && callfunc("F_Irons", .@h, 0) ? 1 : 2, .@x, .@y, 185 + .@h, 0xFFCC44;
+		getmapxy .@m$, .@x, .@y, BL_NPC, "The Pool" + .@who$[.@h];
+		viewpoint .@works && callfunc("F_Irons", .@h, 1) ? 1 : 2, .@x, .@y, 188 + .@h, 0x66CCFF;
+	}
+	setarray .@at$, "Scales#ml", "Tally#ml", "Footprints#ml", "Chewed Hole#ml", "Empty Sack#ml";
+	for (.@k = 0; .@k < 5; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@at$[.@k];
+		viewpoint checkquest(99019) == 1 && !(A6Measure & 1 << .@k) ? 1 : 2, .@x, .@y, 191 + .@k, 0x99CCFF;
+	}
+	return;
+}
+
+//===== Short Measure ========================================
+a6_mill,247,160,4	script	Hob Groat#ml	1_M_INNKEEPER,{
+	mes "[Hob Groat]";
+	switch (checkquest(99019)) {
+	case -1:
+		callsub S_Meet;
+	case 1:
+		if (A6Measure == 31)
+			callsub S_Solved;
+		mes "^0000FFA cup.^000000 Every sack, every night. It's all full when it leaves the stone. I've stood here " +
+			"and looked at it leave.";
+		mes "^777777(That's " + callfunc("F_BitCount", A6Measure) + " of 5 things to look at. The rest are on your " +
+			"map.)^000000";
+		close;
+	}
+	mes "I put a sack out by the door for them. Open. ^777777He looks around, and then he says it into his " +
+		"collar.^000000 Then they needn't chew. ^0000FFIt's the hole that costs you^000000, not the cup.";
+	callsub S_Pails;
+	close;
+
+S_Meet:
+	mes "Have you got a scale on you? Never mind. Feel that. ^777777He puts a sack of flour into your arms. It's a " +
+		"sack of flour.^000000 That's ^0000FFa cup short^000000, that is.";
+	next;
+	mes "[Hob Groat]";
+	mes "It goes over the stone, I bag it, I tie it, and I put it in the barnyard. And in the morning they're all " +
+		"^0000FFa cup short^000000. All of them. Who steals a cup?";
+	next;
+	if (select("I'll have a look around:Not now") == 2)
+		close;
+	setquest 99019;
+	A6Measure = 0;
+	callfunc "F_MillMarks";
+	questinfo_refresh;
+	mes "[Hob Groat]";
+	mes "I thought it was the ^0000FFscales^000000. And then I thought it was ^0000FFthose two at the stone^000000, " +
+		"they keep a tally of something. And then I thought, Hob, go to bed. ^777777He hasn't.^000000";
+	close;
+
+S_Solved:
+	mes "Well? Who's robbing me?";
+	next;
+	.@who = select("The sisters at the stone:A thief from Evenfall:Nobody. It leaves by itself");
+	mes "[Hob Groat]";
+	if (.@who == 1) {
+		mes "They've got a tally of the times they've been around. I went and counted. ^777777He's gone a bit " +
+			"quiet.^000000 It isn't cups.";
+		close;
+	}
+	if (.@who == 2) {
+		mes "There's footprints, are there? ^0000FFComing in?^000000";
+		close;
+	}
+	mes "^777777He looks at the footprints that you've drawn him. They're about as long as a thumbnail, and they " +
+		"start at a sack. He looks at the hole, and which side of it the threads are on.^000000";
+	next;
+	mes "[Hob Groat]";
+	mes "I've been grinding ^0000FFthem^000000? ^777777He sits down on a sack. He stands up again very fast, and " +
+		"says sorry to it.^000000";
+	next;
+	mes "[Hob Groat]";
+	mes "It's just the cup? They wake up, a cup of them, and they go. And the rest's flour. ^777777He breathes " +
+		"out.^000000 Then that's not a thief. ^0000FFThat's notice.^000000";
+	next;
+	callfunc "F_SideDone", 99019, "#AnvilLegacy", 16, 250, "Short Measure";
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 500000;
+	getitem 60850, 3;	// Anvil Tempering Stone
+	callfunc "F_MillMarks";
+	questinfo_refresh;
+	mes "[Hob Groat]";
+	mes "You were quick. I've been offering a bucket for that since the summer. ^777777He gives you the bucket " +
+		"too.^000000 And if you ever want ^0000FFa pail of the race^000000, to take with you, I've got the lids for " +
+		"it.";
+	getitem 60855, 1;	// Pailful of the Race
+	close;
+
+S_Pails:
+	next;
+	mes "[Hob Groat]";
+	mes "A pail of the race? It keeps, if you don't let it see where it's going. That's ^0000FF" + .Flour + " Bolted " +
+		"Flour^000000. I'm building up again.";
+	.@most = callfunc("F_Have", 60853) / .Flour;
+	next;
+	if (!.@most) {
+		mes "[Hob Groat]";
+		mes "And you haven't got that. They drop it all over the place out there.";
+		return;
+	}
+	.@most = min(.@most, 20);
+	if (.@most > 1)
+		.@some$ = "Fill " + .@most;
+	.@n = select("Fill one:" + .@some$ + ":Not now");
+	if (.@n == 3)
+		close;
+	.@n = .@n == 1 ? 1 : .@most;
+	callfunc "F_Take", 60853, .@n * .Flour;
+	callfunc "F_GiveOrDrop", 60855, .@n;
+	mes "[Hob Groat]";
+	mes "Don't tip it. Well. Tip it once.";
+	return;
+
+OnInit:
+	.Flour = 40;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99019) == -1 && BaseLevel >= 250 && checkquest(90623) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99019) == 1 && A6Measure == 31";
+	end;
+}
+
+// F_Measured <number>: one of the things to look at in Short Measure.
+function	script	F_Measured	{
+	if (checkquest(99019) != 1)
+		close;
+	if (!(A6Measure & 1 << getarg(0))) {
+		A6Measure |= 1 << getarg(0);
+		callfunc "F_MillMarks";
+		questinfo_refresh;
+		.@n = callfunc("F_BitCount", A6Measure);
+		dispbottom "Short Measure: " + (.@n == 5 ? "that's everything. Go and tell Hob Groat." : .@n + " of 5."),
+			.@n == 5 ? 0xFFE070 : 0x99CCFF;
+	}
+	close;
+}
+a6_mill,220,174,4	script	Scales#ml	CLEAR_NPC,{
+	mes "^777777A pair of scales, hung off the back of the cart. You put a sack on one side and the weights on the " +
+		"other. ^0000FFIt's a cup short.^777777 You put the cup on the scales. It weighs a cup.^000000";
+	callfunc "F_Measured", 0;
+}
+a6_mill,206,170,4	script	Tally#ml	CLEAR_NPC,{
+	mes "^777777The sisters have been scratching lines into this stone. Four, and one across, and four, and one " +
+		"across, over the whole of it and down the back. ^0000FFThere are far more of them than there are " +
+		"sacks^777777, and next to the last one somebody has written: \"ONCE MORE AROUND, M.\" \"YOU SAID " +
+		"THAT.\"^000000";
+	callfunc "F_Measured", 1;
+}
+a6_mill,204,132,4	script	Footprints#ml	CLEAR_NPC,{
+	mes "^777777There are footprints in the flour, as long as a thumbnail and very close together. ^0000FFThey start " +
+		"at a sack, and they go to the water. There aren't any that come back.^000000";
+	callfunc "F_Measured", 2;
+}
+a6_mill,258,151,4	script	Chewed Hole#ml	CLEAR_NPC,{
+	mes "^777777A hole in the bottom of a sack, about as big as a coin. Somebody has chewed it, thread by thread. " +
+		"^0000FFAll the threads point outward.^000000";
+	callfunc "F_Measured", 3;
+}
+a6_mill,228,161,4	script	Empty Sack#ml	CLEAR_NPC,{
+	mes "^777777An empty sack that isn't quite. There's a Grist asleep in it, on its back, with its mouth open. You " +
+		"look at it, and you look at the cup. ^0000FFIt would just about fit.^000000";
+	callfunc "F_Measured", 4;
+}
+
+//===== What there is to look at =============================
+a6_mill,181,300,4	script	Mill Board#ml	2_BOARD1,{
+	mes "\"^0000FFSTART.^000000\"";
+	mes "^777777That's all it says. The rest of the board is empty, and it has been dusted. Somebody expected there " +
+		"to be another word.^000000";
+	close;
+}
+a6_mill,103,158,4	script	Bunks#ml	CLEAR_NPC,{
+	mes "^777777Through the window you can see two beds, each as long as a cart. They've been made very neatly, with " +
+		"the corners folded in. There's a thousand years of dust on the pillows, and not a mark in it.^000000";
+	close;
+}
+a6_mill,331,108,4	script	Barn Road#ml	2_BOARD1,{
+	mes "\"^0000FFTHE BARN.^000000\"";
+	mes "^777777A note's pinned under it, at the height of your knee, in very small writing: \"^0000FFNOT YET. MIND " +
+		"THE CAT.^777777\"^000000";
+	close;
+}
+
+//===== Fenja and Menja ======================================
+// They walk around the millstone across from each other, with the bar between them. Where it's about to be, its mark
+// shows, and whoever is there when it comes around is Struck. At whoever isn't on the stone they throw worn-out ones, and
+// those Strike the sisters just as well. A sister whose HP is down to .Kneels percent has to sit down, and nothing hurts
+// her. The other then turns the stone alone, twice as fast, and if she isn't down as well within .Pulls seconds, she pulls
+// her sister back up. Once both are down they let go of the bar, and can be beaten for good.
+// Menja has the spawn. Fenja comes and goes with her.
+-	script	MillFight	-1,{
+OnInit:
+	.Map$ = "a6_mill";
+	setarray .Mob, 31974, 31973;	// Menja, Fenja
+	setarray .Name$, "Menja", "Fenja";
+	.X = 176;
+	.Y = 146;
+	.Range = 20;
+	.Floor = 9;	// how far from the middle the bar gets
+	.Hurts = 35;
+	.Kneels = 3;
+	.Pulls = 20;
+	.Back = 40;	// the percent of her HP with which a sister gets back up
+	.IdleFor = 60;
+	.Mode = MD_STATUSIMMUNE | MD_KNOCKBACKIMMUNE;	// neither of them attacks
+	// The eight places that each of them walks to in turn, and the middle of that half of the bar, from the middle of the
+	// stone
+	setarray .WalkX, 0, -8, -11, -8, 0, 8, 11, 8;
+	setarray .WalkY, 11, 8, 0, -8, -11, -8, 0, 8;
+	setarray .BarX, 0, -5, -7, -5, 0, 5, 7, 5;
+	setarray .BarY, 7, 5, 0, -5, -7, -5, 0, 5;
+	initnpctimer;
+	end;
+
+// Half a second at a time. They go on every fourth one, or every other one while one of them is down.
+OnTimer500:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@menja = callfunc("F_Boss", .Map$, .Mob[0], .Gid[0]);
+	if (.@menja)
+		getunitdata .@menja, .@one;
+	if (.@one[UMOB_HP] <= 0)
+		.@menja = 0;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (.Loose && (.@menja == .Gid[0] || !.@menja) && (.@menja || unitexists(.Gid[1]))) {
+		// Whichever of them falls first, it lasts until the other has as well.
+		.Idle = .@near ? 0 : .Idle + 1;
+		if (.Idle < .IdleFor * 2)
+			return;
+		if (.@menja)
+			setunitdata .@menja, UMOB_HP, .@one[UMOB_MAXHP];
+	}
+	if (.@menja != .Gid[0] || .Loose) {
+		if (unitexists(.Gid[1]))
+			unitkill .Gid[1];
+		.Gid[0] = .@menja;
+		.Gid[1] = 0;
+		callsub S_Rested;
+		return;	// what .@one says is from before
+	}
+	if (!.Gid[0])
+		return;
+	if (!unitexists(.Gid[1])) {
+		monster .Map$, .X, .Y - 11, .Name$[1], .Mob[1], 1;
+		.Gid[1] = $@mobid[0];
+		callsub S_Rested;
+	}
+	getunitdata .Gid[1], .@two;
+	.Beat++;
+	if (!.Fighting) {
+		if (.@one[UMOB_HP] == .@one[UMOB_MAXHP] && .@two[UMOB_HP] == .@two[UMOB_MAXHP]) {
+			if (.Beat % 4 == 0 && getmapusers(.Map$))
+				callsub S_Walk;
+			return;
+		}
+		.Fighting = true;
+		mapannounce .Map$, "The great millstone has stopped for a moment. \"Somebody's on it.\" \"Then they can get " +
+			"off it.\"", bc_map, 0xFFB366;
+	}
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		.@alive = !isdead();
+		// By what they turn or throw, not by something Hallmarked. Whoever it kills isn't Struck anymore.
+		if (!.@alive || (getstatus(SC_STRUCK) && !getstatus(SC_STRUCK, 2)))
+			.Hit = true;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (.@alive && distance(.@x, .@y, .X, .Y) > .Floor)
+			.@off[.@offs++] = .@aids[.@i];
+		detachrid;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor * 2) {
+			setunitdata .Gid[0], UMOB_HP, .@one[UMOB_MAXHP];
+			setunitdata .Gid[1], UMOB_HP, .@two[UMOB_MAXHP];
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.Down[0] && .@one[UMOB_HP] <= .@one[UMOB_MAXHP] / 100 * .Kneels)
+		callsub S_Kneel, 0;
+	if (!.Down[1] && .@two[UMOB_HP] <= .@two[UMOB_MAXHP] / 100 * .Kneels)
+		callsub S_Kneel, 1;
+	if (.Down[0] && .Down[1]) {
+		callsub S_LetGo;
+		return;
+	}
+	.@alone = .Down[0] || .Down[1];
+	if (.@alone) {
+		.@down = .Down[1];
+		if (--.Left <= 0) {
+			callsub S_Pull, .@down;
+			return;
+		}
+		if (.Left % 10 == 0)
+			unittalk .Gid[!.@down], .Name$[!.@down] + " : Get up, " + .Name$[.@down] + ". (" + .Left / 2 + ")";
+	}
+	if (.Beat % (.@alone ? 2 : 4))
+		return;
+	callsub S_Walk;
+	callsub S_Bar, .@alone;
+	if (.Beat % 8)
+		return;
+	for (.@i = 0; .@offs && .@i < 2; .@i++) {
+		.@k = rand(.@offs);
+		getmapxy .@m$, .@x, .@y, BL_PC, .@off[.@k];
+		strikeground .Gid[.Down[0]], .@x, .@y, 2, 1500, .Hurts;
+		deletearray .@off[.@k], 1;
+		.@offs--;
+	}
+	return;
+
+// S_Walk: they go an eighth of the way around.
+S_Walk:
+	.Dir = (.Dir + 1) % 8;
+	for (.@k = 0; .@k < 2; .@k++) {
+		.@d = (.Dir + .@k * 4) % 8;
+		if (.Down[.@k])
+			continue;
+		unitstopwalk .Gid[.@k], USW_FORCE_STOP;
+		unitwalk .Gid[.@k], .X + .WalkX[.@d], .Y + .WalkY[.@d];
+	}
+	return;
+
+// S_Bar <one of them's alone>: the marks of the bar where it'll be next.
+S_Bar:
+	for (.@k = 0; .@k < 2; .@k++) {
+		.@d = (.Dir + 1 + .@k * 4) % 8;
+		strikeground .Gid[.Down[0]], .X + .BarX[.@d], .Y + .BarY[.@d], 2, getarg(0) ? 900 : 1700, .Hurts;
+	}
+	return;
+
+// S_Kneel <sister>
+S_Kneel:
+	.@k = getarg(0);
+	.Down[.@k] = true;
+	unitstopwalk .Gid[.@k], USW_FORCE_STOP;
+	setunitdata .Gid[.@k], UMOB_MODE, .Mode;
+	setunitdata .Gid[.@k], UMOB_DMGIMMUNE, 1;
+	if (.Down[!.@k])
+		return;
+	.Left = .Pulls * 2;
+	setunitdata .Gid[!.@k], UMOB_SPEED, 95;
+	unittalk .Gid[.@k], .Name$[.@k] + " : Just a minute. Just let me sit down.";
+	mapannounce .Map$, .Name$[.@k] + " has to sit down. " + .Name$[!.@k] + " turns the stone by herself, twice as " +
+		"fast, and in " + .Pulls + " seconds she'll have her up again.", bc_map, 0xFFE070;
+	return;
+
+// S_Pull <sister>: her sister gets her back on her feet.
+S_Pull:
+	.@k = getarg(0);
+	.Down[.@k] = false;
+	.Pulled = true;
+	getunitdata .Gid[.@k], .@mob;
+	setunitdata .Gid[.@k], UMOB_HP, .@mob[UMOB_MAXHP] / 100 * .Back;
+	setunitdata .Gid[.@k], UMOB_MODE, .Mode | MD_CANMOVE;
+	setunitdata .Gid[.@k], UMOB_DMGIMMUNE, 0;
+	setunitdata .Gid[!.@k], UMOB_SPEED, 190;
+	unittalk .Gid[!.@k], .Name$[!.@k] + " : Once more around, and then we'll sit down. Both of us.";
+	specialeffect EF_HEAL, AREA, .Gid[.@k];
+	return;
+
+// S_LetGo: they're both down.
+S_LetGo:
+	.Loose = true;
+	for (.@k = 0; .@k < 2; .@k++) {
+		setunitdata .Gid[.@k], UMOB_HPMARK, 0;
+		setunitdata .Gid[.@k], UMOB_DMGIMMUNE, 0;
+	}
+	mapannounce .Map$, "They've both let go of the bar. The stone goes once more around by itself, and stops. \"Is " +
+		"that it?\" \"I think that's it.\"", bc_map, 0xFFE070;
+	soundeffectall "se_creak01.wav", 0, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.Fighting = .Idle = .Loose = .Left = .Pulled = .Hit = false;
+	for (.@k = 0; .@k < 2; .@k++) {
+		.Down[.@k] = false;
+		if (!unitexists(.Gid[.@k]))
+			continue;
+		callfunc "F_BossHold", .Gid[.@k];
+		setunitdata .Gid[.@k], UMOB_MODE, .Mode | MD_CANMOVE;
+		getunitdata .Gid[.@k], .@mob;
+		setunitdata .Gid[.@k], UMOB_SPEED, 190;
+		setunitdata .Gid[.@k], UMOB_DMGIMMUNE, 0;
+		setunitdata .Gid[.@k], UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Kneels;
+	}
+	return;
+}
+
+// F_MillPay <sister>, <account ids>, <count>: a Worn Spindle more from Menja if neither of them was ever pulled back up,
+// and one more from Fenja if nothing they turned or threw hit anybody, for everybody who helped to beat her.
+function	script	F_MillPay	{
+	if (getvariableofnpc(getarg(0) == 31974 ? .Pulled : .Hit, "MillFight"))
+		return;
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		callfunc "F_GiveOrDrop", 60854, 1;
+		dispbottom (getarg(0) == 31974 ? "Neither of them ever got the other back up" : "Nothing that they turned or " +
+			"threw hit anybody") + ". That's 1 more " + getitemname(60854) + " for you.", 0xFFE070;
+	}
+	return;
+}
+
+//===== Pailful of the Race ==================================
+// F_PourPail: the attached player pours it out in front of them (pourpail).
+function	script	F_PourPail	{
+	if (gettimetick(2) < @pailready) {
+		dispbottom "It isn't ready to be tipped yet. (" + (@pailready - gettimetick(2)) + " seconds)", 0xFFAA66;
+		return;
+	}
+	delitem 60855, 1;
+	@pailready = gettimetick(2) + 60;
+	pourpail;
+	soundeffect "se_inwater1.wav", 0;
+	dispbottom "For 15 seconds the water in front of you runs your way, with whatever's in it.", 0x99CCFF;
+	return;
+}

@@ -5474,6 +5474,32 @@ function	script	F_UniqueEvent	{
 			addtimer 500, "Uniques::OnMarchingOrder";
 		}
 		break;
+	case 61797:	// Work Song
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(0);
+		if (.@now < @hammernext)
+			break;
+		if (.@now >= @verseend || @skillused == @verseone || @skillused == @versetwo) {
+			@verseone = @skillused;
+			@versetwo = 0;
+		} else if (!@versetwo)
+			@versetwo = @skillused;
+		else {
+			@hammernext = .@now + 10000 - 4000 * callfunc("F_UniqueStep", 61797);
+			@verseone = @versetwo = 0;
+			.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 2, 20, 0, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
+				specialeffect EF_EARTHHIT, AREA, .@gid[.@i];
+			}
+			soundeffect "black_hammerfall.wav", 0;
+			showscript "And THREE!", getcharid(3), AREA;
+			break;
+		}
+		@verseend = .@now + 10000;
+		showscript @versetwo ? "And two" : "One", getcharid(3), SELF;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

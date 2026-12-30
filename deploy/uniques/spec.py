@@ -7353,6 +7353,37 @@ OnMarchingOrder:
          "stunned", 'bonus bFromBehind,getrefine() >= 15 ? 30 : 25;'),
         ('Max HP +3500', 'bonus bMaxHP,3500;'),
     ], step='30% more', jobs='all', exclusive=True),
+    # The Hammermill's, from either of the sisters on the millstone (npc/custom/hammermill.txt). struck.cpp is what Struck
+    # and bStruckRate do.
+    Unique(61797, 'Work Song', 2220, 255, [], "You can't get it out of your head. Neither could they.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('When you use three different skills in a row, a hammer comes down where the third one lands, and monsters within '
+         '2 cells of it are Struck for 6 seconds, with no RES or MRES. Once every 10 seconds',
+         'autobonus3 "{}",1000,1,0,EVENT;'),
+        ('15% more damage to Struck monsters', 'bonus bStruckRate,15;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='once every 6 seconds', event='''.@now = gettimetick(0);
+if (.@now < @hammernext)
+	break;
+if (.@now >= @verseend || @skillused == @verseone || @skillused == @versetwo) {
+	@verseone = @skillused;
+	@versetwo = 0;
+} else if (!@versetwo)
+	@versetwo = @skillused;
+else {
+	@hammernext = .@now + 10000 - 4000 * callfunc("F_UniqueStep", 61797);
+	@verseone = @versetwo = 0;
+	.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 2, 20, 0, .@gid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
+		specialeffect EF_EARTHHIT, AREA, .@gid[.@i];
+	}
+	soundeffect "black_hammerfall.wav", 0;
+	showscript "And THREE!", getcharid(3), AREA;
+	break;
+}
+@verseend = .@now + 10000;
+showscript @versetwo ? "And two" : "One", getcharid(3), SELF;''', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

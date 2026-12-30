@@ -167,7 +167,7 @@ static void evening_tread(map_session_data &sd, t_tick tick)
 			evening_free(sd, tick);
 		return;
 	}
-	if (pc_isdead(&sd) || DIFF_TICK(sd.trodden.free_until, tick) > 0)
+	if (pc_isdead(&sd) || DIFF_TICK(sd.trodden.free_until, tick) > 0 || sd.sc.hasSCE(SC_CAMP_DUMPLINGS))
 		return;
 
 	mob_data *found = nullptr;

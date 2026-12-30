@@ -134,7 +134,8 @@ test("indexWiki_ShouldNotGiveAnswersAway_WhenAnythingShowsBeforeAClick", () => {
   for (const page of PAGES) {
     const hidden = page.sections.map((section) => section.hidden).join(" ");
     const shown = page.sections.map((section) => section.open).join(" ");
-    for (const [spot] of hidden.matchAll(/\d+, \d+/g)) assert.ok(!shown.includes(spot), `${page.slug}: ${spot}`);
+    for (const [spot] of hidden.matchAll(/\d+, \d+/g))
+      assert.doesNotMatch(shown, new RegExp(`(?<!\\d)${spot}(?!\\d)`), page.slug);
   }
 });
 

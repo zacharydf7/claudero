@@ -70,8 +70,9 @@ a6_even,305,186,4	script	The Door#ev	CLEAR_NPC,{
 	close;
 }
 a6_even,193,30,4	script	Mill Road#ev	2_BOARD1,{
-	mes "\"^0000FFTO THE MILL.^000000 UNDER WATER. BACK WHEN IT GOES DOWN.\"";
-	mes "^777777Under it, smaller: \"It's going down.\" And under that, in the first hand: \"It is not.\"^000000";
+	mes "\"^0000FFTO THE MILL.^000000\"";
+	mes "^777777Under it, crossed out: \"UNDER WATER.\" Under that, smaller: \"It's gone down.\" And under that, in the " +
+		"first hand: \"So it has.\"^000000";
 	close;
 }
 
@@ -85,7 +86,7 @@ function	script	F_EvenMarks	{
 		getmapxy .@m$, .@x, .@y, BL_NPC, .@who$[.@k];
 		viewpoint .@asks && (A6Address & 33 << .@k) != 33 << .@k ? 1 : 2, .@x, .@y, 171 + .@k, 0xFFCC44;
 	}
-	viewpoint .@asks && !(A6Address & 3072) ? 1 : 2, 274, 243, 176, 0xFFCC44;
+	viewpoint .@asks && !(A6Address & 3072) || checkquest(90625) == 1 && A6Iron & 8192 ? 1 : 2, 274, 243, 176, 0xFFCC44;
 	viewpoint .@asks && A6Address & 2048 && !(A6Address & 4096) ? 1 : 2, 266, 229, 177, 0xFFE070;
 	viewpoint .@asks && A6Address & 4096 ? 1 : 2, 148, 210, 178, 0xFFCC44;
 	for (.@k = 0; .@k < 3; .@k++)
@@ -291,6 +292,16 @@ a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
 -	script	HarbardTalk	-1,{
 	mes "[Harbard]";
 	if (checkquest(90624) == 2) {
+		switch (checkquest(90625)) {
+		case -1:
+			callsub S_Work;
+		case 1:
+			if (A6Iron & 8192)
+				callsub S_Paid;
+			mes "^777777He looks at your hands.^000000 Those are clean. ^0000FFThree pieces, six blows^000000, down at the " +
+				"mill. South road. One More's got the sheet, by the north hammer.";
+			close;
+		}
 		switch (rand(3)) {
 		case 0:
 			mes A6Harbard == 1 ? "You again. ^777777He doesn't put the file down, but he moves over, so that you can " +
@@ -303,8 +314,8 @@ a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
 				"others. There are a lot of shelves.^000000 The last bit's the hard bit. After that it's just a hinge.";
 			break;
 		default:
-			mes "The mill's still under water. ^0000FFI'll need somebody down there when it isn't.^000000 It pays in " +
-				"bread. It's good bread.";
+			mes "The barn's not ready for you. He's still sweeping. He does it with a toothbrush. ^777777He " +
+				"holds the file up to the light, and then he remembers where he is, and takes it down again.^000000";
 		}
 		close;
 	}
@@ -330,6 +341,71 @@ a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
 	mes "[Harbard]";
 	mes "Sun's bad for the iron.";
 	close;
+
+// Hired Hand (90625), the third part of The Last Blow: the mill is in hammermill.txt.
+S_Work:
+	mes "Water's gone down. ^777777He says it to the file.^000000 The mill road. I've had an order lying there since before " +
+		"it came up.";
+	next;
+	mes "[Harbard]";
+	mes "There's a man down there who takes it off the wheel for me. He's called ^0000FFOne More^000000, and he can't stop, and " +
+		"he's a pair of arms short. Three pieces, and they want six blows between them.";
+	mes "Do me the shift, and ^0000FFyou can ask me one thing^000000. I'll answer it. I won't like it. But I'll answer it.";
+	mes "^777777(" + callfunc("F_PowerLine", 259, 263) + ")^000000";
+	next;
+	if (select("I'll do the shift:Not now") == 2)
+		close;
+	setquest 90625;
+	A6Hired = 0;
+	A6Iron = 0;
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "Don't ask him what it's for. ^777777He picks the file up again.^000000 He doesn't know. I've seen to that.";
+	close;
+
+S_Paid:
+	mes "Six blows, and all of them where they should be. ^777777He's looking at your sleeves. They're wet to the " +
+		"elbow.^000000 Go on, then. ^0000FFOne thing.^000000";
+	next;
+	select "Is it a door handle?";
+	mes "[Harbard]";
+	mes "^777777The file stops.^000000";
+	next;
+	mes "[Harbard]";
+	mes "He read you the book. ^777777He reaches up to the shelf over the bench, behind eleven hundred years of hinges. " +
+		"There's something there in a cloth. He doesn't unwrap it, but his hand goes around it, and it fits.^000000 " +
+		"^0000FFIt's a door handle.^000000";
+	next;
+	select "What's wrong with it?";
+	mes "[Harbard]";
+	mes "Nothing. ^777777He says it very quietly.^000000 It wants ^0000FFone more blow^000000. It's wanted one for eleven " +
+		"hundred years. There's nothing wrong with it at all.";
+	next;
+	mes "[Harbard]";
+	mes "I've finished things. ^0000FFYou'll have heard about some of them.^000000 They had horns in them, and wolves. " +
+		"^777777He puts the cloth back behind the hinges, and he moves two of the hinges in front of it.^000000 So now I do " +
+		"most of a hinge.";
+	next;
+	if (!callfunc("F_ChairReward", "Harbard", 60850))
+		close;
+	completequest 90625;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 8, 300, "Hired Hand";
+	callfunc "F_ClueNotes", 97127, false;
+	callfunc "F_SelvageGrows";
+	callfunc "F_EvenMarks";
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "That was two things. I'll let you have the one. ^777777He's nearly smiling. He leaves it at that.^000000 There's a " +
+		"^0000FFbarn^000000 past the mill, with more of mine in it that I never got to the end of. He won't let you in yet. He " +
+		"thinks you'd step on it.";
+	close;
+
+OnInit:
+	if (strnpcinfo(4) == "")	// HarbardTalk itself, which stands nowhere
+		end;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90624) == 2 && checkquest(90625) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90625) == 1 && A6Iron & 8192";
+	end;
 }
 a6_even,274,243,4	duplicate(HarbardTalk)	Harbard#ev	1_M_SMITH
 

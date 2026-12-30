@@ -33518,6 +33518,303 @@ Body:
     Shadow: 3
     Modes:
       CanMove: true
+  # The Hammermill (npc/custom/hammermill.txt, #313) and its race: what the water does with each of them is its Current
+  # (src/map/current.hpp). Fenja and Menja share one fight (MillFight), and what one boss gives.
+  - Id: 31968
+    AegisName: A6_GRIST
+    Name: Grist
+    Level: 259
+    Hp: 5300000
+    BaseExp: 480000
+    JobExp: 619200
+    Attack: 6100
+    Attack2: 610
+    Defense: 480
+    MagicDefense: 18
+    Resistance: 70
+    MagicResistance: 70
+    Str: 262
+    Agi: 262
+    Vit: 160
+    Int: 174
+    Dex: 306
+    Luk: 120
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 900
+    AttackMotion: 768
+    ClientAttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Current: Light
+    Drops:
+      - Item: Bolted_Flour
+        Rate: 1800
+      - Item: Grist_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31969
+    AegisName: A6_RISING_DOUGH
+    Name: Rising Dough
+    Level: 260
+    Hp: 18000000
+    BaseExp: 1654000
+    JobExp: 2134000
+    Attack: 7300
+    Attack2: 730
+    Defense: 860
+    MagicDefense: 40
+    Resistance: 300
+    MagicResistance: 180
+    Str: 262
+    Agi: 262
+    Vit: 160
+    Int: 174
+    Dex: 306
+    Luk: 120
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 240
+    AttackDelay: 1500
+    AttackMotion: 1000
+    ClientAttackMotion: 480
+    DamageMotion: 432
+    Ai: 13
+    Current: Swells
+    Drops:
+      - Item: Bolted_Flour
+        Rate: 4500
+      - Item: Rising_Dough_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31970
+    AegisName: A6_CROAKER
+    Name: Croaker
+    Level: 261
+    Hp: 10600000
+    BaseExp: 1170000
+    JobExp: 1509300
+    Attack: 6000
+    Attack2: 2950
+    Defense: 600
+    MagicDefense: 46
+    Resistance: 90
+    MagicResistance: 400
+    Str: 262
+    Agi: 262
+    Vit: 160
+    Int: 174
+    Dex: 306
+    Luk: 120
+    AttackRange: 7
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1400
+    AttackMotion: 864
+    ClientAttackMotion: 432
+    DamageMotion: 432
+    Ai: 05
+    Current: Reels
+    Drops:
+      - Item: Bolted_Flour
+        Rate: 3500
+      - Item: Croaker_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31971
+    AegisName: A6_PINCH
+    Name: Pinch
+    Level: 261
+    Hp: 11800000
+    BaseExp: 1300000
+    JobExp: 1677000
+    Attack: 6700
+    Attack2: 670
+    Defense: 1150
+    MagicDefense: 24
+    Resistance: 260
+    MagicResistance: 90
+    Str: 262
+    Agi: 262
+    Vit: 160
+    Int: 174
+    Dex: 306
+    Luk: 120
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 432
+    DamageMotion: 360
+    Ai: 13
+    Current: Grips
+    Drops:
+      - Item: Bolted_Flour
+        Rate: 3500
+      - Item: Pinch_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31972
+    AegisName: A6_MILL_OX
+    Name: Mill Ox
+    Level: 262
+    Hp: 27000000
+    BaseExp: 2450000
+    JobExp: 3160500
+    Attack: 8700
+    Attack2: 870
+    Defense: 1120
+    MagicDefense: 28
+    Resistance: 440
+    MagicResistance: 110
+    Str: 262
+    Agi: 262
+    Vit: 160
+    Int: 174
+    Dex: 306
+    Luk: 120
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 210
+    AttackDelay: 1600
+    AttackMotion: 1200
+    ClientAttackMotion: 672
+    DamageMotion: 288
+    Ai: 13
+    Current: Wades
+    Drops:
+      - Item: Bolted_Flour
+        Rate: 5000
+      - Item: Mill_Ox_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31973
+    AegisName: A6_FENJA
+    Name: Fenja
+    Level: 263
+    Hp: 1150000000
+    BaseExp: 5750000
+    JobExp: 7417500
+    Attack: 9200
+    Attack2: 4000
+    Defense: 1080
+    MagicDefense: 64
+    Resistance: 250
+    MagicResistance: 250
+    Str: 274
+    Agi: 274
+    Vit: 182
+    Int: 264
+    Dex: 326
+    Luk: 168
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Current: Wades
+    Drops:
+      - Item: Worn_Spindle
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 2500
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 750
+      - Item: Work_Song
+        Rate: 75
+      - Item: Fenja_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31974
+    AegisName: A6_MENJA
+    Name: Menja
+    Level: 263
+    Hp: 1150000000
+    BaseExp: 5750000
+    JobExp: 7417500
+    Attack: 9200
+    Attack2: 4000
+    Defense: 1080
+    MagicDefense: 64
+    Resistance: 250
+    MagicResistance: 250
+    Str: 274
+    Agi: 274
+    Vit: 182
+    Int: 264
+    Dex: 326
+    Luk: 168
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1200
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Current: Wades
+    Drops:
+      - Item: Worn_Spindle
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 2500
+      - Item: Gold_Chest_Key
+        Rate: 1500
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 750
+      - Item: Work_Song
+        Rate: 75
+      - Item: Menja_Card
+        Rate: 1
+        StealProtected: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

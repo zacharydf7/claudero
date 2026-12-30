@@ -1,5 +1,5 @@
 # The Drowned Temple
-Updated: 2026-12-27
+Updated: 2026-12-30
 Maps: a3_dun01, a3_dun02
 
 Both floors of the Drowned Temple, step by step: the dirge, the bells, the fonts, both bosses and both caches. Where the
@@ -161,7 +161,7 @@ a Gold Key.
 :::spoiler Where they can be
 | Floor | The first chest | The second chest |
 | --- | --- | --- |
-| First | At 247, 43, at 54, 223, at 60, 34 or at 168, 139 | At 167, 26, at 219, 82 or at 112, 30 |
+| First | At 241, 42, at 54, 223, at 54, 24 or at 142, 118 | At 157, 31, at 80, 72 or at 180, 72 |
 | Second | At 29, 26, at 233, 227, at 135, 122 or at 44, 207 | At 63, 42, at 25, 61 or at 13, 41 |
 :::
 

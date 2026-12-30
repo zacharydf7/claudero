@@ -16,7 +16,7 @@ a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall 
 Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
-a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even),
+a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even and a6_mill),
 the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank) and the acts' instances
 (a1_deep to a5_deep) are maps of our own, built from official tiles and models.
 Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
@@ -528,14 +528,14 @@ CLONES += [(name, source, shown, None) for name, source, shown, _ in [*OBLIVION,
 
 # The second floors of two of the Unmade's Memory Rift's maps, for the Vacancy (#312), last for the same reason.
 CLONES += rift_clones(9)[4:]
-# The Last Anvil (#313), last for the same reason, with the music of the Hugel fields.
-CLONES += [("a6_even", "hu_fild01", "Evenfall", 99)]
+# The Last Anvil (#313), last for the same reason, with the music of the Hugel fields and of Einbroch.
+CLONES += [("a6_even", "hu_fild01", "Evenfall", 99), ("a6_mill", "ein_fild06", "The Hammermill", 86)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.
 SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno") | {
     "a5_vault02": "gonryun", "a6_desk": "", "a6_folio": "", "a6_under": "", "a6_drawer": "", "a6_ink": "",
-    "a6_house": "", "a6_even": ""}
+    "a6_house": "", "a6_even": "", "a6_mill": ""}
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

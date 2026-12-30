@@ -11398,6 +11398,19 @@
      "counters": []
     },
     {
+     "id": 90625,
+     "title": "The Last Blow: Hired Hand",
+     "kind": "main",
+     "daily": null,
+     "giver": "Harbard",
+     "place": "Evenfall",
+     "area": "The Hammermill",
+     "description": "Harbard, at the smithy in Evenfall, will answer one question for a shift at the mill. Go down the south road to the Hammermill and find One More, by the hammer in the north. He has three pieces of iron for you. The north hammer makes a thing flat, the east one long and the south one round, and the sheet says which piece needs which, in which order: a plate, flat, for behind a hand; a pin, long and then round; and a bar, flat, then long, then round. Put a piece on a hammer's feeding stone, and get it out of the pool below. Your map marks both. When all six blows are done, look at the order book with One More, and work out what it's all for. Then go back to Harbard.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11686,6 +11699,26 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99019,
+     "title": "Short Measure",
+     "kind": "side",
+     "daily": null,
+     "giver": "Hob Groat",
+     "place": "The Hammermill",
+     "area": "The Hammermill",
+     "description": "Hob Groat, by the grain barn in the Hammermill, fills his sacks to the top, and in the morning they're all a cup short. Who takes a cup? Look at the five things that your map marks around the mill, and then tell him who it is.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Measure",
+       "count": 5,
+       "label": "measure",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11883,6 +11916,16 @@
      "map": "a6_even",
      "place": "Evenfall",
      "mob": 31964,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_mill",
+     "place": "The Hammermill",
+     "mob": 31974,
      "amount": 1,
      "minutes": [
       60,

@@ -4,9 +4,9 @@ star needs, the Chronicler star's quests, the Hunter star's goal, the chests' ti
 the chests.
 
 A chest's spots are picked from the map's open ground (the map cache) reachable from the waypoint, or for Lutie's maps
-from where the warps from town land: spread apart, away from the entrance and from other NPCs and warps. A dungeon's
-second chest hides in the farthest parts of the floor. The rifts' maps have no chests.
-The picks are seeded by the map's name, so rerunning gives the same spots until the map or its NPCs change.
+from where the warps from town land: spread apart, away from the entrance, from other NPCs and warps and from where warps
+land. A dungeon's second chest hides in the farthest parts of the floor. The rifts' maps have no chests.
+The picks are seeded by the map's name, so rerunning gives the same spots until the map, its NPCs or a warp to it change.
 
 The maps and what their stars need go to portal/src/stars.json too, for the portal's Journal, with the stars' goals,
 drop bonuses and hunting streaks' numbers from stars.txt. For the monster pages' chances (#125), it also writes the
@@ -48,6 +48,8 @@ JSON_OUT = ROOT / 'portal/src/stars.json'
 SCRIPT = ROOT / 'npc/custom/stars.txt'
 RIFT_MAPS = ROOT / 'npc/custom/rift_maps.txt'
 PLACED = re.compile(r'^([\w@-]+),(\d+),(\d+)(?:,\d+)?\t(?:script|warp|warp2|duplicate\([^)]*\)|shop|cashshop)\t')
+WARP = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+)?\twarp2?\t[^\t]+\t\d+,\d+,([\w@-]+),(\d+),(\d+)')
+APART = 6   # how many cells a chest keeps from everything on its map
 # Lutie's maps (npc/custom/christmas.txt), with where its warps from town land as each map's starting point.
 EVENT_MAPS = [('xm_fild01', 'Lutie Snowfield', (80, 248)), ('xm_toy01', 'Toy Factory F1', (205, 16)),
               ('xm_toy02', 'Toy Factory F2', (131, 130))]
@@ -218,7 +220,7 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken, over={}):
     reach = max(dist.values())
     candidates = [p for p, d in dist.items() if d >= far * reach
                   and all(open_at(p[0] + dx, p[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
-                  and all(max(abs(p[0] - a[0]), abs(p[1] - a[1])) >= 6 for a in avoid)]
+                  and all(max(abs(p[0] - a[0]), abs(p[1] - a[1])) >= APART for a in avoid)]
     spots = []
     for _ in range(count):
         pool = [p for p in candidates if all(max(abs(p[0] - s[0]), abs(p[1] - s[1])) >= gap for s in spots + taken)]
@@ -231,9 +233,29 @@ def pick_spots(grid, start, avoid, count, far, gap, rng, taken, over={}):
     return spots
 
 
+def hide(name, grid, waypoint, avoid):
+    """The hiding spots of each of a map's chests."""
+    rng = random.Random(name)
+    spot_sets = []
+    for c in range(1 if name.split('_', 1)[1].startswith(FIELDS) else 2):
+        # On a small or narrow floor, move in, then closer together, until enough spots fit.
+        far, gap = FAR[c], GAP
+        taken = sum(spot_sets, [])
+        while len(spots := pick_spots(grid, waypoint, avoid, SPOTS[c], far, gap, rng, taken,
+                                           flights(name))) < MIN_SPOTS:
+            if far > 0:
+                far = round(far - 0.1, 1)
+            elif gap > 4:
+                gap -= 2
+            else:
+                raise SystemExit('%s: room for only %d hiding spots' % (name, len(spots)))
+        spot_sets.append(spots)
+    return spot_sets
+
+
 def main():
     mobs = bestiary.monsters()
-    spawns, waits, placed = {}, {}, {}
+    spawns, waits, placed, landings = {}, {}, {}, {}
     script = SCRIPT.read_text(encoding='utf-8')
     kills = bestiary.number(script, 'StarBestiary')
     for path in bestiary.loaded_files('npc/re/scripts_main.conf', set()):
@@ -247,6 +269,8 @@ def main():
                     (int(m[3]), (int(m[4] or 0) + int(m[5] or 0) / 2) / 60000))
             elif m := PLACED.match(line):
                 placed.setdefault(m[1], []).append((int(m[2]), int(m[3])))
+                if (m := WARP.match(line)) and m[1] != m[2]:
+                    landings.setdefault(m[2], []).append((int(m[3]), int(m[4])))
     is_boss = lambda i: bestiary.is_boss(mobs[i])
 
     rows, chests = [], []
@@ -265,22 +289,13 @@ def main():
             rows.append((name, title, region, hunt, tier, [i for i in normal if quick(waits[name, i], kills)], bosses,
                          spot_sets))
             continue
-        rng = random.Random(name)
         grid = map_cells(name)
         avoid = placed.get(name, []) + [waypoint]
-        for c in range(1 if name.split('_', 1)[1].startswith(FIELDS) else 2):
-            # On a small or narrow floor, move in, then closer together, until enough spots fit.
-            far, gap = FAR[c], GAP
-            taken = sum(spot_sets, [])
-            while len(spots := pick_spots(grid, waypoint, avoid, SPOTS[c], far, gap, rng, taken,
-                                               flights(name))) < MIN_SPOTS:
-                if far > 0:
-                    far = round(far - 0.1, 1)
-                elif gap > 4:
-                    gap -= 2
-                else:
-                    raise SystemExit('%s: room for only %d hiding spots' % (name, len(spots)))
-            spot_sets.append(spots)
+        spot_sets += hide(name, grid, waypoint, avoid)
+        # Only a map with a spot where people arrive picks again, so that the others keep theirs.
+        arrivals = landings.get(name, [])
+        if any(max(abs(x - a), abs(y - b)) < APART for x, y in sum(spot_sets, []) for a, b in arrivals):
+            spot_sets[:] = hide(name, grid, waypoint, avoid + arrivals)
         rows.append((name, title, region, hunt, tier, normal, bosses, spot_sets))
         for c, spots in enumerate(spot_sets):
             chests.append('%s,%d,%d,0\tduplicate(StarChest)\tTreasure Chest#%s_%d\t1324,8,8'

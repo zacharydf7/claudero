@@ -143,6 +143,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Quorum, and the Hatter offers it once you've finished **Counting Heads**.
 - **Straw Hat:** 120 Scrap of Dusk and 5 Gilt Feather, plus 1,100,000 zeny. Both drop in Evenfall, the second one from the
   Weathercock, and the Hatter offers it once you've finished **No Such Address**.
+- **Kerchief:** 120 Bolted Flour and 5 Worn Spindle, plus 1,150,000 zeny. Both drop in the Hammermill, the second one from
+  Fenja and Menja, and the Hatter offers it once you've finished **Hired Hand**.
 
 ## Costumes
 

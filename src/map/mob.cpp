@@ -1606,6 +1606,7 @@ int32 mob_spawn (mob_data *md)
 	md->shadow = {};
 	hallmark_spawn(*md);
 	evening_spawn(*md);
+	current_spawn(*md);
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
@@ -3461,6 +3462,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 		followed_hurt(*md, damage);
 	hats_hurt(*md);
 	bolt_hurt(*md, src);
+	current_rise(*md);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -5893,6 +5895,7 @@ s_mob_db::s_mob_db()
 	this->goes_back = false;
 	this->shadow = SHADOW_BY_SIZE;
 	this->evening = EVENING_NONE;
+	this->drift = DRIFT_USUAL;
 	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6493,6 +6496,21 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			mob->evening = found->second;
 		else {
 			this->invalidWarning(node["Evening"], "Unknown thing to do in the evening %s.\n", what.c_str());
+			return 0;
+		}
+	}
+
+	if (this->nodeExists(node, "Current")) {
+		static const std::unordered_map<std::string, e_drift> kinds = { { "Light", DRIFT_LIGHT }, { "Swells", DRIFT_SWELLS },
+			{ "Wades", DRIFT_WADES }, { "Grips", DRIFT_GRIPS }, { "Reels", DRIFT_REELS } };
+		std::string what;
+
+		if (!this->asString(node, "Current", what))
+			return 0;
+		if (const auto found = kinds.find(what); found != kinds.end())
+			mob->drift = found->second;
+		else {
+			this->invalidWarning(node["Current"], "Unknown way to be in the water %s.\n", what.c_str());
 			return 0;
 		}
 	}

@@ -1190,6 +1190,13 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Dusk Sprout | Evenfall | Accessory | Healing received +15%; Max SP +10% |
 | Nightjar | Evenfall | Shoes | Damage to monsters that aren't facing you +8%; Perfect dodge +6 |
 | The Weathercock | Evenfall | Headgear | Damage to monsters that aren't facing you +25%; ATK +4%; MATK +4% |
+| Grist | The Hammermill | Garment | FLEE +45; AGI +8 |
+| Rising Dough | The Hammermill | Armor | Max HP +8%, and 1% more for every 3 refines of the armor |
+| Croaker | The Hammermill | Weapon | Water magic damage +15%; MATK +4% |
+| Pinch | The Hammermill | Accessory | Damage to Struck monsters +8%; CRIT +12 |
+| Mill Ox | The Hammermill | Shield | RES +40; VIT +8; You can't be knocked back |
+| Fenja | The Hammermill | Headgear | Damage to Struck monsters +20%; ATK +4%; MATK +4% |
+| Menja | The Hammermill | Shoes | After-cast delay -8%; Attack speed +8%; Movement speed +10% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1274,6 +1281,8 @@ cards and the bonus.
 | Next of Kin | The Bottom Drawer | Great-Uncle, Old Flame, Hand-Me-Down | Max HP +6%; RES +15; MRES +15 |
 | The Ayes Have It | The Inkwell | Aye, Nay, Whip | Damage to monsters that still have all of their HP +10%; ATK +4%; MATK +4% |
 | Long Shadows | Evenfall | Turnsole, Drayman, Nightjar | Damage to monsters that aren't facing you +8%; ATK +4%; MATK +4% |
+| Daily Bread | The Hammermill | Grist, Rising Dough, Mill Ox | Max HP +5%; RES +20; Healing received +10% |
+| Once More Around | The Hammermill | Fenja, Menja | Damage to Struck monsters +10%; After-cast delay -4% |
 
 ## Ringleaders' cards (#329)
 

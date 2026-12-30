@@ -1571,6 +1571,23 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bFromBehind,10;
+  - Id: 5322
+    Slots: 1
+    Defense: 4
+    Weight: 100
+    EquipLevelMin: 259
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bStruckRate,10;
   - Id: 18541
     Slots: 1
     Defense: 4
@@ -3959,6 +3976,44 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 146
+  # The Hammermill (npc/custom/hammermill.txt, #313)
+  - Id: 60853
+    AegisName: Bolted_Flour
+    Name: Bolted Flour
+    Type: Etc
+    Buy: 4600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60854
+    AegisName: Worn_Spindle
+    Name: Worn Spindle
+    Type: Etc
+    Buy: 13000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Running water in front of whoever pours it (src/map/current.hpp)
+  - Id: 60855
+    AegisName: Pailful_Of_The_Race
+    Name: Pailful of the Race
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      callfunc "F_PourPail";
+  - Id: 60856
+    AegisName: C_Kerchief
+    Name: Costume Kerchief
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 343
   # The Inkwell (npc/custom/inkwell.txt, #312)
   - Id: 60836
     AegisName: Folded_Ballot
@@ -13582,6 +13637,100 @@ Body:
       bonus bFromBehind,25;
       bonus bAtkRate,4;
       bonus bMatkRate,4;
+  # The Hammermill's cards (mob_db.yml, hammermill.txt). struck.cpp is what bStruckRate does.
+  - Id: 63550
+    AegisName: Grist_Card
+    Name: Grist Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,45;
+      bonus bAgi,8;
+  - Id: 63551
+    AegisName: Rising_Dough_Card
+    Name: Rising Dough Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8 + getrefine() / 3;
+  - Id: 63552
+    AegisName: Croaker_Card
+    Name: Croaker Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Water,15;
+      bonus bMatkRate,4;
+  - Id: 63553
+    AegisName: Pinch_Card
+    Name: Pinch Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStruckRate,8;
+      bonus bCritical,12;
+  - Id: 63554
+    AegisName: Mill_Ox_Card
+    Name: Mill Ox Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bRes,40;
+      bonus bVit,8;
+      bonus bNoKnockback;
+  - Id: 63555
+    AegisName: Fenja_Card
+    Name: Fenja Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStruckRate,20;
+      bonus bAtkRate,4;
+      bonus bMatkRate,4;
+  - Id: 63556
+    AegisName: Menja_Card
+    Name: Menja Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bDelayrate,-8;
+      bonus bAspdRate,8;
+      bonus bSpeedRate,10;
   # What motherlodes leave (npc/custom/gathering.txt, which does all that it does)
   - Id: 63543
     AegisName: Overgrown_Patch_Card
@@ -41181,6 +41330,26 @@ Body:
     Script: |
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bFromBehind,getrefine() >= 15 ? 30 : 25;
+      bonus bMaxHP,3500;
+  - Id: 61797
+    AegisName: Work_Song
+    Name: Work Song
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61797; }";
+      bonus bStruckRate,15;
       bonus bMaxHP,3500;
   - Id: 61192
     AegisName: Second_Wind_Sash
@@ -94736,6 +94905,50 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bFromBehind,getrefine() >= 15 ? 30 : 25;
       bonus bMaxHP,3500;
+  - Id: 687971
+    AegisName: Work_Song_S1
+    Original: Work_Song
+    Name: Work Song
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61797; }";
+      bonus bStruckRate,15;
+      bonus bMaxHP,3500;
+  - Id: 687972
+    AegisName: Work_Song_S2
+    Original: Work_Song
+    Name: Work Song
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 16
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61797; }";
+      bonus bStruckRate,15;
+      bonus bMaxHP,3500;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -129259,6 +129472,113 @@ Body:
       bonus bFromBehind,25;
       bonus bAtkRate,5;
       bonus bMatkRate,5;
+  - Id: 73550
+    AegisName: Foil_Grist_Card
+    Name: Foil Grist Card
+    Original: Grist_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,54;
+      bonus bAgi,9;
+  - Id: 73551
+    AegisName: Foil_Rising_Dough_Card
+    Name: Foil Rising Dough Card
+    Original: Rising_Dough_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9 + getrefine() / 3;
+  - Id: 73552
+    AegisName: Foil_Croaker_Card
+    Name: Foil Croaker Card
+    Original: Croaker_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Water,18;
+      bonus bMatkRate,5;
+  - Id: 73553
+    AegisName: Foil_Pinch_Card
+    Name: Foil Pinch Card
+    Original: Pinch_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStruckRate,8;
+      bonus bCritical,14;
+  - Id: 73554
+    AegisName: Foil_Mill_Ox_Card
+    Name: Foil Mill Ox Card
+    Original: Mill_Ox_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bRes,40;
+      bonus bVit,9;
+      bonus bNoKnockback;
+  - Id: 73555
+    AegisName: Foil_Fenja_Card
+    Name: Foil Fenja Card
+    Original: Fenja_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStruckRate,20;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  - Id: 73556
+    AegisName: Foil_Menja_Card
+    Name: Foil Menja Card
+    Original: Menja_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDelayrate,-9;
+      bonus bAspdRate,9;
+      bonus bSpeedRate,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -153787,6 +154107,81 @@ Body:
     Script: |
       bonus bFromBehind,8;
       bonus bFlee2,8;
+  - Id: 83550
+    AegisName: Elite_Grist_Card
+    Name: Elite Grist Card
+    Original: Grist_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,63;
+      bonus bAgi,11;
+  - Id: 83551
+    AegisName: Elite_Rising_Dough_Card
+    Name: Elite Rising Dough Card
+    Original: Rising_Dough_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11 + getrefine() / 3;
+  - Id: 83552
+    AegisName: Elite_Croaker_Card
+    Name: Elite Croaker Card
+    Original: Croaker_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Water,21;
+      bonus bMatkRate,6;
+  - Id: 83553
+    AegisName: Elite_Pinch_Card
+    Name: Elite Pinch Card
+    Original: Pinch_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStruckRate,8;
+      bonus bCritical,16;
+  - Id: 83554
+    AegisName: Elite_Mill_Ox_Card
+    Name: Elite Mill Ox Card
+    Original: Mill_Ox_Card
+    Type: Card
+    Buy: 9100
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bRes,40;
+      bonus bVit,11;
+      bonus bNoKnockback;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -163484,6 +163879,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 139;
+  - Id: 62190
+    AegisName: Album_TheHammermill
+    Name: The Hammermill Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 140;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -217049,6 +217454,33 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bFromBehind,10;
+  - Id: 859842
+    AegisName: Scarf_S2
+    Original: Scarf
+    Name: Kerchief
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 259
+    Refineable: true
+    View: 343
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bStruckRate,10;
   # End of socketed gear.
 
 

@@ -185,6 +185,8 @@ OnInit:
 	setarray .Cost31946, 60836, 60;	// The Quorum
 	// Evenfall (a6_even): Scrap of Dusk
 	setarray .Cost31964, 60847, 40;	// The Weathercock
+	// The Hammermill (a6_mill): Bolted Flour. Fenja comes with her sister.
+	setarray .Cost31974, 60853, 40;	// Menja
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

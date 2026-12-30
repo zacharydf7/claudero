@@ -110,7 +110,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt', 'proving_hall.txt',
                     'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
                     'last_second.txt', 'vacancy.txt', 'long_desk.txt', 'folio.txt', 'underfoot.txt', 'drawer.txt',
-                    'inkwell.txt', 'your_page.txt', 'anvil.txt', 'evenfall.txt',
+                    'inkwell.txt', 'your_page.txt', 'anvil.txt', 'evenfall.txt', 'hammermill.txt',
                     'forges_heart.txt')}
 
 

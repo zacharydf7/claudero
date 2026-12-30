@@ -902,6 +902,7 @@
 	export_constant2("bLearns", SP_LEARNS);
 	export_constant2("bFirstBlow", SP_FIRST_BLOW);
 	export_constant2("bFromBehind", SP_FROM_BEHIND);
+	export_constant2("bStruckRate", SP_STRUCK_RATE);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -2090,6 +2091,7 @@
 	export_constant(SC_PINNED);
 	export_constant(SC_EVENING);
 	export_constant(SC_CAMP_BREAKFAST);
+	export_constant(SC_CAMP_DUMPLINGS);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);

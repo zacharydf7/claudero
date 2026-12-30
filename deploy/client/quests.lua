@@ -2575,6 +2575,13 @@ QuestInfoList[90624] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[90625] = {
+	Title = "The Last Blow: Hired Hand",
+	Description = {
+		"Harbard, at the smithy in Evenfall, will answer one question for a shift at the mill. Go down the south road to the Hammermill and find One More, by the hammer in the north. He has three pieces of iron for you. The north hammer makes a thing flat, the east one long and the south one round, and the sheet says which piece needs which, in which order: a plate, flat, for behind a hand; a pin, long and then round; and a bar, flat, then long, then round. Put a piece on a hammer's feeding stone, and get it out of the pool below. Your map marks both. When all six blows are done, look at the order book with One More, and work out what it's all for. Then go back to Harbard."
+	},
+	Summary = "The Hammermill"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2693,6 +2700,13 @@ QuestInfoList[99018] = {
 		"Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall."
 	},
 	Summary = "Evenfall"
+}
+QuestInfoList[99019] = {
+	Title = "Short Measure",
+	Description = {
+		"Hob Groat, by the grain barn in the Hammermill, fills his sacks to the top, and in the morning they're all a cup short. Who takes a cup? Look at the five things that your map marks around the mill, and then tell him who it is."
+	},
+	Summary = "The Hammermill"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3351,6 +3365,13 @@ QuestInfoList[96081] = {
 	},
 	Summary = "The Last Anvil"
 }
+QuestInfoList[96082] = {
+	Title = "Hat: Kerchief",
+	Description = {
+		"The Hatter in Selvage will make you a Kerchief for 120 Bolted Flour, 5 Worn Spindle and 1,150,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[96080] = {
 	Title = "Hat: Little Feather Hat",
 	Description = {
@@ -3915,6 +3936,13 @@ QuestInfoList[97126] = {
 		"He says he doesn't know any Allfather. He does gates and hinges. He hasn't got a shadow to look at: he's standing in the smithy's, and when you step to the side, so does he. Sun's bad for the iron, he says."
 	},
 	Summary = "Evenfall"
+}
+QuestInfoList[97127] = {
+	Title = "Hired Hand: The Order Book",
+	Description = {
+		"A plate, as wide as a palm, with room for a thumb. A pin, square in the middle, so that whatever's on it turns whatever it's in. A spring, a weak one, so that it comes back up by itself. A bar, a hand long, bent and smooth, because everybody's going to have hold of it. The same again, the other way around, for the other side. No lock: that's underlined twice."
+	},
+	Summary = "The Hammermill"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

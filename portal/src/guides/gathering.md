@@ -50,6 +50,7 @@ You get those chances on the rich spots for brewing:
 - The Day Vale, at level 205 to 208
 - Tarry, at level 219 to 223
 - Underfoot, at level 243 to 247
+- The Hammermill, at level 259 to 263
 
 Anywhere else, Plant monsters give half the chance and all others a quarter. Your level doesn't change any of these
 chances, except in an instance or Venture you're well past (see the [Loot guide](/guide/loot)). Plants you've studied in

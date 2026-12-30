@@ -57,7 +57,8 @@ const slugOf = (name: string) => bare(name).replace(/[^a-z0-9]+/g, "-");
  * heading is the part ("Part 2: Three Complaints") and the page mentions the story. */
 const names = ({ page, section }: { page: WikiPage; section: WikiSection }, name: string) => {
   const heading = bare(plainText(section.title)), [story, part] = name.split(": ");
-  return heading === bare(name) || !!part && bare(/^part \d+: (.+)$/.exec(heading)?.[1] ?? "") === bare(part)
+  // Two bosses who fight together share a section: "Fenja and Menja"
+  return heading === bare(name) || heading.split(" and ").includes(bare(name)) || !!part && bare(/^part \d+: (.+)$/.exec(heading)?.[1] ?? "") === bare(part)
     && page.sections.some(({ open }) => open.includes(story));
 };
 
