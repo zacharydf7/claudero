@@ -251,6 +251,17 @@ and what she does, and get stronger each time. Today's sister is always the last
 - **What each of them does** changes with who she is: they yawn, draw lines, send letters, jump, need a hand, splash or shine. It
   always shows a few seconds before.
 
+## House Rules
+
+A board game on the Allfather's desk, as large as a street, and you're the piece. It's a Memory Instance for one player
+or a party, from level 240, once you've finished **Three Signatures**. Torhild opens it, in the west of Selvage.
+
+**Two dice fall, you take one, and the House gets the other.** You walk to your square, and whatever's painted on it
+happens: a fight, a card, a trade, a ladder, a trap, an inn, a duel or a lock. Then the House goes, and it cheats. Count
+its squares, and call it out when it goes too far: it goes back three. If you're wrong, you do. Then you all meet in the
+middle, where every square you're ahead makes the House weaker, and every square behind makes it stronger. [The
+walkthrough](/wiki/house) has every square, card and offer.
+
 ## What it's good for
 
 - **Vacancy Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the

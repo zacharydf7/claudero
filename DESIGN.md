@@ -1192,6 +1192,9 @@ to the next, so a new player always knows where to go and never has to look up a
 - Thanatos Tower (#308, thanatos_tower.txt) is a Memory Instance, in INSTANCES.md. A memory's number is its bit in 'Frags,
   'Holds and 'Broken, its floor's map less three, and its place in every list. Its hazard is one function (S_Sorrow,
   S_Despair) for its own floor and for the last room.
+- House Rules (#312, house_rules.txt) is a Memory Instance, in INSTANCES.md. One timer drives all of it, and 'Part says
+  what it's waiting for. 'Me and 'It are squares, and the House's piece only follows 'It, so a rule can move either at
+  any time. The six dice are monsters by ID so that the client has a look for each number (deploy/sprites/dice.py).
 - The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
   against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its

@@ -5386,6 +5386,21 @@ function	script	F_UniqueEvent	{
 				uniquecast "SH_HOWLING_OF_CHUL_HO", max(3, getskilllv("SH_HOWLING_OF_CHUL_HO")), .@gid[.@i];
 		}
 		break;
+	case 61794:	// Loaded Dice
+		if (@uniquecast)
+			break;
+		.@now = gettimetick(0);
+		if (.@now < @dicenext)
+			break;
+		@dicenext = .@now + 10000;
+		.@one = rand(1, 6);
+		.@other = rand(1, 6);
+		@dicehigh = max(.@one + 0, .@other + 0);
+		@dicelow = min(.@one + 0, .@other + 0);
+		recalculatestat;
+		specialeffect2 EF_STEAL;
+		showscript @dicehigh + " and " + @dicelow + (@dicehigh == @dicelow ? "! A pair!" : "."), getcharid(3), AREA;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

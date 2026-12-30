@@ -6040,6 +6040,15 @@
    "p90": 321.3
   },
   {
+   "item": 61794,
+   "name": "Loaded Dice",
+   "kind": "exclusive",
+   "source": "The House (L248), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6231,6 +6240,13 @@
    "item": 61767,
    "name": "All Those Stairs",
    "instance": "Thanatos Tower",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61794,
+   "name": "Loaded Dice",
+   "instance": "House Rules",
    "clears": 60,
    "hours": 14.5
   }

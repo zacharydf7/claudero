@@ -72,7 +72,8 @@ INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the E
                       3097: ('1@eom', 'the Temple of the Demon God'), 20668: ('1@ghg', 'the Water Garden'),
                       21317: ('1@advs', 'the Villa of Deception'), 31811: ('1@gl_prq', 'the Fall of Glast Heim'),
                       31854: ('1@spa2', 'the Tomb of Remorse'), 31907: ('a6_street', 'Everyone in Their Places'),
-                      31908: ('a6_wind', 'Five of You'), 20785: ('8@thts', 'Thanatos Tower')})
+                      31908: ('a6_wind', 'Five of You'), 20785: ('8@thts', 'Thanatos Tower'),
+                      31947: ('a6_house', 'House Rules')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"

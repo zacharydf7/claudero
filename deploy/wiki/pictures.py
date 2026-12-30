@@ -167,6 +167,7 @@ PLACES = {
     'drawer-note': ('drawer', 'Last Will#wl4'),
     'inkwell-after': ('inkwell', 'After You#a6'), 'inkwell-mona': ('inkwell', 'Mona#si0::InkSister0'),
     'inkwell-bell': ('inkwell', 'The Bell#a6'), 'inkwell-pen': ('inkwell', 'The Pen#a6'),
+    'house-fairplay': ('house_rules', 'Fair Play#hr'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
     'five-oddny': ('five_of_you', 'Oddny#fv'), 'five-gate': ('five_of_you', 'Gate#fvg1'),
     'tower-observation': ('thanatos_tower', 'Observation#tta'), 'tower-statue': ('thanatos_tower', 'Statue of Hatred#tta0'),
@@ -209,6 +210,7 @@ def pictures():
     all_of['drawer-picture'] = lambda art: art.spot('a6_drawer', 152, 200, 70, 'CLEAR_NPC')
     all_of['drawer-executor'] = wild('a6_drawer', 232, 150, '3628')
     all_of['inkwell-quorum'] = wild('a6_ink', 120, 96, '2443', 45)
+    all_of['house-house'] = wild('a6_house', 70, 70, '1244')
     all_of['places-latecomer'] = wild('a6_street', 58, 53, '2921')
     all_of['five-overtime'] = wild('a6_wind', 56, 84, '31908')
     return all_of

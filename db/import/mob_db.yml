@@ -32896,6 +32896,116 @@ Body:
       - Item: Quorum_Card
         Rate: 1
         StealProtected: true
+  # House Rules (npc/custom/house_rules.txt, #312): the House, its pieces, and the six dice, which only stand there
+  - Id: 31947
+    AegisName: A6_THE_HOUSE
+    Name: The House
+    Level: 248
+    Hp: 1500000000
+    BaseExp: 9000000
+    JobExp: 11610000
+    MvpExp: 4000000
+    Attack: 8100
+    Attack2: 3400
+    Defense: 940
+    MagicDefense: 54
+    Resistance: 230
+    MagicResistance: 230
+    Str: 266
+    Agi: 252
+    Vit: 174
+    Int: 250
+    Dex: 312
+    Luk: 200
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demon
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 700
+    DamageMotion: 384
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Vacancy_Tempering_Stone
+        Rate: 6000
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Loaded_Dice
+        Rate: 200
+  - Id: 31948
+    AegisName: A6_PIECE
+    Name: Spare Piece
+    Level: 244
+    Hp: 7600000
+    BaseExp: 740000
+    JobExp: 954600
+    Attack: 5700
+    Attack2: 570
+    Defense: 600
+    MagicDefense: 26
+    Resistance: 150
+    MagicResistance: 150
+    Str: 250
+    Agi: 238
+    Vit: 150
+    Int: 160
+    Dex: 292
+    Luk: 116
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 720
+    ClientAttackMotion: 600
+    DamageMotion: 432
+    Ai: 13
+    Drops:
+      - Item: Dried_Ink
+        Rate: 2500
+      - Item: Elunium
+        Rate: 50
+  - Id: 31949
+    AegisName: A6_DIE_1
+    Name: Die
+    Level: 240
+  - Id: 31950
+    AegisName: A6_DIE_2
+    Name: Die
+    Level: 240
+  - Id: 31951
+    AegisName: A6_DIE_3
+    Name: Die
+    Level: 240
+  - Id: 31952
+    AegisName: A6_DIE_4
+    Name: Die
+    Level: 240
+  - Id: 31953
+    AegisName: A6_DIE_5
+    Name: Die
+    Level: 240
+  - Id: 31954
+    AegisName: A6_DIE_6
+    Name: Die
+    Level: 240
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

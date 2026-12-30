@@ -7246,6 +7246,30 @@ for (.@i = 0; .@i < .@n; .@i++) {
 	if (readparam(Hp, .@ally[.@i]) * 100 >= readparam(MaxHp, .@ally[.@i]) * .@full)
 		uniquecast "SH_HOWLING_OF_CHUL_HO", %s, .@gid[.@i];
 }''' % lv('SH_HOWLING_OF_CHUL_HO', 3), look=28355),
+    # House Rules', from the House (npc/custom/house_rules.txt).
+    Unique(61794, 'Loaded Dice', 2611, 235, [], 'Both of them. The other hand is for the hat.', [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ('Every 10 seconds of a fight, you throw two dice. Until the next throw, each spot on the higher one adds 5% to the '
+         'damage you do, and each spot on the lower one takes 2% off the damage done to you. A pair counts twice',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        (None, 'if (@dicehigh) { .@pair = 1 + (@dicehigh == @dicelow); '
+               '.@each = 5 + (getrefine() >= 15 ? 1 : 0); '
+               'bonus2 bAddClass,Class_All,.@each * .@pair * @dicehigh; '
+               'bonus2 bMagicAddClass,Class_All,.@each * .@pair * @dicehigh; '
+               'bonus2 bSubClass,Class_All,2 * .@pair * @dicelow; }'),
+        ('Max HP +3300', 'bonus bMaxHP,3300;'),
+    ], step='6% for each spot on the higher one', event='''.@now = gettimetick(0);
+if (.@now < @dicenext)
+	break;
+@dicenext = .@now + 10000;
+.@one = rand(1, 6);
+.@other = rand(1, 6);
+@dicehigh = max(.@one + 0, .@other + 0);
+@dicelow = min(.@one + 0, .@other + 0);
+recalculatestat;
+specialeffect2 EF_STEAL;
+showscript @dicehigh + " and " + @dicelow + (@dicehigh == @dicelow ? "! A pair!" : "."), getcharid(3), AREA;''',
+        jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

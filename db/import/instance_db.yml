@@ -390,6 +390,15 @@ Body:
       Map: a6_wind
       X: 57
       Y: 24
+  - Id: 154
+    # A Memory Instance of the Vacancy's (npc/custom/house_rules.txt, #312)
+    Name: House Rules
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_house
+      X: 70
+      Y: 33
   - Id: 66
     # The official Memory of Thanatos, with a run of ours (npc/custom/thanatos_tower.txt, #308). Its maps are the official ones.
     TimeLimit: 0

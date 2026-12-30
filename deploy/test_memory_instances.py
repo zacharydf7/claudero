@@ -26,7 +26,7 @@ items_build = module('items_build', 'deploy/items/build.py')
 
 def tables():
     """The script's per-instance arrays (from setarray $@MemName$ to $@MemChestN), each value as a string."""
-    text = SCRIPT.read_text(encoding='utf-8')
+    text = re.sub(r'"\n\s*\+ "', '', SCRIPT.read_text(encoding='utf-8'))  # one string over two lines
     arrays = re.findall(r'setarray \$@(Mem\w+\$?),([^;]+);', text)
     return {name: [a or b for a, b in re.findall(r'"([^"]*)"|(-?\d+)', values)]
             for name, values in arrays if not name.startswith('MemBack')}
@@ -125,6 +125,15 @@ class RelicTests(unittest.TestCase):
         for instance, cards in zip(tables()['MemName$'], tables()['MemCards$'], strict=True):
             with self.subTest(instance):
                 self.assertEqual(mvps & set(cards.split(',')), set())
+
+    def test_caches_should_name_monsters_with_a_card_when_they_hold_the_monsters_cards(self):
+        """A card's ID in a monster's place finds nothing, and the cache holds shards."""
+        mobs = {str(mob['Id']) for folder in ('re', 'import') for mob in relics.hunt.load(f'db/{folder}/mob_db.yml')
+                if any(drop['Item'].lower().endswith('_card') for drop in mob.get('Drops', []) if 'Item' in drop)}
+
+        for instance, listed in zip(tables()['MemName$'], tables()['MemCards$'], strict=True):
+            with self.subTest(instance):
+                self.assertEqual(set(filter(None, listed.split(','))) - mobs, set())
 
     def test_tower_should_cut_every_direct_mvp_spawns_drops_when_it_is_not_the_last_boss(self):
         script = (ROOT / 'npc/instances/EndlessTower.txt').read_text(encoding='utf-8')

@@ -240,6 +240,23 @@ The maps are the official Memory of Thanatos', whose monsters came without stats
 - **HP.** A piece takes the middle fourth class about 20 seconds in the calculator, and Thanatos, with the official 442 million,
   a little over three minutes.
 
+**House Rules (#312)** is the Vacancy's, opened by Torhild from level 240, once a character has finished Three
+Signatures. It's ours (npc/custom/house_rules.txt), on a map of its own, an old board game on the Allfather's desk, for
+one player as well as for a party, which is one piece.
+
+- **Two dice, and the one you don't take is the House's.** So every turn is a choice between how far you get, what's on
+  the square there, and what you hand over. Both squares are named on the dice, and nothing hurries the choice.
+- **The House cheats, in the open.** Four times in ten it goes one or two squares farther than its die said, and
+  everything needed to notice is on the board: the die lies next to it until it goes, and every square has its number.
+  Calling it out is worth three squares, and a wrong call costs as many, so guessing pays nothing.
+- **Eight kinds of squares** with eight formats: a fight, a card, a trade, a ladder, a trap, an inn, a duel and a lock.
+  The choices in them are always between time, squares and what the House will be like in the middle.
+- **Losing the race costs HP, nothing else.** Every square between the two counts for 1% of the House's HP, 25% at most.
+- **The House** throws a die every 20 seconds, and only the field with that number is safe. From 70% on, it often calls
+  out another one. Its two bets are the only luck in the fight, and can be stood out.
+- **HP.** The House takes the middle fourth class about two minutes in the calculator, and a duel's four squares about
+  the 15 seconds it lasts.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -271,6 +288,7 @@ portal's Relics page:
 | Plus One (Everyone in Their Places) | 180 Torn Invitation | 60 |
 | Crew of One (Five of You) | 180 Punched Time Card | 60 |
 | All Those Stairs (Thanatos Tower) | 180 Worn Stair | 60 |
+| Loaded Dice (House Rules) | 180 House Token | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

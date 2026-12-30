@@ -761,5 +761,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "House Rules",
+  "guide": "Torhild in Selvage",
+  "boss": 31947,
+  "bossLevel": 248,
+  "run": "Mem19",
+  "pays": [
+   60840,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60840,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61794,
+    "price": [
+     [
+      60840,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

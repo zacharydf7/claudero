@@ -68,6 +68,8 @@ item on the board.
 - Under the Standstill (#308): the World Root's fourth ground, where the second somebody stands in sticks and stops the
   monsters around them, and blue candles for its hundredth floor. And a fourth map for the Unmade's Memory Rift, Amicitia
   General Lab, for levels 227 to 230.
+- House Rules, the Vacancy's instance (#312): a board game as large as a street, where the players take one of two dice,
+  and the other one goes to a small god who cheats. With an accessory that throws two dice of its own.
 - The Proving Hall (#308): the Einherjar's practice hall, where one player is weighed and everything weighs what they weigh.
   Eight kinds of trials, each heavier than the last, three candles to lose, and eight more Favors from the gods for whoever
   shows them something. They turn up in the Labyrinth, too.

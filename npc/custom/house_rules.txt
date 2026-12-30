@@ -1,0 +1,1031 @@
+//===== House Rules ==========================================
+//= A Memory Instance (memory_instances.txt, #312) for the Vacancy: an old board game on the Allfather's desk, as large
+//= as a street (a6_house), with the players as one piece and the House, a small god who cheats, as the other. The board
+//= has 40 squares in a spiral around a gilded middle.
+//= - A turn: two dice fall, the players take one and walk that far, and the House gets the other. Then what's on their
+//=   square happens (.Kind), and the House goes. Now and then it goes farther than its die says ('Cheated), and whoever
+//=   says so in time sends it back three squares. Saying so when it didn't cheat costs the players three.
+//= - Whoever comes to rest on the other's square sends them back three as well.
+//= - Once either is on the last square, everybody meets in the middle. For each square the players are ahead, the House
+//=   has 1% less HP, and 1% more for each one they're behind (.MostLead).
+//= - The middle is six fields, painted as the faces of a die. The die shows which one is safe, whatever the House says.
+//= Everybody's place is 'Me, and the House's 'It. Its piece ('Shown) walks after 'It one square at a time.
+//= 'Part is what's going on: 0 not started, 1 the dice are out, 2 the players are on their way, 3 something is on their
+//= square ('What), 4 the House goes, 5 its last move can still be called, 6 waiting in the middle, 7 the fight, 8 over.
+//============================================================
+
+a6_house	mapflag	loadevent
+a6_house	mapflag	noteleport
+a6_house	mapflag	nomemo
+a6_house	mapflag	nosave	SavePoint
+a6_house	mapflag	nobranch
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	HouseLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("a6_house", .@run))
+		doevent instance_npcname("HouseRules", .@run) + "::OnMarks";
+	end;
+}
+
+a6_house,1,1,0	script	HouseRules	-1,{
+	end;
+
+OnInit:
+	// The squares: the middle of each, and what's on it
+	setarray .X[1], 46, 54, 62, 70, 78, 86, 94, 94, 94, 94, 94, 94, 94, 86, 78, 70, 62, 54, 46, 46, 46, 46, 46, 46,
+		54, 62, 70, 78, 86, 86, 86, 86, 86, 78, 70, 62, 54, 54, 54, 54;
+	setarray .Y[1], 46, 46, 46, 46, 46, 46, 46, 54, 62, 70, 78, 86, 94, 94, 94, 94, 94, 94, 94, 86, 78, 70, 62, 54,
+		54, 54, 54, 54, 54, 62, 70, 78, 86, 86, 86, 86, 86, 78, 70, 62;
+	.Last = 40;
+	.Fight = 1;
+	.Trade = 3;
+	.Trap = 5;
+	.Inn = 6;
+	.Lock = 8;
+	setarray .Kind[2], 2, 1, 3, 4, 5, 1, 6, 2, 7, 4, 1, 8, 2, 1, 5, 4, 3, 1, 6, 2, 7, 1, 5, 8, 2, 1,
+		3, 6, 1, 2, 7, 5, 1, 8, 2, 3, 1, 6, 2;
+	setarray .Kind$, "start", "fight", "card", "trade", "ladder", "trap", "inn", "duel", "lock";
+	setarray .Up[5], 9;
+	setarray .Up[11], 15;
+	setarray .Up[17], 21;
+	.Here = 3;			// this close to its middle is on a square
+	// The numbers below count ticks of .Tick milliseconds.
+	.Tick = 300;
+	.Call = 27;			// how long the House's move can be called out
+	.Cheats = 40;			// how often in a hundred the House goes one or two squares too far
+	.Back = 3;
+	.Doubts = 35;			// how often in a hundred it says something suspicious when it hasn't
+	.Pieces = 7;			// how many of its pieces are in a fight, for one player
+	.Piece = 31948;
+	.House = 31947;
+	.Die = 31948;			// the die that shows 1 is the next one
+	.DuelFor = 50;
+	.Blow = 40000000;		// damage that sends it back a square in a duel, four times at most
+	.LockFor = 40;
+	// The middle: its fields, from the southwest to the northeast
+	setarray .FieldX[1], 62, 70, 78, 62, 70, 78;
+	setarray .FieldY[1], 64, 64, 64, 76, 76, 76;
+	.MidX = 70;
+	.MidY = 70;
+	.Gold = 12;			// from the middle to the edge of the fields
+	.Arm = 28;			// how far from the middle a throw still gets people: the whole board, but not Fair Play
+	.MostLead = 25;
+	.Every = 67;			// from one throw to the next
+	.Lead = 17;			// from the die to what it does
+	.Hurt = 35;
+	.LiesFrom = 70;			// percent of its HP from which on it doesn't always say what the die shows
+	.Lies = 60;
+	setarray .BetAt, 70, 35;
+	.BetFor = 27;
+	.BetPays = 10;
+	setarray .Says$, "Nobody saw that.", "What are you looking at?", "I'd count that again. I wouldn't, but you might.",
+		"That's how far that is.", "I've played this before.", "My mother taught me to count.";
+	setarray .Caught$, "I was looking at the wrong die.", "Is that a two? I left my glasses at home.",
+		"There was a hair on the board.", "I was only seeing if you were awake.";
+	setarray .Wrong$, "Count it again. Slowly.", "I'm hurt. I'm really hurt.",
+		"Honest as the day. Three squares, please.";
+	setarray .Ow$, "Ow.", "I felt that.", "That's my good hat.", "All right! All right.";
+	setarray .Card$, "FORWARD TWO, AND LOOK BUSY.", "BACK TWO. YOU KNOW WHY.",
+		"A GUST OF WIND. THE HOUSE GOES BACK FOUR.", "EVERYBODY SITS WHERE THE OTHER ONE SAT.",
+		"YOUR NEXT DIE IS A SIX.", "THE HOUSE'S SHOELACE. IT MISSES A TURN.", "YOUR SHOELACE. YOU MISS A TURN.",
+		"SOMEBODY LEFT A KNIFE IN THE BOX.", "SURPRISE PARTY.", "SOMEBODY IS WATCHING THE HOUSE.",
+		"IT'S SOMEBODY'S BIRTHDAY. THE HOUSE SINGS.";
+	setarray .CardDoes$, "You go forward two squares.", "You go back two squares.", "The House goes back four squares.",
+		"You and the House swap places.", "The first die of your next turn is a six.",
+		"The House misses its next turn.", "You miss your next turn.",
+		"The House and its pieces take 15% more damage until the end.",
+		"You fight twice as many of the House's pieces as usual.",
+		"The next time the House cheats, it's called out for you.", "Everybody's HP and SP are full.";
+	setarray .GoodCard, 2, 7, 10;	// what the last square's can be
+	setarray .Offer$, "Go back three squares, and the House and its pieces take 25% more damage until the end.",
+		"Miss your next turn, and there's a House Token for each of you.",
+		"Give half of the HP you've each got left, and the House goes back four squares.",
+		"Fight twice as many of the House's pieces now, and the first die of your next turn is a six.",
+		"The House goes three squares forward now, and from then on, it's called out for you every time it cheats.";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a6_house");
+	'House$ = instance_npcname("The House#hr");
+	npcspeed 110, 'House$;		// about a square a second, slow enough to count along
+	for (.@i = 0; .@i < 2; .@i++) {
+		'Die$[.@i] = instance_npcname("Die#hrdie" + .@i);
+		disablenpc 'Die$[.@i];
+	}
+	'Its$ = instance_npcname("Its Die#hr");
+	setarray 'Things$, instance_npcname("An Offer#hr"), instance_npcname("Trapdoor#hr"),
+		instance_npcname("Barred Door#hr");
+	disablenpc 'Its$;
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc 'Things$[.@i];
+	'Me = 'It = 'Shown = 1;
+	'Taken = 100;
+	for (.@i = 0; .@i < getarraysize(.Card$); .@i++)
+		'Deck[.@i] = .@i;
+	for (.@i = 0; .@i < getarraysize(.Offer$); .@i++)
+		'Offers[.@i] = .@i;
+	initnpctimer;
+	end;
+
+OnTimer300:
+	initnpctimer;
+	if (!getmapusers('Map$))
+		end;	// It all waits for whoever died to come back.
+	freeloop(1);
+	'Clock++;
+	if ('Part < 6)
+		.@going = callsub(S_Follow);
+	switch ('Part) {
+	case 1: callsub S_Dice; break;
+	case 2: callsub S_Way; break;
+	case 3: callsub S_Square; break;
+	case 4: callsub S_ItsGo, .@going; break;
+	case 5:
+		if ('Clock < 'Until)
+			break;
+		if ('It == .Last)
+			callsub S_Middle;
+		else
+			callsub S_Turn;
+		break;
+	case 6: callsub S_Meet; break;
+	case 7: callsub S_Tick; break;
+	}
+	end;
+
+// OnMarks: the attached player has just come onto the map (HouseLoad).
+OnMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap: the square of each piece, and where the two dice lead.
+S_Marks:
+	viewpoint 'Part && 'Part < 6 ? 1 : 2, .X['Me], .Y['Me], 1, 0xFFE070;
+	viewpoint 'Part && 'Part < 6 ? 1 : 2, .X['It], .Y['It], 2, 0xFF4444;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@to = min(.Last, 'Me + 'Die[.@i]);
+		viewpoint 'Part == 1 ? 1 : 2, .X[.@to], .Y[.@to], 3 + .@i, 0x66CCFF;
+	}
+	viewpoint 'Part == 6 || 'Part == 7 ? 1 : 2, .MidX, .MidY, 5, 0xFF4444;
+	return;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+// S_By <x>, <y>, <cells>: whether a living player is that close to the point.
+S_By:
+	return callfunc("F_Living", 'Map$, getarg(0), getarg(1), getarg(2));
+
+// S_The <square>: "14, a card", and "11, an inn" for the one kind that needs it.
+S_The:
+	.@k = .Kind[getarg(0)];
+	return getarg(0) + (.@k ? ", a" + (.@k == .Inn ? "n " : " ") + .Kind$[.@k] : "");
+
+//----- The House's piece -----
+// S_Follow: it walks after 'It, one square at a time. Returns whether it's still on its way.
+S_Follow:
+	.@x = .X['Shown] + 2;
+	.@y = .Y['Shown] + 2;
+	getmapxy .@m$, .@hx, .@hy, BL_NPC, 'House$;
+	if (.@hx != .@x || .@hy != .@y) {
+		if (++'Slow < 6)
+			return true;
+		npcstop 'House$;
+		movenpc 'House$, .@x, .@y;
+	}
+	'Slow = 0;
+	if ('Shown == 'It)
+		return false;
+	'Shown += 'It > 'Shown ? 1 : -1;
+	npcwalkto .X['Shown] + 2, .Y['Shown] + 2, 'House$;
+	soundeffectall "se_door01.wav", 0, 'Map$;
+	return true;
+
+// S_Back <whose>, <squares>: 'Me or 'It goes back that far, but never off the board. Returns where to.
+S_Back:
+	if (getarg(0)) {
+		'It = max(1, 'It - getarg(1));
+		return 'It;
+	}
+	'Me = max(1, 'Me - getarg(1));
+	return 'Me;
+
+// S_House: it's the House's go, with the die the players left it, or one of its own if they missed theirs.
+S_House:
+	'Until = 0;
+	if ('ItSkips) {
+		'ItSkips--;
+		callsub S_Say, "The House misses its turn.", 0x99DD77;
+		callsub S_Turn;
+		return;
+	}
+	'Part = 4;
+	'GoAt = 'Clock + 4;
+	if (!'Left) {
+		'Left = rand(1, 6);
+		'GoAt += 5;
+	}
+	callsub S_Hold;		// again, because the square may have moved it
+	return;
+
+// S_Hold: the die the House has lies beside its piece, for everybody to see.
+S_Hold:
+	setnpcdisplay 'Its$, "The House's " + 'Left + "#hr", .Die + 'Left;
+	movenpc 'Its$, .X['It] - 1, .Y['It] + 2;
+	enablenpc 'Its$;
+	return;
+
+// S_ItsGo <on its way>: it picks up its die, says a number, and goes.
+S_ItsGo:
+	if ('GoAt) {
+		if (getarg(0))
+			'GoAt = max('GoAt, 'Clock + 4);		// it stops first, so that its squares can be counted
+		if ('Clock < 'GoAt)
+			return;
+		'GoAt = 0;
+		disablenpc 'Its$;
+		.@more = rand(100) < .Cheats ? rand(1, 2) : 0;
+		.@to = min(.Last, 'It + 'Left + .@more);
+		'Cheated = .@to > 'It + 'Left;
+		'From = 'It;
+		if ('Cheated && rand(2))
+			npctalk ('Left + .@more) + ".", 'House$;
+		else if (!'Cheated && rand(100) < .Doubts)
+			npctalk 'Left + ". " + .Says$[rand(getarraysize(.Says$))], 'House$;
+		else
+			npctalk 'Left + ".", 'House$;
+		'It = .@to;
+		return;
+	}
+	if (getarg(0))
+		return;
+	'Left = 0;
+	'Until = 'Clock + .Call;
+	if ('Cheated && 'Watched) {
+		'Watched--;
+		callsub S_Say, "\"That wasn't " + ('It - 'From) + "!\" says somebody. The House goes back to "
+			+ callsub(S_Back, 1, .Back) + ".", 0x99DD77;
+		npctalk .Caught$[rand(getarraysize(.Caught$))], 'House$;
+		'Until = 0;
+	} else if ('It == 'Me && 'It < .Last) {
+		.@to = callsub(S_Back, 0, .Back);
+		callsub S_Say, "The House lands on your square, and you go back to " + .@to + ".", 0xFFB366;
+	}
+	if ('It == .Last || 'Skips) {	// there's no die to take next, so whoever wants to call it out has the whole time
+		'Part = 5;
+		if ('Until)
+			callsub S_Say, "The House is on " + ('It == .Last ? "the last square" : "" + 'It)
+				+ ". Did it count right?";
+		callsub S_Remark;
+		return;
+	}
+	callsub S_Turn;
+	return;
+
+// OnCall: the attached player says that the House has cheated.
+OnCall:
+	if (('Part != 1 && 'Part != 5) || 'Clock >= 'Until) {
+		dispbottom "Too late. You get " + .Call * .Tick / 1000
+			+ " seconds to call it out, or until you take your next die.", 0xCCCCCC;
+		end;
+	}
+	'Until = 0;
+	.@who$ = strcharinfo(0);
+	detachrid;
+	if ('Cheated) {
+		callsub S_Say, .@who$ + " has caught the House cheating! It goes back to " + callsub(S_Back, 1, .Back) + ".",
+			0x99DD77;
+		npctalk .Caught$[rand(getarraysize(.Caught$))], 'House$;
+		if ('Part == 5)
+			callsub S_Turn;
+	} else {
+		callsub S_Say, .@who$ + " was wrong, and the House went as far as its die said. You go back to "
+			+ callsub(S_Back, 0, .Back) + ".", 0xFFB366;
+		npctalk .Wrong$[rand(getarraysize(.Wrong$))], 'House$;
+		if ('Part == 1)
+			callsub S_Throw;
+	}
+	callsub S_Remark;
+	end;
+
+//----- The players' turn -----
+// OnStart: somebody has told Fair Play to begin. The House goes first, which is one of its rules.
+OnStart:
+	if ('Part)
+		end;
+	detachrid;
+	callsub S_Say, "The House goes first. It's written on the board.";
+	callsub S_House;
+	callsub S_Remark;
+	end;
+
+S_Turn:
+	if ('Skips) {
+		'Skips--;
+		callsub S_Say, "You miss this turn, and the House goes again.", 0xFFB366;
+		callsub S_House;
+		return;
+	}
+	'Turns++;
+	'Die[0] = 'Six ? 6 : rand(1, 6);
+	'Die[1] = ('Die[0] + rand(5)) % 6 + 1;		// never the same as the first, so there's always something to pick
+	'Six = 0;
+	callsub S_Throw;
+	return;
+
+// S_Throw: the two dice fall beside the players' square.
+S_Throw:
+	'Part = 1;
+	'Lands = 'Clock + 3;
+	for (.@i = 0; .@i < 2; .@i++) {
+		disablenpc 'Die$[.@i];
+		setnpcdisplay 'Die$[.@i], "Die#hrdie" + .@i, .Die + rand(1, 6);
+		movenpc 'Die$[.@i], .X['Me] - 2 + 3 * .@i, .Y['Me] - 2;
+		enablenpc 'Die$[.@i];
+	}
+	return;
+
+// S_Dice: they roll for a moment, and then they say where each would lead.
+S_Dice:
+	if ('Clock > 'Lands)
+		return;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@to = min(.Last, 'Me + 'Die[.@i]);
+		if ('Clock < 'Lands)
+			setnpcdisplay 'Die$[.@i], "Die#hrdie" + .@i, .Die + rand(1, 6);
+		else
+			setnpcdisplay 'Die$[.@i], 'Die[.@i] + ": to " + callsub(S_The, .@to) + "#hrdie" + .@i, .Die + 'Die[.@i];
+	}
+	if ('Clock < 'Lands)
+		return;
+	callsub S_Say, "Turn " + 'Turns + ": you're on " + 'Me + ", and the House is on " + 'It + ". Take the " + 'Die[0]
+		+ " (to " + callsub(S_The, min(.Last, 'Me + 'Die[0])) + ") or the " + 'Die[1] + " (to "
+		+ callsub(S_The, min(.Last, 'Me + 'Die[1])) + "). The House gets the other one.";
+	callsub S_Remark;
+	return;
+
+// OnTake: the attached player takes die @hrdie.
+OnTake:
+	if ('Part != 1 || 'Clock < 'Lands)
+		end;
+	.@i = @hrdie;
+	detachrid;
+	'Until = 0;
+	'Part = 2;
+	'Left = 'Die[!.@i];
+	'Me = min(.Last, 'Me + 'Die[.@i]);
+	for (.@k = 0; .@k < 2; .@k++)
+		disablenpc 'Die$[.@k];
+	callsub S_Hold;
+	callsub S_Say, "Walk to " + callsub(S_The, 'Me) + ". The House has a " + 'Left + ".";
+	callsub S_Remark;
+	end;
+
+// S_Way: until one of them is on their square.
+S_Way:
+	if (!callsub(S_By, .X['Me], .Y['Me], .Here))
+		return;
+	if ('Me == 'It && 'Me < .Last)
+		callsub S_Say, "You land on the House's square, and it goes back to " + callsub(S_Back, 1, .Back) + ".",
+			0x99DD77;
+	'Part = 3;
+	'What = .Kind['Me];
+	switch ('What) {
+	case 1:
+		callsub S_Pieces, 1, .X['Me], .Y['Me], 4;
+		callsub S_Say, "A fight! Everything has to fall.";
+		break;
+	case 2:
+		callsub S_Card;
+		break;
+	case 3:
+		'Offer = callsub(S_Draw, "'Offers", getarraysize(.Offer$));
+		callsub S_Put, 0;
+		callsub S_Say, "A trade: the House has an offer. Read it, and say yes or no.";
+		break;
+	case 4:
+		'Me = .Up['Me];
+		callsub S_Say, "A ladder! Up you go, to " + 'Me + ".", 0x99DD77;
+		callsub S_Done;
+		break;
+	case 5:
+		callsub S_Put, 1;
+		callsub S_Say, "A trap! Click the trapdoor to get out of it, one way or the other.", 0xFFB366;
+		break;
+	case 6:
+		callsub S_Heal;
+		.@n = rand(1, 3);
+		'It = min(.Last, 'It + .@n);
+		callsub S_Say, "An inn. Everybody sleeps, and is healed. The House doesn't sleep, and is " + .@n + " square"
+			+ (.@n > 1 ? "s" : "") + " farther along when you wake up.";
+		callsub S_Done;
+		break;
+	case 7:
+		callsub S_Duel;
+		break;
+	case 8:
+		'Held = 0;
+		callsub S_Put, 2;
+		callsub S_Pieces, 1, .X['Me], .Y['Me], 4;
+		callsub S_Say, "Locked in! Stand in the middle of the square for " + .LockFor * .Tick / 1000
+			+ " seconds to pick the lock, or click the door to wait, and miss a turn.", 0xFFB366;
+		break;
+	}
+	callsub S_Remark;
+	return;
+
+// S_Square: whether it's over.
+S_Square:
+	switch ('What) {
+	case 1:
+		if (!callsub(S_Alive))
+			callsub S_Done;
+		break;
+	case 7:
+		callsub S_Hits;
+		break;
+	case 8:
+		if (!callsub(S_By, .X['Me], .Y['Me], 1))
+			break;
+		'Held++;
+		if ('Held % 10 == 0)
+			npctalk "Click. (" + 'Held * .Tick / 1000 + " of " + .LockFor * .Tick / 1000 + " seconds)", 'Things$[2];
+		if ('Held < .LockFor)
+			break;
+		callsub S_Say, "The lock gives, and the House's pieces go back in the box.", 0x99DD77;
+		callsub S_Clear;
+		callsub S_Done;
+		break;
+	}
+	return;
+
+// S_Done: what was on the square is over.
+S_Done:
+	for (.@i = 0; .@i < 3; .@i++)
+		disablenpc 'Things$[.@i];
+	'What = 0;
+	if ('Me == .Last || 'It == .Last)
+		callsub S_Middle;
+	else
+		callsub S_House;
+	callsub S_Remark;
+	return;
+
+// S_Put <thing>: one of 'Things$ is on the square.
+S_Put:
+	movenpc 'Things$[getarg(0)], .X['Me], .Y['Me] + 2;
+	enablenpc 'Things$[getarg(0)];
+	return;
+
+// S_Draw "<array>", <size>: takes one of the numbers in the array at random, which comes up again only once all have.
+S_Draw:
+	.@left$ = getarg(0) + "Left";
+	if (!getd(.@left$))
+		setd .@left$, getarg(1);
+	.@at = rand(getd(.@left$));
+	setd .@left$, getd(.@left$) - 1;
+	.@one$ = getarg(0) + "[" + .@at + "]";
+	.@last$ = getarg(0) + "[" + getd(.@left$) + "]";
+	.@got = getd(.@one$);
+	setd .@one$, getd(.@last$);
+	setd .@last$, .@got;
+	return .@got;
+
+S_Heal:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (Hp) {
+			percentheal 100, 100;
+			specialeffect2 EF_HEAL2;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Card: the last square is a card as well, but always a kind one: whoever's first deserves something for it.
+S_Card:
+	.@c = 'Me == .Last ? .GoodCard[rand(getarraysize(.GoodCard))] : callsub(S_Draw, "'Deck", getarraysize(.Card$));
+	callsub S_Say, "The card says: " + .Card$[.@c] + " (" + .CardDoes$[.@c] + ")";
+	switch (.@c) {
+	case 0: 'Me = min(.Last, 'Me + 2); break;
+	case 1: callsub S_Back, 0, 2; break;
+	case 2: callsub S_Back, 1, 4; break;
+	case 3:
+		.@was = 'Me;
+		'Me = 'It;
+		'It = .@was;
+		break;
+	case 4: 'Six = 1; break;
+	case 5: 'ItSkips++; break;
+	case 6: 'Skips++; break;
+	case 7: 'Taken += 15; break;
+	case 8:
+		'What = .Fight;
+		callsub S_Pieces, 2, .X['Me], .Y['Me], 4;
+		return;
+	case 9: 'Watched++; break;
+	case 10:
+		npctalk "For they're a jolly good... do I have to do all of it?", 'House$;
+		callsub S_Heal;
+		break;
+	}
+	callsub S_Done;
+	return;
+
+// OnOffer: the attached player has answered the House's offer: @hryes.
+OnOffer:
+	if ('Part != 3 || 'What != .Trade)
+		end;
+	.@yes = @hryes;
+	detachrid;
+	if (!.@yes) {
+		callsub S_Say, "No trade.";
+		callsub S_Done;
+		end;
+	}
+	callsub S_Say, "A deal. " + .Offer$['Offer];
+	switch ('Offer) {
+	case 0:
+		callsub S_Back, 0, 3;
+		'Taken += 25;
+		break;
+	case 1:
+		'Skips++;
+		.@n = getmapunits(BL_PC, 'Map$, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			callfunc "F_GiveOrDrop", 60840, 1;
+			detachrid;
+		}
+		break;
+	case 2:
+		callsub S_Back, 1, 4;
+		.@n = getmapunits(BL_PC, 'Map$, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			attachrid .@aids[.@i];
+			if (Hp > 1)
+				heal -Hp / 2, 0;
+			detachrid;
+		}
+		break;
+	case 3:
+		disablenpc 'Things$[0];
+		'Six = 1;
+		'What = .Fight;
+		callsub S_Pieces, 2, .X['Me], .Y['Me], 4;
+		end;
+	case 4:
+		'It = min(.Last, 'It + 3);
+		'Watched = 99;
+		break;
+	}
+	callsub S_Done;
+	end;
+
+// OnTrap: the attached player has chosen how to get out: @hrfight or two squares back.
+OnTrap:
+	if ('Part != 3 || 'What != .Trap)
+		end;
+	.@fight = @hrfight;
+	detachrid;
+	if (.@fight) {
+		disablenpc 'Things$[1];
+		'What = .Fight;
+		callsub S_Pieces, 2, .X['Me], .Y['Me], 4;
+		callsub S_Say, "You climb out the front, where twice as many of the House's pieces as usual are waiting.";
+		end;
+	}
+	callsub S_Say, "You crawl out the back, two squares away, on " + callsub(S_Back, 0, 2) + ".", 0xFFB366;
+	callsub S_Done;
+	end;
+
+// OnWait: the attached player would rather wait for the lock to be opened, and miss a turn.
+OnWait:
+	if ('Part != 3 || 'What != .Lock)
+		end;
+	detachrid;
+	'Skips++;
+	callsub S_Clear;
+	callsub S_Say, "You sit down and wait. Somebody comes by with a key, in a while.", 0xFFB366;
+	callsub S_Done;
+	end;
+
+//----- Its pieces -----
+// S_Pieces <times>, <x>, <y>, <cells>: some of its pieces, half as many again for each player after the first, at most
+// that far from the point.
+S_Pieces:
+	.@players = getmapusers('Map$);
+	.@n = .Pieces * getarg(0) * (1 + max(1, min(6, .@players))) / 2;
+	.@x = getarg(1);
+	.@y = getarg(2);
+	.@far = getarg(3);
+	areamonster 'Map$, .@x - .@far, .@y - .@far, .@x + .@far, .@y + .@far, "--ja--", .Piece, .@n;
+	copyarray 'Foe, $@mobid, .@n;
+	'Foes = .@n;
+	for (.@i = 0; .@i < .@n; .@i++)
+		setunitdata 'Foe[.@i], UMOB_DAMAGETAKEN, 'Taken;
+	return;
+
+// S_Alive: how many of them are.
+S_Alive:
+	for (.@i = 0; .@i < 'Foes; .@i++)
+		.@n += callfunc("F_Alive", 'Foe[.@i]);
+	return .@n;
+
+// S_Clear: whoever's left of them goes.
+S_Clear:
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		if (callfunc("F_Alive", 'Foe[.@i]))
+			removemonster 'Foe[.@i];
+	}
+	'Foes = 0;
+	return;
+
+//----- A duel -----
+S_Duel:
+	monster 'Map$, .X['Me], .Y['Me] + 1, "--ja--", .House, 1;
+	'Boss = $@mobid[0];
+	callfunc "F_BossHold", 'Boss;
+	setunitdata 'Boss, UMOB_EXPRATE, 0;
+	setunitdata 'Boss, UMOB_DROPRATE, 0;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 'Taken;
+	'Full = 2000000000;		// more than anybody does in this time
+	setunitdata 'Boss, UMOB_MAXHP, 'Full;
+	setunitdata 'Boss, UMOB_HP, 'Full;
+	'Ends = 'Clock + .DuelFor;
+	'Blows = 0;
+	disablenpc 'House$;
+	unittalk 'Boss, "Go on, then. I'll even stand still.";
+	callsub S_Say, "A duel! Hit the House as hard as you can for " + .DuelFor * .Tick / 1000
+		+ " seconds. The harder you hit it, the farther it goes back, up to four squares.";
+	return;
+
+// S_Hits: how far back it has been sent so far.
+S_Hits:
+	if (callfunc("F_Alive", 'Boss)) {
+		getunitdata 'Boss, .@mob;
+		.@blows = min(4, ('Full - .@mob[UMOB_HP]) / .Blow);
+		if (.@blows > 'Blows) {
+			'Blows = .@blows;
+			unittalk 'Boss, .Ow$['Blows - 1];
+		}
+		if ('Clock < 'Ends && 'Blows < 4)
+			return;
+		removemonster 'Boss;
+	}
+	enablenpc 'House$;
+	callsub S_Say, 'Blows ? "The House goes back " + 'Blows + ('Blows > 1 ? " squares, to " : " square, to ")
+		+ callsub(S_Back, 1, 'Blows) + "." : "The House straightens its hat. It hasn't gone back a single square.",
+		'Blows ? 0x99DD77 : 0xFFB366;
+	callsub S_Done;
+	return;
+
+//----- The middle -----
+// S_Middle: one of the two is on the last square, so everybody meets in the middle.
+S_Middle:
+	'Part = 6;
+	'Until = 0;
+	disablenpc 'House$;
+	disablenpc 'Its$;
+	'Ahead = max(-.MostLead, min(.MostLead, 'Me - 'It));
+	monster 'Map$, .MidX, .MidY, "--ja--", .House, 1;
+	'Boss = $@mobid[0];
+	callfunc "F_BossHold", 'Boss;
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 1;
+	// Each player after the first counts for half as much HP again, as in F_MemBossHp, but that many don't fit in a
+	// monster's HP, so it takes less damage.
+	.@players = getmapusers('Map$);
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 'Taken * 2 / (1 + max(1, min(6, .@players)));
+	'Full = getmonsterinfo(.House, MOB_MAXHP) / 100 * (100 - 'Ahead);
+	setunitdata 'Boss, UMOB_MAXHP, 'Full;
+	setunitdata 'Boss, UMOB_HP, 'Full;
+	callsub S_Say, ('Ahead > 0 ? "You're home first, " + ('Me - 'It) + " ahead, so the House has " + 'Ahead
+		+ "% less HP."
+		: 'Ahead < 0 ? "The House is home first, " + ('It - 'Me) + " ahead, so it has " + -'Ahead + "% more HP."
+		: "You're home at the same time.") + " It's waiting in the middle!";
+	callsub S_Remark;
+	return;
+
+// S_Meet: it doesn't start before somebody is there.
+S_Meet:
+	if (!callsub(S_By, .MidX, .MidY, .Gold - 1))
+		return;
+	'Part = 7;
+	'Beat = 'Bets = 'Bet = 0;
+	callsub S_Loose;
+	callsub S_Say, "The House : One more game. The field that the die shows is safe, and I'll tell you which one "
+		+ "that is.", 0xFFB366;
+	return;
+
+// S_Loose: the House can move and be hurt again.
+S_Loose:
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 0;
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.House, MOB_MODE);
+	return;
+
+S_Tick:
+	if (!callfunc("F_Alive", 'Boss)) {
+		callsub S_Won;
+		return;
+	}
+	getunitdata 'Boss, .@mob;
+	'Share = .@mob[UMOB_HP] / ('Full / 100);
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .MidX, .MidY) > .Gold + 2)
+		unitwarp 'Boss, 'Map$, .MidX, .MidY;
+	if ('Bet) {
+		callsub S_Bet;
+		return;
+	}
+	if ('Bets < getarraysize(.BetAt)) {
+		if ('Share <= .BetAt['Bets]) {
+			'Bets++;
+			'Bet = 1;
+			'Beat = 0;
+			disablenpc 'Its$;
+			callfunc "F_BossHold", 'Boss;
+			setunitdata 'Boss, UMOB_DMGIMMUNE, 1;
+			unittalk 'Boss, "Double or nothing!";
+			callsub S_Say, "Odd or even? Stand on a field with an odd or an even number, and if you're right, the "
+				+ "House loses " + .BetPays + "% of its HP. If you're wrong, its pieces come. To stay out of it, step "
+				+ "off the gold.";
+			return;
+		}
+	}
+	'Beat++;
+	if ('Beat == .Every - .Lead) {
+		'Safe = ('Safe + rand(5)) % 6 + 1;		// never the same one twice
+		callsub S_Show, 'Safe;
+		.@says = 'Safe;
+		if ('Share <= .LiesFrom && rand(100) < .Lies)
+			.@says = ('Safe + rand(5)) % 6 + 1;
+		'Lied = .@says != 'Safe;
+		unittalk 'Boss, .@says + "! Everybody to the " + .@says + "!";
+		return;
+	}
+	if ('Beat < .Every)
+		return;
+	'Beat = 0;
+	disablenpc 'Its$;
+	.@n = getareaunits(BL_PC, 'Map$, .MidX - .Arm, .MidY - .Arm, .MidX + .Arm, .MidY + .Arm, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (callsub(S_Field, .@x, .@y) != 'Safe)
+			callfunc "F_Struck", .@aids[.@i], .Hurt, "The die said " + 'Safe
+				+ ('Lied ? ", whatever the House said." : ".");
+	}
+	for (.@i = 1; .@i < 7; .@i++) {
+		if (.@i != 'Safe) {
+			movenpc instance_npcname("#hrfield" + .@i), .FieldX[.@i], .FieldY[.@i];
+			specialeffect EF_METEORSTORM, AREA, instance_npcname("#hrfield" + .@i);
+		}
+	}
+	return;
+
+// S_Show <number>: the die falls in the middle.
+S_Show:
+	setnpcdisplay 'Its$, "The Die, a " + getarg(0) + "#hr", .Die + getarg(0);
+	movenpc 'Its$, .MidX, .MidY + 3;
+	enablenpc 'Its$;
+	npctalk "[ " + getarg(0) + " ]", 'Its$;
+	soundeffectall "se_door01.wav", 0, 'Map$;
+	return;
+
+// S_Field <x>, <y>: the field the cell is on, 0 for none.
+S_Field:
+	for (.@f = 1; .@f < 7; .@f++) {
+		if (getarg(0) >= .FieldX[.@f] - 4 && getarg(0) < .FieldX[.@f] + 4 && getarg(1) >= .FieldY[.@f] - 6
+			&& getarg(1) < .FieldY[.@f] + 6)
+			return .@f;
+	}
+	return 0;
+
+// S_Bet: they stand on odd or even, the die falls, and most of those who bet have to be right.
+S_Bet:
+	'Bet++;
+	if ('Bet == .BetFor) {
+		.@n = getmapunits(BL_PC, 'Map$, .@aids);
+		'Odd = 'Even = 0;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			.@f = callsub(S_Field, .@x, .@y);
+			if (!.@f || isdead(.@aids[.@i]))
+				continue;
+			if (.@f % 2)
+				'Odd++;
+			else
+				'Even++;
+		}
+		if (!'Odd && !'Even) {
+			callsub S_Say, "No bet. The House puts its die away.";
+			'Bet = 0;
+			callsub S_Loose;
+			return;
+		}
+		'Safe = rand(1, 6);
+		callsub S_Show, 'Safe;
+		return;
+	}
+	if ('Bet < .BetFor + 5)
+		return;
+	'Bet = 0;
+	disablenpc 'Its$;
+	callsub S_Loose;
+	if ('Safe % 2 ? 'Odd >= 'Even : 'Even >= 'Odd) {
+		callsub S_Say, "It's a " + 'Safe + ", and you win! The House loses " + .BetPays + "% of its HP.", 0x99DD77;
+		getunitdata 'Boss, .@mob;
+		setunitdata 'Boss, UMOB_HP, max('Full / 100, .@mob[UMOB_HP] - 'Full / 100 * .BetPays);
+		unittalk 'Boss, "That die is loaded. I should know.";
+	} else {
+		callsub S_Say, "It's a " + 'Safe + ", and the House wins. Here come its pieces.", 0xFFB366;
+		callsub S_Clear;
+		callsub S_Pieces, 1, .MidX, .MidY, .Gold - 2;
+	}
+	return;
+
+S_Won:
+	'Part = 8;
+	'Beat = 0;
+	disablenpc 'Its$;
+	callsub S_Clear;
+	movenpc 'House$, .MidX, .MidY - 2;
+	enablenpc 'House$;
+	callsub S_Say, "Fair Play : House 41, everybody else 1. I'm writing it down.", 0x99DD77;
+	callsub S_Remark;
+	return;
+}
+
+//----- What's on the board -----
+a6_house,48,48,4	script	The House#hr	1244,{
+	if ('Part == 8) {
+		mes "[The House]";
+		mes "Best of three?";
+		mes "^777777It looks at the tally, and it looks at you. It takes off its hat and there's a die in it, and " +
+			"another one under that one.^000000";
+		close;
+	}
+	if ('Part != 1 && 'Part != 5) {
+		mes "[The House]";
+		mes 'Part ? "I'm thinking. It's my turn, or yours. It's one of those." : "Do sit down. I'll only be a " +
+			"minute. I'm warming up the dice.";
+		close;
+	}
+	mes "[The House]";
+	mes "Something wrong?";
+	mes "^777777(If it went farther than its die said, say so, and it goes back three squares. If it didn't, you " +
+		"go back three.)^000000";
+	if (select("You cheated!:Never mind") == 1) {
+		close2;
+		doevent instance_npcname("HouseRules") + "::OnCall";
+		end;
+	}
+	close;
+}
+
+a6_house,46,44,4	script	Die#hrdie0	31949,{
+	@hrdie = atoi(replacestr(strnpcinfo(2), "hrdie", ""));
+	doevent instance_npcname("HouseRules") + "::OnTake";
+	end;
+}
+a6_house,49,44,4	duplicate(Die#hrdie0)	Die#hrdie1	31949
+
+a6_house,47,48,4	script	Its Die#hr	31949,{
+	end;
+}
+
+a6_house,46,48,4	script	An Offer#hr	4_BOARD3,{
+	if ('Part != 3)
+		end;
+	mes "[An Offer]";
+	mes "^0000FF" + getvariableofnpc(.Offer$['Offer], instance_npcname("HouseRules")) + "^000000";
+	mes "^777777Under it there's a line in very small letters. It says that there's nothing in very small " +
+		"letters.^000000";
+	next;
+	@hryes = select("It's a deal:No deal") == 1;
+	close2;
+	doevent instance_npcname("HouseRules") + "::OnOffer";
+	end;
+}
+
+a6_house,46,48,4	script	Trapdoor#hr	CLEAR_NPC,{
+	if ('Part != 3)
+		end;
+	mes "[Trapdoor]";
+	mes "It's dark in here, and it smells of old cards. There's a way out at the back, two squares away, and one at " +
+		"the front, where somebody's waiting. A lot of somebodies.";
+	next;
+	@hrfight = select("Crawl out the back (two squares back):Climb out the front (fight twice as many)") == 2;
+	close2;
+	doevent instance_npcname("HouseRules") + "::OnTrap";
+	end;
+}
+
+a6_house,46,48,4	script	Barred Door#hr	CLEAR_NPC,{
+	if ('Part != 3)
+		end;
+	mes "[Barred Door]";
+	mes "The lock is old and in a bad mood. Somebody standing in the middle of the square could pick it. Or you " +
+		"could wait for a key.";
+	if (select("Keep at it:Wait, and miss a turn") == 1)
+		close;
+	close2;
+	doevent instance_npcname("HouseRules") + "::OnWait";
+	end;
+}
+
+a6_house,62,64,0	script	#hrfield1	HIDDEN_NPC,{
+	end;
+}
+a6_house,70,64,0	duplicate(#hrfield1)	#hrfield2	HIDDEN_NPC
+a6_house,78,64,0	duplicate(#hrfield1)	#hrfield3	HIDDEN_NPC
+a6_house,62,76,0	duplicate(#hrfield1)	#hrfield4	HIDDEN_NPC
+a6_house,70,76,0	duplicate(#hrfield1)	#hrfield5	HIDDEN_NPC
+a6_house,78,76,0	duplicate(#hrfield1)	#hrfield6	HIDDEN_NPC
+
+//----- Fair Play -----
+a6_house,45,40,4	script	Fair Play#hr	4_M_FAIRYSCHOLAR,{
+	.@main$ = instance_npcname("HouseRules");
+	mes "[Fair Play]";
+	if ('Part == 8) {
+		mes "Forty-one to one. ^777777He writes it down, and then he looks at it for a while.^000000 I've been " +
+			"carrying this pencil for eleven hundred years, and that's the first time I've used the other end of the " +
+			"page.";
+		next;
+		if (select("Back to Selvage:Stay a bit") == 2)
+			close;
+		callsub S_Leave;
+	}
+	if ('Part) {
+		mes "You're doing very well. I'm not allowed to say that. I'm the umpire.";
+		next;
+	} else if (!callfunc("F_MemSeen", "House Rules") && !@hrtold) {
+		@hrtold = true;
+		mes "Small god of fair play. It's a small job. ^777777He has a whistle around his neck, and it has never " +
+			"been used.^000000 You've come to play the House?";
+		next;
+		mes "[Fair Play]";
+		mes "Then you're a piece, all of you together. Two dice fall, and you take one. ^0000FFThe House gets the " +
+			"one you don't take.^000000 You walk to your square, and whatever's painted on it happens to you.";
+		next;
+		mes "[Fair Play]";
+		mes "Then the House goes, and I'll say this very quietly: count its squares. If it goes farther than its die " +
+			"said, ^0000FFclick it and say so^000000 within 8 seconds and before you take your next die, and it goes " +
+			"back three. If you're wrong, you do.";
+		next;
+		mes "[Fair Play]";
+		mes "Whoever lands on the other one sends them back three, too. And once you or the House is on square 40, " +
+			"you all meet in the middle, and every square you're behind makes the House stronger. That's all of the " +
+			"rules. The rest is handwriting.";
+		next;
+	}
+	while (true) {
+		mes "[Fair Play]";
+		mes 'Part ? "Turn " + 'Turns + ". You're on square " + 'Me + ", and the House is on " + 'It + "."
+			: "Forty squares, two dice, one hat. The House has never lost.";
+		next;
+		switch (select(('Part ? "" : "Start the game") + ":What's on the squares?:Back to Selvage:Never mind")) {
+		case 1:
+			close2;
+			doevent .@main$ + "::OnStart";
+			end;
+		case 2:
+			mes "[Fair Play]";
+			mes "^CC0000Fight^000000: some of the House's pieces. ^CC9900Card^000000: you draw one, and it does what " +
+				"it says. ^339933Trade^000000: the House offers you something, and you can say no. " +
+				"^3366CCLadder^000000: up you go.";
+			mes "^663366Trap^000000: two squares back, or a fight with twice as many. ^996633Inn^000000: you're " +
+				"healed, and the House moves ahead one to three squares while you sleep.";
+			mes "^777799Duel^000000: hit the House for 15 seconds. The harder you hit it, the farther it goes back, " +
+				"up to four squares. ^556B55Lock^000000: stand in the middle of the square for 12 seconds while the " +
+				"House's pieces come, or miss a turn.";
+			next;
+			break;
+		case 3:
+			callsub S_Leave;
+		case 4:
+			close;
+		}
+	}
+	end;
+
+S_Leave:
+	MemBack = 0;
+	warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+	end;
+}

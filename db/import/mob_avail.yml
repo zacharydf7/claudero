@@ -1862,3 +1862,7 @@ Body:
     Sprite: AIRA
   - Mob: A6_QUORUM
     Sprite: AIRA
+  - Mob: A6_THE_HOUSE
+    Sprite: JAKK_XMAS
+  - Mob: A6_PIECE
+    Sprite: EXP_TEST

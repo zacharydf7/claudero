@@ -40,6 +40,7 @@ level:
   **What Were They Doing?**.
 - **Five of You:** 3 Punched Time Card. Torhild opens it too, from level 225, once you've finished **Clear the Quay**.
 - **Thanatos Tower:** 3 Worn Stair. Torhild again, from level 229, once you've finished **The Clock**.
+- **House Rules:** 3 House Token. Torhild has this one from level 240, once you've finished **Three Signatures**.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the Endless Tower, and a cache of the kind you
@@ -176,6 +177,16 @@ In the tower it's still the last day of Thanatos' war. **There's nothing to work
 
 The [walkthrough](/wiki/tower) has what each memory does, and a plan that works alone.
 
+### The race in House Rules
+
+Two dice fall beside your square. Take one, and the House gets the other. Walk to your square, and deal with what's
+painted on it. Then the House goes, and four times in ten it goes one or two squares too far. Click it and say so within
+8 seconds and before you take your next die, and it goes back three squares. If it didn't cheat, you go back three.
+
+Whoever is on square 40 first ends the race. Every square you're ahead takes 1% off the House's HP, and every square
+behind adds 1%, up to 25%. In the middle, a die shows which of the six fields is safe. The House calls out a number too,
+and later in the fight it lies. [The walkthrough](/wiki/house) lists every square, card and offer.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -225,6 +236,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   each skill you aim at a monster goes off four more times, on the monsters around it.
 - **All Those Stairs**, from Thanatos Tower: 180 Worn Stair. Shoes for clearing whole floors: each new kind of monster you
   kill makes you do 5% more damage, up to five kinds, until you go 20 seconds without a kill.
+- **Loaded Dice**, from House Rules: 180 House Token. An accessory that throws two dice every 10 seconds of a fight: the
+  higher one makes you hit harder, the lower one cuts the damage you take, and a pair counts twice.
 
 The hospital's relics also buy official gear:
 
