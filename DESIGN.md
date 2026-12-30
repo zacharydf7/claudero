@@ -507,7 +507,8 @@ to the next, so a new player always knows where to go and never has to look up a
 - In towns and camps, Quick Stash (@stash, or a camp Kafra) puts the bag's loot away in one go: each item to a
   locker whose rules take its kind (one that already holds the same item, if it has room, or else the first with room,
   #247; the first locker comes last), and everything else to Kafra storage. It leaves equipped gear, favorites and the
-  items on the character's Restock list, up to their amounts (#226). The Forager's Harness's courier, which runs in the
+  items on the character's Restock list, up to their amounts (#226), and as @stash items (or that Kafra's second option)
+  all other gear too, but not Waystones. The Forager's Harness's courier, which runs in the
   field, also leaves chest keys, and supplies and Restock items no locker takes. Restock (@restock, or a camp Kafra)
   tops each Restock item back up to its amount from the lockers that take its kind, then Kafra storage, and with the
   character's opt-in setting buys what's still short from the server's own shops ($@RestockShop$ in stash.txt) and, for

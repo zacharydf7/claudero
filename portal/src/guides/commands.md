@@ -58,6 +58,8 @@ Every command the server adds for players, in one place. Type them in the chat b
   equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
   one that already holds the same item, if it has room, or else the first with room. The locker you started with is
   always filled last. Anything else goes to your Kafra storage. Mark an item as a favorite to keep it in your bag.
+- `@stash items`: the same, but all your gear stays in your bag, for you to sell. A camp Kafra can do either
+  one for you.
 - `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
   from your Kafra storage. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it
   or, for ammo you've unlocked, from the Armory. Set up the list and turn buying on at a camp Kafra or on your

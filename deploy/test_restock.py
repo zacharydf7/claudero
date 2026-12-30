@@ -30,6 +30,16 @@ class RestockShopTests(unittest.TestCase):
 
         self.assertEqual(sorted(listed), sorted(self.shops))
 
+    def test_menu_should_have_a_case_for_each_option_when_given_the_kafras_menu(self):
+        menu = re.search(r'(?ms)^function\tscript\tF_StashMenu\t.*?^}',
+                         (ROOT / 'npc/custom/stash.txt').read_text(encoding='utf-8'))[0]
+        # One option's text depends on whether buying is on.
+        options = re.sub(r'\(RestockBuy \? "[^"]*" : ("[^"]*")\)', r'\1', re.search(r'select\((.*?)\);', menu, re.S)[1])
+        most = len(''.join(re.findall(r'"([^"]*)"', options)).split(':'))
+
+        self.assertEqual([int(n) for n in re.findall(r'(?m)^\tcase (\d+):', menu)], [*range(1, most)])
+        self.assertIn(f'if (.@pick == {most})\n\t\treturn 0;', menu)    # Never mind
+
     def test_web_request_should_reach_the_script_when_given_the_portals_kind(self):
         allowed = re.search(r'setarray \.@kinds\$, ([^;]+);',
                             (ROOT / 'npc/custom/webrequests.txt').read_text(encoding='utf-8'))[1]

@@ -21,9 +21,14 @@ OnInit:
 		"Mycologist#tonic", "Woods Hermit#shop";
 	end;
 
-// @stash: Quick Stash (F_QuickStash).
+// @stash {items}: Quick Stash (F_QuickStash), of everything or of all but gear.
 OnStash:
-	dispbottom callfunc("F_QuickStash");
+	.@items = .@atcmd_parameters$[0] == "items";
+	if (.@atcmd_numparameters && !.@items) {
+		dispbottom "Type @stash to put everything away, or @stash items to keep your gear in your bag.";
+		end;
+	}
+	dispbottom callfunc("F_QuickStash", 0, .@items);
 	end;
 
 // @restock: Restock (F_Restock).
@@ -53,8 +58,10 @@ function	script	F_StashLoad	{
 // F_QuickStash(1) works outside towns, for the Forager's Harness (uniques.txt). Its wearer is still hunting, so chest
 // keys ($@StarKey in stars.txt), supplies (healing, usable, delayed-use and cash shop items, and ammo) and Restock
 // items stay in the bag as well, apart from supplies and Restock items a locker takes.
+// F_QuickStash(0, 1) leaves all gear in the bag too, for players who sell it. Waystones aren't gear to them.
 function	script	F_QuickStash	{
 	.@anywhere = getarg(0, 0);
+	.@keepGear = getarg(1, 0);
 	if (!.@anywhere && !getmapflag(strcharinfo(3), MF_TOWN))
 		return "Quick Stash only works in towns and camps.";
 	query_sql "SELECT `nameid`, `amount` FROM `restock` WHERE `char_id` = " + getcharid(0), .@keep, .@keepAmount;
@@ -77,6 +84,8 @@ function	script	F_QuickStash	{
 		.@kind = callfunc("F_LockerKind", .@id);
 		if (@inventorylist_equip[.@i] || @inventorylist_favorite[.@i] || (.@anywhere && inarray(.@keys, .@id) >= 0))
 			continue;
+		if (.@keepGear && .@kind >= $@LockerGear && inarray($@WayItem, .@id) < 0)
+			continue;
 		.@k = inarray(.@keep, .@id);
 		.@held = .@anywhere && (.@kind <= 1 || .@k >= 0);
 		if (.@held && !(.@lockerKinds & (1 << .@kind | 1 << $@LockerHolds)))
@@ -95,8 +104,8 @@ function	script	F_QuickStash	{
 		.@n++;
 	}
 	if (!.@n)
-		return "There's nothing to put away. Equipped gear, favorites and the amounts on your Restock list stay in your " +
-			"bag.";
+		return "There's nothing to put away. " + (.@keepGear ? "Gear" : "Equipped gear") + ", favorites and the amounts on " +
+			"your Restock list stay in your bag.";
 	// Which of the lockers that take each item already hold it, as last saved, a bit for each storage id.
 	for (.@t = 0; .@t <= .@bought; .@t++) {
 		deletearray .@has;
@@ -307,29 +316,32 @@ function	script	F_Restock	{
 // with next, or 0 when the player picked Never mind.
 function	script	F_StashMenu	{
 	mes getarg(0);
-	mes "Quick Stash puts away everything but equipped gear, favorites and the amounts on your Restock list. Each item " +
-		"goes to a locker you've set to take it: one that already holds the same item, if it has room, or else " +
-		"the first with room. The locker you started with is always filled last. Anything else goes to storage. " +
-		"Restock then refills the items on your list from your lockers and storage. If you turn buying on, it also " +
-		"buys whatever is still missing, from any NPC shop that sells it or, for ammo you've unlocked, from the Armory.";
-	.@pick = select("Quick Stash:Restock:Both:Set my Restock list to what I carry:Show my Restock list:" +
+	mes "Quick Stash puts away everything but equipped gear, favorites and the amounts on your Restock list. It can " +
+		"also leave all your gear in your bag, for you to sell. Each item goes to a locker you've set to take it: one " +
+		"that already holds the same item, if it has room, or else the first with room. The locker you started with " +
+		"is always filled last. Anything else goes to storage. Restock then refills the items on your list from your " +
+		"lockers and storage. If you turn buying on, it also buys whatever is still missing, from any NPC shop that " +
+		"sells it or, for ammo you've unlocked, from the Armory.";
+	.@pick = select("Quick Stash:Quick Stash, but keep my gear:Restock:Quick Stash and Restock:" +
+		"Set my Restock list to what I carry:Show my Restock list:" +
 		(RestockBuy ? "Turn off buying from the shops" : "Turn on buying from the shops") + ":Never mind");
-	if (.@pick == 7)
+	if (.@pick == 8)
 		return 0;
 	next;
 	mes getarg(0);
 	switch (.@pick) {
 	case 1:
-		mes callfunc("F_QuickStash");
-		break;
 	case 2:
-		mes callfunc("F_Restock");
+		mes callfunc("F_QuickStash", 0, .@pick == 2);
 		break;
 	case 3:
-		mes callfunc("F_QuickStash");
 		mes callfunc("F_Restock");
 		break;
 	case 4:
+		mes callfunc("F_QuickStash");
+		mes callfunc("F_Restock");
+		break;
+	case 5:
 		getinventorylist;
 		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 			.@id = @inventorylist_id[.@i];
@@ -363,7 +375,7 @@ function	script	F_StashMenu	{
 		mes getarg(0);
 		mes "Saved. You can change the amounts on your character's page on the website.";
 		break;
-	case 5:
+	case 6:
 		query_sql "SELECT `nameid`, `amount` FROM `restock` WHERE `char_id` = " + getcharid(0) + " ORDER BY `nameid`",
 			.@ids, .@amounts;
 		if (!getarraysize(.@ids)) {
@@ -375,7 +387,7 @@ function	script	F_StashMenu	{
 			mes "- " + getitemname(.@ids[.@i]) + " x" + .@amounts[.@i];
 		mes "You can change it on your character's page on the website.";
 		break;
-	case 6:
+	case 7:
 		RestockBuy = !RestockBuy;
 		mes callfunc("F_RestockBuyText");
 		break;
