@@ -1687,7 +1687,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		// the Last Second it puts them back to where they were (goback.hpp).
 		if (map_session_data* sd = BL_CAST(BL_PC, target); sd != nullptr && hp > 0) {
 			refill = pc_readaccountreg(sd, add_str("#FunMode")) != 0;
-			if (!refill && goback_saves(*sd))
+			if (!refill && (goback_saves(*sd) || page_saves(*sd)))
 				return 0;
 		}
 	}
@@ -1851,8 +1851,10 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 			clif_specialeffect(src, EF_BLOODDRAIN, AREA);
 		}
 	}
-	if (killer != nullptr)
+	if (killer != nullptr) {
 		keystone_kill(*killer, *target, skill_id, overkill);
+		page_kill(*killer, *target, skill_id);
+	}
 	/** [Skotlex]
 	* NOTE: These dead functions should return:
 	* 0: Death cancelled, auto-revived.
@@ -5413,13 +5415,18 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 	}
 	status_cpy(&sd->battle_status, base_status);
 
+	if (std::exchange(sd->page.key, sd->bonus.page) != sd->bonus.page)
+		page_changed(*sd);
+
 // ----- CLIENT-SIDE REFRESH -----
 	if(!sd->prev) {
 		// Will update on LoadEndAck
 		calculating = 0;
 		return 0;
 	}
-	if(memcmp(b_skill,sd->status.skill,sizeof(sd->status.skill))) {
+	// Custom: The Long End gives skills their longer range, which the client reads here.
+	const bool long_end = page_long_end(*sd);
+	if(std::exchange(sd->page.long_end, long_end) != long_end || memcmp(b_skill,sd->status.skill,sizeof(sd->status.skill))) {
 #if PACKETVER_MAIN_NUM >= 20190807 || PACKETVER_RE_NUM >= 20190807 || PACKETVER_ZERO_NUM >= 20190918
 		// Client doesn't delete unavailable skills even if we refresh the skill tree, individually delete them.
 		for (i = 0; i < MAX_SKILL; i++) {
@@ -6220,6 +6227,11 @@ void status_calc_state( block_list& bl, status_change& sc, std::shared_ptr<s_sta
 					}
 					break;
 #endif
+
+				case SC_INTENSIVE_AIM:
+					if (!page_has(&bl, PAGE_WALKING_SIGHTS))
+						restriction = true;
+					break;
 
 				case SC_CAMOUFLAGE:
 					if( sce.val1 < 3 ){
@@ -11356,6 +11368,8 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 		endlist = status_db.getEndOnStart(SC__BLOODYLUST);
 	else
 		endlist = scdb->endonstart;
+	if (page_has(bl, PAGE_BOTH_SIDES) && (type == SC_GUARD_STANCE || type == SC_ATTACK_STANCE))
+		endlist.clear();
 
 	// End the SCs from the list
 	if (!endlist.empty()) {
@@ -13650,6 +13664,10 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 		case SC_INTENSIVE_AIM:
 			tick = 500;
 			break;
+		case SC_ROLLINGCUTTER:
+			if (page_has(bl, PAGE_COUNTING_CUTS))
+				tick = 1000; // loses a spin a second
+			break;
 		case SC_HIDDEN_CARD:
 			val2 = 3 * val1;
 			val3 = 10 * val1;
@@ -15872,10 +15890,16 @@ TIMER_FUNC(status_change_timer){
 		if (sce->val4 >= 0)
 			skill_castend_damage_id( bl, bl, NPC_KILLING_AURA, sce->val1, tick, 0 );
 		break;
+	case SC_ROLLINGCUTTER:
+		if (page_has(bl, PAGE_COUNTING_CUTS) && --sce->val1 > 0) {
+			sc_timer_next(1000 + tick);
+			return 0;
+		}
+		break;
 	case SC_INTENSIVE_AIM:
 		if (!sc || !sc->getSCE(SC_INTENSIVE_AIM_COUNT))
 			sce->val4 = 0;
-		if (sce->val4 < 10) {
+		if (sce->val4 < (page_has(bl, PAGE_WALKING_SIGHTS) ? PAGE_WALKING_SIGHTS_MOST : 10)) {
 			sce->val4++;
 			sc_start(bl, bl, SC_INTENSIVE_AIM_COUNT, 100, sce->val4, INFINITE_TICK);
 		}

@@ -751,18 +751,15 @@ MYTHICS.md defines them, rebuilt for Renewal in PROGRESSION.md's phase 7: rare, 
 unique build, with pinnacle sources and affinities. The brief's "mythic versions of uniques" would blur that line and are
 dropped.
 
-### Runes (later)
+### Runes and Your Page
 
-Skill runes are the strongest tool for build variety and also the most expensive, since each rune that changes how
-a skill behaves needs engine code, as the mythic signatures do. The plan:
+Built with the Vacancy (#312, npc/custom/your_page.txt). A fourth class has a page of its own, which holds:
 
-- **No slot.** Runes are engraved on the character at a Runesmith and applied in OnPCStatCalcEvent, so they need no
-  equipment slot. Two can be active.
-- **Made from the signature library.** The first runes are the mythic signatures (bSkillEcho, bSkillReap,
-  bUnboundSpirit and the rest) at reduced strength. Each new mythic signature then adds a rune.
-- **Earned in the Proving Hall,** where the Favors test them first.
-- **Start small.** The first runes go to the skills that have mythics or build-defining uniques. Covering every skill
-  is a goal, not a requirement.
+- **One of two keystones made for its class.** Ascendancy's keystones change any class's play, and these change how one
+  class's own skills work. Both of a class's are worth about the same, so the choice is about play.
+- **Two runes,** with no equipment slot and applied in OnPCStatCalcEvent. They're the Labyrinth's Favors at about half
+  their strength, each for one kind of blow or skill. Four are open from the start, and the other eight are earned in the
+  Proving Hall with the feats of the gods whose Favors they are.
 
 ### Ascendancies become class keystones
 

@@ -2419,6 +2419,12 @@ in depth; a few starting points:
   cell takes it instead. Its guardian, Nobody in Particular, forgets the fields of the sheet it's fought on
   (F_WayBlank), and earns the eleventh Honor, Oblivion's Waiver. A guardian whose HP would pass 2.1 billion with a party
   keeps 2.1 billion and takes less damage instead (F_DeepBossUp).
+- Your Page (npc/custom/your_page.txt, src/map/page.cpp, #312): from level 240, Your Name Here (90622) gives a
+  fourth-class character a page with one of two keystones made for its class (PageKey, bPage) and two runes (PageRunes'
+  bits, bPageRune). The rules are engine code with its own state for each character (s_page_state), called from where
+  skills are cast, blows are worked out, monsters die and characters step. page.hpp has most of the
+  numbers, and deploy/test_your_page.py compares those with the texts. The script does only Both Cats and Goat for Breakfast. Changing
+  the page is free, with @page, at Burin's in Selvage or on the portal (deploy/your_page/build.py writes its data).
 - The Atlas tree (npc/custom/atlas.txt, #236): 30 nodes in six branches that change what an account's Waystone runs
   hold, taken at the Star Atlas or on the portal's Atlas tree page with up to 20 points from Map Stars, Waystone tiers
   and guardians. #AtlasTree holds a bit per node, and the scripts ask for one by name (F_AtlasHas). A run copies its

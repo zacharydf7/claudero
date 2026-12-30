@@ -5,6 +5,7 @@
 
 #include <config/core.hpp>
 
+#include "map/page.hpp"
 #include "map/status.hpp"
 
 SkillVenomSwamp::SkillVenomSwamp() : SkillImpl(EM_VENOM_SWAMP) {
@@ -16,12 +17,11 @@ void SkillVenomSwamp::applyAdditionalEffects(block_list *src, block_list *target
 
 void SkillVenomSwamp::calculateSkillRatio(const Damage *wd, const block_list *src, const block_list *target, uint16 skill_lv, int32 &skillratio, int32 mflag) const {
 	const status_data* sstatus = status_get_status_data(*src);
-	const status_change *sc = status_get_sc(src);
 
 	skillratio += -100 + 700 + 1100 * skill_lv;
 	skillratio += 5 * sstatus->spl;
 
-	if( sc && sc->getSCE( SC_SUMMON_ELEMENTAL_SERPENS ) ){
+	if (page_spirit(src, SC_SUMMON_ELEMENTAL_SERPENS)) {
 		skillratio += 200 * skill_lv;
 		skillratio += 2 * sstatus->spl;
 	}

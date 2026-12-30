@@ -40,6 +40,7 @@
 #include "elemental.hpp"
 #include "featured.hpp"
 #include "keystone.hpp"
+#include "page.hpp"
 #include "followed.hpp"
 #include "hats.hpp"
 #include "goback.hpp"
@@ -5497,6 +5498,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_mercenary();
 	do_init_elemental();
 	do_init_keystone();
+	do_init_page();
 	do_init_stopped();
 	do_init_echo();
 	do_init_age();

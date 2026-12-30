@@ -4,6 +4,7 @@
 #include "mirage.hpp"
 
 #include "map/clif.hpp"
+#include "map/page.hpp"
 #include "map/status.hpp"
 
 SkillMirage::SkillMirage() : SkillImpl(SS_SHINKIROU) {
@@ -11,6 +12,8 @@ SkillMirage::SkillMirage() : SkillImpl(SS_SHINKIROU) {
 
 void SkillMirage::castendPos2(block_list* src, int32 x, int32 y, uint16 skill_lv, t_tick tick, int32& flag) const {
 	flag |= 1;
+	if (page_has(src, PAGE_LONG_SHADOW))
+		page_end_mirage(*src);
 	clif_skill_nodamage(src, *src, getSkillId(), skill_lv);
 	sc_start(src, src, skill_get_sc(getSkillId()), 100, skill_lv, skill_get_time(getSkillId(), skill_lv));
 	skill_unitsetting(src, getSkillId(), skill_lv, x, y, 0);

@@ -624,8 +624,10 @@ static TIMER_FUNC(unit_walktoxy_timer)
 	x += dx;
 	y += dy;
 	map_moveblock(bl, x, y, tick);
-	if (sd != nullptr)
+	if (sd != nullptr) {
 		keystone_step(*sd);
+		page_step(*sd);
+	}
 
 	if (bl->x != x || bl->y != y || ud->walktimer != INVALID_TIMER)
 		return 0; // map_moveblock has altered the object beyond what we expected (moved/warped it)

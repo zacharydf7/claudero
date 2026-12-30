@@ -11505,7 +11505,8 @@ void clif_parse_WalkToXY(int32 fd, map_session_data *sd)
 	// not when you move each cell.  This is official behaviour.
 	if (sd->sc.getSCE(SC_CLOAKING))
 		skill_check_cloaking(sd, sd->sc.getSCE(SC_CLOAKING));
-	status_change_end(sd, SC_ROLLINGCUTTER); // If you move, you lose your counters. [malufett]
+	if (!page_has(sd, PAGE_COUNTING_CUTS))
+		status_change_end(sd, SC_ROLLINGCUTTER); // If you move, you lose your counters. [malufett]
 	if (sd->bonus.crescendo == 0) // bCrescendo keeps its build-up on the move
 		status_change_end(sd, SC_CRESCIVEBOLT);
 	status_change_end(sd, SC_KI_SUL_RAMPAGE);

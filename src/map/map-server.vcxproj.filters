@@ -221,6 +221,9 @@
     <ClInclude Include="keystone.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="page.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="log.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -392,6 +395,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="keystone.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="page.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="log.cpp">

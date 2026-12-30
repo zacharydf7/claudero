@@ -61,7 +61,7 @@ export interface WebRequest {
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "RelicBuy" | "RelicDust"
     | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair" | "Crate"
-    | "AtlasTake" | "AtlasDrop" | "Garden" | "RiftGo";
+    | "AtlasTake" | "AtlasDrop" | "Garden" | "RiftGo" | "PageKey" | "PageRune";
   arg: string;
   createdAt: Date;
   state: "pending" | "done" | "refused";

@@ -507,13 +507,14 @@ export const PARAGON_HEAD = html`<div class="page-head paragon">
  * `waiting` the characters whose cards the page keeps fetching, and `error` explains a request the site refused.
  */
 export function paragonPage(characters: OwnParagonCharacter[], data: ParagonData, requests: WebRequest[],
-  marks: number, nowSeconds: number, waiting: Set<number>, error: string | null = null) {
+  marks: number, nowSeconds: number, waiting: Set<number>, yourPage: boolean, error: string | null = null) {
   return html`<style>${raw(STYLE)}</style>
   <div class="paragon paragon-layout">
     <nav class="side-nav" aria-label="Ascendancy">
       <a class="here" href="#top">Ascendancy Board</a>
       ${characters.map((c) => html`<a href="#c${c.charId}">${classIcon(c.classId)}${c.name}</a>`)}
       <a href="#how">How It Works</a>
+      ${yourPage ? html`<a href="/your-page">Your Page</a>` : ""}
       <div class="side-art" aria-hidden="true"><img src="/static/paragon/side.jpg" alt=""></div>
     </nav>
     <div class="paragon-main" id="top">

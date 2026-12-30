@@ -7,6 +7,7 @@
 
 #include "map/clif.hpp"
 #include "map/map.hpp"
+#include "map/page.hpp"
 #include "map/status.hpp"
 
 SkillDarkeningCannon::SkillDarkeningCannon() : SkillImpl(SS_ANTENPOU) {
@@ -23,7 +24,7 @@ void SkillDarkeningCannon::calculateSkillRatio(const Damage *wd, const block_lis
 	skillratio += 5 * sstatus->spl;
 	RE_LVL_DMOD(100);
 	if (mflag & SKILL_ALTDMG_FLAG)
-		skillratio = skillratio * 3 / 10;
+		skillratio = skillratio * page_mirage(src) / 100;
 }
 
 void SkillDarkeningCannon::castendDamageId(block_list *src, block_list *target, uint16 skill_lv, t_tick tick, int32& flag) const {

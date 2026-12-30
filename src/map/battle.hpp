@@ -132,6 +132,7 @@ int32 battle_fix_damage(block_list* src, block_list* target, int64 damage, int16
 int32 battle_calc_chorusbonus(const map_session_data* sd);
 
 // Summary normal attack treatment (basic attack)
+void battle_servant_weapon(map_session_data &sd, block_list &target, t_tick tick, int32 flag);
 enum damage_lv battle_weapon_attack( block_list *bl,block_list *target,t_tick tick,int32 flag);
 
 // Accessors

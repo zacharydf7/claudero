@@ -76,6 +76,9 @@ item on the board.
 - Thor Military Base, the Vacancy's second instance (#312): an army that nobody told about the end of its war. The
   players are the relief and put an end to two of four things that keep it going, and General Muster has the other two.
   They give the orders in his fight, through his own microphone. With shoes that give orders, too.
+- Your Page (#312): a page in Folio for each fourth-class character, with one of two keystones made for its class's skills
+  and two of twelve runes, the Labyrinth's Favors at about half their strength. A quest fills it in, and it can be changed
+  for free after that, in-game or on the site.
 - The Proving Hall (#308): the Einherjar's practice hall, where one player is weighed and everything weighs what they weigh.
   Eight kinds of trials, each heavier than the last, three candles to lose, and eight more Favors from the gods for whoever
   shows them something. They turn up in the Labyrinth, too.

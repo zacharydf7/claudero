@@ -515,6 +515,8 @@ const NAV: { href: string; label: string; signedIn: boolean; icon: string; headi
     icon: "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 3.6-7 8-7s8 3 8 7" },
   { href: "/ascendancy", label: "Ascendancy", signedIn: true, squeeze: true,
     icon: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" },
+  { href: "/your-page", label: "Your Page", signedIn: true, parent: "/ascendancy",
+    icon: "M6 3h9l4 4v14H6V3Zm3 7h7M9 14h7M9 18h4" },
   { href: "/journal", label: "Journal", signedIn: true,
     about: "Your account's bestiary and Map Stars, and the hunting streaks your characters keep.",
     icon: "M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Zm0 15a3 3 0 0 1 3-3h11M9 7h6M9 10h4" },

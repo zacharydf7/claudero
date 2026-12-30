@@ -361,6 +361,10 @@ int32 skill_get_range2(const block_list* bl, uint16 skill_id, uint16 skill_lv, b
 		}
 	}
 
+	if (bl->type == BL_PC && page_long_end(*reinterpret_cast<const map_session_data*>(bl))
+		&& skill_get_type(skill_id) == BF_WEAPON && page_attacks(skill_id) && range > 0)
+		range += PAGE_LONG_END_CELLS;
+
 	if( !range && bl->type != BL_PC )
 		return 9; // Enable non players to use self skills on others. [Skotlex]
 	return range;
@@ -1341,6 +1345,9 @@ int32 skill_additional_effect( block_list* src, block_list *bl, uint16 skill_id,
 		skill->impl->applyAdditionalEffects(src, bl, skill_lv, tick, attack_type, dmg_lv);
 	}
 
+	if (skill_id != 0 && sd != nullptr && !sd->state.autocast && page_sends_servant(*sd, tick))
+		battle_servant_weapon(*sd, *bl, tick, 0);
+
 	switch(skill_id) {
 		case 0:
 			{ // Normal attacks (no skill used)
@@ -2313,7 +2320,7 @@ int16 skill_blown(block_list* src, block_list* target, char count, int8 dir, enu
 	if (tsc) {
 		if (tsc->getSCE(SC_SU_STOOP)) // Any knockback will cancel it.
 			status_change_end(target, SC_SU_STOOP);
-		if (tsc->getSCE(SC_ROLLINGCUTTER))
+		if (tsc->getSCE(SC_ROLLINGCUTTER) && !page_has(target, PAGE_COUNTING_CUTS))
 			status_change_end(target, SC_ROLLINGCUTTER);
 		if (tsc->getSCE(SC_CRESCIVEBOLT))
 			status_change_end(target, SC_CRESCIVEBOLT);
@@ -4045,6 +4052,21 @@ TIMER_FUNC(skill_timerskill){
 					break;
 
 				case SKE_TWINKLING_GALAXY:{
+						if (page_has(src, PAGE_FOLLOW_ME)) {
+							for (const std::shared_ptr<s_skill_unit_group> &group : std::vector(ud->skillunits)) {
+								if (group->skill_id == skl->skill_id)
+									skill_unit_move_unit_group(group, src->m, src->x - skl->x, src->y - skl->y);
+							}
+							for (auto *next : ud->skilltimerskill) {
+								if (next != nullptr && next->skill_id == skl->skill_id) {
+									next->x = src->x;
+									next->y = src->y;
+								}
+							}
+							skl->x = src->x;
+							skl->y = src->y;
+						}
+
 						int32 area = skill_get_unit_range( skl->skill_id, skl->skill_lv );
 						int32 splash = skill_get_splash( skl->skill_id, skl->skill_lv );
 						int16 tmpx = skl->x - area + rnd() % ( area * 2 + 1 );
@@ -4084,6 +4106,7 @@ int32 skill_addtimerskill (block_list *src, t_tick tick, int32 target, int32 x,i
 		return 0;
 	ud = unit_bl2ud(src);
 	nullpo_retr(1, ud);
+	page_autocast(*src, skill_id);
 
 	ARR_FIND( 0, MAX_SKILLTIMERSKILL, i, ud->skilltimerskill[i] == 0 );
 	if( i == MAX_SKILLTIMERSKILL ) return 1;
@@ -5180,6 +5203,7 @@ TIMER_FUNC(skill_castend_id){
 		if (sd != nullptr) {
 			pc_spend_reaping(*sd, ud->skill_id);
 			keystone_cast(*sd, ud->skill_id, ud->skill_lv);
+			page_cast(*sd, ud->skill_id, ud->skill_lv);
 		}
 		if( sd )
 		{
@@ -5423,6 +5447,7 @@ TIMER_FUNC(skill_castend_pos){
 		if (sd != nullptr) {
 			pc_spend_reaping(*sd, ud->skill_id);
 			keystone_cast(*sd, ud->skill_id, ud->skill_lv);
+			page_cast(*sd, ud->skill_id, ud->skill_lv);
 		}
 //		if( sd )
 //		{
@@ -5849,8 +5874,13 @@ std::shared_ptr<s_skill_unit_group> skill_unitsetting(block_list *src, uint16 sk
 
 	std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id);
 
+	page_autocast(*src, skill_id);
 	mapdata = map_getmapdata(src->m);
 	limit = skill_get_time3(mapdata, skill_id,skill_lv);
+	if (page_has(src, PAGE_SET_TABLE) && (skill_id == SS_KUNAIWAIKYOKU || skill_id == SS_FUUMASHOUAKU))
+		limit = PAGE_SET_TABLE_MS;
+	else if (page_has(src, PAGE_LONG_SHADOW) && skill_id == SS_SHINKIROU)
+		limit = PAGE_LONG_SHADOW_MS;
 	range = skill_get_unit_range(skill_id,skill_lv);
 	interval = skill->unit_interval;
 	target = skill_get_unit_target(skill_id);
@@ -8177,6 +8207,8 @@ int32 skill_check_pc_partner(map_session_data *sd, uint16 skill_id, uint16 *skil
 	if ( skill_id != PR_BENEDICTIO && skill_id != AB_ADORAMUS && skill_id != WM_GREAT_ECHO && 
 		!(skill_id >= TR_GEF_NOCTURN && skill_id <= TR_PRON_MARCH)) //Apply the average lv to encore skills.
 		*skill_lv = (i+(*skill_lv))/(c+1); //I know c should be one, but this shows how it could be used for the average of n partners.
+	if (page_has(sd, PAGE_ONE_MAN_BAND) && (is_chorus || skill_get_inf2(skill_id, INF2_ISENSEMBLE) || (skill_id >= TR_GEF_NOCTURN && skill_id <= TR_PRON_MARCH)))
+		return c + 1;
 	return c;
 }
 
@@ -8440,7 +8472,7 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 	}
 	if( pc_ismadogear(&sd) ) {
 		// Skills that are unusable when Mado is equipped. [Jobbie]
-		if(!inf2[INF2_ALLOWONMADO]){
+		if(!inf2[INF2_ALLOWONMADO] && !page_mado(sd, skill_id)){
 			clif_skill_fail( sd, skill_id, USESKILL_FAIL_MADOGEAR_RIDE );
 			return false;
 		}
@@ -9112,25 +9144,25 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 			}
 			break;
 		case SKE_NOON_BLAST:
-			if( sc == nullptr || ( sc->getSCE( SC_RISING_SUN ) == nullptr && sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ){
+			if( !page_sky( &sd ) && ( sc == nullptr || ( sc->getSCE( SC_RISING_SUN ) == nullptr && sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ) ){
 				clif_skill_fail(sd,skill_id,USESKILL_FAIL_CONDITION);
 				return false;
 			}
 			break;
 		case SKE_SUNSET_BLAST:
-			if( sc == nullptr || ( sc->getSCE( SC_SUNSET_SUN ) == nullptr && sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ){
+			if( !page_sky( &sd ) && ( sc == nullptr || ( sc->getSCE( SC_SUNSET_SUN ) == nullptr && sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ) ){
 				clif_skill_fail(sd,skill_id,USESKILL_FAIL_CONDITION);
 				return false;
 			}
 			break;
 		case SKE_MIDNIGHT_KICK:
-			if( sc == nullptr || ( sc->getSCE( SC_RISING_MOON ) == nullptr && sc->getSCE( SC_MIDNIGHT_MOON ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ){
+			if( !page_sky( &sd ) && ( sc == nullptr || ( sc->getSCE( SC_RISING_MOON ) == nullptr && sc->getSCE( SC_MIDNIGHT_MOON ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ) ){
 				clif_skill_fail(sd,skill_id,USESKILL_FAIL_CONDITION);
 				return false;
 			}
 			break;
 		case SKE_DAWN_BREAK:
-			if( sc == nullptr || ( sc->getSCE( SC_DAWN_MOON ) == nullptr && sc->getSCE( SC_MIDNIGHT_MOON ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ){
+			if( !page_sky( &sd ) && ( sc == nullptr || ( sc->getSCE( SC_DAWN_MOON ) == nullptr && sc->getSCE( SC_MIDNIGHT_MOON ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ) ) ){
 				clif_skill_fail(sd,skill_id,USESKILL_FAIL_CONDITION);
 				return false;
 			}
@@ -9216,7 +9248,7 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 			}
 			break;
 		case ST_MADO:
-			if( !pc_ismadogear(&sd) ) {
+			if( !pc_ismadogear(&sd) && !page_mado(sd, skill_id) ) {
 				clif_skill_fail( sd, skill_id, USESKILL_FAIL_MADOGEAR );
 				return false;
 			}
@@ -9919,7 +9951,7 @@ struct s_skill_condition skill_get_requirement(map_session_data* sd, uint16 skil
 	if (skill_id == sd->status.skill[sd->reproduceskill_idx].id)
 		req.sp += req.sp * 30 / 100;
 
-	req.sp = cap_value(req.sp * sp_skill_rate_bonus / 100, 0, SHRT_MAX);
+	req.sp = page_talisman(sd, skill_id) ? 0 : cap_value(req.sp * sp_skill_rate_bonus / 100, 0, SHRT_MAX);
 
 	if( sc ) {
 		if( sc->getSCE(SC__LAZINESS) )
@@ -10387,6 +10419,8 @@ int32 skill_vfcastfix(block_list *bl, double time, uint16 skill_id, uint16 skill
 		return 0; // bUnboundSpirit: Finger Offensive has no cast time.
 	if (sd != nullptr && keystone_instant(*sd))
 		return 0;
+	if (page_talisman(sd, skill_id))
+		return 0;
 
 	int32 fixed = skill_get_fixed_cast(skill_id, skill_lv), fixcast_r = 0, varcast_r = 0, reduce_cast_rate = 0;
 	uint8 flag = skill_get_castnodex(skill_id);
@@ -10492,6 +10526,11 @@ int32 skill_vfcastfix(block_list *bl, double time, uint16 skill_id, uint16 skill
 		fixed = fixed * 2 / 3;
 	if (sc && sc->getSCE(SC_SECRAMENT) && skill_id == HW_MAGICPOWER && (flag&2)) // Sacrament lowers Mystical Amplification cast time
 		fixcast_r = max(fixcast_r, sc->getSCE(SC_SECRAMENT)->val2);
+
+	if (const int32 page_time = page_cast_time(bl, skill_id); page_time != 100) {
+		time = time * page_time / 100;
+		fixed = fixed * page_time / 100;
+	}
 
 	if (varcast_r < 0)
 		time = time * (1 - (float)min(varcast_r, 100) / 100);
@@ -10620,7 +10659,8 @@ int32 skill_delayfix(block_list *bl, uint16 skill_id, uint16 skill_lv)
 		time = time * battle_config.delay_rate / 100;
 
 	if (bl->type == BL_PC)
-		time = time * keystone_delayrate(*reinterpret_cast<map_session_data*>(bl), skill_id) / 100;
+		time = time * keystone_delayrate(*reinterpret_cast<map_session_data*>(bl), skill_id) / 100
+			* (100 - RUNE_QUICKENING_DELAY * page_stacks(*reinterpret_cast<map_session_data*>(bl), RUNE_QUICKENING)) / 100;
 
 	//ShowInfo("Delay delayfix = %f\n",time);
 

@@ -6,6 +6,7 @@
 #include <config/core.hpp>
 
 #include "map/clif.hpp"
+#include "map/page.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
 
@@ -21,7 +22,7 @@ void SkillThirdPunish::calculateSkillRatio(const Damage* wd, const block_list* s
 }
 
 void SkillThirdPunish::applyAdditionalEffects(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32 attack_type, enum damage_lv dmg_lv) const {
-	status_change_end(target, SC_SECOND_BRAND);
+	page_brand(*src, *target, skill_lv);
 }
 
 void SkillThirdPunish::splashSearch(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32 flag) const {

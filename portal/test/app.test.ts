@@ -25,6 +25,7 @@ import { FRONT_MONSTERS } from "../src/journalViews.ts";
 import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
+import { loadYourPage } from "../src/yourPage.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
@@ -262,6 +263,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     looks: loadLooks(),
     relics: RELICS,
     atlas: loadAtlas(),
+    yourPage: loadYourPage(),
     uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
@@ -4660,6 +4662,61 @@ test("lootFilters_ShouldRefuseAnother_WhenTheAccountHasTen", async () => {
   assert.match(await (await get("/lootfilters", cookie)).text(), /You have 10 filters, the most an account can have/);
   assert.equal((await post("/lootfilters", { name: "Eleventh", from: "0" }, cookie)).status, 400);
   assert.equal(store.filters.length, 10);
+});
+
+test("yourPage_ShouldQueueAKeystoneAndRunes_WhenTheCharacterHasItsPage", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, classId: 4280, online: false }];
+  const path = `/your-page/${CHARACTER.charId}`;
+  // Before Your Name Here, nothing shows that there is a page.
+  assert.equal((await get("/your-page", cookie)).headers.get("location"), "/ascendancy");
+  assert.doesNotMatch(await (await get("/ascendancy", cookie)).text(), /href="\/your-page"/);
+  assert.equal((await post(`${path}/key`, { key: "2" }, cookie)).status, 404);
+  store.accountNumberVars.set(2000000, new Map([["#Features", [512]], ["#HallFav", [1 << 2]]]));
+  assert.match(await (await get("/ascendancy", cookie)).text(), /href="\/your-page"/);
+  assert.match(await (await get("/your-page", cookie)).text(), /This page isn't open yet/);
+  store.quests.set(CHARACTER.charId, [{ questId: 90622, state: 2, counts: [] }]);
+  store.numbers.set(CHARACTER.charId, new Map([["PageKey", 1], ["PageRunes", 1]]));
+  const shown = await (await get("/your-page", cookie)).text();
+  assert.match(shown, /class="held"><strong>Servants&#39; Day Out<\/strong>/);
+  assert.match(shown, /Runes \(1 of 2\)/);
+  assert.match(shown, /aria-label="Write The Anvil"/);
+  assert.match(shown, /Opens with Odin's feat in the Proving Hall/);
+  // A Dragon Knight's keystones are 1 and 2, The Anvil's god has given it, and Word Gets Around's hasn't.
+  assert.equal((await post(`${path}/key`, { key: "2" }, cookie)).headers.get("location"), `/your-page#c${CHARACTER.charId}`);
+  assert.equal((await post(`${path}/key`, { key: "3" }, cookie)).status, 400);
+  assert.equal((await post(`${path}/rune`, { rune: "4", take: "1" }, cookie)).status, 400);
+  assert.equal((await post(`${path}/rune`, { rune: "5", take: "1" }, cookie)).status, 302);
+  // With the two runes there's room for, a third has to wait until one is rubbed out.
+  assert.equal((await post(`${path}/rune`, { rune: "1", take: "1" }, cookie)).status, 400);
+  assert.equal((await post(`${path}/rune`, { rune: "0", take: "0" }, cookie)).status, 302);
+  assert.equal((await post(`${path}/rune`, { rune: "1", take: "1" }, cookie)).status, 302);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [["PageKey", "2"], ["PageRune", "5,1"],
+    ["PageRune", "0,0"], ["PageRune", "1,1"]].map((r) => [CHARACTER.charId, ...r]));
+  assert.match(await (await get("/your-page", cookie)).text(), /class="held"><strong>The Long End<\/strong>/);
+  assert.equal((await post(`${path}/cancel`, { request: String(store.requests[3].id) }, cookie)).status, 302);
+  assert.equal(store.requests.length, 3);
+  // There are twelve runes, and the game is already applying an online character's changes.
+  assert.equal((await post(`${path}/rune`, { rune: "12", take: "1" }, cookie)).status, 400);
+  store.characters[0].online = true;
+  assert.equal((await post(`${path}/cancel`, { request: String(store.requests[2].id) }, cookie)).status, 400);
+  assert.equal(store.requests.length, 3);
+});
+
+test("yourPage_ShouldRefuseAChange_WhenTheCharacterHasNoPageOrIsSomebodyElses", async () => {
+  const { post, signIn, store } = setup();
+  const cookie = await signIn();
+  // A third class, and another account's fourth class.
+  store.characters = [{ ...CHARACTER, accountId: 2000000, classId: 4054 },
+    { ...CHARACTER, charId: 777, accountId: 2000001, classId: 4280 }];
+  store.accountNumberVars.set(2000000, new Map([["#Features", [512]]]));
+  for (const { charId } of store.characters) {
+    store.quests.set(charId, [{ questId: 90622, state: 2, counts: [] }]);
+    assert.equal((await post(`/your-page/${charId}/key`, { key: "1" }, cookie)).status, 404);
+    assert.equal((await post(`/your-page/${charId}/rune`, { rune: "0", take: "1" }, cookie)).status, 404);
+  }
+  assert.equal(store.requests.length, 0);
 });
 
 test("atlas_ShouldQueueSeveralNodesOfABranch_WhenThePointsAllowThem", async () => {

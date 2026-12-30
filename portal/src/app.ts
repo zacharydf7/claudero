@@ -60,7 +60,7 @@ import {
   gardenState, gatheringHats, giantChance, trackRequest, visitRequest, visitsKnown,
 } from "./garden.ts";
 import { ALMANAC_PAGES, almanacTab, type AlmanacPage, type VisitView } from "./gardenViews.ts";
-import type { JournalData } from "./journal.ts";
+import { bitCount, type JournalData } from "./journal.ts";
 import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereKeys, JOURNAL_SHOWS, JOURNAL_TABS,
   journalFrame, journalPage, PIN_LIMIT, type AlbumView, type FeatureTab, type JournalTab,
@@ -71,6 +71,10 @@ import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
 import { ATLAS_KINDS, type AtlasData, atlasKeys, atlasOffer, atlasProgress, treeAfter } from "./atlas.ts";
 import { atlasPage } from "./atlasViews.ts";
+import {
+  firstKeystone, pageAfter, runeOpen, YOUR_PAGE_KINDS, YOUR_PAGE_QUEST, type YourPageData, yourPageOpen,
+} from "./yourPage.ts";
+import { yourPagePage } from "./yourPageViews.ts";
 import { bootsUpgrades, CANDY_CANE, isBoots, isRelicTrade, MAX_RELIC_TRADE, type RelicInstance } from "./relics.ts";
 import { relicsPage } from "./relicsViews.ts";
 import { HALL_KEYS, type HallData, hallBests, hallOpen, hallRecord } from "./hall.ts";
@@ -140,6 +144,8 @@ export interface AppOptions {
   relics: RelicInstance[];
   /** The Atlas tree, from atlas.json. */
   atlas: AtlasData;
+  /** The keystones and runes of the fourth classes' own pages, from yourPage.json. */
+  yourPage: YourPageData;
   /** Every unique's tier, skills and price, from uniques.json. */
   uniques: UniqueData;
   /** How long runs take, from calc/runs.json. */
@@ -199,8 +205,8 @@ const RIFT_GO_SECONDS = 60;
 export function createApp(options: AppOptions): Hono<Env> {
   const {
     store, probe, listDownloads, readUpdates, hunt, database, itemUses, adventures, paragon, journal, garden, root, hall,
-    rifts, acts, events, obtainable, crafting, bonuses, skills, looks, relics, atlas, uniques, runs, guides, wiki, builds,
-    serverName, secret,
+    rifts, acts, events, obtainable, crafting, bonuses, skills, looks, relics, atlas, yourPage, uniques, runs, guides, wiki,
+    builds, serverName, secret,
   } = options;
   const now = options.now ?? (() => Math.floor(Date.now() / 1000));
   const originals = new Map(crafting.originals);
@@ -592,19 +598,20 @@ export function createApp(options: AppOptions): Hono<Env> {
   // The account's characters at Paragon, its latest Paragon requests and Marks, and the online characters with a
   // request waiting or one just done: their boards change once the game applies and saves it.
   const loadParagon = async (accountId: number) => {
-    const [characters, all, marks] = await Promise.all([store.accountParagon(accountId),
-      store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId)]);
+    const [characters, all, marks, numbers] = await Promise.all([store.accountParagon(accountId),
+      store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId),
+      store.accountNumbers(accountId, ["#Features"])]);
     const requests = all.filter((r) => PARAGON_KINDS.includes(r.kind));
     const waiting = new Set(characters.filter((ch) => ch.online
       && requests.some((r) => r.charId === ch.charId && settling(r))).map((ch) => ch.charId));
-    return { characters, requests, marks, waiting };
+    return { characters, requests, marks, waiting, page: yourPageOpen(numbers) };
   };
 
   // The Paragon page, after a refused request with its `error`. Its script fetches a waiting character's card again
   // until the change shows; without scripts, the page reloads instead.
   const showParagon = async (c: Context<Env>, error: string | null = null) => {
-    const { characters, requests, marks, waiting } = await loadParagon(me(c).accountId);
-    return page(c, "Ascendancy", paragonPage(characters, paragon, requests, marks, now(), waiting, error),
+    const { characters, requests, marks, waiting, page: hasPage } = await loadParagon(me(c).accountId);
+    return page(c, "Ascendancy", paragonPage(characters, paragon, requests, marks, now(), waiting, hasPage, error),
       error ? 400 : 200, waiting.size ? PENDING_REFRESH_SECONDS : 0, PARAGON_HEAD);
   };
 
@@ -1515,6 +1522,84 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showAtlas(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
     }
     return c.redirect("/atlas");
+  });
+
+  // Your Page: the account's fourth-class characters and what their pages say, or null before its first page.
+  const loadYourPages = async (accountId: number) => {
+    const [numbers, all, characters] = await Promise.all([store.accountNumbers(accountId, ["#Features", "#HallFav"]),
+      store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
+    if (!yourPageOpen(numbers)) return null;
+    const pages = await Promise.all(characters.filter((ch) => firstKeystone(yourPage, ch.classId)).map(async (character) => {
+      const [quests, own] = await Promise.all([store.characterQuests(accountId, character.charId),
+        store.characterNumbers(accountId, character.charId, ["PageKey", "PageRunes"])]);
+      const requests = all.filter((r) => YOUR_PAGE_KINDS.includes(r.kind) && r.charId === character.charId);
+      const written = quests.some((q) => q.questId === YOUR_PAGE_QUEST && q.state === 2);
+      return { character, page: written ? { key: own.get("PageKey") ?? 0, runes: own.get("PageRunes") ?? 0 } : null, requests,
+        settling: requests.filter(settling) };
+    }));
+    return { pages, favors: numbers.get("#HallFav")?.[0] ?? 0 };
+  };
+
+  // The page, after a refused change with its `error`. While an online character's change is settling, it reloads until the
+  // game has saved it.
+  const showYourPages = async (c: Context<Env>, error: string | null = null) => {
+    const view = await loadYourPages(me(c).accountId);
+    if (!view) return c.redirect("/ascendancy");
+    const reload = !error && view.pages.some(({ character, settling }) => character.online && settling.length)
+      ? PENDING_REFRESH_SECONDS : 0;
+    return page(c, "Your Page", yourPagePage(yourPage, view.pages, view.favors, reload, error), error ? 400 : 200, reload);
+  };
+
+  app.get("/your-page", (c) => showYourPages(c));
+
+  // A Write or Rub out button: the change goes to the game, which checks it again and applies it. `arg` works out what
+  // the request asks for, or null when the page can't say that.
+  const changePage = async (c: Context<Env>, kind: "PageKey" | "PageRune",
+    arg: (form: Record<string, unknown>, at: { first: number; runes: number; favors: number }) => string | null) => {
+    const { accountId } = me(c);
+    const view = await loadYourPages(accountId);
+    const charId = Number(c.req.param("char"));
+    const own = view?.pages.find(({ character }) => character.charId === charId);
+    if (!view || !own?.page) return notFound(c);
+    const value = arg(await c.req.parseBody(), { first: firstKeystone(yourPage, own.character.classId)!,
+      runes: pageAfter(own.page, own.settling).runes, favors: view.favors });
+    if (value === null) return showYourPages(c, "The page has changed since you opened it. Check it and try again.");
+    const pending = own.requests.filter((r) => r.state === "pending").length;
+    if (pending >= MAX_PENDING) {
+      return showYourPages(c, `${own.character.name} has ${pending} changes waiting for the game. Take some back, or try `
+        + "again once they're applied.");
+    }
+    await store.addWebRequest(accountId, charId, kind, value);
+    return c.redirect(`/your-page#c${charId}`);
+  };
+
+  app.post("/your-page/:char/key", (c) => changePage(c, "PageKey", (form, { first }) => {
+    const key = wholeNumber(form.key);
+    return key === first || key === first + 1 ? String(key) : null;
+  }));
+
+  app.post("/your-page/:char/rune", (c) => changePage(c, "PageRune", (form, { runes, favors }) => {
+    const rune = wholeNumber(form.rune);
+    const take = wholeNumber(form.take);
+    if (rune === null || rune >= yourPage.runes.length || (take !== 0 && take !== 1)) return null;
+    return take && (!runeOpen(yourPage.runes[rune], favors) || bitCount(runes | 1 << rune) > yourPage.most)
+      ? null : `${rune},${take}`;
+  }));
+
+  // Takes back an offline character's waiting change. The game applies an online one's within seconds.
+  app.post("/your-page/:char/cancel", async (c) => {
+    const { accountId } = me(c);
+    const character = await pathCharacter(c);
+    if (!character) return notFound(c);
+    if (character.online) {
+      return showYourPages(c, `${character.name} is online now, so the game is already applying these changes and they can't `
+        + "be taken back.");
+    }
+    const id = wholeNumber((await c.req.parseBody()).request);
+    if (id === null || !await store.cancelWebRequests(accountId, character.charId, id, YOUR_PAGE_KINDS)) {
+      return showYourPages(c, "That change isn't waiting anymore. Reload the page to see where it stands.");
+    }
+    return c.redirect(`/your-page#c${character.charId}`);
   });
 
   // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting, and goes back to

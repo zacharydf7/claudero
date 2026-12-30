@@ -4,6 +4,7 @@
 #include "coluceoheal.hpp"
 
 #include "map/clif.hpp"
+#include "map/page.hpp"
 #include "map/party.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
@@ -29,6 +30,7 @@ void SkillColuceoHeal::castendNoDamageId(block_list *src, block_list *target, ui
 				i = 0; // Should heal by 0 or won't do anything?? in iRO it breaks the healing to members.. [malufett]
 
 			clif_skill_nodamage(src, *target, getSkillId(), i);
+			page_wasted(*src, *target);
 			if( tsc && tsc->getSCE(SC_AKAITSUKI) && i )
 				i = ~i + 1;
 			status_heal(target, i, 0, 0);

@@ -3839,6 +3839,13 @@ QuestInfoList[97120] = {
 	},
 	Summary = "The Inkwell"
 }
+QuestInfoList[90622] = {
+	Title = "Your Name Here",
+	Description = {
+		"Window 2, in the middle of Folio, has a folder about you with one blank page in it. Take the page to Burin, next to the page on the wall in the west of Selvage. He cuts a keystone into it: one of two rules made for your class. Then beat 40 monsters on the Vacancy's maps with it: the Long Desk, Folio, Underfoot, the Bottom Drawer or the Inkwell. Only what you strike down yourself counts. Then take the page back to Window 2. Once the quest is done, you can change the keystone for free at any time."
+	},
+	Summary = "Folio"
+}
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",
 	Description = {

@@ -26,7 +26,7 @@ void SkillDawnBreak::calculateSkillRatio(const Damage* wd, const block_list* src
 	skillratio += pc_checkskill(sd, SKE_SKY_MASTERY) * 5 * skill_lv;
 	skillratio += 5 * sstatus->pow;
 
-	if (sc != nullptr && (sc->getSCE(SC_DAWN_MOON) != nullptr || sc->getSCE(SC_SKY_ENCHANT) != nullptr)) {
+	if (page_sky(src) || (sc != nullptr && (sc->getSCE(SC_DAWN_MOON) != nullptr || sc->getSCE(SC_SKY_ENCHANT) != nullptr))) {
 		skillratio += 200 * skill_lv;
 	}
 

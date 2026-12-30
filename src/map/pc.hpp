@@ -22,6 +22,7 @@
 #include "followed.hpp" // s_crowd
 #include "ink.hpp" // s_ink
 #include "keystone.hpp" // s_keystone_state
+#include "page.hpp" // s_page_state
 #include "stopped.hpp" // s_still
 #include "map.hpp" // RC_ALL
 #include "mob.hpp" //e_size
@@ -640,6 +641,7 @@ public:
 		t_tick until = 0;
 	} reap;
 	s_keystone_state keystone;
+	s_page_state page;
 	std::deque<s_moment> past; // Custom: where they were in the last seconds (goback.hpp)
 	t_tick went_back; // Custom: when a hit that would have killed them last put them back, 0 for never
 	s_still still; // Custom: for maps with MF_STANDSTILL
@@ -735,6 +737,8 @@ public:
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)
 		uint32 keystones; // bKeystone: a bit for each Ascendancy keystone held (e_keystone)
+		uint8 page; // bPage: the keystone on their own page (e_page)
+		uint16 page_runes; // bPageRune: a bit for each rune on it (e_page_rune)
 	} bonus;
 	// zeroed vars end here.
 

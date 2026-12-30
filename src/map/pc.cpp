@@ -1035,7 +1035,7 @@ void pc_delsoulball( map_session_data& sd, int32 count, bool no_client_effect ) 
 * @param amount: Amount to add
 */
 void pc_addservantball( map_session_data& sd, int32 count ){
-	sd.servantball = cap_value( sd.servantball + count, 0, MAX_SERVANTBALL );
+	sd.servantball = cap_value( sd.servantball + count, 0, page_has(&sd, PAGE_SERVANTS_DAY_OUT) ? PAGE_SERVANTS_DAY_OUT_MOST : MAX_SERVANTBALL );
 
 	clif_servantball( sd );
 }
@@ -1057,7 +1057,7 @@ void pc_delservantball( map_session_data& sd, int32 count ){
 * @param amount: Amount to add
 */
 void pc_addabyssball( map_session_data& sd, int32 count ){
-	sd.abyssball = cap_value( sd.abyssball + count, 0, MAX_ABYSSBALL );
+	sd.abyssball = cap_value( sd.abyssball + count, 0, page_has(&sd, PAGE_LOOSE_CHANGE) ? PAGE_LOOSE_CHANGE_MOST : MAX_ABYSSBALL );
 
 	clif_abyssball( sd );
 }
@@ -4418,6 +4418,14 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 		case SP_CRESCENDO: // bonus bCrescendo,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.crescendo += val;
+			break;
+		case SP_PAGE: // bonus bPage,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW && val > PAGE_NONE && val < PAGE_MAX)
+				sd->bonus.page = static_cast<uint8>(val);
+			break;
+		case SP_PAGE_RUNE: // bonus bPageRune,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW && val >= 0 && val < RUNE_MAX)
+				sd->bonus.page_runes |= 1 << val;
 			break;
 		case SP_KEYSTONE: // bonus bKeystone,n;
 			if (sd->state.lr_flag == LR_FLAG_ARROW || val < 0 || val >= KEY_MAX)
@@ -8048,6 +8056,8 @@ uint8 pc_checkskill(const map_session_data* sd, uint16 skill_id)
 			return guild_checkskill(sd->guild->guild,skill_id);
 		return 0;
 	}
+	if (const uint8 lent = page_lends(*sd, skill_id); lent > 0)
+		return lent;
 	return (sd->status.skill[idx].id == skill_id) ? sd->status.skill[idx].lv : 0;
 }
 

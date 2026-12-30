@@ -87,10 +87,12 @@ OnTimer2000:
 // F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd
 // (long_desk.txt), the hats the Registrar was missing (folio.txt), the lines the Loose End threw for nothing
 // (underfoot.txt), what the Executor left to whom (drawer.txt) and how little the last of the Quorum was left
-// (inkwell.txt) were worth. A god that has just fallen still has the followers it was last counted with.
+// (inkwell.txt) were worth. It counts for Your Name Here (your_page.txt), too. A god that has just fallen still has the
+// followers it was last counted with.
 function	script	F_VacantKill	{
 	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
 		return;
+	callfunc "F_PageKill";	// for whoever struck last (your_page.txt)
 	if (getarg(0) == 31921) {
 		callfunc "F_RunnerPay", killedgid, getarg(4), getarg(5);
 		return;

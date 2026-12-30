@@ -5,6 +5,7 @@
 
 #include <config/core.hpp>
 
+#include "map/page.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
 
@@ -13,8 +14,12 @@ SkillBrandishSpear::SkillBrandishSpear() : SkillImpl(KN_BRANDISHSPEAR) {
 
 void SkillBrandishSpear::castendNoDamageId(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32& flag) const {
 #ifdef RENEWAL
+	// Custom: it reaches as far as it can be used from (The Long End)
+	const map_session_data *spear = BL_CAST(BL_PC, src);
+	const int32 more = spear != nullptr && page_long_end(*spear) ? PAGE_LONG_END_CELLS : 0;
+
 	map_foreachindir(skill_area_sub, src->m, src->x, src->y, target->x, target->y,
-		skill_get_splash(getSkillId(), skill_lv), skill_get_maxcount(getSkillId(), skill_lv), 0, splash_target(src),
+		skill_get_splash(getSkillId(), skill_lv), skill_get_maxcount(getSkillId(), skill_lv) + more, 0, splash_target(src),
 		src, getSkillId(), skill_lv, tick, flag | BCT_ENEMY | 0,
 		skill_castend_damage_id);
 #else

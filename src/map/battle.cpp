@@ -335,7 +335,7 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
 		&& attack_type != 0 && dmg_lv > ATK_BLOCK)
-		damage = keystone_bleed(*tsd, damage);
+		damage = keystone_bleed(*tsd, page_shared(*tsd, damage));
 
 	if (src != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK) {
 		mob_data &hit = *reinterpret_cast<mob_data *>(target);
@@ -411,6 +411,7 @@ struct delay_damage {
 	bool is_norm_attacked;
 	bool autocast; // dealt by an item's or a unique's proc (state.autocast)
 	uint8 element; // Custom: what the attack hits a monster with (mob_data::hit_ele)
+	s_page_blow page; // Custom: what the attack is to a player's runes (page.hpp)
 };
 
 TIMER_FUNC(battle_delay_damage_sub){
@@ -434,6 +435,8 @@ TIMER_FUNC(battle_delay_damage_sub){
 				// Another attack on the monster may have been calculated since
 				if (mob_data* tmd = BL_CAST(BL_MOB, target); tmd != nullptr)
 					tmd->hit_ele = dat->element;
+				if (ssd != nullptr)
+					ssd->page.blow = dat->page;
 				//Deal damage
 				battle_damage(src, target, dat->damage, dat->div_, dat->skill_lv, dat->skill_id, dat->dmg_lv, dat->attack_type, dat->additional_effects, tick, dat->isspdamage, dat->is_norm_attacked);
 				if (ssd != nullptr)
@@ -528,6 +531,8 @@ int32 battle_delay_damage(t_tick tick, int32 amotion, block_list *src, block_lis
 	dat->autocast = src->type == BL_PC && ((TBL_PC*)src)->state.autocast;
 	if (mob_data* tmd = BL_CAST(BL_MOB, target); tmd != nullptr)
 		dat->element = tmd->hit_ele;
+	if (const map_session_data* sd = BL_CAST(BL_PC, src); sd != nullptr)
+		dat->page = sd->page.blow;
 
 	if( src->type == BL_PC )
 		((TBL_PC*)src)->delayed_damage++;
@@ -3280,6 +3285,8 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 
 	if (const map_session_data* sd = BL_CAST(BL_PC, src); sd != nullptr && keystone_sure_critical(*sd))
 		return true;
+	if (page_has(src, PAGE_ONE_GOOD_ARROW))
+		return reinterpret_cast<const map_session_data*>(src)->page.shots == PAGE_ONE_GOOD_ARROW_SHOTS;
 
 	if( skill_id && !skill_get_nk(skill_id,NK_CRITICAL) )
 		return false;
@@ -3306,6 +3313,7 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 
 		if (sd) {
 			cri += sd->indexed_bonus.critaddrace[tstatus->race] + sd->indexed_bonus.critaddrace[RC_ALL];
+			cri += 10 * RUNE_BLOODIED_CRITICAL * page_stacks(*sd, RUNE_BLOODIED);
 			if(!skill_id && is_skill_using_arrow(src, skill_id)) {
 				cri += sd->bonus.arrow_cri;
 				cri += sd->bonus.critical_rangeatk;
@@ -3389,7 +3397,7 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 					return false;
 				}
 
-				if( sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ){
+				if( sc->getSCE( SC_NOON_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr && !page_sky( src ) ){
 					return false;
 				}
 
@@ -3400,7 +3408,7 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 					return false;
 				}
 
-				if( sc->getSCE( SC_SUNSET_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr ){
+				if( sc->getSCE( SC_SUNSET_SUN ) == nullptr && sc->getSCE( SC_SKY_ENCHANT ) == nullptr && !page_sky( src ) ){
 					return false;
 				}
 
@@ -7098,10 +7106,14 @@ struct Damage battle_calc_attack(int32 attack_type,block_list *bl,block_list *ta
 	}
 
 	if (bl != target) {
-		if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr)
+		if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr) {
 			keystone_struck(*tsd, *bl, d);
-		if (sd != nullptr)
+			page_struck(*tsd, d);
+		}
+		if (sd != nullptr) {
 			keystone_strike(*sd, *target, d, attack_type, element);
+			page_strike(*sd, *target, d, skill_id);
+		}
 	}
 
 	if (sd && d.damage + d.damage2 > 1)
@@ -7477,6 +7489,22 @@ void battle_autocast_elembuff_skill(map_session_data* sd, block_list* target, ui
 	sd->state.autocast = 0;
 }
 
+/// Sends one of a Dragon Knight's Servant Weapons at the target, if there is one.
+void battle_servant_weapon(map_session_data &sd, block_list &target, t_tick tick, int32 flag) {
+	const status_change_entry *servants = sd.sc.getSCE(SC_SERVANTWEAPON);
+
+	if (servants == nullptr || sd.servantball < 1)
+		return;
+
+	const uint16 skill_lv = servants->val1;
+
+	sd.state.autocast = 1;
+	pc_delservantball(sd);
+	skill_castend_damage_id(&sd, &target, DK_SERVANTWEAPON_ATK, skill_lv, tick, flag);
+	battle_autocast_aftercast(&sd, DK_SERVANTWEAPON_ATK, skill_lv, tick);
+	sd.state.autocast = 0;
+}
+
 /*==========================================
  * Do a basic physical attack (call through unit_attack_timer)
  *------------------------------------------*/
@@ -7553,6 +7581,7 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 				}
 			}
 		}
+		page_swing(*sd);
 	}
 	if (sc != nullptr && !sc->empty()) {
 		if (sc->getSCE(SC_CLOAKING) && !(sc->getSCE(SC_CLOAKING)->val4 & 2))
@@ -7944,16 +7973,9 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 		}
 
 		if( sc ){
-			if( sc->getSCE( SC_SERVANTWEAPON ) && sd->servantball > 0 && rnd_chance( 5 * sc->getSCE( SC_SERVANTWEAPON )->val1, 100 ) ){
-				uint16 skill_id = DK_SERVANTWEAPON_ATK;
-				uint16 skill_lv = sc->getSCE(SC_SERVANTWEAPON)->val1;
-
-				sd->state.autocast = 1;
-				pc_delservantball( *sd );
-				skill_castend_damage_id( src, target, skill_id, skill_lv, tick, flag );
-				battle_autocast_aftercast( src, skill_id, skill_lv, tick );
-				sd->state.autocast = 0;
-			}
+			if (const status_change_entry *servants = sc->getSCE(SC_SERVANTWEAPON);
+				servants != nullptr && rnd_chance(5 * servants->val1, 100))
+				battle_servant_weapon(*sd, *target, tick, flag);
 
 			// TODO: Whats the official success chance? Is SP consumed for every autocast? [Rytech]
 			if( sc->getSCE(SC_DUPLELIGHT) && pc_checkskill(sd, CD_PETITIO) > 0 && rnd() % 100 < 20 ){
@@ -7972,6 +7994,7 @@ enum damage_lv battle_weapon_attack(block_list* src, block_list* target, t_tick 
 
 				sd->state.autocast = 1;
 				pc_delabyssball( *sd );
+				page_sphere_spent( *sd );
 				skill_castend_damage_id( src, target, skill_id, skill_lv, tick, flag );
 				battle_autocast_aftercast( src, skill_id, skill_lv, tick );
 				sd->state.autocast = 0;

@@ -4,6 +4,7 @@
 #include "dilectioheal.hpp"
 
 #include "map/clif.hpp"
+#include "map/page.hpp"
 #include "map/party.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
@@ -24,6 +25,7 @@ void SkillDilectioHeal::castendNoDamageId(block_list* src, block_list* target, u
 			party_foreachsamemap(skill_area_sub, sd, skill_get_splash(getSkillId(), skill_lv), src, getSkillId(), skill_lv, tick, flag | BCT_PARTY | 3, skill_castend_nodamage_id);
 	} else {
 		clif_skill_nodamage(src, *target, getSkillId(), skill_lv); // Placed here to display animation on target only.
+		page_wasted(*src, *target);
 		skill_castend_nodamage_id(target, target, getSkillId(), skill_lv, tick, 1);
 	}
 }

@@ -614,7 +614,7 @@ static int32 elemental_ai_sub_timer(s_elemental_data *ed, map_session_data *sd, 
 
 	block_list *target = nullptr;
 
-	if( mode == EL_MODE_AGGRESSIVE ) {
+	if( mode == EL_MODE_AGGRESSIVE && !page_has(sd, PAGE_SAME_DIFFERENCE) ) {
 		target = map_id2bl(ed->ud.target);
 
 		if( !target )

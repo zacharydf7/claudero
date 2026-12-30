@@ -886,6 +886,8 @@
 	export_constant2("bTrapEncore", SP_TRAP_ENCORE);
 	export_constant2("bOrderRefused", SP_ORDER_REFUSED);
 	export_constant2("bKeystone", SP_KEYSTONE);
+	export_constant2("bPage", SP_PAGE);
+	export_constant2("bPageRune", SP_PAGE_RUNE);
 	export_constant2("bUnnoticed", SP_UNNOTICED);
 	export_constant2("bNextRow", SP_NEXT_ROW);
 	export_constant2("bBloodPrice", SP_BLOOD_PRICE);

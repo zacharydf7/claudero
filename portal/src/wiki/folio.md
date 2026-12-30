@@ -1,10 +1,11 @@
 # Folio
-Updated: 2026-12-29
+Updated: 2026-12-30
 Maps: a6_folio
-Also: The Vacancy, Proof of Existence, Long Overdue, The Auction, The Registrar
+Also: The Vacancy, Proof of Existence, Long Overdue, Your Name Here, Your Page, The Auction, The Registrar
 
 The second area of the Vacancy, for levels 239 to 243: a town on three bookshelves, where every book is somebody's house and a hat is a job. Here's how to
-get in, how to make the hats work for you, how to finish Proof of Existence and Long Overdue, how to win at the Auction, and how to beat the Registrar.
+get in, how to make the hats work for you, how to finish Proof of Existence, Long Overdue and Your Name Here, how to win at the Auction, and how to beat
+the Registrar.
 Who needs which hat, Fine Print's answers and the places of the chests stay hidden until you click.
 
 :::fold The short version
@@ -96,6 +97,19 @@ You get the same as for Proof of Existence, and 200 Legacy XP the first time on 
 
 ![The pile of returns, at 331, 212.](/img/wiki/folio-returns.webp)
 
+## Your Name Here
+
+Window 2, at 108, 76, has a folder with one blank page in it, and it's about you. She opens it once you're a fourth class at level 240 and you've finished
+[Position Vacant](/wiki/long-desk). Each of your characters has its own page.
+
+1. Take the page to Burin, next to the page on the wall in Selvage, at 24, 107. He cuts one of your class's two keystones into it. You can swap it for the
+   other one later, for free.
+2. Beat 40 monsters in the Vacancy with it.
+3. Go back to Window 2.
+
+You get the same as for Proof of Existence, and 300 Legacy XP the first time on your account. From then on, the page also takes two of twelve runes.
+Four of them are open from the start, and the gods' feats in [the Proving Hall](/guide/hall) open the other eight. Type **@page** to change your page anywhere, or use **Your Page** on the site.
+
 ## The Auction
 
 Ring the bell at 248, 185, in the east of the middle shelf. Once an hour that starts an auction for everybody on the map: three lots, one after another, out
@@ -169,6 +183,6 @@ Tempering Stones for one. She's also the one who has the Registrar's Three Hats,
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler Folio's chests
-- **The first:** At 164, 103, at 351, 297, at 40, 305 or at 288, 15.
-- **The second:** At 10, 46, at 125, 15 or at 216, 39.
+- **The first:** At 31, 19, at 351, 317, at 303, 69 or at 15, 322.
+- **The second:** At 133, 95, at 194, 18 or at 305, 225.
 :::

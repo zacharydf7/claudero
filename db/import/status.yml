@@ -584,3 +584,8 @@ Body:
   - Status: Silence
     Flags:
       NoBanishingBuster: true
+  # Walking Sights (src/map/page.hpp) lets a Night Watch walk while aiming.
+  - Status: Intensive_Aim
+    States:
+      NoMove: false
+      NoMoveCond: true

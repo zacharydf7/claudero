@@ -21,6 +21,7 @@ import { loadRoot } from "./root.ts";
 import { loadJournal } from "./journal.ts";
 import { loadLooks } from "./looks.ts";
 import { loadAtlas } from "./atlas.ts";
+import { loadYourPage } from "./yourPage.ts";
 import { loadRelics } from "./relics.ts";
 import { loadUniques } from "./uniques.ts";
 import { loadRuns } from "./calc/runs.ts";
@@ -73,6 +74,7 @@ const app = createApp({
   looks: loadLooks(),
   relics: loadRelics(),
   atlas: loadAtlas(),
+  yourPage: loadYourPage(),
   uniques,
   runs: loadRuns(),
   guides: loadGuides(),

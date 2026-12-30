@@ -29,7 +29,11 @@ void SkillTalismanOfWhiteTiger::castendNoDamageId(block_list *src, block_list *t
 	status_change *sc = status_get_sc(src);
 
 	if (sc != nullptr && sc->getSCE(SC_T_FIRST_GOD) != nullptr) {
-		sc_start(src, src, skill_get_sc(getSkillId()), 100, skill_lv, skill_get_time(getSkillId(), skill_lv));
+		if (page_has(src, PAGE_SHORT_WAY_ROUND)) {
+			status_change_end(src, SC_T_FIRST_GOD);
+			sc_start(src, src, SC_T_FOURTH_GOD, 100, skill_lv, skill_get_time2(SOA_TALISMAN_OF_BLACK_TORTOISE, skill_lv) / 2);
+		} else
+			sc_start(src, src, skill_get_sc(getSkillId()), 100, skill_lv, skill_get_time(getSkillId(), skill_lv));
 	}
 
 	clif_skill_nodamage(src,*target,getSkillId(),skill_lv);

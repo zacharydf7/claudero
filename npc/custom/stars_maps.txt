@@ -818,10 +818,10 @@ function	script	F_StarData	{
 	$@StarRegion[106] = 13; $@StarHunt[106] = 500; $@StarTier[106] = 3;
 	$@StarMobs$[106] = " 31923 31922 31924 31926 31925 ";
 	$@StarBosses$[106] = " 31927 ";
-	$@StarQuests$[106] = "90617 99014"; $@StarQuestCount[106] = 2;
+	$@StarQuests$[106] = "90617 90622 99014"; $@StarQuestCount[106] = 3;
 	$@StarChests[106] = 2;
-	setarray $@StarSpotX[848], 164, 351, 40, 288; setarray $@StarSpotY[848], 103, 297, 305, 15; $@StarSpots[212] = 4;
-	setarray $@StarSpotX[852], 10, 125, 216; setarray $@StarSpotY[852], 46, 15, 39; $@StarSpots[213] = 3;
+	setarray $@StarSpotX[848], 31, 351, 303, 15; setarray $@StarSpotY[848], 19, 317, 69, 322; $@StarSpots[212] = 4;
+	setarray $@StarSpotX[852], 133, 194, 305; setarray $@StarSpotY[852], 95, 18, 225; $@StarSpots[213] = 3;
 	$@StarMaps$[107] = "a6_under"; $@StarNames$[107] = "Underfoot";
 	$@StarRegion[107] = 13; $@StarHunt[107] = 500; $@StarTier[107] = 3;
 	$@StarMobs$[107] = " 31928 31929 31930 31931 31932 ";
@@ -2034,6 +2034,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90619] = "Who Gets the Pen: Five Wills";
 	$@StarQuestName$[90620] = "Who Gets the Pen: Counting Heads";
 	$@StarQuestName$[90621] = "Who Gets the Pen: The Pen";
+	$@StarQuestName$[90622] = "Your Name Here";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -2522,8 +2523,8 @@ a6_last,128,94,0	duplicate(StarChest)	Treasure Chest#a6_last_0	1324,8,8
 a6_last,99,136,0	duplicate(StarChest)	Treasure Chest#a6_last_1	1324,8,8
 a6_desk,10,372,0	duplicate(StarChest)	Treasure Chest#a6_desk_0	1324,8,8
 a6_desk,14,15,0	duplicate(StarChest)	Treasure Chest#a6_desk_1	1324,8,8
-a6_folio,164,103,0	duplicate(StarChest)	Treasure Chest#a6_folio_0	1324,8,8
-a6_folio,10,46,0	duplicate(StarChest)	Treasure Chest#a6_folio_1	1324,8,8
+a6_folio,31,19,0	duplicate(StarChest)	Treasure Chest#a6_folio_0	1324,8,8
+a6_folio,133,95,0	duplicate(StarChest)	Treasure Chest#a6_folio_1	1324,8,8
 a6_under,373,338,0	duplicate(StarChest)	Treasure Chest#a6_under_0	1324,8,8
 a6_under,353,192,0	duplicate(StarChest)	Treasure Chest#a6_under_1	1324,8,8
 a6_drawer,282,36,0	duplicate(StarChest)	Treasure Chest#a6_drawer_0	1324,8,8

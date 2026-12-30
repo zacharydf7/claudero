@@ -7,6 +7,7 @@
 
 #include "map/clif.hpp"
 #include "map/map.hpp"
+#include "map/page.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
 
@@ -22,7 +23,7 @@ void SkillShadowDance::calculateSkillRatio(const Damage *wd, const block_list *s
 	skillratio += 5 * sstatus->pow;
 	RE_LVL_DMOD(100);
 	if (wd->miscflag & SKILL_ALTDMG_FLAG)
-		skillratio = skillratio * 3 / 10;
+		skillratio = skillratio * page_mirage(src) / 100;
 }
 
 void SkillShadowDance::castendDamageId(block_list *src, block_list *target, uint16 skill_lv, t_tick tick, int32& flag) const {

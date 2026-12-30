@@ -1,0 +1,441 @@
+//===== EvermoreRO Script ====================================
+//= Your Page (#312): a fourth class's own page in the Folio, with one keystone made for its class and two runes, on top
+//= of the Ascendancy keystones (paragon.txt).
+//= - Your Name Here (90622) opens it, from level 240 and after Position Vacant: Window 2 in Folio has a folder about the
+//=   player with nothing in it, Burin in the camp cuts the first keystone, and $@PageKills kills in the Vacancy with it
+//=   prove it. PageKills counts them.
+//= - PageKey is the keystone, 1 to 40 (bPage): two for each class, in the order of $@PageJob. PageRunes has a bit for
+//=   each rune (bPageRune), two at most. Changing either is free: @page, Burin, or the portal (webrequests.txt).
+//= - The first $@PageFirstRunes runes are open to everybody. Each of the others belongs to a god, and opens with that
+//=   god's feat in the Proving Hall (#HallFav, whose bit $@PageRuneFeat has).
+//= The rules are in the engine (src/map/page.cpp), whose lists have the same order. Both Cats and Goat for Breakfast are
+//= here.
+//============================================================
+
+-	script	YourPage	-1,{
+	end;
+
+OnInit:
+	bindatcmd "page", strnpcinfo(3) + "::OnCommand";
+	$@PageLevel = 240;
+	$@PageKills = 40;
+	setarray $@PageJob, JOB_DRAGON_KNIGHT, JOB_IMPERIAL_GUARD, JOB_ARCH_MAGE, JOB_ELEMENTAL_MASTER, JOB_WINDHAWK,
+		JOB_CARDINAL, JOB_INQUISITOR, JOB_MEISTER, JOB_BIOLO, JOB_SHADOW_CROSS, JOB_ABYSS_CHASER, JOB_TROUBADOUR,
+		JOB_TROUVERE, JOB_SHINKIRO, JOB_SHIRANUI, JOB_NIGHT_WATCH, JOB_SKY_EMPEROR, JOB_SOUL_ASCETIC, JOB_HYPER_NOVICE,
+		JOB_SPIRIT_HANDLER;
+	setarray $@PageKey$[1],
+		"Servants' Day Out", "The Long End",
+		"Both Sides of the Shield", "Kept Receipts",
+		"Walk and Talk", "Spending Spree",
+		"Same Difference", "By Hand",
+		"One Good Arrow", "Off the Lead",
+		"Open House", "Nothing Wasted",
+		"No Erasing", "Full Hands",
+		"Hot Swap", "Take the Hit",
+		"In the Shade", "Bad Mix",
+		"Nobody Saw", "Counting Cuts",
+		"Loose Change", "Low Blow",
+		"One-Man Band", "On the Beat",
+		"Medley", "Never Twice",
+		"Long Shadow", "Bad Dreams",
+		"Smoke", "Set Table",
+		"Walking Sights", "Six in the Chamber",
+		"Midnight Sun", "Follow Me",
+		"Short Way Round", "Spare Souls",
+		"Master of None", "Guardian Angel",
+		"Three's Company", "Cat Nap";
+	setarray $@PageKeyText$[1],
+		"An attack skill that hits has a 15% chance to send one of your Servant Weapons after it, but you can have " +
+			"only 3 of them instead of 5.",
+		"With a two-handed spear, your attack skills reach 3 cells farther. They do 15% more damage from 4 or " +
+			"more cells away, and 15% less to a target right beside you.",
+		"Guard Stance and Attack Stance no longer end each other, so you can have both.",
+		"Each hit you took in the last 10 seconds adds 3% damage to your next Grand Judgement, Judgement Cross, " +
+			"Cross Rain or Imperial Cross, up to 30%. Using any of the four spends those hits.",
+		"You can walk while you cast, but every cast takes 30% longer.",
+		"A spell that hits an area burns 10 AP, if you have that much, and does 50% more damage for it.",
+		"Each of your five storm spells treats whichever spirit you've summoned as its matching one, but the spirit " +
+			"no longer attacks.",
+		"Each basic attack takes 10% off the casting time of your next Diamond Storm, Lightning Land, Conflagration, " +
+			"Terra Drive or Venom Swamp, up to 50%.",
+		"Every 5th shot is a sure critical hit and does 50% more damage. The other four are never critical.",
+		"While you fight, your hawk and your warg strike the nearest enemy within 9 cells by themselves every 3 " +
+			"seconds, at 50% less damage. They stop 10 seconds after your last attack.",
+		"Heal and Highness Heal also heal party members within 2 cells of the target, for 50% as much.",
+		"Each heal on somebody at full HP is saved, up to 3. Your next holy spell uses them up and does 15% more " +
+			"damage for each.",
+		"Third Punish, Third Flame Bomb and Third Consecration leave the brand on for 3 more seconds, but First " +
+			"Brand and the Second skills do 50% less damage.",
+		"You do 1% more damage for each spirit sphere you have. Each hit you take costs you one.",
+		"You can use Rush Strike and Powerful Swing in the Mado, and Spark Blaster, Triple Laser and Energy " +
+			"Cannonade out of it.",
+		"An ABR within 2 cells of you takes 50% of every hit for you.",
+		"Within 4 cells of one of your plants, you take 15% less damage and do 10% more.",
+		"An Acidified Zone does 30% more damage when its element differs from the last one's, and 20% less when it's " +
+			"the same.",
+		"A kill hides you for 2 seconds. The first attack skill you use in that time does 30% more damage.",
+		"Walking no longer ends Rolling Cutter's spins, and neither does being pushed. They drop by one a second " +
+			"instead, and Impact Crater does 3% more damage for each.",
+		"An abyss sphere you use comes back after 3 seconds, but you can have only 3 of them instead of 5.",
+		"You do 4% more damage for each ailment on your target, up to 20%.",
+		"Your songs count one more performer than there is, and ensemble skills work alone.",
+		"An attack skill used 0.7 to 1.3 seconds after your last one is on the beat. Each one in a row adds 3% " +
+			"damage, up to 5 times, and one off the beat resets the count.",
+		"Each song you play also renews the last different one.",
+		"An attack made 2 or more cells from where you last attacked does 20% more damage. One from the same " +
+			"cell does 5% less.",
+		"Your Mirage lasts 60 seconds and repeats your skills at 67% of their damage instead of 30%, but you have " +
+			"only one.",
+		"When you kill an enemy with a Nightmare, the Nightmare moves on to every enemy within 3 cells.",
+		"The first attack skill within 2 seconds after Melt Away or Infiltrate does 30% more damage.",
+		"Distortion Zones and Memorization Zones last 15 seconds instead of 5.",
+		"You can walk in Intensive Aim, but your aiming count stops at 5.",
+		"Every 6th attack skill does triple damage, and then you reload for 1 second.",
+		"Your sun skills work at night and your moon skills by day, always at their strongest.",
+		"Twinkling Galaxy moves with you.",
+		"Talisman of Blue Dragon and then Talisman of White Tiger are enough for the Four Directions, which last 50% " +
+			"as long that way.",
+		"Each kill gives you 1 Soul Energy. At 20, your talismans are instant and take no SP.",
+		"An attack skill you haven't used in the last 10 seconds does 20% more damage.",
+		"Once every 2 minutes, a hit that would kill you leaves you with 50% of your HP instead, and ends all your " +
+			"cooldowns.",
+		"You're in communion with all three creatures. When the same creature attacks twice in a row within 4 " +
+			"seconds, the second attack does 25% less damage.",
+		"After 3 seconds without moving or attacking, you recover 3% of your HP and SP a second, and your next " +
+			"attack skill does 40% more damage.";
+	setarray $@PageRune$, "Feast", "Frenzy", "Quickening", "Bloodied", "Word Gets Around", "The Anvil", "Brisingamen",
+		"Bound", "One Hand", "Something for Something", "Both Cats", "Goat for Breakfast";
+	setarray $@PageRuneText$,
+		"A kill with magic gives back 1% of your HP.",
+		"A kill with a physical attack adds 1% physical damage for 15 seconds, up to 10 times.",
+		"A kill with magic takes 1% off your after-cast delay for 15 seconds, up to 10 times.",
+		"A kill with a critical hit adds 1 critical for 15 seconds, up to 10 times.",
+		"A kill with a skill that hits a single target takes 5% of the HP of another enemy within 5 cells (1% from a " +
+			"boss).",
+		"Every 10th kill in melee takes 5% of the HP of every enemy within 4 cells (1% from a boss).",
+		"Every 15th kill with an area skill pulls the monsters within 5 cells to you. Bosses hold their ground.",
+		"A kill with a ranged physical attack has a 10% chance to hold every monster within 3 cells for 2 seconds. " +
+			"Bosses are immune.",
+		"Your melee attacks do 2% more damage for each tenth of your HP that's missing.",
+		"Skills with a cooldown of 3 seconds or more do 8% more damage. You take 5% more.",
+		"A skill that does no damage calls two cats, once every 30 seconds. They fight for you for 10 seconds.",
+		"Once every 10 minutes, you get back up with 20% of your HP when you die.";
+	$@PageFirstRunes = 4;
+	$@PageRuneMost = 2;
+	// Which god's Favor opens each of the others: its bit in #HallFav, whose first is Word Gets Around's (labyrinth.txt)
+	setarray $@PageRuneFeat[4], 0, 2, 6, 5, 7, 4, 3, 1;
+	$@PageCatRest = 30;		// seconds
+	$@PageGoatRest = 600;
+	end;
+
+OnCommand:
+	callfunc "F_YourPage";
+	end;
+
+// The keystone and the runes. This runs without an NPC, so it reads only the character's variables and the $@ ones.
+OnPCStatCalcEvent:
+	if (!PageKey || checkquest(90622) == -1)
+		end;
+	bonus bPage, PageKey;
+	for (.@i = 0; PageRunes >> .@i; .@i++)
+		if (PageRunes & 1 << .@i)
+			bonus bPageRune, .@i;
+	end;
+
+// Both Cats: the engine calls this for a skill that does no damage.
+OnCats:
+	if (@pagecats > gettimetick(2))
+		end;
+	@pagecats = gettimetick(2) + $@PageCatRest;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@gid = callfunc("F_UniqueSummon", "@PageCats", 2, 1261, 10000);	// a Wild Rose
+		if (.@gid)
+			callfunc "F_AllyPower", .@gid, BaseLevel, MaxHp / 2, $@RefAtk[BaseLevel];
+	}
+	end;
+
+// Goat for Breakfast, where nothing else gets the player up
+OnPCDieEvent:
+	if (!(PageRunes & 1 << 11) || PageGoat > gettimetick(2) || callfunc("F_FavIn") || strcharinfo(3) == "")
+		end;
+	PageGoat = gettimetick(2) + $@PageGoatRest;
+	addtimer 1500, strnpcinfo(3) + "::OnGoat";
+	end;
+
+OnGoat:
+	if (Hp > 0)
+		end;
+	recovery 0, getcharid(0);
+	percentheal -80, 0;
+	specialeffect2 EF_RESURRECTION;
+	dispbottom "Goat for Breakfast: Thor's goats get up every morning, and so do you.", 0xFFD700;
+	end;
+}
+
+//===== The page =============================================
+// F_PageFirst: the first of the two keystones made for the attached player's class, or 0 when it isn't a fourth class.
+function	script	F_PageFirst	{
+	.@i = inarray($@PageJob, roclass(eaclass()));
+	return .@i < 0 ? 0 : 1 + .@i * 2;
+}
+
+// F_PageKeySet <keystone>: writes it on the attached player's page. Returns why it can't, or "".
+function	script	F_PageKeySet	{
+	.@first = callfunc("F_PageFirst");
+	if (!.@first || getarg(0) < .@first || getarg(0) > .@first + 1)
+		return "That keystone wasn't made for your class.";
+	PageKey = getarg(0);
+	recalculatestat;
+	return "";
+}
+
+// F_PageRuneOpen <rune>: whether the attached player's account has opened the rune.
+function	script	F_PageRuneOpen	{
+	.@r = getarg(0);
+	return .@r < $@PageFirstRunes || (#HallFav & 1 << $@PageRuneFeat[.@r]);
+}
+
+// F_PageRuneSet <rune>, <take>: writes the rune on the page or rubs it out. Returns why it can't, or "".
+function	script	F_PageRuneSet	{
+	if (getarg(1)) {
+		if (!callfunc("F_PageRuneOpen", getarg(0)))
+			return $@PageRune$[getarg(0)] + " opens with its god's feat in the Proving Hall.";
+		if (callfunc("F_BitCount", PageRunes | 1 << getarg(0)) > $@PageRuneMost)
+			return "There's only room for " + $@PageRuneMost + " runes. Take one off the page first.";
+		PageRunes |= 1 << getarg(0);
+	} else
+		PageRunes &= ~(1 << getarg(0));
+	recalculatestat;
+	return "";
+}
+
+// F_YourPage: @page. The attached player's page, to change what it says.
+function	script	F_YourPage	{
+	if (checkquest(90622) != 2) {
+		dispbottom callfunc("F_PageFirst") ? "Your page isn't open yet. Finish Your Name Here first: it starts at " +
+			"Window 2, in Folio." : "Only fourth classes have a page of their own.";
+		return;
+	}
+	while (true) {
+		mes "[Your Page]";
+		mes "^0000FF" + $@PageKey$[PageKey] + ":^000000 " + $@PageKeyText$[PageKey];
+		for (.@r = 0; .@r < getarraysize($@PageRune$); .@r++)
+			if (PageRunes & 1 << .@r)
+				mes "^0000FF" + $@PageRune$[.@r] + ":^000000 " + $@PageRuneText$[.@r];
+		.@other = callfunc("F_PageFirst") * 2 + 1 - PageKey;
+		switch (select("Change to " + $@PageKey$[.@other] + ":Runes (" + callfunc("F_BitCount", PageRunes) + " of " +
+			$@PageRuneMost + "):Leave")) {
+		case 1:
+			mes "[Your Page]";
+			mes "^0000FF" + $@PageKey$[.@other] + ":^000000 " + $@PageKeyText$[.@other];
+			next;
+			if (select("Write it down:Keep " + $@PageKey$[PageKey]) == 1)
+				callfunc "F_PageKeySet", .@other;
+			break;
+		case 2:
+			callfunc "F_PageRunes";
+			break;
+		case 3:
+			close;
+		}
+		clear;
+	}
+}
+
+// F_PageRunes: the runes to write on the page or rub out.
+function	script	F_PageRunes	{
+	while (true) {
+		clear;
+		mes "[Your Page]";
+		mes "There's room for " + $@PageRuneMost + " runes. Changing them is free. If a rune is gray, Your Page on the " +
+			"site says which feat opens it.";
+		.@menu$ = "";
+		for (.@r = 0; .@r < getarraysize($@PageRune$); .@r++) {
+			.@open = callfunc("F_PageRuneOpen", .@r);
+			mes (.@open ? "^0000FF" : "^777777") + $@PageRune$[.@r] + ":^000000 " + $@PageRuneText$[.@r] + (.@open ? "" :
+				" ^777777(Not open yet. A feat in the Proving Hall opens it.)^000000");
+			.@menu$ += (.@open ? (PageRunes & 1 << .@r ? "Rub out " : "Write ") + $@PageRune$[.@r] : "") + ":";
+		}
+		.@pick = select(.@menu$ + "Back") - 1;
+		if (.@pick == getarraysize($@PageRune$))
+			return;
+		.@no$ = callfunc("F_PageRuneSet", .@pick, !(PageRunes & 1 << .@pick));
+		if (.@no$ != "") {
+			clear;
+			mes "[Your Page]";
+			mes .@no$;
+			next;
+		}
+	}
+}
+
+// F_WebPageKey "<keystone>": the portal writes a keystone on the page.
+function	script	F_WebPageKey	{
+	if (checkquest(90622) != 2)
+		return "This character hasn't finished Your Name Here yet.";
+	.@no$ = callfunc("F_PageKeySet", atoi(getarg(0)));
+	if (.@no$ != "")
+		return .@no$;
+	@web_ok = 1;
+	return "Your page says " + $@PageKey$[PageKey] + " now.";
+}
+
+// F_WebPageRune "<rune>,<take>": the portal writes a rune on the page (1) or rubs it out (0).
+function	script	F_WebPageRune	{
+	if (checkquest(90622) != 2)
+		return "This character hasn't finished Your Name Here yet.";
+	explode .@arg$, getarg(0), ",";
+	.@r = atoi(.@arg$[0]);
+	if (.@r < 0 || .@r >= getarraysize($@PageRune$))
+		return "That isn't a rune.";
+	.@no$ = callfunc("F_PageRuneSet", .@r, atoi(.@arg$[1]));
+	if (.@no$ != "")
+		return .@no$;
+	@web_ok = 1;
+	return (atoi(.@arg$[1]) ? "Wrote " : "Rubbed out ") + $@PageRune$[.@r] + ".";
+}
+
+//===== Your Name Here =======================================
+// F_PageKill (F_VacantKill, vacancy.txt): a kill in the Vacancy, for the attached player's page.
+function	script	F_PageKill	{
+	if (checkquest(90622) != 1 || !PageKey || PageKills >= $@PageKills)
+		return;
+	PageKills++;
+	if (PageKills == $@PageKills) {
+		dispbottom "Your Name Here: that's how you do it. Take the page to Window 2, in Folio.", 0xFFE070;
+		questinfo_refresh;
+	} else if (PageKills % 10 == 0)
+		dispbottom "Your Name Here: " + PageKills + " of " + $@PageKills + ".", 0x99CCFF;
+	return;
+}
+
+a6_folio,108,76,4	script	Window 2#a6f	4_F_EDEN_OFFICER,{
+	mes "[Window 2]";
+	switch (checkquest(90622)) {
+	case -1:
+		if (checkquest(90615) != 2 || BaseLevel < $@PageLevel || !callfunc("F_PageFirst")) {
+			mes "This isn't a window. ^777777It's got a 2 on it.^000000 It's where the folders are. There's one for " +
+				"everybody, and most of them are about somebody's hat.";
+			mes "^777777(She'll have a folder about you from level " + $@PageLevel + ", once you're a fourth class " +
+				"and you've finished Position Vacant.)^000000";
+			close;
+		}
+		callsub S_Folder;
+	case 1:
+		if (PageKills >= $@PageKills)
+			callsub S_Stamp;
+		if (PageKey)
+			mes "It's got something on it now. ^777777She doesn't read it. She looks at the edges.^000000 But it's " +
+				"too clean. ^0000FFGo and do it,^000000 the way it says, and then I'll believe it. That's ^0000FF" +
+				PageKills + " of " + $@PageKills + " monsters^000000.";
+		else
+			mes "Still blank. ^0000FFBurin^000000 cuts them, in Selvage, next to the page on the wall. He doesn't " +
+				"write. Don't ask him to write.";
+		close;
+	}
+	mes "It's in the drawer. ^777777She pats it.^000000 It's gotten thicker. They all do, once there's something in " +
+		"them.";
+	close;
+
+S_Folder:
+	mes "Number? ^777777She looks up. None of the others ever has.^000000 Oh, it's you. You don't need one. We've got " +
+		"a folder on you.";
+	mes "It's been open since you came in. ^777777She turns it around. There's one sheet of paper in it.^000000 " +
+		"^0000FF\"Your Name Here.\"^000000 That's all it says.";
+	next;
+	select "I've got a name.";
+	mes "[Window 2]";
+	mes "Everybody's got a name. That goes on the label. The page is for ^0000FFhow you do things^000000.";
+	mes "^777777She takes out another one, and holds it up.^000000 God of the meal between meals. \"Always at eleven. " +
+		"Never sits down.\" I'd know him anywhere.";
+	next;
+	mes "[Window 2]";
+	mes "I can't close it while it's blank. And I can't fill it in for you. That's forgery, and that's Window 5. " +
+		"^0000FFBurin^000000 does it, in ^0000FFSelvage^000000, next to the page on the wall. He's got the only knife " +
+		"that goes through this paper.";
+	mes "^777777(Your page holds one keystone made for your class, and two runes.)^000000";
+	next;
+	if (select("I'll take it to him:Not now") == 2)
+		close;
+	setquest 90622;
+	PageKills = 0;
+	PageKey = 0;
+	questinfo_refresh;
+	mes "[Window 2]";
+	mes "Don't fold it. And don't let anybody else write on it. ^777777She looks at Window 1.^000000 You'd be " +
+		"surprised.";
+	close;
+
+S_Stamp:
+	mes "^777777She holds it up to the lamp. It's got mud on it, and a hoofprint, and most of a wing.^000000 That's " +
+		"better. Nobody makes up a hoofprint.";
+	mes "^777777She reads it. She looks at you, and at the page, and at you.^000000 Yes. That's you.";
+	next;
+	if (!callfunc("F_ChairReward", "Window 2", 60815))
+		close;
+	completequest 90622;
+	#Features |= 512;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 4096, 300, "Your Name Here";
+	questinfo_refresh;
+	specialeffect2 EF_HITLINE2;
+	mes "[Window 2]";
+	mes "^0000FFACCURATE.^000000 ^777777It's a smaller stamp than the other one. She's had to look for it.^000000 I " +
+		"don't get to use that much.";
+	next;
+	mes "[Window 2]";
+	mes "There's room at the bottom. ^0000FFTwo lines, for runes.^000000 Burin's got some, and the gods have got the " +
+		"rest of them, in the ^0000FFProving Hall^000000. If it stops being true, change it. ^0000FFIt's your page.^000000";
+	mes "^777777(Type @page to change it, or talk to Burin. It's on the website too, under Your Page.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90615) == 2 && checkquest(90622) == -1 && BaseLevel >= " +
+		$@PageLevel + " && Class >= JOB_DRAGON_KNIGHT";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90622) == 1 && PageKills >= " + $@PageKills;
+	end;
+}
+
+a6_camp,24,107,5	script	Burin#a6	4_M_DWARF,{
+	mes "[Burin]";
+	switch (checkquest(90622)) {
+	case -1:
+		mes "Small god of ^0000FFthe first cut^000000. ^777777He's got a slate on his knees and a knife behind his " +
+			"ear.^000000 Everything else is just carrying on with it.";
+		mes "That page up there? I'm not touching that. You can't go back over the first line.";
+		close;
+	case 2:
+		mes "Is it still true? ^777777He holds out his hand for the page.^000000 They wear off, some of them.";
+		next;
+		callfunc "F_YourPage";
+		close;
+	}
+	if (PageKey) {
+		mes "I've cut it. ^777777He blows on the knife.^000000 It isn't true yet. ^0000FFGo and make it true.^000000 " +
+			PageKills + " of " + $@PageKills + ", down there, and then take it back to her at ^0000FFWindow 2^000000.";
+		close;
+	}
+	mes "\"Your Name Here.\" ^777777He turns it over. He licks his thumb, and rubs it, and the ink comes off.^000000 " +
+		"See? That's what happens to ink down here. So you cut it.";
+	next;
+	mes "[Burin]";
+	mes "I only do what's so. I've watched you people come up that ladder. " + jobname(roclass(eaclass())) +
+		"? That's one of two things.";
+	.@first = callfunc("F_PageFirst");
+	for (.@k = .@first; .@k < .@first + 2; .@k++)
+		mes "^0000FF" + $@PageKey$[.@k] + ":^000000 " + $@PageKeyText$[.@k];
+	next;
+	.@pick = select($@PageKey$[.@first], $@PageKey$[.@first + 1], "Let me think about it") - 1;
+	if (.@pick == 2)
+		close;
+	callfunc "F_PageKeySet", .@first + .@pick;
+	mes "[Burin]";
+	mes "^777777It's three strokes. It takes him no time at all, and then he looks at it for a long while.^000000";
+	mes "There. Now go down there and do it. ^0000FFWhatever lives on that desk or under it, " + $@PageKills + " of " +
+		"them.^000000 And then she'll see that it's yours.";
+	mes "^777777(You can change it for free once she's stamped it.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90622) == 1 && !PageKey";
+	end;
+}
