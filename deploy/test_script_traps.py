@@ -289,6 +289,11 @@ class ScriptTrapTests(unittest.TestCase):
         for path in SCRIPTS:
             self.assertEqual(unit_fields(path.read_text(encoding='utf-8')) - known, set(), path.name)
 
+    def test_scripts_should_read_a_monsters_place_with_getunitdata_when_they_need_it(self):
+        """getmapxy doesn't know BL_MOB: it warns, and leaves the place unset."""
+        for path in SCRIPTS:
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'getmapxy.*BL_MOB', path.name)
+
     def test_scripts_should_not_sc_end_a_status_when_the_server_refuses_to_end_it(self):
         lasting = lasting_statuses()
         self.assertIn('SC_ALL_RIDING', lasting)

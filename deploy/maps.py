@@ -22,8 +22,8 @@ official tiles and models.
 Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
 soul, sky, forge, unmade, root, still, vacant and deep folders of texture/ and model/. All but the manor take only their
 music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy
-of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts to 8@thts, which the client has none for, are drawn from
-their grounds' textures, and so is un_bunker's, from above."""
+of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the client has none for, are drawn
+from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path

@@ -1,0 +1,1574 @@
+//===== Thor Military Base ===================================
+//= A Memory Instance (memory_instances.txt, #312) for the Vacancy: Thor's army on the official map (1@tcamp), still at
+//= war because nobody has told it that Thor went home. The players walk in as the relief.
+//= - Four things keep the base going: the infirmary, the canteen, the flag and the horn (jobs 0 to 3, bits of 'Done).
+//=   Each is a small game of its own, and until two of them are done, nobody attacks who hasn't been given a reason.
+//= - Then somebody notices. Four squads come down the corridor, and General Muster has the two that were left ('Left).
+//= - Each soldier who falls in his room is a stripe, and stripes buy orders at the base's microphone (.Order$), which
+//=   he follows like everybody else.
+//= 'Part is what's going on: 0 the jobs, 1 the alarm and the squads, 2 he's waiting in the control room, 3 the fight,
+//= 4 over. 'Beat counts since the last change of it, and stands still while nobody's alive in his room.
+//= Whoever has to fall is in one of the arrays 'Foe0 to 'Foe9 (S_Muster, S_Left).
+//============================================================
+
+1@tcamp	mapflag	loadevent
+1@tcamp	mapflag	nosave	SavePoint
+// The official one, which would keep General Muster from being put back into his room.
+1@tcamp	mapflag	monster_noteleport	off
+
+// OnPCLoadMapEvent and OnPCDieEvent don't run in an instance's own scripts, so this one passes them on.
+-	script	ThorLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("1@tcamp", .@run))
+		doevent instance_npcname("ThorBase", .@run) + "::OnThorMarks";
+	end;
+
+OnPCDieEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("1@tcamp", .@run))
+		donpcevent instance_npcname("ThorBase", .@run) + "::OnThorDeath";
+	end;
+}
+
+1@tcamp,1,1,0	script	ThorBase	-1,{
+	end;
+
+OnInit:
+	setarray .Jobs$, "infirmary", "canteen", "flag", "horn";
+	setarray .JobX, 197, 201, 138, 121;
+	setarray .JobY, 47, 82, 113, 179;
+	setarray .Went$, "the infirmary has gone home", "the stew has gone bad", "the flag has gone to the laundry",
+		"the horn has gone off for the last time";
+	setarray .Leaves$, "His guards come from the infirmary. Each one who falls is patched up once, after 10 seconds.",
+		"The canteen is open. Every 30 seconds, the cook brings him a bowl, and it does him good if it gets there.",
+		"The flag is here. He takes half damage within 6 cells of it.",
+		"The horn works. Every 30 seconds, it draws breath through the steam pipe and calls three more soldiers.";
+	.Soldier = 31956;
+	.Guard = 31957;
+	.Cook = 31958;
+	.General = 31955;
+	.Brawl = 3;			// how many come for a mistake, for one player
+
+	// The infirmary. Row 1 is under the north wall.
+	setarray .BedX[1], 193, 199, 205, 193, 199, 193, 199, 193;
+	setarray .BedY[1], 57, 57, 57, 40, 40, 34, 34, 28;
+	setarray .Row[1], 1, 1, 1, 2, 2, 3, 3, 4;
+	setarray .Patient$[1], "Private Moan", "Private Groan", "Private Sniff", "Private Ache", "Private Wince",
+		"Private Shiver", "Private Limp", "Private Faint";
+	setarray .Ails$[1], "My hair hurts. Only when it's combed.", "I can't see anything that's behind me.",
+		"My left foot is asleep, and I don't want to wake it.", "I've got a cough. It comes and goes. It's gone.",
+		"I have tomorrow's headache. It's going to be a bad one.", "I swallowed a button. It wasn't even mine.",
+		"My shadow's too long. Look at it. That can't be right.", "I'm allergic to mornings. It runs in the platoon.";
+	// The clues: the beds each one fits (bed 1 is bit 1), and what's said if the doctor's is one of them or isn't.
+	// The last one goes by the row of whoever says it.
+	setarray .Fits, 14, 338, 340, 480, 240, 62, 120;
+	.SameRow = 7;
+	setarray .Yes$, "He's in the row under the north wall.", "His bed stands against the west wall.",
+		"There's an even number on his bed.", "The number on his bed is higher than 4.",
+		"He sleeps head to head with somebody.", "There's a fence at the foot of his bed.",
+		"The number on his bed is 3, 4, 5 or 6.", "He's in my row.";
+	setarray .No$, "He isn't in the row under the north wall.", "His bed doesn't stand against the west wall.",
+		"There's an odd number on his bed.", "The number on his bed is 4 or less.",
+		"Nobody sleeps head to head with him.", "There's no fence at the foot of his bed.",
+		"The number on his bed is 1, 2, 7 or 8.", "He isn't in my row.";
+
+	// The canteen. There's one of each on the shelf, and the least they can add up to is .Foul, so it never runs out.
+	setarray .Thing$, "salt", "onions", "coal", "an old boot", "gun oil", "a sock";
+	setarray .ThingLo, 1, 2, 3, 4, 5, 6;
+	setarray .ThingHi, 2, 4, 6, 8, 9, 12;
+	.Foul = 21;
+	.Smelled = 25;
+
+	// The flag. Each sentry walks a lane of his own from one end to the other and back: the first in front of the hall,
+	// the second from there to the cart. Cells south of y 96 are out of sight behind the wall, so neither walks there.
+	.CartX = 181;
+	.CartY = 97;
+	setarray .EndX, 134, 156, 160, 183;
+	setarray .LaneY, 98, 96;
+	.Sees = 6;
+	// The numbers below count ticks of .Tick milliseconds.
+	.Tick = 300;
+	.Stop = 7;
+	.Talk = 13;
+
+	// The horn: the way of the steam, and for each valve, where it is on that way.
+	setarray .PipeX, 114, 127, 127, 109;
+	setarray .PipeY, 183, 183, 176, 176;
+	setarray .AtX, 119, 125, 127, 121, 113;
+	setarray .AtY, 183, 183, 179, 176, 176;
+	setarray .Speed, 130, 122, 114, 107, 100;	// milliseconds a cell, for each valve that's shut
+	.Puff = 20;
+	.Window = 3;			// cells before and after a valve, and one more for every two that are shut
+	.Scald = 6;
+
+	// The squads, in the corridor to the control room
+	setarray .SquadX, 150, 131, 112, 94;
+	.SquadY = 98;
+	.Squad = 7;
+
+	// The control room
+	.MidX = 42;
+	.MidY = 96;
+	.MicX = 47;
+	.MicY = 96;
+	.DoorX = 68;
+	.DoorY = 97;
+	.FlagX = 38;
+	.FlagY = 107;
+	.PipesX = 38;
+	.PipesY = 84;
+	setarray .Order$, "ABOUT FACE!", "AT EASE!", "DISMISSED!";
+	setarray .Cost, 1, 2, 3;
+	setarray .Does$, "The next shells hit him", "He rests for 8 seconds", "The soldiers go home";
+	.Most = 6;
+	.Echo = 17;			// between two orders
+	.RowEvery = 67;
+	.RowOf = 3;
+	.RowHp = 60;			// percent of a soldier's HP
+	.RowMost = 12;			// no more come in while there are that many
+	.SaluteEvery = 47;
+	.Warn = 7;
+	.Shells = 4;			// besides one for each player
+	.ShellSize = 2;
+	.Hurt = 30;
+	.MostShells = 6;		// that count when they land on him, each for 1% of his HP
+	.Ease = 27;
+	.EaseHurts = 60;
+	.Off = 100;
+	.ChargeFrom = 50;
+	.ChargeEvery = 133;
+	.ChargeFor = 40;
+	.ChargeHits = 40;
+	.WalkFor = 40;			// until he gives up on the microphone or the flag
+	.Testing = 10;			// from his first step to CHARGE! at the least, so that there's time to stop him
+	.CalmFrom = 30;			// percent of his HP: below it, he has nothing but soldiers and shells
+	.GuardOf = 4;
+	.Patch = 33;
+	.BowlEvery = 100;
+	.BowlHeals = 4;
+	.BowlHits = 25;
+	.BowlFor = 67;
+	.FlagNear = 6;
+	.FlagEvery = 150;
+	.FlagFor = 10;
+	.HornEvery = 100;
+	.Breath = 24;
+	.Stand = 10;
+	.Steam = 10;
+	setarray .Salutes$, "PRESENT ARMS! All of them!", "SALUTE! I'll show you how it's done!",
+		"Artillery! Say good morning!", "I said SALUTE!";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("1@tcamp");
+	'Puff$ = instance_npcname("Steam#tbpuff");
+	'Flag$ = instance_npcname("The Flag#tb");
+	'Mic$ = instance_npcname("Microphone#tb");
+	'Muster$ = instance_npcname("General Muster#tb");
+	'Stand$ = instance_npcname("The Flag#tbroom");
+	'Pipes$ = instance_npcname("Steam Pipe#tb");
+	for (.@i = 0; .@i < 2; .@i++) {
+		'Sentry$[.@i] = instance_npcname("Sentry#tbsen" + .@i);
+		npcspeed 250, 'Sentry$[.@i];
+	}
+	disablenpc 'Puff$;
+	disablenpc 'Stand$;
+	disablenpc 'Pipes$;
+	callsub S_Post;
+	'Shelf = 63;
+	// Everybody in the infirmary knows one thing about the doctor's bed. All eight together, or the third, fourth and
+	// seventh of them alone, leave one bed, and no single one does.
+	'Doctor = rand(1, 8);
+	for (.@b = 1; .@b < 9; .@b++)
+		.@clue[.@b] = .@b - 1;
+	for (.@b = 8; .@b > 1; .@b--) {
+		.@k = rand(1, .@b);
+		.@was = .@clue[.@b];
+		.@clue[.@b] = .@clue[.@k];
+		.@clue[.@k] = .@was;
+	}
+	if (.@clue[8] == .SameRow) {	// from the only bed in its row, that would name it
+		.@clue[8] = .@clue[1];
+		.@clue[1] = .SameRow;
+	}
+	for (.@b = 1; .@b < 9; .@b++) {
+		.@c = .@clue[.@b];
+		.@fits = .@c == .SameRow ? .Row[.@b] == .Row['Doctor] : .Fits[.@c] >> 'Doctor & 1;
+		'Says$[.@b] = .@fits ? .Yes$[.@c] : .No$[.@c];
+	}
+	initnpctimer;
+	end;
+
+OnTimer300:
+	initnpctimer;
+	if (!getmapusers('Map$))
+		end;
+	freeloop(1);
+	'Clock++;
+	switch ('Part) {
+	case 0:
+		callsub S_Brawls;
+		callsub S_Sentries;
+		callsub S_Carry;
+		callsub S_Steam;
+		break;
+	case 1: callsub S_Alarm; break;
+	case 2: callsub S_Meet; break;
+	case 3: callsub S_Fight; break;
+	case 4: callsub S_Over; break;
+	}
+	end;
+
+// OnThorMarks: the attached player has just come onto the map (ThorLoad).
+OnThorMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap: the jobs that are left and where the flag goes, then the squads, then what's
+// in the general's room.
+S_Marks:
+	for (.@i = 0; .@i < 4; .@i++) {
+		viewpoint 'Part || 'Done & 1 << .@i ? 2 : 1, .JobX[.@i], .JobY[.@i], 1 + .@i, 0xFFE070;
+		viewpoint 'Part == 1 && 'Foes[3 + .@i] ? 1 : 2, .SquadX[.@i], .SquadY, 5 + .@i, 0xFF9944;
+	}
+	viewpoint 'Carrier ? 1 : 2, .CartX, .CartY, 9, 0x66CCFF;
+	viewpoint 'Part && 'Part < 4 ? 1 : 2, .MicX, .MicY, 10, 0xFF4444;
+	viewpoint 'Part == 3 && 'Left & 4 ? 1 : 2, .FlagX, .FlagY, 11, 0xFF9944;
+	viewpoint 'Part == 3 && 'Left & 8 ? 1 : 2, .PipesX, .PipesY, 12, 0x66CCFF;
+	return;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Say "<text>"{, <color>}
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+// S_By <x>, <y>, <cells>: whether a living player is that close to the point.
+S_By:
+	return callfunc("F_Living", 'Map$, getarg(0), getarg(1), getarg(2));
+
+//----- Whoever has to fall -----
+// S_Muster <group>, <x>, <y>, <cells>, <count>, <monster>, "<name>": that many of them, at most that far from the
+// point.
+S_Muster:
+	.@g = getarg(0);
+	.@far = getarg(3);
+	areamonster 'Map$, getarg(1) - .@far, getarg(2) - .@far, getarg(1) + .@far, getarg(2) + .@far, getarg(6), getarg(5),
+		getarg(4);
+	.@had = 'Foes[.@g];
+	for (.@i = 0; .@i < getarg(4); .@i++)
+		setd "'Foe" + .@g + "[" + (.@had + .@i) + "]", $@mobid[.@i];
+	'Foes[.@g] = .@had + getarg(4);
+	return;
+
+// S_Times <count>: half as many again for each player after the first.
+S_Times:
+	.@players = getmapusers('Map$);
+	return getarg(0) * (1 + max(1, min(6, .@players))) / 2;
+
+// S_Left <group>: how many of them are alive. The others leave the array.
+S_Left:
+	.@g = getarg(0);
+	for (.@i = 0; .@i < 'Foes[.@g]; .@i++) {
+		.@gid = getd("'Foe" + .@g + "[" + .@i + "]");
+		if (!callfunc("F_Alive", .@gid))
+			continue;
+		setd "'Foe" + .@g + "[" + .@left + "]", .@gid;
+		.@left++;
+	}
+	'Foes[.@g] = .@left;
+	return .@left;
+
+// S_Away <group>: whoever's left of them goes.
+S_Away:
+	.@n = callsub(S_Left, getarg(0));
+	for (.@i = 0; .@i < .@n; .@i++)
+		removemonster getd("'Foe" + getarg(0) + "[" + .@i + "]");
+	'Foes[getarg(0)] = 0;
+	return;
+
+//----- The four jobs -----
+// S_Brawls: whether anybody who came for a mistake has been dealt with.
+S_Brawls:
+	for (.@g = 0; .@g < 3; .@g++) {
+		if (!'Foes[.@g])
+			continue;
+		if (callsub(S_Left, .@g))
+			continue;
+		switch (.@g) {
+		case 0:
+			enablenpc instance_npcname("Bed " + 'Sick + "#tbbed" + 'Sick);
+			callsub S_Say, .Patient$['Sick] + " goes back to bed. He says he feels worse.";
+			break;
+		case 1:
+			callsub S_Say, "Nobody's watching the pot. It's at " + 'Taste + ", and the shelf is full again.";
+			break;
+		case 2:
+			callsub S_Post;
+			callsub S_Say, "Two new sentries take over. Nobody has told them why.";
+			break;
+		}
+	}
+	return;
+
+// S_Job <job>: it's done. After the second, somebody notices.
+S_Job:
+	'Done |= 1 << getarg(0);
+	.@n = callfunc("F_BitCount", 'Done);
+	callsub S_Say, .@n + " of 2: " + .Went$[getarg(0)] + ".", 0x99DD77;
+	soundeffectall "se_ding1.wav", 0, 'Map$;
+	if (.@n > 1) {
+		'Part = 1;
+		'Beat = 0;
+	}
+	callsub S_Remark;
+	return;
+
+// OnAccuse: the attached player says that whoever's in bed @tbbed is the doctor.
+OnAccuse:
+	if ('Part || 'Done & 1 || 'Foes[0])
+		end;
+	.@b = @tbbed;
+	detachrid;
+	.@bed$ = instance_npcname("Bed " + .@b + "#tbbed" + .@b);
+	if (.@b == 'Doctor) {
+		for (.@i = 1; .@i < 9; .@i++) {
+			if (.@i != .@b)
+				disablenpc instance_npcname("Bed " + .@i + "#tbbed" + .@i);
+		}
+		setnpcdisplay .@bed$, "Major Ailing#tbbed" + .@b;
+		npctalk "Major Ailing : All right! All right. Everybody's well. Go home, the lot of you.", .@bed$;
+		callsub S_Job, 0;
+		end;
+	}
+	'Wrong |= 1 << .@b;
+	'Sick = .@b;
+	disablenpc .@bed$;
+	callsub S_Muster, 0, .BedX[.@b], .BedY[.@b], 1, 1, .Soldier, .Patient$[.@b];
+	callsub S_Muster, 0, .BedX[.@b], .BedY[.@b], 3, callsub(S_Times, .Brawl) - 1, .Guard, "Orderly";
+	callsub S_Say, .Patient$[.@b] + " : Me? I'm SICK! Orderlies! This one says I'm a doctor!", 0xFFB366;
+	end;
+
+// OnStew: the attached player puts @tbthing in the pot.
+OnStew:
+	if ('Part || 'Done & 2 || 'Foes[1] || !('Shelf & 1 << @tbthing))
+		end;
+	.@i = @tbthing;
+	detachrid;
+	'Shelf -= 1 << .@i;
+	.@more = rand(.ThingLo[.@i], .ThingHi[.@i]);
+	'Taste += .@more;
+	.@pot$ = instance_npcname("Stew Pot#tb");
+	npctalk "In goes " + .Thing$[.@i] + ": +" + .@more + ", and the stew is at " + 'Taste + ".", .@pot$;
+	if ('Taste >= .Smelled) {
+		'Taste /= 2;
+		'Shelf = 63;
+		callsub S_Muster, 1, .JobX[1], .JobY[1], 4, callsub(S_Times, .Brawl), .Guard, "Kitchen Orderly";
+		callsub S_Say, "Corporal Slop : Who put " + .Thing$[.@i] + " in my stew? HELP!", 0xFFB366;
+	} else if ('Taste >= .Foul)
+		callsub S_Job, 1;
+	donpcevent .@pot$ + "::OnTaste";
+	end;
+
+// S_Post: both sentries start again, the first at the west end of his lane and the second at the east end. So while one
+// walks west, the other walks east, and nobody's looking at the middle.
+S_Post:
+	for (.@i = 0; .@i < 2; .@i++) {
+		movenpc 'Sentry$[.@i], .EndX[.@i * 3], .LaneY[.@i];
+		enablenpc 'Sentry$[.@i];
+		'To[.@i] = !.@i;	// which end they're on their way to, and so which way they look: 0 west, 1 east
+		'Goes[.@i] = 0;
+		'Turns[.@i] = 0;
+		'Wait[.@i] = 'Clock + .Stop;
+		'Held[.@i] = 0;
+	}
+	return;
+
+// S_Sentries: they walk their lanes, and stop at each end. They only turn together: whoever gets there first waits for
+// the other, since their lanes aren't equally long and either can be held up.
+S_Sentries:
+	if ('Foes[2])
+		return;
+	.@turn = 'Turns[0] && 'Turns[1] && 'Clock >= 'Wait[0] && 'Clock >= 'Wait[1];
+	for (.@i = 0; .@i < 2; .@i++) {
+		if ('Clock < 'Wait[.@i] || ('Turns[.@i] && !.@turn))
+			continue;
+		if (!'Goes[.@i]) {
+			if ('Turns[.@i])
+				'To[.@i] = 'To[.@i] ? 0 : 1;
+			'Turns[.@i] = 0;
+			'Goes[.@i] = 1;
+			npcwalkto .EndX[.@i * 2 + 'To[.@i]], .LaneY[.@i], 'Sentry$[.@i];
+			continue;
+		}
+		getmapxy .@m$, .@x, .@y, BL_NPC, 'Sentry$[.@i];
+		if (.@x == .EndX[.@i * 2 + 'To[.@i]]) {
+			'Goes[.@i] = 0;
+			'Turns[.@i] = 1;
+			'Wait[.@i] = 'Clock + .Stop;
+		} else if (.@x != 'WasX[.@i]) {
+			'WasX[.@i] = .@x;
+			'Slow[.@i] = 0;
+		} else {
+			'Slow[.@i]++;
+			if ('Slow[.@i] % 4 == 0)
+				'Goes[.@i] = 0;		// something has stopped him, so he sets off again
+		}
+	}
+	return;
+
+// OnSentry: the attached player talks to sentry @tbsen, who stops and looks at them for as long as it takes.
+OnSentry:
+	.@i = @tbsen;
+	if ('Part || 'Foes[2])
+		end;
+	if ('Carrier == getcharid(3)) {
+		detachrid;
+		callsub S_Seen;
+		end;
+	}
+	detachrid;
+	if ('Clock < 'Held[.@i])
+		end;
+	npcstop 'Sentry$[.@i];
+	'Goes[.@i] = 0;
+	'Held[.@i] = 'Wait[.@i] = 'Clock + .Talk;
+	npctalk "Password? No, wait. I'm not supposed to tell you that there is one.", 'Sentry$[.@i];
+	end;
+
+// OnFlag: the attached player takes the flag down.
+OnFlag:
+	if ('Part || 'Done & 4 || 'Carrier || 'Foes[2])
+		end;
+	'Carrier = getcharid(3);
+	.@who$ = strcharinfo(0);
+	detachrid;
+	disablenpc 'Flag$;
+	callsub S_Say, .@who$ + " has the flag. The laundry cart is at the east end of the corridor.";
+	callsub S_Remark;
+	end;
+
+// S_Carry: whoever has the flag gets to the cart, is seen, or isn't there any more. Hiding is no use: it's a big flag.
+S_Carry:
+	if (!'Carrier)
+		return;
+	.@gone = getmapxy(.@m$, .@x, .@y, BL_PC, 'Carrier);
+	if (!.@gone)
+		.@gone = .@m$ != 'Map$ || isdead('Carrier);
+	if (.@gone) {
+		callsub S_Back;
+		callsub S_Say, "The flag is back on its pole.", 0xFFB366;
+		return;
+	}
+	if (distance(.@x, .@y, .CartX, .CartY) <= 2) {
+		'Carrier = 0;
+		callsub S_Job, 2;
+		return;
+	}
+	if ('Clock % 5 == 0)
+		showscript "[ The flag ]", 'Carrier, AREA;
+	for (.@i = 0; .@i < 2; .@i++) {
+		if ('Clock < 'Held[.@i])
+			continue;
+		getmapxy .@m$, .@sx, .@sy, BL_NPC, 'Sentry$[.@i];
+		.@ahead = 'To[.@i] ? .@x - .@sx : .@sx - .@x;
+		.@side = max(.@y - .@sy, .@sy - .@y);
+		if (.@ahead < 1 || .@ahead > .Sees || .@side > .@ahead)
+			continue;
+		if (callfunc("F_InSight", 'Map$, .@sx, .@sy, .@x, .@y)) {
+			callsub S_Seen;
+			return;
+		}
+	}
+	return;
+
+S_Back:
+	'Carrier = 0;
+	enablenpc 'Flag$;
+	callsub S_Remark;
+	return;
+
+// S_Seen: a sentry has seen the flag go by, and both of them drop what they're doing.
+S_Seen:
+	callsub S_Back;
+	.@n = callsub(S_Times, 2);
+	for (.@i = 0; .@i < 2; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, 'Sentry$[.@i];
+		npcstop 'Sentry$[.@i];
+		disablenpc 'Sentry$[.@i];
+		callsub S_Muster, 2, .@x, .@y, 1, .@i ? .@n / 2 : .@n - .@n / 2, .Guard, "Sentry";
+	}
+	callsub S_Say, "A sentry has seen the flag! It's back on its pole, and both of them want a word.", 0xFFB366;
+	return;
+
+// S_Steam: a puff of it comes along the pipe ('Leg is the corner it's on its way to), and then the next one.
+S_Steam:
+	if ('Done & 8)
+		return;
+	if (!'Leg) {
+		if ('Clock < 'PuffAt)
+			return;
+		'PuffAt = 'Clock + .Puff;
+		npcstop 'Puff$;
+		movenpc 'Puff$, .PipeX[0], .PipeY[0];
+		enablenpc 'Puff$;
+		npcspeed .Speed[callfunc("F_BitCount", 'Shut)], 'Puff$;
+		callsub S_Leg, 1;
+		return;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC, 'Puff$;
+	if (distance(.@x, .@y, .PipeX['Leg], .PipeY['Leg]) > ('Leg == 3 ? 0 : 2) && 'Clock < 'PuffAt + .Puff)
+		return;
+	if ('Leg == 3 || 'Clock >= 'PuffAt + .Puff) {
+		disablenpc 'Puff$;
+		'Leg = 0;
+		return;
+	}
+	callsub S_Leg, 'Leg + 1;
+	return;
+
+S_Leg:
+	'Leg = getarg(0);
+	npcwalkto .PipeX['Leg], .PipeY['Leg], 'Puff$;
+	return;
+
+// OnValve: the attached player shuts valve @tbvalve, which holds if the steam is there.
+OnValve:
+	if ('Part || 'Done & 8)
+		end;
+	.@i = @tbvalve;
+	if ('Shut & 1 << .@i) {
+		dispbottom "This one is shut, and it's staying shut.", 0xCCCCCC;
+		end;
+	}
+	.@valve$ = instance_npcname("Valve " + (.@i + 1) + "#tbvalve" + .@i);
+	getmapxy .@m$, .@x, .@y, BL_NPC, 'Puff$;
+	if (!'Leg || distance(.@x, .@y, .AtX[.@i], .AtY[.@i]) > .Window + callfunc("F_BitCount", 'Shut) / 2) {
+		specialeffect EF_SMOKE, AREA, .@valve$;
+		callfunc "F_Struck", getcharid(3), .Scald, "The steam wasn't there, and the valve didn't hold. It's hot.";
+		end;
+	}
+	detachrid;
+	'Shut |= 1 << .@i;
+	setnpcdisplay .@valve$, "Valve " + (.@i + 1) + "#tbvalve" + .@i, 4_EP20_DEVICE_BLUE;
+	soundeffectall "se_door01.wav", 0, 'Map$;
+	.@n = callfunc("F_BitCount", 'Shut);
+	if (.@n < 5) {
+		npctalk "Clunk. " + .@n + " of 5 are shut.", .@valve$;
+		end;
+	}
+	disablenpc 'Puff$;
+	for (.@i = 0; .@i < 5; .@i++)
+		specialeffect EF_FIREPILLARBOMB, AREA, instance_npcname("Valve " + (.@i + 1) + "#tbvalve" + .@i);
+	soundeffectall "horn.wav", 0, 'Map$;
+	callsub S_Job, 3;
+	end;
+
+//----- The alarm -----
+// S_Alarm: the loudspeaker says so, everybody leaves their posts, and the squads come.
+S_Alarm:
+	'Beat++;
+	switch ('Beat) {
+	case 7:
+		callsub S_Quiet;
+		soundeffectall "se_prtchbell_02.wav", 0, 'Map$;
+		callsub S_Say, "Loudspeaker : Attention. It seems that " + .Went$[callsub(S_Which, 'Done, 0)] + ", and "
+			+ .Went$[callsub(S_Which, 'Done, 1)] + ". Somebody is doing this.", 0xFFB366;
+		break;
+	case 19:
+		'Left = 15 - 'Done;
+		callsub S_Say, "Loudspeaker : The " + .Jobs$[callsub(S_Which, 'Left, 0)] + " and the "
+			+ .Jobs$[callsub(S_Which, 'Left, 1)] + " are locked. General Muster has the use of both.", 0xFFB366;
+		break;
+	case 31:
+		for (.@i = 0; .@i < 4; .@i++)
+			callsub S_Muster, 3 + .@i, .SquadX[.@i], .SquadY, 4, callsub(S_Times, .Squad), .Soldier, "Base Soldier";
+		callsub S_Say, "Four squads are in the long corridor. General Muster is in the control room, at its west end, "
+			+ "and he won't see you until all four have fallen.", 0xFFB366;
+		callsub S_Remark;
+		break;
+	}
+	if ('Beat < 32 || 'Beat % 3)
+		return;
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!'Foes[3 + .@i])
+			continue;
+		if (callsub(S_Left, 3 + .@i))
+			.@up++;
+		else
+			.@fell = true;
+	}
+	if (.@fell)
+		callsub S_Remark;
+	if (.@up)
+		return;
+	callsub S_Say, "The corridor is quiet. General Muster will see you now.";
+	callsub S_Enter;
+	return;
+
+// S_Quiet: everybody who only stood around is gone, and so is whatever was going on.
+S_Quiet:
+	for (.@g = 0; .@g < 3; .@g++)
+		callsub S_Away, .@g;
+	'Carrier = 0;
+	for (.@i = 0; .@i < 10; .@i++)
+		disablenpc instance_npcname("Base Soldier#tbs" + .@i);
+	for (.@i = 1; .@i < 9; .@i++)
+		disablenpc instance_npcname("Bed " + .@i + "#tbbed" + .@i);
+	for (.@i = 0; .@i < 5; .@i++)
+		disablenpc instance_npcname("Valve " + (.@i + 1) + "#tbvalve" + .@i);
+	for (.@i = 0; .@i < 2; .@i++)
+		disablenpc 'Sentry$[.@i];
+	disablenpc 'Puff$;
+	disablenpc 'Flag$;
+	donpcevent instance_npcname("Stew Pot#tb") + "::OnTaste";
+	disablenpc instance_npcname("Corporal Slop#tb");
+	callsub S_Remark;
+	return;
+
+//----- General Muster -----
+// S_Enter: he takes his place in the control room, and nobody can hurt him yet.
+S_Enter:
+	'Part = 2;
+	disablenpc 'Muster$;
+	monster 'Map$, .MidX, .MidY, "--ja--", .General, 1;
+	'Boss = $@mobid[0];
+	'Full = getmonsterinfo(.General, MOB_MAXHP);
+	callsub S_Mood, 4;
+	callsub S_Remark;
+	return;
+
+// S_Mood <mood>: 0 he fights, 1 he's at ease, 2 he's on his way to the microphone, 3 to the flag, 4 he's waiting for
+// somebody to fight.
+S_Mood:
+	if ('Mood == 4 || getarg(0) == 4)
+		setunitdata 'Boss, UMOB_DMGIMMUNE, getarg(0) == 4;
+	'Mood = getarg(0);
+	callfunc "F_BossHold", 'Boss;
+	.@mode = getmonsterinfo(.General, MOB_MODE);
+	if (!'Mood)
+		setunitdata 'Boss, UMOB_MODE, .@mode;
+	else if ('Mood == 2 || 'Mood == 3)
+		setunitdata 'Boss, UMOB_MODE, .@mode & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST | MD_CASTSENSORIDLE |
+			MD_CASTSENSORCHASE);
+	return;
+
+// S_Meet: he doesn't start before somebody is there.
+S_Meet:
+	if (!callsub(S_By, .MidX, .MidY, 14))
+		return;
+	'Part = 3;
+	'Beat = 0;
+	'RowAt = 34;
+	'SaluteAt = .SaluteEvery;
+	'BowlAt = .BowlEvery;
+	'VisitAt = .FlagEvery;
+	'HornAt = .HornEvery;
+	callsub S_Mood, 0;
+	if ('Left & 1)
+		callsub S_Muster, 8, .MidX, .MidY, 3, callsub(S_Times, .GuardOf), .Guard, "General's Guard";
+	if ('Left & 4)
+		enablenpc 'Stand$;
+	if ('Left & 8)
+		enablenpc 'Pipes$;
+	donpcevent 'Mic$ + "::OnStripes";
+	callsub S_Say, "General Muster : You're not on the list! NOBODY who isn't on the list is on the list!", 0xFFB366;
+	callsub S_Remark;
+	return;
+
+// S_Fight: one tick of it.
+S_Fight:
+	if (!callfunc("F_Alive", 'Boss)) {
+		callsub S_Won;
+		return;
+	}
+	.@n = getareaunits(BL_PC, 'Map$, 28, 72, 79, 120, .@aids);
+	'Here = 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		'Who['Here] = .@aids[.@i];
+		'Here++;
+	}
+	if (!'Here) {
+		if ('Mood != 4) {
+			callsub S_Mood, 4;
+			unitwarp 'Boss, 'Map$, .MidX, .MidY;
+			'Shots = 0;
+			callsub S_Say, "General Muster goes back to his place, and waits for you.";
+		}
+		return;
+	}
+	if ('Mood == 4)
+		callsub S_Mood, 0;
+	'Beat++;
+	getunitdata 'Boss, .@mob;
+	'BossX = .@mob[UMOB_X];
+	'BossY = .@mob[UMOB_Y];
+	'Share = .@mob[UMOB_HP] / ('Full / 100);
+	if ('BossX > 63) {
+		unitwarp 'Boss, 'Map$, .MidX, .MidY;
+		'BossX = .MidX;
+		'BossY = .MidY;
+	}
+	'Works = 'Share > .CalmFrom && 'Beat >= 'OffTill;	// whether what was left standing does
+	switch ('Beat) {
+	case 12:
+		callsub S_Say, "The microphone by his chair is on. Every soldier who falls is a stripe for all of you, and "
+			+ "stripes buy orders there.";
+		break;
+	case 24:
+	case 36:
+		.@i = callsub(S_Which, 'Left, 'Beat / 12 - 2);
+		callsub S_Say, .Leaves$[.@i], 0xFFB366;
+		break;
+	}
+	callsub S_Rows;
+	callsub S_Moods;
+	callsub S_Salute;
+	if ('Left & 1)
+		callsub S_Patch;
+	if ('Left & 2)
+		callsub S_Bowl;
+	if ('Left & 8)
+		callsub S_Horn;
+	if ('Charge && 'Beat >= 'Charge) {
+		'Charge = 0;
+		callsub S_Pace;
+	}
+	callsub S_Power;
+	'Best = callsub(S_Best);
+	return;
+
+// S_Which <jobs>, <first or second>: one of the two jobs in 'Done or 'Left: 0 for the first of them, 1 for the second.
+S_Which:
+	.@skip = getarg(1);
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!(getarg(0) & 1 << .@i))
+			continue;
+		if (!.@skip)
+			return .@i;
+		.@skip--;
+	}
+	return 0;
+
+// S_Fallen: every soldier who has fallen is a stripe.
+S_Fallen:
+	.@had = 'Foes[7];
+	.@left = callsub(S_Left, 7);
+	if (.@left < .@had)
+		callsub S_Stripes, .@had - .@left;
+	return;
+
+// S_Rows: three more soldiers come in now and then.
+S_Rows:
+	callsub S_Fallen;
+	if ('Beat < 'RowAt)
+		return;
+	'RowAt = 'Beat + .RowEvery;
+	callsub S_Row;
+	return;
+
+// S_Row: three soldiers come in from the door. In a party they take less damage instead of being more, so that there
+// are as many stripes for one player as for six.
+S_Row:
+	.@had = 'Foes[7];
+	if (.@had >= .RowMost)
+		return;
+	callsub S_Muster, 7, .DoorX, .DoorY, 3, .RowOf, .Soldier, "Base Soldier";
+	for (.@i = .@had; .@i < 'Foes[7]; .@i++) {
+		.@gid = getd("'Foe7[" + .@i + "]");
+		callfunc "F_Lesser", .@gid, .RowHp;
+		setunitdata .@gid, UMOB_DAMAGETAKEN, callsub(S_Share);
+		unitattack .@gid, 'Who[rand('Here)];
+	}
+	callsub S_Pace;
+	return;
+
+// S_Share: how much of the damage whoever's in the room takes. Each player after the first counts for half as much HP
+// again, as in F_MemBossHp, but that many don't fit in the general's HP.
+S_Share:
+	.@players = getmapusers('Map$);
+	return 200 / (1 + max(1, min(6, .@players)));
+
+S_Stripes:
+	.@n = 'Stripes + getarg(0);
+	.@n = min(.Most, .@n);
+	if (.@n == 'Stripes)
+		return;
+	'Stripes = .@n;
+	donpcevent 'Mic$ + "::OnStripes";
+	npctalk "Stripes: " + 'Stripes, 'Mic$;
+	return;
+
+// S_Pace: how hard and how fast the soldiers in the room are: more so after CHARGE! It counts nobody (S_Rows, S_Patch).
+S_Pace:
+	.@more = 'Charge ? 100 + .ChargeHits : 100;
+	for (.@g = 7; .@g < 10; .@g++) {
+		.@kind = .@g == 7 ? .Soldier : .Guard;
+		for (.@i = 0; .@i < 'Foes[.@g]; .@i++) {
+			.@gid = getd("'Foe" + .@g + "[" + .@i + "]");
+			if (!callfunc("F_Alive", .@gid))
+				continue;
+			setunitdata .@gid, UMOB_ATKMIN, getmonsterinfo(.@kind, MOB_ATKMIN) * .@more / 100;
+			setunitdata .@gid, UMOB_ATKMAX, getmonsterinfo(.@kind, MOB_ATKMAX) * .@more / 100;
+			setunitdata .@gid, UMOB_SPEED, 'Charge ? 90 : getmonsterinfo(.@kind, MOB_SPEED);
+		}
+	}
+	return;
+
+// S_Power: how much damage he takes and does now.
+S_Power:
+	.@taken = callsub(S_Share);
+	if ('Mood == 1)
+		.@taken = .@taken * (100 + .EaseHurts) / 100;
+	if ('Left & 4 && 'Works && distance('BossX, 'BossY, .FlagX, .FlagY) <= .FlagNear)
+		.@taken /= 2;
+	if (.@taken != 'Takes) {
+		'Takes = .@taken;
+		setunitdata 'Boss, UMOB_DAMAGETAKEN, 'Takes;
+	}
+	.@hits = 'Beat < 'FedTill ? 100 + .BowlHits : 100;
+	if (.@hits != 'Hits) {
+		'Hits = .@hits;
+		setunitdata 'Boss, UMOB_ATKMIN, getmonsterinfo(.General, MOB_ATKMIN) * 'Hits / 100;
+		setunitdata 'Boss, UMOB_ATKMAX, getmonsterinfo(.General, MOB_ATKMAX) * 'Hits / 100;
+	}
+	return;
+
+// S_Toward <monster>, <x>, <y>, <to x>, <to y>: one leg of its way from the first point to the second. The general's
+// chair is on a platform that's only open to the west, so the way from one side of it to the other goes around its
+// north or south end.
+S_Toward:
+	.@x = getarg(1);
+	.@y = getarg(2);
+	.@tx = getarg(3);
+	.@ty = getarg(4);
+	.@level = .@y > 92 && .@y < 101;	// with the platform
+	.@west = .@x < 47 || (.@x < 53 && .@level);
+	if (.@x > 61 && .@ty < 89) {	// from the door around the room's southeast corner
+		.@tx = 58;
+		.@ty = 91;
+	} else if (.@west != (.@tx < 48 || (.@tx < 53 && .@ty > 92 && .@ty < 101))) {
+		if (.@west)
+			.@tx = .@x < 45 || .@level ? 46 : 55;
+		else
+			.@tx = .@x > 56 || .@level ? 55 : 46;
+		.@ty = .@y > 96 ? 103 : 90;
+	}
+	.@dx = .@tx - .@x;
+	.@dy = .@ty - .@y;
+	.@far = max(.@dx, -.@dx, .@dy, -.@dy);
+	if (.@far > 10) {
+		.@dx = .@dx * 10 / .@far;
+		.@dy = .@dy * 10 / .@far;
+	}
+	callfunc "F_WalkTo", getarg(0), .@x + .@dx, .@y + .@dy;
+	return;
+
+// S_Moods: when he goes to the microphone or the flag, and what he does there.
+S_Moods:
+	switch ('Mood) {
+	case 0:
+		if ('Share <= .ChargeFrom && 'Share > .CalmFrom && 'Beat >= 'ChargeAt) {
+			'ChargeAt = 'Beat + .ChargeEvery;
+			'MoodTill = 'Beat + .WalkFor;
+			callsub S_Mood, 2;
+			callsub S_Say, "General Muster is on his way to the microphone. He can't get at it while one of you is "
+				+ "beside it.", 0xFFB366;
+		} else if ('Left & 4 && 'Works && 'Beat >= 'VisitAt) {
+			'VisitAt = 'Beat + .FlagEvery;
+			'MoodTill = 'Beat + .WalkFor;
+			callsub S_Mood, 3;
+			unittalk 'Boss, "One moment. I haven't saluted the flag.";
+		}
+		return;
+	case 1:
+		if ('Beat < 'MoodTill)
+			return;
+		unittalk 'Boss, "Who said that? WHO SAID THAT?";
+		break;
+	case 2:
+		if ('Beat >= 'MoodTill) {
+			unittalk 'Boss, "It's taken. It's MY microphone and it's taken.";
+			break;
+		}
+		if (distance('BossX, 'BossY, .MicX, .MicY) > 2) {
+			if ('Beat % 5 == 0)
+				callsub S_Toward, 'Boss, 'BossX, 'BossY, .MicX - 1, .MicY;
+			return;
+		}
+		if (callsub(S_By, .MicX, .MicY, 2)) {
+			if ('Beat % 10 == 0)
+				unittalk 'Boss, "Excuse me. Is anybody using that?";
+			return;
+		}
+		if ('MoodTill - 'Beat > .WalkFor - .Testing) {
+			if ('Beat % 5 == 0)
+				unittalk 'Boss, "Is this on? IS THIS ON?";
+			return;
+		}
+		'Charge = 'Beat + .ChargeFor;
+		callsub S_Pace;
+		callsub S_Say, "General Muster : CHARGE! (For " + .ChargeFor * .Tick / 1000 + " seconds, every soldier runs "
+			+ "and hits " + .ChargeHits + "% harder.)", 0xFFB366;
+		break;
+	case 3:
+		if ('Beat < 'MoodTill && 'Works) {
+			if (distance('BossX, 'BossY, .FlagX, .FlagY) > 2) {
+				if ('Beat % 5 == 0)
+					callsub S_Toward, 'Boss, 'BossX, 'BossY, .FlagX, .FlagY - 1;
+				return;
+			}
+			.@till = 'Beat + .FlagFor;
+			'MoodTill = min('MoodTill, .@till);
+			return;
+		}
+		break;
+	}
+	callsub S_Mood, 0;
+	return;
+
+// S_Salute: where the shells come down is marked, and then they do.
+S_Salute:
+	if ('Shots) {
+		if ('Beat >= 'LandAt)
+			callsub S_Land;
+		return;
+	}
+	if ('Mood || 'Beat < 'SaluteAt)
+		return;
+	'SaluteAt = 'Beat + .SaluteEvery;
+	'LandAt = 'Beat + .Warn;
+	for ('Shots = 0; 'Shots < 'Here + .Shells && 'Shots < 10; 'Shots++) {
+		if ('Shots < 'Here)
+			getmapxy .@m$, .@x, .@y, BL_PC, 'Who['Shots];
+		else {
+			for (.@try = 0; .@try < 5; .@try++) {
+				.@x = 'BossX + rand(-9, 9);
+				.@y = 'BossY + rand(-9, 9);
+				if (checkcell('Map$, .@x, .@y, cell_chkpass))
+					break;
+			}
+		}
+		'ShotX['Shots] = .@x;
+		'ShotY['Shots] = .@y;
+		.@shell$ = instance_npcname("#tbshell" + 'Shots);
+		movenpc .@shell$, .@x, .@y;
+		specialeffect EF_LOCKON, AREA, .@shell$;
+	}
+	unittalk 'Boss, .Salutes$[rand(getarraysize(.Salutes$))];
+	return;
+
+S_Land:
+	.@n = 'Shots;
+	'Shots = 0;
+	if ('Turned) {
+		'Turned = 0;
+		.@n = min(.@n, .MostShells);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			movenpc instance_npcname("#tbshell" + .@i), 'BossX + rand(-1, 1), 'BossY + rand(-1, 1);
+			specialeffect EF_METEORSTORM, AREA, instance_npcname("#tbshell" + .@i);
+		}
+		callsub S_Hurt, .@n;
+		unittalk 'Boss, "WHO is aiming that?";
+		callsub S_Say, .@n + " shells land on General Muster: " + .@n + "% of his HP.", 0x99DD77;
+		return;
+	}
+	for (.@i = 0; .@i < .@n; .@i++)
+		specialeffect EF_METEORSTORM, AREA, instance_npcname("#tbshell" + .@i);
+	for (.@k = 0; .@k < 'Here; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, 'Who[.@k];
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (distance(.@x, .@y, 'ShotX[.@i], 'ShotY[.@i]) > .ShellSize)
+				continue;
+			callfunc "F_Struck", 'Who[.@k], .Hurt, "A shell landed on you. The ground is marked "
+				+ .Warn * .Tick / 1000 + " seconds before each one lands.";
+			break;
+		}
+	}
+	return;
+
+// S_Hurt <percent>: he loses that much of his HP, or gets it back if it's below 0. It never finishes him.
+S_Hurt:
+	getunitdata 'Boss, .@mob;
+	.@hp = .@mob[UMOB_HP] - 'Full / 100 * getarg(0);
+	.@least = 'Full / 100;
+	.@hp = max(.@least, .@hp);
+	setunitdata 'Boss, UMOB_HP, min('Full, .@hp);
+	return;
+
+// OnThorDeath: a player has died somewhere in the base (ThorLoad).
+OnThorDeath:
+	if ('Part != 3)
+		end;
+	if (!callfunc("F_Alive", 'Boss))
+		end;
+	callsub S_Hurt, -2;
+	unittalk 'Boss, "One down! I feel better already.";
+	end;
+
+//----- What was left standing -----
+// S_Patch: a guard who falls for the first time is back after a while, and only the second time is a stripe. While
+// everybody's dismissed, there's nobody to patch them up, so the first time counts.
+S_Patch:
+	.@had = 'Foes[8];
+	.@fell = .@had - callsub(S_Left, 8);
+	.@had = 'Foes[9];
+	.@stripes = .@had - callsub(S_Left, 9);
+	if (!'Works) {
+		.@stripes += .@fell;
+		'Patches = 0;
+	} else {
+		for (.@i = 0; .@i < .@fell; .@i++) {
+			'PatchAt['Patches] = 'Beat + .Patch;
+			'Patches++;
+		}
+	}
+	if (.@stripes)
+		callsub S_Stripes, .@stripes;
+	while ('Patches && 'PatchAt[0] <= 'Beat) {
+		deletearray 'PatchAt[0], 1;
+		'Patches--;
+		callsub S_Muster, 9, 'BossX, 'BossY, 2, 1, .Guard, "Patched-up Guard";
+		.@last = 'Foes[9] - 1;
+		callfunc "F_Lesser", getd("'Foe9[" + .@last + "]"), 50;
+		.@pace = true;
+	}
+	if (.@pace)
+		callsub S_Pace;
+	return;
+
+// S_Bowl: the cook comes in from the door and gives him the bowl.
+S_Bowl:
+	if (!'Cook) {
+		if (!'Works || 'Beat < 'BowlAt)
+			return;
+		'BowlAt = 'Beat + .BowlEvery;
+		monster 'Map$, .DoorX, .DoorY, "Corporal Slop", .Cook, 1;
+		'Cook = $@mobid[0];
+		'CookTill = 'Beat + 67;
+		callsub S_Say, "Corporal Slop has come in with a bowl of stew for the general.", 0xFFB366;
+		return;
+	}
+	if (!callfunc("F_Alive", 'Cook)) {
+		'Cook = 0;
+		callsub S_Say, "There goes the bowl.", 0x99DD77;
+		return;
+	}
+	if (!'Works || 'Beat >= 'CookTill) {
+		callsub S_NoCook;
+		return;
+	}
+	getunitdata 'Cook, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	if (distance(.@x, .@y, 'BossX, 'BossY) <= 2) {
+		callsub S_NoCook;
+		callsub S_Hurt, -.BowlHeals;
+		'FedTill = 'Beat + .BowlFor;
+		callsub S_Say, "General Muster has had his stew. It heals " + .BowlHeals + "% of his HP, and he hits "
+			+ .BowlHits + "% harder for " + .BowlFor * .Tick / 1000 + " seconds.", 0xFFB366;
+		return;
+	}
+	if ('Beat % 5 == 0)
+		callsub S_Toward, 'Cook, .@x, .@y, 'BossX, 'BossY;
+	return;
+
+S_NoCook:
+	if (callfunc("F_Alive", 'Cook))
+		removemonster 'Cook;
+	'Cook = 0;
+	return;
+
+// S_Horn: it draws breath through the pipe, and then it blows, unless somebody has stood beside the pipe long enough.
+S_Horn:
+	if (!'Works) {
+		'Drawn = 0;
+		return;
+	}
+	if (!'Drawn) {
+		if ('Beat < 'HornAt)
+			return;
+		'HornAt = 'Beat + .HornEvery;
+		'Drawn = 1;
+		'Stood = 0;
+		callsub S_Say, "The horn is drawing breath through the steam pipe. Stand beside the pipe for "
+			+ .Stand * .Tick / 1000 + " seconds to spoil it. It'll burn your fingers.", 0xFFB366;
+		return;
+	}
+	'Drawn++;
+	if ('Drawn % 4 == 2)
+		specialeffect EF_LOCKON, AREA, 'Pipes$;
+	.@who = callsub(S_By, .PipesX, .PipesY, 2);
+	if (.@who)
+		'Stood++;
+	if ('Stood >= .Stand) {
+		'Drawn = 0;
+		callfunc "F_Struck", .@who, .Steam, "The pipe is hot. It was worth it.";
+		callsub S_Say, "The horn squeaks, and nobody comes.", 0x99DD77;
+		return;
+	}
+	if ('Drawn < .Breath)
+		return;
+	'Drawn = 0;
+	soundeffectall "horn.wav", 0, 'Map$;
+	callsub S_Say, "The horn blows, " + ('Foes[7] < .RowMost ? "and three more soldiers come in."
+		: "but there's no room for anybody else."), 0xFFB366;
+	callsub S_Row;
+	return;
+
+//----- The microphone -----
+// S_Idle <order>: whether it would do nothing now.
+S_Idle:
+	switch (getarg(0)) {
+	case 0: return 'Turned;
+	case 1: return 'Mood == 1;
+	}
+	return !'Foes[7] && !'Works;
+
+// S_Best: the order that's most use now, among those there are stripes for.
+S_Best:
+	if ('Stripes && 'Shots && !'Turned)
+		return 0;
+	if ('Stripes >= .Cost[2] && ('Foes[7] > 4 || ('Works && ('Cook || 'Drawn))))
+		return 2;
+	if ('Stripes >= .Cost[1] && 'Mood != 1)
+		return 1;
+	return 0;
+
+// OnOrder: the attached player gives order @tborder.
+OnOrder:
+	if ('Part != 3 || 'Mood == 4)
+		end;
+	.@o = @tborder;
+	if ('Beat < 'OrderAt) {
+		dispbottom "The last order is still echoing. (" + ('OrderAt - 'Beat + 3) * .Tick / 1000 + " s)", 0xCCCCCC;
+		end;
+	}
+	if ('Stripes < .Cost[.@o]) {
+		dispbottom "That's an order for " + .Cost[.@o] + " stripe" + (.@o ? "s" : "") + ", and you have " + 'Stripes
+			+ ".", 0xCCCCCC;
+		end;
+	}
+	if (callsub(S_Idle, .@o)) {
+		dispbottom "That would do nothing now. You keep your stripes.", 0xCCCCCC;
+		end;
+	}
+	.@who$ = strcharinfo(0);
+	detachrid;
+	'OrderAt = 'Beat + .Echo;
+	callsub S_Stripes, -.Cost[.@o];
+	callsub S_Say, .@who$ + " : " + .Order$[.@o] + " (" + .Does$[.@o] + ".)", 0x99DD77;
+	switch (.@o) {
+	case 0:
+		'Turned = 1;
+		break;
+	case 1:
+		'Shots = 0;
+		'MoodTill = 'Beat + .Ease;
+		callsub S_Mood, 1;
+		unittalk 'Boss, "Sir! Yes, sir!";
+		break;
+	case 2:
+		'OffTill = 'Beat + .Off;
+		callsub S_Fallen;
+		callsub S_Away, 7;
+		break;
+	}
+	end;
+
+//----- The end -----
+S_Won:
+	'Part = 4;
+	'Beat = 'Shots = 0;
+	for (.@g = 7; .@g < 10; .@g++)
+		callsub S_Away, .@g;
+	callsub S_NoCook;
+	disablenpc 'Stand$;
+	disablenpc 'Pipes$;
+	donpcevent 'Mic$ + "::OnStripes";
+	enablenpc 'Muster$;
+	callsub S_Remark;
+	return;
+
+// S_Over: he isn't dead. He has been told.
+S_Over:
+	if ('Beat > 30)
+		return;
+	'Beat++;
+	switch ('Beat) {
+	case 5:
+		npctalk "General Muster : Went home? When?", 'Muster$;
+		break;
+	case 15:
+		callsub S_Say, "General Muster : Nobody told me.";
+		break;
+	case 27:
+		callsub S_Say, "Loudspeaker : This is General Muster. This is the last order. AT EASE.", 0x99DD77;
+		break;
+	}
+	return;
+}
+
+//----- Private Dozer -----
+1@tcamp,173,187,4	script	Private Dozer#tb	21309,{
+	mes "[Private Dozer]";
+	if ('Part == 4) {
+		mes "At ease? ^777777He tries it. It takes him a while to find it.^000000 I left a plant on a windowsill. " +
+			"It'll be a tree by now. Or it won't.";
+		next;
+		if (select("Back to Selvage:Stay a bit") == 2)
+			close;
+		callsub S_Leave;
+	}
+	if ('Part) {
+		mes "Is that the alarm? I'll be right there. ^777777He doesn't move, and he doesn't open his eyes.^000000";
+		next;
+	} else if (!callfunc("F_MemSeen", "Thor Military Base") && !@tbtold) {
+		@tbtold = true;
+		mes "^777777He's asleep on his feet, and he's good at it.^000000 Hm? Who goes... oh, you're the relief. " +
+			"You're nine hundred years late. No, no, come in. We'd all like to go home.";
+		next;
+		mes "[Private Dozer]";
+		mes "Nobody's told us to stop, you see. And as long as there's an infirmary, a canteen, a flag and a horn, " +
+			"it's still a war. ^0000FFIf two of those went,^000000 even the general would notice.";
+		next;
+		mes "[Private Dozer]";
+		mes "All four are on your map. Nobody minds the relief, so take your time. ^0000FFBut he'll use the two you " +
+			"leave him^000000, so choose. I'd come with you, but I'm asleep.";
+		next;
+	}
+	while (true) {
+		mes "[Private Dozer]";
+		mes 'Part ? "The control room's at the west end of the long corridor. Follow the shouting."
+			: "Any two of the four. I'll be here. I've been here since I got here.";
+		next;
+		switch (select("What do I do with them?:What does the general do with them?:Back to Selvage:Never mind")) {
+		case 1:
+			mes "[Private Dozer]";
+			for (.@i = 0; .@i < 4; .@i++) {
+				mes ('Done & 1 << .@i ? "^339933Done^000000" : 'Part ? "^777777Locked^000000" : "^0000FFTo do^000000")
+					+ " - " + .Todo$[.@i];
+			}
+			next;
+			break;
+		case 2:
+			mes "[Private Dozer]";
+			mes "With the infirmary, he has guards who get up again. With the canteen, he gets stew, and it does him " +
+				"good. I don't know how.";
+			mes "With the flag, he's twice as hard to hurt beside it. With the horn, he calls more soldiers.";
+			next;
+			break;
+		case 3:
+			callsub S_Leave;
+		case 4:
+			close;
+		}
+	}
+	end;
+
+S_Leave:
+	MemBack = 0;
+	warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+	end;
+
+OnInit:
+	setarray .Todo$,
+		"the infirmary: one of the eight in bed is the doctor. Find him, and he'll have to send them home.",
+		"the canteen: spoil the stew, but not so badly that the cook smells it.",
+		"the flag: carry it from the hall to the laundry cart, at the corridor's east end, and don't be seen.",
+		"the horn, in the boiler yard: shut its five valves, each just as the steam goes by.";
+	end;
+}
+
+//----- The base -----
+1@tcamp,163,180,4	script	Base Soldier#tbs0	21310,{
+	.@i = atoi(replacestr(strnpcinfo(2), "tbs", ""));
+	mes "[Base Soldier]";
+	mes .Line$[.@i];
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "tbs0")
+		end;
+	setarray .Line$,
+		"^777777He salutes.^000000 You're the relief? What's it like out there? Is there still an out there?",
+		"Left, right, left. I've done it for so long that I've worn out the left.",
+		"This is the gate. Nobody has come through it since I got here. You did, but I wasn't looking.",
+		"The enemy could be here any minute. That's what they said. It's still any minute.",
+		"I write home every week, and I put it in that box. The box is full.",
+		"Do you know who we're fighting? I'd ask, but I've waited too long.",
+		"I'm not saying anything against the stew. That's an order.",
+		"I'm waiting for a bed in the infirmary. Nobody in there is sick, so nobody ever gets better.",
+		"The flag's in the hall. We guard it day and night. I don't think it's noticed.",
+		"The general's through there. He has a big voice. It's most of him.";
+	end;
+}
+1@tcamp,148,165,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs1	21309
+1@tcamp,141,148,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs2	21310
+1@tcamp,150,132,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs3	21309
+1@tcamp,180,133,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs4	21310
+1@tcamp,193,114,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs5	21309
+1@tcamp,180,88,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs6	21310
+1@tcamp,179,62,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs7	21309
+1@tcamp,128,96,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs8	21310
+1@tcamp,100,98,4	duplicate(Base Soldier#tbs0)	Base Soldier#tbs9	21309
+
+//----- The infirmary -----
+1@tcamp,193,57,4	script	Bed 1#tbbed1	4_M_PATIENT,{
+	.@b = atoi(replacestr(strnpcinfo(2), "tbbed", ""));
+	.@main$ = instance_npcname("ThorBase");
+	if ('Part)
+		end;
+	if ('Done & 1) {
+		mes "[Major Ailing]";
+		mes "I only wanted to lie down for a while. ^777777He's filling in eight forms, and every one of them says " +
+			"that somebody is fit to go home.^000000";
+		close;
+	}
+	if ('Foes[0]) {
+		dispbottom "He's under the blanket, and he isn't coming out while they're fighting.", 0xCCCCCC;
+		end;
+	}
+	mes "[" + getvariableofnpc(.Patient$[.@b], .@main$) + ", bed " + .@b + "]";
+	mes 'Wrong & 1 << .@b ? "You again. I'm not the doctor! I've got orderlies who can prove it."
+		: getvariableofnpc(.Ails$[.@b], .@main$);
+	mes "The doctor? ^0000FF" + 'Says$[.@b] + "^000000";
+	'Asked |= 1 << .@b;
+	if (select("Get well soon:You're the doctor!") == 1)
+		close;
+	@tbbed = .@b;
+	close2;
+	doevent .@main$ + "::OnAccuse";
+	end;
+}
+1@tcamp,199,57,4	duplicate(Bed 1#tbbed1)	Bed 2#tbbed2	4_M_PATIENT01
+1@tcamp,205,57,4	duplicate(Bed 1#tbbed1)	Bed 3#tbbed3	4_M_PATIENT
+1@tcamp,193,40,4	duplicate(Bed 1#tbbed1)	Bed 4#tbbed4	4_M_PATIENT01
+1@tcamp,199,40,4	duplicate(Bed 1#tbbed1)	Bed 5#tbbed5	4_M_PATIENT
+1@tcamp,193,34,4	duplicate(Bed 1#tbbed1)	Bed 6#tbbed6	4_M_PATIENT01
+1@tcamp,199,34,4	duplicate(Bed 1#tbbed1)	Bed 7#tbbed7	4_M_PATIENT
+1@tcamp,193,28,4	duplicate(Bed 1#tbbed1)	Bed 8#tbbed8	4_M_PATIENT01
+
+1@tcamp,192,50,4	script	Clipboard#tb	4_BOARD3,{
+	mes "[Clipboard]";
+	if ('Part || 'Done & 1) {
+		mes "^777777Eight names, all crossed out, and under them somebody has written HOME.^000000";
+		close;
+	}
+	mes "Eight in bed, and one of them is Major Ailing, the doctor, who's hiding from his rounds. The others know " +
+		"where he is. They don't know that they know.";
+	mes "Beds 1, 2 and 3 are under the north wall. 4 and 5 are in the next row, 6 and 7 behind them, and 8 is alone " +
+		"at the back.";
+	next;
+	mes "[Clipboard]";
+	if (!'Asked)
+		mes "^777777What they tell you goes here.^000000";
+	for (.@b = 1; .@b < 9; .@b++) {
+		if ('Asked & 1 << .@b)
+			mes "Bed " + .@b + ": ^0000FF" + 'Says$[.@b] + "^000000" + ('Wrong & 1 << .@b ? " (Not the doctor.)"
+				: "");
+	}
+	close;
+}
+
+//----- The canteen -----
+1@tcamp,201,82,4	script	Stew Pot#tb	1617,{
+	.@main$ = instance_npcname("ThorBase");
+	if ('Part || 'Done & 2) {
+		mes "[Stew Pot]";
+		mes "^777777It has gone quiet. It used to make a noise.^000000";
+		close;
+	}
+	if ('Foes[1]) {
+		dispbottom "Nobody gets near it while they're fighting.", 0xCCCCCC;
+		end;
+	}
+	mes "[Stew Pot]";
+	mes "Taste: ^0000FF" + 'Taste + "^000000. From 21 to 24, nobody can eat it and nobody knows why. At 25, the cook " +
+		"knows.";
+	for (.@i = 0; .@i < 6; .@i++) {
+		.@lo = getvariableofnpc(.ThingLo[.@i], .@main$);
+		.@hi = getvariableofnpc(.ThingHi[.@i], .@main$);
+		if ('Shelf & 1 << .@i)
+			.@menu$ += "Put in " + getvariableofnpc(.Thing$[.@i], .@main$) + " (" + .@lo + " to " + .@hi + ")";
+		.@menu$ += ":";
+	}
+	@tbthing = select(.@menu$ + "Leave it") - 1;
+	if (@tbthing == 6)
+		close;
+	close2;
+	doevent .@main$ + "::OnStew";
+	end;
+
+OnInstanceInit:
+	waitingroom "Taste: 0", 0;
+	end;
+
+OnTaste:
+	delwaitingroom;
+	if (!'Part && !('Done & 2))
+		waitingroom "Taste: " + 'Taste, 0;
+	end;
+}
+
+1@tcamp,204,84,4	script	Corporal Slop#tb	20634,{
+	mes "[Corporal Slop]";
+	if ('Done & 2) {
+		mes "Something's off. ^777777She tastes it, and she tastes it again.^000000 It's never been off before. It's " +
+			"never been anything before.";
+		close;
+	}
+	mes "Stew. It's yesterday's. It's always been yesterday's. I put it on when the war started, and I've been " +
+		"adding water ever since.";
+	mes "^777777There's a shelf behind her, with one each of six things. Two of them belong in a stew.^000000";
+	close;
+}
+
+//----- The flag -----
+1@tcamp,138,113,4	script	The Flag#tb	1_FLAG_EAGLE,{
+	if ('Part)
+		end;
+	if ('Foes[2]) {
+		dispbottom "Not with both sentries looking for whoever did it.", 0xCCCCCC;
+		end;
+	}
+	mes "[The Flag]";
+	mes "^777777Nobody has washed it since the war started, because somebody would have to take it down.^000000";
+	mes "Each sentry in the corridor sees a cone six cells long ahead of him, and nothing behind him. One who's " +
+		"being talked to sees nothing else for a while.";
+	if (select("Take it down:Leave it up") == 2)
+		close;
+	close2;
+	doevent instance_npcname("ThorBase") + "::OnFlag";
+	end;
+}
+
+1@tcamp,134,98,6	script	Sentry#tbsen0	21309,{
+	@tbsen = atoi(replacestr(strnpcinfo(2), "tbsen", ""));
+	doevent instance_npcname("ThorBase") + "::OnSentry";
+	end;
+}
+1@tcamp,183,96,2	duplicate(Sentry#tbsen0)	Sentry#tbsen1	21309
+
+1@tcamp,181,97,4	script	Laundry Cart#tb	4_EP18_WAGON,{
+	mes "[Laundry Cart]";
+	mes 'Done & 4 ? "^777777Socks, sheets, and one flag. You can't tell which is which. It'll come out gray.^000000"
+		: "^777777Socks and sheets, on their way to be washed. They've been on their way for some time.^000000";
+	close;
+}
+
+//----- The horn -----
+1@tcamp,134,184,4	script	Notice#tb	4_BOARD3,{
+	mes "[Notice]";
+	mes "THE HORN RUNS ON STEAM. A PUFF COMES ALONG THE PIPE EVERY 6 SECONDS AND PASSES FIVE VALVES.";
+	mes "A VALVE THAT'S SHUT JUST AS THE STEAM GOES BY STAYS SHUT. DO NOT DO THIS. A VALVE THAT'S SHUT TOO SOON OR " +
+		"TOO LATE LETS STEAM OUT. DO NOT DO THIS EITHER.";
+	mes "IF ALL FIVE ARE SHUT, THE HORN BURSTS. THIS NOTICE IS HERE SO THAT NOBODY GETS IDEAS.";
+	close;
+}
+
+1@tcamp,119,181,4	script	Valve 1#tbvalve0	4_EP20_DEVICE_RED,{
+	@tbvalve = atoi(replacestr(strnpcinfo(2), "tbvalve", ""));
+	doevent instance_npcname("ThorBase") + "::OnValve";
+	end;
+}
+1@tcamp,125,181,4	duplicate(Valve 1#tbvalve0)	Valve 2#tbvalve1	4_EP20_DEVICE_RED
+1@tcamp,129,179,4	duplicate(Valve 1#tbvalve0)	Valve 3#tbvalve2	4_EP20_DEVICE_RED
+1@tcamp,121,174,4	duplicate(Valve 1#tbvalve0)	Valve 4#tbvalve3	4_EP20_DEVICE_RED
+1@tcamp,113,174,4	duplicate(Valve 1#tbvalve0)	Valve 5#tbvalve4	4_EP20_DEVICE_RED
+
+1@tcamp,114,183,4	script	Steam#tbpuff	4_NFWISP,{
+	end;
+}
+
+//----- The control room -----
+1@tcamp,42,96,6	script	General Muster#tb	2555,{
+	mes "[General Muster]";
+	if ('Part == 4) {
+		mes "Nobody told me. ^777777It's the first thing he has said that you couldn't have heard from the next room." +
+			"^000000";
+		next;
+		mes "[General Muster]";
+		mes "I kept shouting so that they'd know there was somebody here. I think they kept saluting so that I " +
+			"would. ^777777He straightens a picture that was straight.^000000 Who turns off the lights?";
+		next;
+		if (select("Back to Selvage:Stay a bit") == 2)
+			close;
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	}
+	mes 'Part ? "NOT NOW! Somebody's attacking us! At last!"
+		: "AH, THE RELIEF! GOOD! CARRY ON! ^777777He's a step away from you. The microphone beside his chair is on, " +
+			"and so is he.^000000";
+	close;
+}
+
+1@tcamp,47,96,4	script	Microphone#tb	4_EP20_DEVICE_BLACK,{
+	if ('Part != 3) {
+		mes "[Microphone]";
+		mes "^777777It's on. Everybody in the base does what the loudspeaker says, and nobody has ever asked who's " +
+			"speaking.^000000";
+		close;
+	}
+	.@main$ = instance_npcname("ThorBase");
+	mes "[Microphone]";
+	mes "Stripes: ^0000FF" + 'Stripes + "^000000";
+	mes "AT EASE! also makes him take " + getvariableofnpc(.EaseHurts, .@main$) + "% more damage. For " +
+		getvariableofnpc(.Off, .@main$) * getvariableofnpc(.Tick, .@main$) / 1000 + " seconds, DISMISSED! also stops " +
+		"what you left him.";
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@k = ('Best + .@i) % 3;
+		.@order[.@i] = .@k;
+		.@menu$ += getvariableofnpc(.Order$[.@k], .@main$) + " (" + getvariableofnpc(.Cost[.@k], .@main$) + ") "
+			+ getvariableofnpc(.Does$[.@k], .@main$) + ":";
+	}
+	.@pick = select(.@menu$ + "Say nothing") - 1;
+	if (.@pick == 3)
+		close;
+	@tborder = .@order[.@pick];
+	close2;
+	doevent .@main$ + "::OnOrder";
+	end;
+
+OnStripes:
+	delwaitingroom;
+	if ('Part == 3)
+		waitingroom "Stripes: " + 'Stripes, 0;
+	end;
+}
+
+1@tcamp,38,107,4	script	The Flag#tbroom	1_FLAG_EAGLE,{
+	end;
+}
+
+1@tcamp,38,84,4	script	Steam Pipe#tb	4_EP20_DEVICE_RED,{
+	end;
+}
+
+1@tcamp,42,96,0	script	#tbshell0	HIDDEN_NPC,{
+	end;
+}
+1@tcamp,43,96,0	duplicate(#tbshell0)	#tbshell1	HIDDEN_NPC
+1@tcamp,44,96,0	duplicate(#tbshell0)	#tbshell2	HIDDEN_NPC
+1@tcamp,45,96,0	duplicate(#tbshell0)	#tbshell3	HIDDEN_NPC
+1@tcamp,42,97,0	duplicate(#tbshell0)	#tbshell4	HIDDEN_NPC
+1@tcamp,43,97,0	duplicate(#tbshell0)	#tbshell5	HIDDEN_NPC
+1@tcamp,44,97,0	duplicate(#tbshell0)	#tbshell6	HIDDEN_NPC
+1@tcamp,45,97,0	duplicate(#tbshell0)	#tbshell7	HIDDEN_NPC
+1@tcamp,42,98,0	duplicate(#tbshell0)	#tbshell8	HIDDEN_NPC
+1@tcamp,43,98,0	duplicate(#tbshell0)	#tbshell9	HIDDEN_NPC

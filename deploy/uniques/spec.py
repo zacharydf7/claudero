@@ -7270,6 +7270,82 @@ recalculatestat;
 specialeffect2 EF_STEAL;
 showscript @dicehigh + " and " + @dicelow + (@dicehigh == @dicelow ? "! A pair!" : "."), getcharid(3), AREA;''',
         jobs='all', exclusive=True),
+    # Thor Military Base's, from General Muster (npc/custom/thor_base.txt).
+    Unique(61795, 'Marching Orders', 2405, 235, [], "Go, they say. They don't say where.", [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ('Every 12 seconds of a fight you get an order: HALT (stand still for 2 seconds), MARCH (walk 4 cells), FALL IN '
+         '(hit something within 3 cells) or, if your weapon or your skills reach that far, FALL OUT (hit something 5 or '
+         'more cells away). Carry it out within 5 seconds, and you do 20% more damage for 10 seconds. From the third in a '
+         'row on, 30%',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        ('Max HP +3300, movement speed +10%', 'bonus bMaxHP,3300; bonus bSpeedRate,10;'),
+    ], step='25%, and 38% from the third on', event='''if (getunittype(@hittarget) != BL_MOB)
+	break;
+getunitdata @hittarget, .@foe;
+getmapxy(.@map$, .@x, .@y);
+.@away = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
+if (.@away >= 5)
+	@marchfar = gettimetick(0) + 60000;	// so FALL OUT can be met
+if ((@marchorder == 3 && .@away <= 3) || (@marchorder == 4 && .@away >= 5))
+	@marchdone = true;
+@marchfight = gettimetick(0) + 5000;
+if (!@marchon) {
+	@marchon = true;
+	addtimer 500, "Uniques::OnMarchingOrder";
+}''', labels='''// Marching Orders: the next order, or whether the last one has been carried out.
+OnMarchingOrder:
+	@marchon = false;
+	.@now = gettimetick(0);
+	if (!isequipped(61795) || isdead() || .@now >= @marchfight) {
+		@marchorder = 0;
+		@marchrow = 0;
+		end;
+	}
+	@marchon = true;
+	addtimer 500, "Uniques::OnMarchingOrder";
+	getmapxy(.@map$, .@x, .@y);
+	.@went = distance(.@x, .@y, @marchx, @marchy);
+	@marchx = .@x;
+	@marchy = .@y;
+	if (!@marchorder) {
+		if (.@now < @marchnext)
+			end;
+		.@far = .@now < @marchfar;
+		.@weapon = getequipid(EQI_HAND_R);
+		if (.@weapon > 0)
+			.@far |= getiteminfo(.@weapon, ITEMINFO_RANGE) >= 5;
+		@marchorder = rand(1, 3 + .@far);
+		@marchnext = .@now + 12000;
+		@marchend = .@now + 5000;
+		@marchstill = .@now;
+		@marchsteps = 0;
+		@marchdone = false;
+		setarray .@order$[1], "HALT! (Stand still for 2 seconds)", "MARCH! (Walk 4 cells)",
+			"FALL IN! (Hit something within 3 cells)", "FALL OUT! (Hit something 5 or more cells away)";
+		showscript .@order$[@marchorder], getcharid(3), SELF;
+		dispbottom .@order$[@marchorder], 0xFFE070;
+		end;
+	}
+	@marchsteps += .@went;
+	if (.@went)
+		@marchstill = .@now;
+	if ((@marchorder == 1 && .@now - @marchstill >= 2000) || (@marchorder == 2 && @marchsteps >= 4))
+		@marchdone = true;
+	if (@marchdone) {
+		@marchorder = 0;
+		@marchrow++;
+		.@up = callfunc("F_UniqueStep", 61795);
+		.@more = @marchrow < 3 ? 20 + 5 * .@up : 30 + 8 * .@up;
+		bonus_script "{ bonus2 bAddClass,Class_All," + .@more + "; bonus2 bMagicAddClass,Class_All," + .@more + "; }",
+			10, 1|8|1024, 1;
+		specialeffect2 EF_CONCENTRATION;
+		showscript "Carried out! " + @marchrow + " in a row.", getcharid(3), SELF;
+	} else if (.@now >= @marchend) {
+		@marchorder = 0;
+		@marchrow = 0;
+		showscript "Too late.", getcharid(3), SELF;
+	}
+	end;''', jobs='all', exclusive=True, look=2411),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

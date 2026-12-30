@@ -1195,6 +1195,10 @@ to the next, so a new player always knows where to go and never has to look up a
 - House Rules (#312, house_rules.txt) is a Memory Instance, in INSTANCES.md. One timer drives all of it, and 'Part says
   what it's waiting for. 'Me and 'It are squares, and the House's piece only follows 'It, so a rule can move either at
   any time. The six dice are monsters by ID so that the client has a look for each number (deploy/sprites/dice.py).
+- Thor Military Base (#312, thor_base.txt) is a Memory Instance, in INSTANCES.md. One timer drives it, too. A job's
+  number is its bit in 'Done, and in 'Left for the ones that are still standing. Everybody who has to fall is in a
+  numbered group ('Foe0 to 'Foe9, S_Muster, S_Left), so that a tick can count who's gone. S_Mood is the only place that
+  changes what the general may do.
 - The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
   against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its

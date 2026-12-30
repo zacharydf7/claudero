@@ -792,5 +792,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Thor Military Base",
+  "guide": "Torhild in Selvage",
+  "boss": 31955,
+  "bossLevel": 250,
+  "run": "Mem20",
+  "pays": [
+   60841,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60841,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61795,
+    "price": [
+     [
+      60841,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

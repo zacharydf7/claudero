@@ -1866,3 +1866,11 @@ Body:
     Sprite: JAKK_XMAS
   - Mob: A6_PIECE
     Sprite: EXP_TEST
+  - Mob: A6_GENERAL_MUSTER
+    Sprite: GEFFEN_MAGE_5
+  - Mob: A6_BASE_SOLDIER
+    Sprite: EP18_MD_THOR_GUARD
+  - Mob: A6_BASE_GUARD
+    Sprite: EP18_MD_GUARD_B
+  - Mob: A6_CORPORAL_SLOP
+    Sprite: EP17_2_BETA_CLEANER_B

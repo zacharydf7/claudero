@@ -49,8 +49,8 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** fourteen official instances and two of ours on official maps, opened from the camps' instance
-  guides (section 4).
+- **Memory Instances:** fourteen official instances and seven of ours, four of them on official maps, opened from the
+  camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
 that change the run, and a way to find all of it. Allies (Rescue) are still to come.
@@ -257,6 +257,24 @@ one player as well as for a party, which is one piece.
 - **HP.** The House takes the middle fourth class about two minutes in the calculator, and a duel's four squares about
   the 15 seconds it lasts.
 
+**Thor Military Base (#312)** is the Vacancy's second, opened by Torhild from level 245, after the same quest as House
+Rules. It's on the official map with a run of ours (npc/custom/thor_base.txt), for one player as well as for a party.
+The official script isn't loaded, because an instance takes along every NPC that stands on its maps. So Episode 18's
+official main quest stops where it would go in there.
+
+- **Nobody attacks until two jobs are done.** The players are the relief, so they walk around in the enemy's base and
+  can talk to all of it. Only a mistake starts a fight, a short one, and it never takes a finished step back.
+- **Four jobs of four kinds:** a deduction, a push of one's luck, a sneak past two sentries and a matter of timing. Any
+  two will do, in any order, and none has a clock.
+- **What's left standing is the last fight.** Guards who get up again, a cook who heals him, a flag he's safe beside or
+  a horn that calls soldiers: six pairs, chosen by the players, and each has an answer of its own.
+- **The players give the orders.** Soldiers who fall in the last room are stripes, and stripes buy one of three orders
+  at the base's microphone. Three soldiers come in every 20 seconds for one player as for six. In a party they take less
+  damage instead of being more, so that stripes come equally fast.
+- **He isn't killed.** He's told.
+- **HP.** General Muster has a fifth more than the House, because the players' orders shorten his fight: his own shells
+  for up to 6% at a time, and eight seconds at 160% damage for two stripes.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -289,6 +307,7 @@ portal's Relics page:
 | Crew of One (Five of You) | 180 Punched Time Card | 60 |
 | All Those Stairs (Thanatos Tower) | 180 Worn Stair | 60 |
 | Loaded Dice (House Rules) | 180 House Token | 60 |
+| Marching Orders (Thor Military Base) | 180 Discharge Papers | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

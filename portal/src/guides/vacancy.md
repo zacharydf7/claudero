@@ -262,6 +262,16 @@ its squares, and call it out when it goes too far: it goes back three. If you're
 middle, where every square you're ahead makes the House weaker, and every square behind makes it stronger. [The
 walkthrough](/wiki/house) has every square, card and offer.
 
+## Thor Military Base
+
+Nobody has told Thor's army that Thor went home. Its base is a Memory Instance for one player or a party, from level
+245, once you've finished **Three Signatures**, and Torhild opens it as well.
+
+**You're the relief, so nobody attacks you.** Find a doctor who's hiding in bed, spoil a stew, carry a flag past two
+sentries or burst a horn: two of the four are enough to be noticed. Then General Muster has the other two, and you have
+his microphone, and everybody in the base does what the loudspeaker says. [The walkthrough](/wiki/thor) has all four
+jobs and the general.
+
 ## What it's good for
 
 - **Vacancy Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the

@@ -399,6 +399,14 @@ Body:
       Map: a6_house
       X: 70
       Y: 33
+  - Id: 68
+    # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: 1@tcamp
+      X: 170
+      Y: 185
   - Id: 66
     # The official Memory of Thanatos, with a run of ours (npc/custom/thanatos_tower.txt, #308). Its maps are the official ones.
     TimeLimit: 0

@@ -41,6 +41,7 @@ level:
 - **Five of You:** 3 Punched Time Card. Torhild opens it too, from level 225, once you've finished **Clear the Quay**.
 - **Thanatos Tower:** 3 Worn Stair. Torhild again, from level 229, once you've finished **The Clock**.
 - **House Rules:** 3 House Token. Torhild has this one from level 240, once you've finished **Three Signatures**.
+- **Thor Military Base:** 3 Discharge Papers. Torhild has it too, from level 245, after the same quest.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the Endless Tower, and a cache of the kind you
@@ -187,6 +188,17 @@ Whoever is on square 40 first ends the race. Every square you're ahead takes 1% 
 behind adds 1%, up to 25%. In the middle, a die shows which of the six fields is safe. The House calls out a number too,
 and later in the fight it lies. [The walkthrough](/wiki/house) lists every square, card and offer.
 
+### The war in Thor Military Base
+
+You walk in as the relief, so nobody attacks. Four things keep the base going, all marked on your map: the infirmary,
+the canteen, the flag and the horn. **Put an end to two of them,** each in its own way. Then somebody notices, four
+squads come down the long corridor, and General Muster waits in the control room with the two you left. So choose what
+you leave him.
+
+In his room, **every soldier who falls is a stripe, and stripes buy orders at the microphone** by his chair: his own
+shells on his head, eight seconds of rest for him, or his soldiers sent home. [The walkthrough](/wiki/thor) has each job,
+each order and what to do about whatever you left.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -238,6 +250,9 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   kill makes you do 5% more damage, up to five kinds, until you go 20 seconds without a kill.
 - **Loaded Dice**, from House Rules: 180 House Token. An accessory that throws two dice every 10 seconds of a fight: the
   higher one makes you hit harder, the lower one cuts the damage you take, and a pair counts twice.
+- **Marching Orders**, from Thor Military Base: 180 Discharge Papers. Shoes that give you an order every 12 seconds of a
+  fight: stand still, walk, hit something close or hit something far off. Carry it out, and you do more damage for 10
+  seconds.
 
 The hospital's relics also buy official gear:
 

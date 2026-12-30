@@ -33006,6 +33006,163 @@ Body:
     AegisName: A6_DIE_6
     Name: Die
     Level: 240
+  # Thor Military Base (npc/custom/thor_base.txt, #312)
+  - Id: 31955
+    AegisName: A6_GENERAL_MUSTER
+    Name: General Muster
+    Level: 250
+    Hp: 1800000000
+    BaseExp: 9360000
+    JobExp: 12074400
+    MvpExp: 4160000
+    Attack: 8400
+    Attack2: 3500
+    Defense: 960
+    MagicDefense: 55
+    Resistance: 240
+    MagicResistance: 240
+    Str: 274
+    Agi: 258
+    Vit: 178
+    Int: 256
+    Dex: 320
+    Luk: 205
+    AttackRange: 2
+    SkillRange: 12
+    ChaseRange: 24
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 640
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Vacancy_Tempering_Stone
+        Rate: 6000
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Marching_Orders
+        Rate: 200
+  - Id: 31956
+    AegisName: A6_BASE_SOLDIER
+    Name: Base Soldier
+    Level: 246
+    Hp: 7900000
+    BaseExp: 770000
+    JobExp: 993300
+    Attack: 5900
+    Attack2: 590
+    Defense: 620
+    MagicDefense: 27
+    Resistance: 155
+    MagicResistance: 155
+    Str: 256
+    Agi: 244
+    Vit: 154
+    Int: 164
+    Dex: 298
+    Luk: 119
+    AttackRange: 1
+    SkillRange: 12
+    ChaseRange: 30
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1000
+    AttackMotion: 648
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Dried_Ink
+        Rate: 2500
+      - Item: Elunium
+        Rate: 50
+  - Id: 31957
+    AegisName: A6_BASE_GUARD
+    Name: Base Guard
+    Level: 247
+    Hp: 8700000
+    BaseExp: 848000
+    JobExp: 1093900
+    Attack: 6200
+    Attack2: 620
+    Defense: 660
+    MagicDefense: 28
+    Resistance: 160
+    MagicResistance: 160
+    Str: 262
+    Agi: 248
+    Vit: 158
+    Int: 168
+    Dex: 304
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 12
+    ChaseRange: 30
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 145
+    AttackDelay: 1000
+    AttackMotion: 648
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Dried_Ink
+        Rate: 2500
+      - Item: Elunium
+        Rate: 50
+  - Id: 31958
+    AegisName: A6_CORPORAL_SLOP
+    Name: Corporal Slop
+    Level: 246
+    Hp: 2000000
+    BaseExp: 0
+    JobExp: 0
+    Attack: 1000
+    Attack2: 100
+    Defense: 600
+    MagicDefense: 26
+    Resistance: 150
+    MagicResistance: 150
+    Str: 120
+    Agi: 200
+    Vit: 120
+    Int: 120
+    Dex: 200
+    Luk: 100
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1200
+    AttackMotion: 960
+    ClientAttackMotion: 768
+    DamageMotion: 480
+    Ai: 01
+    Modes:
+      CanAttack: false
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

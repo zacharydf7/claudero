@@ -70,6 +70,9 @@ item on the board.
   General Lab, for levels 227 to 230.
 - House Rules, the Vacancy's instance (#312): a board game as large as a street, where the players take one of two dice,
   and the other one goes to a small god who cheats. With an accessory that throws two dice of its own.
+- Thor Military Base, the Vacancy's second instance (#312): an army that nobody told about the end of its war. The
+  players are the relief and put an end to two of four things that keep it going, and General Muster has the other two.
+  They give the orders in his fight, through his own microphone. With shoes that give orders, too.
 - The Proving Hall (#308): the Einherjar's practice hall, where one player is weighed and everything weighs what they weigh.
   Eight kinds of trials, each heavier than the last, three candles to lose, and eight more Favors from the gods for whoever
   shows them something. They turn up in the Labyrinth, too.
