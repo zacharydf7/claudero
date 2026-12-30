@@ -3813,13 +3813,19 @@ test("journal_ShouldShowOnlyThatMapsMonsters_WhenGivenARiftsMap", async () => {
 const codexTiles = (body: string) => [...body.split("<h2>Monsters</h2>")[1].matchAll(/monster=(\d+)#monster"/g)]
   .map((m) => Number(m[1]));
 
-test("journal_ShouldShowOnlyTheTierAndKindPicked_WhenGivenAStateOrKind", async () => {
+test("journal_ShouldShowMonstersAtTheTierPickedOrPastIt_WhenGivenAState", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();
-  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1004, 1]]) });
-  assert.deepEqual(codexTiles(await (await get("/journal?state=mastered", cookie)).text()), [1002]);
-  assert.deepEqual(codexTiles(await (await get("/journal?state=discovered", cookie)).text()), [1004]);
-  assert.deepEqual(codexTiles(await (await get("/journal?state=undiscovered", cookie)).text()).sort(), [1031, 1063]);
+  store.journals.set(2000000, { ...journalRecord([]), kills: new Map([[1002, 1000], [1004, 1], [1031, 25]]) });
+  for (const [state, shown] of Object.entries({ mastered: [1002], studied: [1002, 1031], discovered: [1002, 1004, 1031],
+    undiscovered: [1063] })) {
+    assert.deepEqual(codexTiles(await (await get(`/journal?state=${state}`, cookie)).text()).sort(), shown, state);
+  }
+});
+
+test("journal_ShouldShowOnlyTheKindPicked_WhenGivenAKind", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
   assert.deepEqual(codexTiles(await (await get("/journal?kind=rare", cookie)).text()), [1063]);
   // An unknown choice shows every monster.
   assert.deepEqual(codexTiles(await (await get("/journal?state=nope&kind=nope", cookie)).text()).length, 4);

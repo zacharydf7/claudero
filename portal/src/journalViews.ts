@@ -165,7 +165,8 @@ export type JournalShow = "all" | "open" | "closest";
 export const JOURNAL_SHOWS: { show: JournalShow; label: string }[] = [{ show: "all", label: "Every map" },
   { show: "open", label: "Not mastered" }, { show: "closest", label: "Closest to a star" }];
 
-/** The Bestiary's filters by tier (Mastered is Mastery I or better) and by kind, and its orders (#163). */
+/** The Bestiary's filters by tier (Mastered is Mastery I or better) and by kind, and its orders (#163). Discovered and
+ * Studied keep the tiers past them too, as each map's count of discovered monsters does (#333). */
 export const CODEX_STATES = [{ state: "all", label: "Every tier" }, { state: "undiscovered", label: "Undiscovered" },
   { state: "discovered", label: "Discovered" }, { state: "studied", label: "Studied" },
   { state: "mastered", label: "Mastered" }] as const;
@@ -427,7 +428,7 @@ function monsterTile(bestiary: Bestiary, database: Database, record: JournalReco
 
 /** Which tiers each CODEX_STATES filter keeps. */
 const STATE_TIERS: Record<CodexState, (tier: number) => boolean> = { all: () => true,
-  undiscovered: (tier) => tier === 0, discovered: (tier) => tier === 1, studied: (tier) => tier === 2,
+  undiscovered: (tier) => tier === 0, discovered: (tier) => tier >= 1, studied: (tier) => tier >= 2,
   mastered: (tier) => tier >= MASTERED_TIER };
 
 /**
@@ -717,7 +718,8 @@ function bestiaryTab(journal: JournalData, database: Database, record: JournalRe
       <h2>Monsters</h2>
       <p class="muted">Kills by any character on your account count here. From Studied on, each tier gives more of the
         monster's drops, and from Mastery I on, more damage to it, less damage from it and more EXP. Pick a monster to
-        see its tiers and where it spawns, or to pin it to the top of this page.</p>
+        see its tiers and where it spawns, or to pin it to the top of this page. Monsters that give no EXP, such as Red
+        Plants, aren't listed.</p>
       ${codexControls(view)}
       ${shown.length ? tiles(shown.slice(0, open)) : html`<p>No monsters here.</p>`}
       ${shown.length > open ? html`<details><summary>Show the other ${count(shown.length - open)}</summary>${

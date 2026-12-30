@@ -60,8 +60,9 @@ loot instead (see the [Christmas guide](/guide/christmas)).
 
 ## The bestiary
 
-The bestiary records every monster your account kills, counting a kill for everyone in the killer's party on the same
-map. Talk to the Bestiary Keeper in any act's camp, or type `@bestiary` from anywhere. Each monster has six tiers:
+The bestiary lists every monster your account can kill, except those that give no EXP, such as Red Plants, and those that
+live only in an official Memory Instance. A kill counts for everyone in the killer's party on the same map. Talk to the
+Bestiary Keeper in any act's camp, or type `@bestiary` from anywhere. Each monster has six tiers:
 
 - **Discovered** (1 kill): its name, level, race, size, element and maps.
 - **Studied** (25 kills): its HP, DEF and MDEF, the HIT you need to never miss it and the FLEE to dodge it 95% of
