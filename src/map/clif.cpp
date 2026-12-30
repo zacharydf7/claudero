@@ -10138,10 +10138,14 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 					// Custom: a hat (hats.hpp), or how many follow a small god (followed.hpp)
 					if (md->hats.on != HAT_NONE)
 						safestrncpy(packet.title, hats_title(md->hats.on), NAME_LENGTH);
+					else if (md->heir.coat > 0)	// family.hpp
+						safesnprintf(packet.title, NAME_LENGTH, "In a coat (%d)", md->heir.coat);
 					else if (md->faith.followers > 0)
 						safesnprintf(packet.title, NAME_LENGTH, "%d follower%s", md->faith.followers, md->faith.followers == 1 ? "" : "s");
 					else if (md->thread != 0)	// thread.hpp
 						safestrncpy(packet.title, "On a thread", NAME_LENGTH);
+					else if (md->heir.strength > 0)	// family.hpp
+						safesnprintf(packet.title, NAME_LENGTH, "Inherited +%d%%", md->heir.strength * FAMILY_HARDER / FAMILY_OWN);
 					packet.groupId = ud->group_id;
 				}
 #endif

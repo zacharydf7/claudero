@@ -1744,6 +1744,12 @@
 63524#Rummaging#
 63525#Loose#
 63526#Unraveled#
+63527#Inherited#
+63528#Burning#
+63529#Distant#
+63530#Loyal#
+63531#Hand-Me-Down#
+63532#Final#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3488,6 +3494,12 @@
 73524#Rummaging#
 73525#Loose#
 73526#Unraveled#
+73527#Inherited#
+73528#Burning#
+73529#Distant#
+73530#Loyal#
+73531#Hand-Me-Down#
+73532#Final#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4578,6 +4590,11 @@
 83523#Pointed#
 83524#Rummaging#
 83525#Loose#
+83527#Inherited#
+83528#Burning#
+83529#Distant#
+83530#Loyal#
+83531#Hand-Me-Down#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

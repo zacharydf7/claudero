@@ -6,6 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'deploy'), str(ROOT / 'deploy/wiki')]
 from garden import build as garden  # noqa: E402
@@ -29,6 +31,8 @@ def chests():
 
 
 CHESTS = chests()
+# The elements a player can hit with, and what the pages call them
+ELEMENTS = {name: name for name in ('Water', 'Earth', 'Fire', 'Wind', 'Poison', 'Holy', 'Ghost')} | {'Dark': 'Shadow'}
 
 
 class PictureTests(unittest.TestCase):
@@ -65,6 +69,35 @@ class PictureTests(unittest.TestCase):
             for name in maps[1].strip().split(', ') if maps else []:
                 with self.subTest(page.stem, map=name):
                     self.assertEqual([at for at in CHESTS[name] if ', '.join(at) not in text], [])
+
+    def test_tables_should_give_what_a_monster_is_weak_to_when_given_a_walkthrough(self):
+        """They don't have to name every element, but only ones that work, and "Nothing" only when none does."""
+        mobs = {(mob.get('Name'), str(mob.get('Level'))): mob for mob in
+                yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
+        damage = {}
+        for table in yaml.safe_load((ROOT / 'db/re/attr_fix.yml').read_text(encoding='utf-8'))['Body']:
+            for element, targets in table.items():
+                for target, percent in (targets.items() if element != 'Level' else ()):
+                    damage[target, table['Level'], element] = percent
+        checked = 0
+        for page in (ROOT / 'portal/src/wiki').glob('*.md'):
+            head = []
+            for line in page.read_text(encoding='utf-8').splitlines():
+                cells = [cell.strip() for cell in line.split('|')[1:-1]]
+                if 'Weak to' in cells:
+                    head = cells
+                elif not cells:
+                    head = []
+                elif head and (mob := mobs.get((cells[0], cells[1]))):
+                    weak = {element for element in ELEMENTS if damage.get((mob['Element'], mob['ElementLevel'],
+                                                                           element), 100) >= 125}
+                    said = {name for name in ELEMENTS if re.search(rf'\b{ELEMENTS[name]}\b(?! does less)',
+                                                                   cells[head.index('Weak to')])}
+                    checked += 1
+                    with self.subTest(page.stem, monster=cells[0]):
+                        self.assertLessEqual(said, weak)
+                        self.assertEqual(bool(said), bool(weak))
+        self.assertGreater(checked, 60)
 
     def test_page_should_say_where_they_stand_when_given_bryony_and_fennel(self):
         for person in (pictures.npcs('mossgate')['Groundskeeper Bryony'], pictures.GARDEN['Fennel']):

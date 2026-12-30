@@ -1,0 +1,740 @@
+//===== EvermoreRO Script ====================================
+//= The Bottom Drawer (a6_drawer, act6.txt, #312), the fourth map of the Vacancy, levels 247 to 251: where the Allfather
+//= kept the things he didn't want to look at. Family, mostly.
+//= - Families (src/map/family.hpp): whoever falls leaves its strength, its skill, and its letters and card to the
+//=   others, and the last one has everything. An elite is the Favorite, and gets everything alone. A Forged Will has it
+//=   left to a player instead (F_ForgedWill).
+//= - The Executor, the boss (ExecutorFight), reads out who gets what, by where they're standing.
+//= - Five Wills (90619), part four of Who Gets the Pen: five wills in his name, and a blotter with the last lines he
+//=   really wrote. A6Wills has a bit for each will that the player has read, 32 for the blotter, and 64 once they've
+//=   found the one that fits.
+//= - Who's Who (99017): five names for five people in a family picture. What's on the backs of the portraits around it
+//=   tells. A6Backs has a bit for each that they've read.
+//============================================================
+a6_drawer	mapflag	loadevent
+
+//===== The Front ============================================
+a6_drawer,48,152,5	script	Mothballs#a6	4_M_FAIRYKID4,{
+	mes "[Mothballs]";
+	switch (checkquest(90619)) {
+	case -1:
+		if (checkquest(90618) != 2) {
+			mes "Small god of ^0000FFwhat's put away for later^000000. ^777777He's in a coat that would fit three of " +
+				"him. It smells of cedar.^000000 You weren't sent for. Nobody's sent for, in here.";
+			close;
+		}
+		callsub S_Meet;
+	case 1:
+		if (A6Wills & 64)
+			callsub S_Read;
+		mes "They're on your map. All five have been propped up where people will see them. ^777777He shakes his " +
+			"head.^000000 You don't do that with a will.";
+		mes "Read them. And then lay their ^0000FFlast pages against the blotter^000000. Only one of them can fit.";
+		mes "^777777(You've read " + callfunc("F_BitCount", A6Wills & 31) + " of 5" +
+			(A6Wills & 32 ? ", and you've seen the blotter" : "") + ".)^000000";
+		close;
+	}
+	mes "I've put it away again. Somewhere better. ^777777He pats his coat, on the left.^000000 It's the only thing " +
+		"in here that isn't for later.";
+	close;
+
+// S_Meet: part four starts.
+S_Meet:
+	mes "Shut the drawer behind you, would you? ^777777He thinks about it.^000000 No. Leave it. It's the only light " +
+		"we've got.";
+	mes "Small god of ^0000FFwhat's put away for later^000000. And you'd be the one with the button. We've heard. " +
+		"It's a drawer. You hear everything, and then nobody says anything.";
+	next;
+	mes "[Mothballs]";
+	mes "There's a will. ^777777He says it the way other people say that there's a mouse.^000000 There are " +
+		"^0000FFfive of them^000000.";
+	mes "They're all in his name. And every one of them says that the others don't count.";
+	next;
+	mes "[Mothballs]";
+	mes "Everybody's found the one that says what they'd always thought it would. And every evening ^0000FFthe " +
+		"Executor^000000 reads out all five, and everybody gets everything, and by morning nobody's speaking.";
+	mes "^777777(" + callfunc("F_PowerLine", 247, 251) + ")^000000";
+	next;
+	mes "[Mothballs]";
+	mes "But he was tidy. He ^0000FFblotted^000000 what he wrote. His blotter's lying in the middle of the drawer, " +
+		"and there's nothing on it but the last lines he ever put down. The ^0000FFwrong way around^000000, naturally.";
+	mes "So one of the five fits, and the other four don't.";
+	next;
+	mes "[Mothballs]";
+	mes "I'd go and look myself. ^777777He does up a button, and undoes it again.^000000 But then it would be " +
+		"^0000FFme^000000 who knew.";
+	next;
+	if (select("I'll read them all:Not now") == 2) {
+		mes "[Mothballs]";
+		mes "Later, then. ^777777He seems relieved.^000000 That's what I'm for.";
+		close;
+	}
+	setquest 90619;
+	A6Wills = 0;
+	callfunc "F_WillMarks";
+	questinfo_refresh;
+	mes "[Mothballs]";
+	mes "Two by the letters and the portraits, one in the nursery, one by the medals, and one in with the pressed " +
+		"flowers. Don't say anything to anybody. They'll be ^0000FFlistening^000000.";
+	close;
+
+// S_Read: the one that fits, read to somebody who had put it away.
+S_Read:
+	mes "^777777He's holding on to his own sleeves.^000000 Which one?";
+	next;
+	select "The one with nothing on the front.";
+	mes "[Mothballs]";
+	mes "^0000FFThat^000000 one? ^777777He laughs. It turns into a cough, and a moth comes out.^000000 I put that " +
+		"one there! In with the flowers, to keep them flat. I thought it was stationery.";
+	next;
+	mes "[Mothballs]";
+	mes "Would you read it to me? ^0000FFSlowly.^000000";
+	next;
+	select "\"Gone back to the anvil.\"";
+	mes "^777777\"I was better at making things than at telling them what to do. The page is blank because it isn't " +
+		"mine.\"^000000";
+	next;
+	mes "[Mothballs]";
+	mes "^777777He doesn't say anything. Nobody in the whole drawer does. But it's a different kind of quiet.^000000";
+	mes "So he isn't dead. He's at ^0000FFwork^000000.";
+	next;
+	mes "[Mothballs]";
+	mes "All these years. We thought that he'd left us ^0000FFnothing^000000, and that it had to be somebody's " +
+		"fault. ^777777He takes the page out from behind the note. It's a very good page. There's nothing on it at " +
+		"all.^000000 He left us ^0000FFthis^000000.";
+	next;
+	select "It's the page for the new one.";
+	mes "[Mothballs]";
+	mes "And it's no use without a ^0000FFpen^000000. That'll be in the ^0000FFInkwell^000000, up there at the back, " +
+		"where the ink's coming through. ^777777He folds the page once, very carefully, and unfolds it again.^000000 " +
+		"They'll be counting heads, soon. It's what you do, when it turns out that nobody inherits.";
+	next;
+	if (!callfunc("F_ChairReward", "Mothballs", 60815))
+		close;
+	completequest 90619;
+	for (.@k = 97103; .@k <= 97108; .@k++)
+		callfunc "F_ClueNotes", .@k, false;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 128, 300, "Who Gets the Pen";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Mothballs]";
+	mes "Tell the button girl. Tell her there ^0000FFnever was^000000 a line. He just hadn't said so.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90618) == 2 && checkquest(90619) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90619) == 1 && A6Wills & 64";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_drawer") {
+		callfunc "F_WillMarks";
+		callfunc "F_PortraitMarks";
+	}
+	end;
+}
+
+// How the families work, and a Forged Will for .Letters Returned Letters
+a6_drawer,62,158,4	script	Near Enough#a6	4_M_FAIRYKID3,{
+	mes "[Near Enough]";
+	mes "Small god of ^0000FFcopies^000000. ^777777He has a pen behind each ear. They're nearly the same pen.^000000 " +
+		"Anything you like. In triplicate, if you don't look at the third one.";
+	next;
+	switch (select("What's going on with the families?:I've got letters for you"
+		+ (checkquest(90619) == 1 ? ":Did you write the wills?" : ":") + ":Leave")) {
+	case 1:
+		mes "[Near Enough]";
+		mes "They live in fours and fives and sixes, and when one of them goes, ^0000FFthe others get what it " +
+			"had^000000. Its strength, in equal shares. What it could do. And whatever was in its pockets.";
+		mes "So the ^0000FFlast one^000000 has got the lot. All of the strength, and all of the letters and cards. " +
+			"Money and gear they drop right where they fall.";
+		next;
+		mes "[Near Enough]";
+		mes "So it's a matter of ^0000FFwho goes when^000000. A Great-Uncle leaves twice as much as anybody. Go near " +
+			"anybody an Old Flame has left something to, and you'll burn. A Twice Removed leaves its reach.";
+		mes "And the Dog goes for ^0000FFwhoever did it^000000. Once the Dog's been beaten, the others will, too.";
+		next;
+		mes "[Near Enough]";
+		mes "The Hand-Me-Down's the kind one. It lends its coat to whoever needs it. ^0000FFFive hits^000000 don't " +
+			"get through that, so use small ones.";
+		mes "And some families have a ^0000FFFavorite^000000. That one gets everything, and the others get to watch.";
+		next;
+		mes "[Near Enough]";
+		mes "When you're done with a family, they're all back in a few seconds. ^777777He sighs.^000000 They always " +
+			"are.";
+		break;
+	case 2:
+		mes "[Near Enough]";
+		mes "^0000FF" + .Letters + " Returned Letters^000000, and you get a ^0000FFForged Will^000000. All that nice " +
+			"handwriting to copy from. You'd have enough for " + countitem(60832) / .Letters + ".";
+		mes "It's got your name in it. For ^0000FFthree minutes^000000, whatever you kill leaves its strength to " +
+			"^0000FFyou^000000: you hit 5% harder for each, and up to 25%. It works anywhere. I'm good.";
+		next;
+		input .@n, 0, 1000;
+		mes "[Near Enough]";
+		.@n = min(.@n, countitem(60832) / .Letters);
+		if (!.@n)
+			mes "You can always keep them. Nobody ever has.";
+		else if (!checkweight(60833, .@n))
+			mes "You couldn't carry them. Put something down first.";
+		else {
+			delitem 60832, .@n * .Letters;
+			getitem 60833, .@n;
+			mes "There you are. Don't hold it up to the light.";
+		}
+		break;
+	case 3:
+		mes "[Near Enough]";
+		mes "^0000FFFour^000000 of them. ^777777He counts on his fingers, and then on somebody else's.^000000 " +
+			"Everybody came by, one at a time, and everybody said the same thing. \"I'm sure that this is what he " +
+			"meant.\"";
+		mes "I'm proud of the last one. That's his ^0000FFsignature^000000 to the hair. You can't have a will " +
+			"without a signature, can you? I'd never leave ^0000FFanything^000000 blank.";
+	}
+	close;
+
+OnInit:
+	.Letters = 10;
+	end;
+}
+
+// F_ForgedWill: whatever the attached player kills in the next three minutes leaves its strength to them (family.hpp),
+// or in five after Seed cake (meals.txt). Returns whether they've used one up: no, while one is still at work.
+function	script	F_ForgedWill	{
+	if (getstatus(SC_FORGED_WILL)) {
+		dispbottom "You've got a will going already. Two would look suspicious.", 0xFFAA66;
+		return false;
+	}
+	.@for = getstatus(SC_CAMP_CAKE) ? 5 : 3;
+	sc_start SC_FORGED_WILL, .@for * 60000, 0;
+	specialeffect2 EF_BLESSING;
+	dispbottom "For " + .@for + " minutes, whatever you kill leaves its strength to you: 5% more damage each, up to " +
+		"25%.", 0x99CCFF;
+	return true;
+}
+
+//===== Five Wills ===========================================
+// The wills, in the order of their bits in A6Wills: the front (.Front$), what it says (.Text$), the last lines
+// (.Last$), and what happens when somebody lays it against the blotter (.Fits$). The last one fits.
+-	script	Will	CLEAR_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "wl", ""));
+	mes "^777777" + .Front$[.@k] + "^000000";
+	next;
+	if (select("Read it:Leave it") == 2)
+		close;
+	mes "\"" + .Text$[.@k] + "\"";
+	next;
+	mes "^777777And at the end:^000000";
+	mes "\"^0000FF" + .Last$[.@k] + "^000000\"" + (.@k == 3 ? " ^777777And a signature, across the whole page.^000000" :
+		"");
+	if (checkquest(90619) != 1 || A6Wills & (1 << .@k | 64))
+		close;
+	A6Wills |= 1 << .@k;
+	callfunc "F_ClueNotes", 97103 + .@k, true;
+	callfunc "F_WillMarks";
+	close2;
+	.@n = callfunc("F_BitCount", A6Wills & 31);
+	dispbottom "Five Wills: " + .@n + " of 5 read." + (.@n == 5 ? " One of them fits the blotter, in the middle of " +
+		"the drawer." : ""), .@n == 5 ? 0xFFE070 : 0x99CCFF;
+	end;
+
+OnInit:
+	setarray .Name$, "LAST WILL", "LAST WILL (NEW)", "LAST WILL (FINAL)", "LAST WILL (SIGNED)", "The one with " +
+		"nothing on it";
+	setarray .Front$,
+		"\"LAST WILL.\" The envelope is taller than you are. It's leaning on a bundle of letters. There's a horse in " +
+		"the wax, with too many legs.",
+		"\"LAST WILL (NEW).\" It's propped up against the back of a portrait. There's a raven in the wax, and it's " +
+			"looking over its shoulder.",
+		"\"LAST WILL (FINAL).\" It's standing up all by itself, next to a wooden horse. There's a wolf in the wax. " +
+			"Somebody has drawn a bow around its neck.",
+		"\"LAST WILL (SIGNED).\" It's among the medals, as if it were one. There's a tree in the wax, with all of " +
+		"its roots.",
+		"There's nothing on the front of it. It's been pushed in among the pressed flowers, and it's the only thing " +
+		"in here that isn't dusty. There's a hammer in the wax, and a thumbprint.";
+	setarray .Text$,
+		"I leave everything to whoever's been feeding the horse. It has eight legs, and it eats for all of them. The " +
+		"desk is to be used for keeping the rain off it.",
+		"This replaces the last one. I leave everything to the two who always told me everything. They know what it " +
+		"is. They know where it is, too, and they've already moved it.",
+		"This is the last one, whatever the others say. I leave everything to the one I tied up. I told him that it " +
+		"was a game. He can have the desk. He'll be able to reach it by now.",
+		"This one is signed, so it counts. I leave everything to the whole family, in equal shares, and the whole " +
+		"family is to decide what's equal. I'm sorry.",
+		"Whoever clears out the desk:";
+	setarray .Last$,
+		"I was always better at making friends with animals. Don't sell the saddle. It isn't paid for.",
+		"Nobody was better at making things up. If you've heard anything else about the eye, it isn't true.",
+		"I was better at making promises than at keeping them. The other end of the leash isn't mine.",
+		"I was better at making things than at sharing them. Whatever is left over, it isn't mine anymore.",
+		"Gone back to the anvil. I was better at making things than at telling them what to do. The page is blank " +
+		"because it isn't mine.";
+	setarray .Fits$,
+		"\"Better at making\" fits, stroke for stroke. Then the page says \"friends,\" and the blotter doesn't.",
+		"\"Better at making things\" fits! But then the page goes on, and the blotter doesn't. Whoever blotted this " +
+		"was ^0000FFdone^777777 after \"things,\" or at the end of a line.",
+		"\"Isn't mine\" fits. But there are no ^0000FFpromises^777777 on the blotter.",
+		"It fits, and it fits, and then it doesn't: \"it isn't mine\" is where the blotter ^0000FFstops^777777. And " +
+		"there's something else. The biggest thing on this page is the ^0000FFsignature^777777, and there isn't one " +
+		"on the blotter.";
+	end;
+}
+a6_drawer,75,275,0	duplicate(Will)	Last Will#wl0	CLEAR_NPC
+a6_drawer,118,280,0	duplicate(Will)	Last Will#wl1	CLEAR_NPC
+a6_drawer,207,280,0	duplicate(Will)	Last Will#wl2	CLEAR_NPC
+a6_drawer,180,96,0	duplicate(Will)	Last Will#wl3	CLEAR_NPC
+a6_drawer,249,81,0	duplicate(Will)	Last Will#wl4	CLEAR_NPC
+
+a6_drawer,160,147,0	script	Blotter#a6	CLEAR_NPC,{
+	mes "^777777It's a blotter with a handle on top, lying on its side, as big as a barn. The paper on it has soaked " +
+		"up the ends of the last lines that he wrote. The wrong way around:^000000";
+	mes "\"^0000FFsgniht gnikam ta retteb...^000000\"";
+	mes "\"^0000FF.enim t'nsi ti...^000000\"";
+	mes "^777777There's a third line under that, but somebody's thumb has been over it. And then there's " +
+		"nothing.^000000";
+	if (checkquest(90619) != 1 || A6Wills & 64)
+		close;
+	if (!(A6Wills & 32)) {
+		A6Wills |= 32;
+		callfunc "F_ClueNotes", 97108, true;
+	}
+	next;
+	if (!(A6Wills & 31)) {
+		mes "^777777You'd need something to lay against it. There are five wills in this drawer.^000000";
+		close;
+	}
+	for (.@k = 0; .@k < 5; .@k++)
+		.@pages$ += (A6Wills & 1 << .@k ? getvariableofnpc(.Name$[.@k], "Will") : "") + ":";
+	mes "^777777Which last page do you lay against it?^000000";
+	next;
+	.@k = select(.@pages$ + "None of them") - 1;
+	if (.@k == 5)
+		close;
+	if (.@k < 4) {
+		mes "^777777" + getvariableofnpc(.Fits$[.@k], "Will") + "^000000";
+		close;
+	}
+	mes "^777777You hold up the little note, and you've got to stand on your toes. ^0000FFIt fits.^777777 Every " +
+		"stroke of it, and where he stopped, and where he stopped again.^000000";
+	next;
+	mes "^777777And that's all there is. There's no name on the note, and there isn't one on the blotter. The " +
+		"thumbprint in the wax is the same as the one in the third line.^000000";
+	A6Wills |= 64;
+	callfunc "F_WillMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "Five Wills: that's the one. Tell Mothballs, at the Front, in the west.", 0xFFE070;
+	end;
+}
+
+// F_WillMarks: the wills that the attached player hasn't read yet, and the blotter, on their minimap.
+function	script	F_WillMarks	{
+	.@on = checkquest(90619) == 1 && !(A6Wills & 64);
+	callfunc "F_SpotMarks", "Last Will#wl", 5, .@on ? 31 & ~A6Wills : 0, 170, 0xFFCC44;
+	viewpoint .@on ? 1 : 2, 160, 147, 175, 0xFFE070;
+	return;
+}
+
+//===== Who's Who ============================================
+// .Who$ has them in the order that they stand in, from left to right. The hole is after the third.
+a6_drawer,64,144,4	script	Whatsername#a6	4_F_FAIRYKID5,{
+	mes "[Whatsername]";
+	switch (checkquest(99017)) {
+	case -1:
+		mes "Oh, it's you! It's... ^777777She snaps her fingers. She does it again.^000000 Don't tell me. Small god " +
+			"of ^0000FFthe name on the tip of your tongue^000000.";
+		next;
+		mes "[Whatsername]";
+		mes "There's a ^0000FFpicture^000000, on its back, among the portraits. Everybody's in it. And I thought " +
+			"that I'd write down ^0000FFwho's who^000000 in the back row, while I still knew. ^777777She has a " +
+			"pencil. She looks at it as if it had been there first.^000000 I did still know.";
+		next;
+		mes "[Whatsername]";
+		mes "There's something on the ^0000FFbacks^000000 of five of the portraits. In here you don't write it on " +
+			"the front. Would you have a look?";
+		next;
+		if (select("I'll have a look:Not now") == 2)
+			close;
+		setquest 99017;
+		A6Backs = 0;
+		callfunc "F_PortraitMarks";
+		questinfo_refresh;
+		mes "[Whatsername]";
+		mes "Thank you! Thank you, um. ^777777She gives you a big smile instead.^000000";
+		close;
+	case 2:
+		mes "It's all written down now. ^777777She holds up the list, and reads it, and is delighted.^000000 Look at " +
+			"that! I'd ^0000FFnever^000000 have got Stig.";
+		close;
+	}
+	mes "I've got five names, and I've got five people. I just can't get them to stand still.";
+	mes "^777777(You've read " + callfunc("F_BitCount", A6Backs) + " of 5 portraits.)^000000";
+	next;
+	if (select("I know who's who:I'll go and look") == 2)
+		close;
+	setarray .@where$, "first on the left", "second from the left", "next to the hole, on its left",
+		"next to the hole, on its right", "last on the right";
+	copyarray .@left$, .Names$, 5;
+	for (.@i = 0; .@i < 5; .@i++) {
+		mes "[Whatsername]";
+		mes "Who's ^0000FF" + .@where$[.@i] + "^000000?";
+		next;
+		.@k = select(.@left$[0], .@left$[1], .@left$[2], .@left$[3], .@left$[4], "I'm not sure") - 1;
+		if (.@k == 5)
+			close;
+		.@right += .@left$[.@k] == .Who$[.@i];
+		.@left$[.@k] = "";
+	}
+	mes "[Whatsername]";
+	if (.@right < 5) {
+		mes "^777777She writes them down, and holds the pencil in the air.^000000 " + (.@right ? "^0000FF" + .@right +
+			"^000000 of those " + (.@right == 1 ? "is" : "are") + " right." : "^0000FFNone^000000 of those are " +
+			"right.") +
+			" I can feel it. Don't ask me ^0000FFwhich^000000. It'd only slip my mind.";
+		close;
+	}
+	mes "Odd. Grandmother Ash. Gunnar. ^777777She leaves a space.^000000 Stig. Signe. ^777777She's holding the list " +
+		"with both hands.^000000 That's them! That's ^0000FFall^000000 of them.";
+	next;
+	if (select("And the one who's been cut out?:That's all of them") == 1) {
+		mes "[Whatsername]";
+		mes "^777777She puts the pencil down.^000000 That one I know. I've always known that one. It's never once " +
+			"been on the tip of my tongue.";
+		next;
+		mes "[Whatsername]";
+		mes "It just isn't ^0000FFmine to say^000000.";
+	} else {
+		mes "[Whatsername]";
+		mes "^777777She looks at the space that she's left. She doesn't say anything, and neither do you.^000000";
+	}
+	next;
+	if (!callfunc("F_ChairReward", "Whatsername", 60815))
+		close;
+	completequest 99017;
+	for (.@k = 97109; .@k <= 97113; .@k++)
+		callfunc "F_ClueNotes", .@k, false;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 256, 200, "Who's Who";
+	callfunc "F_PortraitMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setarray .Who$, "Odd", "Grandmother Ash", "Gunnar", "Stig", "Signe";
+	setarray .Names$, "Grandmother Ash", "Gunnar", "Odd", "Signe", "Stig";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99017) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99017) == 1 && A6Backs == 31";
+	end;
+}
+
+a6_drawer,152,200,0	script	Family Picture#a6	CLEAR_NPC,{
+	mes "^777777A family, nine of them, in a garden. The picture's gone brown, and none of them are smiling. In those " +
+		"days you had to stand still for it.^000000";
+	mes "^777777Six are standing in the ^0000FFback row^777777. From the left: ^0000FFone, two, three^777777, then a " +
+		"^0000FFhole^777777 where somebody's been cut out, very neatly, with small scissors. Then ^0000FFtwo " +
+		"more^777777.^000000";
+	close;
+}
+
+// The backs of five portraits, in the order of their bits in A6Backs
+-	script	Back	CLEAR_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "bk", ""));
+	mes "^777777Brown paper, and a wire to hang it by. Somebody has written on it in pencil:^000000";
+	mes "\"" + .Says$[.@k] + "\"";
+	if (checkquest(99017) != 1 || A6Backs & 1 << .@k)
+		close;
+	A6Backs |= 1 << .@k;
+	callfunc "F_ClueNotes", 97109 + .@k, true;
+	callfunc "F_PortraitMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "Who's Who: " + callfunc("F_BitCount", A6Backs) + " of 5 portraits read." + (A6Backs == 31 ?
+		" Whatsername is at the Front, in the west." : ""), A6Backs == 31 ? 0xFFE070 : 0x99CCFF;
+	end;
+
+OnInit:
+	setarray .Says$,
+		"^0000FFGrandmother Ash.^000000 In every picture there's somebody right next to her on both sides. She saw " +
+		"to that.",
+		"^0000FFStig.^000000 Next to the one we don't talk about. He held the scissors, and he's never said a word " +
+		"about it.",
+		"^0000FFSigne.^000000 At the end, on the right, so that nobody would have to stand behind her.",
+		"^0000FFGunnar.^000000 Right next to Grandmother, the whole afternoon. They didn't speak. He'd borrowed the " +
+		"cap.",
+		"^0000FFOdd.^000000 As far from Signe as he could get. It was about the boat.";
+	end;
+}
+a6_drawer,114,208,0	duplicate(Back)	Portrait#bk0	CLEAR_NPC
+a6_drawer,183,210,0	duplicate(Back)	Portrait#bk1	CLEAR_NPC
+a6_drawer,156,246,0	duplicate(Back)	Portrait#bk2	CLEAR_NPC
+a6_drawer,136,276,0	duplicate(Back)	Portrait#bk3	CLEAR_NPC
+a6_drawer,178,277,0	duplicate(Back)	Portrait#bk4	CLEAR_NPC
+
+// F_PortraitMarks: the portraits that the attached player hasn't read yet, and the picture, on their minimap.
+function	script	F_PortraitMarks	{
+	.@on = checkquest(99017) == 1;
+	callfunc "F_SpotMarks", "Portrait#bk", 5, .@on ? 31 & ~A6Backs : 0, 180, 0x99CCFF;
+	viewpoint .@on ? 1 : 2, 152, 200, 185, 0x99CCFF;
+	return;
+}
+
+//===== The Executor =========================================
+// Hits stop at each of .Mark[] percent of her HP for at least .StageFor seconds. Every .Cycle seconds:
+// - She rings her bell and reads out who gets what: her debts, and one good thing, or two or three after the marks. Each
+//   is for whoever's within .Near cells of one of her four things (.PX[], .PY[]) when she puts the will down, at .Reading
+//   seconds. What nobody claims, she keeps for .Keeps seconds, the debts included.
+// - Then she stamps the spots where up to three players stand, .Stamped percent within .Stamp cells.
+//   .Left$[]       to a player                                   to her
+//   0 shield       they take a third less damage                 she takes half as much damage
+//   1 sword        they deal a quarter more damage               she hits half again as hard
+//   2 good health  they get half of their Max HP back            .Heals percent of hers
+//   3 debts        .Owed percent of their Max HP                 she takes half as much damage again
+// She drops one Wax Seal more for each third of the fight in which nobody was left her debts, and something was claimed
+// at every reading (F_ExecutorPay).
+-	script	ExecutorFight	-1,{
+OnInit:
+	.Map$ = "a6_drawer";
+	.Mob = 31939;
+	.Range = 22;
+	.X = 232;
+	.Y = 150;
+	setarray .Place$, "by the bell", "by the keys", "by the box", "by the papers";
+	setarray .PX, 216, 232, 248, 236;
+	setarray .PY, 154, 165, 154, 134;
+	setarray .Left$, "my shield", "my sword", "my good health", "my debts";
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 12;
+	.Cycle = 24;
+	.Reading = 8;
+	.Keeps = 13;
+	.Near = 3;
+	.Heals = 2;
+	.Owed = 45;
+	.Stamp = 2;
+	.Stamped = 35;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (!.@mob[UMOB_TARGETID] && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		.StageAt = gettimetick(2);
+		mapannounce .Map$, "The Executor puts on her glasses. \"If everybody would find a place, please.\"", bc_map,
+			0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (gettimetick(2) >= .StageAt + .StageFor && .Stage < 2 &&
+		.@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = gettimetick(2);
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	}
+	.@beat = .Beat++ % .Cycle;
+	if (.@beat == 0)
+		callsub S_Ring;
+	else if (.@beat < .Lots + 1)
+		callsub S_ReadOut, .@beat - 1;
+	else if (.@beat == .Reading)
+		callsub S_Settle;
+	else if (.@beat == .Reading + .Keeps)
+		callsub S_Spent;
+	else if (.@beat == .Reading + 5)
+		.Stamps = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#exmark", .SX, .SY);
+	else if (.@beat == .Reading + 7) {
+		for (.@i = 0; .@i < .Stamps; .@i++) {
+			specialeffect EF_CRASHEARTH, AREA, "#exmark" + .@i;
+			callfunc "F_Burst", .Map$, .SX[.@i], .SY[.@i], .Stamp, .Stamped,
+				"DENIED. When the Executor marks where you stand, get out from under her stamp!";
+		}
+		.Stamps = 0;
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Ring: who gets what this time: .Lot[] is what goes to .At[], one place for each.
+S_Ring:
+	.Lots = .Stage + 2;
+	.@debt = rand(.Lots);
+	setarray .@places, 1, 2, 3, 4;	// from 1, since an array of nothing but 0 is empty
+	setarray .@goods, 1, 2, 3;
+	for (.@i = 0; .@i < .Lots; .@i++) {
+		.@k = rand(4 - .@i);
+		.At[.@i] = .@places[.@k] - 1;
+		deletearray .@places[.@k], 1;
+		if (.@i == .@debt) {
+			.Lot[.@i] = 3;
+			continue;
+		}
+		.@k = rand(getarraysize(.@goods));
+		.Lot[.@i] = .@goods[.@k] - 1;
+		deletearray .@goods[.@k], 1;
+	}
+	soundeffectall "se_prtchbell_03.wav", 0, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range;
+	unittalk .Boss, "The Executor : (She rings the bell, and opens the will.)";
+	return;
+
+// S_ReadOut <number>: one line of the will, with its place marked until it's settled.
+S_ReadOut:
+	.@i = getarg(0);
+	.@p = .At[.@i];
+	.@debt = .Lot[.@i] == 3;
+	unittalk .Boss, "The Executor : \"To whoever's " + .Place$[.@p] + ": " + .Left$[.Lot[.@i]] + ".\"";
+	mapannounce .Map$, "\"To whoever's " + .Place$[.@p] + ": " + .Left$[.Lot[.@i]] + ".\"", bc_map,
+		.@debt ? 0xFF6644 : 0xFFE070;
+	specialeffect EF_LOCKON, AREA, "#explace" + .@p;
+	viewpointmap .Map$, 0, .PX[.@p], .PY[.@p], 121 + .@p, .@debt ? 0xFF6644 : 0xFFE070;
+	return;
+
+// S_Settle: she puts the will down, and everybody gets what's theirs.
+S_Settle:
+	for (.@i = 0; .@i < .Lots; .@i++) {
+		.@p = .At[.@i];
+		.@what = .Lot[.@i];
+		.@heirs = 0;
+		.@n = getareaunits(BL_PC, .Map$, .PX[.@p] - .Near, .PY[.@p] - .Near, .PX[.@p] + .Near, .PY[.@p] + .Near,
+			.@aids);
+		for (.@j = 0; .@j < .@n; .@j++)
+			.@heirs += callsub(S_Give, .@aids[.@j], .@what);
+		if (.@what == 3)
+			.@owed += .@heirs;
+		else
+			.@claimed += .@heirs > 0;
+		if (.@heirs)
+			continue;
+		.@kept$ += (.@kept$ == "" ? "" : ", ") + replacestr(.Left$[.@what], "my", "her");
+		switch (.@what) {
+		case 0:
+			.@taken -= 50;
+			break;
+		case 1:
+			callsub S_Might, 150;
+			break;
+		case 2:
+			getunitdata .Boss, .@mob;
+			unitheal .Boss, .@mob[UMOB_MAXHP] / 100 * .Heals;
+			break;
+		case 3:
+			.@taken += 50;
+		}
+	}
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100 + .@taken;
+	if (.@owed || !.@claimed)
+		.Missed[.Stage] = true;
+	if (.@kept$ != "")
+		mapannounce .Map$, "What nobody claims, the Executor keeps: " + .@kept$ + ".", bc_map,
+			.@taken > 0 ? 0x99FF99 : 0xFFAA66;
+	return;
+
+// S_Give <account ID>, <what>: a player gets what they've been left. Returns whether they're alive to have it.
+S_Give:
+	attachrid getarg(0);
+	.@got = Hp > 0;
+	if (.@got) {
+		switch (getarg(1)) {
+		case 0:
+			bonus_script "{ bonus2 bSubClass,Class_All,33; }", .Keeps, 1;
+			specialeffect2 EF_GUARD;
+			dispbottom "Her shield is yours: for " + .Keeps + " seconds you take a third less damage.", 0xFFE070;
+			break;
+		case 1:
+			bonus_script "{ bonus2 bAddClass,Class_All,25; bonus2 bMagicAddClass,Class_All,25; }", .Keeps, 1;
+			specialeffect2 EF_ENHANCE;
+			dispbottom "Her sword is yours: for " + .Keeps + " seconds you deal a quarter more damage.", 0xFFE070;
+			break;
+		case 2:
+			percentheal 50, 50;
+			specialeffect2 EF_HEAL2;
+			dispbottom "Her good health is yours.", 0xFFE070;
+			break;
+		case 3:
+			callfunc "F_Struck", getarg(0), .Owed, "Her debts are yours now. Leave that place empty next time, and " +
+				"she'll have to pay them herself!";
+			return true;
+		}
+	}
+	detachrid;
+	return .@got;
+
+// S_Spent: what she kept has run out.
+S_Spent:
+	for (.@p = 0; .@p < 4; .@p++)
+		viewpointmap .Map$, 2, .PX[.@p], .PY[.@p], 121 + .@p, 0;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	callsub S_Might, 100;
+	return;
+
+// S_Might <percent>: of the ATK she has in mob_db.yml.
+S_Might:
+	setunitdata .Boss, UMOB_ATKMIN, getmonsterinfo(.Mob, MOB_ATKMIN) * getarg(0) / 100;
+	setunitdata .Boss, UMOB_ATKMAX, getmonsterinfo(.Mob, MOB_ATKMAX) * getarg(0) / 100;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.Fighting = .Idle = .Beat = .Stage = .Lots = .Stamps = false;
+	if (!.Boss)
+		return;
+	setarray .Missed, false, false, false;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	callsub S_Spent;
+	return;
+}
+a6_drawer,1,1,0	script	#exmark0	HIDDEN_NPC,{
+	end;
+}
+a6_drawer,1,1,0	duplicate(#exmark0)	#exmark1	HIDDEN_NPC
+a6_drawer,1,1,0	duplicate(#exmark0)	#exmark2	HIDDEN_NPC
+a6_drawer,216,154,0	duplicate(#exmark0)	#explace0	HIDDEN_NPC
+a6_drawer,232,165,0	duplicate(#exmark0)	#explace1	HIDDEN_NPC
+a6_drawer,248,154,0	duplicate(#exmark0)	#explace2	HIDDEN_NPC
+a6_drawer,236,134,0	duplicate(#exmark0)	#explace3	HIDDEN_NPC
+
+// F_ExecutorPay <account ids>, <count>: a Wax Seal more for each third of the fight in which nobody was left the
+// Executor's debts and something was claimed at every reading, for everybody who helped to beat her.
+function	script	F_ExecutorPay	{
+	for (.@s = 0; .@s < 3; .@s++)
+		.@more += !getvariableofnpc(.Missed[.@s], "ExecutorFight");
+	setarray .@for$[1], "a third of the fight", "two thirds of the fight", "the whole fight";
+	for (.@i = 0; .@more && .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60834, .@more;
+		dispbottom "You claimed what was yours, and left her the debts, for " + .@for$[.@more] + ". That's " + .@more +
+			" more " + getitemname(60834) + (.@more == 1 ? "" : "s") + " for you.", 0xFFE070;
+	}
+	return;
+}

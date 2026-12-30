@@ -220,6 +220,7 @@
     <ClInclude Include="itemdb.hpp" />
     <ClInclude Include="keystone.hpp" />
     <ClInclude Include="age.hpp" />
+    <ClInclude Include="family.hpp" />
     <ClInclude Include="followed.hpp" />
     <ClInclude Include="hats.hpp" />
     <ClInclude Include="bolt.hpp" />
@@ -1522,6 +1523,7 @@
     <ClCompile Include="itemdb.cpp" />
     <ClCompile Include="keystone.cpp" />
     <ClCompile Include="age.cpp" />
+    <ClCompile Include="family.cpp" />
     <ClCompile Include="followed.cpp" />
     <ClCompile Include="hats.cpp" />
     <ClCompile Include="bolt.cpp" />

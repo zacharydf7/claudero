@@ -922,6 +922,8 @@ function	script	F_SelvageGrows	{
 		cloakoffnpcself "Form#gr";	// vacancy.txt
 	if (#VacancyLegacy & 16)
 		cloakoffnpcself "Candle#gr";
+	if (#VacancyLegacy & 128)
+		cloakoffnpcself "Mailbox#gr";
 	callfunc "F_LivStands";	// last_second.txt
 	return;
 }

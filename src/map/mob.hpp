@@ -12,6 +12,7 @@
 #include <common/timer.hpp>
 
 #include "bolt.hpp" // struct s_bolt
+#include "family.hpp" // struct s_heir
 #include "followed.hpp" // struct s_faith
 #include "hats.hpp" // struct s_hats
 #include "status.hpp" // struct status data, struct status_change
@@ -332,6 +333,7 @@ struct s_mob_db {
 	uint8 ink; // Custom: what it does to a line of ink (e_ink_habit in ink.hpp)
 	uint8 hat; // Custom: what it wears, and so what it does for the others (e_hat in hats.hpp)
 	uint8 bolts; // Custom: where it runs off to (e_bolt in bolt.hpp)
+	uint8 leaves; // Custom: what it leaves its family (e_leaves in family.hpp)
 	t_itemid spills; // Custom: what each hit shakes out of it while it runs
 	uint16 pricks; // Custom: the percent of their Max HP that a hit with a short-range weapon costs whoever hits it
 	bool swaps; // Custom: whether a small god trades places with a follower when it's hit hard (followed.hpp)
@@ -493,6 +495,7 @@ struct mob_data : public block_list {
 	t_tick ink_full; // Custom: until when it has had enough ink to drink
 	s_hats hats; // Custom: what it wears, and whom it works for (hats.hpp)
 	s_bolt bolt; // Custom: how it's getting away (bolt.hpp)
+	s_heir heir; // Custom: what its family has left it (family.hpp)
 	int32 thread; // Custom: the thread it's tied to, or 0 (thread.hpp)
 	s_faith faith; // Custom: the god it believes in, or how many believe in it (followed.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both

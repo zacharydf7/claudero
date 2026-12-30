@@ -32322,6 +32322,252 @@ Body:
       - Item: Loose_End_Card
         Rate: 1
         StealProtected: true
+  # The Bottom Drawer (npc/custom/drawer.txt, #312). They spawn in families, and what one leaves goes to the others
+  # (Leaves, src/map/family.hpp).
+  - Id: 31934
+    AegisName: A6_GREAT_UNCLE
+    Name: Great-Uncle
+    Level: 249
+    Hp: 15000000
+    BaseExp: 1480000
+    JobExp: 1909200
+    Attack: 6300
+    Attack2: 630
+    Defense: 740
+    MagicDefense: 34
+    Resistance: 200
+    MagicResistance: 200
+    Str: 252
+    Agi: 252
+    Vit: 152
+    Int: 166
+    Dex: 296
+    Luk: 116
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 210
+    AttackDelay: 1500
+    AttackMotion: 1100
+    ClientAttackMotion: 576
+    DamageMotion: 432
+    Ai: 13
+    Leaves: Fortune
+    Drops:
+      - Item: Returned_Letter
+        Rate: 4500
+      - Item: Great_Uncle_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31935
+    AegisName: A6_OLD_FLAME
+    Name: Old Flame
+    Level: 250
+    Hp: 17500000
+    BaseExp: 1560000
+    JobExp: 2012400
+    Attack: 7500
+    Attack2: 750
+    Defense: 860
+    MagicDefense: 24
+    Resistance: 340
+    MagicResistance: 130
+    Str: 252
+    Agi: 252
+    Vit: 152
+    Int: 166
+    Dex: 296
+    Luk: 116
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 220
+    AttackDelay: 1400
+    AttackMotion: 1100
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+    Leaves: Flame
+    Drops:
+      - Item: Returned_Letter
+        Rate: 4500
+      - Item: Old_Flame_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31936
+    AegisName: A6_TWICE_REMOVED
+    Name: Twice Removed
+    Level: 249
+    Hp: 9200000
+    BaseExp: 900000
+    JobExp: 1161000
+    Attack: 5900
+    Attack2: 590
+    Defense: 500
+    MagicDefense: 32
+    Resistance: 100
+    MagicResistance: 180
+    Str: 252
+    Agi: 252
+    Vit: 152
+    Int: 166
+    Dex: 296
+    Luk: 116
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1300
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 384
+    Ai: 13
+    Leaves: Distance
+    Drops:
+      - Item: Returned_Letter
+        Rate: 3000
+      - Item: Twice_Removed_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31937
+    AegisName: A6_FAMILY_DOG
+    Name: Family Dog
+    Level: 247
+    Hp: 7800000
+    BaseExp: 760000
+    JobExp: 980400
+    Attack: 6200
+    Attack2: 620
+    Defense: 560
+    MagicDefense: 18
+    Resistance: 120
+    MagicResistance: 100
+    Str: 252
+    Agi: 252
+    Vit: 152
+    Int: 166
+    Dex: 296
+    Luk: 116
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 1000
+    AttackMotion: 900
+    ClientAttackMotion: 336
+    DamageMotion: 336
+    Ai: 13
+    Leaves: Grudge
+    Drops:
+      - Item: Returned_Letter
+        Rate: 2500
+      - Item: Family_Dog_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31938
+    AegisName: A6_HAND_ME_DOWN
+    Name: Hand-Me-Down
+    Level: 248
+    Hp: 8600000
+    BaseExp: 840000
+    JobExp: 1083600
+    Attack: 5600
+    Attack2: 560
+    Defense: 620
+    MagicDefense: 30
+    Resistance: 180
+    MagicResistance: 150
+    Str: 252
+    Agi: 252
+    Vit: 152
+    Int: 166
+    Dex: 296
+    Luk: 116
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1300
+    AttackMotion: 1000
+    ClientAttackMotion: 432
+    DamageMotion: 384
+    Ai: 13
+    Leaves: Coat
+    Drops:
+      - Item: Returned_Letter
+        Rate: 3000
+      - Item: Hand_Me_Down_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31939
+    AegisName: A6_EXECUTOR
+    Name: The Executor
+    Level: 251
+    Hp: 1950000000
+    BaseExp: 8200000
+    JobExp: 10578000
+    Attack: 8400
+    Attack2: 3600
+    Defense: 960
+    MagicDefense: 56
+    Resistance: 240
+    MagicResistance: 240
+    Str: 260
+    Agi: 260
+    Vit: 170
+    Int: 252
+    Dex: 314
+    Luk: 158
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1300
+    AttackMotion: 1000
+    ClientAttackMotion: 600
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Wax_Seal
+        Rate: 10000
+      - Item: Vacancy_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Black_Sheep
+        Rate: 150
+      - Item: Executor_Card
+        Rate: 1
+        StealProtected: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

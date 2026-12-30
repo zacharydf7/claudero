@@ -1553,6 +1553,15 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bTiedRate,8;
+  - Id: 19460
+    Slots: 1
+    Defense: 4
+    Weight: 100
+    EquipLevelMin: 247
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bLearns,8;
   - Id: 5422
     Slots: 1
     Defense: 4
@@ -3779,6 +3788,44 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 249
+  # The Bottom Drawer (npc/custom/drawer.txt, #312)
+  - Id: 60832
+    AegisName: Returned_Letter
+    Name: Returned Letter
+    Type: Etc
+    Buy: 4000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Whatever you kill leaves you its strength for a while, on any map (F_ForgedWill, drawer.txt; src/map/family.hpp)
+  - Id: 60833
+    AegisName: Forged_Will
+    Name: Forged Will
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      if (callfunc("F_ForgedWill")) delitem 60833, 1;
+  - Id: 60834
+    AegisName: Wax_Seal
+    Name: Wax Seal
+    Type: Etc
+    Buy: 11000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60835
+    AegisName: C_Black_Veil
+    Name: Costume Black Veil
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 1173
   # The Standing Sea (npc/custom/standing_sea.txt, #308)
   - Id: 60778
     AegisName: Still_Water
@@ -13042,6 +13089,88 @@ Body:
       BuyingStore: true
     Script: |
       bonus bTieNearest,15;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+  # The Bottom Drawer's cards (mob_db.yml, drawer.txt)
+  - Id: 63527
+    AegisName: Great_Uncle_Card
+    Name: Great-Uncle Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,6;
+      bonus bMaxHPrate,6;
+  - Id: 63528
+    AegisName: Old_Flame_Card
+    Name: Old Flame Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,15;
+      bonus2 bMagicAddRace,RC_DemiHuman,15;
+  - Id: 63529
+    AegisName: Twice_Removed_Card
+    Name: Twice Removed Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkDef,8;
+      bonus bMRes,20;
+      bonus bRes,20;
+  - Id: 63530
+    AegisName: Family_Dog_Card
+    Name: Family Dog Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,8;
+      bonus bFlee,30;
+      bonus bSpeedRate,5;
+  - Id: 63531
+    AegisName: Hand_Me_Down_Card
+    Name: Hand-Me-Down Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bNearAtkDef,8;
+      bonus2 bSubRace,RC_DemiHuman,8;
+  - Id: 63532
+    AegisName: Executor_Card
+    Name: The Executor Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLearns,12;
       bonus bAtkRate,5;
       bonus bMatkRate,5;
   # The Other End's card (mob_db.yml, world_root.txt).
@@ -40018,6 +40147,24 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);
       bonus bMaxHP,3300; bonus bAspdRate,10;
+  - Id: 61772
+    AegisName: Black_Sheep
+    Name: Black Sheep
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bLearns,(getrefine() >= 15 ? 35 : 25);
+      bonus bMaxHP,3300; bonus bDelayRate,-10;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -92277,6 +92424,46 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);
       bonus bMaxHP,3300; bonus bAspdRate,10;
+  - Id: 687721
+    AegisName: Black_Sheep_S1
+    Original: Black_Sheep
+    Name: Black Sheep
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bLearns,(getrefine() >= 15 ? 35 : 25);
+      bonus bMaxHP,3300; bonus bDelayRate,-10;
+  - Id: 687722
+    AegisName: Black_Sheep_S2
+    Original: Black_Sheep
+    Name: Black Sheep
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bLearns,(getrefine() >= 15 ? 35 : 25);
+      bonus bMaxHP,3300; bonus bDelayRate,-10;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -120265,6 +120452,99 @@ Body:
       bonus bTieNearest,15;
       bonus bAtkRate,6;
       bonus bMatkRate,6;
+  - Id: 73527
+    AegisName: Foil_Great_Uncle_Card
+    Name: Foil Great-Uncle Card
+    Original: Great_Uncle_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,7;
+      bonus bMaxHPrate,7;
+  - Id: 73528
+    AegisName: Foil_Old_Flame_Card
+    Name: Foil Old Flame Card
+    Original: Old_Flame_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,18;
+      bonus2 bMagicAddRace,RC_DemiHuman,18;
+  - Id: 73529
+    AegisName: Foil_Twice_Removed_Card
+    Name: Foil Twice Removed Card
+    Original: Twice_Removed_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkDef,9;
+      bonus bMRes,20;
+      bonus bRes,20;
+  - Id: 73530
+    AegisName: Foil_Family_Dog_Card
+    Name: Foil Family Dog Card
+    Original: Family_Dog_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,9;
+      bonus bFlee,36;
+      bonus bSpeedRate,6;
+  - Id: 73531
+    AegisName: Foil_Hand_Me_Down_Card
+    Name: Foil Hand-Me-Down Card
+    Original: Hand_Me_Down_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bNearAtkDef,9;
+      bonus2 bSubRace,RC_DemiHuman,9;
+  - Id: 73532
+    AegisName: Foil_Executor_Card
+    Name: Foil The Executor Card
+    Original: Executor_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLearns,12;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -137812,6 +138092,83 @@ Body:
     Script: |
       bonus bAllStats,8;
       bonus2 bGetZenyNum,2000,10;
+  - Id: 83527
+    AegisName: Elite_Great_Uncle_Card
+    Name: Elite Great-Uncle Card
+    Original: Great_Uncle_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8;
+      bonus bMaxHPrate,8;
+  - Id: 83528
+    AegisName: Elite_Old_Flame_Card
+    Name: Elite Old Flame Card
+    Original: Old_Flame_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,21;
+      bonus2 bMagicAddRace,RC_DemiHuman,21;
+  - Id: 83529
+    AegisName: Elite_Twice_Removed_Card
+    Name: Elite Twice Removed Card
+    Original: Twice_Removed_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkDef,11;
+      bonus bMRes,20;
+      bonus bRes,20;
+  - Id: 83530
+    AegisName: Elite_Family_Dog_Card
+    Name: Elite Family Dog Card
+    Original: Family_Dog_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,11;
+      bonus bFlee,42;
+      bonus bSpeedRate,7;
+  - Id: 83531
+    AegisName: Elite_Hand_Me_Down_Card
+    Name: Elite Hand-Me-Down Card
+    Original: Hand_Me_Down_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bNearAtkDef,11;
+      bonus2 bSubRace,RC_DemiHuman,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -141848,6 +142205,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 83;
+  - Id: 62134
+    AegisName: Album_TheBottomDrawer
+    Name: The Bottom Drawer Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 84;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -193595,6 +193962,25 @@ Body:
       bonus bMRes,25;
       bonus bTiedRate,8;
     EquipLevelMin: 243
+  - Id: 859562
+    AegisName: Black_Veil_J_S2
+    Original: Black_Veil_J
+    Name: Black Veil
+    Type: Armor
+    Buy: 20
+    Weight: 100
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    View: 1173
+    Refineable: true
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bLearns,8;
+    EquipLevelMin: 247
   # End of socketed gear.
 
 

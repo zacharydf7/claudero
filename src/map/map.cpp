@@ -5492,6 +5492,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_hats();
 	do_init_thread();
 	do_init_bolt();
+	do_init_family();
 	do_init_ink();
 	do_init_quest();
 	do_init_achievement();

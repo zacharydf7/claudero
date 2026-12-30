@@ -1831,4 +1831,5 @@ root_still.rsw#The World Root: Under the Standstill#
 a6_desk.rsw#The Long Desk#
 a6_folio.rsw#Folio#
 a6_under.rsw#Underfoot#
+a6_drawer.rsw#The Bottom Drawer#
 // --- End of custom maps ---

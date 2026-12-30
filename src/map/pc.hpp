@@ -729,6 +729,7 @@ public:
 		int32 blood_price; // bBloodPrice: Hack and Slasher takes this % of Max HP instead of SP, and gives 3 AP
 		int32 crescendo; // bCrescendo: Crescive Bolt builds up this many times, and the last bolt goes through everything in line
 		int32 tie_nearest, tied_rate; // bTieNearest, bTiedRate: the percent of a hit that the monster nearest to its target takes, and the percent more damage to monsters on a thread (thread.hpp)
+		int32 learns; // bLearns: the percent more damage to monsters of the race that was killed last (family.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)

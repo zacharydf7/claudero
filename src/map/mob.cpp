@@ -1163,6 +1163,8 @@ int32 mob_setdelayspawn(mob_data *md)
 
 	if (!md->spawn) //Doesn't has respawn data!
 		return unit_free(md,CLR_DEAD);
+	if (family_waits(*md))	// Custom: for the last one of its family (family.hpp)
+		return 0;
 
 	spawntime = md->spawn->delay1; //Base respawn time
 	if (md->spawn->delay2) //random variance
@@ -1577,6 +1579,7 @@ int32 mob_spawn (mob_data *md)
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
+	family_spawn(*md);
 	md->bolt = {};
 	md->thread = 0;
 	md->attacked_id = 0;
@@ -2135,6 +2138,7 @@ int32 mob_randomwalk(mob_data *md,t_tick tick)
 	rdir=rnd()%4; // Randomize direction in which we iterate to prevent monster cluttering up in one corner
 	dx=r%(d*2+1)-d;
 	dy=r/(d*2+1)%(d*2+1)-d;
+	family_homeward(*md, dx, dy, d);	// Custom
 	max=(d*2+1)*(d*2+1);
 	for(i=0;i<max;i++){	// Search of a movable place
 		int32 x = dx + md->x;
@@ -3099,6 +3103,8 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 {
 	TBL_PC* sd;
 	bool test_autoloot;
+	if (family_keeps(*md, ditem, drop_rate))	// Custom: its family has it now
+		return;
 	//Logs items, dropped by mobs [Lupus]
 	log_pick_mob(md, loot?LOG_TYPE_LOOT:LOG_TYPE_PICKDROP_MONSTER, -ditem->item_data.amount, &ditem->item_data);
 
@@ -3788,6 +3794,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		if (md->pile_landing)	// Custom: its own pile killed it (stopped.hpp)
 			bonus += STOPPED_EXP;
 		bonus += followed_exp(*md);	// Custom: what still stood by it (followed.hpp)
+		bonus += family_exp(*md, src);	// Custom: what it had been left (family.hpp)
 
 		for( i = 0; i < md->dmglog.size(); i++ ){
 			const s_dmglog& entry = md->dmglog[i];
@@ -4217,6 +4224,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			}
 		}
 
+		// Custom: what the rest of its family had, if it's the last one
+		for (auto &[ditem, rate] : family_left(*md))
+			mob_item_drop(md, dlist, ditem, 0, rate, homkillonly || merckillonly);
+
 		// There are drop items.
 		if (!dlist->items.empty() || !lootlist->items.empty()) {
 			mob_delayed_drops[md->id] = dlist;
@@ -4443,6 +4454,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		md->deletetimer = INVALID_TIMER;
 	}
 	followed_free(*md);
+	family_fallen(*md, src);
 	followed_fallen(*md, src);
 	hats_fallen(*md);
 
@@ -6351,6 +6363,23 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			return 0;
 		}
 		mob->bolts = where == "Hole" ? BOLT_HOLE : BOLT_AWAY;
+	}
+
+	if (this->nodeExists(node, "Leaves")) {
+		static const std::unordered_map<std::string, e_leaves> kinds = { { "Fortune", LEAVES_FORTUNE },
+			{ "Flame", LEAVES_FLAME }, { "Distance", LEAVES_DISTANCE }, { "Grudge", LEAVES_GRUDGE }, { "Coat", LEAVES_COAT } };
+		std::string what;
+
+		if (!this->asString(node, "Leaves", what))
+			return 0;
+
+		const auto kind = kinds.find(what);
+
+		if (kind == kinds.end()) {
+			this->invalidWarning(node["Leaves"], "Unknown thing to leave a family %s.\n", what.c_str());
+			return 0;
+		}
+		mob->leaves = kind->second;
 	}
 
 	if (this->nodeExists(node, "Spills")) {

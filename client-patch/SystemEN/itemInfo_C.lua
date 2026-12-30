@@ -2097,6 +2097,50 @@ tbl_custom = {
 		ClassNum = 249,
 		costume = true
 	},
+	[60832] = {
+		unidentifiedDisplayName = "Returned Letter",
+		unidentifiedResourceName = "편지01",
+		unidentifiedDescriptionName = { "It was sent. It came back. Nobody has opened it.", "From most of what lives in the Bottom Drawer. Near Enough, at the Front there, makes a Forged Will out of 10 of them.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Returned Letter",
+		identifiedResourceName = "편지01",
+		identifiedDescriptionName = { "It was sent. It came back. Nobody has opened it.", "From most of what lives in the Bottom Drawer. Near Enough, at the Front there, makes a Forged Will out of 10 of them.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60833] = {
+		unidentifiedDisplayName = "Forged Will",
+		unidentifiedResourceName = "evt_20th_letter",
+		unidentifiedDescriptionName = { "To whom it may concern, which is you.", "For 3 minutes, whatever you kill leaves its strength to you: you deal 5% more damage for each, up to 25%.", "From Near Enough, at the Front in the Bottom Drawer. It works on every map.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Forged Will",
+		identifiedResourceName = "evt_20th_letter",
+		identifiedDescriptionName = { "To whom it may concern, which is you.", "For 3 minutes, whatever you kill leaves its strength to you: you deal 5% more damage for each, up to 25%.", "From Near Enough, at the Front in the Bottom Drawer. It works on every map.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60834] = {
+		unidentifiedDisplayName = "Wax Seal",
+		unidentifiedResourceName = "페오즈의인장",
+		unidentifiedDescriptionName = { "Off a letter that somebody opened after all.", "From the Executor in the Bottom Drawer: one, and another for each third of the fight in which you claimed what was yours, and left her the debts. Toggle, in the west corner of Selvage, gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Wax Seal",
+		identifiedResourceName = "페오즈의인장",
+		identifiedDescriptionName = { "Off a letter that somebody opened after all.", "From the Executor in the Bottom Drawer: one, and another for each third of the fight in which you claimed what was yours, and left her the debts. Toggle, in the west corner of Selvage, gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60835] = {
+		unidentifiedDisplayName = "Costume Black Veil",
+		unidentifiedResourceName = "검은면사포",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Black Veil.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Black Veil",
+		identifiedResourceName = "검은면사포",
+		identifiedDescriptionName = { "A costume the Hatter made from a Black Veil.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 1173,
+		costume = true
+	},
 	[60778] = {
 		unidentifiedDisplayName = "Still Water",
 		unidentifiedResourceName = "티어드롭",
@@ -10740,6 +10784,17 @@ tbl_custom = {
 		identifiedDisplayName = "Strings Attached",
 		identifiedResourceName = "은반지",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's always somebody on the other end.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 30% of every hit on the other. Bosses can't be tied^000000", "^C47A00Max HP +3300, attack speed +10%^000000", "^2E8B57At +15: 40%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61772] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Sheep",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Every family has one.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00For 20 seconds after you kill a monster, you deal 25% more damage to monsters of its race, and take 12% less from them^000000", "^C47A00Max HP +3300, after-cast delay -10%^000000", "^2E8B57At +15: 35% more damage and 17% less taken^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -37681,6 +37736,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[687721] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Sheep",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Every family has one.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00For 20 seconds after you kill a monster, you deal 25% more damage to monsters of its race, and take 12% less from them^000000", "^C47A00Max HP +3300, after-cast delay -10%^000000", "^2E8B57At +15: 35% more damage and 17% less taken^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[687722] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Black Sheep",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Every family has one.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00For 20 seconds after you kill a monster, you deal 25% more damage to monsters of its race, and take 12% less from them^000000", "^C47A00Max HP +3300, after-cast delay -10%^000000", "^2E8B57At +15: 35% more damage and 17% less taken^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -59531,6 +59608,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73527] = {
+		unidentifiedDisplayName = "Foil Great-Uncle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +7", "Max HP +7%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Great-Uncle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +7", "Max HP +7%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73528] = {
+		unidentifiedDisplayName = "Foil Old Flame Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +18%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Old Flame Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +18%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73529] = {
+		unidentifiedDisplayName = "Foil Twice Removed Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -9%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Twice Removed Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -9%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73530] = {
+		unidentifiedDisplayName = "Foil Family Dog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +9", "FLEE +36", "Movement speed +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Family Dog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +9", "FLEE +36", "Movement speed +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73531] = {
+		unidentifiedDisplayName = "Foil Hand-Me-Down Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -9%", "Damage taken from Demi-Human monsters -9%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Hand-Me-Down Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -9%", "Damage taken from Demi-Human monsters -9%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73532] = {
+		unidentifiedDisplayName = "Foil The Executor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "For 20 seconds after you kill a monster, you deal 12% more damage to monsters of its race, and take 6% less from them", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The Executor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "For 20 seconds after you kill a monster, you deal 12% more damage to monsters of its race, and take 6% less from them", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75292,6 +75435,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83527] = {
+		unidentifiedDisplayName = "Elite Great-Uncle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +8", "Max HP +8%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Great-Uncle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +8", "Max HP +8%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83528] = {
+		unidentifiedDisplayName = "Elite Old Flame Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +21%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Old Flame Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +21%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83529] = {
+		unidentifiedDisplayName = "Elite Twice Removed Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -11%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Twice Removed Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -11%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83530] = {
+		unidentifiedDisplayName = "Elite Family Dog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +11", "FLEE +42", "Movement speed +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Family Dog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +11", "FLEE +42", "Movement speed +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83531] = {
+		unidentifiedDisplayName = "Elite Hand-Me-Down Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -11%", "Damage taken from Demi-Human monsters -11%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Hand-Me-Down Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -11%", "Damage taken from Demi-Human monsters -11%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -78601,6 +78799,17 @@ tbl_custom = {
 		identifiedDisplayName = "Underfoot Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from Underfoot with one card still tucked inside.", "Opens into a random regular card from the Underfoot set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62134] = {
+		unidentifiedDisplayName = "The Bottom Drawer Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Bottom Drawer with one card still tucked inside.", "Opens into a random regular card from the Bottom Drawer set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Bottom Drawer Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Bottom Drawer with one card still tucked inside.", "Opens into a random regular card from the Bottom Drawer set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -130606,6 +130815,17 @@ tbl_custom = {
 		ClassNum = 249,
 		costume = false
 	},
+	[859562] = {
+		unidentifiedDisplayName = "Black Veil",
+		unidentifiedResourceName = "검은면사포",
+		unidentifiedDescriptionName = { "For whoever has to sit through the reading of the will.", "RES +25", "MRES +25", "For 20 seconds after you kill a monster, you deal 8% more damage to monsters of its race, and take 4% less from them", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 247^000000" },
+		identifiedDisplayName = "Black Veil",
+		identifiedResourceName = "검은면사포",
+		identifiedDescriptionName = { "For whoever has to sit through the reading of the will.", "RES +25", "MRES +25", "For 20 seconds after you kill a monster, you deal 8% more damage to monsters of its race, and take 4% less from them", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 247^000000" },
+		slotCount = 2,
+		ClassNum = 1173,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -131916,6 +132136,17 @@ tbl_override = {
 		identifiedDescriptionName = { "It's asleep. Selvage's Hatter found it under something.", "RES +25", "MRES +25", "Monsters that are tied to others by a thread take 8% more damage from you", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 243^000000" },
 		slotCount = 1,
 		ClassNum = 249,
+		costume = false
+	},
+	[19460] = {
+		unidentifiedDisplayName = "Black Veil",
+		unidentifiedResourceName = "검은면사포",
+		unidentifiedDescriptionName = { "For whoever has to sit through the reading of the will.", "RES +25", "MRES +25", "For 20 seconds after you kill a monster, you deal 8% more damage to monsters of its race, and take 4% less from them", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 247^000000" },
+		identifiedDisplayName = "Black Veil",
+		identifiedResourceName = "검은면사포",
+		identifiedDescriptionName = { "For whoever has to sit through the reading of the will.", "RES +25", "MRES +25", "For 20 seconds after you kill a monster, you deal 8% more damage to monsters of its race, and take 4% less from them", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 247^000000" },
+		slotCount = 1,
+		ClassNum = 1173,
 		costume = false
 	},
 	[18645] = {
@@ -136187,6 +136418,72 @@ tbl_override = {
 		identifiedDisplayName = "Loose End Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 15% of every hit on the other. Bosses can't be tied", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63527] = {
+		unidentifiedDisplayName = "Great-Uncle Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +6", "Max HP +6%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Great-Uncle Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +6", "Max HP +6%", "^2E8B57Next of Kin set, with the Old Flame and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63528] = {
+		unidentifiedDisplayName = "Old Flame Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +15%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Old Flame Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Demi-Human monsters +15%", "^2E8B57Next of Kin set, with the Great-Uncle and Hand-Me-Down Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63529] = {
+		unidentifiedDisplayName = "Twice Removed Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from ranged attacks -8%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Twice Removed Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from ranged attacks -8%", "RES +20", "MRES +20", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63530] = {
+		unidentifiedDisplayName = "Family Dog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +8", "FLEE +30", "Movement speed +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Family Dog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +8", "FLEE +30", "Movement speed +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63531] = {
+		unidentifiedDisplayName = "Hand-Me-Down Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from Demi-Human monsters -8%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Hand-Me-Down Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from melee attacks -8%", "Damage taken from Demi-Human monsters -8%", "^2E8B57Next of Kin set, with the Great-Uncle and Old Flame Cards: Max HP +6%, RES +15, MRES +15^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63532] = {
+		unidentifiedDisplayName = "The Executor Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "For 20 seconds after you kill a monster, you deal 12% more damage to monsters of its race, and take 6% less from them", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The Executor Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "For 20 seconds after you kill a monster, you deal 12% more damage to monsters of its race, and take 6% less from them", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

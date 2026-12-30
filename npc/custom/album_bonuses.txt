@@ -1277,6 +1277,12 @@ OnInit:
 	callsub S_Card, 63524, 1, 1, 2, 3, 4, 5, 4, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Rummager Card
 	callsub S_Card, 63525, 6, 1, 2, 3, 4, 5, 216, 1, 2, 3, 4, 5;	// Loose Change Card
 	callsub S_Card, 63526, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// Loose End Card
+	callsub S_Card, 63527, 6, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Great-Uncle Card
+	callsub S_Card, 63528, 50, 2, 3, 5, 6, 8, 62, 2, 3, 5, 6, 8;	// Old Flame Card
+	callsub S_Card, 63529, 33, 1, 2, 3, 4, 5;	// Twice Removed Card
+	callsub S_Card, 63530, 1, 1, 2, 3, 4, 5, 30, 3, 6, 9, 12, 15, 37, 1, 2, 3, 4, 5;	// Family Dog Card
+	callsub S_Card, 63531, 32, 1, 2, 3, 4, 5, 74, 1, 2, 3, 4, 5;	// Hand-Me-Down Card
+	callsub S_Card, 63532, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5;	// The Executor Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 146, 150, 300, 450, 600, 750;	// Grave Spore Card

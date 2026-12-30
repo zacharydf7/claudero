@@ -1600,6 +1600,15 @@ Body:
       bonus bTiedRate,8;
   - Combos:
       - Combo:
+          - Great_Uncle_Card
+          - Old_Flame_Card
+          - Hand_Me_Down_Card
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bRes,15;
+      bonus bMRes,15;
+  - Combos:
+      - Combo:
           - Ticker_Card
           - Ratchet_Card
           - Winder_Card

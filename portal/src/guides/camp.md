@@ -119,6 +119,11 @@ And once you've finished **What Did He Lose?**, in Underfoot, another one:
 - **One long noodle:** with the end of a thread in your hand you tie monsters up to 2 cells away instead of 1, and the thread
   holds for 10 seconds more. That works on every map with a Length of Thread. Takes 5 Ball of Lint and 5 Biscuit Crumb.
 
+And once you've finished **Five Wills**, in the Bottom Drawer, one more:
+
+- **Seed cake:** you get twice the extra EXP from monsters there that have been left something, and a Forged Will lasts 5
+  minutes instead of 3, on every map. Takes 5 Returned Letter and 5 Biscuit Crumb.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

@@ -46,6 +46,9 @@ BONUS = {
     # The percent of a hit that whatever's nearest to the target takes as well: one mechanic at 30 (Strings Attached). And
     # percent more damage to monsters on a thread.
     'bTieNearest': 0.7, 'bTiedRate': 1,
+    # The percent more damage to the race that was killed last, and half as much less from it, for 20 seconds: a crowd of
+    # one kind keeps it going, a mixed one doesn't.
+    'bLearns': 1.2,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

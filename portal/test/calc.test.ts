@@ -707,13 +707,14 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   // Drafts, 7.8 in the Gnawed Heart) and a Soul Ascetic (6.6, 4.7, 8.4, 7.8 and 7.7) are slower on the other maps, but
   // both hit a whole group. The Standstill's are fitted to a Boulder in the Backwater, so a Soul Ascetic is slower on the
   // Standing Sea and on the Splash, where every hit lands twice, which this doesn't count. In Underfoot one takes 6.8
-  // seconds, without the threads there that pass half of each hit on.
+  // seconds, without the threads there that pass half of each hit on, and in the Bottom Drawer 8.1, without the coats that
+  // stop hits there.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
     "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
     "a6_vale1 Arch_Mage", "a6_ground Arch_Mage", "a6_ground Soul_Ascetic", "a6_draft Arch_Mage",
     "a6_draft Soul_Ascetic", "a6_gnawed Arch_Mage", "a6_gnawed Soul_Ascetic", "a6_sea Soul_Ascetic",
-    "a6_splash Soul_Ascetic", "a6_under Soul_Ascetic"]);
+    "a6_splash Soul_Ascetic", "a6_under Soul_Ascetic", "a6_drawer Soul_Ascetic"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {

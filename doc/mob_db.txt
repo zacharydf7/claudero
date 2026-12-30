@@ -277,6 +277,12 @@ Spills: An item that falls out of a monster with Bolts for each hit, three times
 Pricks: The percent of their Max HP that hitting the monster with a short-range weapon costs a player, twice a second at
 most (custom).
 
+Leaves: What the monster leaves the others that spawn around the same cell, its family (custom, src/map/family.hpp). Each of
+them also gets a share of its strength, and its drops go to the last one. 'Fortune': twice as much strength. 'Flame': it
+burns whoever's close. 'Distance': it hits from 9 cells away. 'Grudge': it's fast, and goes for whoever killed the last
+one. 'Coat': the next five hits don't reach it. While the owner of the coat lives, it lends it to whoever has the least HP
+left. None of them respawns until all of them are dead.
+
 Swaps: Whether a monster with Followers trades places with one of them when a hit takes 5% of its HP or more, once every
 4 seconds at most (custom, src/map/followed.hpp).
 

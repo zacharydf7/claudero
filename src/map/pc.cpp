@@ -4395,6 +4395,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.tied_rate += val;
 			break;
+		case SP_LEARNS: // bonus bLearns,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.learns += val;
+			break;
 		case SP_CROWD_RATE: // bonus bCrowdRate,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.crowd_rate += val;

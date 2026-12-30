@@ -1119,6 +1119,8 @@ Body:
     Title: "Who Gets the Pen: Proof of Existence"
   - Id: 90618
     Title: "Who Gets the Pen: What Did He Lose?"
+  - Id: 90619
+    Title: "Who Gets the Pen: Five Wills"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1149,6 +1151,8 @@ Body:
     Title: Cat's Cradle
   - Id: 99016
     Title: The Other Sock
+  - Id: 99017
+    Title: Who's Who
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1389,6 +1393,8 @@ Body:
     Title: "Hat: Linguistic Book Hat"
   - Id: 96078
     Title: "Hat: Drooping Bunny"
+  - Id: 96079
+    Title: "Hat: Black Veil"
   - Id: 96075
     Title: "Hat: Time Keeper Hat"
   - Id: 96074
@@ -1526,6 +1532,28 @@ Body:
     Title: "The Other Sock: Fidget"
   - Id: 97102
     Title: "The Other Sock: Found"
+  - Id: 97103
+    Title: "Five Wills: The horse"
+  - Id: 97104
+    Title: "Five Wills: The raven"
+  - Id: 97105
+    Title: "Five Wills: The wolf"
+  - Id: 97106
+    Title: "Five Wills: The tree"
+  - Id: 97107
+    Title: "Five Wills: The hammer"
+  - Id: 97108
+    Title: "Five Wills: The blotter"
+  - Id: 97109
+    Title: "Who's Who: Grandmother Ash"
+  - Id: 97110
+    Title: "Who's Who: Stig"
+  - Id: 97111
+    Title: "Who's Who: Signe"
+  - Id: 97112
+    Title: "Who's Who: Gunnar"
+  - Id: 97113
+    Title: "Who's Who: Odd"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

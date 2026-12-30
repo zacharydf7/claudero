@@ -925,9 +925,16 @@ function	script	F_LooseEndPay	{
 }
 
 //===== The drawer ===========================================
-a6_under,374,300,0	script	Cord#a6u	CLEAR_NPC,{
+// The way up into the Bottom Drawer: they let the cord down for whoever found the button (90618).
+a6_under,374,300,0	script	Cord#a6u	WARPNPC,1,1,{
+OnTouch:
+	if (checkquest(90618) == 2) {
+		warp "a6_drawer", 23, 150;
+		end;
+	}
 	mes "^777777A drawer of the desk, open an inch. There's a cord tied to its handle, and it's been pulled up out " +
 		"of reach. It's very quiet in there. It's the kind of quiet where ^0000FFeverybody^777777 has just stopped " +
 		"talking.^000000";
+	mes "^777777(They'll let it down once you've finished What Did He Lose?)^000000";
 	close;
 }

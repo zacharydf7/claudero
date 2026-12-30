@@ -1134,6 +1134,12 @@ to the next, so a new player always knows where to go and never has to look up a
 - Underfoot (#312, underfoot.txt): the Loose End ties herself to her Dust Bunnies with tiethread, so hits on them get
   through to her while she's wound up. Cat's Cradle keeps the player's way around the pins in @cradle and checks each line
   against the ones before.
+- Families (#312, family.cpp): monsters with Leaves in mob_db.yml that spawn around the same cell. One that falls leaves its
+  strength to the others in equal shares, and all of what it had to each. What mob_db.yml has it drop waits for the last one
+  (family_keeps, family_left), rolled at the rates of whoever dropped it, but loot.txt's doesn't, and nobody comes back before that (family_waits). SC_FORGED_WILL
+  has the strength go to whoever killed it, for any monster on any map, and bLearns remembers its race (SC_LEARNED).
+- The Bottom Drawer (#312, drawer.txt): the Executor reads out what goes to which of four places, and what nobody claims is
+  hers, through UMOB_DAMAGETAKEN and her ATK.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
   creatures follow a list of points (.WayX) and fight whoever hits them.

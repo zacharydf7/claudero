@@ -3009,6 +3009,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->age != 0)
 		flag |= 128;
 
+	if (md->heir.strength != 0)
+		flag |= 256;
+
 	if (!flag) { // No special status required.
 		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
 		// recalculates everything.
@@ -3323,6 +3326,11 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		status->batk = (int32)cap_value((int64)status->batk * rate.atk / 100, 0, INT32_MAX);
 		status->rhw.atk = (uint16)cap_value(status->rhw.atk * rate.atk / 100, 0, UINT16_MAX);
 		status->rhw.atk2 = (uint16)cap_value(status->rhw.atk2 * rate.atk / 100, 0, UINT16_MAX);
+	}
+
+	if (flag&256) { // What its family has left it (family.hpp)
+		family_stats(*md, *status);
+		md->status.rhw.range = status->rhw.range;	// status_calc_bl_ doesn't copy the range
 	}
 
 	if (opt&SCO_FIRST) // Initial battle status

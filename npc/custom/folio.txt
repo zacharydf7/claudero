@@ -479,8 +479,9 @@ a6_folio,208,164,3	script	Toggle#a6f	4_F_FAIRYKID4,{
 		mes "They're on 12! I was here for it. Everybody clapped.";
 		break;
 	default:
-		mes "I sit on it. ^777777She's got the button propped up against a book.^000000 I don't think he'd mind. " +
-			"He'd have wanted somebody to use it.";
+		mes checkquest(90619) == 2 ? "There never was a line? ^777777She looks at her slip, and up at the shelves, " +
+			"and back at her slip.^000000 But I was so ^0000FFclose^000000!" : "I sit on it. ^777777She's got the " +
+			"button propped up against a book.^000000 I don't think he'd mind. He'd have wanted somebody to use it.";
 	}
 	callfunc "F_ToggleTrade";
 	close;

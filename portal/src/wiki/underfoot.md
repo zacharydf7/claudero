@@ -103,7 +103,7 @@ You get the same as for Cat's Cradle.
 | Dust Bunny | 243 | Earth and Poison | Both |
 | Loose Change | 243 | Nothing in particular | Both |
 | Rummager | 244 | Fire and Poison | Both |
-| Odd Sock | 245 | Holy and Ghost | Both |
+| Odd Sock | 245 | Water, Earth, Fire and Wind | Both |
 | Pins and Needles | 246 | Wind and Poison | Magic |
 | The Loose End | 247 | Water and Poison | Both |
 

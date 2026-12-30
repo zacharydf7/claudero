@@ -1,8 +1,8 @@
 # The Vacancy
 
 The Allfather put down his pen in the middle of a page, left his desk, and never came back. The next page is blank, and
-every small god there is wants the job. This is where fourth classes hunt from level 235. Its first three areas, the
-Long Desk, Folio and Underfoot, take you to level 247. The rest of the Vacancy isn't open yet.
+every small god there is wants the job. This is where fourth classes hunt from level 235. Its first four areas, the
+Long Desk, Folio, Underfoot and the Bottom Drawer, take you to level 251. The rest of the Vacancy isn't open yet.
 
 You get in from [Selvage](/guide/unmade), under the lifted corner of paper in the west. Toggle, small god of lost buttons,
 is standing next to it. Start with her quest, **Position Vacant**, once you're level 230 and have finished Slack Water. It
@@ -163,18 +163,70 @@ She's in the tangle of wool north of the middle, and she comes back about an hou
 She always drops a Darning Egg and a Pearl Button, and everybody who helped gets one more egg for each third of the fight in
 which she didn't reel anybody in. Toggle gives you 3 Vacancy Tempering Stones for one.
 
+## The Bottom Drawer
+
+Levels 247 to 251. It's where he kept what he didn't want to look at, and most of that is family. Once you've finished **What Did
+He Lose?**, there's a cord for you in the east of Underfoot. There's a waypoint by the Front, in the west, at 50, 140.
+
+### Families
+
+**Everything in here lives in a family of four to six. When one of them falls, the others get everything it had:**
+
+- **Its strength,** in equal shares. For each monster's worth of it, a relative hits 20% harder and gives 10% more EXP.
+- **Its letters and its card.** Returned Letters and cards don't drop until the last one falls. Gear, zeny and stones drop right away.
+- **What it could do:**
+
+| Who falls | What it leaves |
+|---|---|
+| Great-Uncle | Twice as much strength as anybody else |
+| Old Flame | Its fire: whoever's within 2 cells burns for 4% of their Max HP a second |
+| Twice Removed | Its reach: they hit from 9 cells away |
+| Family Dog | Its grudge: they run at whoever did it, and they're fast |
+| Hand-Me-Down | Its coat, which the next 5 hits don't get through |
+
+**A Favorite,** the elite here, gets all of it alone, and the others go without. So beat it first.
+
+So it matters who goes when. **The last one has everything,** so leave one that you can handle, and save the Old Flame until near
+the end if you fight up close. As long as a Hand-Me-Down is alive, it lends its coat to whoever's hurt worst near it. Use small
+hits to get rid of a coat. When the last one has fallen, the whole family is back within a few seconds.
+
+**A Forged Will** puts your name in. Near Enough, at the Front, makes one out of 10 Returned Letters. For 3 minutes whatever you
+kill leaves its strength to you: you hit 5% harder for each, up to 25%. It works on every map.
+
+### The Executor
+
+She's in the east, and she comes back about an hour after she falls. Every 24 seconds she rings her bell and reads out who gets
+what. Each thing goes to whoever's standing at its spot when she's done: by the bell, the keys, the box or the papers. The spots
+light up, and you've got a few seconds.
+
+| What she leaves | If somebody's there | If nobody is |
+|---|---|---|
+| Her shield | They take a third less damage | She takes half as much |
+| Her sword | They deal 25% more damage | She hits 50% harder |
+| Her good health | They get half of their HP and SP back | She gets 2% of hers |
+| Her debts | They lose 45% of their HP | She takes 50% more damage |
+
+- **So claim something good, and leave her the debts.** The spot with the debts is marked in red. It all lasts 13 seconds.
+- **At 66% and 33% HP** she gets more generous: two good things, and then three.
+- **After each reading she gets out her stamp.** The spots under up to three of you are marked. Get 3 cells away.
+
+She always drops a Wax Seal, and everybody who helped gets one more for each third of the fight in which somebody claimed something
+at every reading and nobody got her debts. Toggle gives you 3 Vacancy Tempering Stones for one.
+
 ## What it's good for
 
 - **Vacancy Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Vacancy](/guide/crafting).
 - **Zeny,** from Underfoot.
 - **Six cards from each area,** with a set of three in each: Congregation (Elevenses, Blotter and Paper Tiger), Shelf Mark
-  (Filing Clerk, Dog-Ear and Bookend) and Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles).
+  (Filing Clerk, Dog-Ear and Bookend), Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles) and Next of Kin (Great-Uncle,
+  Old Flame and Hand-Me-Down).
 - **Platform Shoes,** from the Front-Runner, for any class: you hit harder for every enemy near you.
 - **The Registrar's Three Hats,** for any class: all three jobs at once, on every map.
 - **Strings Attached,** from the Loose End, for any class: what you hit is tied to whatever's nearest, on every map.
-- **The Teacup Hat, the Linguistic Book Hat** and **the Drooping Bunny,** from [the Hatter](/guide/hatter) in Selvage, and
-  **squid-ink crumble, alphabet soup** and **one long noodle**, from the [cook](/guide/camp) there.
+- **Black Sheep,** from the Executor, for any class: what you've just killed teaches you how to kill the next one of its race.
+- **The Teacup Hat, the Linguistic Book Hat, the Drooping Bunny** and **the Black Veil,** from [the Hatter](/guide/hatter) in
+  Selvage, and **squid-ink crumble, alphabet soup, one long noodle** and **seed cake**, from the [cook](/guide/camp) there.
 
 ## Quests
 
@@ -182,7 +234,8 @@ which she didn't reel anybody in. Toggle gives you 3 Vacancy Tempering Stones fo
 2. **Who Gets the Pen,** the story (Toggle, once you've finished Position Vacant). Its first part is **Three Signatures**:
    three gods have to sign for her, and none of them will say what they want for it. Its second, **Proof of Existence**, is
    in Folio: her favorite button has had four keepers, and most of them need somebody in the right hat first. In its third,
-   **What Did He Lose?**, you look for something in Underfoot, and you don't know what it looks like down there.
+   **What Did He Lose?**, you look for something in Underfoot, and you don't know what it looks like down there. In its fourth,
+   **Five Wills**, there are five wills in the Bottom Drawer, and only one of them is his.
 3. **The Last Biscuit** (Manners, in the candidates' camp, once you've finished Position Vacant): everything that sees it
    wants a bite.
 4. **Long Overdue** (Shush, in Folio, once you've started Proof of Existence): you've had a book out for six hundred years.
@@ -191,6 +244,8 @@ which she didn't reel anybody in. Toggle gives you 3 Vacancy Tempering Stones fo
    itself.
 6. **The Other Sock** (Weepers, in Underfoot): everybody knows where it is, and nobody
    will tell you.
+7. **Who's Who** (Whatsername, in the Bottom Drawer): five names, five people in a family picture, and what's written on the
+   backs of the portraits around it.
 
-The walkthroughs of [the Long Desk](/wiki/long-desk), [Folio](/wiki/folio) and [Underfoot](/wiki/underfoot) take you through
-all of them.
+The walkthroughs of [the Long Desk](/wiki/long-desk), [Folio](/wiki/folio), [Underfoot](/wiki/underfoot) and [the Bottom
+Drawer](/wiki/drawer) take you through all of them.

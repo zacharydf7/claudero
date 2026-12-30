@@ -11015,6 +11015,19 @@
      "counters": []
     },
     {
+     "id": 90619,
+     "title": "Who Gets the Pen: Five Wills",
+     "kind": "main",
+     "daily": null,
+     "giver": "Mothballs",
+     "place": "The Bottom Drawer",
+     "area": "The Bottom Drawer",
+     "description": "There are five wills in the Bottom Drawer, all of them in the Allfather's name, and at least four of them aren't his. Read all five: your map marks them, and your quest log keeps how each one ends. He blotted what he wrote, and the blotter, in the middle of the drawer, still has the ends of his last lines on it, the wrong way around. Lay a last page against it to see if it fits. A wrong one costs you nothing. Once you've found the one that fits, tell Mothballs, at the Front, in the west.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11263,6 +11276,26 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99017,
+     "title": "Who's Who",
+     "kind": "side",
+     "daily": null,
+     "giver": "Whatsername",
+     "place": "The Bottom Drawer",
+     "area": "The Bottom Drawer",
+     "description": "Whatsername, at the Front in the Bottom Drawer, has five names for the five people in the back row of a family picture, and can't put them together. The picture lies among the portraits, north of the middle. Five of the portraits around it have something written on their backs. Your map marks them all, and your quest log keeps what they say. When you know who's who, tell Whatsername. She can feel how many are right.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Backs",
+       "count": 5,
+       "label": "backs",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11410,6 +11443,16 @@
      "map": "a6_under",
      "place": "Underfoot",
      "mob": 31933,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_drawer",
+     "place": "The Bottom Drawer",
+     "mob": 31939,
      "amount": 1,
      "minutes": [
       60,

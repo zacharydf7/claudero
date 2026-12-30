@@ -267,6 +267,15 @@ class EffectTests(unittest.TestCase):
 
         self.assertEqual(sorted(plain), sorted(self.EXCEPTIONS))
 
+    def test_client_text_should_match_the_spec_when_built(self):
+        client = uniques.ITEM_INFO.read_text(encoding='latin-1')
+        old = []
+        for u in uniques.UNIQUES:
+            entry = client[client.index('\n\t[%d] = {' % u.id):].split('\n\t}', 1)[0]
+            old += ['%s: %s' % (u.name, text) for text in [text for text, _ in u.effects if text] + [u.step or '']
+                    if text not in entry]
+        self.assertEqual([], old, 'run deploy/uniques/build.py')
+
     def test_kill_effects_should_leave_the_killed_monsters_data_alone_when_they_look_at_others(self):
         # Every unique's kill effect runs in one event, and the later ones read what it learned of the kill (.@unit).
         script = uniques.UNIQUES_NPC.read_text(encoding='utf-8')

@@ -893,6 +893,7 @@
 	export_constant2("bCrowdRate", SP_CROWD_RATE);
 	export_constant2("bTieNearest", SP_TIE_NEAREST);
 	export_constant2("bTiedRate", SP_TIED_RATE);
+	export_constant2("bLearns", SP_LEARNS);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -2072,6 +2073,9 @@
 	export_constant(SC_CAMP_SOUP);
 	export_constant(SC_LOOSE_END);
 	export_constant(SC_CAMP_THREAD);
+	export_constant(SC_FORGED_WILL);
+	export_constant(SC_LEARNED);
+	export_constant(SC_CAMP_CAKE);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);

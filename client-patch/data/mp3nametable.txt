@@ -1978,4 +1978,5 @@ root_still.rsw#bgm\\156.mp3#
 a6_desk.rsw#bgm\\140.mp3#
 a6_folio.rsw#bgm\\70.mp3#
 a6_under.rsw#bgm\\58.mp3#
+a6_drawer.rsw#bgm\\101.mp3#
 // --- End of custom maps ---

@@ -7,7 +7,8 @@
 //= - Hats (src/map/hats.hpp): what a monster wears is its job, and players can wear it or hand it on (F_JobOffer).
 //= - What the creatures of the region do (VacantWork), one at a time for each player, and always a moment after it
 //=   shows.
-//= - Devout (DevoutElites), the region's elites. When a god falls, one that still stands by it takes its place.
+//= - Devout (DevoutElites), the region's elites. When a god falls, one that still stands by it takes its place. The Bottom
+//=   Drawer has no gods, but families: an elite there is a Favorite, and inherits everything (family.hpp).
 //= - Position Vacant (90615), the quest that opens the region, from Toggle in Selvage's west corner. A6Vacant has a bit
 //=   for each thing it asks for: a full ring (1), a god beaten alone (2) and one beaten with followers around it (4).
 //= #VacancyLegacy has a bit for each of the region's quests that has given its Legacy XP.
@@ -48,7 +49,7 @@ function	script	F_JobOffer	{
 //===== Devout elites, and a ring for Position Vacant ========
 -	script	DevoutElites	-1,{
 OnInit:
-	setarray $@VacantMaps$, "a6_desk", "a6_folio", "a6_under";
+	setarray $@VacantMaps$, "a6_desk", "a6_folio", "a6_under", "a6_drawer";
 	setarray $@SmallGods, 31916, 31923, 31928;
 	$@InkWet = 12000;
 	$@InkCut = 8000;
@@ -76,15 +77,16 @@ OnTimer2000:
 		for (.@i = 0; .@i < .@n; .@i++) {
 			getunitdata .@gids[.@i], .@mob;
 			if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_ELITE] == 1)
-				callfunc "F_EliteName", .@gids[.@i], "Devout";
+				callfunc "F_EliteName", .@gids[.@i], $@VacantMaps$[.@m] == "a6_drawer" ? "Favorite" : "Devout";
 		}
 	}
 	end;
 }
 
 // F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd
-// (long_desk.txt), the hats the Registrar was missing (folio.txt) and the lines the Loose End threw for nothing
-// (underfoot.txt) were worth. A god that has just fallen still has the followers it was last counted with.
+// (long_desk.txt), the hats the Registrar was missing (folio.txt), the lines the Loose End threw for nothing
+// (underfoot.txt) and what the Executor left to whom (drawer.txt) were worth. A god that has just fallen still has the
+// followers it was last counted with.
 function	script	F_VacantKill	{
 	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
 		return;
@@ -98,6 +100,10 @@ function	script	F_VacantKill	{
 	}
 	if (getarg(0) == 31933) {
 		callfunc "F_LooseEndPay", getarg(4), getarg(5);
+		return;
+	}
+	if (getarg(0) == 31939) {
+		callfunc "F_ExecutorPay", getarg(4), getarg(5);
 		return;
 	}
 	if (inarray($@SmallGods, getarg(0)) < 0)
@@ -435,18 +441,22 @@ S_Wet:
 // any of it.
 function	script	F_ToggleTrade	{
 	.@stones = 3;
-	setarray .@item, 60814, 60822, 60830;
-	setarray .@give$, "Give Toggle a Rosette", "Give Toggle a piece of Red Tape", "Give Toggle a Darning Egg";
+	setarray .@item, 60814, 60822, 60830, 60834;
+	setarray .@give$, "Give Toggle a Rosette", "Give Toggle a piece of Red Tape", "Give Toggle a Darning Egg",
+		"Give Toggle a Wax Seal";
 	setarray .@asks$, "Is that a ^0000FFrosette^000000? A real one? For winning something?",
 		"That's ^0000FFred tape^000000! They tie everything up with that. And you've got a bit of it.",
-		"Is that a ^0000FFdarning egg^000000? You put it in the sock, and then you can see where the hole is!";
+		"Is that a ^0000FFdarning egg^000000? You put it in the sock, and then you can see where the hole is!",
+		"Is that a ^0000FFseal^000000? Off a real letter? It's got somebody's thumb in it.";
 	setarray .@thanks$,
 		"^777777She pins it on, and looks down at it, and pins it on a bit higher.^000000 I haven't won anything. I " +
 			"know that. It's just nice.",
-		"^777777She ties a bow in it, and undoes it again, and ties it, and undoes it.^000000 There. That's all there is " +
-			"to it. Why does it take them so long?",
-		"^777777She holds it up to her ear.^000000 I know it isn't that kind of egg. I'm just making sure.";
-	for (.@k = 0; .@k < 3; .@k++) {
+		"^777777She ties a bow in it, and undoes it again, and ties it, and undoes it.^000000 There. That's all " +
+		"there is to it. Why does it take them so long?",
+		"^777777She holds it up to her ear.^000000 I know it isn't that kind of egg. I'm just making sure.",
+		"^777777She puts her own thumb in it. It goes in twice.^000000 He didn't have to do it by hand, you know. " +
+		"They've got stamps for that.";
+	for (.@k = 0; .@k < 4; .@k++) {
 		if (F_Have(.@item[.@k]))
 			.@asked$ = .@asks$[.@k];
 		else
@@ -456,8 +466,8 @@ function	script	F_ToggleTrade	{
 		return;
 	mes .@asked$ + " I'd give you ^0000FF" + .@stones + " " + getitemname(60815) + "s^000000 for it.";
 	next;
-	.@k = select(.@give$[0], .@give$[1], .@give$[2], "Keep it") - 1;
-	if (.@k == 3)
+	.@k = select(.@give$[0], .@give$[1], .@give$[2], .@give$[3], "Keep it") - 1;
+	if (.@k == 4)
 		return;
 	mes "[Toggle]";
 	if (!checkweight(60815, .@stones)) {
@@ -523,8 +533,8 @@ a6_camp,23,99,5	script	Toggle#a6	4_F_FAIRYKID4,{
 	close;
 
 S_Meet:
-	mes "You're not here about the job, are you? ^777777She looks at your weapon, and at your shoes.^000000 No. You'd " +
-		"have brought a chair.";
+	mes "You're not here about the job, are you? ^777777She looks at your weapon, and at your shoes.^000000 No. " +
+		"You'd have brought a chair.";
 	next;
 	mes "[Toggle]";
 	mes "Sorry. Toggle. Small god of ^0000FFlost buttons^000000. The ones that come off, and roll under something. " +
@@ -620,8 +630,8 @@ S_Signed:
 		"ribbon.";
 	next;
 	mes "[Toggle]";
-	mes "There's always been a sign. \"Back in five minutes.\" It had dust on it. ^0000FFAnd now they're back!^000000 " +
-		"I'll go on ahead and get us a place in line. I can do that and be here. I'm on a list now!";
+	mes "There's always been a sign. \"Back in five minutes.\" It had dust on it. ^0000FFAnd now they're " +
+		"back!^000000 I'll go on ahead and get us a place in line. I can do that and be here. I'm on a list now!";
 	close;
 
 OnInit:
@@ -648,6 +658,15 @@ OnInit:
 a6_camp,26,101,4	script	Candle#gr	4_ENERGY_YELLOW,{
 	mes "^777777A candle stub in a saucer, on the floor, where you'd need it to look for something small. It's lit. " +
 		"A card leans against it: \"FOUND. Please ask for Toggle.\"^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,21,103,4	script	Mailbox#gr	2_POSTBOX,{
+	mes "^777777A mailbox. It's new, and it's a little too high up for Toggle. There's a crate in front of it. " +
+		"Somebody has written \"FOR LATER\" on the flap, and there's nothing in it yet.^000000";
 	close;
 
 OnInit:

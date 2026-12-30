@@ -137,6 +137,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Registrar, and the Hatter offers it once you've finished **Proof of Existence**.
 - **Drooping Bunny:** 120 Ball of Lint and 5 Darning Egg, plus 950,000 zeny. Both drop in Underfoot, the second one from the
   Loose End, and the Hatter offers it once you've finished **What Did He Lose?**.
+- **Black Veil:** 120 Returned Letter and 5 Wax Seal, plus 1,000,000 zeny. Both drop in the Bottom Drawer, the second one from
+  the Executor, and the Hatter offers it once you've finished **Five Wills**.
 
 ## Costumes
 

@@ -6734,6 +6734,12 @@ if (.@now >= @grownext) {
          "of every hit on the other. Bosses can't be tied", 'bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);'),
         ('Max HP +3300, attack speed +10%', 'bonus bMaxHP,3300; bonus bAspdRate,10;'),
     ], step='40%', jobs='all', exclusive=True),
+    Unique(61772, 'Black Sheep', 2505, 235, [], "Every family has one.", [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ('For 20 seconds after you kill a monster, you deal 25% more damage to monsters of its race, and take 12% '
+         'less from them', 'bonus bLearns,(getrefine() >= 15 ? 35 : 25);'),
+        ('Max HP +3300, after-cast delay -10%', 'bonus bMaxHP,3300; bonus bDelayRate,-10;'),
+    ], step='35% more damage and 17% less taken', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

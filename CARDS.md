@@ -1171,6 +1171,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Rummager | Underfoot | Accessory | AGI +8; DEX +8; Attack speed +5% |
 | Loose Change | Underfoot | Headgear | All stats +6; 10% chance of up to 2,000 zeny when you kill a monster |
 | Loose End | Underfoot | Garment | What you hit is tied to the nearest other monster, and each of the two takes 15% of every hit on the other; ATK +5%; MATK +5% |
+| Great-Uncle | The Bottom Drawer | Armor | All stats +6; Max HP +6% |
+| Old Flame | The Bottom Drawer | Weapon | Physical and magic damage against Demi-Human monsters +15% |
+| Twice Removed | The Bottom Drawer | Garment | Damage taken from ranged attacks -8%; RES +20; MRES +20 |
+| Family Dog | The Bottom Drawer | Shoes | AGI +8; FLEE +30; Movement speed +5% |
+| Hand-Me-Down | The Bottom Drawer | Shield | Damage taken from melee attacks -8%; Damage taken from Demi-Human monsters -8% |
+| Executor | The Bottom Drawer | Accessory | For 20 seconds after you kill a monster, you deal 12% more damage to its race and take 6% less from it; ATK +5%; MATK +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1252,6 +1258,7 @@ cards and the bonus.
 | Congregation | The Long Desk | Elevenses, Blotter, Paper Tiger | Physical and magic damage +3% for each follower near the small god you hit, up to 5 |
 | Shelf Mark | Folio | Filing Clerk, Dog-Ear, Bookend | Physical and magic damage +4%; Damage taken from all monsters -4% |
 | Same Old Dust | Underfoot | Odd Sock, Dust Bunny, Pins and Needles | Damage to monsters on a thread +8% |
+| Next of Kin | The Bottom Drawer | Great-Uncle, Old Flame, Hand-Me-Down | Max HP +6%; RES +15; MRES +15 |
 
 ## Ringleaders' cards (#329)
 

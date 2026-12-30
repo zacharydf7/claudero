@@ -2540,6 +2540,13 @@ QuestInfoList[90618] = {
 	},
 	Summary = "Underfoot"
 }
+QuestInfoList[90619] = {
+	Title = "Who Gets the Pen: Five Wills",
+	Description = {
+		"There are five wills in the Bottom Drawer, all of them in the Allfather's name, and at least four of them aren't his. Read all five: your map marks them, and your quest log keeps how each one ends. He blotted what he wrote, and the blotter, in the middle of the drawer, still has the ends of his last lines on it, the wrong way around. Lay a last page against it to see if it fits. A wrong one costs you nothing. Once you've found the one that fits, tell Mothballs, at the Front, in the west."
+	},
+	Summary = "The Bottom Drawer"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2644,6 +2651,13 @@ QuestInfoList[99016] = {
 		"Weepers, at the Landing in Underfoot, has lost one of a pair. She thinks that everybody else knows where it is. Ask Finders and Keepers, at the Landing, and Fidget, by the pincushion. What they say goes into your quest log. Then think about where a sock would go. What you tell Weepers afterward is up to you."
 	},
 	Summary = "Underfoot"
+}
+QuestInfoList[99017] = {
+	Title = "Who's Who",
+	Description = {
+		"Whatsername, at the Front in the Bottom Drawer, has five names for the five people in the back row of a family picture, and can't put them together. The picture lies among the portraits, north of the middle. Five of the portraits around it have something written on their backs. Your map marks them all, and your quest log keeps what they say. When you know who's who, tell Whatsername. She can feel how many are right."
+	},
+	Summary = "The Bottom Drawer"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3288,6 +3302,13 @@ QuestInfoList[96078] = {
 	},
 	Summary = "The Vacancy"
 }
+QuestInfoList[96079] = {
+	Title = "Hat: Black Veil",
+	Description = {
+		"The Hatter in Selvage will make you a Black Veil for 120 Returned Letter, 5 Wax Seal and 1,000,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Vacancy"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3670,6 +3691,83 @@ QuestInfoList[97102] = {
 		"It's in the toe of the slipper, in the southwest. It walked there. It says that Weepers kept it warm for years, and that you can tell her so, or tell her that you didn't find it. Whichever's kinder."
 	},
 	Summary = "Underfoot"
+}
+QuestInfoList[97103] = {
+	Title = "Five Wills: The horse",
+	Description = {
+		"LAST WILL. It ends: 'I was always better at making friends with animals. Don't sell the saddle. It isn't paid for.'"
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97104] = {
+	Title = "Five Wills: The raven",
+	Description = {
+		"LAST WILL (NEW). It ends: 'Nobody was better at making things up. If you've heard anything else about the eye, it isn't true.'"
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97105] = {
+	Title = "Five Wills: The wolf",
+	Description = {
+		"LAST WILL (FINAL). It ends: 'I was better at making promises than at keeping them. The other end of the leash isn't mine.'"
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97106] = {
+	Title = "Five Wills: The tree",
+	Description = {
+		"LAST WILL (SIGNED). It ends: 'I was better at making things than at sharing them. Whatever is left over, it isn't mine anymore.' And then a signature, across the whole page."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97107] = {
+	Title = "Five Wills: The hammer",
+	Description = {
+		"Nothing on the front. It ends: 'Gone back to the anvil. I was better at making things than at telling them what to do. The page is blank because it isn't mine.'"
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97108] = {
+	Title = "Five Wills: The blotter",
+	Description = {
+		"The ends of his last lines, the wrong way around: 'sgniht gnikam ta retteb...' and '.enim t'nsi ti...' There's a third line that somebody has smudged, and nothing under it."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97109] = {
+	Title = "Who's Who: Grandmother Ash",
+	Description = {
+		"Grandmother Ash. In every picture there's somebody right next to her on both sides. She saw to that."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97110] = {
+	Title = "Who's Who: Stig",
+	Description = {
+		"Stig. Next to the one we don't talk about. He held the scissors, and he's never said a word about it."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97111] = {
+	Title = "Who's Who: Signe",
+	Description = {
+		"Signe. At the end, on the right, so that nobody would have to stand behind her."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97112] = {
+	Title = "Who's Who: Gunnar",
+	Description = {
+		"Gunnar. Right next to Grandmother, the whole afternoon. They didn't speak. He'd borrowed the cap."
+	},
+	Summary = "The Bottom Drawer"
+}
+QuestInfoList[97113] = {
+	Title = "Who's Who: Odd",
+	Description = {
+		"Odd. As far from Signe as he could get. It was about the boat."
+	},
+	Summary = "The Bottom Drawer"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",
