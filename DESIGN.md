@@ -93,16 +93,16 @@ and exciting to see.
   have no bonus floor: their strength is the set. A kill rolls once for each tier its monster's level allows, from about
   one Tier 1 unique in 10,000 kills to one Tier 4 in 100,000 and one each of Tiers 5 to 7 in 50,000. From level 185 Tier
   6 rolls at twice its chances, and from 215 Tier 7 (.ChaseSecond), because its second wave doubles how many share the
-  roll. Elites have far better odds at every tier, mini-bosses from Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4, and
-  0.5% at Tiers 5 to 7) and MVPs from Tier 3 (4%, 1.5%, then 2% at Tiers 5 to 7). A field boss drops its own unique 1.5
-  to 2.5% of the time and an act MVP 4% (#155); Venture bosses 3%, since their runs turned out to take minutes (#195).
-  Map Stars chests can hold uniques and set pieces too. Set pieces get a separate roll at the same chance. More uniques
-  in a tier share its drops rather than adding to them. A tier's chance doubles after twice its expected kills without a
-  unique, and one drops for sure at three times. At least 60% of drops are ones the finder's job can wear, and the tier
-  shows in the description and in the announcement, which only the finder sees. Uniques that drop only from their own
-  monsters also come with their bonuses rolled and are announced the same way, though not when they drop from quest
-  waves. Finding one doesn't reset the bad-luck count. All of a player's Item Find raises their chance, not only what
-  they wear.
+  roll. From 235 Tier 7 rolls at three times its chances (.ChaseThird), for its third wave. Elites have far better odds
+  at every tier, mini-bosses from Tier 2 (1.5% at Tier 2 down to 0.25% at Tier 4, and 0.5% at Tiers 5 to 7) and MVPs
+  from Tier 3 (4%, 1.5%, then 2% at Tiers 5 to 7). A field boss drops its own unique 1.5 to 2.5% of the time and an act
+  MVP 4% (#155); Venture bosses 3%, since their runs turned out to take minutes (#195). Map Stars chests can hold
+  uniques and set pieces too. Set pieces get a separate roll at the same chance. More uniques in a tier share its drops
+  rather than adding to them. A tier's chance doubles after twice its expected kills without a unique, and one drops for
+  sure at three times. At least 60% of drops are ones the finder's job can wear, and the tier shows in the description
+  and in the announcement, which only the finder sees. Uniques that drop only from their own monsters also come with
+  their bonuses rolled and are announced the same way, though not when they drop from quest waves. Finding one doesn't
+  reset the bad-luck count. All of a player's Item Find raises their chance, not only what they wear.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
@@ -1112,8 +1112,10 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Unwritten uniques, Tier 7 (#276, deploy/uniques/spec.py), are for fourth classes. Each class's is built on the skill
   the calculator picks for it, and most tie a second fourth-class skill to that one, which nothing in Tier 5 or 6 does. A
   skill they cast costs no AP and needs no status or weapon (uniquecast). Twenty of the Unmade's normal monsters carry
-  one each, and each of its bosses has one of its own. The Standstill adds as many again, from level 215: a second way to play for each
-  class, mostly around a skill its first one leaves alone, on twenty of its normal monsters. The Pallet Jewel, from the
+  one each, and each of its bosses has one of its own. The Standstill adds as many again, from level 215: a second way
+  to play for each class, mostly around a skill its first one leaves alone, on twenty of its normal monsters. The
+  Vacancy adds a third way, from level 235, on twenty of its own (#312). What those do comes from how the skill is used:
+  in what order, from where, on whom, with how much HP left or how soon after another. The Pallet Jewel, from the
   Escapement, takes the Last Second's rule to any map (bGoBack, goback.cpp).
 - The Standstill (#308, levels 215 to 235) is the second half of act 6 in the scripts' tables, and shares the Unmade's
   hub. Its idea is in the source: SC_STOPPED (stopped.cpp), under which a unit can't act and what hits it goes into a pile

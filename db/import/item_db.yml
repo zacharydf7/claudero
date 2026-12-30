@@ -40372,6 +40372,512 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);
       bonus bMaxHP,3300;
+  - Id: 61774
+    AegisName: Blood_Relation
+    Name: Blood Relation
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bVit,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"DK_HACKANDSLASHER",100;
+      autobonus3 "{}",1000,1,"DK_HACKANDSLASHER","{ callfunc \"F_UniqueEvent\",61774; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 61775
+    AegisName: Rug_Pull
+    Name: Rug Pull
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Crusader: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bVit,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IG_OVERSLASH",60; bonus2 bSkillAtk,"IG_SHIELD_SHOOTING",60;
+      autobonus3 "{}",1000,1,"IG_SHIELD_SHOOTING","{ callfunc \"F_UniqueEvent\",61775,1; }";
+      autobonus3 "{}",1000,1,"IG_OVERSLASH","{ callfunc \"F_UniqueEvent\",61775,2; }";
+  - Id: 61776
+    AegisName: Blotting_Paper
+    Name: Blotting Paper
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Wizard: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"AG_ALL_BLOOM",40; bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",40; bonus2 bSkillAtk,"AG_VIOLENT_QUAKE",40; bonus2 bSkillAtk,"AG_STRANTUM_TREMOR",40; bonus2 bSkillAtk,"AG_FLORAL_FLARE_ROAD",40; bonus2 bSkillAtk,"AG_TORNADO_STORM",40;
+      autobonus3 "{}",1000,1,"AG_ALL_BLOOM","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_MYSTERY_ILLUSION","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_VIOLENT_QUAKE","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_STRANTUM_TREMOR","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_FLORAL_FLARE_ROAD","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_TORNADO_STORM","{ callfunc \"F_UniqueEvent\",61776; }";
+  - Id: 61777
+    AegisName: Dropped_Stitch
+    Name: Dropped Stitch
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Sage: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"EM_PSYCHIC_STREAM",40;
+      autobonus3 "{}",1000,1,"EM_PSYCHIC_STREAM","{ callfunc \"F_UniqueEvent\",61777; }";
+  - Id: 61778
+    AegisName: Thumbtacks
+    Name: Thumbtacks
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",40; bonus2 bSkillAtk,"WH_SOLIDTRAP",40; bonus2 bSkillAtk,"WH_SWIFTTRAP",40; bonus2 bSkillAtk,"WH_FLAMETRAP",40;
+      autobonus3 "{}",1000,1,"WH_DEEPBLINDTRAP","{ callfunc \"F_UniqueEvent\",61778,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SOLIDTRAP","{ callfunc \"F_UniqueEvent\",61778,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SWIFTTRAP","{ callfunc \"F_UniqueEvent\",61778,3; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_FLAMETRAP","{ callfunc \"F_UniqueEvent\",61778,4; }"; // Effect 5
+  - Id: 61779
+    AegisName: Show_of_Hands
+    Name: Show of Hands
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bVariableCastrate,"TR_GEF_NOCTURN",-100; bonus2 bFixedCastrate,"TR_GEF_NOCTURN",-100; bonus2 bVariableCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bFixedCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bVariableCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bFixedCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bVariableCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bFixedCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bVariableCastrate,"TR_PRON_MARCH",-100; bonus2 bFixedCastrate,"TR_PRON_MARCH",-100;
+      autobonus3 "{}",1000,1,"TR_GEF_NOCTURN","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_AIN_RHAPSODY","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_MUSICAL_INTERLUDE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_JAWAII_SERENADE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_PRON_MARCH","{ callfunc \"F_UniqueEvent\",61779; }";
+  - Id: 61780
+    AegisName: Whispering_Campaign
+    Name: Whispering Campaign
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      BardDancer: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",100;
+      autobonus3 "{}",1000,1,"TR_SOUNDBLEND","{ callfunc \"F_UniqueEvent\",61780,1; }";
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61780,2; }";
+  - Id: 61781
+    AegisName: Pressed_Flower
+    Name: Pressed Flower
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 145
+    EquipLevelMin: 235
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"CD_DIVINUS_FLOS",60; bonus2 bSkillAtk,"CD_PNEUMATICUS_PROCELLA",60;
+      autobonus3 "{}",1000,1,"CD_PNEUMATICUS_PROCELLA","{ callfunc \"F_UniqueEvent\",61781,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"CD_DIVINUS_FLOS","{ callfunc \"F_UniqueEvent\",61781,2; }"; // Effect 5
+  - Id: 61782
+    AegisName: Filibuster
+    Name: Filibuster
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 54
+    Jobs:
+      Monk: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IQ_BLAZING_FLAME_BLAST",80; bonus2 bSkillAtk,"IQ_MASSIVE_F_BLASTER",80;
+      autobonus3 "{}",1000,1,"IQ_BLAZING_FLAME_BLAST","{ callfunc \"F_UniqueEvent\",61782; }";
+  - Id: 61783
+    AegisName: Grandfathers_Pendulum
+    Name: Grandfather's Pendulum
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 500
+    Range: 1
+    Slots: 1
+    Jobs:
+      Blacksmith: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bBaseAtk,190;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"MT_POWERFUL_SWING",50; bonus2 bSkillAtk,"MT_MIGHTY_SMASH",50; bonus2 bSkillDelay,"MT_POWERFUL_SWING",-1000; bonus2 bSkillDelay,"MT_MIGHTY_SMASH",-700;
+      autobonus3 "{}",1000,1,"MT_POWERFUL_SWING","{ callfunc \"F_UniqueEvent\",61783,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"MT_MIGHTY_SMASH","{ callfunc \"F_UniqueEvent\",61783,2; }"; // Effect 5
+  - Id: 61784
+    AegisName: Swept_Under
+    Name: Swept Under
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Alchemist: true
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bDex,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",60;
+      autobonus3 "{}",1000,1,"BO_EXPLOSIVE_POWDER","{ callfunc \"F_UniqueEvent\",61784; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 61785
+    AegisName: Order_of_Business
+    Name: Order of Business
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 377
+    EquipLevelMin: 235
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SHC_CROSS_SLASH",80; bonus2 bSkillAtk,"SHC_IMPACT_CRATER",80; bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",80;
+      autobonus3 "{}",1000,1,"SHC_CROSS_SLASH","{ callfunc \"F_UniqueEvent\",61785,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_IMPACT_CRATER","{ callfunc \"F_UniqueEvent\",61785,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_ETERNAL_SLASH","{ callfunc \"F_UniqueEvent\",61785,3; }"; // Effect 5
+  - Id: 61786
+    AegisName: Prodigals_Cuff
+    Name: Prodigal's Cuff
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Rogue: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"ABC_CHASING_BREAK",60; bonus2 bSkillAtk,"ABC_CHASING_SHOT",60; bonus2 bSkillAtk,"ABC_HIT_AND_SLIDING",60;
+      autobonus3 "{}",1000,1,"ABC_CHASING_BREAK","{ callfunc \"F_UniqueEvent\",61786; }";
+      autobonus3 "{}",1000,1,"ABC_CHASING_SHOT","{ callfunc \"F_UniqueEvent\",61786; }";
+  - Id: 61787
+    AegisName: Letter_Opener
+    Name: Letter Opener
+    Type: Weapon
+    SubType: Dagger
+    Buy: 2400
+    Weight: 600
+    Attack: 285
+    Range: 1
+    Slots: 4
+    Jobs:
+      KagerouOboro: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bDex,31;
+      bonus bBaseAtk,190;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SS_KUNAIWAIKYOKU",40; bonus2 bSkillAtk,"SS_KUNAIKAITEN",40; bonus2 bSkillAtk,"SS_KUNAIKUSSETSU",40;
+      autobonus3 "{}",1000,1,"SS_KUNAIWAIKYOKU","{ callfunc \"F_UniqueEvent\",61787,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SS_KUNAIKUSSETSU","{ callfunc \"F_UniqueEvent\",61787,2; }"; // Effect 5
+  - Id: 61788
+    AegisName: Dance_Card
+    Name: Dance Card
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SS_KAGENOMAI",50;
+      autobonus3 "{}",1000,1,"SS_KAGENOMAI","{ callfunc \"F_UniqueEvent\",61788; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 61789
+    AegisName: Quiet_Zone
+    Name: Quiet Zone
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Rebellion: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",80; bonus2 bSkillAtk,"NW_THE_VIGILANTE_AT_NIGHT",80; bonus2 bSkillAtk,"NW_WILD_FIRE",80;
+      autobonus3 "{}",1000,1,"NW_MAGAZINE_FOR_ONE","{ callfunc \"F_UniqueEvent\",61789,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_THE_VIGILANTE_AT_NIGHT","{ callfunc \"F_UniqueEvent\",61789,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_WILD_FIRE","{ callfunc \"F_UniqueEvent\",61789,3; }"; // Effect 5
+  - Id: 61790
+    AegisName: Time_Sheet
+    Name: Time Sheet
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Jobs:
+      StarGladiator: true
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SKE_RISING_SUN",40; bonus2 bSkillAtk,"SKE_RISING_MOON",40;
+      autobonus3 "{}",1000,1,"SKE_RISING_SUN","{ callfunc \"F_UniqueEvent\",61790,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SKE_RISING_MOON","{ callfunc \"F_UniqueEvent\",61790,2; }"; // Effect 5
+  - Id: 61791
+    AegisName: Sole_Beneficiary
+    Name: Sole Beneficiary
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 491
+    EquipLevelMin: 235
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"SOA_TALISMAN_OF_RED_PHOENIX",80; bonus2 bSkillAtk,"SOA_TALISMAN_OF_BLACK_TORTOISE",80; bonus2 bSkillAtk,"SOA_EXORCISM_OF_MALICIOUS_SOUL",80;
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_RED_PHOENIX","{ callfunc \"F_UniqueEvent\",61791,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_BLACK_TORTOISE","{ callfunc \"F_UniqueEvent\",61791,2; }"; // Effect 5
+  - Id: 61792
+    AegisName: Casting_Vote
+    Name: Casting Vote
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 54
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Jobs:
+      SuperNovice: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bInt,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"HN_MEGA_SONIC_BLOW",40; bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",40; bonus2 bSkillAtk,"HN_SPIRAL_PIERCE_MAX",40; bonus2 bSkillAtk,"HN_SHIELD_CHAIN_RUSH",40; bonus2 bSkillAtk,"HN_METEOR_STORM_BUSTER",40; bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",40; bonus2 bSkillAtk,"HN_JACK_FROST_NOVA",40; bonus2 bSkillAtk,"HN_HELLS_DRIVE",40; bonus2 bSkillAtk,"HN_GROUND_GRAVITATION",40; bonus2 bSkillAtk,"HN_NAPALM_VULCAN_STRIKE",40;
+      if (@ballot) { bonus2 bVariableCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bFixedCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bVariableCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bFixedCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bVariableCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bFixedCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bVariableCastrate,"HN_HELLS_DRIVE",-100; bonus2 bFixedCastrate,"HN_HELLS_DRIVE",-100; bonus2 bVariableCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bFixedCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bVariableCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; bonus2 bFixedCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; } // Effect 5
+      autobonus3 "{}",1000,1,"HN_MEGA_SONIC_BLOW","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_DOUBLEBOWLINGBASH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SPIRAL_PIERCE_MAX","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SHIELD_CHAIN_RUSH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_METEOR_STORM_BUSTER","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JUPITEL_THUNDER_STORM","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JACK_FROST_NOVA","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_HELLS_DRIVE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_GROUND_GRAVITATION","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_NAPALM_VULCAN_STRIKE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+  - Id: 61793
+    AegisName: Bottomless_Cup
+    Name: Bottomless Cup
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bInt,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bVariableCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bFixedCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bSkillDelay,"SH_KI_SUL_WATER_SPRAYING",-500;
+      bonus2 bSkillAtk,"SH_HOWLING_OF_CHUL_HO",100;
+      autobonus3 "{}",1000,1,"SH_KI_SUL_WATER_SPRAYING","{ callfunc \"F_UniqueEvent\",61793; }";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -92745,6 +93251,1069 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       callfunc "F_DaysBlessing",(getrefine() >= 15 ? 4 : 3);
       bonus bMaxHP,3300;
+  - Id: 687741
+    AegisName: Blood_Relation_S1
+    Original: Blood_Relation
+    Name: Blood Relation
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bVit,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"DK_HACKANDSLASHER",100;
+      autobonus3 "{}",1000,1,"DK_HACKANDSLASHER","{ callfunc \"F_UniqueEvent\",61774; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 687742
+    AegisName: Blood_Relation_S2
+    Original: Blood_Relation
+    Name: Blood Relation
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bVit,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"DK_HACKANDSLASHER",100;
+      autobonus3 "{}",1000,1,"DK_HACKANDSLASHER","{ callfunc \"F_UniqueEvent\",61774; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 687751
+    AegisName: Rug_Pull_S1
+    Original: Rug_Pull
+    Name: Rug Pull
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Crusader: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bVit,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IG_OVERSLASH",60; bonus2 bSkillAtk,"IG_SHIELD_SHOOTING",60;
+      autobonus3 "{}",1000,1,"IG_SHIELD_SHOOTING","{ callfunc \"F_UniqueEvent\",61775,1; }";
+      autobonus3 "{}",1000,1,"IG_OVERSLASH","{ callfunc \"F_UniqueEvent\",61775,2; }";
+  - Id: 687752
+    AegisName: Rug_Pull_S2
+    Original: Rug_Pull
+    Name: Rug Pull
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Crusader: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bVit,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IG_OVERSLASH",60; bonus2 bSkillAtk,"IG_SHIELD_SHOOTING",60;
+      autobonus3 "{}",1000,1,"IG_SHIELD_SHOOTING","{ callfunc \"F_UniqueEvent\",61775,1; }";
+      autobonus3 "{}",1000,1,"IG_OVERSLASH","{ callfunc \"F_UniqueEvent\",61775,2; }";
+  - Id: 687761
+    AegisName: Blotting_Paper_S1
+    Original: Blotting_Paper
+    Name: Blotting Paper
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Wizard: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"AG_ALL_BLOOM",40; bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",40; bonus2 bSkillAtk,"AG_VIOLENT_QUAKE",40; bonus2 bSkillAtk,"AG_STRANTUM_TREMOR",40; bonus2 bSkillAtk,"AG_FLORAL_FLARE_ROAD",40; bonus2 bSkillAtk,"AG_TORNADO_STORM",40;
+      autobonus3 "{}",1000,1,"AG_ALL_BLOOM","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_MYSTERY_ILLUSION","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_VIOLENT_QUAKE","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_STRANTUM_TREMOR","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_FLORAL_FLARE_ROAD","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_TORNADO_STORM","{ callfunc \"F_UniqueEvent\",61776; }";
+  - Id: 687762
+    AegisName: Blotting_Paper_S2
+    Original: Blotting_Paper
+    Name: Blotting Paper
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Wizard: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"AG_ALL_BLOOM",40; bonus2 bSkillAtk,"AG_MYSTERY_ILLUSION",40; bonus2 bSkillAtk,"AG_VIOLENT_QUAKE",40; bonus2 bSkillAtk,"AG_STRANTUM_TREMOR",40; bonus2 bSkillAtk,"AG_FLORAL_FLARE_ROAD",40; bonus2 bSkillAtk,"AG_TORNADO_STORM",40;
+      autobonus3 "{}",1000,1,"AG_ALL_BLOOM","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_MYSTERY_ILLUSION","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_VIOLENT_QUAKE","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_STRANTUM_TREMOR","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_FLORAL_FLARE_ROAD","{ callfunc \"F_UniqueEvent\",61776; }";
+      autobonus3 "{}",1000,1,"AG_TORNADO_STORM","{ callfunc \"F_UniqueEvent\",61776; }";
+  - Id: 687771
+    AegisName: Dropped_Stitch_S1
+    Original: Dropped_Stitch
+    Name: Dropped Stitch
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Sage: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"EM_PSYCHIC_STREAM",40;
+      autobonus3 "{}",1000,1,"EM_PSYCHIC_STREAM","{ callfunc \"F_UniqueEvent\",61777; }";
+  - Id: 687772
+    AegisName: Dropped_Stitch_S2
+    Original: Dropped_Stitch
+    Name: Dropped Stitch
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Sage: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"EM_PSYCHIC_STREAM",40;
+      autobonus3 "{}",1000,1,"EM_PSYCHIC_STREAM","{ callfunc \"F_UniqueEvent\",61777; }";
+  - Id: 687781
+    AegisName: Thumbtacks_S1
+    Original: Thumbtacks
+    Name: Thumbtacks
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",40; bonus2 bSkillAtk,"WH_SOLIDTRAP",40; bonus2 bSkillAtk,"WH_SWIFTTRAP",40; bonus2 bSkillAtk,"WH_FLAMETRAP",40;
+      autobonus3 "{}",1000,1,"WH_DEEPBLINDTRAP","{ callfunc \"F_UniqueEvent\",61778,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SOLIDTRAP","{ callfunc \"F_UniqueEvent\",61778,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SWIFTTRAP","{ callfunc \"F_UniqueEvent\",61778,3; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_FLAMETRAP","{ callfunc \"F_UniqueEvent\",61778,4; }"; // Effect 5
+  - Id: 687782
+    AegisName: Thumbtacks_S2
+    Original: Thumbtacks
+    Name: Thumbtacks
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"WH_DEEPBLINDTRAP",40; bonus2 bSkillAtk,"WH_SOLIDTRAP",40; bonus2 bSkillAtk,"WH_SWIFTTRAP",40; bonus2 bSkillAtk,"WH_FLAMETRAP",40;
+      autobonus3 "{}",1000,1,"WH_DEEPBLINDTRAP","{ callfunc \"F_UniqueEvent\",61778,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SOLIDTRAP","{ callfunc \"F_UniqueEvent\",61778,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_SWIFTTRAP","{ callfunc \"F_UniqueEvent\",61778,3; }"; // Effect 5
+      autobonus3 "{}",1000,1,"WH_FLAMETRAP","{ callfunc \"F_UniqueEvent\",61778,4; }"; // Effect 5
+  - Id: 687791
+    AegisName: Show_of_Hands_S1
+    Original: Show_of_Hands
+    Name: Show of Hands
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bVariableCastrate,"TR_GEF_NOCTURN",-100; bonus2 bFixedCastrate,"TR_GEF_NOCTURN",-100; bonus2 bVariableCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bFixedCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bVariableCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bFixedCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bVariableCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bFixedCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bVariableCastrate,"TR_PRON_MARCH",-100; bonus2 bFixedCastrate,"TR_PRON_MARCH",-100;
+      autobonus3 "{}",1000,1,"TR_GEF_NOCTURN","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_AIN_RHAPSODY","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_MUSICAL_INTERLUDE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_JAWAII_SERENADE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_PRON_MARCH","{ callfunc \"F_UniqueEvent\",61779; }";
+  - Id: 687792
+    AegisName: Show_of_Hands_S2
+    Original: Show_of_Hands
+    Name: Show of Hands
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bCon,10;
+      bonus2 bVariableCastrate,"TR_GEF_NOCTURN",-100; bonus2 bFixedCastrate,"TR_GEF_NOCTURN",-100; bonus2 bVariableCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bFixedCastrate,"TR_AIN_RHAPSODY",-100; bonus2 bVariableCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bFixedCastrate,"TR_MUSICAL_INTERLUDE",-100; bonus2 bVariableCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bFixedCastrate,"TR_JAWAII_SERENADE",-100; bonus2 bVariableCastrate,"TR_PRON_MARCH",-100; bonus2 bFixedCastrate,"TR_PRON_MARCH",-100;
+      autobonus3 "{}",1000,1,"TR_GEF_NOCTURN","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_AIN_RHAPSODY","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_MUSICAL_INTERLUDE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_JAWAII_SERENADE","{ callfunc \"F_UniqueEvent\",61779; }";
+      autobonus3 "{}",1000,1,"TR_PRON_MARCH","{ callfunc \"F_UniqueEvent\",61779; }";
+  - Id: 687801
+    AegisName: Whispering_Campaign_S1
+    Original: Whispering_Campaign
+    Name: Whispering Campaign
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      BardDancer: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",100;
+      autobonus3 "{}",1000,1,"TR_SOUNDBLEND","{ callfunc \"F_UniqueEvent\",61780,1; }";
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61780,2; }";
+  - Id: 687802
+    AegisName: Whispering_Campaign_S2
+    Original: Whispering_Campaign
+    Name: Whispering Campaign
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      BardDancer: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",100;
+      autobonus3 "{}",1000,1,"TR_SOUNDBLEND","{ callfunc \"F_UniqueEvent\",61780,1; }";
+      autobonus3 "{}",1000,1,"WM_REVERBERATION","{ callfunc \"F_UniqueEvent\",61780,2; }";
+  - Id: 687811
+    AegisName: Pressed_Flower_S1
+    Original: Pressed_Flower
+    Name: Pressed Flower
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 145
+    EquipLevelMin: 235
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"CD_DIVINUS_FLOS",60; bonus2 bSkillAtk,"CD_PNEUMATICUS_PROCELLA",60;
+      autobonus3 "{}",1000,1,"CD_PNEUMATICUS_PROCELLA","{ callfunc \"F_UniqueEvent\",61781,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"CD_DIVINUS_FLOS","{ callfunc \"F_UniqueEvent\",61781,2; }"; // Effect 5
+  - Id: 687812
+    AegisName: Pressed_Flower_S2
+    Original: Pressed_Flower
+    Name: Pressed Flower
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 145
+    EquipLevelMin: 235
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"CD_DIVINUS_FLOS",60; bonus2 bSkillAtk,"CD_PNEUMATICUS_PROCELLA",60;
+      autobonus3 "{}",1000,1,"CD_PNEUMATICUS_PROCELLA","{ callfunc \"F_UniqueEvent\",61781,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"CD_DIVINUS_FLOS","{ callfunc \"F_UniqueEvent\",61781,2; }"; // Effect 5
+  - Id: 687821
+    AegisName: Filibuster_S1
+    Original: Filibuster
+    Name: Filibuster
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 54
+    Jobs:
+      Monk: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IQ_BLAZING_FLAME_BLAST",80; bonus2 bSkillAtk,"IQ_MASSIVE_F_BLASTER",80;
+      autobonus3 "{}",1000,1,"IQ_BLAZING_FLAME_BLAST","{ callfunc \"F_UniqueEvent\",61782; }";
+  - Id: 687822
+    AegisName: Filibuster_S2
+    Original: Filibuster
+    Name: Filibuster
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 54
+    Jobs:
+      Monk: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"IQ_BLAZING_FLAME_BLAST",80; bonus2 bSkillAtk,"IQ_MASSIVE_F_BLASTER",80;
+      autobonus3 "{}",1000,1,"IQ_BLAZING_FLAME_BLAST","{ callfunc \"F_UniqueEvent\",61782; }";
+  - Id: 687832
+    AegisName: Grandfathers_Pendulum_S2
+    Original: Grandfathers_Pendulum
+    Name: Grandfather's Pendulum
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 500
+    Range: 1
+    Jobs:
+      Blacksmith: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bBaseAtk,190;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"MT_POWERFUL_SWING",50; bonus2 bSkillAtk,"MT_MIGHTY_SMASH",50; bonus2 bSkillDelay,"MT_POWERFUL_SWING",-1000; bonus2 bSkillDelay,"MT_MIGHTY_SMASH",-700;
+      autobonus3 "{}",1000,1,"MT_POWERFUL_SWING","{ callfunc \"F_UniqueEvent\",61783,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"MT_MIGHTY_SMASH","{ callfunc \"F_UniqueEvent\",61783,2; }"; // Effect 5
+  - Id: 687833
+    AegisName: Grandfathers_Pendulum_S3
+    Original: Grandfathers_Pendulum
+    Name: Grandfather's Pendulum
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 500
+    Range: 1
+    Jobs:
+      Blacksmith: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bBaseAtk,190;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"MT_POWERFUL_SWING",50; bonus2 bSkillAtk,"MT_MIGHTY_SMASH",50; bonus2 bSkillDelay,"MT_POWERFUL_SWING",-1000; bonus2 bSkillDelay,"MT_MIGHTY_SMASH",-700;
+      autobonus3 "{}",1000,1,"MT_POWERFUL_SWING","{ callfunc \"F_UniqueEvent\",61783,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"MT_MIGHTY_SMASH","{ callfunc \"F_UniqueEvent\",61783,2; }"; // Effect 5
+  - Id: 687834
+    AegisName: Grandfathers_Pendulum_S4
+    Original: Grandfathers_Pendulum
+    Name: Grandfather's Pendulum
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 500
+    Range: 1
+    Jobs:
+      Blacksmith: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bBaseAtk,190;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"MT_POWERFUL_SWING",50; bonus2 bSkillAtk,"MT_MIGHTY_SMASH",50; bonus2 bSkillDelay,"MT_POWERFUL_SWING",-1000; bonus2 bSkillDelay,"MT_MIGHTY_SMASH",-700;
+      autobonus3 "{}",1000,1,"MT_POWERFUL_SWING","{ callfunc \"F_UniqueEvent\",61783,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"MT_MIGHTY_SMASH","{ callfunc \"F_UniqueEvent\",61783,2; }"; // Effect 5
+  - Id: 687841
+    AegisName: Swept_Under_S1
+    Original: Swept_Under
+    Name: Swept Under
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Alchemist: true
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bDex,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",60;
+      autobonus3 "{}",1000,1,"BO_EXPLOSIVE_POWDER","{ callfunc \"F_UniqueEvent\",61784; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 687842
+    AegisName: Swept_Under_S2
+    Original: Swept_Under
+    Name: Swept Under
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 54
+    Jobs:
+      Alchemist: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bDex,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"BO_EXPLOSIVE_POWDER",60;
+      autobonus3 "{}",1000,1,"BO_EXPLOSIVE_POWDER","{ callfunc \"F_UniqueEvent\",61784; }";
+      bonus bMaxHPrate,5; // Tier bonus
+  - Id: 687851
+    AegisName: Order_of_Business_S1
+    Original: Order_of_Business
+    Name: Order of Business
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 377
+    EquipLevelMin: 235
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SHC_CROSS_SLASH",80; bonus2 bSkillAtk,"SHC_IMPACT_CRATER",80; bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",80;
+      autobonus3 "{}",1000,1,"SHC_CROSS_SLASH","{ callfunc \"F_UniqueEvent\",61785,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_IMPACT_CRATER","{ callfunc \"F_UniqueEvent\",61785,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_ETERNAL_SLASH","{ callfunc \"F_UniqueEvent\",61785,3; }"; // Effect 5
+  - Id: 687852
+    AegisName: Order_of_Business_S2
+    Original: Order_of_Business
+    Name: Order of Business
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 377
+    EquipLevelMin: 235
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SHC_CROSS_SLASH",80; bonus2 bSkillAtk,"SHC_IMPACT_CRATER",80; bonus2 bSkillAtk,"SHC_ETERNAL_SLASH",80;
+      autobonus3 "{}",1000,1,"SHC_CROSS_SLASH","{ callfunc \"F_UniqueEvent\",61785,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_IMPACT_CRATER","{ callfunc \"F_UniqueEvent\",61785,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SHC_ETERNAL_SLASH","{ callfunc \"F_UniqueEvent\",61785,3; }"; // Effect 5
+  - Id: 687861
+    AegisName: Prodigals_Cuff_S1
+    Original: Prodigals_Cuff
+    Name: Prodigal's Cuff
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Rogue: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"ABC_CHASING_BREAK",60; bonus2 bSkillAtk,"ABC_CHASING_SHOT",60; bonus2 bSkillAtk,"ABC_HIT_AND_SLIDING",60;
+      autobonus3 "{}",1000,1,"ABC_CHASING_BREAK","{ callfunc \"F_UniqueEvent\",61786; }";
+      autobonus3 "{}",1000,1,"ABC_CHASING_SHOT","{ callfunc \"F_UniqueEvent\",61786; }";
+  - Id: 687862
+    AegisName: Prodigals_Cuff_S2
+    Original: Prodigals_Cuff
+    Name: Prodigal's Cuff
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Rogue: true
+    Classes:
+      Fourth: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"ABC_CHASING_BREAK",60; bonus2 bSkillAtk,"ABC_CHASING_SHOT",60; bonus2 bSkillAtk,"ABC_HIT_AND_SLIDING",60;
+      autobonus3 "{}",1000,1,"ABC_CHASING_BREAK","{ callfunc \"F_UniqueEvent\",61786; }";
+      autobonus3 "{}",1000,1,"ABC_CHASING_SHOT","{ callfunc \"F_UniqueEvent\",61786; }";
+  - Id: 687881
+    AegisName: Dance_Card_S1
+    Original: Dance_Card
+    Name: Dance Card
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SS_KAGENOMAI",50;
+      autobonus3 "{}",1000,1,"SS_KAGENOMAI","{ callfunc \"F_UniqueEvent\",61788; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 687882
+    AegisName: Dance_Card_S2
+    Original: Dance_Card
+    Name: Dance Card
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      KagerouOboro: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bAgi,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SS_KAGENOMAI",50;
+      autobonus3 "{}",1000,1,"SS_KAGENOMAI","{ callfunc \"F_UniqueEvent\",61788; }";
+      bonus bAllStats,1; // Tier bonus
+  - Id: 687891
+    AegisName: Quiet_Zone_S1
+    Original: Quiet_Zone
+    Name: Quiet Zone
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Rebellion: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",80; bonus2 bSkillAtk,"NW_THE_VIGILANTE_AT_NIGHT",80; bonus2 bSkillAtk,"NW_WILD_FIRE",80;
+      autobonus3 "{}",1000,1,"NW_MAGAZINE_FOR_ONE","{ callfunc \"F_UniqueEvent\",61789,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_THE_VIGILANTE_AT_NIGHT","{ callfunc \"F_UniqueEvent\",61789,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_WILD_FIRE","{ callfunc \"F_UniqueEvent\",61789,3; }"; // Effect 5
+  - Id: 687892
+    AegisName: Quiet_Zone_S2
+    Original: Quiet_Zone
+    Name: Quiet Zone
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 61
+    Jobs:
+      Rebellion: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bCon,10;
+      bonus2 bSkillAtk,"NW_MAGAZINE_FOR_ONE",80; bonus2 bSkillAtk,"NW_THE_VIGILANTE_AT_NIGHT",80; bonus2 bSkillAtk,"NW_WILD_FIRE",80;
+      autobonus3 "{}",1000,1,"NW_MAGAZINE_FOR_ONE","{ callfunc \"F_UniqueEvent\",61789,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_THE_VIGILANTE_AT_NIGHT","{ callfunc \"F_UniqueEvent\",61789,2; }"; // Effect 5
+      autobonus3 "{}",1000,1,"NW_WILD_FIRE","{ callfunc \"F_UniqueEvent\",61789,3; }"; // Effect 5
+  - Id: 687901
+    AegisName: Time_Sheet_S1
+    Original: Time_Sheet
+    Name: Time Sheet
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Jobs:
+      StarGladiator: true
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SKE_RISING_SUN",40; bonus2 bSkillAtk,"SKE_RISING_MOON",40;
+      autobonus3 "{}",1000,1,"SKE_RISING_SUN","{ callfunc \"F_UniqueEvent\",61790,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SKE_RISING_MOON","{ callfunc \"F_UniqueEvent\",61790,2; }"; // Effect 5
+  - Id: 687902
+    AegisName: Time_Sheet_S2
+    Original: Time_Sheet
+    Name: Time Sheet
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Jobs:
+      StarGladiator: true
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bAgi,24;
+      bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"SKE_RISING_SUN",40; bonus2 bSkillAtk,"SKE_RISING_MOON",40;
+      autobonus3 "{}",1000,1,"SKE_RISING_SUN","{ callfunc \"F_UniqueEvent\",61790,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SKE_RISING_MOON","{ callfunc \"F_UniqueEvent\",61790,2; }"; // Effect 5
+  - Id: 687911
+    AegisName: Sole_Beneficiary_S1
+    Original: Sole_Beneficiary
+    Name: Sole Beneficiary
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 491
+    EquipLevelMin: 235
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"SOA_TALISMAN_OF_RED_PHOENIX",80; bonus2 bSkillAtk,"SOA_TALISMAN_OF_BLACK_TORTOISE",80; bonus2 bSkillAtk,"SOA_EXORCISM_OF_MALICIOUS_SOUL",80;
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_RED_PHOENIX","{ callfunc \"F_UniqueEvent\",61791,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_BLACK_TORTOISE","{ callfunc \"F_UniqueEvent\",61791,2; }"; // Effect 5
+  - Id: 687912
+    AegisName: Sole_Beneficiary_S2
+    Original: Sole_Beneficiary
+    Name: Sole Beneficiary
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 491
+    EquipLevelMin: 235
+    Jobs:
+      SoulLinker: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,31; bonus bDex,24;
+      bonus bMaxHP,2400; bonus bMaxSP,390;
+      bonus bSpl,10;
+      bonus2 bSkillAtk,"SOA_TALISMAN_OF_RED_PHOENIX",80; bonus2 bSkillAtk,"SOA_TALISMAN_OF_BLACK_TORTOISE",80; bonus2 bSkillAtk,"SOA_EXORCISM_OF_MALICIOUS_SOUL",80;
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_RED_PHOENIX","{ callfunc \"F_UniqueEvent\",61791,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"SOA_TALISMAN_OF_BLACK_TORTOISE","{ callfunc \"F_UniqueEvent\",61791,2; }"; // Effect 5
+  - Id: 687921
+    AegisName: Casting_Vote_S1
+    Original: Casting_Vote
+    Name: Casting Vote
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 54
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Jobs:
+      SuperNovice: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bInt,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"HN_MEGA_SONIC_BLOW",40; bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",40; bonus2 bSkillAtk,"HN_SPIRAL_PIERCE_MAX",40; bonus2 bSkillAtk,"HN_SHIELD_CHAIN_RUSH",40; bonus2 bSkillAtk,"HN_METEOR_STORM_BUSTER",40; bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",40; bonus2 bSkillAtk,"HN_JACK_FROST_NOVA",40; bonus2 bSkillAtk,"HN_HELLS_DRIVE",40; bonus2 bSkillAtk,"HN_GROUND_GRAVITATION",40; bonus2 bSkillAtk,"HN_NAPALM_VULCAN_STRIKE",40;
+      if (@ballot) { bonus2 bVariableCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bFixedCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bVariableCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bFixedCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bVariableCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bFixedCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bVariableCastrate,"HN_HELLS_DRIVE",-100; bonus2 bFixedCastrate,"HN_HELLS_DRIVE",-100; bonus2 bVariableCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bFixedCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bVariableCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; bonus2 bFixedCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; } // Effect 5
+      autobonus3 "{}",1000,1,"HN_MEGA_SONIC_BLOW","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_DOUBLEBOWLINGBASH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SPIRAL_PIERCE_MAX","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SHIELD_CHAIN_RUSH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_METEOR_STORM_BUSTER","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JUPITEL_THUNDER_STORM","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JACK_FROST_NOVA","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_HELLS_DRIVE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_GROUND_GRAVITATION","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_NAPALM_VULCAN_STRIKE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+  - Id: 687922
+    AegisName: Casting_Vote_S2
+    Original: Casting_Vote
+    Name: Casting Vote
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 54
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 235
+    Jobs:
+      SuperNovice: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,31; bonus bInt,24;
+      bonus bMaxHP,3100; bonus bSpeedRate,10;
+      bonus bPow,10;
+      bonus2 bSkillAtk,"HN_MEGA_SONIC_BLOW",40; bonus2 bSkillAtk,"HN_DOUBLEBOWLINGBASH",40; bonus2 bSkillAtk,"HN_SPIRAL_PIERCE_MAX",40; bonus2 bSkillAtk,"HN_SHIELD_CHAIN_RUSH",40; bonus2 bSkillAtk,"HN_METEOR_STORM_BUSTER",40; bonus2 bSkillAtk,"HN_JUPITEL_THUNDER_STORM",40; bonus2 bSkillAtk,"HN_JACK_FROST_NOVA",40; bonus2 bSkillAtk,"HN_HELLS_DRIVE",40; bonus2 bSkillAtk,"HN_GROUND_GRAVITATION",40; bonus2 bSkillAtk,"HN_NAPALM_VULCAN_STRIKE",40;
+      if (@ballot) { bonus2 bVariableCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bFixedCastrate,"HN_METEOR_STORM_BUSTER",-100; bonus2 bVariableCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bFixedCastrate,"HN_JUPITEL_THUNDER_STORM",-100; bonus2 bVariableCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bFixedCastrate,"HN_JACK_FROST_NOVA",-100; bonus2 bVariableCastrate,"HN_HELLS_DRIVE",-100; bonus2 bFixedCastrate,"HN_HELLS_DRIVE",-100; bonus2 bVariableCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bFixedCastrate,"HN_GROUND_GRAVITATION",-100; bonus2 bVariableCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; bonus2 bFixedCastrate,"HN_NAPALM_VULCAN_STRIKE",-100; } // Effect 5
+      autobonus3 "{}",1000,1,"HN_MEGA_SONIC_BLOW","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_DOUBLEBOWLINGBASH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SPIRAL_PIERCE_MAX","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_SHIELD_CHAIN_RUSH","{ callfunc \"F_UniqueEvent\",61792,1; }"; // Effect 5
+      autobonus3 "{}",1000,1,"HN_METEOR_STORM_BUSTER","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JUPITEL_THUNDER_STORM","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_JACK_FROST_NOVA","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_HELLS_DRIVE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_GROUND_GRAVITATION","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+      autobonus3 "{}",1000,1,"HN_NAPALM_VULCAN_STRIKE","{ callfunc \"F_UniqueEvent\",61792,2; }"; // Effect 6
+  - Id: 687931
+    AegisName: Bottomless_Cup_S1
+    Original: Bottomless_Cup
+    Name: Bottomless Cup
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bInt,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bVariableCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bFixedCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bSkillDelay,"SH_KI_SUL_WATER_SPRAYING",-500;
+      bonus2 bSkillAtk,"SH_HOWLING_OF_CHUL_HO",100;
+      autobonus3 "{}",1000,1,"SH_KI_SUL_WATER_SPRAYING","{ callfunc \"F_UniqueEvent\",61793; }";
+  - Id: 687932
+    AegisName: Bottomless_Cup_S2
+    Original: Bottomless_Cup
+    Name: Bottomless Cup
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Jobs:
+      Spirit_Handler: true
+      Summoner: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,39; bonus bInt,31;
+      bonus bMaxHP,2400;
+      bonus bPow,10;
+      bonus2 bVariableCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bFixedCastrate,"SH_KI_SUL_WATER_SPRAYING",-100; bonus2 bSkillDelay,"SH_KI_SUL_WATER_SPRAYING",-500;
+      bonus2 bSkillAtk,"SH_HOWLING_OF_CHUL_HO",100;
+      autobonus3 "{}",1000,1,"SH_KI_SUL_WATER_SPRAYING","{ callfunc \"F_UniqueEvent\",61793; }";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash

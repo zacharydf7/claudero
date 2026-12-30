@@ -31596,6 +31596,8 @@ Body:
     Drops:
       - Item: Biscuit_Crumb
         Rate: 4000
+      - Item: Bottomless_Cup
+        Rate: 2
       - Item: Elevenses_Card
         Rate: 1
         StealProtected: true
@@ -31635,6 +31637,8 @@ Body:
     Drops:
       - Item: Dried_Ink
         Rate: 2500
+      - Item: Blotting_Paper
+        Rate: 1
       - Item: Blotter_Card
         Rate: 1
         StealProtected: true
@@ -31752,6 +31756,8 @@ Body:
     Drops:
       - Item: Biscuit_Crumb
         Rate: 2000
+      - Item: Letter_Opener
+        Rate: 2
       - Item: Paper_Tiger_Card
         Rate: 1
         StealProtected: true
@@ -31840,6 +31846,8 @@ Body:
     Ai: 13
     Hat: Any
     Drops:
+      - Item: Whispering_Campaign
+        Rate: 1
       - Item: Index_Card
         Rate: 3000
         StealProtected: true
@@ -31880,6 +31888,8 @@ Body:
     Ai: 13
     Followers: 4
     Drops:
+      - Item: Time_Sheet
+        Rate: 2
       - Item: Index_Card
         Rate: 4500
         StealProtected: true
@@ -31960,6 +31970,8 @@ Body:
     DamageMotion: 480
     Ai: 13
     Drops:
+      - Item: Quiet_Zone
+        Rate: 2
       - Item: Index_Card
         Rate: 4000
         StealProtected: true
@@ -32001,6 +32013,8 @@ Body:
     Modes:
       KnockBackImmune: true
     Drops:
+      - Item: Pressed_Flower
+        Rate: 2
       - Item: Index_Card
         Rate: 4500
         StealProtected: true
@@ -32098,6 +32112,8 @@ Body:
         Rate: 4500
       - Item: Pearl_Button
         Rate: 150
+      - Item: Dropped_Stitch
+        Rate: 2
       - Item: Odd_Sock_Card
         Rate: 1
         StealProtected: true
@@ -32138,6 +32154,8 @@ Body:
         Rate: 1500
       - Item: Pearl_Button
         Rate: 50
+      - Item: Swept_Under
+        Rate: 1
       - Item: Dust_Bunny_Card
         Rate: 1
         StealProtected: true
@@ -32181,6 +32199,8 @@ Body:
         Rate: 4500
       - Item: Pearl_Button
         Rate: 150
+      - Item: Thumbtacks
+        Rate: 2
       - Item: Pins_and_Needles_Card
         Rate: 1
         StealProtected: true
@@ -32224,6 +32244,8 @@ Body:
         Rate: 3000
       - Item: Pearl_Button
         Rate: 200
+      - Item: Rug_Pull
+        Rate: 2
       - Item: Rummager_Card
         Rate: 1
         StealProtected: true
@@ -32360,6 +32382,8 @@ Body:
     Drops:
       - Item: Returned_Letter
         Rate: 4500
+      - Item: Grandfathers_Pendulum
+        Rate: 2
       - Item: Great_Uncle_Card
         Rate: 1
         StealProtected: true
@@ -32399,6 +32423,8 @@ Body:
     Drops:
       - Item: Returned_Letter
         Rate: 4500
+      - Item: Dance_Card
+        Rate: 2
       - Item: Old_Flame_Card
         Rate: 1
         StealProtected: true
@@ -32438,6 +32464,8 @@ Body:
     Drops:
       - Item: Returned_Letter
         Rate: 3000
+      - Item: Blood_Relation
+        Rate: 2
       - Item: Twice_Removed_Card
         Rate: 1
         StealProtected: true
@@ -32477,6 +32505,8 @@ Body:
     Drops:
       - Item: Returned_Letter
         Rate: 2500
+      - Item: Sole_Beneficiary
+        Rate: 1
       - Item: Family_Dog_Card
         Rate: 1
         StealProtected: true
@@ -32516,6 +32546,8 @@ Body:
     Drops:
       - Item: Returned_Letter
         Rate: 3000
+      - Item: Prodigals_Cuff
+        Rate: 2
       - Item: Hand_Me_Down_Card
         Rate: 1
         StealProtected: true
@@ -32605,6 +32637,8 @@ Body:
     Drops:
       - Item: Folded_Ballot
         Rate: 2800
+      - Item: Show_of_Hands
+        Rate: 1
       - Item: Aye_Card
         Rate: 1
         StealProtected: true
@@ -32644,6 +32678,8 @@ Body:
     Drops:
       - Item: Folded_Ballot
         Rate: 2800
+      - Item: Casting_Vote
+        Rate: 1
       - Item: Nay_Card
         Rate: 1
         StealProtected: true
@@ -32684,6 +32720,8 @@ Body:
     Drops:
       - Item: Folded_Ballot
         Rate: 4500
+      - Item: Filibuster
+        Rate: 2
       - Item: Whip_Card
         Rate: 1
         StealProtected: true
@@ -32761,6 +32799,8 @@ Body:
     Drops:
       - Item: Folded_Ballot
         Rate: 5000
+      - Item: Order_of_Business
+        Rate: 2
       - Item: Sergeant_Card
         Rate: 1
         StealProtected: true

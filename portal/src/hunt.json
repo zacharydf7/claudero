@@ -51018,6 +51018,1226 @@
    ]
   },
   {
+   "id": 61774,
+   "name": "Blood Relation",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Twice Removed",
+     "level": 249,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_drawer",
+       "name": "The Bottom Drawer",
+       "act": 6,
+       "power": 7556
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61775,
+   "name": "Rug Pull",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Rummager",
+     "level": 244,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_under",
+       "name": "Underfoot",
+       "act": 6,
+       "power": 8010
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61776,
+   "name": "Blotting Paper",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Blotter",
+     "level": 235,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_desk",
+       "name": "The Long Desk",
+       "act": 6,
+       "power": 7627
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61777,
+   "name": "Dropped Stitch",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Odd Sock",
+     "level": 245,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_under",
+       "name": "Underfoot",
+       "act": 6,
+       "power": 8010
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61778,
+   "name": "Thumbtacks",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Pins and Needles",
+     "level": 246,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_under",
+       "name": "Underfoot",
+       "act": 6,
+       "power": 8010
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61779,
+   "name": "Show of Hands",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Aye",
+     "level": 251,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ink",
+       "name": "The Inkwell",
+       "act": 6,
+       "power": 7533
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61780,
+   "name": "Whispering Campaign",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Filing Clerk",
+     "level": 239,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_folio",
+       "name": "Folio",
+       "act": 6,
+       "power": 7746
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61781,
+   "name": "Pressed Flower",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Bookend",
+     "level": 243,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_folio",
+       "name": "Folio",
+       "act": 6,
+       "power": 7746
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61782,
+   "name": "Filibuster",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Whip",
+     "level": 254,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ink",
+       "name": "The Inkwell",
+       "act": 6,
+       "power": 7533
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61783,
+   "name": "Grandfather's Pendulum",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Great-Uncle",
+     "level": 249,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_drawer",
+       "name": "The Bottom Drawer",
+       "act": 6,
+       "power": 7556
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61784,
+   "name": "Swept Under",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Dust Bunny",
+     "level": 243,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_under",
+       "name": "Underfoot",
+       "act": 6,
+       "power": 8010
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61785,
+   "name": "Order of Business",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Sergeant-at-Arms",
+     "level": 255,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ink",
+       "name": "The Inkwell",
+       "act": 6,
+       "power": 7533
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61786,
+   "name": "Prodigal's Cuff",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Hand-Me-Down",
+     "level": 248,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_drawer",
+       "name": "The Bottom Drawer",
+       "act": 6,
+       "power": 7556
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61787,
+   "name": "Letter Opener",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Paper Tiger",
+     "level": 236,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_desk",
+       "name": "The Long Desk",
+       "act": 6,
+       "power": 7627
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61788,
+   "name": "Dance Card",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Old Flame",
+     "level": 250,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_drawer",
+       "name": "The Bottom Drawer",
+       "act": 6,
+       "power": 7556
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61789,
+   "name": "Quiet Zone",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Spinebiter",
+     "level": 242,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_folio",
+       "name": "Folio",
+       "act": 6,
+       "power": 7746
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61790,
+   "name": "Time Sheet",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Overdue",
+     "level": 241,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_folio",
+       "name": "Folio",
+       "act": 6,
+       "power": 7746
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61791,
+   "name": "Sole Beneficiary",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Family Dog",
+     "level": 247,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_drawer",
+       "name": "The Bottom Drawer",
+       "act": 6,
+       "power": 7556
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61792,
+   "name": "Casting Vote",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Nay",
+     "level": 252,
+     "chance": 0.02,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_ink",
+       "name": "The Inkwell",
+       "act": 6,
+       "power": 7533
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 61793,
+   "name": "Bottomless Cup",
+   "kind": "unique",
+   "tier": 7,
+   "roll": {
+    "low": 235,
+    "high": 999,
+    "places": [
+     {
+      "map": "a6_ink",
+      "name": "The Inkwell",
+      "act": 6,
+      "power": 7533
+     },
+     {
+      "map": "a6_drawer",
+      "name": "The Bottom Drawer",
+      "act": 6,
+      "power": 7556
+     },
+     {
+      "map": "a6_desk",
+      "name": "The Long Desk",
+      "act": 6,
+      "power": 7627
+     },
+     {
+      "map": "a6_folio",
+      "name": "Folio",
+      "act": 6,
+      "power": 7746
+     },
+     {
+      "map": "a6_under",
+      "name": "Underfoot",
+      "act": 6,
+      "power": 8010
+     }
+    ],
+    "total": 5
+   },
+   "marks": 675,
+   "monsters": [
+    {
+     "name": "Elevenses",
+     "level": 237,
+     "chance": 0.04,
+     "boss": false,
+     "places": [
+      {
+       "map": "a6_desk",
+       "name": "The Long Desk",
+       "act": 6,
+       "power": 7627
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

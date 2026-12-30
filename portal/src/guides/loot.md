@@ -178,14 +178,15 @@ Uniques come in seven tiers. Each tier rolls once per kill, but only on monsters
 - **Tier 6, Empyrean** (rose): monsters of level 170 and up, about one kill in 50,000, or one in 25,000 from level 185,
   where twice as many uniques share the tier. You need base level 170 to wear one, or 185 for those from the Forge's
   Heart.
-- **Tier 7, Unwritten** (gold): monsters of level 200 and up, about one kill in 50,000, or one in 25,000 from level 215,
-  where twice as many uniques share the tier. You need base level 200 to wear one, 215 for those from the Standstill, and
-  235 for those from the Vacancy.
+- **Tier 7, Unwritten** (gold): monsters of level 200 and up, about one kill in 50,000. It's one in 25,000 from level
+  215, where twice as many uniques share the tier, and one in 17,000 from level 235, where it's three times as many. You
+  need base level 200 to wear one, 215 for those from the Standstill, and 235 for those from the Vacancy.
 
 Each unique also has a lowest monster level, so a monster drops only uniques it's high enough level for. Elites roll
 0.5% for each of the first three tiers, 0.1% for Tier 4 and 0.2% for Tiers 5 to 7. Mini-bosses roll 1.5% for Tier 2, 1%
 for Tier 3, 0.25% for Tier 4 and 0.5% for Tiers 5 to 7, and MVPs 4% for Tier 3, 1.5% for Tier 4 and 2% for Tiers 5 to
-7. These chances double for Tier 6 from level 185, and for Tier 7 from level 215.
+7. These chances double for Tier 6 from level 185, and for Tier 7 from level 215. From level 235, Tier 7's are three
+times as high.
 
 Set items roll separately, at the same chance as their tier's uniques. Shadow gear set pieces are the exception: only
 elites, mini-bosses and MVPs drop them, on a roll of their own of 8% for an elite, 15% for a mini-boss and 30% for an
@@ -201,15 +202,15 @@ account.
 
 Every third class has three Celestial uniques, and so do the Super Novice and the Summoner: one for each main skill.
 Each class also has two Empyrean uniques so far, and Kagerou and Oboro have four. Most are for a skill the class's
-Celestial ones don't support. Every fourth class has two Unwritten uniques, one from the Unmade and one from the
-Standstill. Troubadours and Trouveres share four, and so do Shinkiros and Shiranuis. All of these uniques change how a
-skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls down Adoramus. The [Uniques page](/uniques)
-lists them all by class and skill.
+Celestial ones don't support. Every fourth class has three Unwritten uniques, one each from the Unmade, the Standstill
+and the Vacancy. Biolos have a fourth, Troubadours and Trouveres share six, and so do Shinkiros and Shiranuis. All of
+these uniques change how a skill plays: Arm Cannon leaves burning ground, say, or every 4th Judex calls down Adoramus.
+The [Uniques page](/uniques) lists them all by class and skill.
 
 - **Where to find them:** their tier's roll, or a rare monster that carries one. Each one's page in the
   [Database](/database) names the monster. You can also buy them in the Cash Shop or on the Uniques page: a Celestial
   one for 525 Marks, an Empyrean one for 600 or an Unwritten one for 675, about 40 hours of hunting each time. The
-  bosses of the Unmade and the Standstill carry one each that isn't for sale.
+  bosses of the Unmade, the Standstill and the Vacancy carry one each that isn't for sale.
 - **Fixed bonuses:** they have no rolled bonuses, so every copy starts out the same. Instead, the Artisan can [move a
   bonus](/guide/crafting) from another piece of gear into them, and [re-forge](/guide/crafting) a
   Celestial or Empyrean one for each later area.

@@ -379,12 +379,40 @@ class ThirdClassUniqueTests(unittest.TestCase):
         self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5 and u.skills
                           and not u.exclusive and not set(u.skills) & skills], [])
 
+    def test_endgame_uniques_should_leave_out_skills_that_only_work_in_pvp_when_built(self):
+        nocast = (uniques.ROOT / 'db/re/skill_nocast_db.txt').read_text(encoding='utf-8')
+        banned = {skill for maps, skill in re.findall(r'^\d+,(\d+)\s*//(\w+)', nocast, re.M) if int(maps) & 1}
+
+        self.assertIn('TR_ROKI_CAPRICCIO', banned)
+        self.assertEqual({u.name: set(u.skills) & banned for u in uniques.UNIQUES
+                          if uniques.tier(u.level) >= 5 and set(u.skills) & banned}, {})
+
     def test_endgame_uniques_should_drop_from_a_monster_when_sold_for_marks(self):
         sold = re.findall(r'- Item: (\w+)', uniques.CASH.read_text(encoding='utf-8'))
         carried = re.findall(r'- Item: (\w+)', (uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))
 
         self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5
                           and uniques.aegis(u.name) in set(sold) - set(carried)], [])
+
+    def test_tier_rolls_should_go_up_where_each_wave_starts_when_a_tier_has_several(self):
+        loot = uniques.LOOT.read_text(encoding='utf-8')
+        later = [[int(level) for level in re.search(rf'setarray \.{name}, ([\d, ]+);', loot)[1].split(',')]
+                 for name in ('ChaseSecond', 'ChaseThird')]
+        for tier in (6, 7):
+            with self.subTest(tier):
+                waves = sorted({u.level for u in uniques.UNIQUES
+                                if uniques.tier(u.level) == tier and u.skills and not u.exclusive})
+
+                self.assertEqual([wave[tier] for wave in later if wave[tier]], waves[1:])
+
+    def test_vacancy_uniques_should_each_have_an_ordinary_carrier_of_their_own_when_built(self):
+        mobs = yaml.safe_load((uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']
+        names = {uniques.aegis(u.name) for u in uniques.UNIQUES if 61774 <= u.id <= 61793}
+        carriers = [(drop['Item'], mob) for mob in mobs for drop in mob.get('Drops', []) if drop['Item'] in names]
+
+        self.assertEqual(sorted(name for name, _ in carriers), sorted(names))
+        self.assertEqual(len({mob['Id'] for _, mob in carriers}), 20)
+        self.assertEqual([mob['Name'] for _, mob in carriers if mob['Level'] < 235 or mob.get('Class') == 'Boss'], [])
 
     def test_endgame_uniques_should_have_a_step_and_no_rolls_when_built(self):
         endgame = [u for u in uniques.UNIQUES if uniques.tier(u.level) >= 5]
@@ -774,6 +802,13 @@ class EquipScriptTests(unittest.TestCase):
 
 
 class ConstantsTests(unittest.TestCase):
+    def test_labels_should_each_be_defined_once_when_built(self):
+        """A second label of the same name, in any case, stops the whole script from loading."""
+        script = uniques.UNIQUES_NPC.read_text(encoding='utf-8')
+        labels = [label.lower() for label in re.findall(r'^\s*(On\w+):', script, re.M)]
+
+        self.assertEqual(sorted({label for label in labels if labels.count(label) > 1}), [])
+
     def test_spec_should_use_only_exported_constants_when_built(self):
         # The script engine reads an unknown word as a variable worth 0, so a misspelled constant loads without an
         # error. Constants match without regard to case (Ele_Dark is ELE_DARK).

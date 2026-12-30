@@ -259,6 +259,10 @@ and what she does, and get stronger each time. Today's sister is always the last
 - **Six cards from each area,** with a set of three in each: Congregation (Elevenses, Blotter and Paper Tiger), Shelf Mark
   (Filing Clerk, Dog-Ear and Bookend), Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles), Next of Kin (Great-Uncle,
   Old Flame and Hand-Me-Down) and The Ayes Have It (Aye, Nay and Whip).
+- **Twenty Unwritten uniques,** from level 235: one more for each fourth class, two for Troubadours and Trouveres,
+  and two for Shinkiros and Shiranuis. Each one changes how a skill plays: cast two of an Arch Mage's ground spells close
+  together, say, and the monsters around them are dragged into the middle. Most of the Vacancy's
+  creatures carry one, and the [Uniques page](/uniques) lists them all.
 - **Platform Shoes,** from the Front-Runner, for any class: you hit harder for every enemy near you.
 - **The Registrar's Three Hats,** for any class: all three jobs at once, on every map.
 - **Strings Attached,** from the Loose End, for any class: what you hit is tied to whatever's nearest, on every map.

@@ -427,7 +427,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Melody Strike | Lullaby Harp, Wayfarer's Refrain |
 | Slinging Arrow | Gale Dancer's Ribbon, Serpent's Cadence, Siren's Lash |
 | Great Echo | Crown of Answering Halls, Veil of the Last Encore |
-| Reverberation | Quakestep Slippers, Tremolo Locket |
+| Reverberation | Quakestep Slippers, Tremolo Locket, Whispering Campaign |
 | Severe Rainstorm | Hailstorm Ribbon, Rainfall Mandolin |
 | Metallic Sound | Hushed Strings, Two-Tune Whip |
 
@@ -559,6 +559,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Storm Slash | Struck-Through Blade |
 | Madness Crusher | Struck-Through Blade |
 | Dragonic Breath | Bated Breath |
+| Hack And Slasher | Blood Relation |
 
 ## Imperial Guard
 
@@ -567,6 +568,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Imperial Cross | Full Stop |
 | Grand Judgement | Full Stop |
 | Cross Rain | Rain Check |
+| Overslash | Rug Pull |
+| Shield Shooting | Rug Pull |
 
 ## Arch Mage
 
@@ -578,6 +581,12 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Frozen Slash | Four-Color Quill |
 | Crystal Impact | Snow Globe |
 | Destructive Hurricane | Snow Globe |
+| All Bloom | Blotting Paper |
+| Mystery Illusion | Blotting Paper |
+| Violent Quake | Blotting Paper |
+| Strantum Tremor | Blotting Paper |
+| Floral Flare Road | Blotting Paper |
+| Tornado Storm | Blotting Paper |
 
 ## Elemental Master
 
@@ -589,6 +598,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Conflagration | Halo of Wet Ink |
 | Terra Drive | Halo of Wet Ink |
 | Elemental Buster | Spare Season |
+| Psychic Stream | Dropped Stitch |
 
 ## Windhawk
 
@@ -597,16 +607,25 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Hawk Rush | Cloak of Falling Quills |
 | Crescive Bolt | Draft from the Door |
 | Gale Storm | Draft from the Door |
+| Deep Blind Trap | Thumbtacks |
+| Solid Trap | Thumbtacks |
+| Swift Trap | Thumbtacks |
+| Flame Trap | Thumbtacks |
 
 ## Troubadour and Trouvere
 
 | Skill | Uniques |
 | --- | --- |
 | Rhythm Shooting | Encore Ribbon, Unfinished Sonata |
-| Sound Blend | Unfinished Sonata |
+| Sound Blend | Unfinished Sonata, Whispering Campaign |
 | Rose Blossom | Encore Ribbon |
 | Rhythmical Wave | Last-Dance Slippers, Refrain |
-| Metallic Fury | Last-Dance Slippers |
+| Metallic Fury | Last-Dance Slippers, Whispering Campaign |
+| Geffenia Nocturn | Show of Hands |
+| Ain Rhapsody | Show of Hands |
+| Musical Interlude | Show of Hands |
+| Jawaii Serenade | Show of Hands |
+| Pron March | Show of Hands |
 
 ## Cardinal
 
@@ -617,6 +636,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Dilectio Heal | Footnote Slippers |
 | Petitio | Vesper Bell |
 | Effligo | Vesper Bell |
+| Divinus Flos | Pressed Flower |
+| Pneumaticus Procella | Pressed Flower |
 
 ## Inquisitor
 
@@ -627,6 +648,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Third Consecration | Circlet of the First Letter |
 | Explosion Blaster | Slow Match |
 | Oleum Sanctum | Slow Match |
+| Blazing Flame Blast | Filibuster |
+| Massive Flame Blaster | Filibuster |
 
 ## Meister
 
@@ -637,6 +660,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Spark Blaster | Needle in the Red |
 | Triple Laser | Needle in the Red |
 | Energy Cannonade | Needle in the Red |
+| Powerful Swing | Grandfather's Pendulum |
+| Mighty Smash | Grandfather's Pendulum |
 
 ## Biolo
 
@@ -649,6 +674,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Acidified Zone Ground | Walking Hothouse |
 | Acidified Zone Wind | Walking Hothouse |
 | Acidified Zone Fire | Walking Hothouse |
+| Explosive Powder | Swept Under |
 
 ## Shadow Cross
 
@@ -657,6 +683,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Shadow Stab | Blank Nameplate |
 | Shadow Exceed | Blank Nameplate |
 | Savage Impact | Two Minutes to Midnight |
+| Cross Slash | Order of Business |
+| Impact Crater | Order of Business |
+| Eternal Slash | Order of Business |
 
 ## Abyss Chaser
 
@@ -667,6 +696,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Chain Reaction Shot | Coat of Cut Corners |
 | Abyss Square | Hole in a Pocket |
 | Abyss Flame | Hole in a Pocket |
+| Chasing Break | Prodigal's Cuff |
+| Chasing Shot | Prodigal's Cuff |
+| Hit And Sliding | Prodigal's Cuff |
 
 ## Shinkiro and Shiranui
 
@@ -682,6 +714,10 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Huuma Shuriken - Construct | Paper Huuma |
 | Huuma Shuriken - Grasp | Paper Huuma |
 | Darkening Cannon | Eclipse Fan |
+| Kunai - Distortion | Letter Opener |
+| Kunai - Rotation | Letter Opener |
+| Kunai - Refraction | Letter Opener |
+| Shadow Dance | Dance Card |
 
 ## Night Watch
 
@@ -689,6 +725,9 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | --- | --- |
 | Only One Bullet | Exclamation Point |
 | Basic Grenade | Bandolier of Duds |
+| Magazine for One | Quiet Zone |
+| The Vigilante at Night | Quiet Zone |
+| Wild Fire | Quiet Zone |
 
 ## Sky Emperor
 
@@ -703,6 +742,8 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Star Light Kick | Shooting-Star Cuffs |
 | Sky Sun | Shooting-Star Cuffs |
 | Sky Moon | Shooting-Star Cuffs |
+| Rising Sun | Time Sheet |
+| Rising Moon | Time Sheet |
 
 ## Soul Ascetic
 
@@ -712,26 +753,30 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Talisman Of White Tiger | Inkwash Stole |
 | Talisman Of Four Bearing God | Four-Cornered Brush |
 | Circle Of Directions And Elementals | Four-Cornered Brush |
+| Talisman Of Red Phoenix | Sole Beneficiary |
+| Talisman Of Black Tortoise | Sole Beneficiary |
+| Exorcism Of Malicious Soul | Sole Beneficiary |
 
 ## Hyper Novice
 
 | Skill | Uniques |
 | --- | --- |
-| Mega Sonic Blow | Cloak of Borrowed Pages |
-| Double Bowling Bash | Cloak of Borrowed Pages |
-| Spiral Pierce Max | Cloak of Borrowed Pages |
-| Shield Chain Rush | Cloak of Borrowed Pages |
-| Meteor Storm Buster | Borrowed Weather |
-| Jupitel Thunderstorm | Borrowed Weather |
-| Jack Frost Nova | Borrowed Weather |
-| Hell's Drive | Borrowed Weather |
-| Ground Gravitation | Borrowed Weather |
-| Napalm Vulcan Strike | Borrowed Weather |
+| Mega Sonic Blow | Casting Vote, Cloak of Borrowed Pages |
+| Double Bowling Bash | Casting Vote, Cloak of Borrowed Pages |
+| Spiral Pierce Max | Casting Vote, Cloak of Borrowed Pages |
+| Shield Chain Rush | Casting Vote, Cloak of Borrowed Pages |
+| Meteor Storm Buster | Borrowed Weather, Casting Vote |
+| Jupitel Thunderstorm | Borrowed Weather, Casting Vote |
+| Jack Frost Nova | Borrowed Weather, Casting Vote |
+| Hell's Drive | Borrowed Weather, Casting Vote |
+| Ground Gravitation | Borrowed Weather, Casting Vote |
+| Napalm Vulcan Strike | Borrowed Weather, Casting Vote |
 
 ## Spirit Handler
 
 | Skill | Uniques |
 | --- | --- |
 | Chulho Sonic Claw | Tiger-Eared Hood |
-| Howling of Chulho | Tiger-Eared Hood |
+| Howling of Chulho | Bottomless Cup, Tiger-Eared Hood |
 | Hyunrok Cannon | Third Antler |
+| Kisul Water Spraying | Bottomless Cup |

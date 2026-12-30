@@ -124,6 +124,12 @@ def stronger(percent, *skills):
     return ' '.join('bonus2 bSkillAtk,"%s",%d;' % (skill, percent) for skill in skills)
 
 
+def at_once(*skills):
+    """Item script lines taking the skills' whole cast time away."""
+    return ' '.join('bonus2 bVariableCastrate,"%s",-100; bonus2 bFixedCastrate,"%s",-100;' % (skill, skill)
+                    for skill in skills)
+
+
 def step(item):
     """Event code setting .@up to 1 when the wearer's copy of the item is at +15 or more, else 0."""
     return '.@up = callfunc("F_UniqueStep", %d);\n' % item
@@ -182,8 +188,9 @@ ENSEMBLES = ['BD_LULLABY', 'BD_RICHMANKIM', 'BD_ETERNALCHAOS', 'BD_DRUMBATTLEFIE
 JACK = ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS']
 
 # The fourth classes' skills that a Tier 7 unique takes together: the Arch Mage's four colors, the Elemental Master's
-# five storms, the Inquisitor's third blows, the ninjas' cannons, the Sky Emperor's sun and moon, and what the Hyper
-# Novice has borrowed.
+# five storms, the Inquisitor's third blows, the ninjas' cannons, the Sky Emperor's sun and moon, what the Hyper Novice
+# has borrowed, the Arch Mage's spells that lie on the ground, the Windhawk's traps, and what a Troubadour or Trouvere
+# performs.
 QUILL = ['AG_ROCK_DOWN', 'AG_STORM_CANNON', 'AG_CRIMSON_ARROW', 'AG_FROZEN_SLASH']
 WET_INK = ['EM_DIAMOND_STORM', 'EM_LIGHTNING_LAND', 'EM_VENOM_SWAMP', 'EM_CONFLAGRATION', 'EM_TERRA_DRIVE']
 BRANDED = ['IQ_THIRD_PUNISH', 'IQ_THIRD_FLAME_BOMB', 'IQ_THIRD_CONSECRATION']
@@ -192,6 +199,10 @@ SKY = ['SKE_NOON_BLAST', 'SKE_SUNSET_BLAST', 'SKE_MIDNIGHT_KICK', 'SKE_DAWN_BREA
 PAGES = ['HN_DOUBLEBOWLINGBASH', 'HN_SPIRAL_PIERCE_MAX', 'HN_SHIELD_CHAIN_RUSH']
 FORECAST = ['HN_METEOR_STORM_BUSTER', 'HN_JUPITEL_THUNDER_STORM', 'HN_JACK_FROST_NOVA', 'HN_HELLS_DRIVE',
             'HN_GROUND_GRAVITATION', 'HN_NAPALM_VULCAN_STRIKE']
+SPILLS = ['AG_ALL_BLOOM', 'AG_MYSTERY_ILLUSION', 'AG_VIOLENT_QUAKE', 'AG_STRANTUM_TREMOR', 'AG_FLORAL_FLARE_ROAD',
+          'AG_TORNADO_STORM']
+PINS = ['WH_DEEPBLINDTRAP', 'WH_SOLIDTRAP', 'WH_SWIFTTRAP', 'WH_FLAMETRAP']
+MOTIONS = ['TR_GEF_NOCTURN', 'TR_AIN_RHAPSODY', 'TR_MUSICAL_INTERLUDE', 'TR_JAWAII_SERENADE', 'TR_PRON_MARCH']
 
 
 def on_skills(skills, which=None):
@@ -6752,6 +6763,489 @@ if (.@now >= @grownext) {
         ('Sunday: critical rate +3, critical damage +3%', None),
         ('Max HP +3300', 'bonus bMaxHP,3300;'),
     ], step="today's is four times as big", jobs='all', exclusive=True),
+    # The Vacancy's fourth-class uniques (#312): a third way to play for each class.
+    Unique(61774, 'Blood Relation', 2611, 235, ['DK_HACKANDSLASHER'], 'It runs in the family.',
+           unmade('accessory', 'STR', 'VIT', 'POW') + [
+        ('Hack and Slasher damage +100%', stronger(100, 'DK_HACKANDSLASHER')),
+        ('While you have more than half of your HP, Hack and Slasher costs 4% of your Max HP and strikes 3 times. At '
+         'half or less, it strikes once and gives you 8% back', on_skills(['DK_HACKANDSLASHER'])),
+    ], step='12% back', event='''if (Hp * 2 <= MaxHp) {
+	percentheal 8 + 4 * callfunc("F_UniqueStep", 61774), 0;
+	break;
+}
+percentheal -4, 0;
+uniquecast "DK_HACKANDSLASHER", %s, @skilltarget;
+uniquecast "DK_HACKANDSLASHER", %s, @skilltarget;''' % (lv('DK_HACKANDSLASHER'), lv('DK_HACKANDSLASHER')), look=2760),
+    Unique(61775, 'Rug Pull', 2405, 235, ['IG_OVERSLASH', 'IG_SHIELD_SHOOTING'],
+           'Everybody was standing on it at the time.', unmade('shoes', 'STR', 'VIT', 'POW') + [
+        ('Overslash and Shield Shooting damage +60%', stronger(60, 'IG_OVERSLASH', 'IG_SHIELD_SHOOTING')),
+        ('Shield Shooting drags up to 12 monsters within 4 cells of its target to you. Bosses hold '
+         'their ground', 'autobonus3 "{}",1000,1,"IG_SHIELD_SHOOTING",EVENT:1;'),
+        ('For 4 seconds after a Shield Shooting, your Overslashes strike twice',
+         'autobonus3 "{}",1000,1,"IG_OVERSLASH",EVENT:2;'),
+    ], step='for 5 seconds', event='''if (getarg(1) == 2) {
+	if (gettimetick(0) < @rug)
+		uniquecast "IG_OVERSLASH", %s, @skilltarget;
+	break;
+}
+@rug = gettimetick(0) + 4000 + 1000 * callfunc("F_UniqueStep", 61775);
+getmapxy(.@map$, .@x, .@y);
+.@tox = .@x + (@skillx > .@x) - (@skillx < .@x);
+.@toy = .@y + (@skilly > .@y) - (@skilly < .@y);
+if (!checkcell(.@map$, .@tox, .@toy, cell_chkpass)) {
+	.@tox = .@x;
+	.@toy = .@y;
+}
+callfunc "F_UniquePull", @skillx, @skilly, 4, 12, .@tox, .@toy;''' % lv('IG_OVERSLASH'), look=2435),
+    Unique(61776, 'Blotting Paper', 2503, 235, SPILLS, 'It takes up whatever was spilled.',
+           unmade('garment', 'INT', 'DEX', 'SPL') + [
+        ('All Bloom, Mystery Illusion, Violent Quake, Strantum Tremor, Floral Flare Road and Tornado Storm damage +40%',
+         stronger(40, *SPILLS)),
+        ('Cast one of them within 4 cells of a different one you cast in the last 5 seconds, and the two run together: '
+         'once a second for 4 seconds, up to 12 monsters within 6 cells are dragged to the middle. Bosses hold their '
+         'ground',
+         on_skills(SPILLS)),
+    ], step='for 6 seconds', event='''.@now = gettimetick(0);
+getmapxy(.@map$, .@x, .@y);
+.@meets = @spillmap$ == .@map$ && .@now < @spillend && @spill != @skillused
+	&& distance(@spillx, @spilly, @skillx, @skilly) <= 4;
+if (.@meets) {
+	@blotx = (@spillx + @skillx) / 2;
+	@bloty = (@spilly + @skilly) / 2;
+	if (!checkcell(.@map$, @blotx, @bloty, cell_chkpass)) {
+		@blotx = @skillx;
+		@bloty = @skilly;
+	}
+	@blot = 4 + 2 * callfunc("F_UniqueStep", 61776);
+	deltimer "Uniques::OnBlot";
+	addtimer 500, "Uniques::OnBlot";
+}
+@spillmap$ = .@map$;
+@spill = @skillused;
+@spillend = .@now + 5000;
+@spillx = @skillx;
+@spilly = @skilly;''', labels='''// Blotting Paper: what two spells have caught between them is drawn to the middle.
+OnBlot:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61776) || .@map$ != @spillmap$)
+		end;
+	callfunc "F_UniquePull", @blotx, @bloty, 6, 12, @blotx, @bloty;
+	if (--@blot > 0)
+		addtimer 1000, "Uniques::OnBlot";
+	end;''', look=2508),
+    Unique(61777, 'Dropped Stitch', 2503, 235, ['EM_PSYCHIC_STREAM'], "It's been running ever since.",
+           unmade('garment', 'INT', 'DEX', 'SPL') + [
+        ('Psychic Stream damage +40%', stronger(40, 'EM_PSYCHIC_STREAM')),
+        ("Psychic Stream doesn't stop at its target: you go on to the nearest other monster within 7 cells, and then "
+         "to one more, with a free Psychic Stream for each", on_skills(['EM_PSYCHIC_STREAM'])),
+    ], step='and then to 2 more', event='''deletearray @stitched;
+@stitched[0] = @skilltarget;
+@stitch = 2 + callfunc("F_UniqueStep", 61777);
+getmapxy(@stitchmap$, .@x, .@y);
+deltimer "Uniques::OnLadder";
+addtimer 400, "Uniques::OnLadder";''', labels='''// Dropped Stitch: on to the nearest monster it hasn't been through.
+OnLadder:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61777) || .@map$ != @stitchmap$)
+		end;
+	.@next = callfunc("F_UniqueNearest", .@x, .@y, 7, 0, 0, @stitched);
+	if (!.@next)
+		end;
+	@stitched[getarraysize(@stitched)] = .@next;
+	uniquecast "EM_PSYCHIC_STREAM", %s, .@next;
+	if (--@stitch > 0)
+		addtimer 400, "Uniques::OnLadder";
+	end;''' % lv('EM_PSYCHIC_STREAM'), look=2569),
+    Unique(61778, 'Thumbtacks', 2611, 235, PINS, 'Everything in its place, point up.',
+           unmade('accessory', 'DEX', 'AGI', 'CON') + [
+        ('Deep Blind Trap, Solid Trap, Swift Trap and Flame Trap damage +40%', stronger(40, *PINS)),
+        ("Each of them brings along the other kinds you've set in the last 20 seconds: they're set on the same spot, "
+         'for free', '\n'.join(on_skills([trap], n) for n, trap in enumerate(PINS, 1))),
+    ], step='in the last 30 seconds', event='''.@now = gettimetick(0);
+if (@pinmap$ != strcharinfo(3)) {
+	deletearray @pin;
+	@pinmap$ = strcharinfo(3);
+}
+@pin[getarg(1)] = .@now + 20000 + 10000 * callfunc("F_UniqueStep", 61778);
+setarray .@trap$[1], %s;
+for (.@i = 1; .@i <= 4; .@i++) {
+	if (.@i != getarg(1) && @pin[.@i] > .@now)
+		uniquecastpos .@trap$[.@i], max(1, getskilllv(.@trap$[.@i])), @skillx, @skilly;
+}''' % ', '.join('"%s"' % trap for trap in PINS), look=2625),
+    Unique(61779, 'Show of Hands', 2611, 235, MOTIONS, 'All in favor?', unmade('accessory', 'DEX', 'AGI', 'CON') + [
+        ('Geffenia Nocturn, Ain Rhapsody, Musical Interlude, Jawaii Serenade and Pron March have no cast time',
+         at_once(*MOTIONS)),
+        ('Each different one of them you perform within 40 seconds is a vote. The 3rd carries the motion: you and your '
+         'party within 9 cells deal 15% more damage for 30 seconds and get 30 AP', on_skills(MOTIONS)),
+    ], step='45 AP', event='''.@now = gettimetick(2);
+if (.@now >= @motionend) {
+	deletearray @votes;
+	@motionend = .@now + 40;
+}
+if (inarray(@votes, @skillused) >= 0)
+	break;
+@votes[getarraysize(@votes)] = @skillused;
+if (getarraysize(@votes) < 3) {
+	showscript getarraysize(@votes) + " in favor", getcharid(3), SELF;
+	break;
+}
+@motionend = 0;
+showscript "Carried.", getcharid(3), AREA;
+.@ap = 30 + 15 * callfunc("F_UniqueStep", 61779);
+.@n = callfunc("F_UniqueAllies", 9, .@ally, .@gid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	specialeffect2 EF_BLESSING, AREA, rid2name(.@gid[.@i]);
+	healap .@ap, .@ally[.@i];
+	bonus_script "{ bonus2 bAddClass,Class_All,15; bonus2 bMagicAddClass,Class_All,15; }", 30, 1|8|1024, 1, EFST_BLANK,
+		.@ally[.@i];
+}''', look=28314),
+    Unique(61780, 'Whispering Campaign', 2503, 235, ['WM_REVERBERATION', 'TR_SOUNDBLEND', 'TR_METALIC_FURY'],
+           "You didn't hear it from them.", unmade('garment', 'INT', 'DEX', 'SPL') + [
+        ('Reverberation damage +100%', stronger(100, 'WM_REVERBERATION')),
+        ('Sound Blend also marks up to 3 others within 4 cells of its target',
+         'autobonus3 "{}",1000,1,"TR_SOUNDBLEND",EVENT:1;'),
+        ('The next Reverberation makes them talk: 3 times in quick succession, Metallic Fury Lv 5 goes off on a marked '
+         'monster within 9 cells of you', 'autobonus3 "{}",1000,1,"WM_REVERBERATION",EVENT:2;'),
+    ], step='4 times', event='''if (getarg(1) == 2) {
+	if (@rumor && gettimetick(0) < @rumorend) {
+		@rumors = 3 + callfunc("F_UniqueStep", 61780);
+		deltimer "Uniques::OnRumor";
+		addtimer 300, "Uniques::OnRumor";
+	}
+	@rumor = 0;
+	break;
+}
+@rumor = 1;
+// As long as the marks last, 10 to 20 seconds.
+@rumorend = gettimetick(0) + 5000 * ((@skilllevel + 3) / 2);
+deletearray @marked;
+@marked[0] = @skilltarget;
+.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 4, 3, 0, .@gid, @skilltarget);
+for (.@i = 0; .@i < .@n; .@i++) {
+	uniquecast "TR_SOUNDBLEND", @skilllevel, .@gid[.@i];
+	@marked[.@i + 1] = .@gid[.@i];
+}''', labels='''// Whispering Campaign: one of those it reached passes it on.
+OnRumor:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61780))
+		end;
+	for (.@i = 0; .@i < getarraysize(@marked); .@i++) {
+		if (!unitexists(@marked[.@i]))
+			continue;
+		getunitdata @marked[.@i], .@foe;
+		if (.@foe[UMOB_HP] > 0 && distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]) <= 9)
+			.@gid[getarraysize(.@gid)] = @marked[.@i];
+	}
+	if (!getarraysize(.@gid))
+		end;
+	.@next = .@gid[rand(getarraysize(.@gid))];
+	uniquecast "TR_METALIC_FURY", 5, .@next;
+	if (--@rumors > 0)
+		addtimer 300, "Uniques::OnRumor";
+	end;''', look=2555),
+    Unique(61781, 'Pressed Flower', 2220, 235, ['CD_DIVINUS_FLOS', 'CD_PNEUMATICUS_PROCELLA'],
+           'It was a whole garden before somebody shut the book.', unmade('head', 'INT', 'DEX', 'SPL') + [
+        ('Divinus Flos and Pneumaticus Procella damage +60%',
+         stronger(60, 'CD_DIVINUS_FLOS', 'CD_PNEUMATICUS_PROCELLA')),
+        ('Pneumaticus Procella keeps every Divinus Flos you cast into it, up to 5. When the storm blows itself out, or '
+         'you cast a new one, they all come down again, one after the other, each on a monster in it',
+         on_skills(['CD_PNEUMATICUS_PROCELLA'], 1) + '\n' + on_skills(['CD_DIVINUS_FLOS'], 2)),
+    ], step='up to 7', event='''getmapxy(.@map$, .@x, .@y);
+if (getarg(1) == 1) {
+	@pressmap$ = .@map$;
+	@pressx = @skillx;
+	@pressy = @skilly;
+	@pressend = gettimetick(0) + 12000;
+	deltimer "Uniques::OnPressed";
+	addtimer 1, "Uniques::OnPressed";	// what the last storm still holds
+	addtimer 12000, "Uniques::OnPressed";
+	break;
+}
+if (gettimetick(0) >= @pressend || .@map$ != @pressmap$ || distance(@pressx, @pressy, @skillx, @skilly) > 5)
+	break;
+if (@pressed < 5 + 2 * callfunc("F_UniqueStep", 61781)) {
+	@pressed++;
+	showscript "Pressed " + @pressed, getcharid(3), SELF;
+}''', labels='''// Pressed Flower: what the storm held comes down, one by one.
+OnPressed:
+	@petals += @pressed;
+	@pressed = 0;
+	deltimer "Uniques::OnPetal";
+OnPetal:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61781) || .@map$ != @pressmap$)
+		@petals = 0;
+	if (@petals <= 0)
+		end;
+	@petals--;
+	.@n = callfunc("F_UniqueFoes", @pressx, @pressy, 5, 20, 0, .@gid);
+	if (.@n) {
+		.@under = .@gid[rand(.@n)];
+		uniquecast "CD_DIVINUS_FLOS", %s, .@under;
+	}
+	addtimer 250, "Uniques::OnPetal";
+	end;''' % lv('CD_DIVINUS_FLOS'), look=5061),
+    Unique(61782, 'Filibuster', 2403, 235, ['IQ_BLAZING_FLAME_BLAST', 'IQ_MASSIVE_F_BLASTER'],
+           'Made for standing and talking.', unmade('shoes', 'STR', 'AGI', 'POW') + [
+        ('Blazing Flame Blast and Massive Flame Blaster damage +80%',
+         stronger(80, 'IQ_BLAZING_FLAME_BLAST', 'IQ_MASSIVE_F_BLASTER')),
+        ("When you've used 5 Blazing Flame Blasts, or stop for 3 seconds before that, Massive Flame Blaster goes off "
+         'around you once for each of them, for no AP', on_skills(['IQ_BLAZING_FLAME_BLAST'])),
+    ], step='and once more', event='''@speech++;
+showscript "Point " + @speech, getcharid(3), SELF;
+deltimer "Uniques::OnSpeech";
+addtimer @speech < 5 ? 3000 : 1, "Uniques::OnSpeech";''', labels='''// Filibuster: it has made its points.
+OnSpeech:
+	.@points = @speech + callfunc("F_UniqueStep", 61782);
+	@speech = 0;
+	if (isdead() || !isequipped(61782))
+		end;
+	for (.@i = 0; .@i < .@points; .@i++)
+		uniquecast "IQ_MASSIVE_F_BLASTER", %s, getcharid(3);
+	end;''' % lv('IQ_MASSIVE_F_BLASTER', 5), look=2425),
+    Unique(61783, "Grandfather's Pendulum", 1360, 235, ['MT_POWERFUL_SWING', 'MT_MIGHTY_SMASH'],
+           "It came off the clock in the hall. The clock hasn't noticed.", unmade('weapon', 'STR', 'AGI', 'POW') + [
+        ('Powerful Swing and Mighty Smash damage +50% and no after-cast delay',
+         stronger(50, 'MT_POWERFUL_SWING', 'MT_MIGHTY_SMASH')
+         + ' bonus2 bSkillDelay,"MT_POWERFUL_SWING",-1000; bonus2 bSkillDelay,"MT_MIGHTY_SMASH",-700;'),
+        ('Use the two by turns, and each of them strikes twice',
+         'autobonus3 "{}",1000,1,"MT_POWERFUL_SWING",EVENT:1;\nautobonus3 "{}",1000,1,"MT_MIGHTY_SMASH",EVENT:2;'),
+    ], step='Powerful Swing 3 times', event='''.@back = @swung + getarg(1) == 3;
+@swung = getarg(1);
+if (!.@back)
+	break;
+if (getarg(1) == 2) {
+	uniquecast "MT_MIGHTY_SMASH", %s, getcharid(3);
+	break;
+}
+for (.@i = callfunc("F_UniqueStep", 61783); .@i >= 0; .@i--)
+	uniquecast "MT_POWERFUL_SWING", %s, @skilltarget;''' % (lv('MT_MIGHTY_SMASH'), lv('MT_POWERFUL_SWING'))),
+    Unique(61784, 'Swept Under', 2405, 235, ['BO_EXPLOSIVE_POWDER'],
+           "It's still there. Everybody knows it's still there.", unmade('shoes', 'STR', 'DEX', 'POW') + [
+        ('Explosive Powder damage +60%', stronger(60, 'BO_EXPLOSIVE_POWDER')),
+        ('Each Explosive Powder adds to a pile where you used the first one, up to 3. Use it 3 to 14 cells from the '
+         'pile, and the pile goes off too, once for each, around the nearest monster within 3 cells of it',
+         on_skills(['BO_EXPLOSIVE_POWDER'])),
+    ], step='up to 4', event='''getmapxy(.@map$, .@x, .@y);
+.@away = distance(@dustx, @dusty, .@x, .@y);
+if (.@map$ != @dustmap$ || .@away > 14)
+	@dust = 0;	// too far to count
+else if (.@away >= 3) {
+	for (; @dust > 0; @dust--) {
+		.@gid = callfunc("F_UniqueNearest", @dustx, @dusty, 3, 0, 0);
+		if (!.@gid)
+			break;
+		uniquecast "BO_EXPLOSIVE_POWDER", %s, .@gid;
+	}
+	@dust = 0;
+}
+if (!@dust) {
+	@dustmap$ = .@map$;
+	@dustx = .@x;
+	@dusty = .@y;
+}
+if (@dust < 3 + callfunc("F_UniqueStep", 61784))
+	@dust++;''' % lv('BO_EXPLOSIVE_POWDER'), look=2414),
+    Unique(61785, 'Order of Business', 2220, 235, ['SHC_CROSS_SLASH', 'SHC_IMPACT_CRATER', 'SHC_ETERNAL_SLASH'],
+           'Item one, item two, any objections.', unmade('head', 'STR', 'AGI', 'POW') + [
+        ('Cross Slash, Impact Crater and Eternal Slash damage +80%',
+         stronger(80, 'SHC_CROSS_SLASH', 'SHC_IMPACT_CRATER', 'SHC_ETERNAL_SLASH')),
+        ('Use Cross Slash, then Impact Crater, then Eternal Slash, each within 5 seconds of the one '
+         'before, and the Eternal Slash strikes 4 times',
+         '\n'.join(on_skills([skill], n)
+                   for n, skill in enumerate(['SHC_CROSS_SLASH', 'SHC_IMPACT_CRATER', 'SHC_ETERNAL_SLASH'], 1))),
+    ], step='5 times', event='''.@item = getarg(1);
+.@inorder = .@item == 1 || (.@item == @agenda + 1 && gettimetick(0) < @agendaend);
+@agenda = .@inorder ? .@item : 0;
+@agendaend = gettimetick(0) + 5000;
+if (@agenda == 3) {
+	for (.@i = 3 + callfunc("F_UniqueStep", 61785); .@i > 0; .@i--)
+		uniquecast "SHC_ETERNAL_SLASH", %s, @skilltarget;
+}''' % lv('SHC_ETERNAL_SLASH'), look=18572),
+    Unique(61786, "Prodigal's Cuff", 2611, 235, ['ABC_CHASING_BREAK', 'ABC_CHASING_SHOT', 'ABC_HIT_AND_SLIDING'],
+           'They always come back. Usually for money.', unmade('accessory', 'STR', 'AGI', 'POW') + [
+        ('Chasing Break, Chasing Shot and Hit and Sliding damage +60%',
+         stronger(60, 'ABC_CHASING_BREAK', 'ABC_CHASING_SHOT', 'ABC_HIT_AND_SLIDING')),
+        ("After a Chasing Break or Chasing Shot you can't stay: Hit and Sliding at your level (at least Lv 3) takes "
+         'you out, and the same Chasing Break or Chasing Shot brings you back in',
+         on_skills(['ABC_CHASING_BREAK', 'ABC_CHASING_SHOT'])),
+    ], step='and it strikes twice', event='''@prodigal = @skilltarget;
+@prodigalskill = @skillused;
+@prodigallv = @skilllevel;
+@prodigalout = 0;
+deltimer "Uniques::OnProdigal";
+addtimer 150, "Uniques::OnProdigal";''', labels='''// Prodigal's Cuff: out, and in again.
+OnProdigal:
+	if (isdead() || !isequipped(61786))
+		end;
+	.@from = @prodigal;
+	if (!@prodigalout) {
+		@prodigalout = 1;
+		uniquecast "ABC_HIT_AND_SLIDING", %s, .@from;
+		addtimer 150, "Uniques::OnProdigal";
+		end;
+	}
+	for (.@i = callfunc("F_UniqueStep", 61786); .@i >= 0; .@i--)
+		uniquecast @prodigalskill, @prodigallv, .@from;
+	end;''' % lv('ABC_HIT_AND_SLIDING', 3), look=2913),
+    Unique(61787, 'Letter Opener', 1208, 235, ['SS_KUNAIWAIKYOKU', 'SS_KUNAIKAITEN', 'SS_KUNAIKUSSETSU'],
+           'Return to sender.', unmade('weapon', 'STR', 'DEX', 'POW') + [
+        ('Kunai - Distortion, Kunai - Rotation and Kunai - Refraction damage +40%',
+         stronger(40, 'SS_KUNAIWAIKYOKU', 'SS_KUNAIKAITEN', 'SS_KUNAIKUSSETSU')),
+        ('After each Kunai - Refraction, your last 2 Kunai - Distortions are thrown again, to where you threw them, if '
+         "that's within 9 cells of you",
+         'autobonus3 "{}",1000,1,"SS_KUNAIWAIKYOKU",EVENT:1;\nautobonus3 "{}",1000,1,"SS_KUNAIKUSSETSU",EVENT:2;'),
+    ], step='your last 3', event='''getmapxy(.@map$, .@x, .@y);
+if (@lettermap$ != .@map$) {
+	deletearray @letterx;
+	@lettermap$ = .@map$;
+}
+if (getarg(1) == 1) {
+	for (.@i = 2; .@i > 0; .@i--) {
+		@letterx[.@i] = @letterx[.@i - 1];
+		@lettery[.@i] = @lettery[.@i - 1];
+	}
+	@letterx[0] = @skillx;
+	@lettery[0] = @skilly;
+	break;
+}
+for (.@i = 1 + callfunc("F_UniqueStep", 61787); .@i >= 0; .@i--) {
+	if (@letterx[.@i] && distance(@letterx[.@i], @lettery[.@i], .@x, .@y) <= 9)
+		uniquecastpos "SS_KUNAIWAIKYOKU", %s, @letterx[.@i], @lettery[.@i];
+}''' % lv('SS_KUNAIWAIKYOKU', 5)),
+    Unique(61788, 'Dance Card', 2611, 235, ['SS_KAGENOMAI'], 'Every line of it is taken.',
+           unmade('accessory', 'STR', 'AGI', 'POW') + [
+        ('Shadow Dance damage +50%', stronger(50, 'SS_KAGENOMAI')),
+        ("You don't dance alone: each Shadow Dance is also danced around up to 3 party members within 7 cells of you, "
+         "or, if there's nobody, around the nearest monster", on_skills(['SS_KAGENOMAI'])),
+    ], step='twice', event='''.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+for (.@i = 0; .@i < .@n && getarraysize(.@partner) < 3; .@i++) {
+	if (.@gid[.@i] != getcharid(3))
+		.@partner[getarraysize(.@partner)] = .@gid[.@i];
+}
+if (!getarraysize(.@partner)) {
+	getmapxy(.@map$, .@x, .@y);
+	.@partner[0] = callfunc("F_UniqueNearest", .@x, .@y, 7, 0, 0);
+	if (!.@partner[0])
+		break;
+}
+for (.@turn = callfunc("F_UniqueStep", 61788); .@turn >= 0; .@turn--) {
+	for (.@i = 0; .@i < getarraysize(.@partner); .@i++)
+		uniquecast "SS_KAGENOMAI", %s, .@partner[.@i];
+}''' % lv('SS_KAGENOMAI'), look=2882),
+    Unique(61789, 'Quiet Zone', 2503, 235, ['NW_MAGAZINE_FOR_ONE', 'NW_THE_VIGILANTE_AT_NIGHT', 'NW_WILD_FIRE'],
+           'Strictly enforced.', unmade('garment', 'DEX', 'AGI', 'CON') + [
+        ('Magazine for One, The Vigilante at Night and Wild Fire damage +80%',
+         stronger(80, 'NW_MAGAZINE_FOR_ONE', 'NW_THE_VIGILANTE_AT_NIGHT', 'NW_WILD_FIRE')),
+        ('With a gatling gun or a shotgun, while a monster is within 3 cells of you, they fire twice and knock the '
+         'monsters in that range back 3 cells, up to 12 of them. Bosses hold their ground',
+         '\n'.join(on_skills([skill], n) for n, skill in enumerate(
+             ['NW_MAGAZINE_FOR_ONE', 'NW_THE_VIGILANTE_AT_NIGHT', 'NW_WILD_FIRE'], 1))),
+    ], step='within 5 cells', event='''.@gun = getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_SUBTYPE);
+if (.@gun != W_GATLING && .@gun != W_SHOTGUN)
+	break;
+getmapxy(.@map$, .@x, .@y);
+.@near = 3 + 2 * callfunc("F_UniqueStep", 61789);
+if (!callfunc("F_UniqueNearest", .@x, .@y, .@near, 0, 0))
+	break;
+if (getarg(1) == 1)
+	uniquecast "NW_MAGAZINE_FOR_ONE", @skilllevel, @skilltarget;
+else if (getarg(1) == 2)
+	uniquecast "NW_THE_VIGILANTE_AT_NIGHT", @skilllevel, getcharid(3);
+else
+	uniquecastpos "NW_WILD_FIRE", @skilllevel, @skillx, @skilly;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, .@near, 12, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@foe;
+	.@dx = (.@foe[UMOB_X] > .@x) - (.@foe[UMOB_X] < .@x);
+	.@dy = (.@foe[UMOB_Y] > .@y) - (.@foe[UMOB_Y] < .@y);
+	if (!.@dx && !.@dy)
+		.@dx = 1;
+	// As far as nothing is in the way.
+	for (.@d = 1; .@d <= 3; .@d++) {
+		if (!checkcell(.@map$, .@foe[UMOB_X] + .@d * .@dx, .@foe[UMOB_Y] + .@d * .@dy, cell_chkpass))
+			break;
+	}
+	if (--.@d)
+		unitwarp .@gid[.@i], "this", .@foe[UMOB_X] + .@d * .@dx, .@foe[UMOB_Y] + .@d * .@dy;
+}''', look=2548),
+    Unique(61790, 'Time Sheet', 2505, 235, ['SKE_RISING_SUN', 'SKE_RISING_MOON'],
+           'The sun signs out. The moon signs in. Nobody gets a break.', unmade('garment', 'STR', 'AGI', 'POW') + [
+        ('Rising Sun and Rising Moon damage +40%', stronger(40, 'SKE_RISING_SUN', 'SKE_RISING_MOON')),
+        ('They work whole shifts: a Rising Sun that brings the Sunrise strikes 3 times and takes you straight to '
+         'Sunset, and a Rising Moon that brings the Moonrise strikes 3 times and takes you straight to Moonset',
+         'autobonus3 "{}",1000,1,"SKE_RISING_SUN",EVENT:1;\nautobonus3 "{}",1000,1,"SKE_RISING_MOON",EVENT:2;'),
+    ], step='4 times', event='''// Rising Sun strikes before it moves the sky on, and Rising Moon after.
+if (getarg(1) == 1)
+	.@first = !getstatus(SC_RISING_SUN) && !getstatus(SC_NOON_SUN) && !getstatus(SC_SUNSET_SUN)
+		&& !getstatus(SC_RISING_MOON) && !getstatus(SC_MIDNIGHT_MOON) && !getstatus(SC_SKY_ENCHANT);
+else
+	.@first = getstatus(SC_RISING_MOON);
+if (!.@first)
+	break;
+for (.@i = 2 + callfunc("F_UniqueStep", 61790); .@i > 0; .@i--) {
+	if (getarg(1) == 1)
+		uniquecast "SKE_RISING_SUN", %s, @skilltarget;
+	else
+		uniquecast "SKE_RISING_MOON", %s, getcharid(3);
+}''' % (lv('SKE_RISING_SUN'), lv('SKE_RISING_MOON')), look=2590),
+    Unique(61791, 'Sole Beneficiary', 2220, 235,
+           ['SOA_TALISMAN_OF_RED_PHOENIX', 'SOA_TALISMAN_OF_BLACK_TORTOISE', 'SOA_EXORCISM_OF_MALICIOUS_SOUL'],
+           'They all have to go to somebody.', unmade('head', 'INT', 'DEX', 'SPL') + [
+        ('Talisman of Red Phoenix, Talisman of Black Tortoise and Exorcism of Malicious Soul damage +80%',
+         stronger(80, 'SOA_TALISMAN_OF_RED_PHOENIX', 'SOA_TALISMAN_OF_BLACK_TORTOISE',
+                  'SOA_EXORCISM_OF_MALICIOUS_SOUL')),
+        ('When you use both talismans, in either order, all of your souls come back to you for the next Exorcism of '
+         'Malicious Soul',
+         on_skills(['SOA_TALISMAN_OF_RED_PHOENIX'], 1) + '\n' + on_skills(['SOA_TALISMAN_OF_BLACK_TORTOISE'], 2)),
+    ], step='when you use either talisman', event='''.@both = @kin + getarg(1) == 3 || callfunc("F_UniqueStep", 61791);
+@kin = .@both ? 0 : getarg(1);
+if (.@both)
+	uniquecast "SOA_SOUL_GATHERING", 5, getcharid(3);''', look=5502),
+    Unique(61792, 'Casting Vote', 2401, 235, ['HN_MEGA_SONIC_BLOW', *PAGES, *FORECAST], 'They vote with their feet.',
+           unmade('shoes', 'STR', 'INT', 'POW') + [
+        ("Mega Sonic Blow, Double Bowling Bash, Spiral Pierce Max, Shield Chain Rush, Meteor Storm Buster, Jupitel "
+         "Thunderstorm, Jack Frost Nova, Hell's Drive, Ground Gravitation and Napalm Vulcan Strike damage +40%",
+         stronger(40, 'HN_MEGA_SONIC_BLOW', *PAGES, *FORECAST)),
+        ('For 5 seconds after one of the four weapon skills, your next spell from the other six has no cast time',
+         'if (@ballot) { %s }\n' % at_once(*FORECAST)
+         + on_skills(['HN_MEGA_SONIC_BLOW', *PAGES], 1)),
+        ('After one of the six spells, your next 3 weapon skills strike twice', on_skills(FORECAST, 2)),
+    ], step='your next 4', event='''if (getarg(1) == 2) {
+	@votesleft = 3 + callfunc("F_UniqueStep", 61792);
+	deltimer "Uniques::OnBallot";
+	.@ballot = 0;
+} else {
+	if (@votesleft > 0) {
+		@votesleft--;
+		uniquecast @skillused, @skilllevel, @skilltarget;
+	}
+	deltimer "Uniques::OnBallot";
+	addtimer 5000, "Uniques::OnBallot";
+	.@ballot = 1;
+}
+if (.@ballot != @ballot) {
+	@ballot = .@ballot;
+	recalculatestat;
+}''', labels='''// Casting Vote: the spells take their time again.
+OnBallot:
+	@ballot = 0;
+	recalculatestat;
+	end;''', look=2423),
+    Unique(61793, 'Bottomless Cup', 2611, 235, ['SH_KI_SUL_WATER_SPRAYING', 'SH_HOWLING_OF_CHUL_HO'],
+           'Nobody has seen the bottom. Several have looked.', unmade('accessory', 'STR', 'INT', 'POW') + [
+        ('Kisul Water Spraying has no cast time and 0.5 seconds less after-cast delay',
+         at_once('SH_KI_SUL_WATER_SPRAYING') + ' bonus2 bSkillDelay,"SH_KI_SUL_WATER_SPRAYING",-500;'),
+        ('Howling of Chulho damage +100%', stronger(100, 'SH_HOWLING_OF_CHUL_HO')),
+        ('Whoever Kisul Water Spraying leaves at full HP spills over, you or a party member within 8 cells: Howling of '
+         'Chulho at your level (at least Lv 3) goes off around them',
+         on_skills(['SH_KI_SUL_WATER_SPRAYING'])),
+    ], step='at 80% of their HP or more', event='''.@full = 100 - 20 * callfunc("F_UniqueStep", 61793);
+.@n = callfunc("F_UniqueAllies", 8, .@ally, .@gid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	if (readparam(Hp, .@ally[.@i]) * 100 >= readparam(MaxHp, .@ally[.@i]) * .@full)
+		uniquecast "SH_HOWLING_OF_CHUL_HO", %s, .@gid[.@i];
+}''' % lv('SH_HOWLING_OF_CHUL_HO', 3), look=28355),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -7084,28 +7578,38 @@ TARGETS = {
     'Soul_Reaper': ['SP_SPA', 'SL_SMA', 'SP_CURSEEXPLOSION', 'SP_SWHOO', 'SP_SHA'],
     'Super_Novice': ['RG_BACKSTAP', 'MC_MAMMONITE', 'CR_HOLYCROSS', 'HW_MAGICCRASHER'],
     'Summoner': ['SU_PICKYPECK', 'SU_LUNATICCARROTBEAT', 'SU_SCRATCH', 'SU_CN_METEOR', 'SU_SV_STEMSPEAR'],
-    'Dragon_Knight': ['DK_STORMSLASH', 'DK_MADNESS_CRUSHER', 'DK_DRAGONIC_BREATH'],
-    'Imperial_Guard': ['IG_IMPERIAL_CROSS', 'IG_GRAND_JUDGEMENT', 'IG_CROSS_RAIN'],
-    'Arch_Mage': [*QUILL, 'AG_CRYSTAL_IMPACT', 'AG_DESTRUCTIVE_HURRICANE'],
-    'Elemental_Master': [*WET_INK, 'EM_ELEMENTAL_BUSTER'],
-    'Windhawk': ['WH_HAWKRUSH', 'WH_CRESCIVE_BOLT', 'WH_GALESTORM'],
+    'Dragon_Knight': ['DK_STORMSLASH', 'DK_MADNESS_CRUSHER', 'DK_DRAGONIC_BREATH', 'DK_HACKANDSLASHER'],
+    'Imperial_Guard': ['IG_IMPERIAL_CROSS', 'IG_GRAND_JUDGEMENT', 'IG_CROSS_RAIN', 'IG_OVERSLASH',
+                       'IG_SHIELD_SHOOTING'],
+    'Arch_Mage': [*QUILL, 'AG_CRYSTAL_IMPACT', 'AG_DESTRUCTIVE_HURRICANE', *SPILLS],
+    'Elemental_Master': [*WET_INK, 'EM_ELEMENTAL_BUSTER', 'EM_PSYCHIC_STREAM'],
+    'Windhawk': ['WH_HAWKRUSH', 'WH_CRESCIVE_BOLT', 'WH_GALESTORM', *PINS],
     'Troubadour_and_Trouvere': ['TR_RHYTHMSHOOTING', 'TR_SOUNDBLEND', 'TR_ROSEBLOSSOM', 'TR_RHYTHMICAL_WAVE',
-                                'TR_METALIC_FURY'],
-    'Cardinal': ['CD_ARBITRIUM', 'CD_FRAMEN', 'CD_DILECTIO_HEAL', 'CD_PETITIO', 'CD_EFFLIGO'],
-    'Inquisitor': [*BRANDED, 'IQ_EXPOSION_BLASTER', 'IQ_OLEUM_SANCTUM'],
-    'Meister': ['MT_RUSH_STRIKE', 'MT_AXE_STOMP', 'MT_SPARK_BLASTER', 'MT_TRIPLE_LASER', 'MT_ENERGY_CANNONADE'],
-    'Biolo': ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER', 'BO_MAYHEMIC_THORNS', *ACID_ZONES],
-    'Shadow_Cross': ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED', 'SHC_SAVAGE_IMPACT'],
+                                'TR_METALIC_FURY', *MOTIONS],
+    'Cardinal': ['CD_ARBITRIUM', 'CD_FRAMEN', 'CD_DILECTIO_HEAL', 'CD_PETITIO', 'CD_EFFLIGO', 'CD_DIVINUS_FLOS',
+                 'CD_PNEUMATICUS_PROCELLA'],
+    'Inquisitor': [*BRANDED, 'IQ_EXPOSION_BLASTER', 'IQ_OLEUM_SANCTUM', 'IQ_BLAZING_FLAME_BLAST',
+                   'IQ_MASSIVE_F_BLASTER'],
+    'Meister': ['MT_RUSH_STRIKE', 'MT_AXE_STOMP', 'MT_SPARK_BLASTER', 'MT_TRIPLE_LASER', 'MT_ENERGY_CANNONADE',
+                'MT_POWERFUL_SWING', 'MT_MIGHTY_SMASH'],
+    'Biolo': ['BO_DUST_EXPLOSION', 'BO_MYSTERY_POWDER', 'BO_MAYHEMIC_THORNS', *ACID_ZONES, 'BO_EXPLOSIVE_POWDER'],
+    'Shadow_Cross': ['SHC_SHADOW_STAB', 'SHC_SHADOW_EXCEED', 'SHC_SAVAGE_IMPACT', 'SHC_CROSS_SLASH',
+                     'SHC_IMPACT_CRATER', 'SHC_ETERNAL_SLASH'],
     'Abyss_Chaser': ['ABC_DEFT_STAB', 'ABC_FRENZY_SHOT', 'ABC_CHAIN_REACTION_SHOT', 'ABC_ABYSS_SQUARE',
-                     'ABC_ABYSS_FLAME'],
+                     'ABC_ABYSS_FLAME', 'ABC_CHASING_BREAK', 'ABC_CHASING_SHOT', 'ABC_HIT_AND_SLIDING'],
     'Shinkiro_and_Shiranui': ['SS_KAGEGISSEN', 'SS_KAGEGARI', *CANNONS, 'SS_ANKOKURYUUAKUMU', 'SS_FUUMAKOUCHIKU',
-                              'SS_FUUMASHOUAKU', 'SS_ANTENPOU'],
-    'Night_Watch': ['NW_ONLY_ONE_BULLET', 'NW_BASIC_GRENADE'],
-    'Sky_Emperor': [*SKY, 'SKE_TWINKLING_GALAXY', 'SKE_STAR_CANNON', 'SKE_STAR_LIGHT_KICK', 'SKE_SKY_SUN', 'SKE_SKY_MOON'],
+                              'SS_FUUMASHOUAKU', 'SS_ANTENPOU', 'SS_KUNAIWAIKYOKU', 'SS_KUNAIKAITEN',
+                              'SS_KUNAIKUSSETSU', 'SS_KAGENOMAI'],
+    'Night_Watch': ['NW_ONLY_ONE_BULLET', 'NW_BASIC_GRENADE', 'NW_MAGAZINE_FOR_ONE', 'NW_THE_VIGILANTE_AT_NIGHT',
+                    'NW_WILD_FIRE'],
+    'Sky_Emperor': [*SKY, 'SKE_TWINKLING_GALAXY', 'SKE_STAR_CANNON', 'SKE_STAR_LIGHT_KICK', 'SKE_SKY_SUN',
+                    'SKE_SKY_MOON', 'SKE_RISING_SUN', 'SKE_RISING_MOON'],
     'Soul_Ascetic': ['SOA_TALISMAN_OF_BLUE_DRAGON', 'SOA_TALISMAN_OF_WHITE_TIGER', 'SOA_TALISMAN_OF_FOUR_BEARING_GOD',
-                     'SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS'],
+                     'SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS', 'SOA_TALISMAN_OF_RED_PHOENIX',
+                     'SOA_TALISMAN_OF_BLACK_TORTOISE', 'SOA_EXORCISM_OF_MALICIOUS_SOUL'],
     'Hyper_Novice': ['HN_MEGA_SONIC_BLOW', *PAGES, *FORECAST],
-    'Spirit_Handler': ['SH_CHUL_HO_SONIC_CLAW', 'SH_HOWLING_OF_CHUL_HO', 'SH_HYUN_ROK_CANNON'],
+    'Spirit_Handler': ['SH_CHUL_HO_SONIC_CLAW', 'SH_HOWLING_OF_CHUL_HO', 'SH_HYUN_ROK_CANNON',
+                       'SH_KI_SUL_WATER_SPRAYING'],
 }
 
 

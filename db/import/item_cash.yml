@@ -320,6 +320,10 @@ Body:
         Price: 675
       - Item: Four_Cornered_Brush
         Price: 675
+      - Item: Grandfathers_Pendulum
+        Price: 675
+      - Item: Letter_Opener
+        Price: 675
   # Armor (uniques)
   - Tab: Hot
     Items:
@@ -559,6 +563,30 @@ Body:
         Price: 675
       - Item: Third_Antler
         Price: 675
+      - Item: Rug_Pull
+        Price: 675
+      - Item: Blotting_Paper
+        Price: 675
+      - Item: Dropped_Stitch
+        Price: 675
+      - Item: Whispering_Campaign
+        Price: 675
+      - Item: Pressed_Flower
+        Price: 675
+      - Item: Filibuster
+        Price: 675
+      - Item: Swept_Under
+        Price: 675
+      - Item: Order_of_Business
+        Price: 675
+      - Item: Quiet_Zone
+        Price: 675
+      - Item: Time_Sheet
+        Price: 675
+      - Item: Sole_Beneficiary
+        Price: 675
+      - Item: Casting_Vote
+        Price: 675
   # Accessories (uniques)
   - Tab: Limited
     Items:
@@ -705,6 +733,18 @@ Body:
       - Item: Eclipse_Fan
         Price: 675
       - Item: Bandolier_of_Duds
+        Price: 675
+      - Item: Blood_Relation
+        Price: 675
+      - Item: Thumbtacks
+        Price: 675
+      - Item: Show_of_Hands
+        Price: 675
+      - Item: Prodigals_Cuff
+        Price: 675
+      - Item: Dance_Card
+        Price: 675
+      - Item: Bottomless_Cup
         Price: 675
   # Set items
   - Tab: Rental

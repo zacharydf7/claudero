@@ -425,8 +425,10 @@ S_Roll:
 			#ChasePity[.@t]++;
 			.@pity = #ChasePity[.@t];
 			.@expected = 1000000 / .ChaseChance[.@t];
-			// The tier's second wave doubles how many share it, so it rolls twice as often: each still drops as often.
-			.@roll = .@chance * (.ChaseSecond[.@t] && .@level >= .ChaseSecond[.@t] ? 2 : 1);
+			// Each further wave adds about as many uniques to the tier as its first, so it adds as many rolls: each
+			// unique still drops as often.
+			.@roll = .@chance * (1 + (.ChaseSecond[.@t] && .@level >= .ChaseSecond[.@t])
+				+ (.ChaseThird[.@t] && .@level >= .ChaseThird[.@t]));
 			if (rand(1000000) < .@roll * (.@pity >= 2 * .@expected ? 2 : 1) || .@pity >= 3 * .@expected) {
 				.@unique = callfunc("F_ChaseItem", .@t, .@level, false);
 				// Its rolled bonuses (uniques.txt)
@@ -649,9 +651,10 @@ OnInit:
 	setarray .ChaseMax, 0, 40, 60, 80, 999, 999, 999, 999;	// the highest monster level that rolls each tier
 	// Chances out of 1000000 per kill: about one Tier 1 unique in 10000 kills of the monsters that roll it, one Tier 2
 	// in 12500, one Tier 3 in 20000, one Tier 4 in 100000, and one each of Tiers 5, 6 and 7 in 50000. From
-	// .ChaseSecond up, a tier rolls its uniques at twice the chance.
+	// .ChaseSecond up, a tier rolls its uniques at twice the chance, and from .ChaseThird up at three times.
 	setarray .ChaseChance, 0, 100, 80, 50, 10, 20, 20, 20;
 	setarray .ChaseSecond, 0, 0, 0, 0, 0, 0, 185, 215;	// the level its second wave starts from, if any
+	setarray .ChaseThird, 0, 0, 0, 0, 0, 0, 0, 235;	// and its third
 	setarray .EliteChase, 0, 5000, 5000, 5000, 1000, 2000, 2000, 2000;
 	setarray .BossChase, 0, 0, 15000, 10000, 2500, 5000, 5000, 5000;	// mini-bosses: immune to status, not MVPs or crowds
 	setarray .MvpChase, 0, 0, 0, 40000, 15000, 20000, 20000, 20000;
@@ -709,9 +712,10 @@ OnInit:
 		61706, 61707, 61708, 61709, 61765, 61710, 61711, 61712, 61713, 61714, 61715, 61716, 61717, 61718, 61719,
 		61720, 61721, 61722, 61723, 61724, 61737, 61738, 61764, 61766, 61767, 61768, 61739, 61740, 61741, 61742,
 		61743, 61744, 61745, 61746, 61747, 61748, 61749, 61750, 61751, 61752, 61753, 61754, 61755, 61756, 61757,
-		61758, 61759, 61760, 61761, 61762, 61763, 61769, 61770, 61771, 61772, 61773, 61192, 61193, 61194, 61195,
-		61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205, 61206, 61207, 61208, 61725, 61726,
-		61727, 61728, 61729, 61730, 61731, 61732, 61733, 61734, 61735, 61736;
+		61758, 61759, 61760, 61761, 61762, 61763, 61769, 61770, 61771, 61772, 61773, 61774, 61775, 61776, 61777,
+		61778, 61779, 61780, 61781, 61782, 61783, 61784, 61785, 61786, 61787, 61788, 61789, 61790, 61791, 61792,
+		61793, 61192, 61193, 61194, 61195, 61196, 61197, 61198, 61199, 61200, 61201, 61202, 61203, 61204, 61205,
+		61206, 61207, 61208, 61725, 61726, 61727, 61728, 61729, 61730, 61731, 61732, 61733, 61734, 61735, 61736;
 	setarray .UniqueMinLevel,     1,     1,     1,     1,     1,     1,     1,    60,     1,     1,     1,     1,     1,
 		    1,     1,     1,     1,    45,     1,     1,     1,    20,     1,    20,    50,    30,     1,     1,
 		   20,     1,     1,    20,    50,    30,    40,    50,    30,    45,    30,    20,    40,    20,     1,
@@ -761,9 +765,10 @@ OnInit:
 		  200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,   200,
 		  200,   200,   200,   200,   200,   200,   200,   215,   215,   215,   215,   215,   215,   215,   215,
 		  215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,   215,
-		  215,   215,   215,   215,   215,   215,   235,   235,   235,   235,   235,     8,    12,    22,    28,
-		   35,    42,    48,    55,    60,    65,    68,    72,    76,    80,    85,    90,    95,    24,    17,
-		   23,    27,    23,    29,    11,    14,    40,    44,    46,    43;
+		  215,   215,   215,   215,   215,   215,   235,   235,   235,   235,   235,   235,   235,   235,   235,
+		  235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,   235,
+		  235,     8,    12,    22,    28,    35,    42,    48,    55,    60,    65,    68,    72,    76,    80,
+		   85,    90,    95,    24,    17,    23,    27,    23,    29,    11,    14,    40,    44,    46,    43;
 
 	// Uniques that drop only from their own monsters, never in the tier rolls, from the Gambler or as quest rewards.
 	// Exclusive uniques, written by deploy/uniques/build.py.

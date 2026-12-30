@@ -1406,3 +1406,10 @@ test("tierRoll_ShouldDouble_WhenMonsterReachesTheTiersSecondWave", () => {
   assert.equal(tierRoll(game, 6, 185), 2 * first);
   assert.equal(tierRoll(game, 5, 185), tierRoll(game, 5, 184));
 });
+
+test("tierRoll_ShouldTriple_WhenMonsterReachesTheTiersThirdWave", () => {
+  const first = tierRoll(game, 7, 214);
+
+  assert.equal(tierRoll(game, 7, 234), 2 * first);
+  assert.equal(tierRoll(game, 7, 235), 3 * first);
+});

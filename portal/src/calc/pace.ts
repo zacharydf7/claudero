@@ -121,10 +121,13 @@ export function chaseTier(game: Game, minLevel: number): number {
   return tier;
 }
 
-/** The chance out of 1 that a monster of a level drops a tier's unique, which doubles where its second wave starts. */
+/**
+ * The chance out of 1 that a monster of a level drops a tier's unique, which doubles where its second wave starts and
+ * triples where its third does.
+ */
 export function tierRoll(game: Game, tier: number, level: number): number {
-  const second = setting(game, "ChaseSecond")[tier];
-  return setting(game, "ChaseChance")[tier] / 1e6 * (second && level >= second ? 2 : 1);
+  const waves = ["ChaseSecond", "ChaseThird"].map((wave) => setting(game, wave)[tier]);
+  return setting(game, "ChaseChance")[tier] / 1e6 * (1 + waves.filter((from) => from && level >= from).length);
 }
 
 type Unique = { id: number; minLevel: number; tier: number };

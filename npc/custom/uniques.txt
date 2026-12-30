@@ -1710,6 +1710,101 @@ OnShoe:
 		}
 	end;
 
+// Blotting Paper: what two spells have caught between them is drawn to the middle.
+OnBlot:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61776) || .@map$ != @spillmap$)
+		end;
+	callfunc "F_UniquePull", @blotx, @bloty, 6, 12, @blotx, @bloty;
+	if (--@blot > 0)
+		addtimer 1000, "Uniques::OnBlot";
+	end;
+
+// Dropped Stitch: on to the nearest monster it hasn't been through.
+OnLadder:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61777) || .@map$ != @stitchmap$)
+		end;
+	.@next = callfunc("F_UniqueNearest", .@x, .@y, 7, 0, 0, @stitched);
+	if (!.@next)
+		end;
+	@stitched[getarraysize(@stitched)] = .@next;
+	uniquecast "EM_PSYCHIC_STREAM", max(1, getskilllv("EM_PSYCHIC_STREAM")), .@next;
+	if (--@stitch > 0)
+		addtimer 400, "Uniques::OnLadder";
+	end;
+
+// Whispering Campaign: one of those it reached passes it on.
+OnRumor:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61780))
+		end;
+	for (.@i = 0; .@i < getarraysize(@marked); .@i++) {
+		if (!unitexists(@marked[.@i]))
+			continue;
+		getunitdata @marked[.@i], .@foe;
+		if (.@foe[UMOB_HP] > 0 && distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]) <= 9)
+			.@gid[getarraysize(.@gid)] = @marked[.@i];
+	}
+	if (!getarraysize(.@gid))
+		end;
+	.@next = .@gid[rand(getarraysize(.@gid))];
+	uniquecast "TR_METALIC_FURY", 5, .@next;
+	if (--@rumors > 0)
+		addtimer 300, "Uniques::OnRumor";
+	end;
+
+// Pressed Flower: what the storm held comes down, one by one.
+OnPressed:
+	@petals += @pressed;
+	@pressed = 0;
+	deltimer "Uniques::OnPetal";
+OnPetal:
+	getmapxy(.@map$, .@x, .@y);
+	if (isdead() || !isequipped(61781) || .@map$ != @pressmap$)
+		@petals = 0;
+	if (@petals <= 0)
+		end;
+	@petals--;
+	.@n = callfunc("F_UniqueFoes", @pressx, @pressy, 5, 20, 0, .@gid);
+	if (.@n) {
+		.@under = .@gid[rand(.@n)];
+		uniquecast "CD_DIVINUS_FLOS", max(1, getskilllv("CD_DIVINUS_FLOS")), .@under;
+	}
+	addtimer 250, "Uniques::OnPetal";
+	end;
+
+// Filibuster: it has made its points.
+OnSpeech:
+	.@points = @speech + callfunc("F_UniqueStep", 61782);
+	@speech = 0;
+	if (isdead() || !isequipped(61782))
+		end;
+	for (.@i = 0; .@i < .@points; .@i++)
+		uniquecast "IQ_MASSIVE_F_BLASTER", max(5, getskilllv("IQ_MASSIVE_F_BLASTER")), getcharid(3);
+	end;
+
+// Prodigal's Cuff: out, and in again.
+OnProdigal:
+	if (isdead() || !isequipped(61786))
+		end;
+	.@from = @prodigal;
+	if (!@prodigalout) {
+		@prodigalout = 1;
+		uniquecast "ABC_HIT_AND_SLIDING", max(3, getskilllv("ABC_HIT_AND_SLIDING")), .@from;
+		addtimer 150, "Uniques::OnProdigal";
+		end;
+	}
+	for (.@i = callfunc("F_UniqueStep", 61786); .@i >= 0; .@i--)
+		uniquecast @prodigalskill, @prodigallv, .@from;
+	end;
+
+// Casting Vote: the spells take their time again.
+OnBallot:
+	@ballot = 0;
+	recalculatestat;
+	end;
+
 // Apothecary's Bandolier: drinks the biggest healing potion in the bag.
 OnQuaff:
 	if (isdead() || !isequipped(61200))
@@ -2488,6 +2583,26 @@ OnInit:
 	.Marks[61756] = 675;	// Four-Cornered Brush
 	.Marks[61757] = 675;	// Borrowed Weather
 	.Marks[61758] = 675;	// Third Antler
+	.Marks[61774] = 675;	// Blood Relation
+	.Marks[61775] = 675;	// Rug Pull
+	.Marks[61776] = 675;	// Blotting Paper
+	.Marks[61777] = 675;	// Dropped Stitch
+	.Marks[61778] = 675;	// Thumbtacks
+	.Marks[61779] = 675;	// Show of Hands
+	.Marks[61780] = 675;	// Whispering Campaign
+	.Marks[61781] = 675;	// Pressed Flower
+	.Marks[61782] = 675;	// Filibuster
+	.Marks[61783] = 675;	// Grandfather's Pendulum
+	.Marks[61784] = 675;	// Swept Under
+	.Marks[61785] = 675;	// Order of Business
+	.Marks[61786] = 675;	// Prodigal's Cuff
+	.Marks[61787] = 675;	// Letter Opener
+	.Marks[61788] = 675;	// Dance Card
+	.Marks[61789] = 675;	// Quiet Zone
+	.Marks[61790] = 675;	// Time Sheet
+	.Marks[61791] = 675;	// Sole Beneficiary
+	.Marks[61792] = 675;	// Casting Vote
+	.Marks[61793] = 675;	// Bottomless Cup
 	.Marks[62047] = 200;	// Warcry Shadow Armor
 	.Marks[62048] = 200;	// Warcry Shadow Shoes
 	.Marks[62049] = 200;	// Warcry Shadow Earring
@@ -2666,11 +2781,16 @@ function	script	F_UniqueFoes	{
 	return .@count;
 }
 
-// F_UniqueNearest <x>, <y>, <range>, <movable>, <skip>: the one of F_UniqueFoes nearest to the cell, or 0.
+// F_UniqueNearest <x>, <y>, <range>, <movable>, <skip>{, <skips>}: the one of F_UniqueFoes nearest to the cell that
+// isn't in the array <skips>, or 0.
 function	script	F_UniqueNearest	{
 	.@n = callfunc("F_UniqueFoes", getarg(0), getarg(1), getarg(2), 50, getarg(3), .@gid, getarg(4));
 	.@best = 99;
 	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getargcount() > 5) {
+			if (inarray(getarg(5), .@gid[.@i]) >= 0)
+				continue;
+		}
 		getunitdata .@gid[.@i], .@foe;
 		.@d = distance(getarg(0), getarg(1), .@foe[UMOB_X], .@foe[UMOB_Y]);
 		if (.@d < .@best) {
@@ -4918,6 +5038,352 @@ function	script	F_UniqueEvent	{
 		if (.@now >= @grownext) {
 			@grownext = .@now + .@wait;
 			callfunc "F_UniqueCharge", 61762, 5, 5, "Growing";
+		}
+		break;
+	case 61774:	// Blood Relation
+		if (@uniquecast || !@skillcast)
+			break;
+		if (Hp * 2 <= MaxHp) {
+			percentheal 8 + 4 * callfunc("F_UniqueStep", 61774), 0;
+			break;
+		}
+		percentheal -4, 0;
+		uniquecast "DK_HACKANDSLASHER", max(1, getskilllv("DK_HACKANDSLASHER")), @skilltarget;
+		uniquecast "DK_HACKANDSLASHER", max(1, getskilllv("DK_HACKANDSLASHER")), @skilltarget;
+		break;
+	case 61775:	// Rug Pull
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 2) {
+			if (gettimetick(0) < @rug)
+				uniquecast "IG_OVERSLASH", max(1, getskilllv("IG_OVERSLASH")), @skilltarget;
+			break;
+		}
+		@rug = gettimetick(0) + 4000 + 1000 * callfunc("F_UniqueStep", 61775);
+		getmapxy(.@map$, .@x, .@y);
+		.@tox = .@x + (@skillx > .@x) - (@skillx < .@x);
+		.@toy = .@y + (@skilly > .@y) - (@skilly < .@y);
+		if (!checkcell(.@map$, .@tox, .@toy, cell_chkpass)) {
+			.@tox = .@x;
+			.@toy = .@y;
+		}
+		callfunc "F_UniquePull", @skillx, @skilly, 4, 12, .@tox, .@toy;
+		break;
+	case 61776:	// Blotting Paper
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(0);
+		getmapxy(.@map$, .@x, .@y);
+		.@meets = @spillmap$ == .@map$ && .@now < @spillend && @spill != @skillused
+			&& distance(@spillx, @spilly, @skillx, @skilly) <= 4;
+		if (.@meets) {
+			@blotx = (@spillx + @skillx) / 2;
+			@bloty = (@spilly + @skilly) / 2;
+			if (!checkcell(.@map$, @blotx, @bloty, cell_chkpass)) {
+				@blotx = @skillx;
+				@bloty = @skilly;
+			}
+			@blot = 4 + 2 * callfunc("F_UniqueStep", 61776);
+			deltimer "Uniques::OnBlot";
+			addtimer 500, "Uniques::OnBlot";
+		}
+		@spillmap$ = .@map$;
+		@spill = @skillused;
+		@spillend = .@now + 5000;
+		@spillx = @skillx;
+		@spilly = @skilly;
+		break;
+	case 61777:	// Dropped Stitch
+		if (@uniquecast || !@skillcast)
+			break;
+		deletearray @stitched;
+		@stitched[0] = @skilltarget;
+		@stitch = 2 + callfunc("F_UniqueStep", 61777);
+		getmapxy(@stitchmap$, .@x, .@y);
+		deltimer "Uniques::OnLadder";
+		addtimer 400, "Uniques::OnLadder";
+		break;
+	case 61778:	// Thumbtacks
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(0);
+		if (@pinmap$ != strcharinfo(3)) {
+			deletearray @pin;
+			@pinmap$ = strcharinfo(3);
+		}
+		@pin[getarg(1)] = .@now + 20000 + 10000 * callfunc("F_UniqueStep", 61778);
+		setarray .@trap$[1], "WH_DEEPBLINDTRAP", "WH_SOLIDTRAP", "WH_SWIFTTRAP", "WH_FLAMETRAP";
+		for (.@i = 1; .@i <= 4; .@i++) {
+			if (.@i != getarg(1) && @pin[.@i] > .@now)
+				uniquecastpos .@trap$[.@i], max(1, getskilllv(.@trap$[.@i])), @skillx, @skilly;
+		}
+		break;
+	case 61779:	// Show of Hands
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(2);
+		if (.@now >= @motionend) {
+			deletearray @votes;
+			@motionend = .@now + 40;
+		}
+		if (inarray(@votes, @skillused) >= 0)
+			break;
+		@votes[getarraysize(@votes)] = @skillused;
+		if (getarraysize(@votes) < 3) {
+			showscript getarraysize(@votes) + " in favor", getcharid(3), SELF;
+			break;
+		}
+		@motionend = 0;
+		showscript "Carried.", getcharid(3), AREA;
+		.@ap = 30 + 15 * callfunc("F_UniqueStep", 61779);
+		.@n = callfunc("F_UniqueAllies", 9, .@ally, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			specialeffect2 EF_BLESSING, AREA, rid2name(.@gid[.@i]);
+			healap .@ap, .@ally[.@i];
+			bonus_script "{ " + callfunc("F_Grows", 61779) + "bonus2 bAddClass,Class_All,15; bonus2 bMagicAddClass,Class_All,15; }", 30, 1|8|1024, 1, EFST_BLANK,
+				.@ally[.@i];
+		}
+		break;
+	case 61780:	// Whispering Campaign
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 2) {
+			if (@rumor && gettimetick(0) < @rumorend) {
+				@rumors = 3 + callfunc("F_UniqueStep", 61780);
+				deltimer "Uniques::OnRumor";
+				addtimer 300, "Uniques::OnRumor";
+			}
+			@rumor = 0;
+			break;
+		}
+		@rumor = 1;
+		// As long as the marks last, 10 to 20 seconds.
+		@rumorend = gettimetick(0) + 5000 * ((@skilllevel + 3) / 2);
+		deletearray @marked;
+		@marked[0] = @skilltarget;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 4, 3, 0, .@gid, @skilltarget);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			uniquecast "TR_SOUNDBLEND", @skilllevel, .@gid[.@i];
+			@marked[.@i + 1] = .@gid[.@i];
+		}
+		break;
+	case 61781:	// Pressed Flower
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (getarg(1) == 1) {
+			@pressmap$ = .@map$;
+			@pressx = @skillx;
+			@pressy = @skilly;
+			@pressend = gettimetick(0) + 12000;
+			deltimer "Uniques::OnPressed";
+			addtimer 1, "Uniques::OnPressed";	// what the last storm still holds
+			addtimer 12000, "Uniques::OnPressed";
+			break;
+		}
+		if (gettimetick(0) >= @pressend || .@map$ != @pressmap$ || distance(@pressx, @pressy, @skillx, @skilly) > 5)
+			break;
+		if (@pressed < 5 + 2 * callfunc("F_UniqueStep", 61781)) {
+			@pressed++;
+			showscript "Pressed " + @pressed, getcharid(3), SELF;
+		}
+		break;
+	case 61782:	// Filibuster
+		if (@uniquecast || !@skillcast)
+			break;
+		@speech++;
+		showscript "Point " + @speech, getcharid(3), SELF;
+		deltimer "Uniques::OnSpeech";
+		addtimer @speech < 5 ? 3000 : 1, "Uniques::OnSpeech";
+		break;
+	case 61783:	// Grandfather's Pendulum
+		if (@uniquecast || !@skillcast)
+			break;
+		.@back = @swung + getarg(1) == 3;
+		@swung = getarg(1);
+		if (!.@back)
+			break;
+		if (getarg(1) == 2) {
+			uniquecast "MT_MIGHTY_SMASH", max(1, getskilllv("MT_MIGHTY_SMASH")), getcharid(3);
+			break;
+		}
+		for (.@i = callfunc("F_UniqueStep", 61783); .@i >= 0; .@i--)
+			uniquecast "MT_POWERFUL_SWING", max(1, getskilllv("MT_POWERFUL_SWING")), @skilltarget;
+		break;
+	case 61784:	// Swept Under
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@away = distance(@dustx, @dusty, .@x, .@y);
+		if (.@map$ != @dustmap$ || .@away > 14)
+			@dust = 0;	// too far to count
+		else if (.@away >= 3) {
+			for (; @dust > 0; @dust--) {
+				.@gid = callfunc("F_UniqueNearest", @dustx, @dusty, 3, 0, 0);
+				if (!.@gid)
+					break;
+				uniquecast "BO_EXPLOSIVE_POWDER", max(1, getskilllv("BO_EXPLOSIVE_POWDER")), .@gid;
+			}
+			@dust = 0;
+		}
+		if (!@dust) {
+			@dustmap$ = .@map$;
+			@dustx = .@x;
+			@dusty = .@y;
+		}
+		if (@dust < 3 + callfunc("F_UniqueStep", 61784))
+			@dust++;
+		break;
+	case 61785:	// Order of Business
+		if (@uniquecast || !@skillcast)
+			break;
+		.@item = getarg(1);
+		.@inorder = .@item == 1 || (.@item == @agenda + 1 && gettimetick(0) < @agendaend);
+		@agenda = .@inorder ? .@item : 0;
+		@agendaend = gettimetick(0) + 5000;
+		if (@agenda == 3) {
+			for (.@i = 3 + callfunc("F_UniqueStep", 61785); .@i > 0; .@i--)
+				uniquecast "SHC_ETERNAL_SLASH", max(1, getskilllv("SHC_ETERNAL_SLASH")), @skilltarget;
+		}
+		break;
+	case 61786:	// Prodigal's Cuff
+		if (@uniquecast || !@skillcast)
+			break;
+		@prodigal = @skilltarget;
+		@prodigalskill = @skillused;
+		@prodigallv = @skilllevel;
+		@prodigalout = 0;
+		deltimer "Uniques::OnProdigal";
+		addtimer 150, "Uniques::OnProdigal";
+		break;
+	case 61787:	// Letter Opener
+		if (@uniquecast || !@skillcast)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		if (@lettermap$ != .@map$) {
+			deletearray @letterx;
+			@lettermap$ = .@map$;
+		}
+		if (getarg(1) == 1) {
+			for (.@i = 2; .@i > 0; .@i--) {
+				@letterx[.@i] = @letterx[.@i - 1];
+				@lettery[.@i] = @lettery[.@i - 1];
+			}
+			@letterx[0] = @skillx;
+			@lettery[0] = @skilly;
+			break;
+		}
+		for (.@i = 1 + callfunc("F_UniqueStep", 61787); .@i >= 0; .@i--) {
+			if (@letterx[.@i] && distance(@letterx[.@i], @lettery[.@i], .@x, .@y) <= 9)
+				uniquecastpos "SS_KUNAIWAIKYOKU", max(5, getskilllv("SS_KUNAIWAIKYOKU")), @letterx[.@i], @lettery[.@i];
+		}
+		break;
+	case 61788:	// Dance Card
+		if (@uniquecast || !@skillcast)
+			break;
+		.@n = callfunc("F_UniqueAllies", 7, .@ally, .@gid);
+		for (.@i = 0; .@i < .@n && getarraysize(.@partner) < 3; .@i++) {
+			if (.@gid[.@i] != getcharid(3))
+				.@partner[getarraysize(.@partner)] = .@gid[.@i];
+		}
+		if (!getarraysize(.@partner)) {
+			getmapxy(.@map$, .@x, .@y);
+			.@partner[0] = callfunc("F_UniqueNearest", .@x, .@y, 7, 0, 0);
+			if (!.@partner[0])
+				break;
+		}
+		for (.@turn = callfunc("F_UniqueStep", 61788); .@turn >= 0; .@turn--) {
+			for (.@i = 0; .@i < getarraysize(.@partner); .@i++)
+				uniquecast "SS_KAGENOMAI", max(1, getskilllv("SS_KAGENOMAI")), .@partner[.@i];
+		}
+		break;
+	case 61789:	// Quiet Zone
+		if (@uniquecast || !@skillcast)
+			break;
+		.@gun = getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_SUBTYPE);
+		if (.@gun != W_GATLING && .@gun != W_SHOTGUN)
+			break;
+		getmapxy(.@map$, .@x, .@y);
+		.@near = 3 + 2 * callfunc("F_UniqueStep", 61789);
+		if (!callfunc("F_UniqueNearest", .@x, .@y, .@near, 0, 0))
+			break;
+		if (getarg(1) == 1)
+			uniquecast "NW_MAGAZINE_FOR_ONE", @skilllevel, @skilltarget;
+		else if (getarg(1) == 2)
+			uniquecast "NW_THE_VIGILANTE_AT_NIGHT", @skilllevel, getcharid(3);
+		else
+			uniquecastpos "NW_WILD_FIRE", @skilllevel, @skillx, @skilly;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, .@near, 12, 1, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@foe;
+			.@dx = (.@foe[UMOB_X] > .@x) - (.@foe[UMOB_X] < .@x);
+			.@dy = (.@foe[UMOB_Y] > .@y) - (.@foe[UMOB_Y] < .@y);
+			if (!.@dx && !.@dy)
+				.@dx = 1;
+			// As far as nothing is in the way.
+			for (.@d = 1; .@d <= 3; .@d++) {
+				if (!checkcell(.@map$, .@foe[UMOB_X] + .@d * .@dx, .@foe[UMOB_Y] + .@d * .@dy, cell_chkpass))
+					break;
+			}
+			if (--.@d)
+				unitwarp .@gid[.@i], "this", .@foe[UMOB_X] + .@d * .@dx, .@foe[UMOB_Y] + .@d * .@dy;
+		}
+		break;
+	case 61790:	// Time Sheet
+		if (@uniquecast || !@skillcast)
+			break;
+		// Rising Sun strikes before it moves the sky on, and Rising Moon after.
+		if (getarg(1) == 1)
+			.@first = !getstatus(SC_RISING_SUN) && !getstatus(SC_NOON_SUN) && !getstatus(SC_SUNSET_SUN)
+				&& !getstatus(SC_RISING_MOON) && !getstatus(SC_MIDNIGHT_MOON) && !getstatus(SC_SKY_ENCHANT);
+		else
+			.@first = getstatus(SC_RISING_MOON);
+		if (!.@first)
+			break;
+		for (.@i = 2 + callfunc("F_UniqueStep", 61790); .@i > 0; .@i--) {
+			if (getarg(1) == 1)
+				uniquecast "SKE_RISING_SUN", max(1, getskilllv("SKE_RISING_SUN")), @skilltarget;
+			else
+				uniquecast "SKE_RISING_MOON", max(1, getskilllv("SKE_RISING_MOON")), getcharid(3);
+		}
+		break;
+	case 61791:	// Sole Beneficiary
+		if (@uniquecast || !@skillcast)
+			break;
+		.@both = @kin + getarg(1) == 3 || callfunc("F_UniqueStep", 61791);
+		@kin = .@both ? 0 : getarg(1);
+		if (.@both)
+			uniquecast "SOA_SOUL_GATHERING", 5, getcharid(3);
+		break;
+	case 61792:	// Casting Vote
+		if (@uniquecast || !@skillcast)
+			break;
+		if (getarg(1) == 2) {
+			@votesleft = 3 + callfunc("F_UniqueStep", 61792);
+			deltimer "Uniques::OnBallot";
+			.@ballot = 0;
+		} else {
+			if (@votesleft > 0) {
+				@votesleft--;
+				uniquecast @skillused, @skilllevel, @skilltarget;
+			}
+			deltimer "Uniques::OnBallot";
+			addtimer 5000, "Uniques::OnBallot";
+			.@ballot = 1;
+		}
+		if (.@ballot != @ballot) {
+			@ballot = .@ballot;
+			recalculatestat;
+		}
+		break;
+	case 61793:	// Bottomless Cup
+		if (@uniquecast || !@skillcast)
+			break;
+		.@full = 100 - 20 * callfunc("F_UniqueStep", 61793);
+		.@n = callfunc("F_UniqueAllies", 8, .@ally, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (readparam(Hp, .@ally[.@i]) * 100 >= readparam(MaxHp, .@ally[.@i]) * .@full)
+				uniquecast "SH_HOWLING_OF_CHUL_HO", max(3, getskilllv("SH_HOWLING_OF_CHUL_HO")), .@gid[.@i];
 		}
 		break;
 	case 61192:	// Second Wind Sash

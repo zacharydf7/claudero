@@ -170,12 +170,13 @@ contradicts it, and then the decision rules pick the change.
   Rebellion, Star Emperor and Soul Reaper, and wave 3 the Super Novice and the Summoner. The fourth classes get theirs
   with the first band they can enter, since they start at level 200. Tier 6 (Empyrean, from level 170) starts with one
   for each third and expanded class, mostly for a skill its Tier 5 ones don't support, and the Forge's Heart adds a
-  second (from level 185). When a tier gets a second wave, its roll doubles from the level that wave starts at, so the
-  first keeps dropping as often. Tier 7 (Unwritten, from level 200) starts with one for each fourth and expanded class,
-  and two for those with two weapons or two ways to play; most tie two of its fourth-class skills together, some through
-  AP. The Standstill adds as many again (from level 215), for a second way to play. Every one changes how its skill plays (goal 3). A unique's own damage bonus for a skill
-  stays under the band's cap even at +15, where it's 2.25 times as large, so every refine level counts: at most 180% at
-  level 185. A weak skill that needs more gets extra strikes or a shorter cooldown.
+  second (from level 185). When a tier gets a second wave, its roll doubles from the level that wave starts at, and a
+  third wave triples it, so the earlier ones keep dropping as often. Tier 7 (Unwritten, from level 200) starts with one
+  for each fourth and expanded class, and two for those with two weapons or two ways to play; most tie two of its
+  fourth-class skills together, some through AP. The Standstill adds as many again (from level 215), for a second way to
+  play, and the Vacancy a third (from level 235). Every one changes how its skill plays (goal 3). A unique's own damage
+  bonus for a skill stays under the band's cap even at +15, where it's 2.25 times as large, so every refine level
+  counts: at most 180% at level 185. A weak skill that needs more gets extra strikes or a shorter cooldown.
 - **A unique or set piece fits every class that could use it and can hold it** (#293, which replaces #204's rule). One tied
   to particular skills (those it strengthens or reacts to when the wearer uses them, or if its script names none, the ones
   it was made for) is of use to the classes that learn one of them, and to those that can wear another item, card or set,
