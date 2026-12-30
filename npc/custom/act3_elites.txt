@@ -93,8 +93,7 @@ a3_fild06,1,1,0	duplicate(Rustle#jb0)	Rustle#jb7	HIDDEN_WARP_NPC
 a3_fild07,1,1,0	duplicate(Rustle#jb0)	Rustle#jb8	HIDDEN_WARP_NPC
 
 // F_A3EliteKill (a kill hook, killhook.txt): one more of the map's common material, for the killer and each party member
-// on the map. Characters well above the elite's level find one less often, as with other rare loot (F_OverLevel in
-// loot.txt).
+// on the map.
 function	script	F_A3EliteKill	{
 	if (getarg(3) != 1)
 		return;
@@ -108,8 +107,6 @@ function	script	F_A3EliteKill	{
 		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		if (rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
-			continue;
 		if (checkweight(.@good, 1))
 			getitem .@good, 1;
 		else

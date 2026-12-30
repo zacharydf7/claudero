@@ -7,8 +7,7 @@ account can spend the ones you keep there.
 ## Where they come from
 
 - **Sunscorched elites:** every elite on the Sunscorch Flats, the Windswept Wastes, the Valley of Kings and the three
-  floors of the Sun King's Descent. Each pays 1 coin to you and to everyone in your party on the map. Characters more
-  than 3 levels above it find one less often.
+  floors of the Sun King's Descent. Each pays 1 coin to you and to everyone in your party on the map.
 - **The Bounty Board:** next to Ayla at the [Mirage Oasis](/guide/oasis). It pays 8 to 11 coins a day, depending on how many of the
   jobs are bosses.
 - **Chittering Canyon:** 2 from the Chirring Elder, 1 from the Canyon Chimera and 3 a day for the Canyon Cull. See its

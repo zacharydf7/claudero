@@ -3434,7 +3434,7 @@ test("almanac_ShouldChangeWhatAHatLooksFor_WhenTheAccountHasOne", async () => {
   const body = await page();
   assert.match(body, /It looks for [^]*Maneater Root<\/a>\. At \+7, a quarter of them come as [^]*Bloodsuck Plant Seed<\/a>/);
   assert.match(body, /<option value="1033" selected>Maneater Root, 3 at a time<\/option>/);
-  assert.match(body, /40 of 150 kills so far, and it can turn up sooner\.[^]*: Mirage Oasis, [^]* and Underfoot\./);
+  assert.match(body, /40 of 150 kills so far, and it can turn up sooner\.[^]*only on these maps: Mirage Oasis, [^]* and Underfoot\./);
 
   await post("/journal/garden", { do: "track", trade: "1", item: "510" }, cookie);
   assert.equal((await post("/journal/garden", { do: "track", trade: "1", item: "909" }, cookie)).status, 400);

@@ -63,9 +63,8 @@ If nobody hurts it for a minute, it heals and goes back to its loop.
 
 - **Voices on the Wind:** Captain Zenna, by the still pool. Four parts: sit out three gusts, hear four names, beat
   Galefang, and find out where the names belong. Once you've heard all four, what they said is in your quest log.
-- **Feathers in the Storm:** Zenna wants 10 Storm Feathers, which Gale Hounds and Sky Drakes drop at any time. While
-  you're on the quest, being a high level doesn't lower your chances. You get the Stormsail Cape, and gusts push you 1
-  cell less while you wear it.
+- **Feathers in the Storm:** Zenna wants 10 Storm Feathers, which Gale Hounds and Sky Drakes drop at any time. You get the
+  Stormsail Cape, and gusts push you 1 cell less while you wear it.
 - **Sail the Sand:** Pim, by the way out to the Mirage Oasis, races sand sleds. Nine flags in 75 seconds, and the sled
   is faster with the wind behind it. You get Pim's Racing Goggles: running with the wind makes you 25% faster instead of
   15%.

@@ -104,10 +104,11 @@ function	script	F_MemHere	{
 	return -1;
 }
 
-// F_OverLevel <levels over>: the percent of their usual chance that rare loot and crafting materials keep (#175, #235)
-// for a character that many levels above the monster, or above an instance's act: renewal's own drop penalty
-// (db/re/level_penalty.yml, which db/import turns off for monsters' own drops) up to 16 levels over, then less, but
-// never nothing.
+// F_OverLevel <levels over>: the percent of their usual chance that crafting shards, Tempering Stones, Warding Seals and
+// catalysts keep (#175, #235) for a character that many levels above the monster, or above an instance's act: renewal's
+// own drop penalty (db/re/level_penalty.yml, which db/import turns off for monsters' own drops) up to 16 levels over,
+// then less, but never nothing. Only what upgrades gear falls off, by the owners' rule: everything else, materials for
+// class crafting and chest keys included, comes as often at any level.
 function	script	F_OverLevel	{
 	setarray .@over, 80, 60, 40, 25, 16, 13, 10, 7, 4;
 	setarray .@keep, 2, 5, 10, 25, 50, 60, 70, 80, 90;
@@ -208,8 +209,8 @@ OnNPCKillEvent:
 	.@n = callfunc("F_PartyHere", .@aids);
 	// A whole party's rolls can take more jumps than one script run allows.
 	freeloop(1);
-	// The rare loot's chance falls as they out-level the monster (#175), by the highest level among them, so a
-	// low-level member doesn't bring the full chance back.
+	// The chance of what upgrades gear falls as they out-level the monster (#175), by the highest level among them, so
+	// a low-level member doesn't bring the full chance back.
 	.@top = 0;
 	for (.@m = 0; .@m < .@n; .@m++) {
 		attachrid .@aids[.@m];
@@ -250,10 +251,9 @@ OnNPCKillEvent:
 
 // S_Roll <monster>, <level>, <x>, <y>, <elite>, <modifiers>, <exorcised>, <drop rate>, <rare>, <vows>, <game ID>: rolls
 // the kill's loot for the attached player. <drop rate> is the percent of its chances the monster keeps (UMOB_DROPRATE: an
-// Echo's 50, #99), and <rare> the percent its rare loot keeps for an over-leveled party (F_OverLevel): crafting shards,
-// Tempering Stones, Warding Seals, catalysts, treasures, a rich spot's materials and Silver and Gold Keys. The
-// materials and treasures roll out of 1000000, so what's left of a small chance isn't rounded away. <vows> is the
-// percent of their chances it drops its own uniques at.
+// Echo's 50, #99), and <rare> the percent that crafting shards, Tempering Stones, Warding Seals and catalysts keep of
+// theirs for an over-leveled party (F_OverLevel). They roll out of 1000000, so what's left of a small chance isn't
+// rounded away. <vows> is the percent of their chances it drops its own uniques at.
 S_Roll:
 	.@mob = getarg(0);
 	.@level = getarg(1);
@@ -347,7 +347,7 @@ S_Roll:
 	// Besides the zeny, which every event's monsters pay too (#55), the Christmas event's hunting maps (christmas.txt)
 	// give only the event's own loot (F_XmasLoot) and chest keys.
 	if (callfunc("F_XmasMap", strcharinfo(3))) {
-		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y, .@rare;
+		callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
 		callfunc "F_XmasLoot", .@mob, .@elite, .@findboost, .@chaseboost * (100 + .@itemfind) / 100, .@x, .@y;
 		return;
 	}
@@ -365,7 +365,7 @@ S_Roll:
 	while (.@level < .TreasureLevel[.@g])
 		.@g--;
 	for (.@i = 0; .@i < getarraysize(.TreasureChance); .@i++) {
-		if (rand(1000000) >= .TreasureChance[.@i] * .@findboost / 100 * .@rare / 100)
+		if (rand(1000000) >= .TreasureChance[.@i] * .@findboost / 100)
 			continue;
 		.@item = .@i ? .GrandTreasures[.@g] : .Treasures[.@g];
 		makeitem .@item, 1, "this", .@x, .@y, true, .@owner, max(1, .TreasureChance[.@i] / 100);
@@ -377,19 +377,19 @@ S_Roll:
 	.@i = inarray($@RichMap$, strcharinfo(3));
 	if (.@i >= 0) {
 		.@chance = $@RichChance[.@i] * 100;
-		if (rand(1000000) < .@chance * .@boost * .@rare / 100) {
+		if (rand(1000000) < .@chance * .@boost) {
 			.@item = callfunc("F_TradePick", $@RichTrade[.@i]);
 			makeitem .@item, callfunc("F_GardenExtra", .@item, 1), "this", .@x, .@y, true, .@owner, .@chance;
 		}
 	}
-	callfunc "F_Gather", .@mob, .@gid, .@x, .@y, .@rare;	// gathering hats (gathering.txt)
+	callfunc "F_Gather", .@mob, .@gid, .@x, .@y;	// gathering hats (gathering.txt)
 
 	// Album Pages (album.txt, #158), from custom monsters only (IDs 31000 and up: the acts' monsters).
 	if (.@mob >= 31000 && rand(10000) < .AlbumPageChance * .@boost / 100)
 		makeitem $@AlbBook[0], 1, "this", .@x, .@y, true, .@owner, .AlbumPageChance;
 
 	// Chest keys for Map Stars (stars.txt)
-	callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y, .@rare;
+	callfunc "F_StarKeys", .@mob, .@level, .@elite, .@findboost, .@x, .@y;
 
 	// Uniques and set pieces: each tier rolls once, unless the monster's level is past the tier's .ChaseMax or below
 	// the minimum level of all its uniques (.UniqueLow). The chance is the tier's .ChaseChance, or its .EliteChase,

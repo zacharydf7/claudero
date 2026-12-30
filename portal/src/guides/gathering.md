@@ -51,8 +51,9 @@ You get those chances on the rich spots for brewing:
 - Tarry, at level 219 to 223
 - Underfoot, at level 243 to 247
 
-Anywhere else, Plant monsters give half the chance and all others a quarter. As with other crafting materials, the chances
-shrink once you're well above a monster's level, and plants you've studied in your Almanac add more of their own materials.
+Anywhere else, Plant monsters give half the chance and all others a quarter. Your level doesn't change any of these
+chances, except in an instance or Venture you're well past (see the [Loot guide](/guide/loot)). Plants you've studied in
+your Almanac add more of their own materials.
 
 ## Overgrown Patches
 
@@ -60,9 +61,9 @@ On a rich spot, a kill can uncover an **Overgrown Patch** right beside you. Only
 minutes. Click it and wait three seconds, and it bursts into 45 of what you're looking for, or 5 of the kinds that come one
 at a time.
 
-- You find one about every 100 kills, and never later than the 150th that counts. Once you're well above a monster's level,
-  not every kill does. The count shows on your screen while you wear the hat, and dying or leaving the map doesn't reset
-  it.
+- You find one about every 100 kills, and never later than the 150th. Only kills on the rich spots above count, with
+  the hat on. Every monster you kill there counts, whatever your level, except those that give no EXP, such as Red
+  Plants. The count shows on your screen every 10 kills, and dying or leaving the map doesn't reset it.
 - One in ten also holds a Seed of Life, a Morning Dew of Yggdrasil or a Glass Tube.
 - A Biolo also gets 5 High Plant Bottles.
 - None appear while a boss is near you.

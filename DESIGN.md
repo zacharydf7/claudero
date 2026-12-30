@@ -260,12 +260,12 @@ random, so gear keeps improving between drops and there's a reason to keep every
   carded.
 - Crafting trades (npc/custom/trades.txt, #231): the materials the classes craft with, as six trades (Brewing, Poisons,
   Runes, Elements, Cooking and Forging), each a weighted list. Rich spots are maps whose monsters also drop one of a
-  trade's materials, from 8% in the Rotwood Den to 33% in the Standstill, less for over-leveled characters like the other
-  crafting materials (F_OverLevel). A character can also ask for a materials crate, at a camp guide or on the portal,
-  which every act instance, Venture and Waystone chest then holds for them on top of its share. Before, Elder Branches,
-  which nearly every rune takes, and five of the six poison herbs came only from a few monsters in the Memory Rifts. The
-  item pages list the sources (deploy/items/build.py), and deploy/test_trades.py checks that every material the crafts
-  take can be found. Traps are sold only: nobody crafts them.
+  trade's materials, from 8% in the Rotwood Den to 35% in the Vacancy, at any level. A character can also ask for a
+  materials crate, at a camp guide or on the portal, which every act instance, Venture and Waystone chest then holds for
+  them on top of its share. Before, Elder Branches, which nearly every rune takes, and five of the six poison herbs came
+  only from a few monsters in the Memory Rifts. The item pages list the sources (deploy/items/build.py), and
+  deploy/test_trades.py checks that every material the crafts take can be found. Traps are sold only: nobody crafts
+  them.
 - The Gathering Garden (npc/custom/garden.txt, #242, which replaced #231's free runs) is a farm without combat that the
   whole account shares: plants take 8 hours, wait forever once they're ripe and never die. Fennel's Almanac has 38 plants
   (deploy/garden/plants.yml), and every trade's material grows on exactly one, except for what a Genetic's bottles take:

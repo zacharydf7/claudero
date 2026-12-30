@@ -4,7 +4,7 @@
 //= The materials the classes craft with, by trade (#231), so players can farm what their class needs instead of
 //= buying it. Four things give them:
 //= - Rich spots: on some maps every monster has a chance to drop one of a trade's materials as extra loot (loot.txt),
-//=   higher in later acts. A character well above the monster finds them less often (F_OverLevel).
+//=   higher in later acts.
 //= - The materials crate: a character picks a trade at a camp guide or on the portal, and from then on the chest of
 //=   every act instance, Venture and Waystone run also holds a crate of it for them (DeepChest in instances.txt).
 //= - Gathering hats, worn while farming one of a trade's materials (gathering.txt).

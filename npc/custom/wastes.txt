@@ -810,7 +810,7 @@ function	script	F_WasteMarks	{
 
 // F_WasteKill (a kill hook, killhook.txt): in the Tempest, Storm Feathers and a Sun Coin for 30 kills (@storm is the
 // one @stormkills counts for), and what the Tempest Drake pays. Gale Hounds and Sky Drakes carry Storm Feathers all the
-// time, and Feathers in the Storm doesn't mind a high level.
+// time.
 function	script	F_WasteKill	{
 	if (strcharinfo(3) != "a2_fild03")
 		return;
@@ -840,8 +840,6 @@ function	script	F_WasteKill	{
 		if (.@end && @stormkills < 30 && @stormkills % 5 == 0)
 			showscript "Storm kills: " + @stormkills + " of 30", getcharid(3), SELF;
 		if (rand(100) >= .@chance)
-			continue;
-		if (checkquest(92047) != 1 && rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
 			continue;
 		if (checkweight(60634, 1))
 			getitem 60634, 1;	// Storm Feather

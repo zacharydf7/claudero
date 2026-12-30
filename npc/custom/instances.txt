@@ -1406,12 +1406,12 @@ OnInstanceInit:
 		60024, 1, 1 + 'Tier / 3,	// Gold Key
 		-1, 1, 35,
 		'RewardPotion, 3, ('Tier <= 2) * 25;
-	// A character past the run's top level (F_RunTop) finds its rare draws (the rarer shards, Warding Seals, Gold
-	// Keys and gear) less often, on the curve monsters' rare loot follows (#175, F_OverLevel in loot.txt), and
-	// Awakening Shards, the pool's first entry, take up what they lose. A Waystone or Empowered Venture run's monsters
-	// are raised to its tier, so its chest keeps them all.
+	// A character past the run's top level (F_RunTop) finds the rarer shards and Warding Seals less often, on the curve
+	// they follow from monsters (#175, F_OverLevel in loot.txt), and Awakening Shards, the pool's first entry, take up
+	// what they lose. A Waystone or Empowered Venture run's monsters are raised to its tier, so its chest keeps them
+	// all.
 	.@rare = .@runtop ? callfunc("F_OverLevel", BaseLevel - .@runtop) : 100;
-	setarray .@rareid, 60003, 60004, 60005, 60007, 60008, 60056, 60024, -1;
+	setarray .@rareid, 60003, 60004, 60005, 60007, 60008, 60056;
 	for (.@i = 0; .@i < getarraysize(.@pool); .@i += 3) {
 		if (inarray(.@rareid, .@pool[.@i]) < 0)
 			continue;

@@ -102,8 +102,7 @@ function	script	F_GatherDrop	{
 	return;
 }
 
-// F_Gather <monster>, <game ID>, <x>, <y>, <rare>: what a gathering hat adds to the attached player's share of a kill.
-// <rare> is the percent of its chances that crafting loot keeps for an over-leveled party (F_OverLevel).
+// F_Gather <monster>, <game ID>, <x>, <y>: what a gathering hat adds to the attached player's share of a kill.
 function	script	F_Gather	{
 	.@trade = callfunc("F_GatherWorn");
 	if (!.@trade)
@@ -121,9 +120,9 @@ function	script	F_Gather	{
 	if (.@spot >= 0)
 		.@rich = $@RichTrade[.@spot] == .@trade;
 	.@share = .@rich ? 100 : getmonsterinfo(getarg(0), MOB_RACE) == $@GatherRace[.@trade] ? 50 : 25;
-	if (rand(1000000) < getd("$@GatherOdds_" + .@trade + "[" + .@i + "]") * .@share * getarg(4))
+	if (rand(10000) < getd("$@GatherOdds_" + .@trade + "[" + .@i + "]") * .@share)
 		callfunc "F_GatherDrop", .@trade, getd("$@GatherMany_" + .@trade + "[" + .@i + "]"), getarg(2), getarg(3);
-	if (!.@rich || rand(100) >= getarg(4))
+	if (!.@rich)
 		return;
 	if (#GatherKills[.@trade] < $@GatherSure)
 		#GatherKills[.@trade] = #GatherKills[.@trade] + 1;

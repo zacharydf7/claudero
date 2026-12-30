@@ -549,8 +549,10 @@ function hatsPage(view: AlmanacView, database: Database) {
       <h3>Next ${hat.deposit}</h3>
       ${meter(hat.kills, hat.sure, `${hat.kills} of ${hat.sure} kills`)}
       <p>${hat.kills < hat.sure ? `${hat.kills} of ${hat.sure} kills so far, and it can turn up sooner.`
-        : "The next one is due, away from any boss."} Only kills on these maps count, with the hat on: ${
-        new Intl.ListFormat("en").format(hat.spots.map((spot) => database.mapNames[spot] ?? spot))}.</p>
+        : "The next one is due, away from any boss."}</p>
+      <p>Only kills with the hat on count, and only on these maps: ${
+        new Intl.ListFormat("en").format(hat.spots.map((spot) => database.mapNames[spot] ?? spot))
+      }. Every monster you kill there counts, whatever your level.</p>
       <p class="muted">The <a href="/guide/gathering">Gathering guide</a> has the rest.</p>
     </section>`;
   })}`;

@@ -1431,7 +1431,7 @@ function	script	F_ValleyKill	{
 				"giving away his locks?", 0xE8D090;
 		if (!.@pick || !countitem(60659) || rand(100) >= 3)
 			continue;
-		if (rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)) || !checkweight(60022, 1))
+		if (!checkweight(60022, 1))
 			continue;
 		getitem 60022, 1;	// Bronze Key
 		dispbottom "The Robber's Lockpick twitches in your bag. There was a Bronze Key on that one.", 0xFFD27F;
