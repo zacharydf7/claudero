@@ -6,6 +6,7 @@ from collections import Counter
 
 import maps
 import rifts
+from test_menu_width import WINDOW, width
 
 MOBS = {1618: {}, 1080: {}, 1619: {}, 1147: {'MvpExp': 100}}
 
@@ -80,16 +81,51 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(found, ['|'.join(f'{mob}:{share} {words}' for mob, share, words in entry['finds'])
                                  for entry in self.site['maps'].values()])
 
-    def test_feature_quests_should_come_one_at_a_time_when_something_in_mind_is_under_way(self):
+    def test_feature_quests_should_come_one_at_a_time_when_another_is_under_way(self):
+        quests = (rifts.ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8')
         script = (rifts.ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
-        offers = script.split('F_FeatureQuests\t{')[1].split('\n}')[0]
-        self.assertRegex(offers, r'checkquest\(98014\) == 1\)\n\t\treturn;\n\tsetquest 98001;')
-        self.assertIn('for (.@q = 98001; .@q <= 98014; .@q++)',
-                      (rifts.ROOT / 'npc/custom/training_grounds.txt').read_text(encoding='utf-8'))
+        last = max(int(quest) for quest in re.findall(r'- Id: (980\d\d)', quests))
+        self.assertIn(f'.@q <= {last}; .@q++', script.split('F_Learning\t{')[1].split('\n}')[0])
+        for file, function in (('under_gardener', 'F_FeatureQuests'), ('training_grounds', 'F_DrillOffer'),
+                               ('rift_search', 'F_RiftOffer'), ('featured', 'F_OddOffer')):
+            offer = (rifts.ROOT / f'npc/custom/{file}.txt').read_text(encoding='utf-8')
+            self.assertIn('callfunc("F_Learning")', offer.split(function + '\t{')[1].split('\n}')[0], function)
 
-    def test_menu_lines_should_fit_when_given_the_longest_name_and_date(self):
+    def test_menu_lines_should_fit_when_given_the_longest_date_or_theme(self):
+        power = dict(re.findall(r'MapPower_(\w+) = (\d+)', (rifts.ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')))
         for name, entry in self.site['maps'].items():
-            self.assertLessEqual(len(f'{entry["name"]} ({entry["level"]}), Jan 25'), 46, name)
+            tags = ', Crowded' + (', MVP' if any('mvp' in words.split() for *_, words in entry['finds']) else '')
+            for behind in (f' ({entry["level"]}), Dec 28', f' ({entry["level"]}){tags}', f', {power[name]}{tags}'):
+                self.assertLessEqual(width(entry['name'] + behind), WINDOW, name)
+
+
+class FeaturedTests(unittest.TestCase):
+    script = (rifts.ROOT / 'npc/custom/featured.txt').read_text(encoding='utf-8')
+
+    def test_every_rift_should_feature_some_of_what_it_opens_when_given_its_maps(self):
+        features = [int(n) for n in re.search(r'\$@RiftFeatures\[1\], ([\d, ]+);', self.script)[1].split(',')]
+        self.assertEqual(len(features), len(maps.RIFTS))
+        for count, pool in zip(features, maps.RIFTS.values()):
+            self.assertLessEqual(1, count)
+            self.assertLessEqual(count, min(10, len(pool)))
+
+    def test_maps_should_be_sparse_when_given_only_a_few_monsters(self):
+        text = rifts.OUT.read_text(encoding='utf-8')
+        monsters = Counter()
+        for name, count in re.findall(r'^(\w+),[^\t]*\t(?:boss_)?monster\t[^\t]+\t\d+,(\d+)', text, re.M):
+            monsters[name] += int(count)
+        sparse = re.findall(r'\$@RiftMaps\$\[\d+\] = "(\w+)";.*\$@RiftSparse', text)
+        self.assertEqual(sorted(sparse), sorted(name for name, count in monsters.items() if count < rifts.SPARSE))
+        self.assertIn('$@RiftSparse[', self.script)
+
+    def test_site_should_tell_the_same_themes_when_compared_with_the_game(self):
+        site = (rifts.ROOT / 'portal/src/rifts.ts').read_text(encoding='utf-8')
+        told = re.findall(r'\{ name: "(\w+)", says: "([^"]+)" \}', site)
+        names, says = (re.findall('"([^"]+)"', re.search(rf'\$@{array}\$\[1\], ([^;]+);', self.script)[1])
+                       for array in ('RiftThemes', 'RiftThemeSays'))
+        self.assertEqual(list(zip(names, says)), told)
+        words = re.search(r'\$@RiftThemeWords\$, ([^;]+);', self.script)[1]
+        self.assertEqual(re.findall('"([^"]+)"', words), ['featured'] + [re.sub('s$', '', n.lower()) for n in names])
 
 
 if __name__ == '__main__':

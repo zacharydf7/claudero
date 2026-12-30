@@ -1,0 +1,229 @@
+//===== Featured rift maps ===================================
+//= Some of the maps that the Memory Rifts open onto in a week (rifts.txt) are featured (#299): a memory of them has gone
+//= odd, and stays that way until Monday. The map's featured flag says how (src/map/featured.hpp):
+//= 1 Echoing: three times as many elites, and some call up an Echo of the map's MVP when they fall (F_BestEcho).
+//= 2 Crowded: twice as many ordinary monsters.
+//= 3 Lucky: cards drop twice as often.
+//= On each of them MVPs and rare monsters are back in half the time, and every so often an ordinary monster turns golden
+//= (gild): it runs, it's gone after half a minute, and whoever catches it gets the loot of 20 kills (loot.txt). One that
+//= gets away makes the next one worth more, and a caught one can start a Gold Rush.
+//= - $RiftFeatured$[<rift>] keeps a rift's featured maps for the week, each with its theme ("a1_rift076 2,a1_rift033 3"),
+//=   and $RiftFeaturedWeek says which week that is. The site reads them, too. $@RiftTheme has the themes by map, as an
+//=   index into $@RiftMaps$.
+//= - Not Like I Remember (98015) introduces them. RiftOdd is how many a character has beaten for it.
+//============================================================
+
+-	script	FeaturedMaps	-1,{
+OnInit:
+	$@EchoingChance = 10;	// 1 elite in this many calls up an Echo on an Echoing map (F_BestEcho)
+	setarray $@RiftThemes$[1], "Echoing", "Crowded", "Lucky";
+	setarray $@RiftThemeWords$, "featured", "echoing", "crowded", "lucky";	// for a search (F_RiftWords)
+	setarray $@RiftThemeSays$[1], "three times as many elites, and an Echo may answer when you beat one",
+		"twice as many monsters", "cards drop twice as often";
+	// How many maps each rift features at once: 1 to 5 are the acts', then come BAND_RIFTS (deploy/maps.py)
+	setarray $@RiftFeatures[1], 5, 3, 3, 2, 1, 2, 2, 1, 1;
+	$@RiftOddKills = 25;
+	sleep 1;	// after every other OnInit, the rifts' included
+	callsub S_Week;
+	end;
+
+// The week changes at 00:00 on Monday.
+OnMinute00:
+	callsub S_Week;
+	end;
+
+OnPCLoadMapEvent:
+	.@theme = getmapflag(strcharinfo(3), MF_FEATURED);
+	if (!.@theme || @oddmap$ == strcharinfo(3))
+		end;
+	@oddmap$ = strcharinfo(3);
+	dispbottom $@RiftThemes$[.@theme] + " until Monday: " + $@RiftThemeSays$[.@theme] + ".", 0xFFD700;
+	dispbottom "MVPs and rare monsters are back in half the time. And if something turns golden, don't let it get away.",
+		0xFFD700;
+	end;
+
+// S_Week: picks the week's maps if nobody has yet, and has the maps show it.
+S_Week:
+	.@week = callfunc("F_CardBountyWeek");
+	if (.Week == .@week)
+		return;
+	freeloop(1);	// all the rifts at once take more jumps than one script run allows
+	if ($RiftFeaturedWeek != .@week) {
+		for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++)
+			$RiftFeatured$[.@act] = callsub(S_Pick, .@act);
+		$RiftFeaturedWeek = .@week;
+	}
+	.Week = .@week;
+	for (.@m = 0; .@m < getarraysize($@RiftTheme); .@m++) {
+		if ($@RiftTheme[.@m])
+			removemapflag $@RiftMaps$[.@m], MF_FEATURED;
+	}
+	deletearray $@RiftTheme;
+	for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++) {
+		deletearray .@on$;
+		explode(.@on$, $RiftFeatured$[.@act], ",");
+		for (.@i = 0; .@i < getarraysize(.@on$); .@i++) {
+			deletearray .@map$;
+			explode(.@map$, .@on$[.@i], " ");
+			.@m = inarray($@RiftMaps$, .@map$[0]);
+			if (.@m < 0)	// the rifts have changed since Monday
+				continue;
+			$@RiftTheme[.@m] = atoi(.@map$[1]);
+			$@GoldNeed[.@m] = rand(80, 120);
+			setmapflag .@map$[0], MF_FEATURED, $@RiftTheme[.@m];
+		}
+	}
+	return;
+
+// S_Pick <rift>: some of the maps that are open this week, one from each part of their levels, none with only a few
+// monsters, and none that was featured last week as long as there's another. The themes take turns, so a rift with three
+// of them has all three.
+S_Pick:
+	.@shown = callfunc("F_RiftOpen", getarg(0), .@open);
+	.@features = $@RiftFeatures[getarg(0)];
+	.@theme = rand(3);
+	for (.@k = 0; .@k < .@features; .@k++) {
+		.@n = 0;
+		for (.@old = 0; .@old < 2 && !.@n; .@old++) {
+			for (.@i = .@k * .@shown / .@features; .@i < (.@k + 1) * .@shown / .@features; .@i++) {
+				if ($@RiftSparse[.@open[.@i]])
+					continue;
+				if (.@old || strpos($RiftFeatured$[getarg(0)], $@RiftMaps$[.@open[.@i]] + " ") < 0)
+					.@pick[.@n++] = .@open[.@i];
+			}
+		}
+		.@on$[.@k] = $@RiftMaps$[.@pick[rand(.@n)]] + " " + ((.@theme + .@k) % 3 + 1);
+	}
+	return implode(.@on$, ",");
+}
+
+// F_FeaturedKill <monster>, <x>, <y>, <elite>, <account IDs>, <count>, ...: a kill hook (killhook.txt). It counts kills on
+// a featured map toward the next golden monster and Not Like I Remember.
+function	script	F_FeaturedKill	{
+	.@map$ = strcharinfo(3);
+	if (!getmapflag(.@map$, MF_FEATURED))
+		return;
+	.@m = inarray($@RiftMaps$, .@map$);
+	getunitdata killedgid, .@unit;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_OddCount";
+		// It counts twice toward the copies of its card that the bestiary keeps count for (#299; F_SureFoil,
+		// F_SureElite). Like the count itself, nobody's told (bestiary.txt).
+		if (getmonsterinfo(getarg(0), MOB_BASEEXP) > 0) {
+			#FoilFrom[getarg(0)]--;
+			if (getarg(3) == 1 || $@BestRare[getarg(0)])
+				#EliteFrom[getarg(0)]--;
+		}
+	}
+	attachrid getelementofarray(getarg(4), 0);
+	if (.@unit[UMOB_GOLD]) {
+		mapannounce .@map$, strcharinfo(0) + " caught the golden " + getmonsterinfo(getarg(0), MOB_NAME) + "!", bc_map,
+			0xFFD700;
+		$@GoldLate[.@m] = 0;
+		if (rand(10) || gettimetick(2) < $@GoldRush[.@m])
+			return;
+		$@GoldRush[.@m] = gettimetick(2) + 60;	// no rush out of a rush
+		for (.@i = 0; .@i < 10; .@i++)
+			.@gold += gild(20, 28) > 0;	// two screens wide, so that there are enough
+		if (.@gold)
+			mapannounce .@map$, "Gold Rush! " + .@gold + " more around " + strcharinfo(0) + "!", bc_map, 0xFFD700;
+		return;
+	}
+	if (!getarg(9))	// on its own, since || would count it all the same
+		return;
+	if (++$@GoldKills[.@m] < $@GoldNeed[.@m])
+		return;
+	.@worth = 20 * (1 + $@GoldLate[.@m]);
+	.@gold = gild(.@worth, 14);
+	if (!.@gold)	// nothing around that could be. The next kill tries again.
+		return;
+	$@GoldKills[.@m] = 0;
+	$@GoldNeed[.@m] = rand(80, 120);
+	if ($@GoldLate[.@m] < 2)
+		$@GoldLate[.@m]++;
+	getunitdata .@gold, .@unit;	// for its kind, since a unit's own name is cut short
+	mapannounce .@map$, "A golden " + getmonsterinfo(.@unit[UMOB_MOBID], MOB_NAME) + "! It has the loot of " + .@worth +
+		" kills on it, and it's running.", bc_map, 0xFFD700;
+	return;
+}
+
+//===== Not Like I Remember ==================================
+// F_OddOffer {<asked>}: gives the attached character Not Like I Remember once their account can search the rifts, unless
+// another feature's quest is under way (F_FeatureQuests), and takes it away once the account has finished it. With
+// <asked> 1, for a player who's talking to a guide, nothing else matters.
+function	script	F_OddOffer	{
+	.@has = checkquest(98015);
+	if (#Features & 256) {
+		if (.@has == 1)
+			erasequest 98015;
+		return;
+	}
+	if (.@has != -1 || !(#Features & 128))
+		return;
+	if (!getarg(0, 0)) {
+		if (callfunc("F_Learning"))
+			return;
+		dispbottom "Some of the Memory Rift's maps aren't the way anybody remembers them. Your quest log says more.",
+			0x99DD77;
+	}
+	setquest 98015;
+	return;
+}
+
+// F_OddQuest "<guide>": Not Like I Remember, for the guide a player is talking to.
+function	script	F_OddQuest	{
+	callfunc "F_OddOffer", 1;
+	if (checkquest(98015) != 1)
+		return;
+	mes "[" + getarg(0) + "]";
+	if (RiftOdd < $@RiftOddKills) {
+		if (@riftodd) {
+			mes "The odd ones are the ^0000FFfirst^000000 in my list. Beat ^0000FF" + $@RiftOddKills + "^000000 of " +
+				"whatever lives there." + (RiftOdd ? " You've beaten " + RiftOdd + " so far." : "");
+			next;
+			return;
+		}
+		@riftodd = true;
+		mes "Every week a few places in there come back ^0000FFwrong^000000.";
+		mes "One's too full. In another you beat something, and it answers. And one hands you more than it ever had.";
+		next;
+		mes "[" + getarg(0) + "]";
+		mes "I know those places. They're not like I remember.";
+		mes "They're always the ^0000FFfirst^000000 in my list, and it's over on ^0000FFMonday^000000. Go and beat " +
+			"^0000FF" + $@RiftOddKills + "^000000 of whatever lives in one, and tell me I'm not imagining it.";
+		next;
+		mes "[" + getarg(0) + "]";
+		mes "And if something turns ^0000FFgolden^000000, run after it. It won't wait for you.";
+		next;
+		return;
+	}
+	mes "So it isn't only me.";
+	mes "Nobody remembers a place the way it was. They remember that it was ^0000FFfull^000000, or that something " +
+		"^0000FFcame back^000000. Tell it often enough, and that's all that's left.";
+	next;
+	mes "[" + getarg(0) + "]";
+	mes "On Monday it'll be other places. ^0000FF@rift featured^000000 finds all of them, in every rift.";
+	completequest 98015;
+	#Features |= 256;
+	RiftOdd = 0;
+	questinfo_refresh;
+	getexp 600, 400;
+	callfunc "F_LegacyAddXP", 100, "Not Like I Remember";
+	callfunc "F_FeatureQuests";
+	close;
+}
+
+// F_OddCount: counts a kill on a featured map for the attached player.
+function	script	F_OddCount	{
+	if (checkquest(98015) != 1 || RiftOdd >= $@RiftOddKills)
+		return;
+	RiftOdd++;
+	showscript "Not Like I Remember: " + RiftOdd + " of " + $@RiftOddKills, getcharid(3), SELF;
+	if (RiftOdd < $@RiftOddKills)
+		return;
+	questinfo_refresh;
+	dispbottom "Not Like I Remember: that's " + $@RiftOddKills + ". Tell the guide who opens the Memory Rift, in any " +
+		"camp.", 0xFFE070;
+	return;
+}

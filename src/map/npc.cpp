@@ -23,6 +23,7 @@
 #include "chat.hpp"
 #include "clif.hpp"
 #include "date.hpp" // days of week enum
+#include "featured.hpp"
 #include "guild.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
@@ -5235,7 +5236,7 @@ void npc_parse_mob2(struct spawn_data* mob)
 {
 	int32 i;
 
-	for( i = mob->active; i < mob->num; ++i )
+	for( i = mob->active; i < featured_amount(*mob); ++i )
 	{
 		mob_data* md = mob_spawn_dataset(mob);
 		md->spawn = mob;
@@ -5569,7 +5570,8 @@ static const char* npc_parse_mapflag(char* w1, char* w2, char* w3, char* w4, con
 		case MF_STANDSTILL:
 		case MF_ECHO:
 		case MF_AGING:
-		case MF_GOBACK: {
+		case MF_GOBACK:
+		case MF_FEATURED: {
 				union u_mapflag_args args = {};
 
 				if (sscanf(w4, "%11d", &args.flag_val) < 1)

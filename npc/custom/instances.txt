@@ -1565,6 +1565,7 @@ OnInstanceInit:
 // the conversation.
 function	script	F_GuideMenu	{
 	callfunc "F_RiftQuest", getarg(1);
+	callfunc "F_OddQuest", getarg(1);
 	mes "[" + getarg(1) + "]";
 	mes getarg(2);
 	next;

@@ -343,6 +343,22 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - Something in Mind (98014) teaches it. The log gives it after The Wooden Guard, one feature at a time, but a guide
   gives it to anybody who asks.
 
+## The rifts' featured maps
+
+- Each week a few of a rift's open maps are featured, with a theme until Monday (npc/custom/featured.txt, #299):
+  Echoing, Crowded or Lucky. The rotation of ten maps a week stays. A theme changes what happens on a map (elites and
+  Echoes, twice the monsters, twice the cards), and none of them is a flat rate on EXP or Item Find.
+- The script picks them at random once a week, one from each part of the week's levels, so there's one for most
+  characters. It keeps them in $RiftFeatured$, which the site reads. A map isn't featured two weeks in a row as long as
+  its rift has another.
+- The engine's part is the map's featured flag (src/map/featured.hpp). A Crowded map's spawn lines keep twice as many
+  ordinary monsters. When the week ends, those too many don't come back once they fall.
+- The golden monster (gild, src/map/bolt.hpp) is what makes somebody look up: after 80 to 120 kills an ordinary one
+  nearby turns golden, runs, and has the loot of 20 kills on it (npc/custom/loot.txt repeats its rolls, mob_dead the
+  monster's own drops). It has its card's chance only once, but at 5% or more. A miss isn't lost, since the next one is
+  worth 20 more.
+- Not Like I Remember (98015) introduces them, and nothing is locked behind it.
+
 ## Refining
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.

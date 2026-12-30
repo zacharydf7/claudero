@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import type { ActRespawn } from "./acts.ts";
+import type { Theme } from "./rifts.ts";
 import type { RespawnTimer } from "./store.ts";
 
 // Each respawn timer counts down to when its monster is back.
@@ -21,22 +22,25 @@ export function waitText(spawn: ActRespawn) {
 }
 
 /** Whether a slow spawn's monsters are all alive, or how many are and when the next is back, from the dead ones'
- * `timers` (the soonest back first). RESPAWN_SCRIPT counts the time down. */
-export function respawnStatus(spawn: ActRespawn, timers: RespawnTimer[]) {
+ * `timers` (the soonest back first). RESPAWN_SCRIPT counts the time down. It gives no numbers on a map that's Crowded by
+ * its featured `theme`, which can have more of them than the spawn's amount. */
+export function respawnStatus(spawn: ActRespawn, timers: RespawnTimer[], theme?: Theme) {
+  const crowded = theme?.name === "Crowded";
   const dead = timers.filter((timer) => timer.map === spawn.map && timer.mobId === spawn.mob);
   const left = dead.length ? Math.max(0, Math.floor((dead[0].respawnAt.getTime() - Date.now()) / 1000)) : 0;
   const [h, m, s] = [Math.floor(left / 3600), Math.floor(left / 60) % 60, String(left % 60).padStart(2, "0")];
   return !dead.length
-    ? html`<span class="up">${spawn.amount > 1 ? `All ${spawn.amount} alive` : "Alive"}</span>`
-    : html`${spawn.amount > 1 ? `${Math.max(0, spawn.amount - dead.length)} of ${spawn.amount} alive, next back `
-      : "Back "}<span class="countdown" data-back="${dead[0].respawnAt.getTime()}">${!left ? "any moment now"
+    ? html`<span class="up">${spawn.amount > 1 ? `All ${crowded ? "" : `${spawn.amount} `}alive` : "Alive"}</span>`
+    : html`${spawn.amount === 1 ? "Back " : crowded ? "Next back "
+      : `${Math.max(0, spawn.amount - dead.length)} of ${spawn.amount} alive, next back `}<span class="countdown" data-back="${dead[0].respawnAt.getTime()}">${!left ? "any moment now"
       : `in ${h ? `${h}:${String(m).padStart(2, "0")}` : m}:${s}`}</span>`;
 }
 
-/** The slow spawns a page shows, with the timers of their dead monsters. */
+/** The slow spawns a page shows, with the timers of their dead monsters and the week's featured maps. */
 export interface SlowSpawns {
   spawns: ActRespawn[];
   timers: RespawnTimer[];
+  themes: Map<string, Theme>;
 }
 
-export const NO_SLOW_SPAWNS: SlowSpawns = { spawns: [], timers: [] };
+export const NO_SLOW_SPAWNS: SlowSpawns = { spawns: [], timers: [], themes: new Map() };

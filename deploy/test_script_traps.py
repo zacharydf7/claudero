@@ -108,6 +108,24 @@ def guarded_indexes(text):
                     if f'[{asked[1]}]' in asked[2]]
 
 
+def guarded_rolls(text):
+    """The variables a ?: asks about and also rolls up to: both sides are always worked out, and rand(0) ends the
+    script."""
+    code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
+    return [asked[1] for asked in re.finditer(r"(?<![=!<>]= )(?<![<>] )(?<![$@.'\w])([$@.'\w]+) (?:> 0 )?\?([^;{}]*:[^;{}]*)", code)
+            if f'rand({asked[1]})' in asked[2]]
+
+
+def unguarded_indexes(text):
+    """The indexes in a condition that also asks whether they're below 0: || and && always look at both sides, and an
+    index below 0 ends the script."""
+    code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
+    conditions = [', '.join(arguments(code, asked.end())) for asked in re.finditer(r'\b(?:if|while) \(', code)]
+    return [asked[1] for condition in conditions
+            for asked in re.finditer(r"([$@.'\w]+) (?:< 0|== -1|>= 0|> -1|!= -1) (?:\|\||&&)", condition)
+            if f'[{asked[1]}]' in condition]
+
+
 def stale_bonuses(text):
     """The bonus scripts that read a variable and replace themselves (flag 1024) without a recalculatestat right after
     them. The same text again only moves the timer, so the variable's new value wouldn't count."""
@@ -308,6 +326,23 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_guard_an_index_with_a_choice_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(guarded_indexes(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_guarded_rolls_should_find_only_what_can_be_0_when_given_choices(self):
+        self.assertEqual(guarded_rolls('.@a = .@n ? .@b[rand(.@n)] : 1;'), ['.@n'])
+        self.assertEqual(guarded_rolls('if (.@n)\n\t.@a = .@b[rand(.@n)];\n.@c = .@n ? rand(3) : 1;'), [])
+        self.assertEqual(guarded_rolls(".@a = 'Ground == $@All ? rand($@All) : 'Ground;"), [])
+
+    def test_scripts_should_not_guard_a_roll_with_a_choice_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(guarded_rolls(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_unguarded_indexes_should_find_only_what_can_go_below_0_when_given_conditions(self):
+        self.assertEqual(unguarded_indexes('if (.@m < 0 || !$@T[.@m] || .@n)\n\tend;'), ['.@m'])
+        self.assertEqual(unguarded_indexes('if (.@m >= 0 && .@n)\n\t.A[.@m]++;\nif (.@m < 0)\n\tend;'), [])
+
+    def test_scripts_should_not_guard_an_index_in_its_own_condition_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(unguarded_indexes(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_functions_should_have_names_of_their_own_when_every_script_is_loaded(self):
         names = [name for path in SCRIPTS

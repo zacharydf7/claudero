@@ -74,6 +74,19 @@ Delver, at 59, 63.
 You get 100 Legacy XP, once for your account. From then on `@rift` works for all of your characters, and the
 Journal has a [Rifts tab](/journal?tab=rifts) that searches them too.
 
+## Not Like I Remember
+
+Every week some of the Memory Rifts' maps are different: too crowded, full of elites, or lucky with cards. This quest turns up in
+your log once you've finished Something in Mind.
+
+1. Talk to the Old Delver, or whoever opens the rift in any other camp. The featured maps are the first ones in the Memory Rift's
+   list, with **Echoing**, **Crowded** or **Lucky** after the name. `@rift featured` finds them, too.
+2. Beat any 25 monsters on them. If something turns golden, go after it first: it drops the loot of 20 kills, but it's gone after 30
+   seconds.
+3. Tell the Old Delver, or whoever opens the rift in any other camp.
+
+You get 100 Legacy XP, once for your account.
+
 ## The Lost Caravan
 
 The Caravan Hand is on Greenwood Road, at 47, 65, near the way to camp. Find four wrecked crates: one each on Greenwood Road, in Spore

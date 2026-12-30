@@ -5,7 +5,7 @@ import { itemLink, monsterLink } from "./databaseViews.ts";
 import { bitCount } from "./journal.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
 import { RESPAWN_SCRIPT, respawnStatus, waitText } from "./respawnViews.ts";
-import { riftState } from "./rifts.ts";
+import { riftState, type Theme } from "./rifts.ts";
 import type { AccountCharacter, ActProgress, CharacterQuest, ItemStack, RespawnTimer } from "./store.ts";
 import { count } from "./views.ts";
 
@@ -44,6 +44,8 @@ export interface ActsView {
   allActs: boolean;
   /** The dead monsters from the slow spawns shown, the soonest back first. */
   respawns: RespawnTimer[];
+  /** The week's featured maps. */
+  themes: Map<string, Theme>;
 }
 
 const actsHref = (act: number, charId: number | undefined, allActs: boolean) =>
@@ -86,11 +88,12 @@ export function questList(quests: ActQuest[], view: QuestView, database: Databas
     ${view.character ? statusCell(quest, statusOf(quest, view), database) : ""}</li>`)}</ul>`;
 }
 
-export function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database) {
+export function respawnRow(act: number | null, spawn: ActRespawn, timers: RespawnTimer[], database: Database,
+  theme?: Theme) {
   const monster = database.monster.get(spawn.mob);
   return html`<tr>${act ? html`<td>${act}</td>` : ""}<td>${monster ? monsterLink(monster) : `Monster ${spawn.mob}`}</td>
     <td><a href="/database/maps/${spawn.map}">${spawn.place}</a></td>
-    <td class="muted">${waitText(spawn)}</td><td>${respawnStatus(spawn, timers)}</td></tr>`;
+    <td class="muted">${waitText(spawn)}</td><td>${respawnStatus(spawn, timers, theme)}</td></tr>`;
 }
 
 /** The slow spawns the Respawns card lists: those on the act's own maps, and on its Memory Rift's while open. */
@@ -108,7 +111,7 @@ function respawnCard(data: ActsData, view: ActsView, database: Database) {
     <table class="data"><thead><tr>${view.allActs ? html`<th>Act</th>` : ""}<th>Monster</th><th>Where</th>
       <th>Comes back in</th><th>Now</th></tr></thead><tbody>
       ${acts.flatMap((a) => listedRespawns(a.respawns, database).map((spawn) => respawnRow(view.allActs ? a.act : null,
-        spawn, view.respawns, database)))}</tbody></table>
+        spawn, view.respawns, database, view.themes.get(spawn.map))))}</tbody></table>
     <p class="muted">Monsters that take 5 minutes or more to come back, including those on the Memory Rift maps open
       this week. A server restart brings them all back.</p>
     <script>${raw(RESPAWN_SCRIPT)}</script></section>`;

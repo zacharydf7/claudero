@@ -756,6 +756,11 @@ export class MariaDbStore implements Store {
     return rows[0] ? Number(rows[0].value) || 0 : 0;
   }
 
+  async serverTexts(name: string): Promise<string[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT value FROM mapreg WHERE varname = ?", [`$${name}$`]);
+    return rows.map((row) => String(row.value));
+  }
+
   async itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]> {
     if (!itemIds.length) return [];
     const kept = ([id, table]: [string, string]) =>

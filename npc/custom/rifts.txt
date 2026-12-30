@@ -87,6 +87,13 @@ function	script	F_RiftDay	{
 	return gettimestr("%b ", 8, .@noon) + atoi(gettimestr("%d", 8, .@noon));
 }
 
+// F_RiftTags <map>: what a menu says about a rift map behind everything else: its theme when it's featured (featured.txt),
+// and whether it has an MVP.
+function	script	F_RiftTags	{
+	return ($@RiftTheme[getarg(0)] ? ", " + $@RiftThemes$[$@RiftTheme[getarg(0)]] : "")
+		+ ($@RiftBoss[getarg(0)] ? ", MVP" : "");
+}
+
 // F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's, 8 for the Forge's
 // Heart's and 9 for the Unmade's (BAND_RIFTS in deploy/maps.py). It has no portal of its own: the camp's instance guide
 // (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the guide.
@@ -94,12 +101,20 @@ function	script	F_MemoryRift	{
 	.@count = $@RiftCount[getarg(0)];
 	.@shown = callfunc("F_RiftOpen", getarg(0), .@open);
 	.@power = callfunc("F_Power", 0);
-	// Menu options don't wrap, so each stays short: the map's name, its power and whether it has an MVP.
+	// The featured ones first
+	for (.@plain = 0; .@plain < 2; .@plain++) {
+		for (.@k = 0; .@k < .@shown; .@k++) {
+			if (!$@RiftTheme[.@open[.@k]] == .@plain)
+				.@at[.@n++] = .@open[.@k];
+		}
+	}
+	// Menu options don't wrap, so each stays short: the map's name, its power, its theme and whether it has an MVP.
 	for (.@k = 0; .@k < .@shown; .@k++) {
-		.@r = .@open[.@k];
+		.@r = .@at[.@k];
 		.@menu$ += $@RiftNames$[.@r] + ", "
-			+ callfunc("F_MapPower", $@RiftMaps$[.@r], $@RiftLevel[.@r], $@RiftLevel[.@r])
-			+ ($@RiftBoss[.@r] ? ", MVP" : "") + ":";
+			+ callfunc("F_MapPower", $@RiftMaps$[.@r], $@RiftLevel[.@r], $@RiftLevel[.@r]) + callfunc("F_RiftTags", .@r)
+			+ ":";
+		.@themes |= 1 << $@RiftTheme[.@r];
 	}
 	mes "[Memory Rift]";
 	mes "A tear in the air shows old hunting grounds.";
@@ -108,6 +123,12 @@ function	script	F_MemoryRift	{
 	else
 		mes "^777777(All " + .@count + " are open.)^000000";
 	mes "^777777(Each map shows the power it takes; yours is " + .@power + ".)^000000";
+	if (.@themes & ~1)
+		mes "^0000FFFeatured^000000 until Monday, at the top of the list:";
+	for (.@t = 1; .@t < getarraysize($@RiftThemes$); .@t++) {
+		if (.@themes & 1 << .@t)
+			mes "^0000FF" + $@RiftThemes$[.@t] + "^000000: " + $@RiftThemeSays$[.@t] + ".";
+	}
 	next;
 	.@k = select(.@menu$ + (callfunc("F_RiftKnown") ? "Search every rift" : "") + ":Leave it") - 1;
 	if (.@k == .@shown) {
@@ -116,7 +137,7 @@ function	script	F_MemoryRift	{
 	}
 	if (.@k > .@shown)
 		close;
-	.@r = .@open[.@k];
+	.@r = .@at[.@k];
 	setd "#RiftSeen_" + $@RiftMaps$[.@r], 1;	// for the bestiary's Memory Rifts list
 	close2;
 	warp $@RiftMaps$[.@r], $@RiftX[.@r], $@RiftY[.@r];

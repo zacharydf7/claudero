@@ -6,7 +6,7 @@ import { hasFeature } from "./garden.ts";
 const WEEK = 604800;
 // The rotation's weeks start on Monday at 00:00 UTC: 1 January 1970 was a Thursday (npc/custom/rifts.txt).
 const SHIFT = 3 * 86400;
-const weekOf = (ms: number) => Math.floor((ms / 1000 + SHIFT) / WEEK);
+export const weekOf = (ms: number) => Math.floor((ms / 1000 + SHIFT) / WEEK);
 const weekStart = (week: number) => new Date((week * WEEK - SHIFT) * 1000);
 
 /**
@@ -67,17 +67,46 @@ export const REACH_KEY = "RiftReach";
 const FIRST_RIFT = 1 << 1;
 export const riftReach = (arrays: Map<string, number[]>) => arrays.get(REACH_KEY)?.[0] ?? FIRST_RIFT;
 
-/** The words of a search without a plural's s or anything that isn't a letter or a digit, and its levels ("90-110"). */
+/** What's different about a featured map until Monday (npc/custom/featured.txt). */
+export interface Theme { name: string; says: string }
+/** The themes, by the number the game gives them, from 1. */
+export const THEMES: Theme[] = [
+  { name: "Echoing", says: "three times as many elites, and an Echo may answer when you beat one" },
+  { name: "Crowded", says: "twice as many monsters" },
+  { name: "Lucky", says: "cards drop twice as often" },
+];
+
+/** The game's variable with each rift's featured maps and their themes: "a1_rift076 2,a1_rift033 3". */
+export const FEATURED_KEY = "RiftFeatured";
+/** The game's variable with the week they're for. */
+export const FEATURED_WEEK_KEY = "RiftFeaturedWeek";
+/** The maps that are featured this week: none while the game hasn't saved a new week's yet. */
+export function riftThemes(featured: string[], week: number, now = Date.now()) {
+  return new Map(week === weekOf(now) ? featured.flatMap((rift) => rift.split(",")).filter(Boolean)
+    .map((entry): [string, Theme] => {
+      const [map, theme] = entry.split(" ");
+      return [map, THEMES[Number(theme) - 1]];
+    }) : []);
+}
+
+/**
+ * The words of a search without a plural's s or anything that isn't a letter or a digit, its levels ("90-110"), and the
+ * themes it asks for: all of them for "featured".
+ */
 function riftWords(text: string) {
   const words: string[] = [];
+  const themes: Theme[] = [];
   let levels = [0, Infinity];
   for (const typed of text.toLowerCase().split(/\s+/)) {
     const range = /^([1-9]\d*)-([1-9]\d*)?$/.exec(typed.replace(/[^\w-]/g, ""));
     if (range) levels = [Number(range[1]), Number(range[2] ?? Infinity)];
-    const word = range ? "" : typed.replace(/[^a-z0-9]/g, "").replace(/(?<=...)s$/, "");
+    const bare = range ? "" : typed.replace(/[^a-z0-9]/g, "");
+    const asked = THEMES.filter(({ name }) => bare === "featured" || bare === name.toLowerCase());
+    const word = asked.length ? "" : bare.replace(/(?<=...)s$/, "");
+    themes.push(...asked);
     if (word) words.push(word);
   }
-  return { words, levels };
+  return { words, levels, themes };
 }
 
 /**
@@ -86,6 +115,7 @@ function riftWords(text: string) {
  */
 export interface FoundRift {
   map: string; monsters: [monster: number, share: number][]; share: number; locked: boolean; open: boolean;
+  theme?: Theme;
 }
 
 /** Whether a character with that reach (riftReach) can't get to a map's rift, and whether they can go there now. */
@@ -96,21 +126,25 @@ export function riftAccess({ maps }: RiftData, db: Database, map: string, reach:
 
 /**
  * The rift maps a search finds, as @rift finds them in the game (F_RiftFind in npc/custom/rift_search.txt): those the
- * character can get to this week first, then those with more of it, then those nearer to their level. Without a word
- * or a level, it's where they can go.
+ * character can get to this week first, then those with more of it, or without a word the featured ones, then those
+ * nearer to their level. Without anything to look for, it's where they can go.
  */
 export function riftSearch(data: RiftData, db: Database, text: string,
-  { level, reach }: { level: number; reach: number }, now = Date.now()): FoundRift[] {
+  { level, reach, featured }: { level: number; reach: number; featured: Map<string, Theme> }, now = Date.now()):
+  FoundRift[] {
   const { maps } = data;
-  const { words, levels: [from, to] } = riftWords(text);
-  const all = !words.length && !from;
+  const { words, levels: [from, to], themes } = riftWords(text);
+  const all = !words.length && !from && !themes.length;
   return Object.entries(maps).flatMap(([map, rift]) => {
     const { locked, open } = riftAccess(data, db, map, reach, now);
+    const theme = featured.get(map);
     const by = words.length ? rift.finds.filter(([, , found]) => words.every((word) => ` ${found}`.includes(` ${word}`)))
       : [];
-    if (rift.level < from || rift.level > to || (words.length && !by.length) || (all && !open)) return [];
-    return [{ map, locked, open, share: by.reduce((sum, [, share]) => sum + share, 0),
+    if (rift.level < from || rift.level > to || (words.length && !by.length) || (all && !open)
+      || (themes.length && !themes.includes(theme!))) return [];
+    return [{ map, locked, open, theme, share: by.reduce((sum, [, share]) => sum + share, 0),
       monsters: by.flatMap(([monster, share]): [number, number][] => monster ? [[monster, share]] : []) }];
   }).sort((a, b) => Number(b.open) - Number(a.open) || b.share - a.share
+    || (words.length ? 0 : Number(!!b.theme) - Number(!!a.theme))
     || Math.abs(maps[a.map].level - level) - Math.abs(maps[b.map].level - level));
 }

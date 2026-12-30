@@ -3012,6 +3012,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->heir.strength != 0)
 		flag |= 256;
 
+	if (md->bolt.gold > 0)
+		flag |= 512;
+
 	if (!flag) { // No special status required.
 		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
 		// recalculates everything.
@@ -3331,6 +3334,12 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (flag&256) { // What its family has left it (family.hpp)
 		family_stats(*md, *status);
 		md->status.rhw.range = status->rhw.range;	// status_calc_bl_ doesn't copy the range
+	}
+
+	if (flag&512) { // Golden ones (bolt.hpp)
+		status->max_hp = static_cast<uint32>(std::min<int64>(static_cast<int64>(status->max_hp) * GOLD_HP, INT32_MAX));
+		status->hp = status->max_hp;
+		status->speed = GOLD_SPEED;
 	}
 
 	if (opt&SCO_FIRST) // Initial battle status

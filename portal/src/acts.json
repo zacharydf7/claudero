@@ -2718,6 +2718,20 @@
      "items": [],
      "counters": [],
      "feature": 128
+    },
+    {
+     "id": 98015,
+     "title": "Not Like I Remember",
+     "kind": "side",
+     "daily": null,
+     "giver": "Old Delver",
+     "place": "Hunter's Rest",
+     "area": "Any camp",
+     "description": "Every week a few of the maps in the ^0000FFMemory Rift^000000 are ^0000FFfeatured^000000: something on them isn't the way anybody remembers it. They come first in the rift's list in every camp, and ^0000FF@rift featured^000000 finds all of them. Beat any 25 monsters on them. Then tell whoever opens the rift in any camp.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "feature": 256
     }
    ],
    "respawns": [

@@ -41,7 +41,8 @@ function	script	F_RiftKnown	{
 //===== What a search finds ==================================
 // F_RiftWords <text>, <words$>, <levels>: fills <words$> with the words to look for in lower case, without anything
 // that isn't a letter or a digit and without a plural's s, and <levels> with the lowest and highest level when the text
-// has some, such as "90-110" or "90-". Returns the number of words.
+// has some, such as "90-110" or "90-", and third a bit for each theme of featured maps (featured.txt) it asks for: all of
+// them for "featured". Returns the number of words.
 function	script	F_RiftWords	{
 	explode(.@typed$, strtolower(getarg(0)), " ");
 	for (.@i = 0; .@i < getarraysize(.@typed$); .@i++) {
@@ -63,7 +64,11 @@ function	script	F_RiftWords	{
 		.@long = getstrlen(.@word$);
 		if (.@long > 3 && charat(.@word$, .@long - 1) == "s")
 			.@word$ = substr(.@word$, 0, .@long - 2);
-		if (.@word$ != "")
+		.@theme = inarray($@RiftThemeWords$, .@word$);
+		if (.@theme >= 0) {
+			.@themes |= .@theme ? 1 << .@theme : 14;
+			set getelementofarray(getarg(2), 2), .@themes;
+		} else if (.@word$ != "")
 			set getelementofarray(getarg(1), .@n++), .@word$;
 	}
 	return .@n;
@@ -71,8 +76,9 @@ function	script	F_RiftWords	{
 
 // F_RiftFind <text>, <maps>, <keys>: fills <maps> with the maps that the text finds, as indexes into $@RiftMaps$, and
 // returns how many. The highest of <keys> is the one to show first: where the attached player can go this week comes
-// before anywhere else, then what has more of it, then what's nearer to their level. All of the words have to start a
-// word in the same entry of $@RiftFind$, which is a monster's or the map's name. No text at all finds where they can go.
+// before anywhere else, then what has more of it, or without a word to look for what's featured, then what's nearer to
+// their level. All of the words have to start a word in the same entry of $@RiftFind$, which is a monster's or the map's
+// name. No text at all finds where they can go.
 function	script	F_RiftFind	{
 	freeloop(1);
 	.@words = callfunc("F_RiftWords", getarg(0), .@word$, .@level);
@@ -88,7 +94,9 @@ function	script	F_RiftFind	{
 	for (.@m = 0; .@m < .@maps; .@m++) {
 		if (.@level[1] && ($@RiftLevel[.@m] < .@level[0] || $@RiftLevel[.@m] > .@level[1]))
 			continue;
-		if (!.@words && !.@level[1] && !.@open[.@m])
+		if (.@level[2] && !(.@level[2] & 1 << $@RiftTheme[.@m]))
+			continue;
+		if (!.@words && !.@level[1] && !.@level[2] && !.@open[.@m])
 			continue;
 		.@share = 0;
 		if (.@words) {
@@ -113,7 +121,8 @@ function	script	F_RiftFind	{
 		.@off = $@RiftLevel[.@m] - BaseLevel;
 		if (.@off < 0)
 			.@off = -.@off;
-		set getelementofarray(getarg(2), .@n), .@open[.@m] * 1000000 + .@share * 1000 + 999 - .@off;
+		set getelementofarray(getarg(2), .@n), .@open[.@m] * 1000000 + (.@words ? .@share : $@RiftTheme[.@m] > 0) * 1000 +
+			999 - .@off;
 		.@n++;
 	}
 	return .@n;
@@ -153,7 +162,8 @@ function	script	F_RiftAsk	{
 	mes "[Memory Rifts]";
 	mes "Think of a ^0000FFmonster^000000, a ^0000FFplace^000000, a ^0000FFkind^000000 such as \"fire demon\", or " +
 		"^0000FFlevels^000000 such as \"90-110\".";
-	mes "^777777(You can also add it to the command, as in @rift orc." + (.@n ? " Your favorites are below." : "") +
+	mes "^777777(Or ^0000FFfeatured^777777, for this week's featured maps. You can add any of these to the command, as " +
+		"in @rift orc." + (.@n ? " Your favorites are below." : "") +
 		")^000000";
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@m = inarray($@RiftMaps$, .@map$[.@i]);
@@ -185,7 +195,7 @@ function	script	F_RiftAsk	{
 function	script	F_RiftResults	{
 	.@n = callfunc("F_RiftFind", getarg(0), .@map, .@key);
 	.@words = callfunc("F_RiftWords", getarg(0), .@word$, .@level);
-	if (.@words || .@level[1])
+	if (.@words || .@level[1] || .@level[2])
 		.@for$ = getarg(0);
 	if (!.@n) {
 		mes "[Memory Rifts]";
@@ -231,7 +241,7 @@ function	script	F_RiftResults	{
 }
 
 // F_RiftLine <map>: a rift map in a menu, which cuts lines at 46 letters: its name, its level, and that the attached
-// player can't get to its rift, the day it opens, or whether it has an MVP.
+// player can't get to its rift, the day it opens, or its theme when it's featured and whether it has an MVP.
 function	script	F_RiftLine	{
 	.@line$ = $@RiftNames$[getarg(0)] + " (" + $@RiftLevel[getarg(0)] + ")";
 	if (!callfunc("F_RiftReached", callfunc("F_RiftPool", getarg(0))))
@@ -239,7 +249,7 @@ function	script	F_RiftLine	{
 	.@when = callfunc("F_RiftWhen", getarg(0));
 	if (.@when)
 		return .@line$ + ", " + callfunc("F_RiftDay", .@when);
-	return .@line$ + ($@RiftBoss[getarg(0)] ? ", MVP" : "");
+	return .@line$ + callfunc("F_RiftTags", getarg(0));
 }
 
 // F_RiftMap <map>, <text>: one rift map: what lives there, with what the text looks for first, a way in, and the
@@ -269,6 +279,9 @@ function	script	F_RiftMap	{
 		mes "Level " + $@RiftLevel[.@m] + ", power " + callfunc("F_MapPower", $@RiftMaps$[.@m], $@RiftLevel[.@m],
 			$@RiftLevel[.@m]) + ". Yours is " + callfunc("F_Power", 0) + ".";
 		mes implode(.@wanted$, ", ") + (.@a + .@b > 8 ? " and more." : ".");
+		if ($@RiftTheme[.@m])
+			mes "^0000FF" + $@RiftThemes$[$@RiftTheme[.@m]] + "^000000 until Monday: " +
+				$@RiftThemeSays$[$@RiftTheme[.@m]] + ".";
 		if (.@why$ != "")
 			mes "^777777" + .@why$ + "^000000";
 		.@pick = select((.@why$ == "" ? "Go there" : "") + ":" + (.@mine ? "Take it off your favorites" :
@@ -333,11 +346,8 @@ function	script	F_RiftOffer	{
 		setquest 98014;
 		return;
 	}
-	if (!(#Features & 64))
+	if (!(#Features & 64) || callfunc("F_Learning"))
 		return;
-	for (.@q = 98001; .@q <= 98013; .@q++)
-		if (checkquest(.@q) == 1)
-			return;
 	setquest 98014;
 	dispbottom "Whoever opens your camp's Memory Rift has something to show you. Your quest log says what.", 0x99DD77;
 	return;
@@ -383,10 +393,13 @@ function	script	F_RiftQuest	{
 	close;
 }
 
-// F_RiftMarks: the marks over a guide who opens the Memory Rift, for whoever has Something in Mind.
+// F_RiftMarks: the marks over a guide who opens the Memory Rift, for whoever has Something in Mind or Not Like I Remember
+// (featured.txt).
 function	script	F_RiftMarks	{
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(98014) == 1 && RiftMind < $@RiftMindKills";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(98014) == 1 && RiftMind >= $@RiftMindKills";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(98015) == 1 && RiftOdd < $@RiftOddKills";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(98015) == 1 && RiftOdd >= $@RiftOddKills";
 	return;
 }
 

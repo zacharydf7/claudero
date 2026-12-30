@@ -440,6 +440,8 @@ export interface Store {
   monsterRecord(accountId: number, monsterId: number, cards: number[]): Promise<MonsterRecord>;
   /** A permanent global number variable's value ($<name>, in mapreg), as the map server last saved it, or 0. */
   serverNumber(name: string): Promise<number>;
+  /** A permanent global text array's values ($<name>$, in mapreg), as the map server last saved them. */
+  serverTexts(name: string): Promise<string[]>;
   /** Where the account has any of `itemIds`: storage, then its lockers, then its characters in
    * select-screen order. */
   itemHoldings(accountId: number, itemIds: number[]): Promise<ItemHolding[]>;

@@ -4398,6 +4398,13 @@ QuestInfoList[98014] = {
 	},
 	Summary = "Any camp"
 }
+QuestInfoList[98015] = {
+	Title = "Not Like I Remember",
+	Description = {
+		"Every week a few of the maps in the ^0000FFMemory Rift^000000 are ^0000FFfeatured^000000: something on them isn't the way anybody remembers it. They come first in the rift's list in every camp, and ^0000FF@rift featured^000000 finds all of them. Beat any 25 monsters on them. Then tell whoever opens the rift in any camp."
+	},
+	Summary = "Any camp"
+}
 QuestInfoList[98008] = {
 	Title = "The Lodgers: Something Next Door",
 	Description = {

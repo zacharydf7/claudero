@@ -8942,6 +8942,15 @@ are gone (src/map/bolt.hpp).
 
 ---------------------------------------
 
+*gild(<kills>,<range>)
+
+Turns one of the ordinary monsters within <range> cells of the attached player golden: it's bigger and
+tougher, runs from everybody, and is gone after 30 seconds, but it drops what <kills> of its kind would. It
+rolls for its own card only once, at 5% or more, and drops each piece of gear on its drop list once at most.
+Returns its GID, or 0 when none of the monsters there can be (src/map/bolt.hpp).
+
+---------------------------------------
+
 *unitgoback(<GID>)
 
 Sends a monster with GoesBack back to its image right away, with all its HP. Returns false if
@@ -9230,6 +9239,7 @@ Parameters (indexes) for monsters are:
 		it, as if it had come with them)
 	UMOB_HIRED_BY (read only: the GID of the player it works for since they gave it a hat, or 0)
 	UMOB_THREAD (read only: the number of the thread it's tied to, or 0)
+	UMOB_GOLD (read only: how many kills' worth of loot a golden monster has (gild), or 0)
 	UMOB_CUT_OFF (read only: the number of the ring of ink that cuts the monster off, SC_CUT_OFF, or 0)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)

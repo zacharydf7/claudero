@@ -230,8 +230,19 @@ OnNPCKillEvent:
 		// makeitem counts what it drops as the monster's extra loot while @DropMob names it, for the portal's monster
 		// pages (#119).
 		@DropMob = .@mob;
-		callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
-			.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare, .@vows, .@gid;
+		// A golden monster has the loot of many (featured.txt), which flies in all directions.
+		for (.@kill = 0; .@kill < .@unit[UMOB_GOLD] || !.@kill; .@kill++) {
+			if (.@kill) {
+				.@tx = .@unit[UMOB_X] + rand(-2, 2);
+				.@ty = .@unit[UMOB_Y] + rand(-2, 2);
+				if (checkcell(strcharinfo(3), .@tx, .@ty, cell_chkpass)) {
+					.@x = .@tx;
+					.@y = .@ty;
+				}
+			}
+			callsub S_Roll, .@mob, .@level, .@x, .@y, .@unit[UMOB_ELITE], .@unit[UMOB_ELITEMODS],
+				.@unit[UMOB_EXORCISED], .@unit[UMOB_DROPRATE], .@rare, .@vows, .@gid;
+		}
 		@DropMob = 0;
 	}
 	attachrid .@aids[0];

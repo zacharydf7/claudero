@@ -53,19 +53,24 @@ NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 14
              'amicitia1': ((242, 244), (248, 244, 2, 2))}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
-# The rift's menu cuts off entries longer than this ("<name>, level <n>, MVP"), so these long official names are
-# shortened in it. A name can't contain a colon either, since select() splits its options on colons.
-MENU_WIDTH = 44
+# A menu cuts off entries longer than this ("<name> (<level>), Crowded, MVP", F_RiftLine), so these long official names
+# are shortened in it. A name can't contain a colon either, since select() splits its options on colons.
+MENU_WIDTH = 46
 SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower Level - ", "Thanatos "),
-         ("Thanatos Tower Upper Level", "Thanatos Upper"), ("Abandoned Place", "Abandoned"),
-         ("Mt.Mjolnir North Area", "Mjolnir North"), ("Mt.Mjolnir South Area", "Mjolnir South"),
+         ("Thanatos Tower Upper Level", "Thanatos Upper"), ("Abandoned Place", "Ruins"),
+         ("Mt.Mjolnir North Area", "Mjolnir N."), ("Mt.Mjolnir South Area", "Mjolnir S."),
          ("Glastheim Underground ", "Glastheim "), ("Sograt Desert - Dimensional Rift", "Sograt Rift"),
          ("Lighthalzen Field 2 (Grim Reaper's Valley)", "Grim Reaper's Valley"),
          ("Skellington, a Solitary Village in Niflheim", "Skellington"),
          ("Battle Field in the Underground Forest", "Underground Battlefield"),
-         ("Rudus, Experiment Waste Disposal", "Rudus Waste Disposal"),
-         ("Scaraba Hole - Nightmare Mode", "Scaraba Hole (Nightmare)"),
-         ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge")]
+         ("Rudus, Experiment Waste Disposal", "Rudus Disposal"),
+         ("Scaraba Hole - Nightmare Mode", "Scaraba Nightmare"),
+         ("Abyss Lakes Underground Cave", "Abyss Lakes Cave"), ("El Mes Gorge (Valley of Abyss)", "El Mes Gorge"),
+         ("Outskirts of Kamidal Mountain", "Kamidal Outskirts"), ("Thanatos Room of Angel", "Thanatos Angels"),
+         ("The Lowest Cave in Glastheim", "Lowest Cave in Glastheim"), ("Freya's Sacred Precinct", "Freya's Precinct"),
+         ("Audumra Grass Land", "Audumra Grass"), ("The Peach Blossom Land", "Peach Blossom Land"),
+         ("Somatology Laboratory", "Somatology Lab"), ("Cursed Abbey Dungeon", "Cursed Abbey"),
+         ("Amatsu Underground Shrine", "Amatsu Shrine")]
 
 MINUTE = 60000
 NO_PLACE = re.compile(r'^([\w@-]+)(\t(?:boss_)?monster\t)')  # a spawn line that leaves out where, for the whole map
@@ -76,6 +81,7 @@ PLANTS = range(1078, 1086)  # the plants and mushrooms that only stand there, wh
 
 
 FEW = 3  # the most of one rare monster a map can have and still leave gravestones
+SPARSE = 20  # a map with fewer monsters than this is never featured (featured.txt)
 
 
 def quicken(line, mobs, few):
@@ -233,7 +239,7 @@ def main():
         names[source] += f' ({source})'
     too_long = []
     for act, _, source, _, level, boss in rifts:
-        entry = f'{names[source]}, level {level}' + (', MVP' if boss else '')
+        entry = f'{names[source]} ({level}), Crowded' + (', MVP' if boss else '')
         if len(entry) > MENU_WIDTH or ':' in entry:
             too_long.append(entry)
     if too_long:
@@ -253,8 +259,9 @@ def main():
             '\t// Each act\'s maps start at $@RiftStart[<act>], in the order the weekly rotation works through them, and',
             '\t// a third-class band\'s after the acts\'. $@RiftPool$: whose rift it is.',
             '\t// $@RiftNames$: its name in the menu. $@RiftLevel: its monsters\' average level. $@RiftBoss: 1 if an',
-            '\t// MVP spawns there. $@RiftFind$: what the search finds it by, "|<monster>:<percent of the map> <words>"',
-            '\t// for each kind of monster, and first the map\'s own names, with 0 for the monster (rift_search.txt).',
+            '\t// MVP spawns there. $@RiftSparse: 1 if it has too few monsters to be featured (featured.txt).',
+            '\t// $@RiftFind$: what the search finds it by, "|<monster>:<percent of the map> <words>" for each kind of',
+            '\t// monster, and first the map\'s own names, with 0 for the monster (rift_search.txt).',
             '\tsetarray $@RiftPool$[1], %s;' % ', '.join(f'"{BAND_RIFTS[a][1] if a in BAND_RIFTS else f"Act {a}"}"'
                                                          for a in RIFTS),
             '\tsetarray $@RiftStart[1], %s;' % ', '.join(str(start[a]) for a in RIFTS),
@@ -264,8 +271,10 @@ def main():
         title = names[source].replace('"', '\\"')
         searched[name] = finds([names[source], rift_title(source, shown), source], living[name], mobs, cards)
         head.append('\t$@RiftMaps$[%d] = "%s"; $@RiftNames$[%d] = "%s"; $@RiftX[%d] = %d; $@RiftY[%d] = %d; '
-                    '$@RiftLevel[%d] = %d;%s' % (i, name, i, title, i, x, i, y, i, level,
-                                                ' $@RiftBoss[%d] = 1;' % i if boss else ''))
+                    '$@RiftLevel[%d] = %d;%s%s' % (i, name, i, title, i, x, i, y, i, level,
+                                                  ' $@RiftBoss[%d] = 1;' % i if boss else '',
+                                                  ' $@RiftSparse[%d] = 1;' % i
+                                                  if sum(living[name].values()) < SPARSE else ''))
         entries = '|'.join(f'{mob}:{share} {words}' for mob, share, words in searched[name])
         head.append(f'\t$@RiftFind$[{i}] = "{entries}";')
     head += ['\tend;', '}']

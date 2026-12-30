@@ -19552,6 +19552,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_HAT, md->hats.on);
 			getunitdata_sub(UMOB_HIRED_BY, md->hats.boss);
 			getunitdata_sub(UMOB_THREAD, md->thread);
+			getunitdata_sub(UMOB_GOLD, md->bolt.gold);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -20763,6 +20764,20 @@ BUILDIN_FUNC(mobhole)
 		return SCRIPT_CMD_FAILURE;
 	}
 	bolt_hole(m, script_getnum(st, 3), script_getnum(st, 4));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Turns one of the ordinary monsters close to the attached player golden (bolt.hpp), worth the loot of that many kills.
+/// Returns its GID, or 0 when none of them can.
+///
+/// gild(<kills>,<range>)
+BUILDIN_FUNC(gild)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, bolt_gild(*sd, script_getnum(st, 2), script_getnum(st, 3)));
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29473,6 +29488,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(drawthread,"i*"),
 	BUILDIN_DEF(laythread,"i*"),
 	BUILDIN_DEF(mobhole,"sii"),
+	BUILDIN_DEF(gild,"ii"),
 	BUILDIN_DEF(unitgoback,"i"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),

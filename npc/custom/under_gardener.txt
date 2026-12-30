@@ -12,6 +12,15 @@
 //= UnderSaid is the last part whose opening scene the character has heard.
 //============================================================
 
+// F_Learning: whether the attached character has a quest under way that teaches a feature.
+function	script	F_Learning	{
+	for (.@q = 98001; .@q <= 98015; .@q++) {
+		if (checkquest(.@q) == 1)
+			return true;
+	}
+	return false;
+}
+
 // F_FeatureQuests: gives the attached character The Packet once they've finished The Rotwood Den (90002) or are level 20,
 // unless their account's garden is open, which takes the quest away again. The login event can run before the quest log
 // has loaded, when every quest reads -1, so a character without The Road Out is left alone.
@@ -33,8 +42,8 @@ function	script	F_FeatureQuests	{
 	callfunc "F_VisitQuest";
 	callfunc "F_DrillOffer";
 	callfunc "F_RiftOffer";
-	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2) || checkquest(98013) == 1
-		|| checkquest(98014) == 1)
+	callfunc "F_OddOffer";
+	if (.@has || callfunc("F_GardenOpen") || (BaseLevel < 20 && checkquest(90002) != 2) || callfunc("F_Learning"))
 		return;
 	setquest 98001;
 	dispbottom "A packet of seeds is waiting in Mossgate Gardens. Your quest log says where.", 0x99DD77;

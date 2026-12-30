@@ -720,6 +720,7 @@ enum e_mapflag : int16 {
 	MF_ECHO, // <value> percent of every blow lands again on the same spot, 4 seconds later (echo.hpp)
 	MF_AGING, // Monsters age in gold water and get younger in silver, by <value> (e_aging in age.hpp)
 	MF_GOBACK, // Monsters go back to where they were first hurt, and players every <value> seconds (goback.hpp)
+	MF_FEATURED, // A Memory Rift's map with a theme (e_featured in featured.hpp) this week
 	MF_MAX
 };
 

@@ -133,7 +133,7 @@ def shared_texts(texts):
             given = re.search(r'\breturn\b(?=.*[$"])', blank(statement), re.S)
             if given:
                 known, _ = longest_texts(parts, shared)
-                found = Expression(statement[given.end():], known).all()
+                found = Expression(statement[given.end():], shared | known).all()
                 shared[name[1]] = max([*found, shared.get(name[1], '')], key=width)
     return shared
 
@@ -176,6 +176,11 @@ class MenuWidthTests(unittest.TestCase):
                   '.@menu$ += "Nobody:";\nselect(.@menu$ + "Leave");')
         self.assertEqual(wide_options(script, shared), ['The Keeper of the Lighthouse, away for a long while yet'])
 
+    def test_shared_texts_should_know_what_a_function_returns_when_given_a_server_wide_list(self):
+        shared = shared_texts(['OnInit:\n\tsetarray $@Kinds$[1], "odd", "crowded";\n',
+                               'function\tscript\tF_Kind\t{\n\treturn ", " + $@Kinds$[.@k];\n}'])
+        self.assertEqual(shared['F_Kind'], ', crowded')
+
     def test_wide_options_should_measure_each_entry_when_given_a_menu_joined_from_a_list(self):
         script = '.@menu$[.@i] = "Hearth loaf (+100% HP and SP recovery, even while walking)";\nselect(implode(.@menu$, ":"));'
         self.assertEqual(wide_options(script), ['Hearth loaf (+100% HP and SP recovery, even while walking)'])
@@ -189,6 +194,7 @@ class MenuWidthTests(unittest.TestCase):
         scripts = {path: path.read_text(encoding='utf-8', errors='replace')
                    for path in sorted((ROOT / 'npc/custom').rglob('*.txt'))}
         shared = shared_texts(scripts.values())
+        shared['F_RiftTags'] = ', MVP'    # test_rifts.py measures each rift map with its own theme and MVP
         for path, text in scripts.items():
             with self.subTest(path=path.relative_to(ROOT).as_posix()):
                 self.assertEqual(wide_options(text, shared), [],

@@ -77,7 +77,7 @@ import { HALL_KEYS, type HallData, hallBests, hallOpen, hallRecord } from "./hal
 import { hallTab } from "./hallViews.ts";
 import { ROOT_KEYS, type RootData, rootDepths, rootOpen, rootRecord } from "./root.ts";
 import { rootTab } from "./rootViews.ts";
-import { REACH_KEY, type RiftData, riftReach, riftSearch, riftsOpen } from "./rifts.ts";
+import { FEATURED_KEY, FEATURED_WEEK_KEY, REACH_KEY, type RiftData, riftReach, riftSearch, riftsOpen, riftThemes } from "./rifts.ts";
 import { riftsHref, riftsTab } from "./riftsViews.ts";
 import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSettingsText, MAX_LOOT_FILTERS,
   parseLootSettings } from "./lootFilter.ts";
@@ -341,10 +341,15 @@ export function createApp(options: AppOptions): Hono<Env> {
       askedMap: c.req.query("map") ?? null, shrineEnd, nowSeconds: now() });
   };
 
-  // The acts' and events' slow spawns that `match`, with the timers of their dead monsters.
+  const featuredRifts = async () => riftThemes(await store.serverTexts(FEATURED_KEY),
+    await store.serverNumber(FEATURED_WEEK_KEY), now() * 1000);
+
+  // The acts' and events' slow spawns that `match`, with the timers of their dead monsters and the featured maps.
   const slowSpawns = async (match: (spawn: ActRespawn) => boolean) => {
     const spawns = [...acts.acts.flatMap((a) => a.respawns), ...events.events.flatMap((e) => e.respawns)].filter(match);
-    return { spawns, timers: await store.respawnTimers([...new Set(spawns.map((s) => s.map))]) };
+    const [timers, themes] = await Promise.all([store.respawnTimers([...new Set(spawns.map((s) => s.map))]),
+      featuredRifts()]);
+    return { spawns, timers, themes };
   };
 
   // Signed in, a monster's page also shows the account's kills and drops of it, and a character's chances.
@@ -784,9 +789,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   // shows its `error` on the search it came from (`query`).
   const showRifts = async (c: Context<Env>, error: string | null = null, query = (c.req.query("q") ?? "").trim()) => {
     const { accountId } = me(c);
-    const [numbers, characters, record, streaks, favorites, all] = await Promise.all([
+    const [numbers, characters, record, streaks, favorites, all, featured] = await Promise.all([
       store.accountNumbers(accountId, TAB_KEYS), store.accountCharacters(accountId), store.accountJournal(accountId),
-      store.accountStreaks(accountId), store.riftFavorites(accountId), store.webRequests(accountId, REQUESTS_READ)]);
+      store.accountStreaks(accountId), store.riftFavorites(accountId), store.webRequests(accountId, REQUESTS_READ),
+      featuredRifts()]);
     const online = characters.find((ch) => ch.online) ?? null;
     const request = online && all.find((r) => r.kind === "RiftGo" && r.charId === online.charId);
     const last = request && now() - request.createdAt.getTime() / 1000 < RIFT_GO_SECONDS ? request : null;
@@ -795,8 +801,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const reach = riftReach(who ? await store.characterArrays(accountId, who.charId, [REACH_KEY]) : new Map());
     const reload = !error && last && settling(last) ? PENDING_REFRESH_SECONDS : 0;
     return page(c, "Journal", journalFrame(journal, database, record, streaks, { tab: "rifts", open: openTabs(numbers) },
-      now(), riftsTab(rifts, database, { query, reach, online, last, error, all: c.req.query("all") === "1",
-        found: riftSearch(rifts, database, query, { level: who?.baseLevel ?? 1, reach }, now() * 1000),
+      now(), riftsTab(rifts, database, { query, reach, featured, online, last, error, all: c.req.query("all") === "1",
+        found: riftSearch(rifts, database, query, { level: who?.baseLevel ?? 1, reach, featured }, now() * 1000),
         favorites: favorites.filter((map) => map in rifts.maps) })),
       error ? 400 : 200, reload);
   };
@@ -1279,11 +1285,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const allActs = c.req.query("respawns") === "all";
     const spawnMaps = acts.acts.filter((a) => allActs || a.act === act)
       .flatMap((a) => listedRespawns(a.respawns, database).map((r) => r.map));
-    const [entries, features, progress, respawns] = await Promise.all([
+    const [entries, features, progress, respawns, themes] = await Promise.all([
       character ? store.characterQuests(accountId, character.charId) : [], store.accountNumbers(accountId, ["#Features"]),
-      store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)])]);
+      store.accountActs(accountId), store.respawnTimers([...new Set(spawnMaps)]), featuredRifts()]);
     const log = logWithFeatures(acts.acts.flatMap((a) => a.quests), entries, features.get("#Features")?.[0] ?? 0);
-    return page(c, "Acts", actsPage(acts, database, { act, characters, character, log, progress, allActs, respawns }));
+    return page(c, "Acts", actsPage(acts, database, { act, characters, character, log, progress, allActs, respawns,
+      themes }));
   });
 
   // The calendar events, with one of the account's characters' progress (chosenCharacter) and the account's.

@@ -48,6 +48,7 @@ export class MemoryStore implements Store {
   monsterVars = new Map<number, AccountVariable[]>();
   /** Permanent global number variables, by name without the $. */
   serverNumbers = new Map<string, number>();
+  serverTextArrays = new Map<string, string[]>();
   respawns: RespawnTimer[] = [];
   /** The highest gear step re-forged to by kind of slot, by account. */
   reforged = new Map<number, number[]>();
@@ -404,6 +405,10 @@ export class MemoryStore implements Store {
 
   async serverNumber(name: string) {
     return this.serverNumbers.get(name) ?? 0;
+  }
+
+  async serverTexts(name: string) {
+    return this.serverTextArrays.get(name) ?? [];
   }
 
   async itemHoldings(accountId: number, itemIds: number[]) {

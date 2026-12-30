@@ -515,6 +515,14 @@ change as soon as a script sets or removes it.
 
 ---------------------------------------
 
+*featured	<theme>
+
+A Memory Rift's map is featured this week: its MVPs and rare spawns come back in half the time, and with
+theme 1 there are more elites, with 2 twice as many ordinary monsters, and with 3 twice as many cards
+(src/map/featured.hpp). npc/custom/featured.txt sets it.
+
+---------------------------------------
+
 *dropbonus	<percent>
 
 Monsters on a map drop their items <percent>% more often, like the item drop bonuses from

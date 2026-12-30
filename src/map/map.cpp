@@ -38,6 +38,7 @@
 #include "duel.hpp"
 #include "echo.hpp"
 #include "elemental.hpp"
+#include "featured.hpp"
 #include "keystone.hpp"
 #include "followed.hpp"
 #include "hats.hpp"
@@ -4956,6 +4957,15 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 				nullpo_retr(false, args);
 
 				mapdata->setMapFlag(mapflag, args->flag_val);
+			} else
+				mapdata->setMapFlag(mapflag, false);
+			break;
+		case MF_FEATURED:
+			if (status) {
+				nullpo_retr(false, args);
+
+				mapdata->setMapFlag(mapflag, args->flag_val);
+				featured_fill(m);
 			} else
 				mapdata->setMapFlag(mapflag, false);
 			break;

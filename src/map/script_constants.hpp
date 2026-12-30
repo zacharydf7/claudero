@@ -547,6 +547,7 @@
 	export_constant(MF_ECHO);
 	export_constant(MF_AGING);
 	export_constant(MF_GOBACK);
+	export_constant(MF_FEATURED);
 
 	/* setcell types */
 	export_constant(CELL_WALKABLE);
@@ -4168,6 +4169,7 @@
 	export_constant(UMOB_STOPPED);
 	export_constant(UMOB_ECHOED);
 	export_constant(UMOB_GOBACK);
+	export_constant(UMOB_GOLD);
 
 	/* unit control - homunculus */
 	export_constant(UHOM_SIZE);

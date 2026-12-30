@@ -540,6 +540,7 @@ enum unitdata_mobtypes {
 	UMOB_STOPPED,
 	UMOB_ECHOED,
 	UMOB_GOBACK,
+	UMOB_GOLD,
 };
 
 enum unitdata_homuntypes {

@@ -1445,6 +1445,8 @@ Body:
     Title: The Wooden Guard
   - Id: 98014
     Title: Something in Mind
+  - Id: 98015
+    Title: Not Like I Remember
   # Notes: what a quest's clues say, in the quest log from the last clue until the quest is done (F_ClueNotes).
   - Id: 97001
     Title: "Notes: The Gardener's Journal"

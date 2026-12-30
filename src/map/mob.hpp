@@ -638,6 +638,7 @@ mob_data* mob_spawn_dataset(struct spawn_data *data);
 int32 mob_spawn(mob_data *md);
 TIMER_FUNC(mob_delayspawn);
 int32 mob_setdelayspawn(mob_data *md);
+bool mob_is_ordinary(const spawn_data &spawn);
 /// How long it takes until the next hit on a monster with Pricks hurts, in milliseconds
 constexpr t_tick MOB_PRICKS = 500;
 void mob_prick(mob_data &md, map_session_data &sd, t_tick tick);

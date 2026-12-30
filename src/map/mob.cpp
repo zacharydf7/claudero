@@ -28,6 +28,7 @@
 #include "bolt.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
+#include "featured.hpp"
 #include "followed.hpp"
 #include "hats.hpp"
 #include "goback.hpp"
@@ -1055,6 +1056,16 @@ int32 mob_linksearch(block_list *bl,va_list ap)
 	return 0;
 }
 
+/// A dead monster that the portal lists (#116) is back, or won't be: takes its row out.
+static void mob_unlist_respawn(mob_data &md)
+{
+	if (!md.respawn_listed)
+		return;
+	if (SQL_ERROR == Sql_Query(mmysql_handle, "DELETE FROM `respawn_timer` WHERE `gid` = %d", md.id))
+		Sql_ShowDebug(mmysql_handle);
+	md.respawn_listed = false;
+}
+
 /*==========================================
  * mob spawn with delay (timer function)
  *------------------------------------------*/
@@ -1070,7 +1081,12 @@ TIMER_FUNC(mob_delayspawn){
 			return 0;
 		}
 		md->spawn_timer = INVALID_TIMER;
-		mob_spawn(md);
+		// A map that isn't Crowded anymore has too many (featured.hpp).
+		if (md->spawn != nullptr && md->spawn->active > featured_amount(*md->spawn)) {
+			mob_unlist_respawn(*md);
+			unit_free(md, CLR_OUTSIGHT);
+		} else
+			mob_spawn(md);
 	}
 	return 0;
 }
@@ -1120,6 +1136,7 @@ static int32 mob_elite_rate(const mob_data& md)
 	const int64 lure_boost = mapreg_readreg(add_str("$@EliteLureBoost"));
 	const int64 now = static_cast<int64>(time(nullptr));
 	const int64 week = (now + 3 * 86400) / 604800;	// F_CardBountyWeek: weeks start on Monday at 00:00 UTC
+	const int64 theme = featured_theme(md.m) == FEATURED_ECHOING ? FEATURED_ELITES : 0;
 	int64 rate = 100;
 	s_mapiterator* iter = mapit_getallusers();
 
@@ -1145,13 +1162,21 @@ static int32 mob_elite_rate(const mob_data& md)
 		rate = std::max<int64>(rate, 100 + boost);
 	}
 	mapit_free(iter);
-	return static_cast<int32>(rate);
+	return static_cast<int32>(rate + theme);
 }
 
 /// Whether the monster is a rare spawn, by the bestiary's $@BestRare (deploy/bestiary/build.py).
 static bool mob_is_rare(int32 mob_id)
 {
 	return mapreg_readreg(reference_uid(add_str("$@BestRare"), mob_id)) != 0;
+}
+
+/// Whether a spawn line's monsters are ordinary ones: no bosses, no rare spawns, and nothing that gives no EXP
+bool mob_is_ordinary(const spawn_data &spawn)
+{
+	const std::shared_ptr<s_mob_db> db = mob_db.find(spawn.id);
+
+	return !spawn.state.boss && db->get_bosstype() == BOSSTYPE_NONE && db->base_exp > 0 && !mob_is_rare(spawn.id);
 }
 
 /*==========================================
@@ -1191,6 +1216,10 @@ int32 mob_setdelayspawn(mob_data *md)
 	if (battle_config.devoted_rare_respawn_rate != 100 && mob_is_rare(md->spawn->id)
 		&& mob_map_devotion(md->spawn->m) > 0)
 		spawntime = spawntime / 100 * battle_config.devoted_rare_respawn_rate;
+	// So does it, and an MVP, on a featured map (featured.hpp)
+	if (featured_theme(md->spawn->m) != FEATURED_NOT
+		&& (db->get_bosstype() == BOSSTYPE_MVP || mob_is_rare(md->spawn->id)))
+		spawntime = spawntime / 100 * FEATURED_RESPAWN;
 
 	spawntime = u32max(1000, spawntime); //Monsters should never respawn faster than 1 second
 
@@ -1253,7 +1282,7 @@ static void mob_roll_elite(mob_data& md)
 	md.age = 0;
 	memcpy(md.name, md.spawn->name, NAME_LENGTH);
 
-	if (md.spawn->state.boss || md.db->get_bosstype() != BOSSTYPE_NONE || md.db->base_exp == 0 || mob_is_rare(md.mob_id))
+	if (!mob_is_ordinary(*md.spawn))
 		return;
 
 	// More elites while boosted accounts are on the map (#99, #162), and Exalted ones with more modifiers
@@ -1519,11 +1548,7 @@ int32 mob_spawn (mob_data *md)
 	t_tick tick = gettick();
 
 	md->next_thinktime = tick;
-	if (md->respawn_listed) {
-		if (SQL_ERROR == Sql_Query(mmysql_handle, "DELETE FROM `respawn_timer` WHERE `gid` = %d", md->id))
-			Sql_ShowDebug(mmysql_handle);
-		md->respawn_listed = false;
-	}
+	mob_unlist_respawn(*md);
 	if (md->prev != nullptr)
 		unit_remove_map(md,CLR_RESPAWN);
 	else
@@ -1576,11 +1601,11 @@ int32 mob_spawn (mob_data *md)
 	memset(&md->state, 0, sizeof(md->state));
 	if (md->spawn)
 		mob_roll_elite(*md);
+	md->bolt = {};
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
 	family_spawn(*md);
-	md->bolt = {};
 	md->thread = 0;
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
@@ -4085,15 +4110,23 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 				drop_rate = mob_getdroprate(roller != nullptr ? roller : src, md->db, entry->rate, roll_modifier, md, 1,
 					luck);
+				if (it->type == IT_CARD && featured_theme(md->m) == FEATURED_LUCKY)
+					drop_rate *= FEATURED_CARDS;
+
+				const int32 rolls = bolt_rolls(*md, *it, drop_rate);
 
 				// attempt to drop the item
-				bool dropped = rnd() % 10000 < drop_rate;
+				int32 dropped = 0;
+				for (int32 roll = 0; roll < rolls; roll++)
+					dropped += rnd() % 10000 < drop_rate;
+				if (dropped > 1 && !itemdb_isstackable2(it.get()))	// a golden monster drops its own gear once at most
+					dropped = 1;
 				if (owner_sd != nullptr) {
-					mob_count_drop(*owner_sd, "#DropX_", md->mob_id, entry->nameid, drop_rate);
-					if (dropped)
-						mob_count_drop(*owner_sd, "#Drop_", md->mob_id, entry->nameid, 1);
+					mob_count_drop(*owner_sd, "#DropX_", md->mob_id, entry->nameid, drop_rate * rolls);
+					if (dropped > 0)
+						mob_count_drop(*owner_sd, "#Drop_", md->mob_id, entry->nameid, dropped);
 				}
-				if (!dropped) {
+				if (dropped == 0) {
 					if (luck_reg != 0 && misses * entry->rate < card_luck_max * 100)
 						pc_setaccountreg(owner_sd, luck_reg, misses + 1);
 					continue;
@@ -4106,7 +4139,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					continue;
 				}
 
-				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, 1, md->mob_id);
+				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(entry, dropped, md->mob_id);
 				ditem->owner = roller != nullptr ? roller->status.char_id : 0;
 				ditem->item_data.nameid = mob_foil_card(entry->nameid);
 				if (owner_sd != nullptr) {

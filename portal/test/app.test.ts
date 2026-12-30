@@ -26,7 +26,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/locke
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import type { RelicInstance } from "../src/relics.ts";
-import { riftState } from "../src/rifts.ts";
+import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
@@ -1821,6 +1821,14 @@ test("databaseMap_ShouldListItsMonsters_WhenGivenAMapName", async () => {
   assert.match(body, /<p>Act 1's Memory Rift always opens onto it\.<\/p>/);
 });
 
+test("databaseMap_ShouldNameTheTheme_WhenTheMapIsFeatured", async () => {
+  const { get, store } = setup();
+  assert.doesNotMatch(await (await get("/database/maps/a1_rift3")).text(), /until Monday/);
+  store.serverTextArrays.set("RiftFeatured", ["", "a1_rift3 2"]);
+  store.serverNumbers.set("RiftFeaturedWeek", weekOf(Date.now()));
+  assert.match(await (await get("/database/maps/a1_rift3")).text(), /<strong>Crowded<\/strong> until Monday: twice as many/);
+});
+
 test("databaseMap_ShouldSayWhenASlowSpawnIsBack_WhenGivenRespawnTimers", async () => {
   const { get, store } = setup();
   const back = new Date(Date.now() + 754_500);
@@ -3154,6 +3162,19 @@ test("rifts_ShouldListMatchesWithTheirShares_WhenGivenASearch", async () => {
   assert.doesNotMatch(body, />Go there<\/button>/);
   const none = await (await get("/journal?tab=rifts&q=zzz", cookie)).text();
   assert.match(none, /Nothing in any rift fits/);
+});
+
+test("rifts_ShouldNameTheThemes_WhenMapsAreFeatured", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, RIFTS_KNOWN);
+  store.serverTextArrays.set("RiftFeatured", ["", "", "", "", "a5_rift001 3"]);
+  store.serverNumbers.set("RiftFeaturedWeek", weekOf(Date.now()));
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.characterArrayVars.set(CHARACTER.charId, new Map([["RiftReach", [1 << 1 | 1 << 5]]]));
+  assert.match(await (await get("/journal?tab=rifts", cookie)).text(),
+    /<strong>Lucky:<\/strong> cards drop twice as often\.[^]*maps\/a5_rift001">[^<]*<\/a> <span class="pill"[^>]*>Lucky</);
+  assert.match(await (await get("/journal?tab=rifts&q=lucky", cookie)).text(), />1 map\.</);
 });
 
 test("rifts_ShouldLockAMap_WhenTheCharacterHasNotReachedItsRift", async () => {

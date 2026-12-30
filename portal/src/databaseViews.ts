@@ -11,7 +11,7 @@ import type { ItemRow, ItemUses } from "./items.ts";
 import { SHOWN, type ObtainableKind, type Seen } from "./obtainable.ts";
 import type { ItemHolding } from "./store.ts";
 import { NO_SLOW_SPAWNS, RESPAWN_SCRIPT, respawnStatus, waitText, type SlowSpawns } from "./respawnViews.ts";
-import { riftDate, riftState, type RiftState } from "./rifts.ts";
+import { riftDate, riftState, type RiftState, type Theme } from "./rifts.ts";
 import { count, huntPlace, time } from "./views.ts";
 
 /** How many matches a search shows. */
@@ -88,6 +88,10 @@ export function riftPill(db: Database, map: string) {
   return state.open === "later" ? html` <span class="pill muted">Opens ${riftDate(state.from)}</span>`
     : html` <span class="pill up">${state.open === "always" ? "Always open" : "Open this week"}</span>`;
 }
+
+/** A featured rift map's pill, which says what's different there. */
+export const themePill = (theme?: Theme) => theme ? html` <span class="pill" title="Until Monday: ${theme.says}">${
+  theme.name}</span>` : "";
 
 // A monster's pill on an item's "Dropped by": whether it's in a rift open this week, or, when it lives only in rifts
 // that are all closed, when the first of them opens.
@@ -576,7 +580,7 @@ export function monsterPage(db: Database, monster: DbMonster, you: MonsterYou | 
     ${places.length ? html`<ul class="files">${places.map(({ place, n, spawn }) => html`<li>${mapLink(place)}${
         n ? `: ${n} at a time` : ", spawned by the instance"}${spawn ? html` · ${spawn.amount < n
           ? `${spawn.amount} of them ${spawn.amount > 1 ? "come" : "comes"}` : "comes"} back in ${waitText(spawn)} ·
-        ${respawnStatus(spawn, slow.timers)}` : ""}${riftPill(db, place.map)}</li>`)}</ul>`
+        ${respawnStatus(spawn, slow.timers, slow.themes.get(place.map))}` : ""}${riftPill(db, place.map)}</li>`)}</ul>`
       : html`<p class="muted">It doesn't spawn on the server's maps.</p>`}
     ${spawnMaps.length ? html`<h3>Where to look</h3>
       <p class="muted">On these maps, it spawns in the parts marked in pink. Within each map, the stronger the pink, the
@@ -604,8 +608,9 @@ function riftLine(db: Database, map: string) {
 }
 
 /** A map's page: its monsters, each of its `slow` spawns with how long it takes to come back and whether it's alive
- * now. */
+ * now, and its theme while it's featured. */
 export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_SPAWNS) {
+  const theme = slow.themes.get(place.map);
   const monsters = place.monsters.flatMap(([id, n]) => {
     const monster = db.monster.get(id);
     return monster ? [{ monster, n, spawn: slow.spawns.find((s) => s.map === place.map && s.mob === id) }] : [];
@@ -619,6 +624,9 @@ export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_S
         <p class="muted">${[place.act === null ? "" : actName(place.act),
           place.power === null ? "" : `recommended power ${place.power}`, place.map].filter(Boolean).join(" · ")}</p>
         ${riftLine(db, place.map)}
+        ${theme ? html`<p><strong>${theme.name}</strong> until Monday: ${theme.says}. Its MVPs and rare monsters are back in
+          half the time, and now and then something turns golden (see the
+          <a href="/guide/rifts#featured-maps">Memory Rifts guide</a>).</p>` : ""}
       </div>
     </div>
   </div>
@@ -632,7 +640,7 @@ export function mapPage(db: Database, place: DbMap, slow: SlowSpawns = NO_SLOW_S
           KINDS[monster.kind]})</span>`}</td><td>${monster.level}</td><td>${element(monster)}</td>
         <td>${n || "The instance's boss"}</td>${!timed ? "" : spawn ? html`<td class="muted">${waitText(spawn)}${
           spawn.amount < n ? ` (${spawn.amount} of them)` : ""}</td>
-        <td>${respawnStatus(spawn, slow.timers)}</td>` : html`<td></td><td></td>`}</tr>`)}</tbody>
+        <td>${respawnStatus(spawn, slow.timers, theme)}</td>` : html`<td></td><td></td>`}</tr>`)}</tbody>
     </table>
     ${timed ? html`<script>${raw(RESPAWN_SCRIPT)}</script>` : ""}
   </div>`;

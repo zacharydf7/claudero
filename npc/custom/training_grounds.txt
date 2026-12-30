@@ -46,9 +46,8 @@ function	script	F_DrillOffer	{
 	}
 	if (.@has != -1 || checkquest(90001) != 2)
 		return;
-	for (.@q = 98001; .@q <= 98014; .@q++)
-		if (checkquest(.@q) == 1)
-			return;
+	if (callfunc("F_Learning"))
+		return;
 	setquest 98013;
 	dispbottom "A Drill Master has set up by the Artisan in every camp. Your quest log says what for.", 0x99DD77;
 	return;

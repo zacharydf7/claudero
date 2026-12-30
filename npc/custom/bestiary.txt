@@ -479,10 +479,13 @@ function	script	F_BestDevotion	{
 
 // F_BestEcho (a kill hook, killhook.txt): an elite the attached player kills on an act area their account has made
 // Exalted calls up, 1 time in $@BestEchoChance, an Echo of one of the area's bosses (its rare spawns where it has no
-// boss): the monster itself, beside the player, keeping half its drop chances (UMOB_DROPRATE).
+// boss): the monster itself, beside the player, keeping half its drop chances (UMOB_DROPRATE). So does 1 elite in
+// $@EchoingChance on an Echoing map (featured.txt), for everybody. A map without either has an Echo of the elite.
 function	script	F_BestEcho	{
 	.@map$ = strcharinfo(3);
-	if (getarg(3) != 1 || getd("#BestDevoted_" + .@map$) != 2 || rand($@BestEchoChance))
+	.@echoing = getmapflag(.@map$, MF_FEATURED) == 1;	// featured.txt
+	if (getarg(3) != 1 || (!.@echoing && getd("#BestDevoted_" + .@map$) != 2)
+		|| rand(.@echoing ? $@EchoingChance : $@BestEchoChance))
 		return;
 	freeloop(1);
 	for (.@rare = 0; .@rare < 2 && !.@n; .@rare++) {
@@ -494,9 +497,11 @@ function	script	F_BestEcho	{
 			}
 		}
 	}
-	if (!.@n)
+	if (!.@n && !.@echoing)
 		return;
-	.@boss = .@pick[rand(.@n)];
+	.@boss = getarg(0);
+	if (.@n)
+		.@boss = .@pick[rand(.@n)];
 	.@name$ = getmonsterinfo(.@boss, MOB_NAME);
 	getmapxy .@at$, .@x, .@y;
 	.@label$ = "Echo of " + .@name$;
@@ -504,6 +509,8 @@ function	script	F_BestEcho	{
 		.@label$ = .@name$;	// monster names hold 23 characters; the announcement still calls it an Echo
 	monster .@map$, .@x, .@y, .@label$, .@boss, 1;
 	setunitdata $@mobid[0], UMOB_DROPRATE, $@BestEchoDropRate;
+	if (!.@n)
+		setunitdata $@mobid[0], UMOB_ELITE, 3;
 	mapannounce .@map$, "An Echo of " + .@name$ + " answers " + strcharinfo(0) + "'s kill!", bc_map, 0x66CCFF;
 	return;
 }

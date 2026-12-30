@@ -162,7 +162,7 @@ static bool bolt_home(mob_data &md)
 	return true;
 }
 
-/// Loose change gets away from whoever is closest.
+/// Loose change, or gold, gets away from whoever is closest.
 static bool bolt_away(mob_data &md, t_tick tick)
 {
 	if (md.bolt.running && DIFF_TICK(tick, md.bolt.until) >= 0) {
@@ -196,6 +196,16 @@ static bool bolt_away(mob_data &md, t_tick tick)
 /// What a monster that runs does instead of anything else. Returns whether it's running.
 bool bolt_run(mob_data &md, t_tick tick)
 {
+	if (md.bolt.gold > 0) {
+		if (DIFF_TICK(tick, md.bolt.shown) >= GOLD_SHINES) {
+			md.bolt.shown = tick;
+			clif_efst_status_change(md, md, AREA, EFST_STEELBODY, DIFF_TICK(md.bolt.until, tick), 0, 0, 0);
+			clif_specialeffect(&md, EF_GUMGANG, AREA);
+		}
+		if (!unit_is_walking(&md))
+			bolt_away(md, tick);
+		return true;
+	}
 	if (md.db->bolts == BOLT_NEVER || !status_has_mode(&md.status, MD_CANMOVE))
 		return false;
 	if (md.db->bolts == BOLT_HOLE && !md.bolt.running) {
@@ -208,7 +218,75 @@ bool bolt_run(mob_data &md, t_tick tick)
 	return md.db->bolts == BOLT_HOLE ? bolt_home(md) : bolt_away(md, tick);
 }
 
+/// Whether a monster can turn golden: an ordinary one that walks, and that nothing else is going on with
+static bool bolt_gildable(const mob_data &md)
+{
+	return md.spawn != nullptr && mob_is_ordinary(*md.spawn) && md.mob_id == md.spawn->id && md.elite == MOBELITE_NONE
+		&& md.bolt.gold == 0 && !status_isdead(md) && status_has_mode(&md.status, MD_CANMOVE);
+}
+
+/// Its time is up.
+static TIMER_FUNC(bolt_tarnish)
+{
+	mob_data *md = map_id2md(id);
+
+	// By now it can have fallen, and even have come back and turned again.
+	if (md == nullptr || md->prev == nullptr || status_isdead(*md) || md->bolt.gold == 0
+		|| DIFF_TICK(tick, md->bolt.until) < 0)
+		return 0;
+
+	char message[CHAT_SIZE_MAX];
+
+	safesnprintf(message, sizeof(message), "The golden %s got away.", md->db->jname.c_str());
+	clif_broadcast2(md, message, strlen(message) + 1, 0xFFD700, FW_NORMAL, 12, 0, 0, ALL_SAMEMAP);
+	return bolt_gone(tid, tick, id, data);
+}
+
+/// Turns one of the ordinary monsters around a player golden, and worth that many kills' loot. Returns its ID, or 0.
+int32 bolt_gild(map_session_data &sd, int32 kills, int32 range)
+{
+	std::vector<mob_data *> close;
+
+	map_foreachinallrange([](block_list *bl, va_list ap) -> int32 {
+		const map_session_data *sd = va_arg(ap, const map_session_data *);
+		std::vector<mob_data *> &close = *va_arg(ap, std::vector<mob_data *> *);
+		mob_data *md = reinterpret_cast<mob_data *>(bl);
+
+		if (bolt_gildable(*md) && path_search(nullptr, sd->m, sd->x, sd->y, md->x, md->y, 0, CELL_CHKNOPASS))
+			close.push_back(md);
+		return 0;
+	}, &sd, range, BL_MOB, &sd, &close);
+	if (close.empty())
+		return 0;
+
+	mob_data &md = *close[rnd_value<size_t>(0, close.size() - 1)];
+	const t_tick tick = gettick();
+
+	bolt_start(md);
+	md.bolt.gold = kills;
+	md.bolt.until = tick + GOLD_STAYS;
+	md.special_state.size = SZ_BIG;
+	safesnprintf(md.name, NAME_LENGTH, "Golden %s", md.spawn->name);
+	status_calc_mob(&md, SCO_FIRST);
+	unit_refresh(&md);
+	add_timer(md.bolt.until, bolt_tarnish, md.id, 0);
+	return md.id;
+}
+
+/// How many times a monster rolls one of its drops at a rate in 10000: a golden one as often as it's worth kills, except
+/// for its card, whose rate it raises.
+int32 bolt_rolls(const mob_data &md, const item_data &item, int32 &rate)
+{
+	if (md.bolt.gold == 0)
+		return 1;
+	if (item.type != IT_CARD)
+		return md.bolt.gold;
+	rate = std::max(rate, GOLD_CARD);
+	return 1;
+}
+
 void do_init_bolt()
 {
 	add_timer_func_list(bolt_gone, "bolt_gone");
+	add_timer_func_list(bolt_tarnish, "bolt_tarnish");
 }

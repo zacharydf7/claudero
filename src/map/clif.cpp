@@ -10146,6 +10146,8 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 						safestrncpy(packet.title, "On a thread", NAME_LENGTH);
 					else if (md->heir.strength > 0)	// family.hpp
 						safesnprintf(packet.title, NAME_LENGTH, "Inherited +%d%%", md->heir.strength * FAMILY_HARDER / FAMILY_OWN);
+					else if (md->bolt.gold > 0)	// bolt.hpp
+						safesnprintf(packet.title, NAME_LENGTH, "Worth %d", md->bolt.gold);
 					packet.groupId = ud->group_id;
 				}
 #endif

@@ -36,7 +36,8 @@ OnInit:
 		"F_BriarKill", "F_RootKill", "F_JungleKill", "F_WebwoodKill", "F_GrottoKill",
 		"F_RuinKill", "F_ArchiveKill", "F_CoastKill", "F_CoveKill", "F_WreckKill",
 		"F_IsleKill", "F_LooseKill", "F_ValeKill", "F_GroundKill",
-		"F_DraftKill", "F_GnawKill", "F_StillKill", "F_VacantKill", "F_RiftKill", "F_BranchKill", "F_RootFeed";
+		"F_DraftKill", "F_GnawKill", "F_StillKill", "F_VacantKill", "F_RiftKill", "F_BranchKill", "F_RootFeed",
+		"F_FeaturedKill";
 	setarray .Branch$, "F_FunKill", "F_BestHook", "F_SureElite", "F_StarKill", "F_CardBountyKill", "F_MasteryKill",
 		"F_WayKill", "F_MercKill", "F_HerbKill", "F_RebirthSphere";
 	end;

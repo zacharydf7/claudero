@@ -4,7 +4,9 @@ import { listedRespawns } from "../src/actsViews.ts";
 import { indexDatabase, type DbMap, type DbMonster } from "../src/database.ts";
 import { itemPage, mapPage, monsterPage } from "../src/databaseViews.ts";
 import type { ItemUses } from "../src/items.ts";
-import { loadRifts, type RiftData, riftDate, riftReach, riftSearch, riftState } from "../src/rifts.ts";
+import { respawnStatus } from "../src/respawnViews.ts";
+import { loadRifts, type RiftData, riftDate, riftReach, riftSearch, riftState, riftThemes, type Theme, THEMES, weekOf }
+  from "../src/rifts.ts";
 
 const maps = (act: number, n: number) => Array.from({ length: n }, (_, i) => `a${act}_rift${i}`);
 // Act 1's 25 maps open ten at a time, so no map stays open two weeks running; Act 3's 15 overlap by five each week.
@@ -108,7 +110,9 @@ const RIFTS: RiftData = { favorites: 10, maps: {
     [1115, 1, "eddga brute fire large mvp card"], [1132, 80, "khalitzburg undead shadow large card"]] },
 } };
 const REACHED = 1 << 1 | 1 << 6;
-const found = (text: string, level = 50, reach = REACHED) => riftSearch(RIFTS, DB, text, { level, reach }, NOW);
+const [ECHOING, CROWDED, LUCKY] = THEMES;
+const found = (text: string, level = 50, reach = REACHED, featured = new Map<string, Theme>()) =>
+  riftSearch(RIFTS, DB, text, { level, reach, featured }, NOW);
 
 test("riftSearch_ShouldPutOpenMapsAndThenTheMostOfItFirst_WhenGivenAName", () => {
   assert.deepEqual(found("Orcs").map(({ map, share, open }) => [map, share, open]),
@@ -139,6 +143,37 @@ test("riftSearch_ShouldPutLockedMapsBehindOpenOnes_WhenTheCharacterHasNotReached
   assert.deepEqual(found("", 100, 1 << 1).map(({ map }) => map), ["a1_rift0"]);
 });
 
+test("riftThemes_ShouldGiveEachMapItsTheme_WhenGivenThisWeeksMaps", () => {
+  assert.deepEqual([...riftThemes(["", "a1_rift0 2,a1_rift5 3", "a3_rift2_00 1"], weekOf(NOW), NOW)],
+    [["a1_rift0", CROWDED], ["a1_rift5", LUCKY], ["a3_rift2_00", ECHOING]]);
+});
+
+test("riftThemes_ShouldBeEmpty_WhenTheGameHasNotSavedTheNewWeek", () => {
+  assert.equal(riftThemes(["", "a1_rift0 2"], weekOf(NOW) - 1, NOW).size, 0);
+});
+
+test("respawnStatus_ShouldNotCountTheLiving_WhenGivenACrowdedMap", () => {
+  const spawn = { map: "a1_rift0", place: "Wolfrun Hills", mob: 1063, amount: 5, minutes: [15, 20] as [number, number] };
+  const dead = Array.from({ length: 6 }, () => ({ map: spawn.map, mobId: spawn.mob, respawnAt: new Date(NOW) }));
+  assert.match(String(respawnStatus(spawn, dead, LUCKY)), /0 of 5 alive, next back/);
+  assert.match(String(respawnStatus(spawn, dead, CROWDED)), /^Next back <span/);
+  assert.match(String(respawnStatus(spawn, [], LUCKY)), /All 5 alive/);
+  assert.match(String(respawnStatus(spawn, [], CROWDED)), /All alive/);
+});
+
+test("riftSearch_ShouldPutFeaturedMapsFirst_WhenGivenNoWord", () => {
+  const featured = new Map([["a1_rift0", CROWDED]]);
+  assert.deepEqual(found("", 90, REACHED, featured).map(({ map }) => map), ["a1_rift0", "a3_rift2_00"]);
+  assert.deepEqual(found("eddga", 90, REACHED, featured).map(({ map }) => map), ["a3_rift2_00", "a1_rift0"]);
+});
+
+test("riftSearch_ShouldKeepToAThemesMaps_WhenGivenItsName", () => {
+  const featured = new Map([["a1_rift0", CROWDED], ["a3_rift2_00", ECHOING]]);
+  assert.deepEqual(found("crowded", 50, REACHED, featured).map(({ map, theme }) => [map, theme]), [["a1_rift0", CROWDED]]);
+  assert.deepEqual(found("Featured eddga", 50, REACHED, featured).map(({ map }) => map), ["a3_rift2_00", "a1_rift0"]);
+  assert.deepEqual(found("lucky", 50, REACHED, featured), []);
+});
+
 test("riftReach_ShouldBeActOnesRift_WhenTheGameHasNotSavedAny", () => {
   assert.equal(riftReach(new Map()), 1 << 1);
   assert.equal(riftReach(new Map([["RiftReach", [6]]])), 6);
@@ -146,7 +181,8 @@ test("riftReach_ShouldBeActOnesRift_WhenTheGameHasNotSavedAny", () => {
 
 test("riftSearch_ShouldFindAMapByItsOwnNames_WhenGivenItsNumberOrItsOldId", () => {
   const { maps } = loadRifts();
-  const names = (text: string) => riftSearch(loadRifts(), DB, text, { level: 50, reach: REACHED }, NOW).map(({ map }) => maps[map].name);
+  const names = (text: string) => riftSearch(loadRifts(), DB, text, { level: 50, reach: REACHED, featured: new Map() }, NOW)
+    .map(({ map }) => maps[map].name);
   assert.deepEqual(names("ra_fild07"), ["Oz Gorge (ra_fild07)"]);
   assert.deepEqual(names("Payon Forest F9"), ["Payon Forest F9"]);
 });

@@ -38,6 +38,26 @@ Dust, or 60 for an MVP**, the gravestone calls it back right away. You can have 
 with monsters far too strong for that act. The site's [Database](/database) says so on their pages. Kills there count
 for the bestiary, and monsters drop loot as they do anywhere.
 
+### Featured maps
+
+Every week some of the open maps in each rift are **featured**: something on them is different until Monday. Act 1's rift
+has five, Act 2's and Act 3's have three each, and the others have one or two. They're spread across the rift's levels
+and come first in its list.
+
+- **Echoing:** three times as many elites. When you beat one, the **Echo** of an MVP or another rare monster of that map
+  may answer, with half its usual drop chances. A map that has none answers with an Echo of the elite itself.
+- **Crowded:** twice as many ordinary monsters. MVPs and other rare monsters aren't doubled.
+- **Lucky:** monsters drop their own cards twice as often.
+
+On every featured map MVPs and other rare monsters are back in half the time. And about once in every 100 kills, an
+ordinary monster close by turns **golden**. It runs from everybody, it's gone after 30 seconds, and it has four times its
+usual HP. If you catch it, it drops the loot of **20 kills** at once, with a 5% chance of its card. Each
+one that gets away makes the next worth more, up to 60 kills. Sometimes catching one sets off a **Gold Rush**, and up to
+ten more turn golden around you.
+
+Once your account can search the rifts, whoever opens the Memory Rift in your camp has a short quest about featured maps,
+**Not Like I Remember**.
+
 ### The Tidefall's rift
 
 Once you've beaten the Valkyrie Queen, the Pearl Diver in Vinehaven can also open **the Tidefall's Memory Rift**. Its
@@ -115,8 +135,9 @@ Whoever opens the Memory Rift in your camp can teach you to search all of them a
   is what you're after.
 
 A search takes a monster, a card, a place, or a kind of monster: its race, element or size, `boss` or `mvp`. Every word
-has to fit the same monster, so `fire demon` finds only monsters that are both. Levels such as `90-110`, or `150-` for 150
-and up, keep only maps of those levels, alone or with other words.
+has to fit the same monster, so `fire demon` finds only monsters that are both. `featured` keeps only the
+[featured maps](#featured-maps), and `echoing`, `crowded` or `lucky` only the ones of that kind. Levels such as `90-110`,
+or `150-` for 150 and up, keep only maps of those levels, alone or with other words.
 
 The maps you can get to this week come first. A map that opens later shows the Monday it does, and a locked one is in a
 rift that isn't open to you yet. **Go there** takes you to an open map from any camp or town, without a walk to its rift.

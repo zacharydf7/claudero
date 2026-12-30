@@ -3016,6 +3016,7 @@ a6_camp,60,88,5	duplicate(Collector)	Collector#a6	4_M_EINOLD
 // The Unmade's Memory Rift (rifts.txt) and Memory Instances (memory_instances.txt).
 a6_camp,57,81,6	script	Torhild#a6	4_EP21_ILSE,{
 	callfunc "F_RiftQuest", "Torhild";
+	callfunc "F_OddQuest", "Torhild";
 	mes "[Torhild]";
 	mes "Everybody else in Selvage is waiting for something to get finished. I look after what already was.";
 	next;
