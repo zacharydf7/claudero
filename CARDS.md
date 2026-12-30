@@ -1350,6 +1350,15 @@ writes them, and has what each kind gives, so rerun it after changing the card o
 | Furious | ATK and MATK +1% | ATK and MATK +2% | ATK and MATK +3% | ATK and MATK +4% |
 | Elusive | FLEE +6; Perfect Dodge +2 | FLEE +10; Perfect Dodge +3 | FLEE +14; Perfect Dodge +4 | FLEE +18; Perfect Dodge +5 |
 
+## The gathering hats' cards (#322)
+
+Cards for gatherers, one for each trade's deposits. Only motherlodes hold them (`npc/custom/gathering.txt`), and they
+change how gathering goes rather than give power, so they have no foils and aren't in the album.
+
+| Card | From | Slot | Effect |
+|---|---|---|---|
+| Overgrown Patch | Motherlodes | Headgear | Every Overgrown Patch you open calls ten monsters that burst into more, as a motherlode's do. On the maps where patches grow, your gathering hat adds no drops to your other kills |
+
 ## Gloamhaven Manor (#269)
 
 The manor's monsters and their cards are in the game's data, but nothing spawns the monsters or drops the cards until the

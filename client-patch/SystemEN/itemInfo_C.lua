@@ -156109,6 +156109,17 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false
 	},
+	[63543] = {
+		unidentifiedDisplayName = "Overgrown Patch Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Every Overgrown Patch you open calls ten monsters that burst into more, as a motherlode's do. On the maps where patches grow, your gathering hat adds no drops to your other kills", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Overgrown Patch Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Every Overgrown Patch you open calls ten monsters that burst into more, as a motherlode's do. On the maps where patches grow, your gathering hat adds no drops to your other kills", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[63339] = {
 		unidentifiedDisplayName = "Briarhide Card",
 		unidentifiedResourceName = "이름없는카드",

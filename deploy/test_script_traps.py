@@ -507,6 +507,13 @@ class ScriptTrapTests(unittest.TestCase):
         for path in SCRIPTS:
             self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?:&&|\|\|)\s*!?callfunc\("F_EliteName"', path.name)
 
+    def test_scripts_should_count_worn_cards_with_isequippedcnt_when_they_look_for_one(self):
+        # isequipped finds a card once, then says no until the player's stats are worked out again.
+        for path in SCRIPTS:
+            with self.subTest(path.name):
+                self.assertNotRegex(path.read_text(encoding='utf-8'),
+                                    r'\bisequipped\([^)]*?(?:\b(?:4\d{3}|63\d{3}|64[2-6]\d{2}|27\d{3}|[78][34]\d{3}|300\d{3}|90[0-5]\d{3})\b|Card\b)')
+
     def test_scripts_should_not_take_an_mvps_reward_when_it_stands_still(self):
         for path in SCRIPTS:
             self.assertEqual(lost_rewards(path.read_text(encoding='utf-8')), [], path.name)

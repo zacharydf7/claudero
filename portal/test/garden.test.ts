@@ -202,13 +202,14 @@ test("gardenOpen_ShouldReadTheGardensBit_WhenGivenTheAccountsFeatures", () => {
   assert.equal(gardenOpen(new Map([["#Features", [3]]])), true);
 });
 
-test("gatheringHats_ShouldGiveWhatEachLooksForAndItsKills_WhenTheAccountHasHadOne", () => {
+test("gatheringHats_ShouldGiveWhatEachLooksForAndItsCounts_WhenTheAccountHasHadOne", () => {
   const hats = (numbers: Record<string, number[]>) => gatheringHats(DATA, new Map(Object.entries(numbers)))
-    .map(({ hat, tracked, kills }) => [hat, tracked, kills]);
+    .map(({ hat, tracked, kills, lodes }) => [hat, tracked, kills, lodes]);
   assert.deepEqual(hats({ "#GatherTrack": [0, 1033] }), []);
   // The first of its list until the account chooses.
-  assert.deepEqual(hats({ "#GatherHats": [1] }), [[60802, 509, 0]]);
-  assert.deepEqual(hats({ "#GatherHats": [1], "#GatherTrack": [0, 1033], "#GatherKills": [0, 40] }), [[60802, 1033, 40]]);
+  assert.deepEqual(hats({ "#GatherHats": [1] }), [[60802, 509, 0, 0]]);
+  assert.deepEqual(hats({ "#GatherHats": [1], "#GatherTrack": [0, 1033], "#GatherKills": [0, 40], "#GatherLodes": [0, 3] }),
+    [[60802, 1033, 40, 3]]);
 });
 
 test("trackRequest_ShouldTakeOnlyWhatTheHatLooksFor_WhenGivenAForm", () => {

@@ -276,11 +276,13 @@ random, so gear keeps improving between drops and there's a reason to keep every
   bonuses. Harvests go into the Garden Chest, storage 10, which only the garden fills. Compost gives ordinary drops a
   use: a drop's points follow from its drop rate, and what an NPC shop sells makes none.
 - Gathering hats (npc/custom/gathering.txt, #322) are for an hour spent on what a class crafts with, since nobody here
-  sells it: on a trade's rich spots, the material the wearer tracks drops often enough that an hour covers about three
-  of normal play. About 40% of it comes from deposits, which only their finder sees and which need no damage to open, so
-  the hour doesn't depend on the class. Deposits are safe unless they turn out to be motherlodes. What the hats find
-  weighs next to nothing and sells for so little that no haul comes near a zeny map (deploy/test_gathering.py). Fennel
-  sells the hats to those they're for, and nothing announces them: the guide and the Almanac's page open with the first.
+  sells it: on a trade's rich spots, an hour gives about 900 of the material the wearer tracks (90 of the kinds that
+  come one at a time) at 1,350 kills, the pace of somebody who clears a spot far below their level. About 40% of it
+  comes from deposits, which only their finder sees and which need no damage to open, so the hour doesn't depend on the
+  class. Deposits are safe unless they turn out to be motherlodes or their finder wears the deposits' card. What the
+  hats find weighs next to nothing and sells for so little that no haul comes near a zeny map
+  (deploy/test_gathering.py). Fennel sells the hats to those they're for, and nothing announces them: the guide and the
+  Almanac's page open with the first.
 - Fennel gives an account 12 of the plants. Twelve more grow wild on 12 act maps (npc/custom/garden_finds.txt), each in an
   out-of-the-way spot that the Almanac has a clue for, and the last 14 are crosses. A cross comes up between two studied
   plants of its trade that grow side by side and have each had the neighbor they like: one try each time the two grow

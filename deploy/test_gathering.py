@@ -12,21 +12,22 @@ ROOT = Path(__file__).resolve().parent.parent
 HATS = json.loads((ROOT / 'portal/src/garden.json').read_text(encoding='utf-8'))['gathering']
 SCRIPT = items.bodies('gathering.txt')['Gathering']
 GUIDE = (ROOT / 'portal/src/guides/gathering.md').read_text(encoding='utf-8')
-KILLS = 600  # an hour
+KILLS = 1350  # an hour, as the server's log has it for a level 210 on Mirage Oasis (2026-12-30)
 
 
 def setting(name):
     return int(re.search(rf'\$@Gather{name} = (\d+);', SCRIPT)[1])
 
 
-def hour(trade):
+def hour(trade, burst=1.0, card=False, refine=0):
     """[(item, what it becomes at +7 or 0, how many kills drop in an hour on a rich spot, how many deposits hold)] for
-    everything the trade's hat tracks, without refining it."""
-    odds = setting('SpotOdds') / 1000
+    everything the trade's hat tracks at <refine>, when <burst> of a motherlode's monsters fall in time, and with or
+    without its deposits' card."""
+    odds, calls = setting('SpotOdds') / 1000, 1 if card else (setting('LodeOdds') + refine) / 100
     deposits = KILLS * odds / (1 - (1 - odds) ** setting('Sure'))
     lists = [items.array(SCRIPT, f'$@Gather{name}_{trade}') for name in ('Item', 'Made', 'Odds', 'Many', 'Held', 'Lode')]
-    return [(item, made, KILLS * chance / 100 * many,
-             deposits * (held + setting('LodeOdds') / 100 * setting('LodeMobs') * lode / 10))
+    return [(item, made, 0 if card else KILLS * chance / 100 * many,
+             deposits * (held + calls * burst * setting('LodeMobs') * lode / 10))
             for item, made, chance, many, held, lode in zip(*lists, strict=True)]
 
 
@@ -40,10 +41,16 @@ class GatheringTests(unittest.TestCase):
 
     def test_brewing_should_give_an_hours_target_with_40_percent_from_deposits_when_hunting_on_a_rich_spot(self):
         for item, _, dropped, held in hour(1):
-            target = 100 if item in (11621, 11622, 11623, 11624, 656, 6217) else 900
+            target = 90 if item in (11621, 11622, 11623, 11624, 656, 6217) else 900
             with self.subTest(item):
                 self.assertAlmostEqual((dropped + held) / target, 1, delta=0.05)
                 self.assertAlmostEqual(held / (dropped + held), 0.4, delta=0.02)
+
+    def test_card_should_gain_what_the_guide_says_when_given_an_hour(self):
+        for refine, burst, ahead in ((0, 0.7, 1), (0, 1, 1.2), (7, 0.8, 1), (7, 1, 1.15)):
+            for (item, _, *plain), (_, _, *card) in zip(hour(1, burst, refine=refine), hour(1, burst, card=True)):
+                with self.subTest(item=item, refine=refine, burst=burst):
+                    self.assertAlmostEqual(sum(card) / sum(plain), ahead, delta=0.04)
 
     def test_hauls_should_sell_for_less_than_half_of_what_the_first_zeny_map_pays_when_given_an_hour(self):
         zeny = test_zeny.ZenyTests()
@@ -51,7 +58,7 @@ class GatheringTests(unittest.TestCase):
         pays = zeny.pays()
         least = min(pays[name][1] * KILLS for names in test_zeny.ZENY_MAPS.values() for name in names)
         for hat in HATS:
-            for item, made, dropped, held in hour(hat['trade']):
+            for item, made, dropped, held in hour(hat['trade']) + hour(hat['trade'], card=True):
                 with self.subTest(zeny.ITEMS[item]['Name']):
                     each = max(sells[item], 0.75 * sells[item] + 0.25 * sells[made])
                     self.assertLess((dropped + held) * each, least / 2)

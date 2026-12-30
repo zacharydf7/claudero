@@ -1,0 +1,12 @@
+{
+  "sprite": "OVERGROWN_PATCH", "id": 31976, "model": "model.fbx", "texture": "texture_base_color.png", "height": 66,
+  "sounds": {"attack": "monster_plant.wav", "hurt": "flora_damage.wav", "die": "flora_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "roll": [0, 1.2, 1.8, 1.2, 0, -1.2, -1.8, -1.2],
+     "stretch": [1, 1.012, 1.02, 1.012, 1, 0.988, 0.98, 0.988], "spin": [45, 45, 45, 45, 45, 45, 45, 45]},
+    {"name": "walk", "delay": 140, "stretch": [1], "spin": [45]},
+    {"name": "attack", "delay": 140, "hit": 0, "stretch": [1], "spin": [45]},
+    {"name": "hurt", "delay": 140, "stretch": [1], "spin": [45]},
+    {"name": "die", "delay": 140, "stretch": [1], "spin": [45]}
+  ]
+}

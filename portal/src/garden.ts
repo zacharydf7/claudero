@@ -43,6 +43,9 @@ export interface GatheringHat {
   deposit: string;
   spots: string[];
   sure: number;
+  /** The card its motherlodes hold, and how many of them it takes at most. */
+  card: number;
+  cardSure: number;
   /** What it can look for: the item's ID, how many it finds at a time and what a quarter of them become at +7, or 0. The
    * first is what it looks for until the account chooses. */
   finds: [number, number, number][];
@@ -172,11 +175,11 @@ export interface GardenRecord {
 /** The account variables the Almanac reads: whether it's open, the compost in points, the harvests given for the next
  * plot, the misses of each cross, the perfect harvests since the last giant, the Wheelbarrow, Box's plot, the show bench,
  * the last visit Fennel has told it about, the plants seen while visiting, and the gathering hats: which ones it has had,
- * and by trade, what each looks for and the kills since its last deposit. */
+ * and by trade, what each looks for, the kills since its last deposit and the motherlodes since its last card. */
 export const GARDEN_KEYS = ["#Features", "#Compost", "#GardenGiven", "#CrossTries", "#GiantMisses",
   "#BarrowPlots", "#BarrowCoal", "#BarrowRound", "#BoxAt",
   "#Showpieces", "#LanternTurn", "#BellDay", "#CompanyAt", "#PlantsSeen",
-  "#GatherHats", "#GatherTrack", "#GatherKills"];
+  "#GatherHats", "#GatherTrack", "#GatherKills", "#GatherLodes"];
 /** The bits of #Features for the garden, which The Under-Gardener sets, for the account's first giant, for the east house,
  * which The Lodgers opens, and for the account's first plant in a friend's guest pot. */
 const [GARDEN_FEATURE, GIANT_FEATURE, EAST_FEATURE, VISIT_FEATURE] = [1, 4, 8, 32];
@@ -188,10 +191,12 @@ export const gardenOpen = (numbers: Map<string, number[]>) => hasFeature(numbers
 export const visitsKnown = (numbers: Map<string, number[]>) =>
   hasFeature(numbers, VISIT_FEATURE) || (numbers.get("#CompanyAt")?.[0] ?? 0) > 0;
 
-/** The gathering hats the account has had, each with what it looks for and the kills since its last deposit. */
+/** The gathering hats the account has had, each with what it looks for, the kills since its last deposit and the
+ * motherlodes since its last card. */
 export const gatheringHats = (data: GardenData, numbers: Map<string, number[]>) => data.gathering
   .filter(({ trade }) => (numbers.get("#GatherHats")?.[0] ?? 0) >> trade - 1 & 1)
   .map((hat) => ({ ...hat, kills: numbers.get("#GatherKills")?.[hat.trade] ?? 0,
+    lodes: numbers.get("#GatherLodes")?.[hat.trade] ?? 0,
     tracked: hat.finds.find(([item]) => item === numbers.get("#GatherTrack")?.[hat.trade])?.[0] ?? hat.finds[0][0] }));
 export type OwnHat = ReturnType<typeof gatheringHats>[number];
 

@@ -1760,6 +1760,7 @@
 63540#Ringleader's#
 63541#Ringleader's#
 63542#Overlooked#
+63543#Bursting#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#

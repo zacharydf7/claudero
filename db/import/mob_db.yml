@@ -25503,6 +25503,15 @@ Body:
     AegisName: WIND_OIL
     Name: Lamp Oil
     Level: 200
+  # The gathering hats' deposits (gathering.txt), which are NPCs: only their looks are used.
+  - Id: 31976
+    AegisName: OVERGROWN_PATCH
+    Name: Overgrown Patch
+    Level: 50
+  - Id: 31977
+    AegisName: OVERGROWN_LODE
+    Name: Motherlode
+    Level: 50
   # The Unlit Forge's (unlit_forge.txt), level 185 to 189: six castings and hands, Piecework, and the porter and the
   # stations, which only their script brings out.
   - Id: 31640

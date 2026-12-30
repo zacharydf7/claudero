@@ -533,7 +533,7 @@ function friendsPage(view: AlmanacView, { own, slate, open, garden }: VisitView,
     </section>` : ""}`;
 }
 
-/** The gathering hats: what each looks for, with a menu to change it, and its next deposit. */
+/** The gathering hats: what each looks for, with a menu to change it, its next deposit and its motherlodes' card. */
 function hatsPage(view: AlmanacView, database: Database) {
   const item = (id: number) => database.item.get(id)!;
   return html`${changes(view, database)}${view.hats.map((hat) => {
@@ -553,6 +553,9 @@ function hatsPage(view: AlmanacView, database: Database) {
       <p>Only kills with the hat on count, and only on these maps: ${
         new Intl.ListFormat("en").format(hat.spots.map((spot) => database.mapNames[spot] ?? spot))
       }. Every monster you kill there counts, whatever your level.</p>
+      <h3>${itemLink(item(hat.card))}</h3>
+      ${meter(hat.lodes, hat.cardSure, `${hat.lodes} of ${hat.cardSure} motherlodes`)}
+      <p>${hat.lodes} of ${hat.cardSure} motherlodes so far, and it can turn up sooner. Only motherlodes hold it.</p>
       <p class="muted">The <a href="/guide/gathering">Gathering guide</a> has the rest.</p>
     </section>`;
   })}`;

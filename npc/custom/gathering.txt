@@ -7,8 +7,10 @@
 //= elsewhere from monsters that fit the trade, and a quarter from the rest.
 //= - Deposits: on a rich spot a kill can uncover one, and the $@GatherSure-th kill without one always does
 //=   (#GatherKills, by trade, which moves only while the hat is worn and which nothing resets but a deposit). It's an NPC
-//=   that only its owner sees. A few are motherlodes, which call the map's own monsters and burst again for each one
-//=   killed in time.
+//=   that only its owner sees, and it shines and is on their minimap until they open it. A few are motherlodes, which
+//=   turn golden, call the map's own monsters and burst again for each one killed in time.
+//= - The Overgrown Patch Card comes from motherlodes alone (#GatherLodes, by trade, counts those since the last one). It
+//=   makes every deposit burst like a motherlode, and the hat adds nothing to ordinary kills on the trade's rich spots.
 //= - At +7, a quarter of what the hat finds is already the supply it's made into. The rest of what the hats do at +9
 //=   and up is in their item scripts (db/import/item_db.yml), but for the sprout at +12.
 //= Fennel gives the hats out (F_GatherGear): nothing announces them. #GatherHats has a bit for each trade whose hat the
@@ -19,33 +21,38 @@
 -	script	Gathering	-1,{
 OnInit:
 	// By trade: its hat, who gets one and from which level, what Fennel wants for it (item, amount, ...), the race of the
-	// monsters that fit it, its deposit, and what else a deposit holds for one job (job, item, amount, in a motherlode)
+	// monsters that fit it, its deposit, the look of a motherlode and its card, and what else a deposit holds for one job
+	// (job, item, amount, in a motherlode)
 	setarray $@GatherHat[1], 60802;
 	setarray $@GatherJob[1], Job_Alchemist;
 	setarray $@GatherLevel[1], 40;
 	setarray $@GatherCost_1[0], 509, 10, 510, 10;
 	setarray $@GatherRace[1], RC_PLANT;
 	setarray $@GatherSpot$[1], "Overgrown Patch";
-	setarray $@GatherExtra_1[0], EAJ_BIOLO, 1000281, 5, 20;
+	setarray $@GatherLodeLook[1], 31977;	// OVERGROWN_LODE
+	setarray $@GatherCard[1], 63543;
+	setarray $@GatherExtra_1[0], EAJ_BIOLO, 1000281, 2, 8;
 
 	// What each hat tracks: the chance out of 100 that a kill drops it, how many, how many a deposit holds, and how many
 	// more each of a motherlode's monsters gives, times 10. Then what it becomes at +7, or 0.
 	setarray $@GatherItem_1[0], 509, 510, 708, 704, 1044, 7126, 929, 576, 1033, 921, 1032, 1059, 11621, 11622, 11623, 11624,
 		656, 6217;
-	setarray $@GatherOdds_1[0], 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 10, 10, 10, 10, 10, 10;
-	setarray $@GatherMany_1[0], 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1;
-	setarray $@GatherHeld_1[0], 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 5, 5, 5, 5, 5, 5;
-	setarray $@GatherLode_1[0], 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 17, 17, 17, 17, 17, 17;
+	setarray $@GatherOdds_1[0], 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 4, 4, 4, 4, 4, 4;
+	setarray $@GatherMany_1[0], 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1;
+	setarray $@GatherHeld_1[0], 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 2, 2, 2, 2, 2, 2;
+	setarray $@GatherLode_1[0], 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 6, 6, 6, 6, 6, 6;
 	setarray $@GatherMade_1[0], 504, 505, 0, 0, 0, 0, 7136, 6210, 6211, 6212, 7137, 7135, 0, 0, 0, 0, 0, 0;
 	// Rare finds, which only deposits hold and can't be tracked
 	setarray $@GatherRare_1[0], 7140, 7141, 7143;
 
 	$@GatherSpotOdds = 6;		// out of 1000 kills on a rich spot
 	$@GatherSure = 150;
-	$@GatherRareOdds = 10;		// out of 100; a motherlode always has one
+	$@GatherRareOdds = 5;		// out of 100; a motherlode always has one
 	$@GatherLodeOdds = 10;		// out of 100 deposits, and 1 more for each of the hat's refine levels
 	$@GatherLodeMobs = 10;
 	$@GatherLodeTime = 15;		// seconds
+	$@GatherCardOdds = 10;		// out of 100 motherlodes
+	$@GatherCardSure = 20;
 	bindatcmd "gather", strnpcinfo(3) + "::OnCommand", 0, 100, "#GatherHats";
 	end;
 
@@ -53,20 +60,51 @@ OnCommand:
 	callfunc "F_GatherChoose";
 	end;
 
-// A burst deposit goes once its own script is over, since an NPC can't remove itself.
+// A burst deposit goes once its own script is over, since an NPC can't remove itself. A motherlode stays as long as its
+// monsters count.
 OnClear:
 	unloadnpc @GatherGone$;
+	@GatherGone$ = "";
+	end;
+
+// A light over the attached player's deposit and its mark on their minimap, every 3 seconds until it's opened or gone.
+OnGlow:
+	if (@GatherNpc$ == "" || getmapxy(.@map$, .@x, .@y, BL_NPC, @GatherNpc$) != 0) {
+		viewpoint 2, 0, 0, 322, 0x99DD77;
+		end;
+	}
+	if (.@map$ == strcharinfo(3)) {
+		viewpoint 1, .@x, .@y, 322, 0x99DD77;
+		specialeffect EF_MAPPILLAR2, SELF, @GatherNpc$;
+	}
+	addtimer 3000, strnpcinfo(3) + "::OnGlow";
+	end;
+
+// Every second of a motherlode: gold flies from it and from its monsters that still count, over the count and the time.
+OnLode:
+	.@left = @GatherLodeEnd - gettimetick(2);
+	if (.@left < 0 || @GatherLodeKills == $@GatherLodeMobs) {
+		dispbottom "The motherlode is spent: " + @GatherLodeKills + " of its " + $@GatherLodeMobs + " monsters burst.",
+			0xFFE070;
+		end;
+	}
+	if (@GatherGone$ != "")
+		specialeffect EF_STEALCOIN, SELF, @GatherGone$;
+	for (.@i = 0; .@i < $@GatherLodeMobs; .@i++)
+		if (@GatherLodeMob[.@i])
+			specialeffect EF_STEALCOIN, SELF, @GatherLodeMob[.@i];
+	showscript "Motherlode: " + @GatherLodeKills + " of " + $@GatherLodeMobs + " (" + .@left + " s)", getcharid(3), SELF;
+	addtimer 1000, strnpcinfo(3) + "::OnLode";
 	end;
 }
 
-// Each trade's deposit, which duplicate_dynamic copies beside its finder. It looks like the trade's ripe plants
-// ($@GardenLook in garden.txt).
+// Each trade's deposit, which duplicate_dynamic copies beside its finder
 -	script	Overgrown Patch#gather	-1,{
 	callfunc "F_GatherOpen", 1;
 	end;
 
 OnInit:
-	setnpcdisplay strnpcinfo(3), 4_RED_FLOWER;
+	setnpcdisplay strnpcinfo(3), 31976;	// OVERGROWN_PATCH
 	end;
 }
 
@@ -74,6 +112,12 @@ OnInit:
 function	script	F_GatherWorn	{
 	.@hat = getequipid(EQI_HEAD_TOP);
 	return .@hat > 0 ? max(0, inarray($@GatherHat, .@hat)) : 0;
+}
+
+// F_GatherCard <trade>: whether the attached player wears the card of the trade's deposits. isequipped would find it once
+// and then say no until their stats are worked out again, since it keeps a card from counting for two sets.
+function	script	F_GatherCard	{
+	return isequippedcnt($@GatherCard[getarg(0)]) > 0;
 }
 
 // F_GatherAt <trade>: the index of what the attached player tracks for the trade, the first until they choose.
@@ -114,13 +158,13 @@ function	script	F_Gather	{
 		@GatherLodeKills++;
 		.@tenths = getd("$@GatherLode_" + .@trade + "[" + .@i + "]");
 		callfunc "F_GatherDrop", .@trade, .@tenths / 10 + (rand(10) < .@tenths % 10), getarg(2), getarg(3);
-		dispbottom "Motherlode: " + @GatherLodeKills + " of " + $@GatherLodeMobs + " burst.", 0xFFE070;
 	}
 	.@spot = inarray($@RichMap$, strcharinfo(3));
 	if (.@spot >= 0)
 		.@rich = $@RichTrade[.@spot] == .@trade;
 	.@share = .@rich ? 100 : getmonsterinfo(getarg(0), MOB_RACE) == $@GatherRace[.@trade] ? 50 : 25;
-	if (rand(10000) < getd("$@GatherOdds_" + .@trade + "[" + .@i + "]") * .@share)
+	if (!(.@rich && callfunc("F_GatherCard", .@trade))
+	 && rand(10000) < getd("$@GatherOdds_" + .@trade + "[" + .@i + "]") * .@share)
 		callfunc "F_GatherDrop", .@trade, getd("$@GatherMany_" + .@trade + "[" + .@i + "]"), getarg(2), getarg(3);
 	if (!.@rich)
 		return;
@@ -133,9 +177,14 @@ function	script	F_Gather	{
 	return;
 }
 
-// F_GatherUncover <trade>: a deposit beside the attached player. While a boss is near, or the last one still stands on
-// this map, the count stays as it is, and once it's at $@GatherSure every kill tries again.
+// F_GatherUncover <trade>: a deposit beside the attached player. While a boss is near or the last one still stands on
+// this map, the count stays as it is, and once it's at $@GatherSure every kill tries again. A deposit found during a
+// motherlode waits for the first kill after it.
 function	script	F_GatherUncover	{
+	if (@GatherGone$ != "") {
+		#GatherKills[getarg(0)] = $@GatherSure;
+		return;
+	}
 	getmapxy(.@map$, .@x, .@y);
 	if (@GatherNpc$ != "" && getmapxy(.@there$, .@nx, .@ny, BL_NPC, @GatherNpc$) == 0) {
 		if (.@there$ == .@map$)
@@ -153,6 +202,10 @@ function	script	F_GatherUncover	{
 		return;
 	#GatherKills[getarg(0)] = 0;
 	announce "You uncovered an " + $@GatherSpot$[getarg(0)] + ". It's right beside you.", bc_self, 0x99DD77;
+	soundeffect "effect\\ef_angelus.wav", 0;
+	specialeffect EF_FLOWERLEAF, SELF, @GatherNpc$;
+	deltimer "Gathering::OnGlow";
+	addtimer 1, "Gathering::OnGlow";
 	return;
 }
 
@@ -172,14 +225,18 @@ function	script	F_GatherOpen	{
 	getmapxy(.@map$, .@x, .@y);
 	@GatherGone$ = @GatherNpc$;
 	@GatherNpc$ = "";
-	addtimer 1, "Gathering::OnClear";
+	viewpoint 2, 0, 0, 322, 0x99DD77;
 	specialeffect EF_FLOWERLEAF;
 
+	// With the card every deposit calls the monsters, but only the ones that would have been motherlodes anyway hold more.
 	.@refine = getequiprefinerycnt(EQI_HEAD_TOP);
 	.@lode = rand(100) < $@GatherLodeOdds + .@refine;
+	.@calls = .@lode || callfunc("F_GatherCard", getarg(0));
+	addtimer .@calls ? $@GatherLodeTime * 1000 : 1, "Gathering::OnClear";
 	.@held = getd("$@GatherHeld_" + getarg(0) + "[" + callfunc("F_GatherAt", getarg(0)) + "]");
-	for (.@i = 0; .@i < 5; .@i++)
-		callfunc "F_GatherDrop", getarg(0), .@held / 5, .@x, .@y;
+	.@piles = min(5, .@held);
+	for (.@i = 0; .@i < .@piles; .@i++)
+		callfunc "F_GatherDrop", getarg(0), .@held / .@piles, .@x, .@y;
 	copyarray .@extra, getd("$@GatherExtra_" + getarg(0)), 4;
 	if (eaclass() == .@extra[0])
 		makeitem .@extra[1], .@extra[2 + .@lode], "this", .@x, .@y, true, getcharid(0);
@@ -189,21 +246,36 @@ function	script	F_GatherOpen	{
 	}
 	if (.@refine >= 12)
 		callfunc "F_UniquePlant", "BO_CREEPER", SC_BIONIC_CREEPER;
-	if (!.@lode)
+	if (!.@calls)
 		return;
 
-	announce "Motherlode! For the next " + $@GatherLodeTime + " seconds, each of its monsters you kill bursts into more.",
-		bc_self, 0xFFE070;
+	announce (.@lode ? "Motherlode!" : "Your card wakes the patch!") + " For the next " + $@GatherLodeTime +
+		" seconds, each of its monsters you kill bursts into more.", bc_self, 0xFFE070;
+	if (.@lode) {
+		.@card = $@GatherCard[getarg(0)];
+		.@n = #GatherLodes[getarg(0)] + 1;
+		if (.@n >= $@GatherCardSure || rand(100) < $@GatherCardOdds) {
+			.@n = 0;
+			makeitem .@card, 1, "this", .@x, .@y, true, getcharid(0);
+			announce "There's an " + getitemname(.@card) + " among the roots!", bc_self, 0xFFE070;
+		} else
+			dispbottom getitemname(.@card) + ": " + .@n + " of " + $@GatherCardSure + " motherlodes.", 0x99DD77;
+		#GatherLodes[getarg(0)] = .@n;
+	}
+	setnpcdisplay @GatherGone$, "Motherlode", $@GatherLodeLook[getarg(0)];
+	specialeffect EF_COIN;
+	specialeffect EF_POKJUK;
 	explode(.@ids$, $@StarMobs$[inarray($@StarMaps$, .@map$)], " ");
 	.@n = getarraysize(.@ids$) - 1;	// the list starts with a space; the empty text after its last one isn't kept
 	deletearray @GatherLodeMob;
 	@GatherLodeKills = 0;
 	@GatherLodeEnd = gettimetick(2) + $@GatherLodeTime;
 	for (.@i = 0; .@i < $@GatherLodeMobs; .@i++) {
-		areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", atoi(.@ids$[1 + rand(.@n)]), 1;
+		areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", atoi(.@ids$[1 + rand(.@n)]), 1, "", Size_Large;
 		@GatherLodeMob[.@i] = $@mobid[0];
 		unitattack $@mobid[0], getcharid(3);
 	}
+	addtimer 1, "Gathering::OnLode";
 	return;
 }
 

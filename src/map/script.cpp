@@ -15872,7 +15872,13 @@ BUILDIN_FUNC(specialeffect)
 		return SCRIPT_CMD_FAILURE;
 	}
 
-	if( script_hasdata(st,4) )
+	if( script_hasdata(st,4) && script_isint(st,4) ) // Custom: any unit, by its game ID
+	{
+		bl = map_id2bl( script_getnum( st, 4 ) );
+		if( bl == nullptr )
+			return SCRIPT_CMD_SUCCESS;
+	}
+	else if( script_hasdata(st,4) )
 	{
 		const char* name = script_getstr( st, 4 );
 		npc_data* nd = npc_name2id( name );

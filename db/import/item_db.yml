@@ -13443,6 +13443,19 @@ Body:
     Script: |
       bonus bUnnoticed,6;
       bonus bMaxHPrate,8+getrefine()/4;
+  # What motherlodes leave (npc/custom/gathering.txt, which does all that it does)
+  - Id: 63543
+    AegisName: Overgrown_Patch_Card
+    Name: Overgrown Patch Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
     AegisName: The_Other_End_Card

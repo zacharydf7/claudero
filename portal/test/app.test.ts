@@ -3430,12 +3430,13 @@ test("almanac_ShouldChangeWhatAHatLooksFor_WhenTheAccountHasOne", async () => {
     { database: loadDatabase(), acts: loadActs() });
   const cookie = await signIn();
   store.accountNumberVars.set(2000000, new Map([["#Features", [1]], ["#GatherHats", [1]], ["#GatherTrack", [0, 1033]],
-    ["#GatherKills", [0, 40]]]));
+    ["#GatherKills", [0, 40]], ["#GatherLodes", [0, 3]]]));
   const page = async () => (await get("/journal?tab=almanac&view=hats", cookie)).text();
   const body = await page();
   assert.match(body, /It looks for [^]*Maneater Root<\/a>\. At \+7, a quarter of them come as [^]*Bloodsuck Plant Seed<\/a>/);
-  assert.match(body, /<option value="1033" selected>Maneater Root, 3 at a time<\/option>/);
+  assert.match(body, /<option value="1033" selected>Maneater Root, 2 at a time<\/option>/);
   assert.match(body, /40 of 150 kills so far, and it can turn up sooner\.[^]*only on these maps: Mirage Oasis, [^]* and Underfoot\./);
+  assert.match(body, /Overgrown Patch Card<\/a><\/h3>[^]*3 of 20 motherlodes/);
 
   await post("/journal/garden", { do: "track", trade: "1", item: "510" }, cookie);
   assert.equal((await post("/journal/garden", { do: "track", trade: "1", item: "909" }, cookie)).status, 400);

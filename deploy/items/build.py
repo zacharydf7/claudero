@@ -648,13 +648,15 @@ def garden(tables):
 
 
 def gathering_hats(tables):
-    """What Fennel wants for each trade's gathering hat (gathering.txt). The herbs' own pages leave it out: nothing
-    announces the hats."""
+    """What Fennel wants for each trade's gathering hat (gathering.txt), and where its deposits' card comes from. The
+    herbs' own pages leave it out: nothing announces the hats."""
     body = bodies('gathering.txt')['Gathering']
     for trade, (hat, level) in enumerate(zip(array(body, '$@GatherHat')[1:], array(body, '$@GatherLevel')[1:]), start=1):
         cost = array(body, f'$@GatherCost_{trade}')
         tables.sources[hat].append(row('Fennel', 'Market Square', cost=list(zip(cost[::2], cost[1::2])),
                                        note=f'for an Alchemist with a garden, from level {level}'))
+        card, spot = array(body, '$@GatherCard')[trade], array(body, '$@GatherSpot$')[trade]
+        tables.sources[card].append(row(spot, 'Rich spots', note='from a motherlode, with a gathering hat on'))
 
 
 def cash_shop(tables):

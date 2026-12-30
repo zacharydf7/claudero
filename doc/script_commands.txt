@@ -6448,12 +6448,16 @@ character.
 ---------------------------------------
 
 *specialeffect <effect number>{,<send_target>{,"<NPC Name>"}};
+*specialeffect <effect number>,<send_target>,<GID>;
 
 This command will display special effect with the given number, centered on the
 specified NPCs coordinates, if any. For a full list of special effect numbers
 known see 'doc/effect_list.txt'. Some effect numbers are known not to work in
 some client releases. (Notably, rain is absent from any client executables
 released after April 2005.)
+
+<GID> parameter will display <effect number> on the unit with that game ID, or do
+nothing if it no longer exists. (Custom)
 
 <NPC name> parameter will display <effect number> on another NPC. If the NPC
 specified does not exist, the command will do nothing. When specifying an NPC,

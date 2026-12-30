@@ -200,8 +200,9 @@ def spots():
 
 
 def gathering():
-    """The gathering hats, by trade: each one's deposit, the rich spots it grows on, the kills one takes at most, and what
-    the hat looks for, as (item, how many at a time, what it becomes at +7 or 0)."""
+    """The gathering hats, by trade: each one's deposit, the rich spots it grows on, the kills one takes at most, its
+    motherlodes' card and how many of them that takes at most, and what the hat looks for, as (item, how many at a time,
+    what it becomes at +7 or 0)."""
     script, richness = ((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
                         for name in ('gathering', 'trades'))
 
@@ -210,11 +211,12 @@ def gathering():
         return json.loads(f'[{found[1]}]')
 
     spots, of = array('RichMap$', richness), array('RichTrade', richness)
-    return [{'trade': trade, 'hat': hat, 'deposit': deposit,
+    return [{'trade': trade, 'hat': hat, 'deposit': deposit, 'card': card,
              'sure': int(re.search(r'\$@GatherSure = (\d+);', script)[1]),
+             'cardSure': int(re.search(r'\$@GatherCardSure = (\d+);', script)[1]),
              'spots': [spot for spot, its in zip(spots, of) if its == trade],
              'finds': list(zip(*(array(f'Gather{name}_{trade}') for name in ('Item', 'Many', 'Made'))))}
-            for trade, (hat, deposit) in enumerate(zip(array('GatherHat'), array('GatherSpot$')), 1)]
+            for trade, (hat, deposit, card) in enumerate(zip(array('GatherHat'), array('GatherSpot$'), array('GatherCard')), 1)]
 
 
 def render_json(listed, shows, drops):
