@@ -1122,6 +1122,18 @@ to the next, so a new player always knows where to go and never has to look up a
   never reaches a bag. TF_THROWSTONE with one on, which the Job Offer casts, hands it to a monster that then works for the
   player (UMOB_HIRED_BY). bHats gives a player's gear those jobs on any map, and SC_CAMP_SOUP the crier's. SpineBooks
   keeps a hidden Spinebiter in each open book. The Auction's gods bid by habits that S_Bid holds, on what a lot's worth.
+- Threads (#312, thread.cpp): looseend gives a player an end that ties up to five monsters that come close, and tiethread
+  ties some without anybody holding it, bosses too. A hit on one pulls at the rest a moment later, for half of what it
+  took off before that monster's own damage rate, past their DEF, RES and element. What tiethread ties takes that half
+  whatever its own damage rate is, which is how the Loose End is beaten. bTieNearest ties what gear hits to its
+  neighbor and bTiedRate adds damage to what's tied, on any map. laythread only draws one on the floor, for one player
+  and their party.
+- Runaways (#312, bolt.cpp): Bolts in mob_db.yml sends a monster to the nearest mouse hole (mobhole) with what it has
+  taken, or away from everybody, spilling coins (Spills). Pricks hurts whoever hits a monster from close by, and Swaps has
+  a small god trade places with a follower.
+- Underfoot (#312, underfoot.txt): the Loose End ties herself to her Dust Bunnies with tiethread, so hits on them get
+  through to her while she's wound up. Cat's Cradle keeps the player's way around the pins in @cradle and checks each line
+  against the ones before.
 - Everyone in Their Places (#308, lantern_rise.txt) is a Memory Instance, in INSTANCES.md. Its people are NPCs that the
   players move between circles, and what they do is F_SecondDo from tarry.txt, once a second at most for each (S_Turn). The
   creatures follow a list of points (.WayX) and fight whoever hits them.

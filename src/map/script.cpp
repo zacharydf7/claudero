@@ -36,6 +36,7 @@
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
+#include "bolt.hpp"
 #include "cashshop.hpp"
 #include "channel.hpp"
 #include "chat.hpp"
@@ -67,6 +68,7 @@
 #include "pet.hpp"
 #include "quest.hpp"
 #include "storage.hpp"
+#include "thread.hpp"
 
 using namespace rathena;
 
@@ -19549,6 +19551,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_FOLLOWERS, md->faith.followers);
 			getunitdata_sub(UMOB_HAT, md->hats.on);
 			getunitdata_sub(UMOB_HIRED_BY, md->hats.boss);
+			getunitdata_sub(UMOB_THREAD, md->thread);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -20679,6 +20682,87 @@ BUILDIN_FUNC(unitdamagedby)
 			damage += entry.dmg;
 	}
 	script_pushint64(st, damage);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Gives a player the end of a thread to hold for that many milliseconds. What they tie on it stays tied for that many
+/// once they let go (thread.hpp). Returns false if they already have one.
+///
+/// looseend(<hold>,<tied>{,<account_id>}) -> <bool>
+BUILDIN_FUNC(looseend)
+{
+	map_session_data *sd;
+
+	if (!script_accid2sd(4, sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, thread_pick_up(*sd, script_getnum(st, 2), script_getnum(st, 3)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Ties monsters together for that many milliseconds (thread.hpp), bosses as well. Returns how many are on the thread.
+///
+/// tiethread(<tied>,<GID>,<GID>{,<GID>...}) -> <int>
+BUILDIN_FUNC(tiethread)
+{
+	std::vector<mob_data *> monsters;
+
+	for (int32 i = 3; script_hasdata(st, i); i++) {
+		if (mob_data *md = map_id2md(script_getnum(st, i)); md != nullptr)
+			monsters.push_back(md);
+	}
+	script_pushint(st, thread_tie(monsters, script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Draws a thread's lines from a creature to up to five others, players as well, without tying anything. Without any
+/// others it takes them away.
+///
+/// drawthread <GID>{,<GID>...};
+BUILDIN_FUNC(drawthread)
+{
+	const block_list *src = map_id2bl(script_getnum(st, 2));
+	std::vector<int32> to;
+
+	if (src == nullptr)
+		return SCRIPT_CMD_FAILURE;
+	for (int32 i = 3; script_hasdata(st, i); i++) {
+		if (const int32 id = script_getnum(st, i); id != 0)
+			to.push_back(id);
+	}
+	clif_thread(*src, to);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Shows a thread on the floor for a player, from each of these cells to the next (thread.hpp), instead of the one they
+/// laid before. Without any cells it only takes that one away.
+///
+/// laythread(<account_id>{,<x>,<y>...});
+BUILDIN_FUNC(laythread)
+{
+	map_session_data *sd;
+	std::vector<std::pair<int16, int16>> corners;
+
+	if (!script_accid2sd(2, sd))
+		return SCRIPT_CMD_FAILURE;
+	for (int32 i = 3; script_hasdata(st, i) && script_hasdata(st, i + 1); i += 2)
+		corners.emplace_back(script_getnum(st, i), script_getnum(st, i + 1));
+	thread_lay(*sd, corners);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Adds a mouse hole, which monsters that bolt for one run to (bolt.hpp).
+///
+/// mobhole "<map>",<x>,<y>;
+BUILDIN_FUNC(mobhole)
+{
+	const char *name = script_getstr(st, 2);
+	const int16 m = map_mapname2mapid(name);
+
+	if (m < 0) {
+		ShowError("buildin_mobhole: map %s isn't on this server.\n", name);
+		return SCRIPT_CMD_FAILURE;
+	}
+	bolt_hole(m, script_getnum(st, 3), script_getnum(st, 4));
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29384,6 +29468,11 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unitkill,"i"),
 	BUILDIN_DEF(goback,"i?"),
 	BUILDIN_DEF(inkboots,"ii?"),
+	BUILDIN_DEF(looseend,"ii?"),
+	BUILDIN_DEF(tiethread,"iii*"),
+	BUILDIN_DEF(drawthread,"i*"),
+	BUILDIN_DEF(laythread,"i*"),
+	BUILDIN_DEF(mobhole,"sii"),
 	BUILDIN_DEF(unitgoback,"i"),
 	BUILDIN_DEF(removemonster,"i"),
 	BUILDIN_DEF(unitwarp,"isii"),

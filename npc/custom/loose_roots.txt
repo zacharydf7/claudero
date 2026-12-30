@@ -920,6 +920,8 @@ function	script	F_SelvageGrows	{
 	}
 	if (#VacancyLegacy & 2)
 		cloakoffnpcself "Form#gr";	// vacancy.txt
+	if (#VacancyLegacy & 16)
+		cloakoffnpcself "Candle#gr";
 	callfunc "F_LivStands";	// last_second.txt
 	return;
 }

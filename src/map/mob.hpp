@@ -11,6 +11,7 @@
 #include <common/mmo.hpp> // struct item
 #include <common/timer.hpp>
 
+#include "bolt.hpp" // struct s_bolt
 #include "followed.hpp" // struct s_faith
 #include "hats.hpp" // struct s_hats
 #include "status.hpp" // struct status data, struct status_change
@@ -330,6 +331,10 @@ struct s_mob_db {
 	uint16 followers; // Custom: how many followers it gathers, for a small god (followed.hpp), 0 for the others
 	uint8 ink; // Custom: what it does to a line of ink (e_ink_habit in ink.hpp)
 	uint8 hat; // Custom: what it wears, and so what it does for the others (e_hat in hats.hpp)
+	uint8 bolts; // Custom: where it runs off to (e_bolt in bolt.hpp)
+	t_itemid spills; // Custom: what each hit shakes out of it while it runs
+	uint16 pricks; // Custom: the percent of their Max HP that a hit with a short-range weapon costs whoever hits it
+	bool swaps; // Custom: whether a small god trades places with a follower when it's hit hard (followed.hpp)
 	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
 	int32 group_id;
 	std::string title;
@@ -487,6 +492,8 @@ struct mob_data : public block_list {
 	int32 image_nid; // Custom: the NPC that shows where that is
 	t_tick ink_full; // Custom: until when it has had enough ink to drink
 	s_hats hats; // Custom: what it wears, and whom it works for (hats.hpp)
+	s_bolt bolt; // Custom: how it's getting away (bolt.hpp)
+	int32 thread; // Custom: the thread it's tied to, or 0 (thread.hpp)
 	s_faith faith; // Custom: the god it believes in, or how many believe in it (followed.hpp)
 	bool dummy; // Custom: a training dummy (UMOB_DUMMY): no hit lowers its HP or, from it, kills, and it counts both
 	s_hit_count hits_taken, hits_dealt; // Custom: what a training dummy has counted since a script last set UMOB_DUMMY
@@ -628,6 +635,10 @@ mob_data* mob_spawn_dataset(struct spawn_data *data);
 int32 mob_spawn(mob_data *md);
 TIMER_FUNC(mob_delayspawn);
 int32 mob_setdelayspawn(mob_data *md);
+/// How long it takes until the next hit on a monster with Pricks hurts, in milliseconds
+constexpr t_tick MOB_PRICKS = 500;
+void mob_prick(mob_data &md, map_session_data &sd, t_tick tick);
+void mob_spill(mob_data &md, block_list &src, t_itemid nameid);
 int32 mob_parse_dataset(struct spawn_data *data);
 void mob_log_damage(mob_data* md, block_list* src, int64 damage, int64 damage_tanked = 0);
 void mob_damage(mob_data *md, block_list *src, int32 damage);

@@ -191,15 +191,18 @@ function	script	F_Living	{
 	return 0;
 }
 
-// F_MarkPlayers <map>, <x>, <y>, <range>, <marker>, <x array>, <y array>: marks where up to three random players within
-// <range> cells of the point stand, for an attack that lands there later: it fills the arrays with the spots, moves the
-// NPCs named <marker> plus 0 to 2 onto them and returns how many there are.
+// F_MarkPlayers <map>, <x>, <y>, <range>, <marker>, <x array>, <y array>{, <array>}: marks where up to three random
+// players within <range> cells of the point stand, for an attack that lands there later: it fills the arrays with the
+// spots, and the last one with the players' account IDs, moves the NPCs named <marker> plus 0 to 2 onto them and returns
+// how many there are.
 function	script	F_MarkPlayers	{
 	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
 		getarg(2) + getarg(3), .@aids);
 	while (.@n && .@marks < 3) {
 		.@k = rand(.@n);
 		getmapxy .@map$, .@x, .@y, BL_PC, .@aids[.@k];
+		if (getargcount() > 7)
+			set getelementofarray(getarg(7), .@marks), .@aids[.@k];
 		deletearray .@aids[.@k], 1;
 		.@n--;
 		set getelementofarray(getarg(5), .@marks), .@x;

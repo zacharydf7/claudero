@@ -8560,6 +8560,19 @@ void clif_devotion( const block_list* src, const map_session_data* tsd ) {
 		clif_send(buf, packet_len(0x1cf), src, AREA);
 }
 
+/// Draws Devotion's lines from one creature to up to five others, or none to clear them (thread.hpp).
+void clif_thread(const block_list &src, const std::vector<int32> &to)
+{
+	unsigned char buf[28] = {};
+
+	WBUFW(buf, 0) = 0x1cf;
+	WBUFL(buf, 2) = src.id;
+	for (size_t i = 0; i < std::min<size_t>(to.size(), 5); i++)
+		WBUFL(buf, 6 + 4 * i) = to[i];
+	WBUFW(buf, 26) = AREA_SIZE;
+	clif_send(buf, packet_len(0x1cf), &src, AREA);
+}
+
 /// Notifies the client of an object's spirits.
 /// 01d0 <id>.L <amount>.W (ZC_SPIRITS)
 /// 01e1 <id>.L <amount>.W (ZC_SPIRITS2)
@@ -10127,6 +10140,8 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 						safestrncpy(packet.title, hats_title(md->hats.on), NAME_LENGTH);
 					else if (md->faith.followers > 0)
 						safesnprintf(packet.title, NAME_LENGTH, "%d follower%s", md->faith.followers, md->faith.followers == 1 ? "" : "s");
+					else if (md->thread != 0)	// thread.hpp
+						safestrncpy(packet.title, "On a thread", NAME_LENGTH);
 					packet.groupId = ud->group_id;
 				}
 #endif

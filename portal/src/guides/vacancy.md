@@ -1,8 +1,8 @@
 # The Vacancy
 
 The Allfather put down his pen in the middle of a page, left his desk, and never came back. The next page is blank, and
-every small god there is wants the job. This is where fourth classes hunt from level 235. Its first two areas, the Long
-Desk and Folio, take you to level 243. The rest of the Vacancy isn't open yet.
+every small god there is wants the job. This is where fourth classes hunt from level 235. Its first three areas, the
+Long Desk, Folio and Underfoot, take you to level 247. The rest of the Vacancy isn't open yet.
 
 You get in from [Selvage](/guide/unmade), under the lifted corner of paper in the west. Toggle, small god of lost buttons,
 is standing next to it. Start with her quest, **Position Vacant**, once you're level 230 and have finished Slack Water. It
@@ -124,26 +124,73 @@ The van has tempering stones, gold keys, Index Cards and Rosettes, and two thing
   doesn't work on bosses, or outside the Vacancy.
 - **A Permanent Position** keeps your hat on for 10 minutes. Put the hat on first, and don't put on another one.
 
+## Underfoot
+
+Levels 243 to 247. Behind the last book on Folio's bottom shelf it goes all the way down, to the floor under the desk.
+Everything that anybody ever dropped has rolled there. It's the place to go for zeny. There's a waypoint at the Landing, in the west, at
+95, 223.
+
+### Tie them together
+
+**Ends of thread lie around on the floor.** Step on one, and walk right up to monsters within 30 seconds: up to five of them
+get tied together. Then you let go, and for 20 seconds half of what hits one of them hits all the others as well. Their DEF, RES
+and element don't count for that half. So tie the toughest one to the softest, and hit the soft one.
+
+**A Length of Thread** is an end that you carry with you. Keepers, at the Landing, makes one out of 4 Ball of Lint, and it works on every map.
+
+### Zeny that runs away
+
+- **Loose Change** rolls away from you. Every hit shakes a coin out of it, up to 12, and 20 seconds after the first one it's
+  gone. Hit it fast and often.
+- **Rummagers** pick up your loot, and run for the nearest mouse hole with it. Beat one before it gets there, and it drops
+  everything it took.
+- **Pearl Buttons** drop from everything here, and sell for 50,000 zeny each.
+
+### Who else lives there
+
+- **Odd Socks** are small gods, and they're never where you hit them: after a hard hit, one trades places with a follower.
+- **Pins and Needles** hurt you when you hit them from close by, for 3% of your Max HP. When every point turns to you, step to the side.
+- **Dust Bunnies** are soft. Tie something to them.
+
+### The Loose End
+
+She's in the tangle of wool north of the middle, and she comes back about an hour after she falls.
+
+- **She throws a line** at up to three of you. Run to one of the four needles within 7 seconds to cut it. That needle's blunt for her next throw. If you don't make it, she
+  reels you in for 30% of your HP, and comes down on everybody near her for another 30%.
+- **She ties herself to Dust Bunnies,** and takes half damage while that thread holds. Hit the bunnies: it gets through to her.
+
+She always drops a Darning Egg and a Pearl Button, and everybody who helped gets one more egg for each third of the fight in
+which she didn't reel anybody in. Toggle gives you 3 Vacancy Tempering Stones for one.
+
 ## What it's good for
 
 - **Vacancy Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the
   Vacancy](/guide/crafting).
-- **Six cards from each area,** with a set of three in both: Congregation (Elevenses, Blotter and Paper Tiger) and Shelf Mark
-  (Filing Clerk, Dog-Ear and Bookend).
+- **Zeny,** from Underfoot.
+- **Six cards from each area,** with a set of three in each: Congregation (Elevenses, Blotter and Paper Tiger), Shelf Mark
+  (Filing Clerk, Dog-Ear and Bookend) and Same Old Dust (Odd Sock, Dust Bunny and Pins and Needles).
 - **Platform Shoes,** from the Front-Runner, for any class: you hit harder for every enemy near you.
 - **The Registrar's Three Hats,** for any class: all three jobs at once, on every map.
-- **The Teacup Hat** and **the Linguistic Book Hat,** from [the Hatter](/guide/hatter) in Selvage, and **squid-ink crumble**
-  and **alphabet soup**, from the [cook](/guide/camp) there.
+- **Strings Attached,** from the Loose End, for any class: what you hit is tied to whatever's nearest, on every map.
+- **The Teacup Hat, the Linguistic Book Hat** and **the Drooping Bunny,** from [the Hatter](/guide/hatter) in Selvage, and
+  **squid-ink crumble, alphabet soup** and **one long noodle**, from the [cook](/guide/camp) there.
 
 ## Quests
 
 1. **Position Vacant** (Toggle): learn about followers and ink.
 2. **Who Gets the Pen,** the story (Toggle, once you've finished Position Vacant). Its first part is **Three Signatures**:
    three gods have to sign for her, and none of them will say what they want for it. Its second, **Proof of Existence**, is
-   in Folio: her favorite button has had four keepers, and most of them need somebody in the right hat first.
+   in Folio: her favorite button has had four keepers, and most of them need somebody in the right hat first. In its third,
+   **What Did He Lose?**, you look for something in Underfoot, and you don't know what it looks like down there.
 3. **The Last Biscuit** (Manners, in the candidates' camp, once you've finished Position Vacant): everything that sees it
    wants a bite.
 4. **Long Overdue** (Shush, in Folio, once you've started Proof of Existence): you've had a book out for six hundred years.
    You can pay, argue or cheat.
+5. **Cat's Cradle** (Fidget, in Underfoot): one thread, nine pins, and it can't cross
+   itself.
+6. **The Other Sock** (Weepers, in Underfoot): everybody knows where it is, and nobody
+   will tell you.
 
-The walkthroughs of [the Long Desk](/wiki/long-desk) and [Folio](/wiki/folio) take you through all of them.
+The walkthroughs of [the Long Desk](/wiki/long-desk), [Folio](/wiki/folio) and [Underfoot](/wiki/underfoot) take you through
+all of them.

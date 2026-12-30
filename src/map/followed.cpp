@@ -4,6 +4,7 @@
 #include "followed.hpp"
 
 #include <algorithm>
+#include <tuple>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -144,12 +145,44 @@ void followed_spawn(mob_data &md)
 		gods.insert(md.id);
 }
 
-/// Something hit a monster: a god is fighting now, and one that trails a player is an ordinary monster again.
-void followed_hurt(mob_data &md)
+/// A god trades places with one of the followers that count, whichever it is.
+static TIMER_FUNC(followed_swap)
 {
-	if (md.db->followers > 0)
+	mob_data *god = map_id2md(id);
+
+	if (god == nullptr || god->prev == nullptr || status_isdead(*god))
+		return 0;
+
+	std::vector<mob_data *> followers = followed_all(*god);
+
+	followers.erase(std::remove_if(followers.begin(), followers.end(),
+		[god](const mob_data *md) { return !followed_counts(*god, *md); }), followers.end());
+	if (followers.empty())
+		return 0;
+
+	mob_data &follower = *followers[rnd() % followers.size()];
+	const int16 x = god->x, y = god->y, fx = follower.x, fy = follower.y;
+
+	god->faith.swapped = tick;
+	for (const auto &[md, to_x, to_y] : { std::make_tuple(god, fx, fy), std::make_tuple(&follower, x, y) }) {
+		unit_stop_walking(md, USW_NONE);
+		if (unit_movepos(md, to_x, to_y, 0, false))
+			clif_slide(*md, to_x, to_y);
+		clif_specialeffect(md, EF_SMOKE, AREA);
+	}
+	return 0;
+}
+
+/// Something hit a monster: a god is fighting now, and one that trails a player is an ordinary monster again. A hard hit
+/// on a god that swaps finds a follower in its place a moment later.
+void followed_hurt(mob_data &md, int64 damage)
+{
+	if (md.db->followers > 0) {
 		md.faith.hurt = gettick();
-	else if (md.faith.trails != 0)
+		if (md.db->swaps && damage * 100 >= static_cast<int64>(md.status.max_hp) * SWAPPED_HIT
+			&& DIFF_TICK(gettick(), md.faith.swapped) >= SWAPPED_AGAIN)
+			add_timer(gettick(), followed_swap, md.id, 0);
+	} else if (md.faith.trails != 0)
 		followed_free(md);
 }
 
@@ -166,7 +199,8 @@ static int32 followed_crowd(map_session_data &sd)
 }
 
 /// What's left of a hit on a god that its followers stand by, or what a player's hit comes to with some of their own
-/// (SC_FOLLOWING), and with gear that counts the target's (bFollowedRate) or the monsters around them (bCrowdRate).
+/// (SC_FOLLOWING), and with gear that counts the target's (bFollowedRate), the monsters around them (bCrowdRate) or
+/// whether the target is on a thread (bTiedRate, thread.hpp).
 int64 followed_damage(const block_list &src, const block_list &bl, int64 damage)
 {
 	if (damage <= 0)
@@ -183,6 +217,8 @@ int64 followed_damage(const block_list &src, const block_list &bl, int64 damage)
 		rate += sd->bonus.followed_rate * followers;
 		if (sd->bonus.crowd_rate != 0)
 			rate += sd->bonus.crowd_rate * followed_crowd(*sd);
+		if (bl.type == BL_MOB && static_cast<const mob_data &>(bl).thread != 0)
+			rate += sd->bonus.tied_rate;
 	}
 	damage -= damage * FOLLOWED_GUARD * followers / 100;
 	return damage * rate / 100;

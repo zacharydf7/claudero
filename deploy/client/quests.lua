@@ -2533,6 +2533,13 @@ QuestInfoList[90617] = {
 	},
 	Summary = "Folio"
 }
+QuestInfoList[90618] = {
+	Title = "Who Gets the Pen: What Did He Lose?",
+	Description = {
+		"Hem, in Folio, cut two buttons out of the same piece of horn. Toggle's was the small one. The Allfather lost his, off his coat, and came back eleven times to ask for it. Whatever falls off up there ends up Underfoot. Finders, at the Landing, knows of fourteen things in the dust that she hasn't figured out yet. Your map marks them, and shows in gray which ones you've looked at. Pick one up and take it to Finders. You can carry one at a time. A wrong one costs you nothing. Brown, horn, four holes. And think about how big he was. Once you've found it, go back to Toggle, in the square in Folio."
+	},
+	Summary = "Underfoot"
+}
 QuestInfoList[99001] = {
 	Title = "Something in Here",
 	Description = {
@@ -2623,6 +2630,20 @@ QuestInfoList[99014] = {
 		"Shush, the librarian on the middle shelf, says you've had a book out for six hundred years. You can pay the fine of 219,000 zeny. Or you can argue with the help of Fine Print, in the square: he'll need three answers, and they're on the notices there. Or you can put the book on the pile of returns in the far east, when no Filing Clerk is near enough to see it, unless that one works for you. It's the same thanks for all three."
 	},
 	Summary = "Folio"
+}
+QuestInfoList[99015] = {
+	Title = "Cat's Cradle",
+	Description = {
+		"Fidget, by the pincushion in the east of Underfoot, has nine pins and one piece of thread. Click a pin to start, then the next, until the thread has been around all nine, and then go back to the first. It can't cross itself, it can't go through a pin on the way to another one, and there's only just enough of it. Click the pin you're at to take a step back. If you've lost the end, ask Fidget for it again."
+	},
+	Summary = "Underfoot"
+}
+QuestInfoList[99016] = {
+	Title = "The Other Sock",
+	Description = {
+		"Weepers, at the Landing in Underfoot, has lost one of a pair. She thinks that everybody else knows where it is. Ask Finders and Keepers, at the Landing, and Fidget, by the pincushion. What they say goes into your quest log. Then think about where a sock would go. What you tell Weepers afterward is up to you."
+	},
+	Summary = "Underfoot"
 }
 QuestInfoList[99005] = {
 	Title = "Wanted: Elites",
@@ -3260,6 +3281,13 @@ QuestInfoList[96077] = {
 	},
 	Summary = "The Vacancy"
 }
+QuestInfoList[96078] = {
+	Title = "Hat: Drooping Bunny",
+	Description = {
+		"The Hatter in Selvage will make you a Drooping Bunny for 120 Ball of Lint, 5 Darning Egg and 950,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Vacancy"
+}
 QuestInfoList[96074] = {
 	Title = "Hat: Cake Hat",
 	Description = {
@@ -3614,6 +3642,34 @@ QuestInfoList[97098] = {
 		"Hush, at the night light: it's a cloth rabbit's eye now. The girl with the red coat had gone gray by then, and she made up a song about it for her granddaughter, with a second verse. \"Button, button, who looked for you?\" And the child says, \"Me!\""
 	},
 	Summary = "Folio"
+}
+QuestInfoList[97099] = {
+	Title = "The Other Sock: Finders",
+	Description = {
+		"Finders finds things that are lost. If something isn't lost, she says, then she can't have found it. So she hasn't."
+	},
+	Summary = "Underfoot"
+}
+QuestInfoList[97100] = {
+	Title = "The Other Sock: Keepers",
+	Description = {
+		"Keepers is keeping his mouth shut. He looked to the south while he did it. It's warmer there than at the Landing, is all he's saying."
+	},
+	Summary = "Underfoot"
+}
+QuestInfoList[97101] = {
+	Title = "The Other Sock: Fidget",
+	Description = {
+		"Fidget asks where you'd go if you'd been half of something all your life, and you wanted to be the only one in there. If you were a sock."
+	},
+	Summary = "Underfoot"
+}
+QuestInfoList[97102] = {
+	Title = "The Other Sock: Found",
+	Description = {
+		"It's in the toe of the slipper, in the southwest. It walked there. It says that Weepers kept it warm for years, and that you can tell her so, or tell her that you didn't find it. Whichever's kinder."
+	},
+	Summary = "Underfoot"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

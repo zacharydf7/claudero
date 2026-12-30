@@ -25,6 +25,7 @@
 
 #include "achievement.hpp"
 #include "battle.hpp"
+#include "bolt.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
 #include "followed.hpp"
@@ -1576,6 +1577,8 @@ int32 mob_spawn (mob_data *md)
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
+	md->bolt = {};
+	md->thread = 0;
 	md->attacked_id = 0;
 	md->norm_attacked_id = 0;
 	md->target_id = 0;
@@ -1848,7 +1851,8 @@ static int32 mob_ai_sub_hard_lootsearch(block_list *bl,va_list ap)
 		return 0;
 
 	dist = distance_bl(md, bl);
-	if (mob_can_reach(md, bl, battle_config.loot_range) && (
+	if (mob_can_reach(md, bl, battle_config.loot_range)
+		&& (md->db->bolts != BOLT_HOLE || bolt_wants(*reinterpret_cast<flooritem_data *>(bl))) && (
 		(*target) == nullptr ||
 		(battle_config.monster_loot_search_type && md->target_id > bl->id) ||
 		(!battle_config.monster_loot_search_type && !check_distance_bl(md, *target, dist)) // New target closer than previous one.
@@ -2304,6 +2308,9 @@ static bool mob_ai_sub_hard(mob_data *md, t_tick tick)
 		followed_trail(*md, md->hats.boss);
 		return true;
 	}
+	// Custom: it runs off with what it took, or from whoever comes close
+	if (bolt_run(*md, tick))
+		return true;
 
 	// Abnormalities
 	if(( md->sc.opt1 && md->sc.opt1 != OPT1_STONEWAIT && md->sc.opt1 != OPT1_BURNING ) || status_db.hasSCF(&md->sc, SCF_MOBLOSETARGET)) {//Should reset targets.
@@ -3130,6 +3137,41 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 	dlist->items.push_back( ditem );
 }
 
+/// Somebody has hit a monster that's all points with a short-range weapon.
+void mob_prick(mob_data &md, map_session_data &sd, t_tick tick)
+{
+	if (DIFF_TICK(tick, sd.pricked) < MOB_PRICKS || pc_isdead(&sd))
+		return;
+	sd.pricked = tick;
+
+	const int32 damage = std::max(1, static_cast<int32>(static_cast<int64>(sd.battle_status.max_hp) * md.db->pricks / 100));
+
+	clif_damage(sd, sd, tick, 0, 0, damage, 1, DMG_ENDURE, 0, false);
+	battle_fix_damage(&md, &sd, damage, 0, 0);
+}
+
+/// Something falls out of a monster that's still alive, and belongs to whoever hit it like what it drops when it dies.
+void mob_spill(mob_data &md, block_list &src, t_itemid nameid)
+{
+	const map_session_data *sd = BL_CAST(BL_PC, battle_get_master(&src));
+	const std::shared_ptr<s_mob_drop> drop = std::make_shared<s_mob_drop>();
+	std::shared_ptr<s_item_drop_list> list = std::make_shared<s_item_drop_list>();
+
+	if (sd == nullptr)
+		return;
+	drop->nameid = nameid;
+	drop->rate = 10000;
+	list->m = md.m;
+	list->x = md.x;
+	list->y = md.y;
+	list->first_charid = sd->status.char_id;
+
+	std::shared_ptr<s_item_drop> item = mob_setdropitem(drop, 1, md.mob_id);
+
+	mob_item_drop(&md, list, item, 0, drop->rate, false);
+	mob_process_drop_list(list, false);
+}
+
 TIMER_FUNC(mob_timer_delete){
 	block_list* bl = map_id2bl(id);
 	mob_data* md = BL_CAST(BL_MOB, bl);
@@ -3371,8 +3413,9 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	mob_footing(*md, src);
 	goback_hurt(*md);
 	if (src != nullptr)
-		followed_hurt(*md);
+		followed_hurt(*md, damage);
 	hats_hurt(*md);
+	bolt_hurt(*md, src);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -5775,6 +5818,10 @@ s_mob_db::s_mob_db()
 	this->grew_from = 0;
 	this->followers = 0;
 	this->hat = HAT_NONE;
+	this->bolts = BOLT_NEVER;
+	this->spills = 0;
+	this->pricks = 0;
+	this->swaps = false;
 	this->goes_back = false;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6293,6 +6340,39 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		}
 		mob->hat = static_cast<uint8>(constant);
 	}
+
+	if (this->nodeExists(node, "Bolts")) {
+		std::string where;
+
+		if (!this->asString(node, "Bolts", where))
+			return 0;
+		if (where != "Hole" && where != "Away") {
+			this->invalidWarning(node["Bolts"], "Unknown way to run off %s.\n", where.c_str());
+			return 0;
+		}
+		mob->bolts = where == "Hole" ? BOLT_HOLE : BOLT_AWAY;
+	}
+
+	if (this->nodeExists(node, "Spills")) {
+		std::string item_name;
+
+		if (!this->asString(node, "Spills", item_name))
+			return 0;
+
+		const std::shared_ptr<item_data> item = item_db.search_aegisname(item_name.c_str());
+
+		if (item == nullptr) {
+			this->invalidWarning(node["Spills"], "Unknown item %s.\n", item_name.c_str());
+			return 0;
+		}
+		mob->spills = item->nameid;
+	}
+
+	if (this->nodeExists(node, "Pricks") && !this->asUInt16(node, "Pricks", mob->pricks))
+		return 0;
+
+	if (this->nodeExists(node, "Swaps") && !this->asBool(node, "Swaps", mob->swaps))
+		return 0;
 
 	if (this->nodeExists(node, "GoesBack") && !this->asBool(node, "GoesBack", mob->goes_back))
 		return 0;

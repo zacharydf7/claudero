@@ -105,6 +105,7 @@ AREAS = [
     (12, 'The Last Second', 'Once Around', ['a6_last'], ('aspd', None, 2)),
     (12, 'The Long Desk', 'Anybody Could Do It', ['a6_desk'], ('race', 'Angel', 8)),
     (12, 'Folio', 'Whoever Wears the Hat', ['a6_folio'], ('size', 'Small', 8)),
+    (12, 'Underfoot', 'Finders Keepers', ['a6_under'], ('race', 'Formless', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

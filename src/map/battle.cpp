@@ -37,6 +37,7 @@
 #include "pc.hpp"
 #include "pc_groups.hpp"
 #include "pet.hpp"
+#include "thread.hpp"
 #include "./skills/skill_impl.hpp"
 
 using namespace rathena;
@@ -334,6 +335,14 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
 		&& attack_type != 0 && dmg_lv > ATK_BLOCK)
 		damage = keystone_bleed(*tsd, damage);
+
+	if (src != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK) {
+		mob_data &hit = *reinterpret_cast<mob_data *>(target);
+
+		thread_hit(*src, hit, damage, skill_id);
+		if (hit.db->pricks > 0 && src->type == BL_PC && (attack_type & (BF_WEAPON | BF_SHORT)) == (BF_WEAPON | BF_SHORT))
+			mob_prick(hit, *reinterpret_cast<map_session_data *>(src), tick);
+	}
 
 	int32 dmg_change = 0;
 	map_session_data* sd = nullptr;

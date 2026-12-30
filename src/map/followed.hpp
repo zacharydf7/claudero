@@ -37,6 +37,10 @@ constexpr int32 FOLLOWING_HARDER = 3;
 /// How close to a player with bCrowdRate a monster has to be to count for it, in cells, and how many count at most
 constexpr int32 CROWD_CELLS = 5;
 constexpr int32 CROWD_MOST = 10;
+/// A god with mob_db.yml's Swaps trades places with a follower when a hit takes this percent of its HP, at most once in
+/// this many milliseconds.
+constexpr int32 SWAPPED_HIT = 5;
+constexpr t_tick SWAPPED_AGAIN = 4000;
 /// How close to a monster somebody with SC_CAMP_CRUMB has to be, in cells, and the percent of any healing that's left
 constexpr int32 CRUMB_CELLS = 14;
 constexpr int32 CRUMB_LEFT = 50;
@@ -49,6 +53,7 @@ struct s_faith {
 	t_tick until = 0;	// and until when
 	t_tick calls = 0;	// when a god may call again
 	t_tick hurt = 0;	// when something last hit a god
+	t_tick swapped = 0;	// when a god last traded places with a follower
 };
 
 /// How many monsters were around a player, and when that was: a skill that hits a whole pack counts once.
@@ -58,7 +63,7 @@ struct s_crowd {
 };
 
 void followed_spawn(mob_data &md);
-void followed_hurt(mob_data &md);
+void followed_hurt(mob_data &md, int64 damage);
 int32 followed_exp(const mob_data &md);
 int64 followed_crumbs(const block_list &bl, int64 heal);
 int64 followed_damage(const block_list &src, const block_list &bl, int64 damage);

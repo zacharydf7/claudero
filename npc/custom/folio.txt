@@ -458,6 +458,19 @@ a6_folio,208,164,3	script	Toggle#a6f	4_F_FAIRYKID4,{
 			"here can tell.";
 		close;
 	}
+	switch (checkquest(90618)) {
+	case -1:
+		callsub S_Dropped;
+		break;
+	case 1:
+		if (A6Button)
+			callsub S_Found;
+		mes "Anything? ^777777She's rolled up her sleeves. She hasn't got any.^000000 Ask ^0000FFFinders^000000. " +
+			"She's my neighbor. She's never once found what she was looking for, but she's found everything else.";
+		mes "Mine was this big. His was for ^0000FFhis coat^000000. I've only ever seen that from underneath.";
+		callfunc "F_ToggleTrade";
+		close;
+	}
 	switch (rand(3)) {
 	case 0:
 		mes "I had it framed. ^777777She didn't. She's holding it up between two books.^000000 EXISTED. With a stamp.";
@@ -466,8 +479,8 @@ a6_folio,208,164,3	script	Toggle#a6f	4_F_FAIRYKID4,{
 		mes "They're on 12! I was here for it. Everybody clapped.";
 		break;
 	default:
-		mes "Do you think he found his, in the end? The big gentleman? ^777777She looks at her slip.^000000 Eleven " +
-			"times. I'd have liked to tell him that it was all right to stop.";
+		mes "I sit on it. ^777777She's got the button propped up against a book.^000000 I don't think he'd mind. " +
+			"He'd have wanted somebody to use it.";
 	}
 	callfunc "F_ToggleTrade";
 	close;
@@ -550,13 +563,86 @@ S_Stamped:
 	next;
 	mes "[Toggle]";
 	mes "There's a gap behind the ^0000FFlast book on the bottom shelf^000000. It goes all the way down. Everything " +
-		"that anybody ever dropped is under there. That's my neighborhood! There's a plank in front of it. I'll ask " +
-		"them about the plank.";
+		"that anybody ever dropped is under there. That's my neighborhood!";
+	mes "There was a plank in front of it. I asked them about the plank. ^777777She waves her slip.^000000 They " +
+		"said, what plank? And then they took it away, so there'd be nothing to ask about. ^0000FFYou can get down " +
+		"there now!^000000";
+	close;
+
+// S_Dropped: part three starts (underfoot.txt).
+S_Dropped:
+	mes "I've been thinking about the big gentleman. Hem cut two buttons out of the same piece. Mine was " +
+		"^0000FFthis^000000 big. ^777777She shows you.^000000 His was for his coat. He lost it, and he came back " +
+		"^0000FFeleven times^000000.";
+	mes "What falls off up there ends up ^0000FFdown there^000000. It must still be Underfoot.";
+	next;
+	mes "[Toggle]";
+	mes "I'd go and look myself. But if I give up my place, I'm 605. ^0000FFAsk Finders.^000000 She's lived down " +
+		"there since there's been a floor. It's behind the last book, in the southeast of the bottom shelf.";
+	mes "^777777(" + callfunc("F_PowerLine", 243, 247) + ")^000000";
+	next;
+	if (select("I'll find his button:Not now") == 2) {
+		mes "[Toggle]";
+		mes "It's waited this long.";
+		callfunc "F_ToggleTrade";
+		close;
+	}
+	setquest 90618;
+	A6Seen = A6Took = A6Button = 0;
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "Brown. Horn. Four holes. ^777777She holds your sleeve for a moment.^000000 And if you can't see it, that's " +
+		"when you have to say ^0000FFplease^000000. I'll be listening.";
+	close;
+
+// S_Found: the Allfather's button is back, and somebody remembers who once looked for it.
+S_Found:
+	mes "^777777You roll it in. It goes around her once, and wobbles, and lies down. It's wider than she's " +
+		"tall.^000000 Oh. ^0000FFOh!^000000";
+	next;
+	mes "[Toggle]";
+	mes "^777777She walks all the way around it. She puts her foot in one of the holes.^000000 It's the same piece. " +
+		"See that line? It goes on in ^0000FFmine^000000.";
+	next;
+	mes "[Toggle]";
+	mes "There was a light. I was only just new. It was very big, and a long way up, and I thought it was the " +
+		"moon. ^777777She sits down on the button.^000000 And it said something. Eleven nights.";
+	next;
+	select "What did it say?";
+	mes "[Toggle]";
+	mes "^0000FF\"Please.\"^000000";
+	next;
+	mes "[Toggle]";
+	mes "That was ^0000FFhim^000000. He was down on the floor with a candle, and he said \"please\" to whoever it is " +
+		"that finds things. ^777777Her voice has gone very small.^000000 That's me. I had one before you. I had the " +
+		"^0000FFAllfather^000000. And I didn't find it for him. I was so new. I didn't know how yet.";
+	next;
+	select "You've found it now.";
+	mes "[Toggle]";
+	mes "^777777She thinks about that for a long time.^000000 It isn't too late, is it? You can't be too late. " +
+		"^0000FFThat's the whole thing about finding.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Toggle", 60815))
+		close;
+	completequest 90618;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 16, 300, "Who Gets the Pen";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Toggle]";
+	mes "But what was he doing down there, at his age? You don't drop a button eleven times. ^0000FFHe'd have been " +
+		"putting something away.^000000 The ^0000FFbottom drawer's^000000 open an inch. I can see it from here. It " +
+		"never used to be.";
+	next;
+	mes "[Toggle]";
+	mes "There's a cord on the handle, but they've pulled it up. They've all stopped talking in there. I think it's " +
+		"because of ^0000FFme^000000. I'll wait. I'm good at it.";
 	close;
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90616) == 2 && checkquest(90617) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90617) == 1 && A6Stamped";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90617) == 2 && checkquest(90618) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90618) == 1 && A6Button";
 	end;
 
 OnPCLoadMapEvent:
@@ -1271,12 +1357,4 @@ function	script	F_Permanent	{
 	dispbottom "You're permanent. That's ten minutes, unless you die, leave the shelves or put on another hat.",
 		0x99CCFF;
 	return;
-}
-
-//===== The bottom shelf =====================================
-// The gap down to what's under the desk, which isn't open yet
-a6_folio,339,61,3	script	Plank#a6f	2_BULLETIN_BOARD,{
-	mes "^777777\"NOT YET.\" It's in crayon, on a plank, and the plank is nailed up from the other side. Behind " +
-		"it, a long way down, something small falls. It rolls for quite a while.^000000";
-	close;
 }

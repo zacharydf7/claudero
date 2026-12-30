@@ -1165,6 +1165,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Spinebiter | Folio | Accessory | ATK +40; After Skill Delay -5% |
 | Bookend | Folio | Shield | Melee damage taken -8%; Damage taken from Small monsters -8%; RES +20 |
 | Registrar | Folio | Headgear | All stats +10; Variable Cast Time -12%; After Skill Delay -8% |
+| Odd Sock | Underfoot | Shoes | Max HP +8%; All stats +5 |
+| Dust Bunny | Underfoot | Garment | Damage taken from Angel monsters -8%; Magic damage taken -8%; RES +20 |
+| Pins and Needles | Underfoot | Weapon | Physical and magic damage against Angel monsters +15% |
+| Rummager | Underfoot | Accessory | AGI +8; DEX +8; Attack speed +5% |
+| Loose Change | Underfoot | Headgear | All stats +6; 10% chance of up to 2,000 zeny when you kill a monster |
+| Loose End | Underfoot | Garment | What you hit is tied to the nearest other monster, and each of the two takes 15% of every hit on the other; ATK +5%; MATK +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1245,6 +1251,7 @@ cards and the bonus.
 | Once Around | The Last Second | Ticker, Ratchet, Winder, Mainspring | ASPD +4%; After Skill Delay -4%; Physical and magic damage +4% |
 | Congregation | The Long Desk | Elevenses, Blotter, Paper Tiger | Physical and magic damage +3% for each follower near the small god you hit, up to 5 |
 | Shelf Mark | Folio | Filing Clerk, Dog-Ear, Bookend | Physical and magic damage +4%; Damage taken from all monsters -4% |
+| Same Old Dust | Underfoot | Odd Sock, Dust Bunny, Pins and Needles | Damage to monsters on a thread +8% |
 
 ## Ringleaders' cards (#329)
 

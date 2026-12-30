@@ -266,6 +266,22 @@ the god was a boss.
 
 ---------------------------------------
 
+Bolts: Where the monster runs off to (custom, src/map/bolt.hpp). 'Hole': as soon as it has taken something (it picks up
+only Etc items that sell for something) or something has hit it, it runs for the nearest mouse hole ('mobhole') and is
+gone with what it took. 'Away': it runs from anybody close, and is gone 20 seconds after the first hit. Either comes back
+as if it had died.
+
+Spills: An item that falls out of a monster with Bolts for each hit, three times a second and twelve times in all at most
+(custom).
+
+Pricks: The percent of their Max HP that hitting the monster with a short-range weapon costs a player, twice a second at
+most (custom).
+
+Swaps: Whether a monster with Followers trades places with one of them when a hit takes 5% of its HP or more, once every
+4 seconds at most (custom, src/map/followed.hpp).
+
+---------------------------------------
+
 Hat: The monster's hat, which is its job (custom, src/map/hats.hpp): 'Nurse' heals whatever is hurt worst near it,
 'Bailiff' takes part of what hits the others, 'Crier' calls more of them over. 'Any' is one of the three at random, and
 'All', for a boss, is all of them. A hat falls off when half of its wearer's HP is gone, one of a boss's at each

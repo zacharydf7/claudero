@@ -2031,6 +2031,72 @@ tbl_custom = {
 		ClassNum = 423,
 		costume = true
 	},
+	[60826] = {
+		unidentifiedDisplayName = "Ball of Lint",
+		unidentifiedResourceName = "먼지덩어리",
+		unidentifiedDescriptionName = { "It's got a bit of everybody in it.", "From most of what lives in Underfoot. Keepers, at the Landing there, makes a Length of Thread out of 4 of them.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ball of Lint",
+		identifiedResourceName = "먼지덩어리",
+		identifiedDescriptionName = { "It's got a bit of everybody in it.", "From most of what lives in Underfoot. Keepers, at the Landing there, makes a Length of Thread out of 4 of them.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60827] = {
+		unidentifiedDisplayName = "Length of Thread",
+		unidentifiedResourceName = "실타래",
+		unidentifiedDescriptionName = { "It has two ends. That's the trouble with it.", "Use it, and walk right up to monsters within 30 seconds: up to five of them, no bosses, get tied together. When you let go of it, it holds for 20 seconds, and half of what hits one of them hits all the others as well.", "From Keepers, at the Landing in Underfoot. It works on every map.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Length of Thread",
+		identifiedResourceName = "실타래",
+		identifiedDescriptionName = { "It has two ends. That's the trouble with it.", "Use it, and walk right up to monsters within 30 seconds: up to five of them, no bosses, get tied together. When you let go of it, it holds for 20 seconds, and half of what hits one of them hits all the others as well.", "From Keepers, at the Landing in Underfoot. It works on every map.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60828] = {
+		unidentifiedDisplayName = "Pearl Button",
+		unidentifiedResourceName = "키엘단추",
+		unidentifiedDescriptionName = { "Off somebody's best shirt. They never wore it again.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pearl Button",
+		identifiedResourceName = "키엘단추",
+		identifiedDescriptionName = { "Off somebody's best shirt. They never wore it again.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60829] = {
+		unidentifiedDisplayName = "Dropped Coin",
+		unidentifiedResourceName = "동화",
+		unidentifiedDescriptionName = { "It isn't worth bending down for. Then again, you're this tall.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dropped Coin",
+		identifiedResourceName = "동화",
+		identifiedDescriptionName = { "It isn't worth bending down for. Then again, you're this tall.", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60830] = {
+		unidentifiedDisplayName = "Darning Egg",
+		unidentifiedResourceName = "알",
+		unidentifiedDescriptionName = { "There's nothing in it. You're supposed to mend around it.", "From the Loose End in Underfoot: one, and another for each third of the fight in which she didn't reel anybody in. Toggle, in the west corner of Selvage, gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Darning Egg",
+		identifiedResourceName = "알",
+		identifiedDescriptionName = { "There's nothing in it. You're supposed to mend around it.", "From the Loose End in Underfoot: one, and another for each third of the fight in which she didn't reel anybody in. Toggle, in the west corner of Selvage, gives you 3 Vacancy Tempering Stones for it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60831] = {
+		unidentifiedDisplayName = "Costume Drooping Bunny",
+		unidentifiedResourceName = "늘어진토끼",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Drooping Bunny.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Drooping Bunny",
+		identifiedResourceName = "늘어진토끼",
+		identifiedDescriptionName = { "A costume the Hatter made from a Drooping Bunny.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 249,
+		costume = true
+	},
 	[60778] = {
 		unidentifiedDisplayName = "Still Water",
 		unidentifiedResourceName = "티어드롭",
@@ -10665,6 +10731,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "One on top of another. They still have her initials in them.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00You have all three jobs. Every 3 seconds you get back 3% of your Max HP, you take 10% less damage, and every 5 seconds you call over a monster that isn't busy: it takes 20% more damage for 5 seconds^000000", "^C47A00Max HP +3300, after-cast delay -8%^000000", "^2E8B57At +15: after-cast delay -14%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 35^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
 		ClassNum = 377,
+		costume = false
+	},
+	[61771] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Strings Attached",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's always somebody on the other end.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 30% of every hit on the other. Bosses can't be tied^000000", "^C47A00Max HP +3300, attack speed +10%^000000", "^2E8B57At +15: 40%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
 		costume = false
 	},
 	[61192] = {
@@ -37582,6 +37659,28 @@ tbl_custom = {
 		ClassNum = 377,
 		costume = false
 	},
+	[687711] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Strings Attached",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's always somebody on the other end.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 30% of every hit on the other. Bosses can't be tied^000000", "^C47A00Max HP +3300, attack speed +10%^000000", "^2E8B57At +15: 40%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[687712] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Strings Attached",
+		identifiedResourceName = "은반지",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's always somebody on the other end.", "^C47A00All stats +14, ATK +14%, MATK +14%^000000", "^C47A00What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 30% of every hit on the other. Bosses can't be tied^000000", "^C47A00Max HP +3300, attack speed +10%^000000", "^2E8B57At +15: 40%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 235^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -59366,6 +59465,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73521] = {
+		unidentifiedDisplayName = "Foil Odd Sock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "All stats +6", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Odd Sock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "All stats +6", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73522] = {
+		unidentifiedDisplayName = "Foil Dust Bunny Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Angel monsters -9%", "Damage taken from magic attacks -9%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dust Bunny Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Angel monsters -9%", "Damage taken from magic attacks -9%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73523] = {
+		unidentifiedDisplayName = "Foil Pins and Needles Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Angel monsters +18%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pins and Needles Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Angel monsters +18%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73524] = {
+		unidentifiedDisplayName = "Foil Rummager Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +9", "DEX +9", "Attack speed +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Rummager Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +9", "DEX +9", "Attack speed +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73525] = {
+		unidentifiedDisplayName = "Foil Loose Change Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +7", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Loose Change Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +7", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73526] = {
+		unidentifiedDisplayName = "Foil Loose End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 15% of every hit on the other. Bosses can't be tied", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Loose End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 15% of every hit on the other. Bosses can't be tied", "ATK +6%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -75072,6 +75237,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83521] = {
+		unidentifiedDisplayName = "Elite Odd Sock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%", "All stats +7", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Odd Sock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%", "All stats +7", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83522] = {
+		unidentifiedDisplayName = "Elite Dust Bunny Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Angel monsters -11%", "Damage taken from magic attacks -11%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Dust Bunny Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Angel monsters -11%", "Damage taken from magic attacks -11%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83523] = {
+		unidentifiedDisplayName = "Elite Pins and Needles Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Angel monsters +21%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Pins and Needles Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Angel monsters +21%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83524] = {
+		unidentifiedDisplayName = "Elite Rummager Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +11", "DEX +11", "Attack speed +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Rummager Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +11", "DEX +11", "Attack speed +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83525] = {
+		unidentifiedDisplayName = "Elite Loose Change Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +8", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Loose Change Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +8", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -78370,6 +78590,17 @@ tbl_custom = {
 		identifiedDisplayName = "Folio Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from Folio with one card still tucked inside.", "Opens into a random regular card from the Folio set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62133] = {
+		unidentifiedDisplayName = "Underfoot Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from Underfoot with one card still tucked inside.", "Opens into a random regular card from the Underfoot set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "Underfoot Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from Underfoot with one card still tucked inside.", "Opens into a random regular card from the Underfoot set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -130364,6 +130595,17 @@ tbl_custom = {
 		ClassNum = 423,
 		costume = false
 	},
+	[859552] = {
+		unidentifiedDisplayName = "Drooping Bunny",
+		unidentifiedResourceName = "늘어진토끼",
+		unidentifiedDescriptionName = { "It's asleep. Selvage's Hatter found it under something.", "RES +25", "MRES +25", "Monsters that are tied to others by a thread take 8% more damage from you", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 243^000000" },
+		identifiedDisplayName = "Drooping Bunny",
+		identifiedResourceName = "늘어진토끼",
+		identifiedDescriptionName = { "It's asleep. Selvage's Hatter found it under something.", "RES +25", "MRES +25", "Monsters that are tied to others by a thread take 8% more damage from you", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 243^000000" },
+		slotCount = 2,
+		ClassNum = 249,
+		costume = false
+	},
 	-- End of socketed gear.
 }
 
@@ -131663,6 +131905,17 @@ tbl_override = {
 		identifiedDescriptionName = { "Three volumes, hard covers. Selvage's Hatter can stack them for you.", "RES +25", "MRES +25", "When you're hit, a 5% chance that it's a thick one: damage taken from all monsters -20% for 6 seconds", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 7^000000", "Required level:^009900 239^000000" },
 		slotCount = 1,
 		ClassNum = 423,
+		costume = false
+	},
+	[5198] = {
+		unidentifiedDisplayName = "Drooping Bunny",
+		unidentifiedResourceName = "늘어진토끼",
+		unidentifiedDescriptionName = { "It's asleep. Selvage's Hatter found it under something.", "RES +25", "MRES +25", "Monsters that are tied to others by a thread take 8% more damage from you", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 243^000000" },
+		identifiedDisplayName = "Drooping Bunny",
+		identifiedResourceName = "늘어진토끼",
+		identifiedDescriptionName = { "It's asleep. Selvage's Hatter found it under something.", "RES +25", "MRES +25", "Monsters that are tied to others by a thread take 8% more damage from you", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 243^000000" },
+		slotCount = 1,
+		ClassNum = 249,
 		costume = false
 	},
 	[18645] = {
@@ -135868,6 +136121,72 @@ tbl_override = {
 		identifiedDisplayName = "Registrar Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "All stats +10", "Variable Cast Time -12%", "After-cast delay -8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63521] = {
+		unidentifiedDisplayName = "Odd Sock Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "All stats +5", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Odd Sock Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "All stats +5", "^2E8B57Same Old Dust set, with the Dust Bunny and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63522] = {
+		unidentifiedDisplayName = "Dust Bunny Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Angel monsters -8%", "Damage taken from magic attacks -8%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dust Bunny Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Angel monsters -8%", "Damage taken from magic attacks -8%", "RES +20", "^2E8B57Same Old Dust set, with the Odd Sock and Pins and Needles Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63523] = {
+		unidentifiedDisplayName = "Pins and Needles Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Physical and magic damage against Angel monsters +15%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pins and Needles Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Physical and magic damage against Angel monsters +15%", "^2E8B57Same Old Dust set, with the Odd Sock and Dust Bunny Cards: Monsters that are tied to others by a thread take 8% more damage from you^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63524] = {
+		unidentifiedDisplayName = "Rummager Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "AGI +8", "DEX +8", "Attack speed +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Rummager Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "AGI +8", "DEX +8", "Attack speed +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63525] = {
+		unidentifiedDisplayName = "Loose Change Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +6", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Loose Change Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +6", "When you kill a monster, a 10% chance of up to 2,000 zeny", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[63526] = {
+		unidentifiedDisplayName = "Loose End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 15% of every hit on the other. Bosses can't be tied", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Loose End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 15% of every hit on the other. Bosses can't be tied", "ATK +5%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

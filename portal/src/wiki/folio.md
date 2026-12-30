@@ -23,7 +23,7 @@ Who needs which hat, Fine Print's answers and the places of the chests stay hidd
 3. Take the ladder, the stairs or the book ramp down to the middle shelf, and touch the Waypoint at 180, 164.
 
 The town has three shelves. The square, Toggle, the Auction and the returns are on the middle one, and the Registrar's office is on the bottom one, in the
-west. In the southeast corner of the bottom shelf there's a gap behind the last book, with a plank in front of it. It isn't open yet.
+west. In the southeast corner of the bottom shelf there's a gap behind the last book, at 337, 61. It leads down to [Underfoot](/wiki/underfoot).
 
 ## Hats
 
@@ -169,6 +169,6 @@ Tempering Stones for one. She's also the one who has the Registrar's Three Hats,
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler Folio's chests
-- **The first:** At 169, 103, at 351, 306, at 68, 340 or at 345, 37.
-- **The second:** At 15, 16, at 219, 22 or at 305, 225.
+- **The first:** At 164, 103, at 351, 297, at 40, 305 or at 288, 15.
+- **The second:** At 10, 46, at 125, 15 or at 216, 39.
 :::

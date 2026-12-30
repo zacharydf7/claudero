@@ -1545,6 +1545,14 @@ Body:
       bonus bMaxHPrate,6;
       bonus bMaxSPrate,6;
       autobonus "{ bonus bAtkRate,10; bonus bMatkRate,10; }",30,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_HEALSP; }";
+  - Id: 5198
+    Slots: 1
+    Defense: 4
+    EquipLevelMin: 243
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bTiedRate,8;
   - Id: 5422
     Slots: 1
     Defense: 4
@@ -3716,6 +3724,61 @@ Body:
       NoConsume: true
     Script: |
       callfunc "F_Permanent";
+  # Underfoot (npc/custom/underfoot.txt, #312)
+  - Id: 60826
+    AegisName: Ball_of_Lint
+    Name: Ball of Lint
+    Type: Etc
+    Buy: 3800
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The end of a thread, for anywhere (F_LooseEnd, underfoot.txt)
+  - Id: 60827
+    AegisName: Length_of_Thread
+    Name: Length of Thread
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      if (callfunc("F_LooseEnd")) delitem 60827, 1;
+  # Valuables (lockers.txt). Loose Change spills the coins.
+  - Id: 60828
+    AegisName: Pearl_Button
+    Name: Pearl Button
+    Type: Etc
+    Buy: 100000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60829
+    AegisName: Dropped_Coin
+    Name: Dropped Coin
+    Type: Etc
+    Buy: 1600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60830
+    AegisName: Darning_Egg
+    Name: Darning Egg
+    Type: Etc
+    Buy: 11000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60831
+    AegisName: C_Drooping_Bunny_Hat
+    Name: Costume Drooping Bunny
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 249
   # The Standing Sea (npc/custom/standing_sea.txt, #308)
   - Id: 60778
     AegisName: Still_Water
@@ -12897,6 +12960,90 @@ Body:
       bonus bAllStats,10;
       bonus bVariableCastrate,-12;
       bonus bDelayrate,-8;
+  # Underfoot's cards (mob_db.yml, underfoot.txt)
+  - Id: 63521
+    AegisName: Odd_Sock_Card
+    Name: Odd Sock Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bAllStats,5;
+  - Id: 63522
+    AegisName: Dust_Bunny_Card
+    Name: Dust Bunny Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubRace,RC_Angel,8;
+      bonus bMagicAtkDef,8;
+      bonus bRes,20;
+  - Id: 63523
+    AegisName: Pins_and_Needles_Card
+    Name: Pins and Needles Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddRace,RC_Angel,15;
+      bonus2 bMagicAddRace,RC_Angel,15;
+  - Id: 63524
+    AegisName: Rummager_Card
+    Name: Rummager Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,8;
+      bonus bDex,8;
+      bonus bAspdRate,5;
+  - Id: 63525
+    AegisName: Loose_Change_Card
+    Name: Loose Change Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,6;
+      bonus2 bGetZenyNum,2000,10;
+  - Id: 63526
+    AegisName: Loose_End_Card
+    Name: Loose End Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bTieNearest,15;
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
   # The Other End's card (mob_db.yml, world_root.txt).
   - Id: 63421
     AegisName: The_Other_End_Card
@@ -39854,6 +40001,23 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bHats,HAT_ALL;
       bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);
+  - Id: 61771
+    AegisName: Strings_Attached
+    Name: Strings Attached
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);
+      bonus bMaxHP,3300; bonus bAspdRate,10;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -92075,6 +92239,44 @@ Body:
       bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
       bonus bHats,HAT_ALL;
       bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);
+  - Id: 687711
+    AegisName: Strings_Attached_S1
+    Original: Strings_Attached
+    Name: Strings Attached
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);
+      bonus bMaxHP,3300; bonus bAspdRate,10;
+  - Id: 687712
+    AegisName: Strings_Attached_S2
+    Original: Strings_Attached
+    Name: Strings Attached
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 235
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;
+      bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);
+      bonus bMaxHP,3300; bonus bAspdRate,10;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -119968,6 +120170,101 @@ Body:
       bonus3 bAutoSpell,"WM_LULLABY_DEEPSLEEP",1,72;
       bonus bBaseAtk,30;
       bonus bMatk,30;
+  - Id: 73521
+    AegisName: Foil_Odd_Sock_Card
+    Name: Foil Odd Sock Card
+    Original: Odd_Sock_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bAllStats,6;
+  - Id: 73522
+    AegisName: Foil_Dust_Bunny_Card
+    Name: Foil Dust Bunny Card
+    Original: Dust_Bunny_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Angel,9;
+      bonus bMagicAtkDef,9;
+      bonus bRes,20;
+  - Id: 73523
+    AegisName: Foil_Pins_and_Needles_Card
+    Name: Foil Pins and Needles Card
+    Original: Pins_and_Needles_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Angel,18;
+      bonus2 bMagicAddRace,RC_Angel,18;
+  - Id: 73524
+    AegisName: Foil_Rummager_Card
+    Name: Foil Rummager Card
+    Original: Rummager_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,9;
+      bonus bDex,9;
+      bonus bAspdRate,6;
+  - Id: 73525
+    AegisName: Foil_Loose_Change_Card
+    Name: Foil Loose Change Card
+    Original: Loose_Change_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,7;
+      bonus2 bGetZenyNum,2000,10;
+  - Id: 73526
+    AegisName: Foil_Loose_End_Card
+    Name: Foil Loose End Card
+    Original: Loose_End_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bTieNearest,15;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -137436,6 +137733,85 @@ Body:
       bonus3 bAutoSpell,"WM_LULLABY_DEEPSLEEP",1,84;
       bonus bBaseAtk,35;
       bonus bMatk,35;
+  - Id: 83521
+    AegisName: Elite_Odd_Sock_Card
+    Name: Elite Odd Sock Card
+    Original: Odd_Sock_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bAllStats,7;
+  - Id: 83522
+    AegisName: Elite_Dust_Bunny_Card
+    Name: Elite Dust Bunny Card
+    Original: Dust_Bunny_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Angel,11;
+      bonus bMagicAtkDef,11;
+      bonus bRes,20;
+  - Id: 83523
+    AegisName: Elite_Pins_and_Needles_Card
+    Name: Elite Pins and Needles Card
+    Original: Pins_and_Needles_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_Angel,21;
+      bonus2 bMagicAddRace,RC_Angel,21;
+  - Id: 83524
+    AegisName: Elite_Rummager_Card
+    Name: Elite Rummager Card
+    Original: Rummager_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,11;
+      bonus bDex,11;
+      bonus bAspdRate,7;
+  - Id: 83525
+    AegisName: Elite_Loose_Change_Card
+    Name: Elite Loose Change Card
+    Original: Loose_Change_Card
+    Type: Card
+    Buy: 8900
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,8;
+      bonus2 bGetZenyNum,2000,10;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -141462,6 +141838,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 82;
+  - Id: 62133
+    AegisName: Album_Underfoot
+    Name: Underfoot Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 83;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -193190,6 +193576,25 @@ Body:
       autobonus2 "{ bonus2 bSubClass,Class_All,20; }",50,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_STONESKIN; }";
     Defense: 4
     EquipLevelMin: 239
+  - Id: 859552
+    AegisName: Drooping_Bunny_S2
+    Original: Drooping_Bunny
+    Name: Drooping Bunny
+    Type: Armor
+    Buy: 10
+    Weight: 100
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 249
+    Script: |
+      bonus bRes,25;
+      bonus bMRes,25;
+      bonus bTiedRate,8;
+    EquipLevelMin: 243
   # End of socketed gear.
 
 

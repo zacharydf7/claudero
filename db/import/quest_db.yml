@@ -1117,6 +1117,8 @@ Body:
     Title: "Who Gets the Pen: Three Signatures"
   - Id: 90617
     Title: "Who Gets the Pen: Proof of Existence"
+  - Id: 90618
+    Title: "Who Gets the Pen: What Did He Lose?"
   - Id: 99001
     Title: Something in Here
   - Id: 99002
@@ -1143,6 +1145,10 @@ Body:
     Title: The Last Biscuit
   - Id: 99014
     Title: Long Overdue
+  - Id: 99015
+    Title: Cat's Cradle
+  - Id: 99016
+    Title: The Other Sock
   - Id: 99005
     Title: "Wanted: Elites"
   - Id: 90101
@@ -1381,6 +1387,8 @@ Body:
     Title: "Hat: Teacup Hat"
   - Id: 96077
     Title: "Hat: Linguistic Book Hat"
+  - Id: 96078
+    Title: "Hat: Drooping Bunny"
   - Id: 96075
     Title: "Hat: Time Keeper Hat"
   - Id: 96074
@@ -1510,6 +1518,14 @@ Body:
     Title: "Proof of Existence: The Lost and Found"
   - Id: 97098
     Title: "Proof of Existence: The Lullaby"
+  - Id: 97099
+    Title: "The Other Sock: Finders"
+  - Id: 97100
+    Title: "The Other Sock: Keepers"
+  - Id: 97101
+    Title: "The Other Sock: Fidget"
+  - Id: 97102
+    Title: "The Other Sock: Found"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

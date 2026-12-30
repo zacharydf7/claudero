@@ -8904,6 +8904,44 @@ inside are cut off from the others' healing and help for <cut off> milliseconds
 
 ---------------------------------------
 
+*looseend(<hold>,<tied>{,<account id>})
+
+Gives the attached player, or another one, the end of a thread for <hold> milliseconds. It ties up to
+five monsters that come within a cell of them, no bosses. When it's full or that time is over,
+they let go, and for <tied> milliseconds a hit on one of the monsters pulls at the others for
+half of it (src/map/thread.hpp). Returns false if they already have one.
+
+---------------------------------------
+
+*tiethread(<tied>,<GID>,<GID>{,<GID>...})
+
+Ties monsters together for <tied> milliseconds without anybody holding the thread, bosses as well.
+What pulls at them gets through to them in full, whatever UMOB_DAMAGETAKEN says.
+One that's on a thread already is left out. Returns how many are tied, 0 if that's fewer than two.
+
+---------------------------------------
+
+*drawthread <GID>{,<GID>...};
+
+Draws a thread's lines from a creature to up to five others, players as well, without tying anything.
+Without any others it takes them away. They follow both ends until then.
+
+---------------------------------------
+
+*laythread <account id>{,<x>,<y>...};
+
+Shows a thread on the floor for a player and their party, from each of the cells to the next, instead of
+the one they laid before. Without any cells it only takes that one away.
+
+---------------------------------------
+
+*mobhole "<map>",<x>,<y>;
+
+Adds a mouse hole to a map: monsters with 'Bolts: Hole' in mob_db.yml run to the nearest one and
+are gone (src/map/bolt.hpp).
+
+---------------------------------------
+
 *unitgoback(<GID>)
 
 Sends a monster with GoesBack back to its image right away, with all its HP. Returns false if
@@ -9191,6 +9229,7 @@ Parameters (indexes) for monsters are:
 	UMOB_HAT (the hats the monster wears, HAT_NURSE, HAT_BAILIFF and HAT_CRIER added up, or 0. Setting it puts them on
 		it, as if it had come with them)
 	UMOB_HIRED_BY (read only: the GID of the player it works for since they gave it a hat, or 0)
+	UMOB_THREAD (read only: the number of the thread it's tied to, or 0)
 	UMOB_CUT_OFF (read only: the number of the ring of ink that cuts the monster off, SC_CUT_OFF, or 0)
 	UMOB_HITSDEALT, UMOB_TOPDEALT (read only: the damage a training dummy has dealt and its biggest single hit, before
 		they stop at the target's last HP)

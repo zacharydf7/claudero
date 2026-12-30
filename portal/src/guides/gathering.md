@@ -49,6 +49,7 @@ You get those chances on the rich spots for brewing:
 - Windscar Adrift, at level 160 to 164
 - The Day Vale, at level 205 to 208
 - Tarry, at level 219 to 223
+- Underfoot, at level 243 to 247
 
 Anywhere else, Plant monsters give half the chance and all others a quarter. As with other crafting materials, the chances
 shrink once you're well above a monster's level, and plants you've studied in your Almanac add more of their own materials.

@@ -344,6 +344,11 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  - Status: Camp_Thread
+    Icon: EFST_PORK_RIB_STEW
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # Read by npc/custom/area_tools.txt (F_Marked)
   - Status: Camp_Roll
     Icon: EFST_MAGIC_CANDY
@@ -391,6 +396,15 @@ Body:
       NoClearance: true
       NoBanishingBuster: true
       OverlapIgnoreLevel: true
+      RemoveOnMapWarp: true
+  # Has picked up the end of a thread, and ties what comes close (src/map/thread.hpp)
+  - Status: Loose_End
+    Icon: EFST_DEVOTION
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
       RemoveOnMapWarp: true
   # How many of a fallen god's followers trail a player, who hits harder for each (src/map/followed.hpp)
   - Status: Following

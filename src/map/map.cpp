@@ -28,6 +28,7 @@
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
+#include "bolt.hpp"
 #include "cashshop.hpp"
 #include "channel.hpp"
 #include "chat.hpp"
@@ -59,6 +60,7 @@
 #include "quest.hpp"
 #include "stopped.hpp"
 #include "storage.hpp"
+#include "thread.hpp"
 #include "trade.hpp"
 
 using namespace rathena;
@@ -5488,6 +5490,8 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_goback();
 	do_init_followed();
 	do_init_hats();
+	do_init_thread();
+	do_init_bolt();
 	do_init_ink();
 	do_init_quest();
 	do_init_achievement();

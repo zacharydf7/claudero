@@ -644,6 +644,8 @@ public:
 	t_tick went_back; // Custom: when a hit that would have killed them last put them back, 0 for never
 	s_still still; // Custom: for maps with MF_STANDSTILL
 	s_ink ink; // Custom: the line their boots are drawing (ink.hpp)
+	t_tick pricked = 0; // Custom: when something with Pricks last hurt them (mob_prick)
+	int32 laid_thread = 0; // Custom: the thread on the floor that a script has laid for them (thread.hpp)
 	t_tick hat_guard; // Custom: until when a bailiff they've hired stands by them (hats.hpp)
 	t_tick hat_nurses, hat_calls; // Custom: when their own nurse's cap and crier's hat work again (hats.hpp)
 	s_crowd crowd; // Custom: how many monsters are around them (followed.hpp)
@@ -726,6 +728,7 @@ public:
 		int32 next_row; // bNextRow: each Hack and Slasher in a row reaches one cell farther, up to this many
 		int32 blood_price; // bBloodPrice: Hack and Slasher takes this % of Max HP instead of SP, and gives 3 AP
 		int32 crescendo; // bCrescendo: Crescive Bolt builds up this many times, and the last bolt goes through everything in line
+		int32 tie_nearest, tied_rate; // bTieNearest, bTiedRate: the percent of a hit that the monster nearest to its target takes, and the percent more damage to monsters on a thread (thread.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)

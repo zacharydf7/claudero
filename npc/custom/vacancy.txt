@@ -48,8 +48,8 @@ function	script	F_JobOffer	{
 //===== Devout elites, and a ring for Position Vacant ========
 -	script	DevoutElites	-1,{
 OnInit:
-	setarray $@VacantMaps$, "a6_desk", "a6_folio";
-	setarray $@SmallGods, 31916, 31923;
+	setarray $@VacantMaps$, "a6_desk", "a6_folio", "a6_under";
+	setarray $@SmallGods, 31916, 31923, 31928;
 	$@InkWet = 12000;
 	$@InkCut = 8000;
 	initnpctimer;
@@ -83,8 +83,8 @@ OnTimer2000:
 }
 
 // F_VacantKill (a kill hook, killhook.txt): what Position Vacant wants to see, and what the Front-Runner's crowd
-// (long_desk.txt) and the hats the Registrar was missing (folio.txt) were worth. A god that has just fallen still has
-// the followers it was last counted with.
+// (long_desk.txt), the hats the Registrar was missing (folio.txt) and the lines the Loose End threw for nothing
+// (underfoot.txt) were worth. A god that has just fallen still has the followers it was last counted with.
 function	script	F_VacantKill	{
 	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
 		return;
@@ -94,6 +94,10 @@ function	script	F_VacantKill	{
 	}
 	if (getarg(0) == 31927) {
 		callfunc "F_RegistrarPay", killedgid, getarg(4), getarg(5);
+		return;
+	}
+	if (getarg(0) == 31933) {
+		callfunc "F_LooseEndPay", getarg(4), getarg(5);
 		return;
 	}
 	if (inarray($@SmallGods, getarg(0)) < 0)
@@ -129,6 +133,8 @@ function	script	F_VacantDone	{
 //   anything anymore. A roar is all there is to it.
 // - Folio: an Overdue reads out how late somebody is, and its followers hit .Late percent harder for .LateFor
 //   milliseconds, but for those across a line of ink from it.
+// - Underfoot: Pins and Needles point everything they've got at somebody, and it goes through whatever's on the line
+//   from them to there and beyond, .Thrust cells in all.
 // And whatever stands between two Bookends within .Pair cells of each other takes .Between percent of
 // the damage, players included.
 // Each of $@VacantMaps$ has .Slots slots of its own, in its order, each with a marker, #vw<slot>. .Gid is 0 for a free
@@ -139,8 +145,8 @@ OnInit:
 	.Lead = 2;
 	.Reach = 12;
 	.Slots = 10;
-	setarray .Does, 31916, 31918, 31919, 31920, 31923;
-	setarray .Holds, 31919;	// those that stand still for it
+	setarray .Does, 31916, 31918, 31919, 31920, 31923, 31930;
+	setarray .Holds, 31919, 31930;	// those that stand still for it
 	.Fed = 15;
 	.Table = 7;
 	.Blot = 2;
@@ -152,6 +158,8 @@ OnInit:
 	.Roar = 5;
 	.Late = 25;
 	.LateFor = 12000;
+	.Thrust = 9;
+	.Thrusted = 25;
 	.Pair = 12;
 	.Between = 50;
 	initnpctimer;
@@ -298,6 +306,14 @@ S_Start:
 		movenpc .@mark$, .X[.@s], .Y[.@s];
 		specialeffect EF_LOCKON, AREA, .@mark$;
 		break;
+	case 31930:
+		callfunc "F_BossHold", getarg(0);
+		.X[.@s] = getarg(1);
+		.Y[.@s] = getarg(2);
+		movenpc .@mark$, .X[.@s], .Y[.@s];
+		specialeffect EF_LOCKON, AREA, .@mark$;
+		unittalk getarg(0), "Pins and Needles : (Every point on it turns to you.)";
+		break;
 	case 31919:
 		callfunc "F_BossHold", getarg(0);
 		movenpc .@mark$, .X[.@s], .Y[.@s];
@@ -356,6 +372,9 @@ S_Do:
 		callfunc "F_Burst", getarg(1), .X[.@s], .Y[.@s], .Slam, .Slammed,
 			"A Paperweight comes down on you. When it lifts itself up, get away from it!";
 		return;
+	case 31930:
+		callsub S_Thrust, getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y], .X[.@s] - .@mob[UMOB_X], .Y[.@s] - .@mob[UMOB_Y];
+		return;
 	case 31920:
 		unittalk .@gid, "Paper Tiger : ROAR!";
 		.@n = getareaunits(BL_MOB, getarg(1), .@mob[UMOB_X] - .Roar, .@mob[UMOB_Y] - .Roar, .@mob[UMOB_X] + .Roar,
@@ -366,6 +385,15 @@ S_Do:
 				setunitdata .@gids[.@i], UMOB_GOD, 0;
 		}
 	}
+	return;
+
+// S_Thrust <map>, <x>, <y>, <how far away its target is>, <the same for y>: it goes through whoever's on that line, and
+// F_Line reaches a cell past both ends, so those beside the monster and behind it are safe.
+S_Thrust:
+	.@long = max(1, distance(0, 0, getarg(3), getarg(4)));
+	callfunc "F_Line", getarg(0), getarg(1) + getarg(3) * 2 / .@long, getarg(2) + getarg(4) * 2 / .@long,
+		getarg(1) + getarg(3) * (.Thrust - 1) / .@long, getarg(2) + getarg(4) * (.Thrust - 1) / .@long, .Thrusted,
+		"Pins and Needles goes right through you. When it points at you, step to the side, not back!";
 	return;
 
 // S_Crowd <god>, <map>, <x>, <y>, <ring>, <its kind>: what believes in it eats, or hits harder, unless a line of ink is
@@ -407,16 +435,18 @@ S_Wet:
 // any of it.
 function	script	F_ToggleTrade	{
 	.@stones = 3;
-	setarray .@item, 60814, 60822;
-	setarray .@give$, "Give Toggle a Rosette", "Give Toggle a piece of Red Tape";
+	setarray .@item, 60814, 60822, 60830;
+	setarray .@give$, "Give Toggle a Rosette", "Give Toggle a piece of Red Tape", "Give Toggle a Darning Egg";
 	setarray .@asks$, "Is that a ^0000FFrosette^000000? A real one? For winning something?",
-		"That's ^0000FFred tape^000000! They tie everything up with that. And you've got a bit of it.";
+		"That's ^0000FFred tape^000000! They tie everything up with that. And you've got a bit of it.",
+		"Is that a ^0000FFdarning egg^000000? You put it in the sock, and then you can see where the hole is!";
 	setarray .@thanks$,
 		"^777777She pins it on, and looks down at it, and pins it on a bit higher.^000000 I haven't won anything. I " +
 			"know that. It's just nice.",
 		"^777777She ties a bow in it, and undoes it again, and ties it, and undoes it.^000000 There. That's all there is " +
-			"to it. Why does it take them so long?";
-	for (.@k = 0; .@k < 2; .@k++) {
+			"to it. Why does it take them so long?",
+		"^777777She holds it up to her ear.^000000 I know it isn't that kind of egg. I'm just making sure.";
+	for (.@k = 0; .@k < 3; .@k++) {
 		if (F_Have(.@item[.@k]))
 			.@asked$ = .@asks$[.@k];
 		else
@@ -426,8 +456,8 @@ function	script	F_ToggleTrade	{
 		return;
 	mes .@asked$ + " I'd give you ^0000FF" + .@stones + " " + getitemname(60815) + "s^000000 for it.";
 	next;
-	.@k = select(.@give$[0], .@give$[1], "Keep it") - 1;
-	if (.@k == 2)
+	.@k = select(.@give$[0], .@give$[1], .@give$[2], "Keep it") - 1;
+	if (.@k == 3)
 		return;
 	mes "[Toggle]";
 	if (!checkweight(60815, .@stones)) {
@@ -609,6 +639,15 @@ OnInit:
 a6_camp,30,89,4	script	Form#gr	4_EP18_PAPERS,{
 	mes "^777777\"APPLICATION FOR THE POST OF ALLFATHER. Name: Toggle. Followers: 1. Previous experience: finds " +
 		"things. Signed for by...\" Somebody has put a frame around it, and a candle in front of that.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,26,101,4	script	Candle#gr	4_ENERGY_YELLOW,{
+	mes "^777777A candle stub in a saucer, on the floor, where you'd need it to look for something small. It's lit. " +
+		"A card leans against it: \"FOUND. Please ask for Toggle.\"^000000";
 	close;
 
 OnInit:

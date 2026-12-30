@@ -1738,6 +1738,12 @@
 63460#Biting#
 63461#Bookended#
 63462#Official#
+63521#Odd#
+63522#Dusty#
+63523#Pointed#
+63524#Rummaging#
+63525#Loose#
+63526#Unraveled#
 63786#Barkskin#
 63787#Lost#
 63788#Graveborn#
@@ -3476,6 +3482,12 @@
 73518#Ringleader's#
 73519#Ringleader's#
 73520#Ringleader's#
+73521#Odd#
+73522#Dusty#
+73523#Pointed#
+73524#Rummaging#
+73525#Loose#
+73526#Unraveled#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4561,6 +4573,11 @@
 83518#Ringleader's#
 83519#Ringleader's#
 83520#Ringleader's#
+83521#Odd#
+83522#Dusty#
+83523#Pointed#
+83524#Rummaging#
+83525#Loose#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

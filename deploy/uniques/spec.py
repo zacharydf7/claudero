@@ -6728,6 +6728,12 @@ if (.@now >= @grownext) {
          'bonus bHats,HAT_ALL;'),
         ('Max HP +3300, after-cast delay -8%', 'bonus bMaxHP,3300; bonus bDelayrate,(getrefine() >= 15 ? -14 : -8);'),
     ], step='after-cast delay -14%', jobs='all', exclusive=True, look=5371),
+    Unique(61771, 'Strings Attached', 2611, 235, [], "There's always somebody on the other end.", [
+        ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
+        ("What you hit is tied to the nearest other monster within 5 cells for 5 seconds, and each of the two takes 30% "
+         "of every hit on the other. Bosses can't be tied", 'bonus bTieNearest,(getrefine() >= 15 ? 40 : 30);'),
+        ('Max HP +3300, attack speed +10%', 'bonus bMaxHP,3300; bonus bAspdRate,10;'),
+    ], step='40%', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

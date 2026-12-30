@@ -891,6 +891,8 @@
 	export_constant2("bGoBack", SP_GO_BACK);
 	export_constant2("bFollowedRate", SP_FOLLOWED_RATE);
 	export_constant2("bCrowdRate", SP_CROWD_RATE);
+	export_constant2("bTieNearest", SP_TIE_NEAREST);
+	export_constant2("bTiedRate", SP_TIED_RATE);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -2068,6 +2070,8 @@
 	export_constant(SC_CAMP_CRUMB);
 	export_constant(SC_HAT);
 	export_constant(SC_CAMP_SOUP);
+	export_constant(SC_LOOSE_END);
+	export_constant(SC_CAMP_THREAD);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
@@ -4147,6 +4151,7 @@
 	export_constant(UMOB_CUT_OFF);
 	export_constant(UMOB_HAT);
 	export_constant(UMOB_HIRED_BY);
+	export_constant(UMOB_THREAD);
 	export_constant(HAT_NONE);
 	export_constant(HAT_NURSE);
 	export_constant(HAT_BAILIFF);

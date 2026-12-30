@@ -222,6 +222,8 @@
     <ClInclude Include="age.hpp" />
     <ClInclude Include="followed.hpp" />
     <ClInclude Include="hats.hpp" />
+    <ClInclude Include="bolt.hpp" />
+    <ClInclude Include="thread.hpp" />
     <ClInclude Include="ink.hpp" />
     <ClInclude Include="goback.hpp" />
     <ClInclude Include="echo.hpp" />
@@ -1522,6 +1524,8 @@
     <ClCompile Include="age.cpp" />
     <ClCompile Include="followed.cpp" />
     <ClCompile Include="hats.cpp" />
+    <ClCompile Include="bolt.cpp" />
+    <ClCompile Include="thread.cpp" />
     <ClCompile Include="ink.cpp" />
     <ClCompile Include="goback.cpp" />
     <ClCompile Include="echo.cpp" />

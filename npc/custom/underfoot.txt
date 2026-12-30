@@ -1,0 +1,933 @@
+//===== EvermoreRO Script ====================================
+//= Underfoot (a6_under, act6.txt, #312), the third map of the Vacancy, levels 243 to 247, and its zeny map: the floor
+//= under the desk, where everything that anybody ever dropped has rolled.
+//= - Threads (src/map/thread.hpp): whoever picks up a Loose End ties what comes close to them, and hits on one pull at
+//=   the others. A Length of Thread is one for the road (F_LooseEnd).
+//= - Thieves run for the mouse holes, and loose change runs from everybody (src/map/bolt.hpp).
+//= - The Loose End, the boss (LooseEndFight), ties herself to Dust Bunnies and throws lines at players.
+//= - What Did He Lose? (90618), part three of Who Gets the Pen: fourteen things lie in the dust (.What$[] of
+//=   LostThing), and one of them is his. A6Seen has a bit for each that the player has looked at, A6Took is the one
+//=   they carry, plus one, and A6Button is 1 once Finders has said whose it is.
+//= - Cat's Cradle (99015): one thread around nine pins, and back.
+//= - The Other Sock (99016): Weepers has lost one of a pair, and everybody knows where it is but nobody says.
+//============================================================
+a6_under	mapflag	loadevent
+
+//===== The Landing ==========================================
+// Threads and holes: what everybody down here should know, and a Length of Thread for .Lint Balls of Lint
+a6_under,79,231,5	script	Keepers#a6	4_M_FAIRYKID6,{
+	if (callfunc("F_SockAsk", 1))
+		close;
+	mes "[Keepers]";
+	mes "Small god of ^0000FFwhat you keep because you might need it^000000. ^777777He's sitting on a matchbox. It " +
+		"won't close.^000000 I've never thrown anything away. I'd have to know what it was first.";
+	next;
+	switch (select("What are the threads for?:Something ran off with my loot!:Lint for thread:Leave")) {
+	case 1:
+		mes "[Keepers]";
+		mes "There are ends lying around. Pick one up, and ^0000FFwalk right up to things^000000. Five of them, if " +
+			"you like. Whatever you've been next to is on it.";
+		mes "Then you let go. For twenty seconds ^0000FFwhat hits one of them pulls at all the others^000000, half " +
+			"as hard. It doesn't matter how thick their skin is. It's not their skin that's getting pulled.";
+		mes "So tie the hard one to a ^0000FFsoft one^000000. And then be mean to the soft one.";
+		break;
+	case 2:
+		mes "[Keepers]";
+		mes "Rummagers. Whatever you drop, they pick it up, and then they run for the nearest ^0000FFmouse " +
+			"hole^000000. Catch one before that, and you get it all back. And whatever else it's got.";
+		mes "Loose Change just runs. ^0000FFShake it,^000000 is my advice. Lots of little hits. Something falls out " +
+			"every time.";
+		break;
+	case 3:
+		mes "[Keepers]";
+		mes "^0000FF" + .Lint + " Balls of Lint^000000 make a ^0000FFLength of Thread^000000. I roll it myself. It " +
+			"works anywhere. You've got lint for " + countitem(60826) / .Lint + ".";
+		next;
+		input .@n, 0, 1000;
+		mes "[Keepers]";
+		.@n = min(.@n, countitem(60826) / .Lint);
+		if (!.@n)
+			mes "No? It'll keep.";
+		else if (!checkweight(60827, .@n))
+			mes "You're carrying too much for that. I know how that is.";
+		else {
+			delitem 60826, .@n * .Lint;
+			getitem 60827, .@n;
+			mes "There. It's got a bit of everybody in it.";
+		}
+	}
+	close;
+
+OnInit:
+	.Lint = 4;
+	end;
+}
+
+// F_LooseEnd: the attached player picks up the end of a thread, or takes one out of their bag. Returns false if they've
+// got one already.
+function	script	F_LooseEnd	{
+	if (!looseend(30000, 20000)) {
+		dispbottom "You've got an end in your hand already.", 0xFFAA66;
+		return false;
+	}
+	soundeffect "effect\\ef_steal.wav", 0;
+	dispbottom "You've got the end. For 30 seconds, walk right up to monsters: up to five of them get tied to it.",
+		0x99CCFF;
+	return true;
+}
+
+// The ends that lie around. One that has been picked up is back 40 seconds later.
+-	script	LooseEnd	4_ROPEPILE,1,1,{
+OnTouch:
+	if (!callfunc("F_LooseEnd"))
+		end;
+	disablenpc strnpcinfo(0);
+	initnpctimer;
+	end;
+
+OnTimer40000:
+	stopnpctimer;
+	enablenpc strnpcinfo(0);
+	end;
+}
+a6_under,20,14,0	duplicate(LooseEnd)	End of Thread#ue0	4_ROPEPILE,1,1
+a6_under,28,192,0	duplicate(LooseEnd)	End of Thread#ue1	4_ROPEPILE,1,1
+a6_under,36,358,0	duplicate(LooseEnd)	End of Thread#ue2	4_ROPEPILE,1,1
+a6_under,86,98,0	duplicate(LooseEnd)	End of Thread#ue3	4_ROPEPILE,1,1
+a6_under,98,274,0	duplicate(LooseEnd)	End of Thread#ue4	4_ROPEPILE,1,1
+a6_under,116,14,0	duplicate(LooseEnd)	End of Thread#ue5	4_ROPEPILE,1,1
+a6_under,132,178,0	duplicate(LooseEnd)	End of Thread#ue6	4_ROPEPILE,1,1
+a6_under,136,374,0	duplicate(LooseEnd)	End of Thread#ue7	4_ROPEPILE,1,1
+a6_under,192,70,0	duplicate(LooseEnd)	End of Thread#ue8	4_ROPEPILE,1,1
+a6_under,194,248,0	duplicate(LooseEnd)	End of Thread#ue9	4_ROPEPILE,1,1
+a6_under,232,376,0	duplicate(LooseEnd)	End of Thread#ue10	4_ROPEPILE,1,1
+a6_under,274,200,0	duplicate(LooseEnd)	End of Thread#ue11	4_ROPEPILE,1,1
+a6_under,278,14,0	duplicate(LooseEnd)	End of Thread#ue12	4_ROPEPILE,1,1
+a6_under,262,96,0	duplicate(LooseEnd)	End of Thread#ue13	4_ROPEPILE,1,1
+a6_under,304,284,0	duplicate(LooseEnd)	End of Thread#ue14	4_ROPEPILE,1,1
+a6_under,376,204,0	duplicate(LooseEnd)	End of Thread#ue15	4_ROPEPILE,1,1
+a6_under,368,16,0	duplicate(LooseEnd)	End of Thread#ue16	4_ROPEPILE,1,1
+a6_under,374,366,0	duplicate(LooseEnd)	End of Thread#ue17	4_ROPEPILE,1,1
+
+-	script	MouseHoles	-1,{
+OnInit:
+	mobhole "a6_under",70,382;
+	mobhole "a6_under",160,382;
+	mobhole "a6_under",250,382;
+	mobhole "a6_under",345,382;
+	mobhole "a6_under",11,242;
+	mobhole "a6_under",379,77;
+	mobhole "a6_under",379,227;
+	mobhole "a6_under",226,34;
+	mobhole "a6_under",206,189;
+	mobhole "a6_under",312,302;
+	mobhole "a6_under",335,131;
+	mobhole "a6_under",146,247;
+	mobhole "a6_under",80,65;
+	mobhole "a6_under",60,151;
+	end;
+}
+
+//===== What Did He Lose? ====================================
+a6_under,94,233,4	script	Finders#a6	4_F_FAIRYKID3,{
+	if (callfunc("F_SockAsk", 0))
+		close;
+	mes "[Finders]";
+	switch (checkquest(90618)) {
+	case -1:
+		mes "Small god of ^0000FFwhat you find while you're looking for something else^000000. ^777777She has her " +
+			"arm in the dust up to the shoulder.^000000 What are you looking for?";
+		mes checkquest(90617) == 2 ? "Nothing? That's how it starts. ^0000FFAsk Toggle^000000 in Folio. She was " +
+			"hanging over the edge up there this morning, calling somebody." : "No, don't tell me. It never works if " +
+			"I know.";
+		close;
+	case 2:
+		mes "That's the only time anybody ever brought me something that I'd been looking ^0000FFfor^000000. " +
+			"^777777She wipes her nose on her arm, and it leaves a stripe.^000000 I'm not sure I liked it.";
+		close;
+	}
+	if (A6Button) {
+		mes "Take it up to her! ^777777She has her hand over her mouth.^000000 To ^0000FFToggle^000000, in Folio. " +
+			"She should be the one who tells it that it's been found.";
+		close;
+	}
+	if (!A6Took) {
+		mes "^0000FFHis^000000 button? ^777777She sits back on her heels.^000000 There are buttons all over the " +
+			"place. Look around you. Would you come back for one of those ^0000FFeleven times^000000? He " +
+			"wouldn't even have noticed that it was gone.";
+		mes "But there are ^0000FFfourteen things^000000 down here that I haven't figured out yet. They're on your " +
+			"map. Bring me one, and we'll have a look at it. Only ^0000FFone at a time^000000. And ask yourself " +
+			"^0000FFhow big^000000 he was.";
+		if (!A6Seen)
+			close;
+		next;
+		.@n = getarraysize(getvariableofnpc(.What$, "LostThing"));
+		if (select("What have I looked at so far?:I'll go and look") == 2)
+			close;
+		mes "[Finders]";
+		for (.@k = 0; .@k < .@n; .@k++) {
+			if (A6Seen & 1 << .@k)
+				.@seen$ += (.@seen$ == "" ? "" : ", ") + getvariableofnpc(.Short$[.@k], "LostThing");
+		}
+		mes "I keep a list. I'd forget my own arm. ^777777She reads it out: " + .@seen$ + ".^000000";
+		close;
+	}
+	.@k = A6Took - 1;
+	mes "^777777You put it down in front of her: " + getvariableofnpc(.Short$[.@k], "LostThing") + ". She walks " +
+		"around it once.^000000";
+	next;
+	mes "[Finders]";
+	if (.@k != getvariableofnpc(.His, "LostThing")) {
+		mes getvariableofnpc(.No$[.@k], "LostThing");
+		mes "No. That's not one that you'd come back for ^0000FFeleven times^000000. Put it back where it was, or " +
+			"it'll worry.";
+		A6Took = 0;
+		callfunc "F_LostMarks";
+		close;
+	}
+	mes "That's an ugly table. ^777777She knocks on it.^000000 It isn't wood, though. It's ^0000FFhorn^000000. And " +
+		"who'd put holes in the middle of a table? You'd never... ";
+	next;
+	mes "[Finders]";
+	mes "^777777She stops. She pulls at the bit of rope in one of the four holes, and has a good look at the " +
+		"end.^000000 That's been bitten off. That isn't a rope. It's ^0000FFthread^000000.";
+	next;
+	select "It's a button.";
+	mes "[Finders]";
+	mes "It's a ^0000FFbutton^000000. ^777777She looks up. There's only the underside of the desk up there, a very " +
+		"long way off, and it goes on forever.^000000 How big was he?";
+	next;
+	mes "[Finders]";
+	mes "He'd have had to get down on his knees. ^0000FFAll of him.^000000 And put his cheek on the floor. " +
+		"^777777She rolls it over to you. It rolls very well.^000000 Take it up to Toggle.";
+	A6Took = 0;
+	A6Button = true;
+	callfunc "F_LostMarks";
+	questinfo_refresh;
+	close2;
+	dispbottom "What Did He Lose?: it's a coat button. Take it to Toggle, in the square in Folio.", 0xFFE070;
+	end;
+}
+
+// The things in the dust, in the order of their bits in A6Seen. What they look like (.What$), what they're called for
+// short (.Short$), and what Finders says to one that isn't his (.No$). .His is.
+-	script	LostThing	CLEAR_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "lt", ""));
+	mes "^777777" + .What$[.@k] + "^000000";
+	if (checkquest(90618) != 1 || A6Button)
+		close;
+	if (!(A6Seen & 1 << .@k)) {
+		A6Seen |= 1 << .@k;
+		callfunc "F_LostMarks";
+		.@n = callfunc("F_BitCount", A6Seen);
+		dispbottom "What Did He Lose?: " + .@n + " of " + getarraysize(.What$) + " looked at.", 0x99CCFF;
+	}
+	next;
+	if (A6Took == .@k + 1) {
+		mes "^777777There's a mark in the dust where it was. You've got it with you.^000000";
+		close;
+	}
+	if (select("Take it to Finders:Leave it") == 2)
+		close;
+	if (A6Took)
+		mes "^777777You put " + .Short$[A6Took - 1] + " down, and pick up " + .Short$[.@k] + ".^000000";
+	else
+		mes "^777777You blow the dust off, and take it along: " + .Short$[.@k] + ".^000000";
+	A6Took = .@k + 1;
+	close2;
+	dispbottom "You're carrying " + .Short$[.@k] + ". Finders is at the Landing, in the west.", 0x99CCFF;
+	end;
+
+OnInit:
+	.His = 4;
+	setarray .What$,
+		"Three coins, leaning on each other under the edge of a playing card. The smallest is as wide as a cartwheel.",
+		"A gold ring with a blue stone, standing on its edge in a heap of broken glass. You could walk through it.",
+		"A blue pouch with a brass lid, a bayonet and a cannonball. All of it is just the right size for the tin " +
+			"soldier.",
+		"A thimble, up to your chest, full of dust, pearls and beads. A pin with a yellow head stands in it like a " +
+			"spoon.",
+		"A round table, brown, with a raised edge. Nobody's set it. There are four holes in the middle of it, for " +
+			"no reason that you can see, and a bit of old rope hangs out of one.",
+		"Three feathers, blue, violet and green, held together by a gold bead. They're longer than you are.",
+		"Four small marbles, in the shadow of the big one. They're all looking up at it.",
+		"Two buttons, a red one and a blue one, and a needle with some red thread still in it. The buttons are " +
+			"as big as dinner plates.",
+		"A red box of powder with a gold lid, as big as a trunk, and a lipstick next to it. It smells of roses and " +
+			"wool.",
+		"A green bottle with a cork in it, taller than you are. The label says \"ONCE A DAY.\"",
+		"Three hanks of silk, blue, yellow and pink, wound around a card. It's enough to rig a ship with.",
+		"Three candies, orange, blue and green, as big as pumpkins, with a good deal of wool on them.",
+		"An iron ring that you could jump through, with three keys on it. Each has a different bit of colored string.",
+		"A brass locket, as big as a door, on a chain. It's open. There's nobody in it.";
+	setarray .Short$,
+		"three coins",
+		"a gold ring with a blue stone",
+		"a soldier's kit",
+		"a thimble full of beads",
+		"a round brown table with four holes",
+		"three feathers off a hat",
+		"four small marbles",
+		"two buttons and a needle",
+		"a box of powder",
+		"a green bottle",
+		"three hanks of silk",
+		"three candies",
+		"a ring of keys",
+		"a locket on a chain";
+	setarray .No$,
+		"A hand came in for those. ^777777She holds out her own, flat, and shows you how far it got.^000000 And " +
+			"then it gave up.",
+		"They looked for that one. But they'd have needed the glasses, and they'd dropped the glasses first.",
+		"That's ^0000FFhis^000000. The soldier's, I mean. ^777777She nods over to where he's lying.^000000 He knows " +
+			"where it is. He just can't get up.",
+		"I put those there! ^777777She counts them.^000000 All right. They're all still in it. You'd be surprised " +
+			"how often they aren't.",
+		"",
+		"It was only a feather, they said. And then they never wore the hat again. But they didn't come and look.",
+		"Those aren't lost! They're the big one's children. ^777777She looks at you, and shakes her head.^000000 " +
+			"It took them out for the afternoon.",
+		"Now ^0000FFthose^000000 are buttons. Off a blouse. ^777777She holds one up, and looks at you through the " +
+			"holes.^000000 He could have lost one of these in his cuff, and never known it.",
+		"She was going out. ^777777She sniffs at it, and sneezes.^000000 She went without. It was a lovely evening, " +
+			"they said.",
+		"It's still full. ^777777She gives it a shake.^000000 They got better without it, or they didn't. Nobody " +
+			"ever tells you how it ended.",
+		"That was going to be a duck. ^777777She pulls at the yellow one.^000000 They must have finished it in " +
+			"a different yellow.",
+		"^777777She's licked it before you can say anything.^000000 Orange. And sock. You'd come back for one of " +
+			"those ^0000FFonce^000000, and then you'd see it.",
+		"Oh, they looked for that one! Four of them, for a whole day. And then they changed the lock. But that's " +
+			"^0000FFonce^000000.",
+		"Somebody asks for that one. Every night. ^777777She shuts it, very carefully.^000000 But she only asks. " +
+			"She's never been down here to look.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strnpcinfo(2) == "lt0" && strcharinfo(3) == "a6_under") {
+		callfunc "F_LostMarks";
+		callfunc "F_SockMarks";
+	}
+	end;
+}
+a6_under,362,181,0	duplicate(LostThing)	Something in the Dust#lt0	CLEAR_NPC
+a6_under,333,322,0	duplicate(LostThing)	Something in the Dust#lt1	CLEAR_NPC
+a6_under,56,56,0	duplicate(LostThing)	Something in the Dust#lt2	CLEAR_NPC
+a6_under,112,283,0	duplicate(LostThing)	Something in the Dust#lt3	CLEAR_NPC
+a6_under,174,247,0	duplicate(LostThing)	Something in the Dust#lt4	CLEAR_NPC
+a6_under,285,206,0	duplicate(LostThing)	Something in the Dust#lt5	CLEAR_NPC
+a6_under,261,261,0	duplicate(LostThing)	Something in the Dust#lt6	CLEAR_NPC
+a6_under,165,93,0	duplicate(LostThing)	Something in the Dust#lt7	CLEAR_NPC
+a6_under,42,317,0	duplicate(LostThing)	Something in the Dust#lt8	CLEAR_NPC
+a6_under,146,358,0	duplicate(LostThing)	Something in the Dust#lt9	CLEAR_NPC
+a6_under,368,136,0	duplicate(LostThing)	Something in the Dust#lt10	CLEAR_NPC
+a6_under,326,48,0	duplicate(LostThing)	Something in the Dust#lt11	CLEAR_NPC
+a6_under,28,181,0	duplicate(LostThing)	Something in the Dust#lt12	CLEAR_NPC
+a6_under,257,74,0	duplicate(LostThing)	Something in the Dust#lt13	CLEAR_NPC
+
+// F_LostMarks: the fourteen things on the attached player's minimap, in gray once they've looked at one.
+function	script	F_LostMarks	{
+	.@n = getarraysize(getvariableofnpc(.What$, "LostThing"));
+	for (.@k = 0; .@k < .@n; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Something in the Dust#lt" + .@k;
+		viewpoint checkquest(90618) == 1 && !A6Button ? 1 : 2, .@x, .@y, 141 + .@k,
+			A6Seen & 1 << .@k ? 0x999999 : 0xFFCC44;
+	}
+	return;
+}
+
+//===== Cat's Cradle =========================================
+// Nine pins, .Gap cells apart, in rows of three, numbered from 1 in the northwest. The attached player leads one thread
+// around all of them and back to the first (@cradle[]). It mustn't cross itself or run through a pin that isn't next,
+// and there are only .Long cells of it: enough for eight straight lines and one across. Whoever clicks the pin they're
+// at takes one step back.
+a6_under,312,178,5	script	Fidget#a6	4_M_FAIRYKID5,{
+	if (callfunc("F_SockAsk", 2))
+		close;
+	mes "[Fidget]";
+	mes "Small god of ^0000FFsomething to do with your hands^000000. ^777777His are full of string. He doesn't seem " +
+		"to be watching them.^000000";
+	if (checkquest(99015) == 2) {
+		mes "Look, it's still holding! I'm not touching it. ^777777His fingers twitch.^000000 I'm not touching it.";
+		close;
+	}
+	mes "See the nine pins? It's a ^0000FFcat's cradle^000000, for a very big cat. One thread. ^0000FFAround all " +
+		"nine, and back to where you began.^000000 It can't cross itself. And I've only got so much of it.";
+	next;
+	if (select(@cradling ? "Start over:Leave" : "Give me the end:Leave") == 2)
+		close;
+	if (checkquest(99015) == -1) {
+		setquest 99015;
+		questinfo_refresh;
+	}
+	deletearray @cradle[0], getarraysize(@cradle);
+	@cradling = true;
+	laythread getcharid(3);
+	mes "[Fidget]";
+	mes "Start at any pin. ^0000FFClick it^000000, and then the next one. If you don't like where you are, " +
+		"^0000FFclick it again^000000 and you're back at the one before. I do that all the time.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99015) == -1";
+	end;
+}
+
+-	script	CradlePin	CLEAR_NPC,{
+	if (checkquest(99015) != 1 || !@cradling) {
+		mes "^777777A pin, as tall as a tree. There's a groove in it, at about the height of your hand.^000000";
+		close;
+	}
+	.@pin = atoi(replacestr(strnpcinfo(2), "pn", ""));
+	.@n = getarraysize(@cradle);
+	.@at = @cradle[max(0, .@n - 1)];
+	if (.@at == .@pin) {
+		deletearray @cradle[.@n - 1], 1;
+		callsub S_Lay;
+		dispbottom .@n > 1 ? "You take it off again. You're back at the pin before." : "You take it off again.",
+			0x99CCFF;
+		end;
+	}
+	.@home = .@n == 9 && @cradle[0] == .@pin;
+	if (!.@home && inarray(@cradle, .@pin) >= 0) {
+		dispbottom .@n == 9 ? "It has to end where it began." : "The thread's been around this one.", 0xFFAA66;
+		end;
+	}
+	if (.@at)
+		.@why = callsub(S_Stops, .@at, .@pin, .@home);
+	if (.@why) {
+		setarray .@says$[1], "There's another pin in the way.", "It'd cross itself there.",
+			"There isn't enough thread for that. You have " + (.@why - 3) + " cells of it left.";
+		dispbottom .@says$[min(3, .@why)] + " Click the pin you're at to take a step back.", 0xFFAA66;
+		end;
+	}
+	@cradle[.@n] = .@pin;
+	callsub S_Lay;
+	if (!.@home) {
+		dispbottom "Cat's Cradle: " + (.@n + 1) + " of 9 pins." + (.@n == 8 ? " Now back to the first." : ""),
+			0x99CCFF;
+		end;
+	}
+	@cradling = false;
+	specialeffect2 EF_HITLINE2;
+	mes "[Fidget]";
+	mes "^777777He's come over. He's looking at it from the side, and then from the other side.^000000 It " +
+		"^0000FFholds^000000. Nobody's ever... I always get to the last one, and then my nose itches.";
+	next;
+	if (!callfunc("F_ChairReward", "Fidget", 60815)) {
+		@cradling = true;
+		deletearray @cradle[9], 1;
+		close;
+	}
+	completequest 99015;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 32, 200, "Cat's Cradle";
+	questinfo_refresh;
+	mes "[Fidget]";
+	mes "Leave it up. ^777777He sits down in front of it, on his hands.^000000 ^0000FFI want to see how long I " +
+		"can.^000000";
+	close;
+
+// S_Stops <from>, <to>, <whether it's the last line>: what's wrong with that line: 1 for a pin in the way, 2 for a
+// line it'd cross, 3 plus the cells that are left if there isn't enough thread, or 0.
+S_Stops:
+	.@x1 = .Column[getarg(0)]; .@y1 = .Row[getarg(0)];
+	.@x2 = .Column[getarg(1)]; .@y2 = .Row[getarg(1)];
+	.@dx = .@x2 - .@x1;
+	.@dy = .@y2 - .@y1;
+	if (.@dx % 2 == 0 && .@dy % 2 == 0)
+		return 1;
+	.@last = getarraysize(@cradle) - 1;
+	// The line before this one only shares the pin they meet at, and so does the first with the one that closes it.
+	for (.@i = getarg(2); .@i + 1 < .@last; .@i++) {
+		if (callsub(S_Cross, .@x1, .@y1, .@x2, .@y2, .Column[@cradle[.@i]], .Row[@cradle[.@i]],
+			.Column[@cradle[.@i + 1]], .Row[@cradle[.@i + 1]]))
+			return 2;
+	}
+	.@used = 0;
+	for (.@i = 0; .@i < .@last; .@i++)
+		.@used += callsub(S_Long, @cradle[.@i], @cradle[.@i + 1]);
+	return callsub(S_Long, getarg(0), getarg(1)) > .Long - .@used ? 3 + .Long - .@used : 0;
+
+// S_Long <pin>, <pin>: how many cells of thread it takes from one to the other
+S_Long:
+	.@a = .Column[getarg(0)] - .Column[getarg(1)];
+	.@b = .Row[getarg(0)] - .Row[getarg(1)];
+	switch (.@a * .@a + .@b * .@b) {
+	case 1: return .Gap;
+	case 2: return .Gap * 1414 / 1000;
+	}
+	return .Gap * 2236 / 1000;
+
+// S_Cross <x>, <y>, <x>, <y>, <x>, <y>, <x>, <y>: whether the line between the first two points and the one between the
+// others have a point in common
+S_Cross:
+	.@o1 = callsub(S_Side, getarg(0), getarg(1), getarg(2), getarg(3), getarg(4), getarg(5));
+	.@o2 = callsub(S_Side, getarg(0), getarg(1), getarg(2), getarg(3), getarg(6), getarg(7));
+	.@o3 = callsub(S_Side, getarg(4), getarg(5), getarg(6), getarg(7), getarg(0), getarg(1));
+	.@o4 = callsub(S_Side, getarg(4), getarg(5), getarg(6), getarg(7), getarg(2), getarg(3));
+	return .@o1 != .@o2 && .@o3 != .@o4;
+
+// S_Side <x>, <y>, <x>, <y>, <x>, <y>: on which side of the line between the first two points the third is
+S_Side:
+	.@s = (getarg(2) - getarg(0)) * (getarg(5) - getarg(1)) - (getarg(3) - getarg(1)) * (getarg(4) - getarg(0));
+	return .@s > 0 ? 1 : .@s < 0 ? -1 : 0;
+
+// S_Lay: shows the thread on the floor as far as it goes.
+S_Lay:
+	.@c = getarraysize(@cradle);
+	for (.@i = 0; .@i < .@c; .@i++) {
+		.@px[.@i] = .X[@cradle[.@i]];
+		.@py[.@i] = .Y[@cradle[.@i]];
+	}
+	for (.@i = .@c; .@i < 10; .@i++) {	// the rest is where it ends
+		.@px[.@i] = .@px[max(0, .@c - 1)];
+		.@py[.@i] = .@py[max(0, .@c - 1)];
+	}
+	if (.@c < 2)
+		laythread getcharid(3);
+	else
+		laythread getcharid(3), .@px[0], .@py[0], .@px[1], .@py[1], .@px[2], .@py[2], .@px[3], .@py[3], .@px[4],
+			.@py[4], .@px[5], .@py[5], .@px[6], .@py[6], .@px[7], .@py[7], .@px[8], .@py[8], .@px[9], .@py[9];
+	return;
+
+OnInit:
+	.Gap = 9;
+	.Long = 85;
+	setarray .X[1], 321, 330, 339, 321, 330, 339, 321, 330, 339;
+	setarray .Y[1], 177, 177, 177, 168, 168, 168, 159, 159, 159;
+	setarray .Column[1], 0, 1, 2, 0, 1, 2, 0, 1, 2;
+	setarray .Row[1], 0, 0, 0, 1, 1, 1, 2, 2, 2;
+	end;
+}
+a6_under,321,177,0	duplicate(CradlePin)	Pin#pn1	CLEAR_NPC
+a6_under,330,177,0	duplicate(CradlePin)	Pin#pn2	CLEAR_NPC
+a6_under,339,177,0	duplicate(CradlePin)	Pin#pn3	CLEAR_NPC
+a6_under,321,168,0	duplicate(CradlePin)	Pin#pn4	CLEAR_NPC
+a6_under,330,168,0	duplicate(CradlePin)	Pin#pn5	CLEAR_NPC
+a6_under,339,168,0	duplicate(CradlePin)	Pin#pn6	CLEAR_NPC
+a6_under,321,159,0	duplicate(CradlePin)	Pin#pn7	CLEAR_NPC
+a6_under,330,159,0	duplicate(CradlePin)	Pin#pn8	CLEAR_NPC
+a6_under,339,159,0	duplicate(CradlePin)	Pin#pn9	CLEAR_NPC
+
+//===== The Other Sock =======================================
+// A6Sock has a bit for each of the three at the Landing who've been asked (1, 2, 4), and 8 once the sock has been
+// found.
+a6_under,106,226,4	script	Weepers#a6	4_F_FAIRYKID6,{
+	mes "[Weepers]";
+	switch (checkquest(99016)) {
+	case -1:
+		mes "Small god of ^0000FFthe other one^000000. ^777777She has a sock on her arm, like a puppet. It's " +
+			"striped, mustard and plum.^000000 There were two of us. There've got to be two. It's a " +
+			"^0000FFpair^000000.";
+		next;
+		mes "[Weepers]";
+		mes "I turned around, and then I was one. ^777777The sock looks at the floor.^000000 And they all look away " +
+			"when I ask! Finders, and Keepers, and him with the string. ^0000FFThey know something.^000000 Would you " +
+			"ask them? They might say it to somebody who's got both of theirs.";
+		next;
+		if (select("I'll ask them:Not now") == 2)
+			close;
+		setquest 99016;
+		A6Sock = 0;
+		callfunc "F_SockMarks";
+		questinfo_refresh;
+		mes "[Weepers]";
+		mes "It's the same as this one. Only it's the ^0000FFother^000000 one. You'd know it.";
+		close;
+	case 2:
+		mes "^777777The sock on her arm turns around and has a look at you.^000000 We're all right. We've got half a " +
+			"drawer each.";
+		close;
+	}
+	if (A6Sock < 8) {
+		mes "^0000FFWhat did they say?^000000 ^777777She holds the sock's ears shut. It hasn't got any.^000000 It " +
+			"must be somewhere. Where does a sock ^0000FFgo?^000000";
+		close;
+	}
+	mes "You've found it! I can tell. You've got wool on you. ^0000FFWhere is it?^000000";
+	next;
+	if (select("In the slipper. It's fine there.:I looked everywhere.") == 1) {
+		mes "[Weepers]";
+		mes "In the ^0000FFslipper?^000000 That's a hundred steps from here! ^777777She stands up. She sits down " +
+			"again.^000000 It's warm in there, isn't it. It always did have cold toes.";
+		next;
+		mes "[Weepers]";
+		mes "Did it say anything? About me? ^777777You think about it.^000000";
+		next;
+		select "It said that you kept it warm.";
+		mes "[Weepers]";
+		mes "^777777The sock on her arm leans over and puts its head on her shoulder.^000000 I'll " +
+			"^0000FFvisit^000000. That's what you do, when they've moved out. You bring a cake.";
+	} else {
+		mes "[Weepers]";
+		mes "^777777She looks at the wool on your sleeve for quite a while. It's mustard and plum.^000000 " +
+			"Everywhere. Well. That's a lot of places. ^0000FFIs it warm, everywhere?^000000";
+		next;
+		select "It's warm.";
+		mes "[Weepers]";
+		mes "Then I won't look anymore. ^777777She straightens the sock on her arm.^000000 I'd only find it.";
+	}
+	next;
+	if (!callfunc("F_ChairReward", "Weepers", 60815))
+		close;
+	completequest 99016;
+	callfunc "F_AreaLegacy", "#VacancyLegacy", 64, 200, "The Other Sock";
+	for (.@k = 0; .@k < 4; .@k++)
+		callfunc "F_ClueNotes", 97099 + .@k, false;
+	callfunc "F_SockMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(99016) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99016) == 1 && A6Sock >= 8";
+	end;
+}
+
+// F_SockAsk <who>: what one of the three at the Landing has to say about the sock (0 Finders, 1 Keepers, 2 Fidget).
+// Returns whether the attached player has asked.
+function	script	F_SockAsk	{
+	.@k = getarg(0);
+	if (checkquest(99016) != 1 || A6Sock & (1 << .@k | 8))
+		return false;
+	setarray .@who$, "Finders", "Keepers", "Fidget";
+	mes "[" + .@who$[.@k] + "]";
+	mes "You've been talking to ^0000FFWeepers^000000.";
+	next;
+	if (select("Have you seen the other sock?:About something else") == 2)
+		return false;
+	setarray .@says$,
+		"^777777She's very interested in the dust all of a sudden.^000000 I find things that are ^0000FFlost^000000. " +
+		"If something isn't lost, then I can't have found it, can I? So I haven't.",
+		"I keep a lot of things. One of them's my ^0000FFmouth shut^000000. ^777777He looks past you, to the south. " +
+		"He notices, and looks at the ceiling.^000000 It's warmer than it is here, is all I'm saying. I'm not saying " +
+		"that.",
+		"^777777The string stops.^000000 If you'd been half of something for all your life, and you wanted to know " +
+		"what it's like to be ^0000FFthe only one in there^000000, where would you go? If you were a sock? " +
+		"^777777The string starts again, very fast.^000000 I didn't say anything.";
+	mes "[" + .@who$[.@k] + "]";
+	mes .@says$[.@k];
+	A6Sock |= 1 << .@k;
+	callfunc "F_ClueNotes", 97099 + .@k, true;
+	callfunc "F_SockMarks";
+	return true;
+}
+
+// F_SockMarks: who there's still to ask about the sock, on the attached player's minimap. Where it is, they'll have to
+// think of themselves.
+function	script	F_SockMarks	{
+	setarray .@at$, "Finders#a6", "Keepers#a6", "Fidget#a6";
+	for (.@k = 0; .@k < 3; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@at$[.@k];
+		viewpoint checkquest(99016) == 1 && !(A6Sock & (1 << .@k | 8)) ? 1 : 2, .@x, .@y, 160 + .@k, 0x99CCFF;
+	}
+	return;
+}
+
+a6_under,61,121,4	script	The Other Sock#a6	4_M_FAIRYKID2,{
+	if (checkquest(99016) != 1 || A6Sock >= 8) {
+		mes "^777777It's dark in here, and warm, and it smells of feet. In the toe there's something striped. It's " +
+			"pretending to be a bit of the lining.^000000";
+		close;
+	}
+	mes "^777777It's dark in here, and warm. In the toe there's a sock, striped, mustard and plum. It's got " +
+		"somebody's glasses on. It looks at you, and at your feet.^000000";
+	next;
+	mes "[The Other Sock]";
+	mes "Did she send you? ^777777It pulls a bit of lint up to its chin.^000000 I'm not lost. I want you to know " +
+		"that. ^0000FFI walked.^000000";
+	next;
+	select "She misses you.";
+	mes "[The Other Sock]";
+	mes "I know. I can hear her from here. ^777777It's quiet for a bit, and so is everything else, and then you can " +
+		"hear her, too.^000000 We were always \"the socks.\" Nobody ever asked which of us was which. ^0000FFI'm the " +
+		"left one.^000000 I figured it out in here, once there was nobody to be a pair with.";
+	next;
+	mes "[The Other Sock]";
+	mes "She kept me warm, for years. Tell her that. Or tell her that you didn't find me. ^0000FFWhichever's " +
+		"kinder.^000000 I never know. I'm a sock.";
+	A6Sock |= 8;
+	callfunc "F_SockMarks";
+	callfunc "F_ClueNotes", 97102, true;
+	questinfo_refresh;
+	close2;
+	dispbottom "The Other Sock: found. Go back to Weepers, at the Landing. What you tell her is up to you.", 0xFFE070;
+	end;
+}
+
+//===== The Loose End ========================================
+// Hits stop at each of .Mark[] percent of her HP for at least .StageFor seconds. Every .Cycle seconds:
+// - She throws a line at up to three players. Whoever isn't within .Cuts cells of one of the four needles (.NX[],
+//   .NY[]) within seven seconds is pulled in next to her for .Reeled percent, and then she comes down on what's within
+//   .Slam cells of her for .Slammed percent. A needle that has cut a line (.Cut) is blunt for the next throw (.Blunt),
+//   so that nobody can sit one out.
+// - She ties herself to Dust Bunnies, one more after each mark, and takes .Wound percent damage for as long as that
+//   thread holds (tiethread). A hit on a bunny gets through to her at half, whatever she's wound up in.
+// She drops one Darning Egg more for each third of the fight in which she hasn't reeled anybody in (F_LooseEndPay).
+-	script	LooseEndFight	-1,{
+OnInit:
+	.Map$ = "a6_under";
+	.Mob = 31933;
+	.Bunny = 31929;
+	.Range = 22;
+	.X = 200;
+	.Y = 292;
+	setarray .NX, 185, 200, 215, 200;
+	setarray .NY, 292, 307, 292, 277;
+	setarray .Mark, 66, 33, 0;
+	.StageFor = 12;
+	.Cycle = 22;
+	.Cuts = 2;
+	.Reeled = 30;
+	.Slam = 3;
+	.Slammed = 30;
+	.Wound = 50;
+	.TiedFor = 10000;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range + 2)
+		unitslide .Boss, .X, .Y;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (!.@mob[UMOB_TARGETID] && .@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		.StageAt = gettimetick(2);
+		mapannounce .Map$, "Somebody has pulled at the Loose End. Now she's coming undone.", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.Tied && !.@mob[UMOB_THREAD]) {
+		.Tied = false;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	}
+	if (!.@mob[UMOB_TARGETID])
+		unitattack .Boss, .@near;
+	if (gettimetick(2) >= .StageAt + .StageFor && .Stage < 2 &&
+		.@mob[UMOB_HP] <= callsub(S_Mark, .@mob[UMOB_MAXHP])) {
+		.Stage++;
+		.StageAt = gettimetick(2);
+		setunitdata .Boss, UMOB_HPMARK, .Stage < 2 ? callsub(S_Mark, .@mob[UMOB_MAXHP]) : 0;
+	}
+	if (.Lines)
+		callsub S_Lines;
+	switch (.Beat++ % .Cycle) {
+	case 2:
+		callsub S_Throw;
+		break;
+	case 9:
+		callsub S_Reel;
+		break;
+	case 11:
+		if (.Down) {
+			specialeffect EF_CRASHEARTH, AREA, "#leslam";
+			callfunc "F_Burst", .Map$, .DownX, .DownY, .Slam, .Slammed,
+				"The Loose End comes down on you. When she's reeled somebody in, get away from her!";
+			.Down = false;
+		}
+		break;
+	case 13:
+		callsub S_Tie, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	return;
+
+// S_Mark <max HP>: the HP that this stage's hits stop at.
+S_Mark:
+	return max(1, getarg(0) / 100 * .Mark[.Stage]);
+
+// S_Throw: a line for up to three players, and the needles are marked.
+S_Throw:
+	.@n = callfunc("F_MarkPlayers", .Map$, .X, .Y, .Range, "#leline", .@x, .@y, .Line);
+	if (!.@n)
+		return;
+	.Lines = .@n;
+	.Blunt = .Cut;
+	.Cut = 0;
+	unittalk .Boss, "The Loose End : (She throws a line!)";
+	for (.@i = 0; .@i < .Lines; .@i++) {
+		attachrid .Line[.@i];
+		showscript "She's got a line on you! Run to a needle!", getcharid(3), SELF;
+		dispbottom "The Loose End has a line on you. Run to one of the marked needles within 7 seconds to cut it.",
+			0xFFAA66;
+		detachrid;
+	}
+	drawthread .Boss, .Line[0], .Line[1], .Line[2];
+	callsub S_Needles, 0;
+	return;
+
+// S_Needles <0 to mark the sharp ones for a while, 2 to take the marks away>
+S_Needles:
+	for (.@k = 0; .@k < 4; .@k++) {
+		if (.Blunt & 1 << .@k)
+			continue;
+		if (!getarg(0))
+			specialeffect EF_LOCKON, AREA, "#leneedle" + .@k;
+		viewpointmap .Map$, getarg(0), .NX[.@k], .NY[.@k], 121 + .@k, 0xFF6644;
+	}
+	return;
+
+// S_Lines: whoever's at a needle cuts their line.
+S_Lines:
+	for (.@i = .Lines - 1; .@i >= 0; .@i--) {
+		.@cut = 0;
+		if (getmapxy(.@m$, .@x, .@y, BL_PC, .Line[.@i]))
+			.@cut = 2;
+		else if (.@m$ != .Map$ || isdead(.Line[.@i]))
+			.@cut = 2;
+		else {
+			for (.@k = 0; .@k < 4; .@k++) {
+				if (.Blunt & 1 << .@k || distance(.@x, .@y, .NX[.@k], .NY[.@k]) > .Cuts)
+					continue;
+				.@cut = 1;
+				.Cut |= 1 << .@k;
+			}
+		}
+		if (!.@cut)
+			continue;
+		if (.@cut == 1) {
+			attachrid .Line[.@i];
+			specialeffect2 EF_HITLINE2;
+			dispbottom "Snip! The line's cut. That needle's blunt for the next one.", 0x99CCFF;
+			detachrid;
+		}
+		deletearray .Line[.@i], 1;
+		.Lines--;
+		drawthread .Boss, .Line[0], .Line[1], .Line[2];
+	}
+	if (!.Lines)
+		callsub S_Needles, 2;
+	return;
+
+// S_Reel: whoever still has a line on them ends up next to her.
+S_Reel:
+	if (!.Lines)
+		return;
+	callsub S_Needles, 2;
+	drawthread .Boss;
+	getunitdata .Boss, .@mob;
+	for (.@i = 0; .@i < .Lines; .@i++) {
+		unitwarp .Line[.@i], .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+		callfunc "F_Struck", .Line[.@i], .Reeled, "The Loose End reels you in. When she has a line on you, run to a " +
+			"needle!";
+	}
+	.Pulled[.Stage] = true;
+	.Lines = 0;
+	deletearray .Line[0], getarraysize(.Line);
+	.Down = true;
+	.DownX = .@mob[UMOB_X];
+	.DownY = .@mob[UMOB_Y];
+	movenpc "#leslam", .DownX, .DownY;
+	specialeffect EF_LOCKON, AREA, "#leslam";
+	unittalk .Boss, "The Loose End : (She rears up over you.)";
+	return;
+
+// S_Tie <x>, <y>: she ties herself to Dust Bunnies, which come out of the wool if there aren't enough of them.
+S_Tie:
+	.@n = getareaunits(BL_MOB, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@gids);
+	for (.@i = 0; .@i < .@n && .@have < .Stage + 2; .@i++) {
+		getunitdata .@gids[.@i], .@near;
+		if (.@near[UMOB_MOBID] == .Bunny && .@near[UMOB_HP] > 0 && !.@near[UMOB_THREAD])
+			.@tie[.@have++] = .@gids[.@i];
+	}
+	while (.@have < .Stage + 2) {
+		areamonster .Map$, getarg(0) - 6, getarg(1) - 6, getarg(0) + 6, getarg(1) + 6, "--ja--", .Bunny, 1;
+		if (!$@mobid[0])
+			break;
+		.@tie[.@have++] = $@mobid[0];
+	}
+	if (!tiethread(.TiedFor, .Boss, .@tie[0], .@tie[1], .@tie[2], .@tie[3]))
+		return;
+	.Tied = true;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Wound;
+	unittalk .Boss, "The Loose End : (She winds herself up, and there's a bunny on every end.)";
+	mapannounce .Map$, "The Loose End has tied herself to her Dust Bunnies! Hit them, and it gets through to her.",
+		bc_map, 0xFFE070;
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	if (.Lines) {
+		callsub S_Needles, 2;
+		if (.Boss)
+			drawthread .Boss;
+	}
+	.Fighting = .Idle = .Beat = .Stage = .Lines = .Cut = .Down = .Tied = false;
+	deletearray .Line[0], getarraysize(.Line);
+	if (!.Boss)
+		return;
+	setarray .Pulled, false, false, false;
+	getunitdata .Boss, .@mob;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Boss, UMOB_HPMARK, callsub(S_Mark, .@mob[UMOB_MAXHP]);
+	return;
+}
+a6_under,1,1,0	script	#leslam	HIDDEN_NPC,{
+	end;
+}
+a6_under,1,1,0	duplicate(#leslam)	#leline0	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#leline1	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#leline2	HIDDEN_NPC
+a6_under,185,292,0	duplicate(#leslam)	#leneedle0	HIDDEN_NPC
+a6_under,200,307,0	duplicate(#leslam)	#leneedle1	HIDDEN_NPC
+a6_under,215,292,0	duplicate(#leslam)	#leneedle2	HIDDEN_NPC
+a6_under,200,277,0	duplicate(#leslam)	#leneedle3	HIDDEN_NPC
+// Where the spots of what lives here are marked (VacantWork, vacancy.txt)
+a6_under,1,1,0	duplicate(#leslam)	#vw20	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw21	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw22	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw23	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw24	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw25	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw26	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw27	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw28	HIDDEN_NPC
+a6_under,1,1,0	duplicate(#leslam)	#vw29	HIDDEN_NPC
+
+// F_LooseEndPay <account ids>, <count>: a Darning Egg more for each third of the fight in which the Loose End
+// hasn't reeled anybody in, for everybody who helped to beat her.
+function	script	F_LooseEndPay	{
+	for (.@s = 0; .@s < 3; .@s++)
+		.@more += !getvariableofnpc(.Pulled[.@s], "LooseEndFight");
+	setarray .@for$[1], "a third of the fight", "two thirds of the fight", "the whole fight";
+	for (.@i = 0; .@more && .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60830, .@more;
+		dispbottom "She didn't reel anybody in for " + .@for$[.@more] + ". That's " + .@more + " more " +
+			getitemname(60830) + " for you.", 0xFFE070;
+	}
+	return;
+}
+
+//===== The drawer ===========================================
+a6_under,374,300,0	script	Cord#a6u	CLEAR_NPC,{
+	mes "^777777A drawer of the desk, open an inch. There's a cord tied to its handle, and it's been pulled up out " +
+		"of reach. It's very quiet in there. It's the kind of quiet where ^0000FFeverybody^777777 has just stopped " +
+		"talking.^000000";
+	close;
+}

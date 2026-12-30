@@ -114,6 +114,11 @@ And once you've finished **Proof of Existence**, in Folio, there's one more at t
 - **Alphabet soup:** every 5 seconds a monster that isn't busy comes over to you, out of breath, and takes 20% more damage for
   5 seconds. That works on every map, too. Takes 5 Index Card and 5 Dried Ink.
 
+And once you've finished **What Did He Lose?**, in Underfoot, another one:
+
+- **One long noodle:** with the end of a thread in your hand you tie monsters up to 2 cells away instead of 1, and the thread
+  holds for 10 seconds more. That works on every map with a Length of Thread. Takes 5 Ball of Lint and 5 Biscuit Crumb.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

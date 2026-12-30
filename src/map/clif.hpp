@@ -1005,6 +1005,7 @@ void clif_skill_unit_test(block_list *bl, int16 x, int16 y, int32 unit_id, int16
 
 void clif_autospell( map_session_data& sd, uint16 skill_lv );
 void clif_devotion( const block_list* src, const map_session_data* tsd );
+void clif_thread(const block_list &src, const std::vector<int32> &to);
 void clif_spiritball( const block_list* bl, const block_list* target = nullptr, enum send_target send_target = AREA );
 void clif_soulball( const map_session_data* sd, const block_list* target = nullptr, enum send_target send_target = AREA );
 void clif_servantball( const map_session_data& sd, const block_list* target = nullptr, enum send_target send_target = AREA );

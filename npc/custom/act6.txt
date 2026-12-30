@@ -2493,6 +2493,252 @@ a6_folio,318,326,0,0	monster	Spinebiter	31925,1,15000,5000
 a6_folio,326,280,0,0	monster	Spinebiter	31925,1,15000,5000
 a6_folio,120,56,0,0	boss_monster	The Registrar	31927,1,3600000,600000
 
+//===== Underfoot ============================================
+// Each Odd Sock has Dust Bunnies to trade places with, there's more Loose Change around the hoard than anywhere else,
+// and Rummagers start out away from their holes. The Loose End is in her tangle (LooseEndFight, underfoot.txt).
+a6_under,136,325,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,231,353,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,44,95,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,260,231,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,358,48,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,224,71,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,22,210,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,374,283,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,374,117,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,183,327,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,186,380,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,281,32,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,275,141,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,215,258,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,197,191,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,93,358,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,324,324,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,371,227,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,76,193,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,90,258,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,31,51,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,43,349,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,325,256,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,28,139,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,142,158,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,369,167,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,378,340,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,331,377,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,100,51,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,228,142,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,177,13,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,243,299,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,144,235,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,45,284,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,156,76,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,325,207,3,3	monster	Odd Sock	31928,1,5000,3000
+a6_under,142,327,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,143,327,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,231,344,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,226,357,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,45,100,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,36,99,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,253,232,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,260,236,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,362,42,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,365,50,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,225,68,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,216,71,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,17,206,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,20,207,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,372,289,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,370,276,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,372,123,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,367,119,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,178,333,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,186,327,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,180,376,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,182,380,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,279,25,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,276,39,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,268,144,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,268,141,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,213,251,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,214,264,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,205,187,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,192,197,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,87,362,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,92,355,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,316,325,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,324,321,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,368,235,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,363,224,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,69,196,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,68,193,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,93,254,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,95,251,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,27,45,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,25,45,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,51,348,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,49,345,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,325,265,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,327,251,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,35,134,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,27,135,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,137,157,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,144,154,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,365,166,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,375,169,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,376,346,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,373,335,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,322,377,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,328,374,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,98,48,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,101,56,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,228,138,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,230,139,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,170,18,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,184,17,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,241,302,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,247,298,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,143,232,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,138,241,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,48,276,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,46,287,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,161,74,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,156,67,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,329,209,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,330,200,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,32,220,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,373,18,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,31,120,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,361,331,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,102,168,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,15,83,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,241,181,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,203,149,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,226,99,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,275,323,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,295,129,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,148,212,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,342,76,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,43,15,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,70,310,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,241,230,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,351,284,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,350,240,3,3	monster	Dust Bunny	31929,1,5000,3000
+a6_under,231,364,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,250,235,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,367,43,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,26,205,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,376,276,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,373,127,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,186,330,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,285,39,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,221,265,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,188,186,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,91,366,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,364,226,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,87,249,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,44,353,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,319,254,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,20,139,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,144,168,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,377,174,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,373,349,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,327,379,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,92,53,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,179,22,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,40,290,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,159,86,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,274,191,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,350,311,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,39,199,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,247,117,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,88,156,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,203,85,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,296,311,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,81,274,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,79,24,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,170,372,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,186,31,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,191,145,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,263,252,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,188,243,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,353,223,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,111,380,3,3	monster	Pins and Needles	31930,1,5000,3000
+a6_under,269,322,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,147,166,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,38,291,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,144,322,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,134,287,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,28,160,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,241,290,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,358,336,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,373,203,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,237,339,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,18,201,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,286,69,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,250,97,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,57,80,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,78,147,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,275,182,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,73,44,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,369,114,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,299,282,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,231,249,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,54,352,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,186,370,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,340,79,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,186,229,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,140,203,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,71,251,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,322,225,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,289,130,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,113,39,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,115,361,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,377,157,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,22,113,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,15,33,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,196,103,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,279,243,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,82,290,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,115,111,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,360,295,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,76,205,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,205,140,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,305,30,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,184,17,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,313,374,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,230,61,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,356,13,3,3	monster	Rummager	31931,1,5000,3000
+a6_under,217,176,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,229,150,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,265,155,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,235,128,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,203,154,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,242,182,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,255,128,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,208,130,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,237,163,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,253,174,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,247,152,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,223,118,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,361,337,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,283,192,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,38,281,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,176,263,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,69,173,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,139,212,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,12,116,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,291,294,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,63,21,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,95,352,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,288,373,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,217,218,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,133,33,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,230,290,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,342,29,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,204,83,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,108,275,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,370,86,3,3	monster	Loose Change	31932,1,5000,3000
+a6_under,200,292,0,0	boss_monster	The Loose End	31933,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -2501,22 +2747,23 @@ a6_folio,120,56,0,0	boss_monster	The Registrar	31927,1,3600000,600000
 OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio";
+		"a6_last", "a6_desk", "a6_folio", "a6_under";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
-		"The Last Second", "The Long Desk", "Folio";
-	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239;
-	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243;
+		"The Last Second", "The Long Desk", "Folio", "Underfoot";
+	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243;
+	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
-	// Vacancy opens with Position Vacant (vacancy.txt), and Folio with Three Signatures (long_desk.txt).
-	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616;
+	// Vacancy opens with Position Vacant (vacancy.txt), and Folio and Underfoot with Three Signatures (long_desk.txt).
+	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
+		90616;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
-		"a6_last", "a6_desk", "a6_folio";
-	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180;
-	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160;
+		"a6_last", "a6_desk", "a6_folio", "a6_under";
+	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95;
+	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219;
 	end;
 }
 
@@ -2536,6 +2783,7 @@ a6_back,268,156,4	duplicate(Waypoint)	Waypoint#510	1_JOURNEY_STONE_D,3,3
 a6_last,128,26,4	duplicate(Waypoint)	Waypoint#511	1_JOURNEY_STONE_D,3,3
 a6_desk,222,170,4	duplicate(Waypoint)	Waypoint#512	1_JOURNEY_STONE_D,3,3
 a6_folio,180,164,4	duplicate(Waypoint)	Waypoint#513	1_JOURNEY_STONE_D,3,3
+a6_under,95,223,4	duplicate(Waypoint)	Waypoint#514	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -2544,7 +2792,8 @@ a6_folio,180,164,4	duplicate(Waypoint)	Waypoint#513	1_JOURNEY_STONE_D,3,3
 // two_vales.txt. From the end of Selvage's pier, in the east, it's the Standing Sea.
 // The way from there to Tarry is the Barrel, from Tarry up to the Splash the end of its road (tarry.txt), and from the
 // Splash down to the Backwater the steps by its crater (splash.txt). Under the paper's lifted corner, in the west of
-// Selvage, it's the Long Desk, and the ribbon in that one's west goes down to Folio.
+// Selvage, it's the Long Desk, the ribbon in that one's west goes down to Folio, and the gap behind the last book on
+// Folio's bottom shelf to Underfoot.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -2566,6 +2815,8 @@ a6_camp,17,94,0	warp	a6_camp_desk	1,1,a6_desk,366,36
 a6_desk,374,30,0	warp	a6_desk_camp	1,1,a6_camp,24,90
 a6_desk,14,214,0	warp	a6_desk_folio	1,1,a6_folio,32,300
 a6_folio,22,300,0	warp	a6_folio_desk	1,1,a6_desk,24,214
+a6_folio,337,61,0	warp	a6_folio_under	1,1,a6_under,32,238
+a6_under,22,238,0	warp	a6_under_folio	1,1,a6_folio,328,56
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

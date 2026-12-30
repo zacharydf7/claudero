@@ -43,6 +43,9 @@ BONUS = {
     'bFollowedRate': 5, 'bCrowdRate': 7,
     # The jobs of Folio's hats, by their bits: all three (the Registrar's Three Hats) are one mechanic.
     'bHats': 3,
+    # The percent of a hit that whatever's nearest to the target takes as well: one mechanic at 30 (Strings Attached). And
+    # percent more damage to monsters on a thread.
+    'bTieNearest': 0.7, 'bTiedRate': 1,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

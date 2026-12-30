@@ -32057,6 +32057,271 @@ Body:
       - Item: Registrar_Card
         Rate: 1
         StealProtected: true
+  # Underfoot (npc/custom/underfoot.txt, #312). An Odd Sock is a small god that trades places with a follower, a Rummager
+  # runs for a mouse hole with what it took, and Loose Change runs from everybody and spills coins (src/map/bolt.hpp).
+  - Id: 31928
+    AegisName: A6_ODD_SOCK
+    Name: Odd Sock
+    Level: 245
+    Hp: 16000000
+    BaseExp: 1580000
+    JobExp: 2038200
+    Attack: 6100
+    Attack2: 610
+    Defense: 700
+    MagicDefense: 32
+    Resistance: 180
+    MagicResistance: 180
+    Str: 246
+    Agi: 246
+    Vit: 148
+    Int: 162
+    Dex: 290
+    Luk: 114
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Angel
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 1072
+    ClientAttackMotion: 504
+    DamageMotion: 384
+    Ai: 13
+    Followers: 5
+    Swaps: true
+    Drops:
+      - Item: Ball_of_Lint
+        Rate: 4500
+      - Item: Pearl_Button
+        Rate: 150
+      - Item: Odd_Sock_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31929
+    AegisName: A6_DUST_BUNNY
+    Name: Dust Bunny
+    Level: 243
+    Hp: 3700000
+    BaseExp: 320000
+    JobExp: 412800
+    Attack: 5300
+    Attack2: 530
+    Defense: 400
+    MagicDefense: 12
+    Resistance: 40
+    MagicResistance: 40
+    Str: 246
+    Agi: 246
+    Vit: 148
+    Int: 162
+    Dex: 290
+    Luk: 114
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 140
+    AttackDelay: 900
+    AttackMotion: 900
+    ClientAttackMotion: 252
+    DamageMotion: 336
+    Ai: 13
+    Drops:
+      - Item: Ball_of_Lint
+        Rate: 1500
+      - Item: Pearl_Button
+        Rate: 50
+      - Item: Dust_Bunny_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31930
+    AegisName: A6_PINS_AND_NEEDLES
+    Name: Pins and Needles
+    Level: 246
+    Hp: 20500000
+    BaseExp: 1620000
+    JobExp: 2089800
+    Attack: 7300
+    Attack2: 730
+    Defense: 980
+    MagicDefense: 20
+    Resistance: 400
+    MagicResistance: 95
+    Str: 246
+    Agi: 246
+    Vit: 148
+    Int: 162
+    Dex: 290
+    Luk: 114
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1500
+    AttackMotion: 1344
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+    Pricks: 3
+    Modes:
+      KnockBackImmune: true
+    Drops:
+      - Item: Ball_of_Lint
+        Rate: 4500
+      - Item: Pearl_Button
+        Rate: 150
+      - Item: Pins_and_Needles_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31931
+    AegisName: A6_RUMMAGER
+    Name: Rummager
+    Level: 244
+    Hp: 7600000
+    BaseExp: 690000
+    JobExp: 890100
+    Attack: 5600
+    Attack2: 560
+    Defense: 580
+    MagicDefense: 26
+    Resistance: 120
+    MagicResistance: 120
+    Str: 246
+    Agi: 246
+    Vit: 148
+    Int: 162
+    Dex: 290
+    Luk: 114
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 900
+    ClientAttackMotion: 300
+    DamageMotion: 384
+    Ai: 13
+    Bolts: Hole
+    Modes:
+      Looter: true
+    Drops:
+      - Item: Ball_of_Lint
+        Rate: 3000
+      - Item: Pearl_Button
+        Rate: 200
+      - Item: Rummager_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31932
+    AegisName: A6_LOOSE_CHANGE
+    Name: Loose Change
+    Level: 243
+    Hp: 4600000
+    BaseExp: 400000
+    JobExp: 516000
+    Attack: 5300
+    Attack2: 530
+    Defense: 620
+    MagicDefense: 16
+    Resistance: 90
+    MagicResistance: 60
+    Str: 246
+    Agi: 246
+    Vit: 148
+    Int: 162
+    Dex: 290
+    Luk: 114
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 900
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 01
+    Bolts: Away
+    Spills: Dropped_Coin
+    Modes:
+      CanAttack: false
+    Drops:
+      - Item: Dropped_Coin
+        Rate: 5000
+      - Item: Pearl_Button
+        Rate: 100
+      - Item: Loose_Change_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31933
+    AegisName: A6_LOOSE_END
+    Name: The Loose End
+    Level: 247
+    Hp: 1800000000
+    BaseExp: 7300000
+    JobExp: 9417000
+    Attack: 8000
+    Attack2: 3400
+    Defense: 920
+    MagicDefense: 52
+    Resistance: 230
+    MagicResistance: 230
+    Str: 254
+    Agi: 254
+    Vit: 164
+    Int: 246
+    Dex: 306
+    Luk: 154
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 230
+    AttackDelay: 1300
+    AttackMotion: 1000
+    ClientAttackMotion: 600
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Darning_Egg
+        Rate: 10000
+      - Item: Pearl_Button
+        Rate: 10000
+      - Item: Vacancy_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Strings_Attached
+        Rate: 150
+      - Item: Loose_End_Card
+        Rate: 1
+        StealProtected: true
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

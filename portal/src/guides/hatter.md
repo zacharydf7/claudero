@@ -135,6 +135,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   the last one from the Front-Runner, and the Hatter offers it once you've finished **Position Vacant**.
 - **Linguistic Book Hat:** 120 Index Card and 5 Red Tape, plus 900,000 zeny. Both drop in Folio, the second one from the
   Registrar, and the Hatter offers it once you've finished **Proof of Existence**.
+- **Drooping Bunny:** 120 Ball of Lint and 5 Darning Egg, plus 950,000 zeny. Both drop in Underfoot, the second one from the
+  Loose End, and the Hatter offers it once you've finished **What Did He Lose?**.
 
 ## Costumes
 

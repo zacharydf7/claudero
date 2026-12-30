@@ -1821,3 +1821,16 @@ Body:
     Sprite: MONEMUS
   - Mob: A6_REGISTRAR
     Sprite: SYS_MSG
+  # Underfoot (#312). All six stand in until their own are done.
+  - Mob: A6_ODD_SOCK
+    Sprite: BOILED_RICE
+  - Mob: A6_DUST_BUNNY
+    Sprite: DR_LUNATIC
+  - Mob: A6_PINS_AND_NEEDLES
+    Sprite: GOLDEN_SAVAGE
+  - Mob: A6_RUMMAGER
+    Sprite: DR_POM_SPIDER
+  - Mob: A6_LOOSE_CHANGE
+    Sprite: BOTARING
+  - Mob: A6_LOOSE_END
+    Sprite: VENEDI

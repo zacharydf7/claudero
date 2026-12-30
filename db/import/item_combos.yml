@@ -1593,6 +1593,13 @@ Body:
       bonus2 bSubClass,Class_All,4;
   - Combos:
       - Combo:
+          - Odd_Sock_Card
+          - Dust_Bunny_Card
+          - Pins_and_Needles_Card
+    Script: |
+      bonus bTiedRate,8;
+  - Combos:
+      - Combo:
           - Ticker_Card
           - Ratchet_Card
           - Winder_Card

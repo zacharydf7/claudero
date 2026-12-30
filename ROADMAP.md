@@ -59,7 +59,9 @@ item on the board.
   Selvage's west corner and the Long Desk: six monsters, a boss who gathers a crowd until somebody stops him, three
   quests, a hat, a dish and the ninth re-forging step. Then Folio, a town of books where a hat is a job: six more
   monsters, hats to wear or to hand to a monster that works for you then, a boss who loses hers, an auction, two quests,
-  a hat and a dish. Then Underfoot, the Bottom Drawer and the Inkwell with its MVP, uniques for the fourth classes, two instances, Waystone Tiers 36 to 40 and a Memory Rift.
+  a hat and a dish. Then Underfoot, the band's zeny map: threads that tie monsters together, thieves and coins that run
+  away, a boss who's all knots, the story's third part, two quests, a hat and a dish. Then the Bottom Drawer and the
+  Inkwell with its MVP, uniques for the fourth classes, two instances, Waystone Tiers 36 to 40 and a Memory Rift.
 - Under the Standstill (#308): the World Root's fourth ground, where the second somebody stands in sticks and stops the
   monsters around them, and blue candles for its hundredth floor. And a fourth map for the Unmade's Memory Rift, Amicitia
   General Lab, for levels 227 to 230.

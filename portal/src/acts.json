@@ -11002,6 +11002,19 @@
      "counters": []
     },
     {
+     "id": 90618,
+     "title": "Who Gets the Pen: What Did He Lose?",
+     "kind": "main",
+     "daily": null,
+     "giver": "Toggle",
+     "place": "Folio",
+     "area": "Underfoot",
+     "description": "Hem, in Folio, cut two buttons out of the same piece of horn. Toggle's was the small one. The Allfather lost his, off his coat, and came back eleven times to ask for it. Whatever falls off up there ends up Underfoot. Finders, at the Landing, knows of fourteen things in the dust that she hasn't figured out yet. Your map marks them, and shows in gray which ones you've looked at. Pick one up and take it to Finders. You can carry one at a time. A wrong one costs you nothing. Brown, horn, four holes. And think about how big he was. Once you've found it, go back to Toggle, in the square in Folio.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11217,6 +11230,39 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99015,
+     "title": "Cat's Cradle",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fidget",
+     "place": "Underfoot",
+     "area": "Underfoot",
+     "description": "Fidget, by the pincushion in the east of Underfoot, has nine pins and one piece of thread. Click a pin to start, then the next, until the thread has been around all nine, and then go back to the first. It can't cross itself, it can't go through a pin on the way to another one, and there's only just enough of it. Click the pin you're at to take a step back. If you've lost the end, ask Fidget for it again.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 99016,
+     "title": "The Other Sock",
+     "kind": "side",
+     "daily": null,
+     "giver": "Weepers",
+     "place": "Underfoot",
+     "area": "Underfoot",
+     "description": "Weepers, at the Landing in Underfoot, has lost one of a pair. She thinks that everybody else knows where it is. Ask Finders and Keepers, at the Landing, and Fidget, by the pincushion. What they say goes into your quest log. Then think about where a sock would go. What you tell Weepers afterward is up to you.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Sock",
+       "count": 1,
+       "label": "sock",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11354,6 +11400,16 @@
      "map": "a6_folio",
      "place": "Folio",
      "mob": 31927,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_under",
+     "place": "Underfoot",
+     "mob": 31933,
      "amount": 1,
      "minutes": [
       60,
