@@ -6,7 +6,8 @@
 //= Each rift opens onto ten of its act's maps a week, a new ten every Monday at 00:00 UTC, working through them all;
 //= Act 5 has only seven, so its rift always opens onto all of them.
 //= The Tidefall (#205), Skyfall (#236), the Forge's Heart (#237) and the Unmade (#276) have a rift each, with maps that
-//= only renewal fills, opened by Vinehaven's guide, Skyreach's for the next two, and Torhild in Selvage.
+//= only renewal fills, opened by Vinehaven's guide, Skyreach's for the next two, and Torhild in Selvage. So does
+//= Soulfall, in Lanternhold, and Emberfall and the Glassfall share one in Hunter's Rest (#299).
 //============================================================
 
 -	script	MemoryRifts	-1,{
@@ -42,7 +43,7 @@ function	script	F_RiftPool	{
 }
 
 // F_RiftReached <act>: whether the attached character can get to that rift: an act's or the Unmade's once its camp is
-// open to them, and the bands' that the camps of Acts 3 and 5 open once their first area is.
+// open to them, and the bands' that the acts' camps open once their first area is.
 function	script	F_RiftReached	{
 	callfunc "F_CampsOpen";
 	switch (getarg(0)) {
@@ -56,6 +57,10 @@ function	script	F_RiftReached	{
 		return A5Open && !callfunc("F_ActLocked", 5, inarray($@A5Maps$, "a5_works"));
 	case 9:
 		return A6Open;
+	case 10:
+		return !callfunc("F_ActLocked", 1, inarray($@A1Maps$, "a1_ember01"));
+	case 11:
+		return A4Open && !callfunc("F_ActLocked", 4, inarray($@A4Maps$, "a4_soul01"));
 	}
 	return getd("A" + getarg(0) + "Open");
 }
@@ -95,8 +100,9 @@ function	script	F_RiftTags	{
 }
 
 // F_MemoryRift <act>: the rift in an act's camp, or a band's, 6 for the Tidefall's, 7 for Skyfall's, 8 for the Forge's
-// Heart's and 9 for the Unmade's (BAND_RIFTS in deploy/maps.py). It has no portal of its own: the camp's instance guide
-// (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the guide.
+// Heart's, 9 for the Unmade's, 10 for Emberfall's and 11 for Soulfall's (BAND_RIFTS in deploy/maps.py). It has no portal
+// of its own: the camp's instance guide (instances.txt, #92) opens it, and its exits in rift_maps.txt land beside the
+// guide.
 function	script	F_MemoryRift	{
 	.@count = $@RiftCount[getarg(0)];
 	.@shown = callfunc("F_RiftOpen", getarg(0), .@open);

@@ -37,7 +37,7 @@ character did. Phase 1 began tying them together.
 | Existing system | What it already does | Endgame role |
 |---|---|---|
 | Act instances (instances.txt) | Five private instances, nine objectives, party scaling, a chest, daily bonus rolls, mini-map marks | The base of the instance framework: its objectives, chest and party scaling are reused, made general |
-| Memory Rifts (rifts.txt) | Copies of 318 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
+| Memory Rifts (rifts.txt) | Copies of 342 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
 | Act maps | About 60 custom maps already in the client patch, each with its own uniques, cards and rare monster | Waystone maps whose own uniques come with them, which gives target farming from the start |
 | Map Stars (stars.txt) and the Star Atlas | Account stars per map, drop bonuses, chests and keys, hunting streaks | The map device, and the start of the farming specialization tree (the Atlas tree) |
 | Power (#45, #69), area_power.txt, @power | Attack and defense power for each character, a recommended power for each area | Recommendations for Waystone tiers, bosses and depths, used for advice and never as gates |
@@ -378,9 +378,9 @@ without being expensive.
   has custom names. So 15 item IDs cover every map, tier and modifier.
 - **Consumable.** The Atlas uses up a Waystone for each run.
 - **Where they come from,** each source with its own role:
-  - **The world is the entry source.** Monsters on Act 5's maps and in Act 4's and 5's rifts sometimes drop tiers 1 to
-    3, and those of level 105 and up anywhere one of about their own level, elites and bosses far more often than the
-    rest. Vault Waystones are a rare world drop.
+  - **The world is the entry source.** Monsters on Act 5's maps and in Act 4's, Act 5's and Soulfall's rifts sometimes
+    drop tiers 1 to 3, and those of level 105 and up anywhere one of about their own level, elites and bosses far more
+    often than the rest. Vault Waystones are a rare world drop.
   - **Runs are the main source.** A run pays back about one Waystone on average, and its boss drops one a tier
     higher about one time in three. The Ledger and Fortune caches add more.
   - **The shop is a safety net** (next item), priced so buying is a fallback after a bad streak, not the usual way.
@@ -520,7 +520,7 @@ level 215 or higher. Drillmaster Goll lets them in from Selvage.
 
 ### How much variety this gives
 
-There are about 60 act maps and 318 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
+There are about 60 act maps and 342 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
 steering, seven bands and thirty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 

@@ -334,7 +334,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
 ## The rifts' search
 
 - `@rift` (npc/custom/rift_search.txt, #299) and the Journal's Rifts tab find a map in any Memory Rift by name, monster,
-  card, kind or level, and go there. It comes before the rifts open more than ten maps a week, since a list of all 318
+  card, kind or level, and go there. It comes before the rifts open more than ten maps a week, since a list of all 342
   would be no use to anybody.
 - deploy/rifts.py writes what each map is found by, once for the game ($@RiftFind$ in rift_maps.txt) and once for the site
   (portal/src/rifts.json). Both search it by the same rules: every word starts a word of the same monster or of the map's
@@ -718,8 +718,12 @@ to the next, so a new player always knows where to go and never has to look up a
   So does the Forge's Heart (#237): five maps at levels 185 to 193, opened by the same guide with the Unlit Forge.
   And the Unmade (#276): three at levels 200 to 214, opened by Torhild in Selvage. The Standstill's one, at level 228, is
   in it too (#308), since no other official map has monsters between levels 216 and 241.
-  A later band's goes in BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide (F_GuideMenu) and a
-  name in F_BestArea.
+  Emberfall and the Glassfall share one (#299): seven maps at levels 107 to 123, all of them open, which Hunter's Rest's
+  guide opens with Emberfall Road. Soulfall's (#299) has seventeen at levels 139 to 157, opened by Lanternhold's guide
+  with the Wakeful Heath, and it opens ten a week.
+  A later band's goes at the end of BAND_RIFTS (deploy/maps.py), and also needs an option in its camp's guide
+  (F_GuideMenu), a case in F_RiftReached, a name in F_BestArea, its number of featured maps ($@RiftFeatures) and a
+  region for its stars (RIFT_REGIONS in deploy/stars/build.py).
 - The Haunted Woods is the act's darkest field: dim, blue-green light, fog and a haunting track of its own, with about
   230 spawns of ten regular monsters (#201), cloned from official ones and given new names, elements and behaviors. Lost
   Woodsmen, who beg for help, and Wisps, which slip away, are everywhere. The rest keep to places of their own: Ghost

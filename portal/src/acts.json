@@ -4724,6 +4724,26 @@
       30,
       40
      ]
+    },
+    {
+     "map": "a1_rift2_03",
+     "place": "Memory Rift: Undersea Tunnel B6",
+     "mob": 2202,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a1_rift2_06",
+     "place": "Memory Rift: Monastery Churchyard",
+     "mob": 1272,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
     }
    ]
   },
@@ -9514,6 +9534,256 @@
      "minutes": [
       15,
       15
+     ]
+    },
+    {
+     "map": "a4_rift2_00",
+     "place": "Memory Rift: Baldur Guild Dungeon F2",
+     "mob": 1115,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_01",
+     "place": "Memory Rift: Luina Guild Dungeon F2",
+     "mob": 1289,
+     "amount": 3,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_01",
+     "place": "Memory Rift: Luina Guild Dungeon F2",
+     "mob": 1147,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_02",
+     "place": "Memory Rift: Valkyrie Guild Dungeon F2",
+     "mob": 1296,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_02",
+     "place": "Memory Rift: Valkyrie Guild Dungeon F2",
+     "mob": 1785,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_03",
+     "place": "Memory Rift: Britoniah Guild Dungeon F2",
+     "mob": 1302,
+     "amount": 1,
+     "minutes": [
+      20,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_03",
+     "place": "Memory Rift: Britoniah Guild Dungeon F2",
+     "mob": 1272,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_04",
+     "place": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+     "mob": 2253,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_04",
+     "place": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+     "mob": 2254,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_05",
+     "place": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+     "mob": 2249,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_05",
+     "place": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+     "mob": 2250,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_06",
+     "place": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+     "mob": 1302,
+     "amount": 1,
+     "minutes": [
+      20,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_06",
+     "place": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+     "mob": 2255,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_06",
+     "place": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+     "mob": 2256,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2228,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2229,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2230,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2231,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2232,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2233,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_12",
+     "place": "Memory Rift: Somatology Laboratory 4th Basement",
+     "mob": 2234,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_14",
+     "place": "Memory Rift: Nightmare Glastheim F2",
+     "mob": 1203,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_14",
+     "place": "Memory Rift: Nightmare Glastheim F2",
+     "mob": 1185,
+     "amount": 1,
+     "minutes": [
+      15,
+      20
+     ]
+    },
+    {
+     "map": "a4_rift2_14",
+     "place": "Memory Rift: Nightmare Glastheim F2",
+     "mob": 2483,
+     "amount": 1,
+     "minutes": [
+      30,
+      40
+     ]
+    },
+    {
+     "map": "a4_rift2_16",
+     "place": "Memory Rift: Twisted Clock Tower F2",
+     "mob": 2920,
+     "amount": 2,
+     "minutes": [
+      15,
+      20
      ]
     },
     {

@@ -523,8 +523,12 @@ function	script	F_BestArea	{
 			return getd("$@A" + .@act + "Names$[" + .@i + "]");
 	}
 	// A Memory Rift (rifts.txt), named by rift_name in deploy/maps.py
+	if (compare(getarg(0), "a1_rift2_"))
+		return "Memory Rift (Emberfall)";
 	if (compare(getarg(0), "a3_rift2_"))
 		return "Memory Rift (Tidefall)";
+	if (compare(getarg(0), "a4_rift2_"))
+		return "Memory Rift (Soulfall)";
 	if (compare(getarg(0), "a5_rift2_"))
 		return "Memory Rift (Skyfall)";
 	if (compare(getarg(0), "a5_rift3_"))

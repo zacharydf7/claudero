@@ -23560,8 +23560,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      Monk: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23759,8 +23759,25 @@ Body:
     Range: 1
     Slots: 2
     Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
       Rogue: true
+      Sage: true
+      SoulLinker: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -24276,8 +24293,8 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Rogue: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -55197,8 +55214,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      Monk: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Slots: 1
     Locations:
       Both_Accessory: true
@@ -55222,8 +55239,8 @@ Body:
     Buy: 30000
     Weight: 100
     Jobs:
-      Monk: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Slots: 2
     Locations:
       Both_Accessory: true
@@ -55626,8 +55643,25 @@ Body:
     Attack: 87
     Range: 1
     Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
       Rogue: true
+      Sage: true
+      SoulLinker: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
     Slots: 3
     Locations:
       Right_Hand: true
@@ -55654,8 +55688,25 @@ Body:
     Attack: 87
     Range: 1
     Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
       Rogue: true
+      Sage: true
+      SoulLinker: true
       SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
     Slots: 4
     Locations:
       Right_Hand: true
@@ -57069,8 +57120,8 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Rogue: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Slots: 1
     Locations:
       Armor: true
@@ -57097,8 +57148,8 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Rogue: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Slots: 2
     Locations:
       Armor: true
@@ -57125,8 +57176,8 @@ Body:
     Weight: 100
     Defense: 75
     Jobs:
-      Rogue: true
-      SuperNovice: true
+      All: true
+      Novice: false
     Slots: 3
     Locations:
       Armor: true
@@ -193981,6 +194032,1767 @@ Body:
       bonus bMRes,25;
       bonus bLearns,8;
     EquipLevelMin: 247
+  - Id: 859571
+    AegisName: Velum_Guillotine_S1
+    Original: Velum_Guillotine
+    Name: Vellum Guillotine
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 20
+    Weight: 5500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bAddRace,RC_Player_Human,40;
+      bonus2 bAddRace,RC_Player_Doram,40;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"NC_AXEBOOMERANG",80;
+         bonus2 bSkillAtk,"NC_POWERSWING",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,60;
+         bonus2 bAddRace,RC_Player_Doram,60;
+      }
+  - Id: 859572
+    AegisName: Velum_Guillotine_S2
+    Original: Velum_Guillotine
+    Name: Vellum Guillotine
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 20
+    Weight: 5500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bAddRace,RC_Player_Human,40;
+      bonus2 bAddRace,RC_Player_Doram,40;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"NC_AXEBOOMERANG",80;
+         bonus2 bSkillAtk,"NC_POWERSWING",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,60;
+         bonus2 bAddRace,RC_Player_Doram,60;
+      }
+  - Id: 859573
+    AegisName: Velum_Guillotine_S3
+    Original: Velum_Guillotine
+    Name: Vellum Guillotine
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 20
+    Weight: 5500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bAddRace,RC_Player_Human,40;
+      bonus2 bAddRace,RC_Player_Doram,40;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"NC_AXEBOOMERANG",80;
+         bonus2 bSkillAtk,"NC_POWERSWING",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,60;
+         bonus2 bAddRace,RC_Player_Doram,60;
+      }
+  - Id: 859574
+    AegisName: Velum_Guillotine_S4
+    Original: Velum_Guillotine
+    Name: Vellum Guillotine
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 20
+    Weight: 5500
+    Attack: 300
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bUnbreakableWeapon;
+      bonus2 bAddRace,RC_Player_Human,40;
+      bonus2 bAddRace,RC_Player_Doram,40;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"NC_AXEBOOMERANG",80;
+         bonus2 bSkillAtk,"NC_POWERSWING",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,60;
+         bonus2 bAddRace,RC_Player_Doram,60;
+      }
+  - Id: 859582
+    AegisName: Cannon_Spear_S2
+    Original: Cannon_Spear
+    Name: Cannon Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 56000
+    Weight: 1600
+    Attack: 180
+    Range: 3
+    Jobs:
+      Crusader: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bMaxSP,-100;
+      bonus2 bSkillAtk,"LG_CANNONSPEAR",10+(getrefine()*3);
+  - Id: 859583
+    AegisName: Cannon_Spear_S3
+    Original: Cannon_Spear
+    Name: Cannon Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 56000
+    Weight: 1600
+    Attack: 180
+    Range: 3
+    Jobs:
+      Crusader: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bMaxSP,-100;
+      bonus2 bSkillAtk,"LG_CANNONSPEAR",10+(getrefine()*3);
+  - Id: 859584
+    AegisName: Cannon_Spear_S4
+    Original: Cannon_Spear
+    Name: Cannon Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 56000
+    Weight: 1600
+    Attack: 180
+    Range: 3
+    Jobs:
+      Crusader: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bMaxSP,-100;
+      bonus2 bSkillAtk,"LG_CANNONSPEAR",10+(getrefine()*3);
+  - Id: 859591
+    AegisName: Velum_Spear_S1
+    Original: Velum_Spear
+    Name: Vellum Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 20
+    Weight: 850
+    Attack: 150
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Player_Human,60;
+      bonus2 bAddRace,RC_Player_Doram,60;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"RK_HUNDREDSPEAR",80;
+         bonus2 bSkillAtk,"LG_PINPOINTATTACK",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,30;
+         bonus2 bAddRace,RC_Player_Doram,30;
+      }
+  - Id: 859592
+    AegisName: Velum_Spear_S2
+    Original: Velum_Spear
+    Name: Vellum Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 20
+    Weight: 850
+    Attack: 150
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Player_Human,60;
+      bonus2 bAddRace,RC_Player_Doram,60;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"RK_HUNDREDSPEAR",80;
+         bonus2 bSkillAtk,"LG_PINPOINTATTACK",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,30;
+         bonus2 bAddRace,RC_Player_Doram,30;
+      }
+  - Id: 859593
+    AegisName: Velum_Spear_S3
+    Original: Velum_Spear
+    Name: Vellum Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 20
+    Weight: 850
+    Attack: 150
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Player_Human,60;
+      bonus2 bAddRace,RC_Player_Doram,60;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"RK_HUNDREDSPEAR",80;
+         bonus2 bSkillAtk,"LG_PINPOINTATTACK",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,30;
+         bonus2 bAddRace,RC_Player_Doram,30;
+      }
+  - Id: 859594
+    AegisName: Velum_Spear_S4
+    Original: Velum_Spear
+    Name: Vellum Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 20
+    Weight: 850
+    Attack: 150
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus2 bAddRace,RC_Player_Human,60;
+      bonus2 bAddRace,RC_Player_Doram,60;
+      .@r = getrefine();
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"RK_HUNDREDSPEAR",80;
+         bonus2 bSkillAtk,"LG_PINPOINTATTACK",80;
+      }
+      if (.@r>=9) {
+         bonus2 bAddRace,RC_Player_Human,30;
+         bonus2 bAddRace,RC_Player_Doram,30;
+      }
+  - Id: 859601
+    AegisName: Velum_Bible_S1
+    Original: Velum_Bible
+    Name: Vellum Bible
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 600
+    Attack: 110
+    MagicAttack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bHealPower,5+BaseLevel/10;
+      if (getrefine()>=6) {
+         bonus2 bSkillCooldown,"AB_LAUDAAGNUS",-3000;
+         bonus2 bSkillCooldown,"AB_LAUDARAMUS",-3000;
+         bonus2 bSkillCooldown,"AB_CLEARANCE",-10000;
+         bonus2 bSkillUseSP,"AB_LAUDAAGNUS",-60;
+         bonus2 bSkillUseSP,"AB_LAUDARAMUS",-60;
+         bonus2 bSkillUseSP,"AB_CLEARANCE",-60;
+      }
+  - Id: 859602
+    AegisName: Velum_Bible_S2
+    Original: Velum_Bible
+    Name: Vellum Bible
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 600
+    Attack: 110
+    MagicAttack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bHealPower,5+BaseLevel/10;
+      if (getrefine()>=6) {
+         bonus2 bSkillCooldown,"AB_LAUDAAGNUS",-3000;
+         bonus2 bSkillCooldown,"AB_LAUDARAMUS",-3000;
+         bonus2 bSkillCooldown,"AB_CLEARANCE",-10000;
+         bonus2 bSkillUseSP,"AB_LAUDAAGNUS",-60;
+         bonus2 bSkillUseSP,"AB_LAUDARAMUS",-60;
+         bonus2 bSkillUseSP,"AB_CLEARANCE",-60;
+      }
+  - Id: 859603
+    AegisName: Velum_Bible_S3
+    Original: Velum_Bible
+    Name: Vellum Bible
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 600
+    Attack: 110
+    MagicAttack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bHealPower,5+BaseLevel/10;
+      if (getrefine()>=6) {
+         bonus2 bSkillCooldown,"AB_LAUDAAGNUS",-3000;
+         bonus2 bSkillCooldown,"AB_LAUDARAMUS",-3000;
+         bonus2 bSkillCooldown,"AB_CLEARANCE",-10000;
+         bonus2 bSkillUseSP,"AB_LAUDAAGNUS",-60;
+         bonus2 bSkillUseSP,"AB_LAUDARAMUS",-60;
+         bonus2 bSkillUseSP,"AB_CLEARANCE",-60;
+      }
+  - Id: 859604
+    AegisName: Velum_Bible_S4
+    Original: Velum_Bible
+    Name: Vellum Bible
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 600
+    Attack: 110
+    MagicAttack: 125
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bHealPower,5+BaseLevel/10;
+      if (getrefine()>=6) {
+         bonus2 bSkillCooldown,"AB_LAUDAAGNUS",-3000;
+         bonus2 bSkillCooldown,"AB_LAUDARAMUS",-3000;
+         bonus2 bSkillCooldown,"AB_CLEARANCE",-10000;
+         bonus2 bSkillUseSP,"AB_LAUDAAGNUS",-60;
+         bonus2 bSkillUseSP,"AB_LAUDARAMUS",-60;
+         bonus2 bSkillUseSP,"AB_CLEARANCE",-60;
+      }
+  - Id: 859611
+    AegisName: Velum_Encyclopedia_S1
+    Original: Velum_Encyclopedia
+    Name: Vellum Great Encyclopedia
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 1000
+    Attack: 130
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,80+.@r;
+      bonus2 bAddRace,RC_Player_Doram,80+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      if (.@r>8) {
+         autobonus "{ bonus bBaseAtk,200; }",30,3000,BF_WEAPON,"{ specialeffect2 EF_BASH3D; }";
+      }
+  - Id: 859612
+    AegisName: Velum_Encyclopedia_S2
+    Original: Velum_Encyclopedia
+    Name: Vellum Great Encyclopedia
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 1000
+    Attack: 130
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,80+.@r;
+      bonus2 bAddRace,RC_Player_Doram,80+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      if (.@r>8) {
+         autobonus "{ bonus bBaseAtk,200; }",30,3000,BF_WEAPON,"{ specialeffect2 EF_BASH3D; }";
+      }
+  - Id: 859613
+    AegisName: Velum_Encyclopedia_S3
+    Original: Velum_Encyclopedia
+    Name: Vellum Great Encyclopedia
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 1000
+    Attack: 130
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,80+.@r;
+      bonus2 bAddRace,RC_Player_Doram,80+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      if (.@r>8) {
+         autobonus "{ bonus bBaseAtk,200; }",30,3000,BF_WEAPON,"{ specialeffect2 EF_BASH3D; }";
+      }
+  - Id: 859614
+    AegisName: Velum_Encyclopedia_S4
+    Original: Velum_Encyclopedia
+    Name: Vellum Great Encyclopedia
+    Type: Weapon
+    SubType: Book
+    Buy: 20
+    Weight: 1000
+    Attack: 130
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+      StarGladiator: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,80+.@r;
+      bonus2 bAddRace,RC_Player_Doram,80+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+      if (.@r>8) {
+         autobonus "{ bonus bBaseAtk,200; }",30,3000,BF_WEAPON,"{ specialeffect2 EF_BASH3D; }";
+      }
+  - Id: 859621
+    AegisName: Mental_Destroyer_S1
+    Original: Mental_Destroyer
+    Name: Mental Destroyer
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 1400
+    Attack: 100
+    MagicAttack: 50
+    Range: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,10;
+      bonus bUnbreakableWeapon;
+      bonus bUseSPrate,100;
+      bonus bMdef,20;
+      bonus3 bSPVanishRate,1000,5+(.@r>5?3:0),BF_WEAPON|BF_MAGIC|BF_MISC;
+  - Id: 859622
+    AegisName: Mental_Destroyer_S2
+    Original: Mental_Destroyer
+    Name: Mental Destroyer
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 1400
+    Attack: 100
+    MagicAttack: 50
+    Range: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,10;
+      bonus bUnbreakableWeapon;
+      bonus bUseSPrate,100;
+      bonus bMdef,20;
+      bonus3 bSPVanishRate,1000,5+(.@r>5?3:0),BF_WEAPON|BF_MAGIC|BF_MISC;
+  - Id: 859623
+    AegisName: Mental_Destroyer_S3
+    Original: Mental_Destroyer
+    Name: Mental Destroyer
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 1400
+    Attack: 100
+    MagicAttack: 50
+    Range: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,10;
+      bonus bUnbreakableWeapon;
+      bonus bUseSPrate,100;
+      bonus bMdef,20;
+      bonus3 bSPVanishRate,1000,5+(.@r>5?3:0),BF_WEAPON|BF_MAGIC|BF_MISC;
+  - Id: 859624
+    AegisName: Mental_Destroyer_S4
+    Original: Mental_Destroyer
+    Name: Mental Destroyer
+    Type: Weapon
+    SubType: Staff
+    Buy: 20
+    Weight: 1400
+    Attack: 100
+    MagicAttack: 50
+    Range: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Upper: true
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,10;
+      bonus bUnbreakableWeapon;
+      bonus bUseSPrate,100;
+      bonus bMdef,20;
+      bonus3 bSPVanishRate,1000,5+(.@r>5?3:0),BF_WEAPON|BF_MAGIC|BF_MISC;
+  - Id: 859631
+    AegisName: Berserk_S1
+    Original: Berserk
+    Name: Berserk
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 20
+    Weight: 500
+    Attack: 120
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 36
+    Refineable: true
+    Script: |
+      bonus bAspdRate,12;
+  - Id: 859632
+    AegisName: Berserk_S2
+    Original: Berserk
+    Name: Berserk
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 20
+    Weight: 500
+    Attack: 120
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 36
+    Refineable: true
+    Script: |
+      bonus bAspdRate,12;
+  - Id: 859633
+    AegisName: Berserk_S3
+    Original: Berserk
+    Name: Berserk
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 20
+    Weight: 500
+    Attack: 120
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 36
+    Refineable: true
+    Script: |
+      bonus bAspdRate,12;
+  - Id: 859634
+    AegisName: Berserk_S4
+    Original: Berserk
+    Name: Berserk
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 20
+    Weight: 500
+    Attack: 120
+    Range: 1
+    Jobs:
+      Monk: true
+      Priest: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 36
+    Refineable: true
+    Script: |
+      bonus bAspdRate,12;
+  - Id: 859642
+    AegisName: Geffenia_Book_Water_S2
+    Original: Geffenia_Book_Water
+    Name: Geffenia Tomb of Water
+    Type: Armor
+    Buy: 56000
+    Weight: 1000
+    Defense: 30
+    Jobs:
+      Wizard: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    View: 5
+    Script: |
+      bonus bMdef,2;
+      bonus bInt,1;
+      if (readparam(bInt)>=120) {
+         bonus bMatk,10;
+         bonus bMaxHP,800;
+      }
+  - Id: 859643
+    AegisName: Geffenia_Book_Water_S3
+    Original: Geffenia_Book_Water
+    Name: Geffenia Tomb of Water
+    Type: Armor
+    Buy: 56000
+    Weight: 1000
+    Defense: 30
+    Jobs:
+      Wizard: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    View: 5
+    Script: |
+      bonus bMdef,2;
+      bonus bInt,1;
+      if (readparam(bInt)>=120) {
+         bonus bMatk,10;
+         bonus bMaxHP,800;
+      }
+  - Id: 859652
+    AegisName: Water_Sprits_Armor__S2
+    Original: Water_Sprits_Armor_
+    Name: Saphien's Armor of Ocean
+    Type: Armor
+    Buy: 136000
+    Weight: 2200
+    Defense: 25
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bDefEle,Ele_Water;
+  - Id: 859653
+    AegisName: Water_Sprits_Armor__S3
+    Original: Water_Sprits_Armor_
+    Name: Saphien's Armor of Ocean
+    Type: Armor
+    Buy: 136000
+    Weight: 2200
+    Defense: 25
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Script: |
+      bonus bDefEle,Ele_Water;
+  - Id: 859662
+    AegisName: Siege_Greave_S2
+    Original: Siege_Greave
+    Name: Siege Greaves
+    Type: Armor
+    Buy: 10
+    Weight: 750
+    Defense: 30
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,1;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
+  - Id: 859672
+    AegisName: Siege_Boots_S2
+    Original: Siege_Boots
+    Name: Siege Boots
+    Type: Armor
+    Buy: 10
+    Weight: 500
+    Defense: 20
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Merchant: true
+      Ninja: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Player_Human,1;
+      bonus2 bSubRace,RC_Player_Doram,1;
+  - Id: 859682
+    AegisName: Siege_Shoes_S2
+    Original: Siege_Shoes
+    Name: Siege Shoes
+    Type: Armor
+    Buy: 10
+    Weight: 350
+    Defense: 15
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Novice: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,10;
+      bonus2 bSubRace,RC_Player_Human,1;
+      bonus2 bSubRace,RC_Player_Doram,1;
+  - Id: 859692
+    AegisName: Siege_Manteau_S2
+    Original: Siege_Manteau
+    Name: Siege Manteau
+    Type: Armor
+    Buy: 10
+    Weight: 600
+    Defense: 32
+    Jobs:
+      All: true
+      Novice: false
+      SuperNovice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,1;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
+  - Id: 859702
+    AegisName: Assassin_Handcuffs_S2
+    Original: Assassin_Handcuffs
+    Name: Assassin Handcuffs
+    Type: Armor
+    Buy: 56000
+    Weight: 400
+    Defense: 3
+    Jobs:
+      Assassin: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Script: |
+      bonus bMaxSP,20;
+      bonus bCritical,3;
+  - Id: 859712
+    AegisName: Green_Operation_Coat_S2
+    Original: Green_Operation_Coat
+    Name: Green Surgical Gown
+    Type: Armor
+    Buy: 56000
+    Weight: 660
+    Defense: 66
+    Jobs:
+      Alchemist: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus bMaxSP,30;
+  - Id: 859713
+    AegisName: Green_Operation_Coat_S3
+    Original: Green_Operation_Coat
+    Name: Green Surgical Gown
+    Type: Armor
+    Buy: 56000
+    Weight: 660
+    Defense: 66
+    Jobs:
+      Alchemist: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus bMaxSP,30;
+  - Id: 859722
+    AegisName: Siege_Plate_S2
+    Original: Siege_Plate
+    Name: Siege Plate
+    Type: Armor
+    Weight: 3300
+    Defense: 85
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Player_Doram,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      .@r = getrefine();
+      if (.@r>5) {
+         bonus bHealPower2,12;
+         bonus bAddItemHealRate,12;
+      }
+      if (.@r>8) {
+         bonus bMaxHPrate,25;
+      }
+  - Id: 859723
+    AegisName: Siege_Plate_S3
+    Original: Siege_Plate
+    Name: Siege Plate
+    Type: Armor
+    Weight: 3300
+    Defense: 85
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,5;
+      bonus2 bSubRace,RC_Player_Doram,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      .@r = getrefine();
+      if (.@r>5) {
+         bonus bHealPower2,12;
+         bonus bAddItemHealRate,12;
+      }
+      if (.@r>8) {
+         bonus bMaxHPrate,25;
+      }
+  - Id: 859732
+    AegisName: Siege_Suits_S2
+    Original: Siege_Suits
+    Name: Siege Suit
+    Type: Armor
+    Weight: 750
+    Defense: 50
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Merchant: true
+      Ninja: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,10;
+      bonus2 bSubRace,RC_Player_Doram,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      .@r = getrefine();
+      if (.@r>5) {
+         bonus bFlee2,5;
+         bonus bLongAtkDef,20;
+      }
+      if (.@r>8) {
+         bonus bMaxHPrate,15;
+      }
+  - Id: 859733
+    AegisName: Siege_Suits_S3
+    Original: Siege_Suits
+    Name: Siege Suit
+    Type: Armor
+    Weight: 750
+    Defense: 50
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Gunslinger: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Merchant: true
+      Ninja: true
+      Rebellion: true
+      Rogue: true
+      StarGladiator: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      bonus bMdef,10;
+      bonus2 bSubRace,RC_Player_Doram,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      .@r = getrefine();
+      if (.@r>5) {
+         bonus bFlee2,5;
+         bonus bLongAtkDef,20;
+      }
+      if (.@r>8) {
+         bonus bMaxHPrate,15;
+      }
+  - Id: 859743
+    AegisName: Catapult_S3
+    Original: Catapult
+    Name: Thief Crossbow
+    Type: Weapon
+    SubType: Bow
+    Buy: 56000
+    Weight: 1100
+    Attack: 150
+    Range: 5
+    Jobs:
+      Rogue: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",(.@r*2);
+      bonus2 bSkillUseSP,"SC_TRIANGLESHOT",-(.@r*2);
+  - Id: 859744
+    AegisName: Catapult_S4
+    Original: Catapult
+    Name: Thief Crossbow
+    Type: Weapon
+    SubType: Bow
+    Buy: 56000
+    Weight: 1100
+    Attack: 150
+    Range: 5
+    Jobs:
+      Rogue: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",(.@r*2);
+      bonus2 bSkillUseSP,"SC_TRIANGLESHOT",-(.@r*2);
+  - Id: 859753
+    AegisName: Creeper_Bow_S3
+    Original: Creeper_Bow
+    Name: Creeper Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 56000
+    Weight: 1500
+    Attack: 150
+    Range: 5
+    Jobs:
+      BardDancer: true
+      Hunter: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 120
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus3 bAutoSpell,"PF_SPIDERWEB",1,200;
+  - Id: 859754
+    AegisName: Creeper_Bow_S4
+    Original: Creeper_Bow
+    Name: Creeper Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 56000
+    Weight: 1500
+    Attack: 150
+    Range: 5
+    Jobs:
+      BardDancer: true
+      Hunter: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 3
+    EquipLevelMin: 120
+    Refineable: true
+    Script: |
+      bonus bDex,1;
+      bonus3 bAutoSpell,"PF_SPIDERWEB",1,200;
+  - Id: 859761
+    AegisName: Velum_CrossBow_S1
+    Original: Velum_CrossBow
+    Name: Vellum CrossBow
+    Type: Weapon
+    SubType: Bow
+    Buy: 20
+    Weight: 1100
+    Attack: 110
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,30+.@r;
+      bonus2 bAddRace,RC_Player_Doram,30+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+  - Id: 859762
+    AegisName: Velum_CrossBow_S2
+    Original: Velum_CrossBow
+    Name: Vellum CrossBow
+    Type: Weapon
+    SubType: Bow
+    Buy: 20
+    Weight: 1100
+    Attack: 110
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,30+.@r;
+      bonus2 bAddRace,RC_Player_Doram,30+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+  - Id: 859763
+    AegisName: Velum_CrossBow_S3
+    Original: Velum_CrossBow
+    Name: Vellum CrossBow
+    Type: Weapon
+    SubType: Bow
+    Buy: 20
+    Weight: 1100
+    Attack: 110
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,30+.@r;
+      bonus2 bAddRace,RC_Player_Doram,30+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+  - Id: 859764
+    AegisName: Velum_CrossBow_S4
+    Original: Velum_CrossBow
+    Name: Vellum CrossBow
+    Type: Weapon
+    SubType: Bow
+    Buy: 20
+    Weight: 1100
+    Attack: 110
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 95
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bAddRace,RC_Player_Human,30+.@r;
+      bonus2 bAddRace,RC_Player_Doram,30+.@r;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Human,30;
+      bonus2 bIgnoreDefRaceRate,RC_Player_Doram,30;
+  - Id: 859773
+    AegisName: Muramasa__S3
+    Original: Muramasa_
+    Name: Muramasa
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 20
+    Weight: 1000
+    Attack: 155
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 48
+    Refineable: true
+    Script: |
+      bonus bCritical,30;
+      bonus bAspdRate,8;
+      bonus2 bAddEff2,Eff_Curse,10;
+  - Id: 859774
+    AegisName: Muramasa__S4
+    Original: Muramasa_
+    Name: Muramasa
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 20
+    Weight: 1000
+    Attack: 155
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 48
+    Refineable: true
+    Script: |
+      bonus bCritical,30;
+      bonus bAspdRate,8;
+      bonus2 bAddEff2,Eff_Curse,10;
+  - Id: 859783
+    AegisName: Ep172_1h_Dagger_S3
+    Original: Ep172_1h_Dagger
+    Name: Wrath Rack
+    Type: Weapon
+    SubType: Dagger
+    Weight: 800
+    Attack: 160
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"NJ_KOUENKA",10;
+      bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      bonus bMatk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"NJ_KOUENKA",10;
+         bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      }
+      if (.@r>=9) {
+         bonus bVariableCastrate,-10;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"NJ_KOUENKA",10;
+         bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      }
+  - Id: 859784
+    AegisName: Ep172_1h_Dagger_S4
+    Original: Ep172_1h_Dagger
+    Name: Wrath Rack
+    Type: Weapon
+    SubType: Dagger
+    Weight: 800
+    Attack: 160
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"NJ_KOUENKA",10;
+      bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      bonus bMatk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"NJ_KOUENKA",10;
+         bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      }
+      if (.@r>=9) {
+         bonus bVariableCastrate,-10;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"NJ_KOUENKA",10;
+         bonus2 bSkillAtk,"NJ_HYOUSENSOU",10;
+      }
+  - Id: 859793
+    AegisName: Ep172_1h_Wand_S3
+    Original: Ep172_1h_Wand
+    Name: Greed Wand
+    Type: Weapon
+    SubType: Staff
+    Weight: 800
+    Attack: 130
+    MagicAttack: 200
+    Range: 1
+    Jobs:
+      SoulLinker: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"SP_SPA",10;
+      bonus bMatk,12*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"SP_SPA",15;
+      }
+      if (.@r>=9) {
+         bonus bVariableCastrate,-10;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"SP_SWHOO",25;
+      }
+  - Id: 859794
+    AegisName: Ep172_1h_Wand_S4
+    Original: Ep172_1h_Wand
+    Name: Greed Wand
+    Type: Weapon
+    SubType: Staff
+    Weight: 800
+    Attack: 130
+    MagicAttack: 200
+    Range: 1
+    Jobs:
+      SoulLinker: true
+    Classes:
+      All_Third: true
+      Fourth: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"SP_SPA",10;
+      bonus bMatk,12*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"SP_SPA",15;
+      }
+      if (.@r>=9) {
+         bonus bVariableCastrate,-10;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"SP_SWHOO",25;
+      }
+  - Id: 859803
+    AegisName: Ep172_1h_Foxtail_S3
+    Original: Ep172_1h_Foxtail
+    Name: Addiction Wand
+    Type: Weapon
+    SubType: Staff
+    Weight: 1500
+    Attack: 280
+    MagicAttack: 330
+    Range: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      autobonus "{ bonus2 bSubClass,Class_Normal,15; bonus2 bSPRegenRate,300,1000; }",1,5000,BF_MAGIC;
+      bonus bVariableCastrate,-3*(.@r/3);
+      bonus bMatk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"SU_SV_STEMSPEAR",15;
+         bonus2 bSkillAtk,"SU_CN_METEOR",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillCooldown,"SU_CN_METEOR",-1500;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"SU_SV_STEMSPEAR",20;
+         bonus2 bSkillAtk,"SU_CN_METEOR",20;
+      }
+  - Id: 859804
+    AegisName: Ep172_1h_Foxtail_S4
+    Original: Ep172_1h_Foxtail
+    Name: Addiction Wand
+    Type: Weapon
+    SubType: Staff
+    Weight: 1500
+    Attack: 280
+    MagicAttack: 330
+    Range: 1
+    Jobs:
+      Summoner: true
+      Spirit_Handler: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      autobonus "{ bonus2 bSubClass,Class_Normal,15; bonus2 bSPRegenRate,300,1000; }",1,5000,BF_MAGIC;
+      bonus bVariableCastrate,-3*(.@r/3);
+      bonus bMatk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"SU_SV_STEMSPEAR",15;
+         bonus2 bSkillAtk,"SU_CN_METEOR",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillCooldown,"SU_CN_METEOR",-1500;
+      }
+      if (.@r>=11) {
+         bonus2 bSkillAtk,"SU_SV_STEMSPEAR",20;
+         bonus2 bSkillAtk,"SU_CN_METEOR",20;
+      }
+  - Id: 859813
+    AegisName: Ep172_1h_Rifle_S3
+    Original: Ep172_1h_Rifle
+    Name: Lust Pointer
+    Type: Weapon
+    SubType: Rifle
+    Weight: 1300
+    Attack: 260
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",10;
+      bonus bAspdRate,3*(.@r/3);
+      bonus bBaseAtk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-3000;
+      }
+      if (.@r>=11) {
+         autobonus3 "{ bonus2 bSkillAtk,\"RL_HAMMER_OF_GOD\",25; }",1000,10000,"RL_C_MARKER";
+         bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-4000;
+      }
+  - Id: 859814
+    AegisName: Ep172_1h_Rifle_S4
+    Original: Ep172_1h_Rifle
+    Name: Lust Pointer
+    Type: Weapon
+    SubType: Rifle
+    Weight: 1300
+    Attack: 260
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",10;
+      bonus bAspdRate,3*(.@r/3);
+      bonus bBaseAtk,6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-3000;
+      }
+      if (.@r>=11) {
+         autobonus3 "{ bonus2 bSkillAtk,\"RL_HAMMER_OF_GOD\",25; }",1000,10000,"RL_C_MARKER";
+         bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-4000;
+      }
   # End of socketed gear.
 
 

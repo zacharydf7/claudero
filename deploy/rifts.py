@@ -5,9 +5,9 @@ pre-renewal's spawns and warps.
 Players arrive where an official warp from a neighboring map lands, and the exit stands where the official warp back
 to that map stands. A map with no such pair gets its exit a few cells from where players arrive.
 Official warps from one spot on a map to another, like the Labyrinth Forest's, are copied too, but not the script NPCs
-that move players around a map when stepped on. Warp Portal can't save a copy (nomemo), and a player who logs out in
-one comes back next to the camp's instance guide, who opens the rift (nosave), so neither gets around the weekly
-rotation.
+that move players around a map when stepped on, except where nothing else joins its halves (GATES). Warp Portal can't
+save a copy (nomemo), and a player who logs out in one comes back next to the camp's instance guide, who opens the
+rift (nosave), so neither gets around the weekly rotation.
 
 It also lists each act's maps for the rift, in the order the weekly rotation works through them: shuffled, seeded by
 the act, so a week's maps come from all over the act's levels. The third-class bands' rifts (BAND_RIFTS) come after the
@@ -50,7 +50,19 @@ NPC_DOORS = {'dic_dun02': ((101, 142), (102, 148, 1, 1)), 'dic_dun03': ((101, 14
              'gl_cas01_': ((200, 26), (200, 20, 1, 1)), 'ein_dun03': ((268, 279), (268, 283, 1, 1)),
              'gw_fild02': ((119, 384), (122, 391, 1, 1)),    # the official warp lands in a stream
              'sp_rudus4': ((370, 156), (380, 156, 2, 2)), 'nif_dun01': ((145, 85), (145, 82, 1, 1)),
-             'amicitia1': ((242, 244), (248, 244, 2, 2))}
+             'amicitia1': ((242, 244), (248, 244, 2, 2)), 'ma_dun01': ((150, 9), (147, 10, 1, 1)),
+             'iz_dun05': ((141, 187), (142, 190, 1, 1)), 'sp_os': ((260, 357), (260, 363, 1, 1)),
+             'gl_chyard_': ((148, 144), (148, 149, 1, 1)), 'gl_cas02_': ((104, 31), (104, 36, 1, 1)),
+             'gld_dun01_2': ((119, 19), (119, 14, 1, 1)), 'gld_dun02_2': ((25, 160), (20, 160, 1, 1)),
+             'gld_dun03_2': ((42, 35), (42, 30, 1, 1)), 'gld_dun04_2': ((110, 25), (110, 20, 1, 1)),
+             'gld2_pay': ((119, 27), (119, 21, 1, 1)), 'gld2_prt': ((10, 27), (10, 22, 1, 1)),
+             'gld2_gef': ((28, 199), (28, 205, 1, 1)), 'ba_pw01': ((91, 288), (91, 291, 1, 1)),
+             'ba_pw02': ((10, 149), (7, 149, 1, 1)), 'verus01': ((243, 62), (247, 58, 1, 1)),
+             'lhz_dun04': ((245, 56), (244, 61, 1, 1)), 'prt_prison': ((160, 290), (155, 290, 2, 2)),
+             'un_bunker': ((98, 91), (98, 85, 1, 1)), 'c_tower2_': ((268, 26), (274, 26, 1, 1))}
+# Maps in two halves that only an official NPC joins: the warps that do it here, as the cell, its reach and where it
+# lands. Rudus' gate stands on closed ground, so they stand in front of it.
+GATES = {'sp_rudus': [(197, 283, 1, 0, 197, 267), (197, 271, 1, 0, 197, 288)]}
 WARP = re.compile(r'^([\w@-]+),(\d+),(\d+),\d+\twarp2?\t[^\t]+\t(\d+),(\d+),([\w@-]+),(\d+),(\d+)')
 SPAWN_MAP = re.compile(r'^([\w@-]+)(,.*)$')
 # A menu cuts off entries longer than this ("<name> (<level>), Crowded, MVP", F_RiftLine), so these long official names
@@ -70,7 +82,8 @@ SHORT = [("Thanatos Tower Upper Level - ", "Thanatos "), ("Thanatos Tower Lower 
          ("The Lowest Cave in Glastheim", "Lowest Cave in Glastheim"), ("Freya's Sacred Precinct", "Freya's Precinct"),
          ("Audumra Grass Land", "Audumra Grass"), ("The Peach Blossom Land", "Peach Blossom Land"),
          ("Somatology Laboratory", "Somatology Lab"), ("Cursed Abbey Dungeon", "Cursed Abbey"),
-         ("Amatsu Underground Shrine", "Amatsu Shrine")]
+         ("Amatsu Underground Shrine", "Amatsu Shrine"), ("Corridor of the Abyss - ", "Abyss - "),
+         ("Guild Dungeon F2", "Guild F2")]
 
 MINUTE = 60000
 NO_PLACE = re.compile(r'^([\w@-]+)(\t(?:boss_)?monster\t)')  # a spawn line that leaves out where, for the whole map
@@ -214,9 +227,9 @@ def main():
             lines.append(f'{name}\tmapflag\tnosave\ta{home}_camp,{camp_x},{camp_y}')
             lines.append(f'{name},{leave[0]},{leave[1]},0\twarp\t{name}_camp\t{leave[2]},{leave[3]},'
                          f'a{home}_camp,{camp_x},{camp_y}')
-            inside = [w for w in warps if w[0] == source and w[5] == source]
+            inside = [(x, y, sx, sy, dx, dy) for at, x, y, sx, sy, to, dx, dy in warps if at == to == source]
             lines += [f'{name},{x},{y},0\twarp\t{name}_w{n}\t{sx},{sy},{name},{dx},{dy}'
-                      for n, (_, x, y, sx, sy, _, dx, dy) in enumerate(inside)]
+                      for n, (x, y, sx, sy, dx, dy) in enumerate(inside + GATES.get(source, []))]
             counts = Counter()
             for _, mob, n in here:
                 counts[mob] += n

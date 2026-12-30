@@ -22,7 +22,7 @@ Their textures and changed models are in the hubs, market, manor, fields, act1du
 soul, sky, forge, unmade, root, still, vacant and deep folders of texture/ and model/. All but the manor take only their
 music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy
 of. The minimaps of the official 1@gl_prq, 1@spa2 and 1@thts to 8@thts, which the client has none for, are drawn from
-their grounds' textures."""
+their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path
@@ -80,16 +80,28 @@ RIFTS = {
         """.split(),
     9: """oz_dun02 sp_rudus4 nif_dun01 amicitia1
         """.split(),
+    10: """ma_dun01 ma_fild01 ma_fild02 iz_dun05 sp_os sp_rudus gl_chyard_
+        """.split(),
+    11: """gld_dun01_2 gld_dun02_2 gld_dun03_2 gld_dun04_2 gld2_pay gld2_prt gld2_gef ba_pw01 ba_pw02 verus01 verus03
+        ecl_fild01 lhz_dun04 prt_prison gl_cas02_ un_bunker c_tower2_
+        """.split(),
 }
-# Each band's rift: the act whose camp guide opens it, and the band's name.
-BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall"), 8: (5, "The Forge's Heart"), 9: (6, "The Unmade")}
-# The names of rift maps that the client's own table leaves out.
+# Each band's rift: the act whose camp guide opens it, and the band's name. They're in the order they were added, since a
+# rift's number is saved (RiftReach, $RiftFeatured$). Emberfall's is the Glassfall's too.
+BAND_RIFTS = {6: (3, "The Tidefall"), 7: (5, "Skyfall"), 8: (5, "The Forge's Heart"), 9: (6, "The Unmade"),
+              10: (1, "Emberfall"), 11: (4, "Soulfall")}
+# The names of rift maps that the client's own table leaves out, or that don't say which map it is there: the four guild
+# dungeons' second floors share one, and Glastheim's castle is only "Corridor F2".
 RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's Great Bath",
                "ba_lost": "Lost Farm", "ba_2whs01": "Second Warehouse F1", "ba_2whs02": "Second Warehouse F2",
                "gw_fild01": "Gray Wolf Forest 1", "gw_fild02": "Gray Wolf Forest 2", "gl_cas01_": "Glast Heim Abyss",
                "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant",
                "oz_dun02": "Oz Labyrinth F2", "sp_rudus4": "Rudus, Experiment Waste Disposal F4",
-               "nif_dun01": "Niflheim Dungeon F1", "amicitia1": "Amicitia General Lab"}
+               "nif_dun01": "Niflheim Dungeon F1", "amicitia1": "Amicitia General Lab",
+               "gld_dun01_2": "Baldur Guild Dungeon F2", "gld_dun02_2": "Luina Guild Dungeon F2",
+               "gld_dun03_2": "Valkyrie Guild Dungeon F2", "gld_dun04_2": "Britoniah Guild Dungeon F2",
+               "ba_pw01": "Magic Power Plant F1", "ba_pw02": "Sewage Treatment Plant",
+               "gl_cas02_": "Nightmare Glastheim F2"}
 # Rift maps that keep their pre-renewal monsters and warps (deploy/rifts.py): renewal leaves them without spawns, or, for
 # ra_fild10 and ra_fild11, fills them with monsters far too strong for Act 1's rift.
 CLASSIC = ['cmd_fild05', 'ein_fild01', 'ein_fild10', 'gef_fild12', 'gef_fild13', 'gef_fild14', 'hu_fild03', 'hu_fild07',
@@ -488,6 +500,9 @@ CLONES += [
     ("a6_under", "kh_mansion", "Underfoot", 58),    # the Toy Factory's music
     ("a6_drawer", "kh_mansion", "The Bottom Drawer", None),    # an old family's house
 ]
+
+# The Memory Rifts of Emberfall and the Glassfall, and of Soulfall (#299), last for the same reason.
+CLONES += rift_clones(10) + rift_clones(11)
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

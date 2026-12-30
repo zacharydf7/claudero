@@ -1832,4 +1832,28 @@ a6_desk.rsw#The Long Desk#
 a6_folio.rsw#Folio#
 a6_under.rsw#Underfoot#
 a6_drawer.rsw#The Bottom Drawer#
+a1_rift2_00.rsw#Memory Rift: Bangungot Hospital F1#
+a1_rift2_01.rsw#Memory Rift: Baryo Mahiwaga#
+a1_rift2_02.rsw#Memory Rift: Forest#
+a1_rift2_03.rsw#Memory Rift: Undersea Tunnel B6#
+a1_rift2_04.rsw#Memory Rift: Special Border Area OS#
+a1_rift2_05.rsw#Memory Rift: Rudus, Experiment Waste Disposal F1#
+a1_rift2_06.rsw#Memory Rift: Monastery Churchyard#
+a4_rift2_00.rsw#Memory Rift: Baldur Guild Dungeon F2#
+a4_rift2_01.rsw#Memory Rift: Luina Guild Dungeon F2#
+a4_rift2_02.rsw#Memory Rift: Valkyrie Guild Dungeon F2#
+a4_rift2_03.rsw#Memory Rift: Britoniah Guild Dungeon F2#
+a4_rift2_04.rsw#Memory Rift: Corridor of the Abyss - Ancient Wind#
+a4_rift2_05.rsw#Memory Rift: Corridor of the Abyss - Warrior's Way#
+a4_rift2_06.rsw#Memory Rift: Corridor of the Abyss - Dead Man Hill#
+a4_rift2_07.rsw#Memory Rift: Magic Power Plant F1#
+a4_rift2_08.rsw#Memory Rift: Sewage Treatment Plant#
+a4_rift2_09.rsw#Memory Rift: Laboratory-OPTATIO#
+a4_rift2_10.rsw#Memory Rift: Verus - Central Plaza#
+a4_rift2_11.rsw#Memory Rift: Blooming Flower Land#
+a4_rift2_12.rsw#Memory Rift: Somatology Laboratory 4th Basement#
+a4_rift2_13.rsw#Memory Rift: Prontera Dungeon#
+a4_rift2_14.rsw#Memory Rift: Nightmare Glastheim F2#
+a4_rift2_15.rsw#Memory Rift: Underground Bunker#
+a4_rift2_16.rsw#Memory Rift: Twisted Clock Tower F2#
 // --- End of custom maps ---

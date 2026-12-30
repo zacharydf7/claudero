@@ -20,14 +20,16 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **Act 3:** 44 maps, from level 70 to 133.
 - **Act 4:** 19 maps, from level 104 to 133.
 - **Act 5:** 7 maps, from level 115 to 141.
+- **Emberfall:** 7 maps, from level 107 to 123 (below). They're for the Glassfall too.
 - **The Tidefall:** 10 maps, from level 125 to 139 (below).
+- **Soulfall:** 17 maps, from level 139 to 157 (below).
 - **Skyfall:** 8 maps, from level 161 to 184 (below).
 - **The Forge's Heart:** 5 maps, from level 185 to 193 (below).
 - **The Unmade:** 4 maps, from level 200 to 228 (below).
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
-of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8, the Forge's Heart's only 5 and the
-Unmade's only 4, so they're always open.
+of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8, the Forge's Heart's only 5, the
+Unmade's only 4 and Emberfall's only 7, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
 ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
@@ -58,6 +60,20 @@ ten more turn golden around you.
 Once your account can search the rifts, whoever opens the Memory Rift in your camp has a short quest about featured maps,
 **Not Like I Remember**.
 
+### Emberfall's rift
+
+Once you've beaten the Valkyrie Queen, the Old Delver in Hunter's Rest can also open **Emberfall's Memory Rift**. It's
+for the Glassfall as well, which has no rift of its own. Most monsters here have no more than a quarter of the HP of
+those in Emberfall and the Glassfall, and give about half the base EXP, so it's an easier place to start as a third
+class:
+
+- **Port Malaya:** the first floor of Bangungot Hospital, Baryo Mahiwaga and the Forest, full of creatures from
+  Philippine folklore, such as Tikbalangs, Wakwaks and Bungisngis.
+- **Undersea Tunnel B6:** Sedoras, Srophos and the Kraken, an MVP.
+- **Rudus:** the Special Border Area OS, held by two kinds of Heart Hunters, and the first floor of the Experiment Waste
+  Disposal, the one above those in Skyfall's rift.
+- **The Monastery Churchyard:** the nightmare version of Glast Heim's churchyard, with Dark Lord, an MVP.
+
 ### The Tidefall's rift
 
 Once you've beaten the Valkyrie Queen, the Pearl Diver in Vinehaven can also open **the Tidefall's Memory Rift**. Its
@@ -69,6 +85,28 @@ maps are newer than the acts', and most take more power than the Tidefall itself
 - **Rockridge Mine:** Elite Buffalo Bandits, Gasters and the Spider Chariot, an MVP.
 - **Varmundt's Mansion Garden:** broken machines, and a few stray books.
 - **Varmundt's Great Bath:** broken cleaning machines, and fish that don't mind the boiling water.
+
+### Soulfall's rift
+
+Once you've beaten the Valkyrie Queen, the Turnkey in Lanternhold can also open **Soulfall's Memory Rift**. Most of its
+monsters have about as much HP as Soulfall's own or less, but they give only about a third as much base EXP for each point
+of HP. So go there for their cards, the bestiary and the eight maps with an MVP:
+
+- **The guild dungeons:** the second floors of Baldur, Luina, Valkyrie and Britoniah. Each has an old MVP: Eddga, Maya,
+  Atroce or Dark Lord.
+- **The Corridor of the Abyss:** three maps with the monsters of Baldur, Valkyrie and Britoniah, and harder MVPs: General
+  Daehyun, Angry Student Pyuriel and Dark Guardian Kades.
+- **Nightmare Glastheim F2:** Nightmare Wander Men and Nightmare Mimics, with Nightmare Baphomet, an MVP.
+- **The Magic Power Plant:** its first floor and the Sewage Treatment Plant, both crowded with Heart Hunters and
+  whatever leaks out of the plant.
+- **Somatology Lab 4th Basement:** the most monsters of any map in this rift, all of them former test subjects. Each of
+  the seven kinds also has a much stronger form at level 160, such as Professor Celia, that gives no EXP.
+- **Verus:** the Central Plaza and Laboratory-OPTATIO, where the robots are still at work.
+- **Twisted Clock Tower F2:** Big Bens and Neo Punks, on the floor below the one in Skyfall's rift.
+- **The Underground Bunker:** zombies, ghouls and scrap robots in many small rooms. The minimap shows the doors between
+  them.
+- **Prontera Dungeon:** Frozen Wolves, Taffies and Watchers.
+- **The Blooming Flower Land:** Menblatts and Petals.
 
 ### Skyfall's rift
 
@@ -119,10 +157,10 @@ the bestiary and the MVP in Rudus, in the best gear you have.
   they're found here too.
 - **Map stars:** every rift map has stars to earn, which raise its drops, and hunting streaks count there too (see the
   [Map stars guide](/guide/stars)).
-- **MVPs:** 56 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
+- **MVPs:** 66 rift maps have one, and the first kill of each MVP pays 1,000 Legacy XP (see the
   [Legacy guide](/guide/legacy)).
-- **Waystones:** any monster in Act 4's and Act 5's rifts, and those of level 105 and up in every rift, can drop a
-  Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).
+- **Waystones:** any monster in Act 4's, Act 5's and Soulfall's rifts, and those of level 105 and up in every rift, can
+  drop a Waystone when its killer has reached Ascendancy (see the [Waystones guide](/guide/waystones)).
 
 ## Finding a map
 

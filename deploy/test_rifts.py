@@ -6,6 +6,7 @@ from collections import Counter
 
 import maps
 import rifts
+from stars.build import walk_steps
 from test_menu_width import WINDOW, width
 
 MOBS = {1618: {}, 1080: {}, 1619: {}, 1147: {'MvpExp': 100}}
@@ -60,6 +61,31 @@ class QuickenTests(unittest.TestCase):
         for band, (_, name) in maps.BAND_RIFTS.items():
             prefix = maps.rift_name(band, 0)[:-2]
             self.assertIn(f'"{prefix}"))\n\t\treturn "Memory Rift ({name.removeprefix("The ")})";', bestiary)
+
+    def test_band_rifts_should_open_in_their_camp_when_given_the_scripts(self):
+        reached, menu = ((rifts.ROOT / f'npc/custom/{file}.txt').read_text(encoding='utf-8')
+                         .split(function + '\t{')[1].split('\n}')[0]
+                         for file, function in (('rifts', 'F_RiftReached'), ('instances', 'F_GuideMenu')))
+        self.assertLessEqual(set(maps.BAND_RIFTS), {int(band) for band in re.findall(r'\tcase (\d+):', reached)})
+        opened = (re.findall(r'getarg\(0\) == (\d) && callfunc\("F_RiftReached", (\d+)\)\) \{\s+\.@band = \2;', menu)
+                  + re.findall(r'getarg\(0\) == (\d)\)\s+\.@forge = callfunc\("F_RiftReached", (\d+)\);', menu))
+        # Selvage's isn't in this menu: Torhild opens it (act6.txt).
+        self.assertEqual({(int(home), int(band)) for home, band in opened},
+                         {(home, band) for band, (home, _) in maps.BAND_RIFTS.items() if home < 6})
+
+    def test_doors_set_by_hand_should_lead_back_out_when_walked_from_where_players_arrive(self):
+        copies = {source: maps.rift_name(pool, i) for pool, sources in maps.RIFTS.items()
+                  for i, source in enumerate(sources)}
+        for source, ((x, y), (out_x, out_y, reach_x, reach_y)) in rifts.NPC_DOORS.items():
+            with self.subTest(source):
+                self.assertTrue(abs(x - out_x) > reach_x or abs(y - out_y) > reach_y)
+                walk = walk_steps(copies[source], (x, y))
+                self.assertTrue(any((i, j) in walk for i in range(out_x - reach_x, out_x + reach_x + 1)
+                                    for j in range(out_y - reach_y, out_y + reach_y + 1)))
+        for source, (there, back) in rifts.GATES.items():
+            with self.subTest(source):
+                self.assertIn(back[:2], walk_steps(copies[source], there[4:]))
+                self.assertIn(there[:2], walk_steps(copies[source], back[4:]))
 
 
 class SearchTests(unittest.TestCase):

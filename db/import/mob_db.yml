@@ -40010,6 +40010,15 @@ Body:
   - Id: 2164  # Gold Rake Scaraba
     Modes:
       Crowd: true
+  - Id: 2198  # King Dramoh
+    Modes:
+      Crowd: true
+  - Id: 2288  # Treasure Chest
+    Modes:
+      Crowd: true
+  - Id: 2485  # Nightmare Chimera
+    Modes:
+      Crowd: true
   - Id: 2921  # Owl Viscount
     Modes:
       Crowd: true

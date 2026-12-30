@@ -35,8 +35,9 @@
 //=   Waystone back most of the time: the same tier, plus one a tier higher a third of the time after a boss
 //=   (F_WayChest). The daily bonus rolls (key "Way") are shared by all the Waystone maps.
 //= - Kills in a run top up the party's EXP to a floor that grows with the tier (F_WayKill), and the map's exclusive
-//=   uniques drop three times as often (loot.txt). Monsters on Act 5's maps, on Act 4's and Act 5's Memory
-//=   Rifts, and of level 105 or higher anywhere sometimes drop a Waystone for a party member who has reached Paragon.
+//=   uniques drop three times as often (loot.txt). Monsters on Act 5's maps, on Act 4's, Act 5's and Soulfall's
+//=   Memory Rifts, and of level 105 or higher anywhere sometimes drop a Waystone for a party member who has reached
+//=   Paragon.
 //============================================================
 
 -	script	Waystones	-1,{
@@ -1996,9 +1997,9 @@ function	script	F_WayFinds	{
 // F_RunHalf in instances.txt), an elite in a Havoc run leaves a whirl (F_WayWhirl), a yoked monster in a Strife run
 // lets its partner loose (F_WayLoose), a Revision run's counts for its pack (F_WayDrafted), and an Early one in a Limbo
 // run stops what's around it (F_WayStops). In Tarry's run every $@WayTownEach-th gives somebody a second. Outside the
-// instances a monster of level 105 or higher anywhere, or any on Act 5's maps or Act 4's and Act 5's Memory Rifts,
-// drops a Waystone 1 time in 1000, an elite 1 in 40, a boss 1 in 10 and an MVP 1 in 4, times its <drop rate>, for a
-// killer who has reached Paragon (and each such party member there while personal loot is on, F_LootRollers in
+// instances a monster of level 105 or higher anywhere, or any on Act 5's maps or Act 4's, Act 5's and Soulfall's Memory
+// Rifts, drops a Waystone 1 time in 1000, an elite 1 in 40, a boss 1 in 10 and an MVP 1 in 4, times its <drop rate>,
+// for a killer who has reached Paragon (and each such party member there while personal loot is on, F_LootRollers in
 // loot.txt). Its map is random, with up to one modifier. From level 105 up it's the tier nearest the monster's level
 // (F_WayLevel), give or take one, up to the highest the account can open, and below that it's Tier 1, 2 or 3 (60%, 30%
 // and 10%).
@@ -2103,8 +2104,8 @@ function	script	F_WayPick	{
 	}
 	if (!.@n) {
 		mes "You aren't carrying any Waystones. Monsters of level 105 and up can drop them, and so can any on Act " +
-			"5's maps and in Act 4's and Act 5's Memory Rifts, elites and bosses far more often than the rest. A " +
-			"Waystone run usually gives one back, too.";
+			"5's maps and in Act 4's, Act 5's and Soulfall's Memory Rifts, elites and bosses far more often than the " +
+			"rest. A Waystone run usually gives one back, too.";
 		close;
 	}
 	.@c = select(.@menu$ + "Never mind") - 1;

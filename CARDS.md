@@ -1262,8 +1262,10 @@ cards and the bonus.
 
 ## Ringleaders' cards (#329)
 
-The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%. Each does what its kind's card does, about half
-as much again, and often something more. They're written by hand in [db/import/item_db.yml](db/import/item_db.yml).
+The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%, except the three that came with Emberfall's and
+Soulfall's rifts (#299), which have none yet: Skeleton General, Manananggal and Celia. Each does what its kind's card
+does, about half as much again, and often something more. They're written by hand in
+[db/import/item_db.yml](db/import/item_db.yml).
 
 | Card | Level | Slot | Bonus |
 |---|---|---|---|

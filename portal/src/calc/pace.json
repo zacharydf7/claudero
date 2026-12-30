@@ -40,7 +40,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Knight",
-   "source": "Tier 2 roll (drop alone: median 298 h, 90th percentile 970 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 313 h, 90th percentile 1026 h), or the Cash Shop",
    "sure": 13.44,
    "median": 13.44,
    "p90": 13.44
@@ -51,7 +51,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Hunter",
-   "source": "Tier 2 roll (drop alone: median 233 h, 90th percentile 746 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 253 h, 90th percentile 811 h), or the Cash Shop",
    "sure": 12.1,
    "median": 12.1,
    "p90": 12.1
@@ -95,7 +95,7 @@
    "kind": "skill unique",
    "band": "act2",
    "job": "Gunslinger",
-   "source": "Tier 2 roll (drop alone: median 211 h, 90th percentile 690 h), or the Cash Shop",
+   "source": "Tier 2 roll (drop alone: median 221 h, 90th percentile 732 h), or the Cash Shop",
    "sure": 13.44,
    "median": 13.44,
    "p90": 13.44

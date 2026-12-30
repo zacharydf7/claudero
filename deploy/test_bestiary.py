@@ -50,7 +50,10 @@ class BestiaryTests(unittest.TestCase):
                        and any(map_name.startswith('a') and '_rift' in map_name
                                for map_name in re.search(rf'\$@BestMaps\$\[{i}\] = "(.*?)"', SPAWNS)[1].split())]
 
-        self.assertEqual(len(ringleaders), 58)
+        self.assertEqual(len(ringleaders), 61)
+        self.assertEqual({i for i in ringleaders if not any(drop['Item'].endswith('_Leader_Card')
+                                                            for drop in MOBS[i].get('Drops') or [])},
+                         {2658, 2766, 2875})    # the ones without a card of their own (CARDS.md)
         self.assertEqual({SCARCE.get(i) for i in ringleaders}, {3})
         self.assertEqual({MOBS[i]['Name'] for i in SCARCE if bestiary.is_boss(MOBS[i])}, set())
 

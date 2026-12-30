@@ -504,9 +504,15 @@
        "name": "Memory Rift: Labyrinth Forest F1",
        "act": 1,
        "power": 981
+      },
+      {
+       "map": "a4_rift2_15",
+       "name": "Memory Rift: Underground Bunker",
+       "act": 4,
+       "power": 2217
       }
      ],
-     "total": 5
+     "total": 6
     }
    ]
   },
@@ -852,13 +858,13 @@
        "power": 2193
       },
       {
-       "map": "a3_rift2_07",
-       "name": "Memory Rift: Rockridge Mine",
-       "act": 3,
-       "power": 2999
+       "map": "a4_rift2_15",
+       "name": "Memory Rift: Underground Bunker",
+       "act": 4,
+       "power": 2217
       }
      ],
-     "total": 8
+     "total": 9
     }
    ]
   },
@@ -5905,9 +5911,15 @@
        "name": "Memory Rift: Payon Forest F11",
        "act": 2,
        "power": 1405
+      },
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2651
       }
      ],
-     "total": 2
+     "total": 3
     }
    ]
   },
@@ -6577,9 +6589,15 @@
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
        "power": 556
+      },
+      {
+       "map": "a4_rift2_01",
+       "name": "Memory Rift: Luina Guild Dungeon F2",
+       "act": 4,
+       "power": 2525
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -6608,6 +6626,21 @@
       }
      ],
      "total": 2
+    },
+    {
+     "name": "Nightmare Baphomet",
+     "level": 154,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_14",
+       "name": "Memory Rift: Nightmare Glastheim F2",
+       "act": 4,
+       "power": 3841
+      }
+     ],
+     "total": 1
     },
     {
      "name": "Unsealed Baphomet",
@@ -6773,6 +6806,34 @@
       }
      ],
      "total": 5
+    }
+   ]
+  },
+  {
+   "id": 4151,
+   "name": "Gajomart Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gajomart",
+     "level": 140,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2651
+      },
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
+      }
+     ],
+     "total": 2
     }
    ]
   },
@@ -7270,9 +7331,21 @@
        "name": "Memory Rift: Glastheim Underground Churchyard",
        "act": 2,
        "power": 1642
+      },
+      {
+       "map": "a1_rift2_06",
+       "name": "Memory Rift: Monastery Churchyard",
+       "act": 1,
+       "power": 2375
+      },
+      {
+       "map": "a4_rift2_03",
+       "name": "Memory Rift: Britoniah Guild Dungeon F2",
+       "act": 4,
+       "power": 2929
       }
      ],
-     "total": 1
+     "total": 3
     }
    ]
   },
@@ -7292,9 +7365,21 @@
        "name": "Memory Rift: Glastheim Underground Churchyard",
        "act": 2,
        "power": 1642
+      },
+      {
+       "map": "a4_rift2_03",
+       "name": "Memory Rift: Britoniah Guild Dungeon F2",
+       "act": 4,
+       "power": 2929
+      },
+      {
+       "map": "a4_rift2_06",
+       "name": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+       "act": 4,
+       "power": 2929
       }
      ],
-     "total": 1
+     "total": 3
     }
    ]
   },
@@ -8034,9 +8119,15 @@
        "name": "Memory Rift: Britoniah Guild Dungeon",
        "act": 3,
        "power": 2037
+      },
+      {
+       "map": "a1_rift2_06",
+       "name": "Memory Rift: Monastery Churchyard",
+       "act": 1,
+       "power": 2375
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -8693,9 +8784,15 @@
        "name": "Memory Rift: Glastheim F2",
        "act": 3,
        "power": 2468
+      },
+      {
+       "map": "a4_rift2_14",
+       "name": "Memory Rift: Nightmare Glastheim F2",
+       "act": 4,
+       "power": 3841
       }
      ],
-     "total": 6
+     "total": 7
     }
    ]
   },
@@ -9183,6 +9280,36 @@
    "kind": "card",
    "monsters": [
     {
+     "name": "Skeleton General Ringlea",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Furious Skeleton General",
+     "level": 139,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2651
+      }
+     ],
+     "total": 1
+    },
+    {
      "name": "Skeleton General",
      "level": 139,
      "chance": 0.1,
@@ -9193,9 +9320,21 @@
        "name": "Memory Rift: Payon Cave F5",
        "act": 1,
        "power": 1121
+      },
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2651
+      },
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
       }
      ],
-     "total": 1
+     "total": 3
     }
    ]
   },
@@ -10046,9 +10185,21 @@
        "name": "Memory Rift: Payon Cave F5",
        "act": 1,
        "power": 1121
+      },
+      {
+       "map": "a4_rift2_00",
+       "name": "Memory Rift: Baldur Guild Dungeon F2",
+       "act": 4,
+       "power": 2651
+      },
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
       }
      ],
-     "total": 1
+     "total": 3
     }
    ]
   },
@@ -10371,7 +10522,7 @@
        "power": 2468
       }
      ],
-     "total": 8
+     "total": 9
     }
    ]
   },
@@ -11732,9 +11883,15 @@
        "name": "Memory Rift: Kordt Forest",
        "act": 1,
        "power": 1561
+      },
+      {
+       "map": "a4_rift2_02",
+       "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+       "act": 4,
+       "power": 2222
       }
      ],
-     "total": 2
+     "total": 3
     }
    ]
   },
@@ -12023,6 +12180,21 @@
       }
      ],
      "total": 1
+    },
+    {
+     "name": "Nightmare Chimera",
+     "level": 140,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_14",
+       "name": "Memory Rift: Nightmare Glastheim F2",
+       "act": 4,
+       "power": 3841
+      }
+     ],
+     "total": 1
     }
    ]
   },
@@ -12042,9 +12214,15 @@
        "name": "Memory Rift: Labyrinth Forest F3",
        "act": 1,
        "power": 1283
+      },
+      {
+       "map": "a4_rift2_01",
+       "name": "Memory Rift: Luina Guild Dungeon F2",
+       "act": 4,
+       "power": 2525
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -16927,6 +17105,12 @@
        "power": 2149
       },
       {
+       "map": "a4_rift2_02",
+       "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+       "act": 4,
+       "power": 2222
+      },
+      {
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
@@ -16939,7 +17123,7 @@
        "power": 2349
       }
      ],
-     "total": 5
+     "total": 6
     }
    ]
   },
@@ -18694,11 +18878,32 @@
    "kind": "card",
    "monsters": [
     {
+     "name": "Swift Angra Mantis",
+     "level": 144,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_01",
+       "name": "Memory Rift: Luina Guild Dungeon F2",
+       "act": 4,
+       "power": 2525
+      }
+     ],
+     "total": 1
+    },
+    {
      "name": "Angra Mantis",
      "level": 144,
      "chance": 0.1,
      "boss": false,
      "places": [
+      {
+       "map": "a4_rift2_01",
+       "name": "Memory Rift: Luina Guild Dungeon F2",
+       "act": 4,
+       "power": 2525
+      },
       {
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
@@ -18712,7 +18917,7 @@
        "power": 2969
       }
      ],
-     "total": 2
+     "total": 3
     }
    ]
   },
@@ -18741,6 +18946,131 @@
       }
      ],
      "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4521,
+   "name": "Sedora Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Furious Lamp Rey",
+     "level": 110,
+     "chance": 0.5,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
+    },
+    {
+     "name": "Sedora",
+     "level": 110,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4522,
+   "name": "Sropho Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sropho",
+     "level": 113,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4523,
+   "name": "Pot Dofle Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Pot Dofle",
+     "level": 115,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4524,
+   "name": "King Dramoh Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "King Dramoh",
+     "level": 117,
+     "chance": 0.1,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4525,
+   "name": "Kraken Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Kraken",
+     "level": 124,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a1_rift2_03",
+       "name": "Memory Rift: Undersea Tunnel B6",
+       "act": 1,
+       "power": 2250
+      }
+     ],
+     "total": 1
     }
    ]
   },
@@ -18811,6 +19141,458 @@
    ]
   },
   {
+   "id": 4567,
+   "name": "Alphoccio Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Alphoccio",
+     "level": 142,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4568,
+   "name": "Celia Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Celia",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4569,
+   "name": "Chen Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Chen",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4570,
+   "name": "Flamel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Flamel",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4571,
+   "name": "Gertie Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Gertie",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4572,
+   "name": "Randel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Randel",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4573,
+   "name": "Trentini Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Trentini",
+     "level": 142,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_12",
+       "name": "Memory Rift: Somatology Laboratory 4th Basement",
+       "act": 4,
+       "power": 4070
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4574,
+   "name": "General Daehyon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "General Daehyun",
+     "level": 142,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4575,
+   "name": "Armed Guard Soheon Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Samurai Soheon",
+     "level": 137,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_04",
+       "name": "Memory Rift: Corridor of the Abyss - Ancient Wind",
+       "act": 4,
+       "power": 2651
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4578,
+   "name": "Angry Student Pyuriel Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Angry Student Pyuriel",
+     "level": 141,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_05",
+       "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+       "act": 4,
+       "power": 2222
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4579,
+   "name": "Warrior Lola Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Warrior Laura",
+     "level": 136,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_05",
+       "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+       "act": 4,
+       "power": 2222
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4580,
+   "name": "Dark Guardian Kades Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dark Guardian Kades",
+     "level": 143,
+     "chance": 1.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_06",
+       "name": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+       "act": 4,
+       "power": 2929
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4581,
+   "name": "Rudo Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Rudo",
+     "level": 135,
+     "chance": 0.5,
+     "boss": true,
+     "places": [
+      {
+       "map": "a4_rift2_06",
+       "name": "Memory Rift: Corridor of the Abyss - Dead Man Hill",
+       "act": 4,
+       "power": 2929
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4582,
+   "name": "Bungisngis Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Bungisngis",
+     "level": 121,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4583,
+   "name": "Engkanto Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Engkanto",
+     "level": 125,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4584,
+   "name": "Manananggal Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Manananggal",
+     "level": 107,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_00",
+       "name": "Memory Rift: Bangungot Hospital F1",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4585,
+   "name": "Mangkukulam Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Mangkukulam",
+     "level": 110,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4586,
+   "name": "Tikbalang Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Tikbalang",
+     "level": 115,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_01",
+       "name": "Memory Rift: Baryo Mahiwaga",
+       "act": 1,
+       "power": 2255
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4588,
+   "name": "Wakwak Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Wakwak",
+     "level": 111,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_00",
+       "name": "Memory Rift: Bangungot Hospital F1",
+       "act": 1,
+       "power": 2439
+      },
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 4589,
+   "name": "Jejeling Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Jejeling",
+     "level": 100,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_01",
+       "name": "Memory Rift: Baryo Mahiwaga",
+       "act": 1,
+       "power": 2255
+      },
+      {
+       "map": "a1_rift2_02",
+       "name": "Memory Rift: Forest",
+       "act": 1,
+       "power": 2439
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
    "id": 4590,
    "name": "Bangungot Card",
    "kind": "card",
@@ -18848,6 +19630,50 @@
        "name": "Buwaya Cave",
        "act": null,
        "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4593,
+   "name": "Menblatt Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Menblatt",
+     "level": 143,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_11",
+       "name": "Memory Rift: Blooming Flower Land",
+       "act": 4,
+       "power": 2178
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4594,
+   "name": "Petal Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Petal",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_11",
+       "name": "Memory Rift: Blooming Flower Land",
+       "act": 4,
+       "power": 2178
       }
      ],
      "total": 1
@@ -18899,6 +19725,28 @@
    ]
   },
   {
+   "id": 4626,
+   "name": "Big Ben Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Big Ben",
+     "level": 160,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_16",
+       "name": "Memory Rift: Twisted Clock Tower F2",
+       "act": 4,
+       "power": 2892
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 4627,
    "name": "Big Bell Card",
    "kind": "card",
@@ -18921,6 +19769,50 @@
    ]
   },
   {
+   "id": 4628,
+   "name": "Neo Punk Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Neo Punk",
+     "level": 155,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_16",
+       "name": "Memory Rift: Twisted Clock Tower F2",
+       "act": 4,
+       "power": 2892
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4629,
+   "name": "Arc Elder Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Arc Elder",
+     "level": 168,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_16",
+       "name": "Memory Rift: Twisted Clock Tower F2",
+       "act": 4,
+       "power": 2892
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 4630,
    "name": "Nightmare Timer Keeper Card",
    "kind": "card",
@@ -18932,13 +19824,19 @@
      "boss": false,
      "places": [
       {
+       "map": "a4_rift2_16",
+       "name": "Memory Rift: Twisted Clock Tower F2",
+       "act": 4,
+       "power": 2892
+      },
+      {
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
        "power": 4281
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -18954,13 +19852,19 @@
      "boss": true,
      "places": [
       {
+       "map": "a4_rift2_16",
+       "name": "Memory Rift: Twisted Clock Tower F2",
+       "act": 4,
+       "power": 2892
+      },
+      {
        "map": "a5_rift2_00",
        "name": "Memory Rift: Twisted Clock Tower F3",
        "act": 5,
        "power": 4281
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -18987,6 +19891,94 @@
    ]
   },
   {
+   "id": 4638,
+   "name": "Watcher Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Watcher",
+     "level": 145,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_13",
+       "name": "Memory Rift: Prontera Dungeon",
+       "act": 4,
+       "power": 2434
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4639,
+   "name": "Taffy Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Taffy",
+     "level": 145,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_13",
+       "name": "Memory Rift: Prontera Dungeon",
+       "act": 4,
+       "power": 2434
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 4640,
+   "name": "Frozen Wolf Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Frozen Wolf",
+     "level": 140,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_13",
+       "name": "Memory Rift: Prontera Dungeon",
+       "act": 4,
+       "power": 2434
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27014,
+   "name": "Green Cenere Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Green Cenere",
+     "level": 150,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_09",
+       "name": "Memory Rift: Laboratory-OPTATIO",
+       "act": 4,
+       "power": 2163
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 27015,
    "name": "Repair Robot Turbo Card",
    "kind": "card",
@@ -18998,13 +19990,19 @@
      "boss": false,
      "places": [
       {
+       "map": "a4_rift2_09",
+       "name": "Memory Rift: Laboratory-OPTATIO",
+       "act": 4,
+       "power": 2163
+      },
+      {
        "map": "a5_rift2_01",
        "name": "Memory Rift: Research Building-WISH",
        "act": 5,
        "power": 2163
       }
      ],
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -19020,10 +20018,82 @@
      "boss": false,
      "places": [
       {
+       "map": "a4_rift2_09",
+       "name": "Memory Rift: Laboratory-OPTATIO",
+       "act": 4,
+       "power": 2163
+      },
+      {
        "map": "a5_rift2_01",
        "name": "Memory Rift: Research Building-WISH",
        "act": 5,
        "power": 2163
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 27017,
+   "name": "Scrap Robots Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Can Robot",
+     "level": 155,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_15",
+       "name": "Memory Rift: Underground Bunker",
+       "act": 4,
+       "power": 2217
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27018,
+   "name": "GC109 Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Machine Component",
+     "level": 149,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_15",
+       "name": "Memory Rift: Underground Bunker",
+       "act": 4,
+       "power": 2217
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27019,
+   "name": "DR815 Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Machine Component",
+     "level": 153,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_15",
+       "name": "Memory Rift: Underground Bunker",
+       "act": 4,
+       "power": 2217
       }
      ],
      "total": 1
@@ -19035,6 +20105,27 @@
    "name": "Heart Hunter Card",
    "kind": "card",
    "monsters": [
+    {
+     "name": "Heart Hunter Skirmisher",
+     "level": 130,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_07",
+       "name": "Memory Rift: Magic Power Plant F1",
+       "act": 4,
+       "power": 4168
+      },
+      {
+       "map": "a4_rift2_08",
+       "name": "Memory Rift: Sewage Treatment Plant",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 2
+    },
     {
      "name": "Heart Hunter Skirmisher",
      "level": 176,
@@ -19364,6 +20455,28 @@
    ]
   },
   {
+   "id": 27306,
+   "name": "Bellare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Heart Hunter Bellare",
+     "level": 120,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_04",
+       "name": "Memory Rift: Special Border Area OS",
+       "act": 1,
+       "power": 2067
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 27307,
    "name": "Greater Bellare Card",
    "kind": "card",
@@ -19379,6 +20492,28 @@
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F2",
        "act": 5,
        "power": 3285
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27308,
+   "name": "Sanare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Heart Hunter Sanare",
+     "level": 120,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_04",
+       "name": "Memory Rift: Special Border Area OS",
+       "act": 1,
+       "power": 2067
       }
      ],
      "total": 1
@@ -19452,6 +20587,28 @@
    ]
   },
   {
+   "id": 27312,
+   "name": "Dolor Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Dolor",
+     "level": 122,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F1",
+       "act": 1,
+       "power": 2350
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 27313,
    "name": "Mutant Dolor Card",
    "kind": "card",
@@ -19480,6 +20637,34 @@
    ]
   },
   {
+   "id": 27314,
+   "name": "Venenum Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Venenum",
+     "level": 123,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_04",
+       "name": "Memory Rift: Special Border Area OS",
+       "act": 1,
+       "power": 2067
+      },
+      {
+       "map": "a1_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F1",
+       "act": 1,
+       "power": 2350
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
    "id": 27315,
    "name": "Mutant Venenum Card",
    "kind": "card",
@@ -19495,6 +20680,28 @@
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
        "power": 3731
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 27316,
+   "name": "Twin Caput Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Twin Caput",
+     "level": 125,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a1_rift2_05",
+       "name": "Memory Rift: Rudus, Experiment Waste Disposal F1",
+       "act": 1,
+       "power": 2350
       }
      ],
      "total": 1
@@ -20345,7 +21552,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22577,7 +23784,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22639,7 +23846,7 @@
       "power": 984
      }
     ],
-    "total": 278
+    "total": 302
    },
    "marks": 375
   },
@@ -22701,7 +23908,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22763,7 +23970,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22825,7 +24032,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22887,7 +24094,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -22949,7 +24156,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -23011,7 +24218,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -23073,7 +24280,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -23135,7 +24342,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -23197,7 +24404,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -23259,7 +24466,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -23321,7 +24528,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -23383,7 +24590,7 @@
       "power": 984
      }
     ],
-    "total": 278
+    "total": 302
    },
    "marks": 375
   },
@@ -23445,7 +24652,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -23507,7 +24714,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -23569,7 +24776,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -23631,7 +24838,7 @@
       "power": 1204
      }
     ],
-    "total": 237
+    "total": 261
    },
    "marks": 450
   },
@@ -23693,7 +24900,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -25553,7 +26760,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -25615,7 +26822,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -25677,7 +26884,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -25739,7 +26946,7 @@
       "power": 1092
      }
     ],
-    "total": 265
+    "total": 289
    },
    "marks": 400
   },
@@ -28095,7 +29302,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -28157,7 +29364,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -28839,7 +30046,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -28901,7 +30108,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -28963,7 +30170,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29025,7 +30232,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29087,7 +30294,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29149,7 +30356,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29211,7 +30418,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29273,7 +30480,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29335,7 +30542,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29397,7 +30604,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29459,7 +30666,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29521,7 +30728,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29583,7 +30790,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29645,7 +30852,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29707,7 +30914,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -29769,7 +30976,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -31508,7 +32715,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -31570,7 +32777,7 @@
       "power": 984
      }
     ],
-    "total": 278
+    "total": 302
    },
    "marks": 375
   },
@@ -31632,7 +32839,7 @@
       "power": 999
      }
     ],
-    "total": 270
+    "total": 294
    },
    "marks": 390
   },
@@ -31694,7 +32901,7 @@
       "power": 1112
      }
     ],
-    "total": 259
+    "total": 283
    },
    "marks": 410
   },
@@ -31756,7 +32963,7 @@
       "power": 1198
      }
     ],
-    "total": 246
+    "total": 270
    },
    "marks": 430
   },
@@ -31818,7 +33025,7 @@
       "power": 1204
      }
     ],
-    "total": 237
+    "total": 261
    },
    "marks": 450
   },
@@ -31880,7 +33087,7 @@
       "power": 1328
      }
     ],
-    "total": 207
+    "total": 231
    },
    "marks": 475
   },
@@ -31942,7 +33149,7 @@
       "power": 1525
      }
     ],
-    "total": 187
+    "total": 211
    },
    "marks": 500
   },
@@ -32004,7 +33211,7 @@
       "power": 1592
      }
     ],
-    "total": 167
+    "total": 191
    },
    "marks": 525
   },
@@ -39344,7 +40551,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39423,7 +40630,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39508,7 +40715,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39593,7 +40800,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39672,7 +40879,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39757,7 +40964,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39842,7 +41049,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -39927,7 +41134,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40006,7 +41213,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40091,7 +41298,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40176,7 +41383,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40255,7 +41462,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40340,7 +41547,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40425,7 +41632,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40554,7 +41761,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40639,7 +41846,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40724,7 +41931,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40809,7 +42016,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40888,7 +42095,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -40967,7 +42174,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41046,7 +42253,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41152,7 +42359,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41231,7 +42438,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41316,7 +42523,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41401,7 +42608,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41486,7 +42693,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41592,7 +42799,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41671,7 +42878,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41756,7 +42963,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41835,7 +43042,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -41935,7 +43142,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42020,7 +43227,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42105,7 +43312,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42184,7 +43391,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42263,7 +43470,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42348,7 +43555,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42427,7 +43634,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42512,7 +43719,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42597,7 +43804,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42839,7 +44046,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -42924,7 +44131,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43003,7 +44210,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43103,7 +44310,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43188,7 +44395,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43273,7 +44480,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43358,7 +44565,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43437,7 +44644,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43516,7 +44723,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43601,7 +44808,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43686,7 +44893,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43792,7 +44999,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43892,7 +45099,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -43971,7 +45178,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -44077,7 +45284,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -44162,7 +45369,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -44241,7 +45448,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -44320,7 +45527,7 @@
       "power": 1782
      }
     ],
-    "total": 136
+    "total": 160
    },
    "marks": 525,
    "monsters": [
@@ -53455,7 +54662,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -53517,7 +54724,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -53579,7 +54786,7 @@
       "power": 963
      }
     ],
-    "total": 294
+    "total": 318
    },
    "marks": 350
   },
@@ -55501,7 +56708,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55563,7 +56770,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55625,7 +56832,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55687,7 +56894,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55749,7 +56956,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55811,7 +57018,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55873,7 +57080,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55935,7 +57142,7 @@
       "power": 1141
      }
     ],
-    "total": 250
+    "total": 274
    },
    "marks": 425
   },
@@ -55949,55 +57156,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56012,55 +57219,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56075,55 +57282,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56138,55 +57345,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56201,55 +57408,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56264,55 +57471,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56327,55 +57534,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56390,55 +57597,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56453,55 +57660,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56516,55 +57723,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56579,55 +57786,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -56642,55 +57849,55 @@
     "high": 999,
     "places": [
      {
+      "map": "a4_rift2_10",
+      "name": "Memory Rift: Verus - Central Plaza",
+      "act": 4,
+      "power": 2044
+     },
+     {
+      "map": "a4_rift2_09",
+      "name": "Memory Rift: Laboratory-OPTATIO",
+      "act": 4,
+      "power": 2163
+     },
+     {
       "map": "a5_rift2_01",
       "name": "Memory Rift: Research Building-WISH",
       "act": 5,
       "power": 2163
      },
      {
-      "map": "a3_tide02",
-      "name": "Stormtide Coast",
-      "act": 3,
-      "power": 2504
+      "map": "a4_rift2_11",
+      "name": "Memory Rift: Blooming Flower Land",
+      "act": 4,
+      "power": 2178
      },
      {
-      "map": "a5_rift004",
-      "name": "Memory Rift: Manuk Field 2",
-      "act": 5,
-      "power": 2514
+      "map": "a4_rift2_15",
+      "name": "Memory Rift: Underground Bunker",
+      "act": 4,
+      "power": 2217
      },
      {
-      "map": "a3_tide01",
-      "name": "Rotmire Mangrove",
-      "act": 3,
-      "power": 2544
+      "map": "a4_rift2_05",
+      "name": "Memory Rift: Corridor of the Abyss - Warrior's Way",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a2_rift071",
-      "name": "Memory Rift: Thor Volcano Dungeon",
-      "act": 2,
-      "power": 2651
+      "map": "a4_rift2_02",
+      "name": "Memory Rift: Valkyrie Guild Dungeon F2",
+      "act": 4,
+      "power": 2222
      },
      {
-      "map": "a5_rift005",
-      "name": "Memory Rift: Manuk Field 3",
-      "act": 5,
-      "power": 2679
-     },
-     {
-      "map": "a5_rift2_02",
-      "name": "Memory Rift: Lost Farm",
-      "act": 5,
-      "power": 2744
-     },
-     {
-      "map": "a3_rift035",
-      "name": "Memory Rift: Freya's Sacred Precinct F4",
-      "act": 3,
-      "power": 2794
+      "map": "a4_rift2_13",
+      "name": "Memory Rift: Prontera Dungeon",
+      "act": 4,
+      "power": 2434
      }
     ],
-    "total": 78,
+    "total": 95,
     "elite": true
    },
    "marks": 200
@@ -73381,6 +74588,144 @@
        "name": "Memory Rift: Lost Farm",
        "act": 5,
        "power": 2744
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300108,
+   "name": "Sewage Venenum Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sewage Venenum",
+     "level": 142,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_08",
+       "name": "Memory Rift: Sewage Treatment Plant",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300109,
+   "name": "Sewage Cramp Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sewage Cramp",
+     "level": 140,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_08",
+       "name": "Memory Rift: Sewage Treatment Plant",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300110,
+   "name": "Sewage Waterfall Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Sewage Waterfall",
+     "level": 141,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_08",
+       "name": "Memory Rift: Sewage Treatment Plant",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300111,
+   "name": "Elite Bellare Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Elite Bellare",
+     "level": 143,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_07",
+       "name": "Memory Rift: Magic Power Plant F1",
+       "act": 4,
+       "power": 4168
+      },
+      {
+       "map": "a4_rift2_08",
+       "name": "Memory Rift: Sewage Treatment Plant",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "id": 300112,
+   "name": "Spell Addicted Dolor Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Spell Addicted Dolor",
+     "level": 145,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_07",
+       "name": "Memory Rift: Magic Power Plant F1",
+       "act": 4,
+       "power": 4168
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "id": 300113,
+   "name": "Released Spell Card",
+   "kind": "card",
+   "monsters": [
+    {
+     "name": "Released Spell",
+     "level": 144,
+     "chance": 0.1,
+     "boss": false,
+     "places": [
+      {
+       "map": "a4_rift2_07",
+       "name": "Memory Rift: Magic Power Plant F1",
+       "act": 4,
+       "power": 4168
       }
      ],
      "total": 1

@@ -132,5 +132,5 @@ Once you've beaten the Valkyrie Queen:
 
 - **The Camp Cook** makes a [soup and pretzels](/guide/camp) from Soulfall's drops.
 - **The Hatter** makes the [Valkyrie Feather Band](/guide/hatter).
-- **The Turnkey** opens the Horror Toy Factory and the Isle of Bios, two [Memory Instances](/guide/rifts) with uniques
-  of their own.
+- **The Turnkey** opens [Soulfall's Memory Rift](/guide/rifts), and the Horror Toy Factory and the Isle of Bios, two
+  [Memory Instances](/guide/rifts#memory-instances) with uniques of their own.

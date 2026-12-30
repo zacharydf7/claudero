@@ -63,7 +63,7 @@ REGIONS = dict(enumerate(('Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Lutie', 
                           'Soulfall', 'Skyfall', "The Forge's Heart", 'The Unmade'), 1))
 # Each Memory Rift's region, by its number in $@RiftPool$ (rift_maps.txt). A new rift takes the next free region, since
 # #StarRegions has a bit for each.
-RIFT_REGIONS = {1: 14, 2: 15, 3: 16, 4: 17, 5: 18, 6: 19, 7: 20, 8: 21, 9: 22}
+RIFT_REGIONS = {1: 14, 2: 15, 3: 16, 4: 17, 5: 18, 6: 19, 7: 20, 8: 21, 9: 22, 10: 23, 11: 24}
 # Every other area is a dungeon floor, with two chests.
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest

@@ -21,7 +21,7 @@ OnInit:
 	setarray $@RiftThemeSays$[1], "three times as many elites, and an Echo may answer when you beat one",
 		"twice as many monsters", "cards drop twice as often";
 	// How many maps each rift features at once: 1 to 5 are the acts', then come BAND_RIFTS (deploy/maps.py)
-	setarray $@RiftFeatures[1], 5, 3, 3, 2, 1, 2, 2, 1, 1;
+	setarray $@RiftFeatures[1], 5, 3, 3, 2, 1, 2, 2, 1, 1, 1, 2;
 	$@RiftOddKills = 25;
 	sleep 1;	// after every other OnInit, the rifts' included
 	callsub S_Week;
@@ -48,11 +48,11 @@ S_Week:
 	if (.Week == .@week)
 		return;
 	freeloop(1);	// all the rifts at once take more jumps than one script run allows
-	if ($RiftFeaturedWeek != .@week) {
-		for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++)
+	for (.@act = 1; .@act < getarraysize($@RiftStart); .@act++) {
+		if ($RiftFeaturedWeek != .@week || $RiftFeatured$[.@act] == "")	// a rift can be new since Monday
 			$RiftFeatured$[.@act] = callsub(S_Pick, .@act);
-		$RiftFeaturedWeek = .@week;
 	}
+	$RiftFeaturedWeek = .@week;
 	.Week = .@week;
 	for (.@m = 0; .@m < getarraysize($@RiftTheme); .@m++) {
 		if ($@RiftTheme[.@m])
