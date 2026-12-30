@@ -5882,6 +5882,10 @@
 903241#Brutal_Murderer_Card#
 903242#Ghost_Cube_Card#
 903243#Lude_Gal_Card#
+903244#Disguiser_Card#
+903245#Bluemoon_Loli_Ruri_Card#
+903246#Grote_Card#
+903247#Pierrotzoist_Card#
 903249#Giant_Caput_Card#
 903250#Dolorian_Card#
 903251#Plagarion_Card#
@@ -5891,3 +5895,7 @@
 903255#Litus_Card#
 903256#Fillia_Card#
 903257#Vanilaqus_Card#
+903258#Lava_Eater_Card#
+903259#Fulgor_Card#
+903260#Napeo_Card#
+903261#Galensis_Card#

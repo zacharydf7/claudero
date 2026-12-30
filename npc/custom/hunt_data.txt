@@ -179,8 +179,9 @@ OnInit:
 		64429, 64430, 64431, 300001, 300002, 300003, 300004, 300005, 300006, 300007, 300076, 300077, 300100, 300101,
 		300104, 300105, 300106, 300107, 300108, 300109, 300110, 300111, 300112, 300113, 300114, 300115, 300116, 300117,
 		300118, 300119, 300120, 300121, 300122, 300123, 300124, 300125, 300213, 300214, 300215, 300216, 300217, 300218,
-		300219, 300220, 300221, 300222, 300223, 300228, 300240, 300241, 300242, 300243, 300249, 300250, 300251, 300252,
-		300253, 300254, 300255, 300256, 300257, 300281;
+		300219, 300220, 300221, 300222, 300223, 300228, 300240, 300241, 300242, 300243, 300244, 300245, 300246, 300247,
+		300248, 300249, 300250, 300251, 300252, 300253, 300254, 300255, 300256, 300257, 300258, 300259, 300260, 300261,
+		300262, 300281;
 	setarray $@HuntName$,
 		"Poring Card",
 		"Fabre Card",
@@ -2586,6 +2587,11 @@ OnInit:
 		"Brutal Murderer Card",
 		"Ghost Cube Card",
 		"Lude Gal Card",
+		"Disguiser Card",
+		"Blue Moon Loli Ruri Card",
+		"Grote Card",
+		"Pierrotzoist Card",
+		"Death Witch Card",
 		"Giant Caput Card",
 		"Dolorian Card",
 		"Plagarion Card",
@@ -2595,6 +2601,11 @@ OnInit:
 		"Litus Card",
 		"Fillia Card",
 		"Vanilaqus Card",
+		"Lavaeter Card",
+		"Fulgor Card",
+		"Napeo Card",
+		"Galensis Card",
+		"The One Card",
 		"R001-Bestia Card";
 	setarray $@Hunt_4001$,
 		"Card",
@@ -10805,6 +10816,21 @@ OnInit:
 	setarray $@Hunt_300243$,
 		"Card",
 		"Lude Gal, 0.1%, in Memory Rift: Niflheim Dungeon F1 (the Unmade, power 7182).";
+	setarray $@Hunt_300244$,
+		"Card",
+		"Disguiser, 0.1%, in Memory Rift: Niflheim Dungeon F2 (the Unmade, power 10717).";
+	setarray $@Hunt_300245$,
+		"Card",
+		"Blue Moon Loli Ruri, 0.1%, in Memory Rift: Niflheim Dungeon F2 (the Unmade, power 10717).";
+	setarray $@Hunt_300246$,
+		"Card",
+		"Grote, 0.1%, in Memory Rift: Niflheim Dungeon F2 (the Unmade, power 10717).";
+	setarray $@Hunt_300247$,
+		"Card",
+		"Pierrotzoist, 0.1%, in Memory Rift: Niflheim Dungeon F2 (the Unmade, power 10717).";
+	setarray $@Hunt_300248$,
+		"Card",
+		"Death Witch, 1%, in Memory Rift: Niflheim Dungeon F2 (the Unmade, power 10717).";
 	setarray $@Hunt_300249$,
 		"Card",
 		"Giant Caput, 0.1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 7044).";
@@ -10832,6 +10858,21 @@ OnInit:
 	setarray $@Hunt_300257$,
 		"Card",
 		"Vanilaqus, 0.1%, in Memory Rift: Amicitia General Lab (the Unmade, power 9069).";
+	setarray $@Hunt_300258$,
+		"Card",
+		"Lavaeter, 0.1%, in Memory Rift: Amicitia General Lab F2 (the Unmade, power 9847).";
+	setarray $@Hunt_300259$,
+		"Card",
+		"Fulgor, 0.1%, in Memory Rift: Amicitia General Lab F2 (the Unmade, power 9847).";
+	setarray $@Hunt_300260$,
+		"Card",
+		"Napeo, 0.1%, in Memory Rift: Amicitia General Lab F2 (the Unmade, power 9847).";
+	setarray $@Hunt_300261$,
+		"Card",
+		"Galensis, 0.1%, in Memory Rift: Amicitia General Lab F2 (the Unmade, power 9847).";
+	setarray $@Hunt_300262$,
+		"Card",
+		"The One, 1%, in Memory Rift: Amicitia General Lab F2 (the Unmade, power 9847).";
 	setarray $@Hunt_300281$,
 		"Card",
 		"R001-Bestia, 1%, in Memory Rift: Rudus, Experiment Waste Disposal F4 (the Unmade, power 7044).";

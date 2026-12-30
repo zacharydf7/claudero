@@ -107,6 +107,9 @@ CHANCE_DIVISOR = {'bAutoSpell': 10, 'bAutoSpellWhenHit': 10, 'bAutoSpellOnSkill'
 # ceiling stays, and one below it rises no further.
 FULL = {'bResEff': 10000, 'bIgnoreDefRaceRate': 100, 'bIgnoreMdefRaceRate': 100, 'bIgnoreDefClassRate': 100,
         'bIgnoreMdefClassRate': 100}
+# These stay as the card has them, in the copy's description too: a longer cast is a drawback. bCastrate rises like any
+# other amount.
+CAST = re.compile(r'\bb(?:Variable|Fixed)Castrate\b')
 BONUS = re.compile(r'\bbonus([2-5]?) (b\w+),([^;]*);')
 AUTOBONUS = re.compile(r'\b(autobonus[23]?) "((?:[^"\\]|\\.)*)",([^;]*);')
 
@@ -155,6 +158,8 @@ class Scaler:
 
     def bonus(self, m):
         count, name, args = m[1], m[2], split_args(m[3])
+        if CAST.match(name):
+            return m[0]
         kind = album_bonuses.KIND.get((name, bool(count)))
         better_negative = kind is not None and kind[6]
         index = CHANCES.get((name, len(args)))
@@ -241,8 +246,9 @@ KEEP = re.compile(r'"(\^2E8B57|Class:|Compound on:|Weight:|Jobs:|(\^0000FF)?Refi
 SET = re.compile(r'"When equipped with (?!.*class weapon)')
 
 
-def foil_entry(entry, card, foil, changes, kind=FOIL):
-    """The client entry for <foil>, a copy of <kind>, copied from its <card>'s <entry>."""
+def foil_entry(entry, card, foil, changes, kind=FOIL, script=''):
+    """The client entry for <foil>, a copy of <kind>, copied from its <card>'s <entry>. <script>: the card's."""
+    still = CAST.search(script)
     entry = re.sub(r'^\[%d\]' % card, '[%d]' % foil, entry)
     entry = re.sub(r'(identifiedDisplayName|unidentifiedDisplayName) = "', r'\1 = "%s ' % kind.name, entry)
 
@@ -252,7 +258,8 @@ def foil_entry(entry, card, foil, changes, kind=FOIL):
         def line(q):
             nonlocal in_set
             in_set = bool(SET.match(q[0])) or in_set and not q[0].startswith('"___')
-            return q[0] if in_set or KEEP.match(q[0]) else scale_text(q[0], changes)
+            kept = in_set or KEEP.match(q[0]) or still and 'Casting Time' in q[0]
+            return q[0] if kept else scale_text(q[0], changes)
         return re.sub(r'"(?:[^"\\]|\\.)*"', line, m[0])
     return re.sub(r'DescriptionName = \{.*?\}', lines, entry, flags=re.S)
 
@@ -314,8 +321,9 @@ def item_info_block(info, official, items, cards, kind):
     out = [kind.markers()[2]]
     for card in cards:
         source = info if re.search(r'\n\t?\[%d\] = \{' % card, info) else official
-        changes = scale_script(items[card].get('Script', ''), kind)[1]
-        entry = foil_entry(sockets_build.client_entry(source, card), card, kind.id(card), changes, kind)
+        script = items[card].get('Script', '')
+        entry = foil_entry(sockets_build.client_entry(source, card), card, kind.id(card), scale_script(script, kind)[1],
+                           kind, script)
         out.append('\t' + entry.replace('\n', '\r\n') + '\r\n')
     return ''.join(out) + kind.markers()[3]
 

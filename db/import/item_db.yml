@@ -138093,7 +138093,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       .@r = getrefine();
-      bonus bVariableCastrate,6-.@r;
+      bonus bVariableCastrate,5-.@r;
       if (.@r>=9) {
          bonus bLongAtkRate,2;
          if (.@r>=11) {
@@ -138115,7 +138115,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       .@r = getrefine();
-      bonus bVariableCastrate,6-.@r;
+      bonus bVariableCastrate,5-.@r;
       if (.@r>=9) {
          bonus bHealPower,4;
          if (.@r>=11) {
@@ -138137,7 +138137,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       .@r = getrefine();
-      bonus bVariableCastrate,6-.@r;
+      bonus bVariableCastrate,5-.@r;
       if (.@r>=9) {
          bonus2 bMagicSubSize,Size_Small,1;
          bonus bMdef,9;
@@ -138160,7 +138160,7 @@ Body:
       DropEffect: GREEN_PILLAR
     Script: |
       .@r = getrefine();
-      bonus bVariableCastrate,6-.@r;
+      bonus bVariableCastrate,5-.@r;
       if (.@r>=9) {
          bonus2 bMagicAtkEle,Ele_Ghost,2;
          if (.@r>=11) {
@@ -161396,6 +161396,95 @@ Body:
          bonus bMatkRate,14;
          bonus bMaxSP,700;
       }
+  - Id: 903244
+    AegisName: Elite_Disguiser_Card
+    Name: Elite Disguiser Card
+    Original: Disguiser_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      .@r = getrefine();
+      bonus bVariableCastrate,5-.@r;
+      if (.@r>=9) {
+         bonus bLongAtkRate,3;
+         if (.@r>=11) {
+            bonus bLongAtkRate,4;
+         }
+      }
+  - Id: 903245
+    AegisName: Elite_Bluemoon_Loli_Ruri_Card
+    Name: Elite Blue Moon Loli Ruri Card
+    Original: Bluemoon_Loli_Ruri_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      .@r = getrefine();
+      bonus bVariableCastrate,5-.@r;
+      if (.@r>=9) {
+         bonus bHealPower,5;
+         if (.@r>=11) {
+            bonus bHealPower,7;
+         }
+      }
+  - Id: 903246
+    AegisName: Elite_Grote_Card
+    Name: Elite Grote Card
+    Original: Grote_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      .@r = getrefine();
+      bonus bVariableCastrate,5-.@r;
+      if (.@r>=9) {
+         bonus2 bMagicSubSize,Size_Small,1;
+         bonus bMdef,11;
+         if (.@r>=11) {
+            bonus2 bMagicSubSize,Size_Small,2;
+         }
+      }
+  - Id: 903247
+    AegisName: Elite_Pierrotzoist_Card
+    Name: Elite Pierrotzoist Card
+    Original: Pierrotzoist_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      .@r = getrefine();
+      bonus bVariableCastrate,5-.@r;
+      if (.@r>=9) {
+         bonus2 bMagicAtkEle,Ele_Ghost,3;
+         if (.@r>=11) {
+            bonus2 bMagicAtkEle,Ele_Ghost,4;
+         }
+      }
   - Id: 903249
     AegisName: Elite_Giant_Caput_Card
     Name: Elite Giant Caput Card
@@ -161546,6 +161635,72 @@ Body:
       bonus bMatk,21;
       bonus2 bMagicAtkEle,Ele_Water,9;
       bonus bUseSPrate,5;
+  - Id: 903258
+    AegisName: Elite_Lava_Eater_Card
+    Name: Elite Lavaeter Card
+    Original: Lava_Eater_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,21;
+      bonus2 bMagicAtkEle,Ele_Dark,9;
+      bonus bUseSPrate,5;
+  - Id: 903259
+    AegisName: Elite_Fulgor_Card
+    Name: Elite Fulgor Card
+    Original: Fulgor_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,21;
+      bonus2 bMagicAtkEle,Ele_Earth,9;
+      bonus bUseSPrate,5;
+  - Id: 903260
+    AegisName: Elite_Napeo_Card
+    Name: Elite Napeo Card
+    Original: Napeo_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatk,5*(readparam(bInt)/10);
+      if (readparam(bInt)>=125) {
+         bonus bMatk,84;
+      }
+  - Id: 903261
+    AegisName: Elite_Galensis_Card
+    Name: Elite Galensis Card
+    Original: Galensis_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,2*(readparam(bLuk)/10);
+      if (readparam(bLuk)>=125) {
+         bonus bCritAtkRate,42;
+      }
   # End of elite cards.
   # Card albums: box items that open into a regular card (board #158). Written by deploy/album/books.py;
   # their client entries are in tbl_custom in itemInfo_C.lua.

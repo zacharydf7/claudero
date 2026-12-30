@@ -3967,4 +3967,12 @@ ws_ink.rsw#a6_ink.rsw#
 ws_ink.gat#a6_ink.gat#
 ws_ink.gnd#a6_ink.gnd#
 유저인터페이스\map\ws_ink.bmp#유저인터페이스\map\a6_ink.bmp#
+a6_rift1_04.rsw#amicitia2.rsw#
+a6_rift1_04.gat#amicitia2.gat#
+a6_rift1_04.gnd#amicitia2.gnd#
+유저인터페이스\map\a6_rift1_04.bmp#유저인터페이스\map\amicitia2.bmp#
+a6_rift1_05.rsw#nif_dun02.rsw#
+a6_rift1_05.gat#nif_dun02.gat#
+a6_rift1_05.gnd#nif_dun02.gnd#
+유저인터페이스\map\a6_rift1_05.bmp#유저인터페이스\map\nif_dun02.bmp#
 // --- End of custom maps ---

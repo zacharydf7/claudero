@@ -519,3 +519,5 @@ ws_under
 ws_drawer
 ws_ink
 ws_blank
+a6_rift1_04
+a6_rift1_05

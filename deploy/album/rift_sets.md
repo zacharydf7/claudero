@@ -4,7 +4,7 @@ The card album's sets for the Memory Rifts (#331): every card that drops in a ri
 set holds already, is in exactly one. [build.py](build.py) writes this from the rules in
 [rift_sets.py](rift_sets.py), and reads it back so that a card keeps its set when the maps of the rifts change.
 
-53 sets hold 885 cards, 481 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
+53 sets hold 895 cards, 489 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
 
 | Set | Regular | Rare |
 |---|---|---|
@@ -44,7 +44,7 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | Winter Lands | 9 | 9 |
 | Nogg Road and Thor | 11 | 11 |
 | Einbroch's Smoke | 11 | 9 |
-| Beneath Einbech | 10 | 1 |
+| Beneath Einbech | 14 | 2 |
 | Somatology Lab F1-F2 | 7 | 4 |
 | Somatology Lab F3-F4 | 13 | 2 |
 | Thanatos Tower | 5 | 23 |
@@ -53,7 +53,7 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | Kiel and Juperos | 11 | 9 |
 | Manuk and El Dicastes | 7 | 11 |
 | Splendide and Bifrost | 11 | 9 |
-| Niflheim | 12 | 3 |
+| Niflheim | 16 | 4 |
 | Guild Dungeons | 10 | 14 |
 | Rudus | 17 | 2 |
 | Varmundt's Mansion | 13 | 3 |
@@ -883,7 +883,12 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | 300255 | Litus | Litus | 228 | regular | home | The Unmade |
 | 300256 | Fillia | Fillia | 229 | regular | home | The Unmade |
 | 300257 | Vanilaqus | Vanilaqus | 230 | regular | home | The Unmade |
+| 300258 | Lavaeter | Lavaeter | 243 | regular | home | The Unmade |
+| 300259 | Fulgor | Fulgor | 244 | regular | home | The Unmade |
+| 300260 | Napeo | Napeo | 244 | regular | home | The Unmade |
+| 300261 | Galensis | Galensis | 244 | regular | home | The Unmade |
 | 300007 | Jeweled Ungoliant | Jungoliant | 197 | rare | home | The Forge's Heart |
+| 300262 | The One | The One | 245 | rare | home | The Unmade |
 
 ## Somatology Lab F1-F2
 
@@ -1083,6 +1088,11 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | 300243 | Lude Gal | Lude Gal | 213 | regular | home | The Unmade |
 | 300241 | Brutal Murderer | Brutal Murderer | 214 | regular | home | The Unmade |
 | 300240 | Gan Ceann | Gan Ceann | 215 | regular | home | The Unmade |
+| 300246 | Grote | Grote | 253 | regular | home | The Unmade |
+| 300244 | Disguiser | Disguiser | 254 | regular | home | The Unmade |
+| 300245 | Blue Moon Loli Ruri | Blue Moon Loli Ruri | 255 | regular | home | The Unmade |
+| 300247 | Pierrotzoist | Pierrotzoist | 255 | regular | home | The Unmade |
+| 300248 | Death Witch | Death Witch | 255 | rare | home | The Unmade |
 | 64329 | Furious Lude | Furious Lude | 101 | rare | a kind of Lude: home | Act 2 |
 | 64389 | Elusive Disguise | Elusive Disguise | 103 | rare | a kind of Disguise: home | Act 2 |
 | 64331 | Swift Loli Ruri | Swift Loli Ruri | 109 | rare | a kind of Loli Ruri: home | Act 3 |

@@ -1867,4 +1867,6 @@ ws_under.rsw#Waystone: Underfoot#
 ws_drawer.rsw#Waystone: The Bottom Drawer#
 ws_ink.rsw#Waystone: The Inkwell#
 ws_blank.rsw#Waystone: The Blank Page#
+a6_rift1_04.rsw#Memory Rift: Amicitia General Lab F2#
+a6_rift1_05.rsw#Memory Rift: Niflheim Dungeon F2#
 // --- End of custom maps ---

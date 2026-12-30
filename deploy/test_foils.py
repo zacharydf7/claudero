@@ -78,6 +78,15 @@ class FoilTests(unittest.TestCase):
                          'bonus bBaseAtk,-25; bonus bCastrate,-12; bonus2 bResEff,Eff_Freeze,10000; '
                          'bonus2 bIgnoreMdefClassRate,Class_Normal,100; bonus2 bResEff,Eff_Stun,10000;')
 
+    def test_foil_entry_should_leave_the_cast_time_alone_when_given_a_card_that_lengthens_it(self):
+        script = '.@r = getrefine(); bonus bVariableCastrate,5-.@r; bonus bHealPower,5; bonus2 bAddSize,Size_All,1;'
+        entry = ('[27382] = {\n\tidentifiedDescriptionName = { "Increases Variable Casting Time by 5%.", '
+                 '"Decreases Variable Casting Time by 1%.", "Increases healing by 5%.", "Increases damage by 1%." }\n}')
+        copy, changes = foils.scale_script(script, foils.ELITE)
+        self.assertIn('bonus bVariableCastrate,5-.@r;', copy)
+        self.assertEqual(re.findall(r'by (\d)%', foils.foil_entry(entry, 27382, 903382, changes, foils.ELITE, script)),
+                         ['5', '1', '7', '3'])
+
     def test_scale_script_should_raise_chances_and_autobonus_scripts_when_given_procs(self):
         script = ('bonus4 bAutoSpellWhenHit,"CR_AUTOGUARD",10,100,0; bonus2 bAddEffWhenHit,Eff_Stone,1500; '
                   'autobonus "{ bonus bAspdRate,25; }",50,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";')

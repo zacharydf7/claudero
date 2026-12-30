@@ -79,7 +79,7 @@ RIFTS = {
         """.split(),
     8: """gw_fild01 gl_cas01_ gw_fild02 ein_dun03 ba_pw03
         """.split(),
-    9: """oz_dun02 sp_rudus4 nif_dun01 amicitia1
+    9: """oz_dun02 sp_rudus4 nif_dun01 amicitia1 amicitia2 nif_dun02
         """.split(),
     10: """ma_dun01 ma_fild01 ma_fild02 iz_dun05 sp_os sp_rudus gl_chyard_
         """.split(),
@@ -99,6 +99,7 @@ RIFT_TITLES = {"ba_maison": "Varmundt's Mansion Garden", "ba_bath": "Varmundt's 
                "ein_dun03": "Einbech Mine F3", "ba_pw03": "Magic Power Plant",
                "oz_dun02": "Oz Labyrinth F2", "sp_rudus4": "Rudus, Experiment Waste Disposal F4",
                "nif_dun01": "Niflheim Dungeon F1", "amicitia1": "Amicitia General Lab",
+               "amicitia2": "Amicitia General Lab F2", "nif_dun02": "Niflheim Dungeon F2",
                "gld_dun01_2": "Baldur Guild Dungeon F2", "gld_dun02_2": "Luina Guild Dungeon F2",
                "gld_dun03_2": "Valkyrie Guild Dungeon F2", "gld_dun04_2": "Britoniah Guild Dungeon F2",
                "ba_pw01": "Magic Power Plant F1", "ba_pw02": "Sewage Treatment Plant",
@@ -500,7 +501,7 @@ CLONES += [
 CLONES += [(name, source, shown, None) for name, source, shown, _ in [*LIMBO, BOARD]]
 
 # The Unmade's Memory Rift's fourth map, last for the same reason.
-CLONES += rift_clones(9)[3:]
+CLONES += rift_clones(9)[3:4]
 
 # The World Root's fourth ground (#308), last for the same reason.
 CLONES += [("root_still", "jor_root1", "The World Root: Under the Standstill", 156)]
@@ -524,6 +525,9 @@ CLONES += [("a6_house", "cmd_in02", "House Rules", None)]
 
 # The Oblivion band's Waystone maps and its guardian's sheet, last for the same reason.
 CLONES += [(name, source, shown, None) for name, source, shown, _ in [*OBLIVION, BLANK]]
+
+# The second floors of two of the Unmade's Memory Rift's maps, for the Vacancy (#312), last for the same reason.
+CLONES += rift_clones(9)[4:]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

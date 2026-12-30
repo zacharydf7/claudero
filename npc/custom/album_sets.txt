@@ -440,8 +440,8 @@ function	script	F_AlbAreaSets	{
 	callfunc "F_AlbSet", 13, "Einbroch's Smoke", "Shift Worker", 11, 0, 0, 4087, 4108, 4343, 4333, 4334, 4335, 4340,
 		4332, 4390, 4339, 4338, 4342, 64310, 63491, 64295, 64281, 64226, 63495, 64410, 64313;
 	// Beneath Einbech: rift_sets.md
-	callfunc "F_AlbSet", 13, "Beneath Einbech", "Canary", 10, 0, 0, 300001, 300002, 300003, 300004, 300005, 300006,
-		300254, 300255, 300256, 300257, 300007;
+	callfunc "F_AlbSet", 13, "Beneath Einbech", "Canary", 14, 0, 0, 300001, 300002, 300003, 300004, 300005, 300006,
+		300254, 300255, 300256, 300257, 300258, 300259, 300260, 300261, 300007, 300262;
 	// Somatology Lab F1-F2: rift_sets.md
 	callfunc "F_AlbSet", 13, "Somatology Lab F1-F2", "Test Subject", 7, 0, 0, 4353, 4348, 4349, 4350, 4347, 4351, 4346,
 		4354, 4352, 63510, 63518;
@@ -468,8 +468,8 @@ function	script	F_AlbAreaSets	{
 	callfunc "F_AlbSet", 13, "Splendide and Bifrost", "Fairy Friend", 11, 0, 0, 4476, 4445, 4468, 4469, 4448, 4443,
 		4510, 4594, 4511, 4593, 4514, 4463, 4459, 4458, 63502, 64330, 64282, 63520, 64333, 64318;
 	// Niflheim: rift_sets.md
-	callfunc "F_AlbSet", 13, "Niflheim", "Half Awake", 12, 0, 0, 4294, 4193, 4321, 4181, 4278, 4176, 4191, 4214, 300242,
-		300243, 300241, 300240, 64329, 64389, 64331;
+	callfunc "F_AlbSet", 13, "Niflheim", "Half Awake", 16, 0, 0, 4294, 4193, 4321, 4181, 4278, 4176, 4191, 4214, 300242,
+		300243, 300241, 300240, 300246, 300244, 300245, 300247, 300248, 64329, 64389, 64331;
 	// Guild Dungeons: rift_sets.md
 	callfunc "F_AlbSet", 13, "Guild Dungeons", "Guildless", 10, 0, 0, 4298, 4188, 4164, 4271, 4249, 4289, 4151, 4245,
 		4301, 4513, 4290, 4169, 4581, 4579, 4575, 4578, 4574, 4580, 64336, 63509, 64406, 64423, 64364, 64365;

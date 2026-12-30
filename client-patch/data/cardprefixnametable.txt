@@ -5877,6 +5877,10 @@
 903241#Fatal Boned#
 903242#Shrewd#
 903243#Strong Patient#
+903244#of Spiral#
+903245#of Fast Heal#
+903246#of Gigantic Magic Immune#
+903247#of Ghost Killer#
 903249#Formless Destroyer's#
 903250#Demon Slayer's#
 903251#of High Immortal#
@@ -5886,3 +5890,7 @@
 903255#Gale#
 903256#Hellfire#
 903257#Torrent#
+903258#Deep Darkness#
+903259#Earthquake#
+903260#of High Intelligence#
+903261#of High Lucky#
