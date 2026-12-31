@@ -276,7 +276,22 @@ Naturalist's Spectacles have their own rule, because most of what they do isn't 
 one off the 20 monsters you need for +1% damage, down to 15, and makes each kill count for a tenth of a kill more, from
 2 up to 2.5. Past 5, each rank raises the extra 1.5 by 1%.
 
-The Uniques page also has a list of what you've given for your ranks. Mythics have no ranks.
+Seven other uniques build up to a limit, such as with each kill in a row or each monster near you. Each rank up to 5 also
+gets them there sooner, and the ranks past 5 raise the limit:
+
+| | Without a rank | At rank 5 |
+| --- | --- | --- |
+| **Heirloom Signet** | All stats +1 for every 20 Legacy levels | for every 10 |
+| **Trophy Hunter's Crest** | +2% damage against a race for each kill of it in a row | +4% |
+| **Warband Drape** | ATK and MATK +2% and damage taken from monsters -1% for each monster near you | +4% and -2% |
+| **The Fair Copy** | 8% more damage each time you use the same skill again | 16% more |
+| **Hand-Me-Down** | 4% more damage for every 3 seconds on the same monster, or every 2 at +15 | every 1.5 seconds, or 1 at +15 |
+| **All Those Stairs** | 5% more damage for each new kind of monster you kill | 10% more |
+| **Platform Shoes** | 3% more damage for each monster near you, or 4% at +15 | 6% more, or 8% at +15 |
+
+The Uniques page also has your [collection](/uniques/collection): every unique, set piece and Masterwork, with the ones
+you haven't found as silhouettes. Pick one you have a copy of to see your copies, with a table of what its ranks give now
+and at which rank each line changes next. Another page lists what you've given for your ranks. Mythics have no ranks.
 
 ### Exclusive uniques
 

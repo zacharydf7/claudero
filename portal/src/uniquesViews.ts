@@ -5,13 +5,14 @@
 import { html, raw } from "hono/html";
 import { optionText } from "./accountViews.ts";
 import { rankStats, UNIQUE_RANKS } from "./calc/status.ts";
+import { isFor, setOf } from "./collection.ts";
 import { canKnot, canRank, knotKey, type Merge, type OwnedCopy, spareKey } from "./crafting.ts";
 import { DATABASE_RESULTS, descriptionLine, itemIcon, itemLink, option } from "./databaseViews.ts";
-import { type Database, type DbItem, plainLine } from "./database.ts";
+import type { Database, DbItem } from "./database.ts";
 import { SLOTS } from "./databaseSearch.ts";
 import type { AccountCharacter, RankEvent, WebRequest } from "./store.ts";
 import {
-  canWear, ENDGAME_TIER, type ShadowSet, type Synergy, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
+  ENDGAME_TIER, type ShadowSet, type Synergy, UNIQUE_TIERS, type UniqueData, type UniquePick, type UniqueRow,
 } from "./uniques.ts";
 import { count, requestLog, time } from "./views.ts";
 
@@ -69,7 +70,7 @@ export function rankRequestText(db: Database, { kind, arg }: WebRequest) {
 }
 
 /** An item's rank, when the account has raised it. */
-const rankBadge = (rank = 0) => rank ? html` <span class="badge">Rank ${rank}</span>` : "";
+export const rankBadge = (rank = 0) => rank ? html` <span class="badge">Rank ${rank}</span>` : "";
 
 /** What sets one copy apart: its own bonuses, and its card slots if it has more than its original. */
 const copyBonuses = (db: Database, { stack, unique }: OwnedCopy) => {
@@ -80,7 +81,7 @@ const copyBonuses = (db: Database, { stack, unique }: OwnedCopy) => {
 };
 
 /** The page with an account's copies of an item, for a character to raise its rank with. */
-const copiesLink = (character: AccountCharacter, unique: number) =>
+export const copiesLink = (character: AccountCharacter, unique: number) =>
   `/uniques/rank?char=${character.charId}&item=${unique}`;
 
 /** The items with a rank that an account owns, each once, from A to Z, with its `knots` Deepwood Knots counted in. One
@@ -132,6 +133,7 @@ function rankCard(db: Database, { characters, character, copies, knots, requests
         `Waiting for ${characters.find((ch) => ch.charId === charId)?.name ?? "that character"} to log in.`,
       "/crafting/cancel")}
     ${character ? html`<p><a href="${mergeLink(character)}">Merge all your spares at once</a> ·
+      <a href="/uniques/collection">Your collection</a> ·
       <a href="/uniques/history">What you've given so far</a></p>` : ""}
     ${!character ? html`<p class="muted">Make a character in the game first.</p>`
       : ready.length ? html`<h3>You have a spare or enough knots for these</h3>${table(ready)}`
@@ -158,9 +160,10 @@ function synergyCard(db: Database, found: Synergy[]) {
     })}</ul>` : html`<p class="muted">None yet.</p>`}</div>`;
 }
 
-/** The page with every copy of an item the account has, to pick the one to use up for its next rank.
- * `copies` are its copies, at least one, and `knots` the Deepwood Knots `character` can spend. */
-export function uniqueCopiesPage(db: Database, character: AccountCharacter, copies: OwnedCopy[], knots: number) {
+/** The page with every copy of an item the account has, to pick the one to use up for its next rank. `copies` are its
+ * copies, at least one, `knots` the Deepwood Knots `character` can spend, and `gives` the table of what its ranks give. */
+export function uniqueCopiesPage(db: Database, character: AccountCharacter, copies: OwnedCopy[], knots: number,
+  gives: ReturnType<typeof html>) {
   const [{ unique, rank, needs, given, dust, bonus }] = copies;
   const item = db.item.get(unique);
   return html`<div class="card"><h2>Your copies of ${item?.name ?? `item ${unique}`}</h2>
@@ -183,6 +186,7 @@ export function uniqueCopiesPage(db: Database, character: AccountCharacter, copi
         copy.lost}</span>` : ""}`
         : html`<span class="muted">${[copy.note, copy.lost].filter(Boolean).join(", ")}</span>`}</td>
       </tr>`)}</tbody></table>
+    ${gives}
     <p><a href="${`/uniques?char=${character.charId}#ranks`}">Back to the uniques</a></p></div>`;
 }
 
@@ -219,20 +223,15 @@ export const MERGE_KEEPS = 5;
 
 const mergeLink = (character: AccountCharacter) => `/uniques/merge?char=${character.charId}`;
 
-/** The set a set piece belongs to, from the first line of its description, or "" for anything else. */
-const setOf = (item: DbItem | undefined) => /Set: (.+)$/.exec(plainLine(item?.description[0] ?? ""))?.[1] ?? "";
-
 /** Whether a merge is to take copies of an item. Masterworks have to be asked for, since their rolls can be what the
- * player keeps them for. A set piece passes for any wearer: only a unique's are known. */
+ * player keeps them for. */
 export function inPick(data: UniqueData, db: Database, { tier, slot, kind, wearer }: MergePick, copy: OwnedCopy) {
   const item = db.item.get(copy.unique);
-  const unique = data.uniques.find(({ id }) => id === copy.unique);
+  const isUnique = data.uniques.some(({ id }) => id === copy.unique);
   const set = setOf(item);
-  const isKind = kind === "masterworks" ? !unique && !set : kind === "uniques" ? !!unique
-    : kind ? set === kind : !!unique || !!set;
-  return !!item && isKind && (!tier || copy.tier === tier)
-    && (!slot || !!SLOTS.find(({ value }) => value === slot)?.keeps(item))
-    && (!wearer || !unique || canWear(unique, wearer));
+  const isKind = kind === "masterworks" ? !isUnique && !set : kind === "uniques" ? isUnique
+    : kind ? set === kind : isUnique || !!set;
+  return !!item && isKind && (!tier || copy.tier === tier) && isFor(data, item, slot, wearer);
 }
 
 /** The page that shows what merging an account's spares would do, before `character` does it. `copies` are all of the

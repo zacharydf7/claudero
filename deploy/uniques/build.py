@@ -601,7 +601,7 @@ def item_db_block(equip):
         else:
             item.update(unique_limits(u))
         item.update(unique_stats(u))
-        if u.look and 'View' in equip[u.look]:
+        if 'View' in equip.get(u.look, {}):
             item['View'] = equip[u.look]['View']
         item['Flags'] = {'DropEffect': 'RED_PILLAR'}
         lines = script_lines(u, base)

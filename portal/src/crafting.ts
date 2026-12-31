@@ -357,7 +357,7 @@ const ANY_AMOUNT = new RegExp([AMOUNT, ...UNSIGNED].map(({ source }) => source).
 export const MOST = { attack: 40, element: 45, other: 40 };
 /** How an effect says that an amount lowers the damage its wearer takes, and that it's from an element. */
 const LESS_DAMAGE = /% less damage$|\bdamage taken[^,.:;]* -\d+%.{0,12}$/i;
-const RAISED_ATTACK = /(?<!\.)\bM?ATK (?:\+\d+%.*, up to )?\+\d+%$/;
+const RAISED_ATTACK = /(?<!\.)\bM?ATK (?:\+\d+%.*(?:, | \()up to )?\+\d+%$/;
 const ELEMENT_DAMAGE = /\b(?:Neutral|Water|Earth|Fire|Wind|Poison|Holy|Shadow|Dark|Ghost|Undead) (?:attacks|element|damage)\b/;
 
 /** How an effect says that it gives an amount for each of something. */

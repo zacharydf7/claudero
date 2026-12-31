@@ -17,6 +17,8 @@ import { buildCheckPage } from "./buildViews.ts";
 import { buildCheck } from "./calc/check.ts";
 import { Game } from "./calc/game.ts";
 import { savedAccountLayer } from "./calc/status.ts";
+import { collectionItems, inCollection, rankLines, setOf, shownCopy } from "./collection.ts";
+import { collectionPage, rankTable } from "./collectionViews.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   attunedFrom, canKnot, canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting,
@@ -1734,7 +1736,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const { character, copies, knots } = await loadCopies(c, accountId, wholeNumber(c.req.query("char")));
     const ofItem = copies.filter(({ unique }) => unique === wholeNumber(c.req.query("item")));
-    if (character && ofItem.length) return page(c, "Uniques", uniqueCopiesPage(database, character, ofItem, knots));
+    if (character && ofItem.length) {
+      const { stack } = shownCopy(ofItem), rank = ofItem[0].rank - 1;
+      return page(c, "Uniques", uniqueCopiesPage(database, character, ofItem, knots,
+        rankTable(rankLines(crafting, database, stack, rank), rank, stack, ofItem.length,
+          !!setOf(database.item.get(stack.itemId)))));
+    }
     const spare = findSpare(copies, knots, c.req.query("spare"));
     if (!character || !spare) return c.redirect("/uniques");
     const have = haveIn(await store.itemHoldings(accountId, [crafting.materials.dust]), character);
@@ -1791,6 +1798,21 @@ export function createApp(options: AppOptions): Hono<Env> {
       return showCrafting(c, charId, "Your copies have changed since. Reload the merge page and look again.");
     }
     return sendCrafting(c, accountId, character.charId, "UniqueMerge", mergeRequests(plan, pick.keep), {});
+  });
+
+  // Every unique, set piece and Masterwork: ?show=, ?kind=, ?tier=, ?slot= and ?wearer= narrow the list.
+  app.get("/uniques/collection", async (c) => {
+    const { accountId } = me(c);
+    const { character, copies, rank } = await loadCopies(c, accountId);
+    const numbers = await store.accountNumbers(accountId, ["#CollU", "#CollS"]);
+    const [unique, set] = ["#CollU", "#CollS"].map((key) => numbers.get(key) ?? []);
+    const items = collectionItems(crafting, database, uniques, copies, rank, { unique, set },
+      (id) => obtainable.isHidden("items", id));
+    const text = (name: string) => c.req.query(name) ?? "";
+    const pick = { show: text("show"), kind: text("kind"), tier: wholeNumber(text("tier")) ?? 0, slot: text("slot"),
+      wearer: text("wearer") };
+    return page(c, "Uniques", collectionPage(uniques, items, items.filter((item) => inCollection(uniques, pick, item)),
+      pick, character));
   });
 
   app.get("/uniques/history", async (c) =>

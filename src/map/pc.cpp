@@ -4443,10 +4443,6 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.learns += val;
 			break;
-		case SP_CROWD_RATE: // bonus bCrowdRate,n;
-			if (sd->state.lr_flag != LR_FLAG_ARROW)
-				sd->bonus.crowd_rate += val;
-			break;
 		case SP_HATS: // bonus bHats,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				hats_gear(*sd, static_cast<uint8>(val));
@@ -4948,6 +4944,12 @@ void pc_bonus2(map_session_data *sd,int32 type,int32 type2,int32 val)
 		}
 
 		pc_bonus_regen(sd->hp_regen, type2, val);
+		break;
+	case SP_CROWD_RATE: // bonus2 bCrowdRate,m,n;
+		if (sd->state.lr_flag != LR_FLAG_ARROW) {
+			sd->bonus.crowd_most = max(type2, 1);
+			sd->bonus.crowd_rate = val;
+		}
 		break;
 	case SP_REGEN_PERCENT_HP: // bonus2 bRegenPercentHP,n,t;
 		if (sd->state.lr_flag == LR_FLAG_ARROW)

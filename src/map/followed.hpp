@@ -34,9 +34,8 @@ constexpr t_tick FOLLOWED_RESTS = 10000;
 /// How long followers trail whoever beat their god, and the percent harder that player hits for each
 constexpr t_tick FOLLOWING_TIME = 30000;
 constexpr int32 FOLLOWING_HARDER = 3;
-/// How close to a player with bCrowdRate a monster has to be to count for it, in cells, and how many count at most
+/// How close to a player with bCrowdRate a monster has to be to count for it, in cells
 constexpr int32 CROWD_CELLS = 5;
-constexpr int32 CROWD_MOST = 10;
 /// A god with mob_db.yml's Swaps trades places with a follower when a hit takes this percent of its HP, at most once in
 /// this many milliseconds.
 constexpr int32 SWAPPED_HIT = 5;

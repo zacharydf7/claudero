@@ -1806,6 +1806,34 @@ test("uniques_ShouldShowThenSendAMergeOfEverySpare_WhenTheAccountHasSome", async
   assert.match(await (await get("/crafting", cookie)).text(), /Give the Collector 6 spare copies of 2 items/);
 });
 
+test("collection_ShouldLeadToCopiesOrTheDatabase_WhenAnItemIsOwnedOrMissing", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.equal((await get("/uniques/collection")).status, 302);
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, refine: 4 }]);
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", [...Array(10).fill(0), 6]]]));
+  const all = await (await get("/uniques/collection", cookie)).text();
+  assert.match(all, /You've found 1 of \d+ uniques, 0 of \d+ set pieces and 0 of \d+ Masterworks/);
+  assert.match(all, /<a class="find"\s+href="\/uniques\/rank\?char=150000&amp;item=61010">[^]*?Rank 6<\/span><\/a>/);
+  assert.match(all, /<a class="find missing"\s+href="\/database\/items\/61503">[^]*?not found yet<\/span>/);
+  const missing = await (await get("/uniques/collection?show=missing&kind=unique&tier=5", cookie)).text();
+  assert.match(missing, /items\/61503"/);
+  assert.doesNotMatch(missing, /item=61010|items\/61587/);
+  assert.match(await (await get("/uniques/collection?kind=other", cookie)).text(), /Nothing here matches/);
+});
+
+test("uniques_ShouldSayWhatTheNextRanksGive_WhenAnItemsCopiesAreShown", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, refine: 4 }]);
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", [...Array(10).fill(0), 12]]]));
+  const copies = await (await get("/uniques/rank?char=150000&item=61010", cookie)).text();
+  assert.match(copies, /What its ranks give[^]*This is for your copy at \+4\.[^]*<th>At rank 12<\/th>/);
+  assert.match(copies, /<td>All stats \+1<\/td><td><strong>Rank 15:<\/strong> All stats \+2<\/td>/);
+});
+
 test("uniques_ShouldListWhatWasGiven_WhenTheAccountHasRaisedRanks", async () => {
   const { get, signIn, store } = setup();
   const cookie = await signIn();

@@ -1058,7 +1058,7 @@ OnNPCKillEvent:
 		.@keep = 20 + 25 * callfunc("F_UniqueStep", 61767);
 		if (!@charge61767)
 			deletearray @stairkind;
-		if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) < 5) {
+		if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) * 10 < 5 * (10 - min(5, wornrank(61767)))) {
 			@stairkind[getarraysize(@stairkind)] = killedrid;
 			callfunc "F_UniqueCharge", 61767, 5, .@keep, "Kinds";
 		} else
@@ -1124,7 +1124,7 @@ OnNPCKillEvent:
 	// Trophy Hunter's Crest
 	if (isequipped(61203)) {
 		.@race = getmonsterinfo(killedrid, MOB_RACE);
-		.@n = .@race == @trophyrace ? min(10, @trophy + 1) : 1;
+		.@n = .@race == @trophyrace ? min(10 - min(5, wornrank(61203)), @trophy + 1) : 1;
 		if (.@race != @trophyrace || .@n != @trophy) {
 			@trophyrace = .@race;
 			@trophy = .@n;
@@ -4745,7 +4745,7 @@ function	script	F_UniqueEvent	{
 			@fairskill = @skillused;
 			@faircopies = 0;
 		}
-		if (@faircopies < 5 + 2 * callfunc("F_UniqueStep", 61722)) {
+		if (@faircopies * 10 < (5 + 2 * callfunc("F_UniqueStep", 61722)) * (10 - min(5, wornrank(61722)))) {
 			@faircopies++;	// this use's damage is already worked out, so it's the next one that gains
 			if (@faircopies > 1)
 				showscript "Draft " + @faircopies, getcharid(3), SELF;
@@ -5090,7 +5090,7 @@ function	script	F_UniqueEvent	{
 		if (@uniquecast)
 			break;
 		.@now = gettimetick(0);
-		.@wait = 3000 - 1000 * callfunc("F_UniqueStep", 61762);
+		.@wait = (3000 - 1000 * callfunc("F_UniqueStep", 61762)) * (10 - min(5, wornrank(61762))) / 10;
 		if (.@now >= @chargeend61762) {
 			@grown = @hittarget;
 			@grownext = .@now + .@wait;

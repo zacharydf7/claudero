@@ -195,7 +195,7 @@ static int32 followed_crowd(map_session_data &sd)
 			return battle_check_target(va_arg(ap, block_list *), bl, BCT_ENEMY) > 0 && !status_isdead(*bl) ? 1 : 0;
 		}, &sd, CROWD_CELLS, BL_MOB, &sd);
 	}
-	return std::min(sd.crowd.count, CROWD_MOST);
+	return std::min(sd.crowd.count, sd.bonus.crowd_most);
 }
 
 /// What's left of a hit on a god that its followers stand by, or what a player's hit comes to with some of their own
@@ -216,7 +216,7 @@ int64 followed_damage(const block_list &src, const block_list &bl, int64 damage)
 			rate += FOLLOWING_HARDER * std::min(sce->val1, FOLLOWED_MOST);
 		rate += sd->bonus.followed_rate * followers;
 		if (sd->bonus.crowd_rate != 0)
-			rate += sd->bonus.crowd_rate * followed_crowd(*sd);
+			rate += sd->bonus.crowd_rate * followed_crowd(*sd) / sd->bonus.crowd_most;
 		if (bl.type == BL_MOB && static_cast<const mob_data &>(bl).thread != 0)
 			rate += sd->bonus.tied_rate;
 	}

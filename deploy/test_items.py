@@ -169,6 +169,15 @@ class ItemDbTests(unittest.TestCase):
         self.assertEqual([entry for entry in cards
                           if set(re.findall(r'dentifiedResourceName = "(.*?)"', entry)) != {icon}], [])
 
+    def test_items_should_have_an_icon_when_players_can_get_them(self):
+        # deploy/database/build.py leaves the icon out when the client doesn't have the picture its item table names.
+        own = set(map(int, re.findall(r'^  - Id: (\d+)$', (self.ROOT / 'db/import/item_db.yml').read_text(
+            encoding='utf-8'), re.M)))
+        hidden = json.loads((self.ROOT / 'portal/src/obtainable.json').read_text(encoding='utf-8'))['hidden']['items']
+        items = json.loads((self.ROOT / 'portal/src/database.json').read_text(encoding='utf-8'))['items']
+        self.assertEqual([item['name'] for item in items
+                          if item['id'] in own.difference(hidden) and 'icon' not in item], [])
+
     def test_import_item_db_should_define_each_id_once_when_given_the_import_item_db(self):
         # A second entry with the same ID replaces the first one.
         text = (self.ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')

@@ -38,9 +38,8 @@ BONUS = {
     'bUnnoticed': 4,
     # Going back instead of dying, so many times an hour (the Pallet Jewel): one mechanic at 20.
     'bGoBack': 1,
-    # Percent more damage for each of up to five followers a small god has, and for each of up to ten monsters around
-    # (the Platform Shoes): one mechanic at 3.
-    'bFollowedRate': 5, 'bCrowdRate': 7,
+    # Percent more damage for each of up to five followers a small god has: one mechanic at 3.
+    'bFollowedRate': 5,
     # The jobs of Folio's hats, by their bits: all three (the Registrar's Three Hats) are one mechanic.
     'bHats': 3,
     # The percent of a hit that whatever's nearest to the target takes as well: one mechanic at 30 (Strings Attached). And

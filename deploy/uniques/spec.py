@@ -5116,8 +5116,11 @@ OnPillar:
     # Factory's presents and the Isle of Bios's laughing reaper (#205). The Sky Fortress's, the Temple of the Demon
     # God's, the Water Garden's and the Villa of Deception's are with the Tier 6 ones (#236, #237).
     Unique(61543, 'Warband Drape', 2501, 50, [], 'Cut from a banner that never once stood alone.', [
-        ('For each monster within 5 cells, up to 8: ATK and MATK +2%, and damage taken from monsters -1%',
-         'bonus bAtkRate,2*@horde; bonus bMatkRate,2*@horde; bonus2 bSubRace,RC_All,@horde;'),
+        ('For each monster within 5 cells, ATK and MATK +2% (up to +16%) and damage taken from monsters -1% (up to '
+         '-8%). Each monster counts as two at rank 5',
+         '.@rate = min(16, 20 * @horde / (10 - min(5, wornrank(61543))));\n'
+         'bonus bAtkRate,.@rate; bonus bMatkRate,.@rate;\n'
+         'bonus2 bSubRace,RC_All,min(8, 10 * @horde / (10 - min(5, wornrank(61543))));'),
         ('Max HP +8%', 'bonus bMaxHPrate,8;'),
     ], [(9, 9, 18), (1, 550, 1100), (220, 10, 15)],
         labels='''// Warband Drape: once a second, how many monsters stand near the wearer.
@@ -6226,9 +6229,11 @@ OnStitch:
         exclusive=True, look=2603),
     Unique(61722, 'The Fair Copy', 2235, 200, [], 'By now, every line of it is yours.', [
         ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
-        ('Use the same skill again, and it does 8% more damage each time, up to +40%. Another skill starts a new page',
+        ('Use the same skill again, and it does 8% more damage each time (16% more at rank 5), up to +40%. Another '
+         'skill starts a new page',
          'autobonus3 "{}",1000,1,0,EVENT;'),
-        (None, 'if (@faircopies) bonus2 bSkillAtk,@fairskill,8*@faircopies;'),
+        (None, 'if (@faircopies) bonus2 bSkillAtk,@fairskill,min(getrefine() >= 15 ? 56 : 40, '
+               '80 * @faircopies / (10 - min(5, wornrank(61722))));'),
     ], step='up to +56%', event='''// Blessing yourself isn't writing. A ground skill has no target, and getunittype(0) would be the wearer's type.
 if (@skilltarget && getunittype(@skilltarget) == BL_PC)
 	break;
@@ -6236,7 +6241,7 @@ if (@skillused != @fairskill) {
 	@fairskill = @skillused;
 	@faircopies = 0;
 }
-if (@faircopies < 5 + 2 * callfunc("F_UniqueStep", 61722)) {
+if (@faircopies * 10 < (5 + 2 * callfunc("F_UniqueStep", 61722)) * (10 - min(5, wornrank(61722)))) {
 	@faircopies++;	// this use's damage is already worked out, so it's the next one that gains
 	if (@faircopies > 1)
 		showscript "Draft " + @faircopies, getcharid(3), SELF;
@@ -6370,15 +6375,15 @@ for (.@n = callfunc("F_UniqueAreaCast", @skillused, @skilllevel, @skillx, @skill
     # Thanatos Tower's, from the Broken Memory of Thanatos (npc/custom/thanatos_tower.txt).
     Unique(61767, 'All Those Stairs', 2405, 215, [], 'He carried them all down. You only have to go up.', [
         ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
-        ('Each new kind of monster you kill makes you do 5% more damage, up to five kinds. You forget them all after 20 '
-         'seconds without a kill', None),
-        (None, 'if (@charge61767) { bonus2 bAddClass,Class_All,5*@charge61767; '
-               'bonus2 bMagicAddClass,Class_All,5*@charge61767; }'),
+        ('Each new kind of monster you kill makes you do 5% more damage (10% more at rank 5), up to +25%. You forget '
+         'them all after 20 seconds without a kill', None),
+        (None, 'if (@charge61767) { .@n = min(25, 50 * @charge61767 / (10 - min(5, wornrank(61767)))); '
+               'bonus2 bAddClass,Class_All,.@n; bonus2 bMagicAddClass,Class_All,.@n; }'),
         ('Max HP +3100, movement speed +10%', 'bonus bMaxHP,3100; bonus bSpeedRate,10;'),
     ], step='after 45 seconds', kill='''.@keep = 20 + 25 * callfunc("F_UniqueStep", 61767);
 if (!@charge61767)
 	deletearray @stairkind;
-if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) < 5) {
+if (inarray(@stairkind, killedrid) < 0 && getarraysize(@stairkind) * 10 < 5 * (10 - min(5, wornrank(61767)))) {
 	@stairkind[getarraysize(@stairkind)] = killedrid;
 	callfunc "F_UniqueCharge", 61767, 5, .@keep, "Kinds";
 } else
@@ -6698,13 +6703,14 @@ if (!@skillground && getunittype(@skilltarget) != BL_MOB)	// without a target, t
 		}'''), jobs='all', exclusive=True, look=2409),
     Unique(61762, 'Hand-Me-Down', 2305, 215, [], "You'll grow into it.", [
         ('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;'),
-        ('You grow into a fight: for every 3 seconds you keep hitting the same monster, you do 4% more damage, up to +20%. '
-         "If you don't hit it for 5 seconds, you start over", 'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+        ('You grow into a fight: for every 3 seconds you keep hitting the same monster, or 1.5 at rank 5, you do 4% '
+         "more damage, up to +20%. If you don't hit it for 5 seconds, you start over",
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
         (None, 'if (@charge61762) { bonus2 bAddClass,Class_All,4*@charge61762; '
                'bonus2 bMagicAddClass,Class_All,4*@charge61762; }'),
         ('Max HP +3100, MDEF +24', 'bonus bMaxHP,3100; bonus bMdef,24;'),
-    ], step='for every 2 seconds', event='''.@now = gettimetick(0);
-.@wait = 3000 - 1000 * callfunc("F_UniqueStep", 61762);
+    ], step='for every 2 seconds, or 1 at rank 5', event='''.@now = gettimetick(0);
+.@wait = (3000 - 1000 * callfunc("F_UniqueStep", 61762)) * (10 - min(5, wornrank(61762))) / 10;
 if (.@now >= @chargeend61762) {
 	@grown = @hittarget;
 	@grownext = .@now + .@wait;
@@ -6727,10 +6733,11 @@ if (.@now >= @grownext) {
     # And so do the Vacancy's (#312).
     Unique(61769, 'Platform Shoes', 2405, 235, [], 'Everything he promised is in there.', [
         ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
-        ('You do 3% more damage for each monster within 5 cells of you, up to 10 of them',
-         'bonus bCrowdRate,3 + (getrefine() >= 15);'),
+        ('You do 3% more damage for each monster within 5 cells of you, or 6% at rank 5, up to +30%. Each rank past 5 '
+         'adds 1% to that limit',
+         'bonus2 bCrowdRate,10 - min(5, wornrank(61769)),(getrefine() >= 15 ? 40 : 30) + max(0, wornrank(61769) - 5);'),
         ('Max HP +3300, movement speed +10%', 'bonus bMaxHP,3300; bonus bSpeedRate,10;'),
-    ], step='4%', jobs='all', exclusive=True, look=2445),
+    ], step='4%, up to +40%', jobs='all', exclusive=True, look=2445),
     Unique(61770, "Registrar's Three Hats", 5108, 235, [], 'One on top of another. They still have her initials '
            'in them.', [
         ('All stats +14, ATK +14%, MATK +14%', 'bonus bAllStats,14; bonus bAtkRate,14; bonus bMatkRate,14;'),
@@ -7132,7 +7139,7 @@ if (!getarraysize(.@partner)) {
 for (.@turn = callfunc("F_UniqueStep", 61788); .@turn >= 0; .@turn--) {
 	for (.@i = 0; .@i < getarraysize(.@partner); .@i++)
 		uniquecast "SS_KAGENOMAI", %s, .@partner[.@i];
-}''' % lv('SS_KAGENOMAI'), look=2882),
+}''' % lv('SS_KAGENOMAI'), look=6933),
     Unique(61789, 'Quiet Zone', 2503, 235, ['NW_MAGAZINE_FOR_ONE', 'NW_THE_VIGILANTE_AT_NIGHT', 'NW_WILD_FIRE'],
            'Strictly enforced.', unmade('garment', 'DEX', 'AGI', 'CON') + [
         ('Magazine for One, The Vigilante at Night and Wild Fire damage +80%',
@@ -7509,7 +7516,8 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
         kill='if (rand(100) < 25)\n\tcallfunc "F_UniqueAreaCast", "MG_FIREBALL", 5, .@x, .@y, 3, 3, killedgid;',
         look=2627),
     Unique(61194, 'Heirloom Signet', 2611, 22, [], 'Every hand that wore it left it a little heavier.', [
-        ('All stats +1 for every 20 Legacy levels (up to +5)', 'bonus bAllStats,min(5, #LegacyLv / 20);'),
+        ('All stats +1 for every 20 Legacy levels (up to +5), or for every 10 at rank 5',
+         'bonus bAllStats,min(5, #LegacyLv / (20 - 2 * min(5, wornrank(61194))));'),
         ('Legacy XP from kills +25%', None),
     ], [(1, 150, 300), (2, 35, 70), (242, 10, 15)]),
     Unique(61195, "Naturalist's Spectacles", 2203, 28, [], 'Ground to see the small things that matter.', [
@@ -7607,12 +7615,13 @@ OnBreakFree:
 	end;''', look=2218),
     Unique(61203, "Trophy Hunter's Crest", 2220, 72, [], 'It hungers for one kind of head at a time.', [
         ('ATK +7% and MATK +7%', 'bonus bAtkRate,7; bonus bMatkRate,7;'),
-        ('Each kill of the same race in a row gives +2% damage against that race (up to +20%); killing another race '
-         'starts over',
-         'bonus2 bAddRace,@trophyrace,2*@trophy; bonus2 bMagicAddRace,@trophyrace,2*@trophy;'),
+        ('Each kill of the same race in a row gives +2% damage against that race, or +4% at rank 5 (up to +20%); '
+         'killing another race starts over',
+         '.@n = min(20, 20 * @trophy / (10 - min(5, wornrank(61203))));\n'
+         'bonus2 bAddRace,@trophyrace,.@n; bonus2 bMagicAddRace,@trophyrace,.@n;'),
     ], [(3, 12, 24), (6, 12, 24), (244, 40, 60)],
         kill='''.@race = getmonsterinfo(killedrid, MOB_RACE);
-.@n = .@race == @trophyrace ? min(10, @trophy + 1) : 1;
+.@n = .@race == @trophyrace ? min(10 - min(5, wornrank(61203)), @trophy + 1) : 1;
 if (.@race != @trophyrace || .@n != @trophy) {
 	@trophyrace = .@race;
 	@trophy = .@n;
