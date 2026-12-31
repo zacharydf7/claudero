@@ -181,9 +181,18 @@ bool piece_throw(block_list &who, int16 x, int16 y)
 	unit_stop_walking(nd, USW_FORCE_STOP);
 	if (sd != nullptr)
 		piece_flies(*nd, piece);
-	if (piece.kind == PIECE_MOUNTAIN)	// A player's is their own blow, and hurts nobody but monsters.
-		struck_blow(*nd, { nd->m, x, y, PIECE_CELLS[PIECE_MOUNTAIN], flies, sd != nullptr ? 0 : PIECE_HURTS,
-			sd != nullptr ? who.id : 0 });
+	if (piece.kind == PIECE_MOUNTAIN) {	// A player's is their own blow. It only Strikes monsters, and takes nobody's HP.
+		s_hammer blow;
+
+		blow.m = nd->m;
+		blow.x = x;
+		blow.y = y;
+		blow.cells = PIECE_CELLS[PIECE_MOUNTAIN];
+		blow.warns = flies;
+		blow.hurts = sd != nullptr ? 0 : PIECE_HURTS;
+		blow.by = sd != nullptr ? who.id : 0;
+		struck_blow(*nd, blow);
+	}
 	return true;
 }
 
