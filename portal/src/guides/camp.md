@@ -1,8 +1,8 @@
 # Camp services
 
 Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
-Master who hires out mercenaries. Hunter's Rest and Dunewatch also have a Ghostwriter, who finishes their act for your
-other characters.
+Master who hires out mercenaries. Hunter's Rest, Dunewatch and Vinehaven also have a Ghostwriter, who finishes their act
+for your other characters.
 
 ## The Camp Cook
 
@@ -217,18 +217,20 @@ The Cleric's perks:
 ## The Ghostwriter
 
 Once one of your characters has finished every quest of an act, main and side, the Ghostwriter in its camp can finish
-the act for your other characters, at any level. He writes Act 1 in Hunter's Rest and Act 2 in Dunewatch. Daily quests
-don't count, and neither do Emberfall's and the Glassfall's, which only open once you've beaten the Valkyrie Queen. He
-leaves those to you.
+the act for your other characters, at any level. He writes Act 1 in Hunter's Rest, Act 2 in Dunewatch and Act 3 in
+Vinehaven. Daily quests don't count, and neither do those of Emberfall, the Glassfall and the Tidefall, which only open
+once you've beaten the Valkyrie Queen. He leaves those to you.
 
-- **The price:** 1,000,000 zeny for Act 1 and 2,000,000 for Act 2, for a character that hasn't finished any of the act,
-  and less for one that has. You only pay for the quests that are left.
+- **The price:** 1,000,000 zeny for Act 1, 2,000,000 for Act 2 and 3,000,000 for Act 3, for a character that hasn't
+  finished any of the act, and less for one that has. You only pay for the quests that are left.
 - **What you get:** the quests are done, with everything they open, such as the road to the next act. The act's
-  skill point comes with them, and so does its lasting reward: The Herbalist's Satchel's 2 stat points for Act 1, or The
-  Silted Well's extra 3% Max HP for Act 2. A character that hasn't reached its second class yet gets the skill point when
-  it does.
-- **What you don't get:** the experience, zeny, items and titles that the quests pay.
-- **Your choices:** he makes the ones this character hasn't made yet, listed below.
+  skill point comes with them, and so does its lasting reward: The Herbalist's Satchel's 2 stat points for Act 1, The
+  Silted Well's extra 3% Max HP for Act 2, or The Drowned Hymns' 5 stat points for Act 3. A character that hasn't reached
+  its second class yet gets the skill point when it does.
+- **What you don't get:** the experience, zeny, items and titles that the quests pay. Act 3's title
+  Paper Trail is lost too if you're still missing one of the Open Ledger's six seals from before the Tyrant's Throne,
+  because you can't find those anymore.
+- **Your choices:** he makes the ones this character hasn't made yet, listed below. Act 3 doesn't have any.
 - **His choices in Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the
   fen and Wick's ghost keeps the ring.
 - **His choices in Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex

@@ -71,6 +71,9 @@ class PlaceTests(unittest.TestCase):
         self.assertIn('sd->progressbar.npc_id = 0;', engine)
         self.assertIn('sd->progressbar.timeout = 0;', engine)
 
+    def test_a_trunk_should_stop_weighing_when_its_quest_is_finished_without_it(self):
+        self.assertRegex(SCRIPT, r'(?s)\nS_Players:.*?if \(checkquest\(93066\) == 2\)[^\n]*\n\t+A3Trunk = 0;.*?if \(A3Trunk\)\n')
+
     def test_quest_log_should_give_the_skippers_spot_when_called(self):
         x, y = re.search(r'^a3_wreck,(\d+),(\d+),4\tscript\tSkipper Nance#', SCRIPT, re.M).groups()
         self.assertIn(f'Nance is at the landing, where you come in ({x}, {y}).',

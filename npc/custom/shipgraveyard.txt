@@ -164,6 +164,8 @@ S_Players:
 		.@aid = .@aids[.@i];
 		if (!attachrid(.@aid))
 			continue;
+		if (checkquest(93066) == 2)	// the Ghostwriter (ghostwriter.txt) can finish it while a trunk is on the way
+			A3Trunk = 0;
 		getmapxy .@m$, .@x, .@y, BL_PC;
 		.@alive = Hp > 0;
 		.@w = callfunc("F_WreckAt", .@x, .@y);

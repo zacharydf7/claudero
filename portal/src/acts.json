@@ -7165,7 +7165,8 @@
        5
       ]
      ],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 93010,
@@ -7185,7 +7186,8 @@
        "label": "perches",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 93011,
@@ -7205,7 +7207,8 @@
        "label": "bells",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 93012,
@@ -7218,7 +7221,8 @@
      "description": "Hesper wants to run the Saltmere ferry again: eleven people are waiting for her on the far side. She needs planks from the Rotmire Mangrove (Sound Wood), her sail from the Stormtide Coast (Ahead of the Tide) and her pilot from the Coral Sanctum (The Blind Pilot), in any order. Return to her at the south end of the mangrove's north bank once she has all three.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 93013,
@@ -7231,7 +7235,8 @@
      "description": "There is good wood behind the rot in the Rotmire Mangrove's ring trees. Find a ring whose tree has turned red, defeat the monsters around it, then click the tree to cut the rot out. A hit interrupts you. Take one plank from each of three different trees to Hesper, at the south end of the north bank.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 93014,
@@ -7244,7 +7249,8 @@
      "description": "The ferry's sail is in the wreck at (320, 250), in the east of the Stormtide Coast. Take it out at low tide and walk it to Tidewatcher Aldous (72, 359), by the coast's waypoint, before the tide turns. If you warp, use a Fly Wing or die on the way, it goes back to the wreck.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 93015,
@@ -7264,7 +7270,8 @@
        "label": "pilot",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 93016,

@@ -3,7 +3,7 @@
 //= finished all of them. He stands with the keepers of each camp whose act he can write.
 //= - #ActsWritten has a bit for each act (1 << act - 1) whose main and side quests a character of the account has all
 //=   finished. It stays when that character is deleted. The daily ones don't count, and neither do those that only open
-//=   after a later act (.Leaves), Emberfall's in Act 1 and the Glassfall's in Act 2: he leaves both to the player.
+//=   after a later act (.Leaves), Emberfall's in Act 1, the Glassfall's in Act 2 and the Tidefall's in Act 3.
 //= - He costs 1,000,000 zeny for each act up to and including this one (Act 2 costs 2,000,000), less the share of the
 //=   quests that the character has finished already.
 //= - The quests' rewards are lost, their titles too, but not the act quest's skill point and the side quest's boon
@@ -123,11 +123,11 @@ OnInit:
 	// The quests he leaves to the player: each act's daily ones, and those that only open after a later act, with the
 	// name of their area
 	setarray .Leaves, 91005, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113, 92005, 92009, 92010, 92011, 92012,
-		92013, 92014, 92015, 92016, 92024, 92034;
-	setarray .Later$[1], "Emberfall", "the Glassfall";
-	setarray .SkillQuest[1], 90002, 90101;
+		92013, 92014, 92015, 92016, 92024, 92034, 93005, 93009, 93010, 93011, 93012, 93013, 93014, 93015;
+	setarray .Later$[1], "Emberfall", "the Glassfall", "the Tidefall";
+	setarray .SkillQuest[1], 90002, 90101, 90201;
 	// What the act's side quest gives for good (boons.txt)
-	setarray .Boon$[1], "your stat points", "your extra 3% Max HP";
+	setarray .Boon$[1], "your stat points", "your extra 3% Max HP", "your stat points";
 	// What an act's quests leave up to the player: the variable that keeps it, what it is for the first way it can go,
 	// and what he says that is. One that's kept without a choice says nothing.
 	setarray .Settles1$, "WolfChoice", "A1Verdict", "A1Village", "A1Ring", "A1Pilgrim", "A1Lamps";
@@ -139,15 +139,21 @@ OnInit:
 	setarray .Says2$, "you left the Burrow's young be", "Inspector Farrow got the tomb robber",
 		"you dug Vex Calloway out", "you took the Sun King's crown (I can't give you that, it's ink)",
 		"Brakk got his toolbox back", "", "", "";
+	setarray .Settles3$, "A3Trunks";
+	setarray .To3, 31;
+	setarray .Says3$, "";
 	// The quest log's notes on clues (F_ClueNotes), which only their own quests would take away
 	setarray .Notes1, 97001, 97006;
 	setarray .Notes2, 97026, 97027, 97028, 97029, 97030, 97031, 97032, 97033, 97034, 97035, 97037, 97038;
-	// The bound items that its quests ask for, which nobody else would take
+	setarray .Notes3, 97003, 97040, 97041, 97042, 97043, 97044, 97045, 97046, 97047, 97048, 97051, 97052, 97053, 97054,
+		97055, 97056, 97059, 97060, 97063;
+	// The bound items that its quests ask for, which nobody else would take. Act 3 has none.
 	setarray .Items1, 60044, 60334, 60335, 60366, 60367, 60368, 60369, 60370, 60382, 60383, 60487;
 	setarray .Items2, 60618;
 	end;
 }
 a2_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a2	1_M_LIBRARYMASTER
+a3_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a3	1_M_LIBRARYMASTER
 
 // Notices when a character finishes the last of an act's quests, or has already when they log in.
 -	script	ActsWritten	-1,{
@@ -174,6 +180,6 @@ OnPCQuestDoneEvent:
 	end;
 
 OnInit:
-	.Acts = 2;	// those he stands in the camp of
+	.Acts = 3;	// those he stands in the camp of
 	end;
 }

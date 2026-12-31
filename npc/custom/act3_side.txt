@@ -158,7 +158,8 @@ a3_fild03,357,281,4	script	Webwood Ranger	4_F_JOB_HUNTER,{
 		getitem 60023, 1;	// Silver Key
 		close;
 	default:
-		achievementcomplete 290008;	// for whoever finished this when it asked for four
+		if (A3Cocoons == 15)	// for whoever finished this when it asked for four
+			achievementcomplete 290008;
 		mes "The road's safer now. I've started burning any silk that crosses it.";
 		close;
 	}
