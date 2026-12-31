@@ -106,7 +106,7 @@ class RiftSetTests(unittest.TestCase):
 
     def test_sets_should_keep_their_places_when_an_area_is_added(self):
         """Accounts (#LegacyAlb) and Regional Albums know a set by its place in the list."""
-        self.assertEqual([i for i, (heading, *_) in enumerate(sets.AREAS) if heading == HEADING], [*range(85, 138)])
+        self.assertEqual([i for i, (heading, *_) in enumerate(sets.AREAS) if heading == HEADING], [*range(85, 138), 143])
 
     def test_ranges_should_match_the_album_script_when_given_album_txt(self):
         script = (ROOT / 'npc/custom/album.txt').read_text(encoding='utf-8')

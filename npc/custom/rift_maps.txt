@@ -15,8 +15,8 @@ OnInit:
 	// $@RiftFind$: what the search finds it by, "|<monster>:<percent of the map> <words>" for each kind of
 	// monster, and first the map's own names, with 0 for the monster (rift_search.txt).
 	setarray $@RiftPool$[1], "Act 1", "Act 2", "Act 3", "Act 4", "Act 5", "The Tidefall", "Skyfall", "The Forge's Heart", "The Unmade", "Emberfall", "Soulfall";
-	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309, 314, 320, 327;
-	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5, 6, 7, 17;
+	setarray $@RiftStart[1], 0, 140, 221, 265, 284, 291, 301, 309, 314, 322, 329;
+	setarray $@RiftCount[1], 140, 81, 44, 19, 7, 10, 8, 5, 8, 7, 17;
 	$@RiftMaps$[0] = "a1_rift133"; $@RiftNames$[0] = "Oz Gorge (ra_fild07)"; $@RiftX[0] = 215; $@RiftY[0] = 32; $@RiftLevel[0] = 96;
 	$@RiftFind$[0] = "0:101 oz gorge rafild07|1782:62 roween brute wind medium card|1783:25 galion brute wind medium boss card|1784:12 stapo formless earth small card";
 	$@RiftMaps$[1] = "a1_rift076"; $@RiftNames$[1] = "Mjolnir N. (mjolnir_02)"; $@RiftX[1] = 79; $@RiftY[1] = 363; $@RiftLevel[1] = 29;
@@ -645,66 +645,70 @@ OnInit:
 	$@RiftFind$[312] = "0:101 gray wolf forest 2 gwfild02|21305:35 tumblering plant poison small card|21304:21 grey wolf brute neutral medium card|21306:21 firewind kite brute fire medium card|21307:15 phantom wolf brute ghost medium card|21303:9 ashring formless neutral small card";
 	$@RiftMaps$[313] = "a5_rift3_01"; $@RiftNames$[313] = "Glast Heim Abyss"; $@RiftX[313] = 200; $@RiftY[313] = 26; $@RiftLevel[313] = 186; $@RiftBoss[313] = 1;
 	$@RiftFind$[313] = "0:101 glast heim abyss glcas01|20368:23 contaminated raydric ar demihuman human dark shadow medium polluted archer card|20367:15 contaminated raydric demihuman human dark shadow medium polluted card|20379:13 ice ghost demon water medium card|20380:12 flame ghost demon fire medium card|20420:10 corrupted wanderer demon wind medium polluted card|20371:10 prison breaker demihuman human undead medium card|20369:8 frozen gargoyle demon water medium card|20370:8 contaminated sting formless earth medium polluted card|20421:0 corrupted spider queen demon dark shadow large boss mvp polluted card|20422:0 corrupted dark lord undead large boss mvp polluted card";
-	$@RiftMaps$[314] = "a6_rift1_05"; $@RiftNames$[314] = "Niflheim Dungeon F2"; $@RiftX[314] = 149; $@RiftY[314] = 23; $@RiftLevel[314] = 254; $@RiftBoss[314] = 1;
-	$@RiftFind$[314] = "0:101 niflheim dungeon f2 nifdun02|20936:25 disguiser demon undead medium card|20940:25 blue moon loli ruri demon water large card|20941:25 grote demon earth large card|20942:25 pierrotzoist demon dark shadow medium card|20943:0 death witch demihuman human dark shadow medium boss mvp card";
-	$@RiftMaps$[315] = "a6_rift1_00"; $@RiftNames$[315] = "Oz Labyrinth F2"; $@RiftX[315] = 142; $@RiftY[315] = 279; $@RiftLevel[315] = 200; $@RiftBoss[315] = 1;
-	$@RiftFind$[315] = "0:101 oz labyrinth f2 ozdun02|21298:41 hot molar brute neutral medium card|21299:24 volcaring formless fire small card|21297:17 spark formless fire small card|21300:17 lava toad brute fire medium card|21301:1 burning fang brute fire large boss mvp card";
-	$@RiftMaps$[316] = "a6_rift1_01"; $@RiftNames$[316] = "Rudus Disposal F4"; $@RiftX[316] = 370; $@RiftY[316] = 156; $@RiftLevel[316] = 214; $@RiftBoss[316] = 1;
-	$@RiftFind$[316] = "0:101 rudus disposal f4 experiment waste sprudus4|20929:20 giant caput formless neutral large card|20930:20 dolorian demihuman human poison medium card|20931:20 plagarion dragon neutral large card|20932:20 deadre demihuman human dark shadow medium card|20933:20 venedi brute poison medium card|20934:0 r001bestia brute dark shadow large boss mvp card";
-	$@RiftMaps$[317] = "a6_rift1_02"; $@RiftNames$[317] = "Niflheim Dungeon F1"; $@RiftX[317] = 145; $@RiftY[317] = 85; $@RiftLevel[317] = 214;
-	$@RiftFind$[317] = "0:101 niflheim dungeon f1 nifdun01|20935:25 gan ceann formless neutral medium card|20937:25 brutal murderer demihuman human neutral large card|20938:25 ghost cube undead small card|20939:25 lude gal undead small card";
-	$@RiftMaps$[318] = "a6_rift1_04"; $@RiftNames$[318] = "Amicitia General Lab F2"; $@RiftX[318] = 146; $@RiftY[318] = 274; $@RiftLevel[318] = 244; $@RiftBoss[318] = 1;
-	$@RiftFind$[318] = "0:101 amicitia general lab f2 amicitia2|20920:25 lavaeter formless fire small card|20921:25 fulgor brute water medium card|20922:25 napeo plant wind medium card|20923:25 galensis demihuman human earth medium card|20928:0 the one formless neutral large boss mvp card";
-	$@RiftMaps$[319] = "a6_rift1_03"; $@RiftNames$[319] = "Amicitia General Lab"; $@RiftX[319] = 242; $@RiftY[319] = 244; $@RiftLevel[319] = 228;
-	$@RiftFind$[319] = "0:101 amicitia general lab amicitia1|20924:25 amitera brute earth medium card|20925:25 litus demihuman human wind medium card|20926:25 fillia brute fire medium card|20927:25 vanilaqus formless water small card";
-	$@RiftMaps$[320] = "a1_rift2_01"; $@RiftNames$[320] = "Baryo Mahiwaga"; $@RiftX[320] = 40; $@RiftY[320] = 272; $@RiftLevel[320] = 108;
-	$@RiftFind$[320] = "0:101 baryo mahiwaga mafild01|2313:38 tikbalang brute wind large card|2314:38 tiyanak demon dark shadow small|2316:23 jejeling plant earth large card|2631:1 elusive tiyanak demon dark shadow small card";
-	$@RiftMaps$[321] = "a1_rift2_05"; $@RiftNames$[321] = "Rudus Disposal F1"; $@RiftX[321] = 185; $@RiftY[321] = 258; $@RiftLevel[321] = 123;
-	$@RiftFind$[321] = "0:101 rudus disposal f1 experiment waste sprudus|20361:33 dolor demihuman human poison medium card|20363:33 venenum brute poison medium card|20365:33 twin caput demihuman human dark shadow medium card";
-	$@RiftMaps$[322] = "a1_rift2_02"; $@RiftNames$[322] = "Forest"; $@RiftX[322] = 248; $@RiftY[322] = 36; $@RiftLevel[322] = 115;
-	$@RiftFind$[322] = "0:101 forest mafild02|2309:28 bungisngis demihuman human earth large card|2312:21 mangkukulam demon neutral medium card|2310:18 engkanto demihuman human neutral medium card|2315:18 wakwak demon dark shadow small card|2316:14 jejeling plant earth large card|2879:1 solid bungisngis demihuman human earth large card";
-	$@RiftMaps$[323] = "a1_rift2_06"; $@RiftNames$[323] = "Monastery Churchyard"; $@RiftX[323] = 148; $@RiftY[323] = 144; $@RiftLevel[323] = 121; $@RiftBoss[323] = 1;
-	$@RiftFind$[323] = "0:101 monastery churchyard glchyard|2481:50 nightmare wraith dead undead large|2479:19 nightmare mimic formless neutral medium|1291:17 wraith dead undead large card|2480:12 nightmare evil druid undead large|2733:1 elusive wraith dead nig undead large nightmare card|1272:1 dark lord demon undead large boss mvp card";
-	$@RiftMaps$[324] = "a1_rift2_03"; $@RiftNames$[324] = "Undersea Tunnel B6"; $@RiftX[324] = 141; $@RiftY[324] = 187; $@RiftLevel[324] = 113; $@RiftBoss[324] = 1;
-	$@RiftFind$[324] = "0:101 undersea tunnel b6 izdun05|2204:36 sedora fish water medium card|2201:30 sropho fish water medium card|2203:18 pot dofle fish water small card|2198:15 king dramoh fish water large boss card|2669:1 furious lamp rey fish water medium sedora card|2202:1 kraken fish water large boss mvp card";
-	$@RiftMaps$[325] = "a1_rift2_00"; $@RiftNames$[325] = "Bangungot Hospital F1"; $@RiftX[325] = 150; $@RiftY[325] = 9; $@RiftLevel[325] = 107;
-	$@RiftFind$[325] = "0:101 bangungot hospital f1 madun01|2311:36 manananggal demon dark shadow medium card|2314:36 tiyanak demon dark shadow small|2315:27 wakwak demon dark shadow small card|2766:2 manananggal ringleader demon dark shadow medium card";
-	$@RiftMaps$[326] = "a1_rift2_04"; $@RiftNames$[326] = "Special Border Area OS"; $@RiftX[326] = 260; $@RiftY[326] = 357; $@RiftLevel[326] = 120;
-	$@RiftFind$[326] = "0:101 special border area os spos|20355:50 heart hunter bellare demihuman human neutral medium card|20357:48 heart hunter sanare demihuman human neutral medium card|20363:2 venenum brute poison medium card";
-	$@RiftMaps$[327] = "a4_rift2_05"; $@RiftNames$[327] = "Abyss - Warrior's Way"; $@RiftX[327] = 10; $@RiftY[327] = 27; $@RiftLevel[327] = 142; $@RiftBoss[327] = 1;
-	$@RiftFind$[327] = "0:101 abyss warriors way corridor of the gld2prt|2285:25 dark hammer kobold demihuman human poison medium|2286:25 dark mace kobold demihuman human fire medium|2287:25 dark kobold archer demihuman human fire small|2284:18 dark axe kobold demihuman human wind medium|2288:4 treasure chest formless holy small boss|2817:1 furious dark hammer kobo demihuman human poison medium kobold card|2249:1 angry student pyuriel demihuman human fire medium boss mvp card|2250:1 warrior laura demihuman human fire small boss lola card";
-	$@RiftMaps$[328] = "a4_rift2_04"; $@RiftNames$[328] = "Abyss - Ancient Wind"; $@RiftX[328] = 119; $@RiftY[328] = 27; $@RiftLevel[328] = 140; $@RiftBoss[328] = 1;
-	$@RiftFind$[328] = "0:101 abyss ancient wind corridor of the gld2pay|1290:48 skeleton general undead medium card|1309:24 gajomart formless fire small card|1301:20 am mut demon dark shadow small card|2288:4 treasure chest formless holy small boss|2658:2 skeleton general ringlea undead medium ringleader card|2253:1 general daehyun demihuman human earth large boss mvp daehyon card|2254:1 samurai soheon demihuman human wind medium boss armed guard card";
-	$@RiftMaps$[329] = "a4_rift2_06"; $@RiftNames$[329] = "Abyss - Dead Man Hill"; $@RiftX[329] = 28; $@RiftY[329] = 199; $@RiftLevel[329] = 145; $@RiftBoss[329] = 1;
-	$@RiftFind$[329] = "0:101 abyss dead man hill corridor of the gld2gef|2281:62 dark shadow formless small|2282:15 dark frame demon shadow medium|2283:15 dark priest demon undead medium|2288:4 treasure chest formless holy small boss|2819:2 swift dark shadow formless small card|1302:1 dark illusion demon undead large boss card|2255:1 dark guardian kades formless shadow large boss mvp card|2256:1 rudo angel holy small boss card";
-	$@RiftMaps$[330] = "a4_rift2_01"; $@RiftNames$[330] = "Luina Guild F2"; $@RiftX[330] = 25; $@RiftY[330] = 160; $@RiftLevel[330] = 139; $@RiftBoss[330] = 1;
-	$@RiftFind$[330] = "0:101 luina guild f2 dungeon glddun022|2133:53 angra mantis insect earth medium card|1294:39 killer mantis insect earth medium card|1289:4 maya purple insect earth large boss|2901:3 swift angra mantis insect earth medium card|1147:1 maya insect earth large boss mvp card";
-	$@RiftMaps$[331] = "a4_rift2_12"; $@RiftNames$[331] = "Somatology Lab 4th Basement"; $@RiftX[331] = 245; $@RiftY[331] = 56; $@RiftLevel[331] = 142;
-	$@RiftFind$[331] = "0:101 somatology lab 4th basement laboratory lhzdun04|2223:23 celia demihuman human ghost medium card|2225:16 gertie demon poison medium card|2221:12 randel demihuman human holy medium card|2222:12 flamel demihuman human fire medium card|2224:12 chen demon water medium card|2226:12 alphoccio demihuman human wind medium card|2227:12 trentini demihuman human wind medium card|2875:1 celia ringleader demihuman human ghost medium card|2228:0 paladin randel demihuman human holy medium boss|2229:0 creator flamel demihuman human fire medium boss|2230:0 professor celia demihuman human ghost medium boss|2231:0 champion chen demihuman human water medium boss|2232:0 stalker gertie demon poison medium boss|2233:0 clown alphoccio demihuman human wind medium boss|2234:0 gypsy trentini demihuman human wind medium boss";
-	$@RiftMaps$[332] = "a4_rift2_11"; $@RiftNames$[332] = "Blooming Flower Land"; $@RiftX[332] = 205; $@RiftY[332] = 76; $@RiftLevel[332] = 142;
-	$@RiftFind$[332] = "0:101 blooming flower land eclfild01|2363:50 menblatt insect wind medium card|2364:50 petal brute wind medium card|2758:1 elusive menblatt insect wind medium card";
-	$@RiftMaps$[333] = "a4_rift2_00"; $@RiftNames$[333] = "Baldur Guild F2"; $@RiftX[333] = 119; $@RiftY[333] = 19; $@RiftLevel[333] = 139; $@RiftBoss[333] = 1;
-	$@RiftFind$[333] = "0:101 baldur guild f2 dungeon glddun012|1290:57 skeleton general undead medium card|1309:23 gajomart formless fire small card|1301:17 am mut demon dark shadow small card|2659:2 furious skeleton general undead medium card|1115:1 eddga brute fire large boss mvp card";
-	$@RiftMaps$[334] = "a4_rift2_10"; $@RiftNames$[334] = "Verus - Central Plaza"; $@RiftX[334] = 121; $@RiftY[334] = 20; $@RiftLevel[334] = 141;
-	$@RiftFind$[334] = "0:101 verus central plaza verus03|3155:33 repair robot plant wind small|3156:33 exploration rover demihuman human neutral large|3159:27 illegal promotion formless neutral small|3158:7 ruin grace believer demihuman human neutral medium";
-	$@RiftMaps$[335] = "a4_rift2_15"; $@RiftNames$[335] = "Underground Bunker"; $@RiftX[335] = 98; $@RiftY[335] = 91; $@RiftLevel[335] = 146;
-	$@RiftFind$[335] = "0:101 underground bunker unbunker|3256:38 smelly zombie formless neutral small|3255:33 smelly ghoul plant wind small|3250:13 can robot formless neutral small scrap robots card|3252:7 machine component formless dark shadow medium dr815 card|3251:5 machine component formless dark shadow small gc109 card|1051:3 thief bug insect neutral small card|1011:1 chonchon insect wind small card|1084:0 black mushroom plant earth small";
-	$@RiftMaps$[336] = "a4_rift2_13"; $@RiftNames$[336] = "Prontera Dungeon"; $@RiftX[336] = 160; $@RiftY[336] = 290; $@RiftLevel[336] = 144;
-	$@RiftFind$[336] = "0:101 prontera dungeon prtprison|3443:50 taffy brute earth medium card|3444:30 watcher formless wind small card|3442:20 frozen wolf brute water medium card";
-	$@RiftMaps$[337] = "a4_rift2_02"; $@RiftNames$[337] = "Valkyrie Guild F2"; $@RiftX[337] = 42; $@RiftY[337] = 35; $@RiftLevel[337] = 142; $@RiftBoss[337] = 1;
-	$@RiftFind$[337] = "0:101 valkyrie guild f2 dungeon glddun032|2285:27 dark hammer kobold demihuman human poison medium|2286:27 dark mace kobold demihuman human fire medium|2287:27 dark kobold archer demihuman human fire small|2284:15 dark axe kobold demihuman human wind medium|2818:2 elusive dark hammer kobo demihuman human poison medium kobold card|1296:1 kobold leader demihuman human wind medium card|1785:1 atroce brute dark shadow large boss mvp card";
-	$@RiftMaps$[338] = "a4_rift2_03"; $@RiftNames$[338] = "Britoniah Guild F2"; $@RiftX[338] = 110; $@RiftY[338] = 25; $@RiftLevel[338] = 144; $@RiftBoss[338] = 1;
-	$@RiftFind$[338] = "0:101 britoniah guild f2 dungeon glddun042|2281:57 dark shadow formless small|2282:19 dark frame demon shadow medium|2283:19 dark priest demon undead medium|2820:3 solid dark shadow formless small card|1272:1 dark lord demon undead large boss mvp card|1302:1 dark illusion demon undead large boss card";
-	$@RiftMaps$[339] = "a4_rift2_09"; $@RiftNames$[339] = "Laboratory-OPTATIO"; $@RiftX[339] = 243; $@RiftY[339] = 62; $@RiftLevel[339] = 157;
-	$@RiftFind$[339] = "0:101 laboratoryoptatio verus01|3247:50 green cenere formless wind small card|3248:25 repair robot turbo formless neutral small card|3249:25 explorer robot turbo formless neutral large exploration rover card";
-	$@RiftMaps$[340] = "a4_rift2_08"; $@RiftNames$[340] = "Sewage Treatment Plant"; $@RiftX[340] = 10; $@RiftY[340] = 149; $@RiftLevel[340] = 141;
-	$@RiftFind$[340] = "0:101 sewage treatment plant bapw02|20686:29 sewage cramp brute poison small card|20685:22 sewage venenum demon dark shadow large card|20687:22 sewage waterfall formless poison medium card|20688:22 elite bellare demihuman human ghost medium card|20680:5 heart hunter skirmisher demihuman human neutral medium card";
-	$@RiftMaps$[341] = "a4_rift2_07"; $@RiftNames$[341] = "Magic Power Plant F1"; $@RiftX[341] = 91; $@RiftY[341] = 288; $@RiftLevel[341] = 143;
-	$@RiftFind$[341] = "0:101 magic power plant f1 bapw01|20688:36 elite bellare demihuman human ghost medium card|20689:32 spell addicted dolor demihuman human ghost medium card|20690:20 released spell formless ghost medium card|20630:6 broken beta formless neutral medium|20680:6 heart hunter skirmisher demihuman human neutral medium card";
-	$@RiftMaps$[342] = "a4_rift2_16"; $@RiftNames$[342] = "Twisted Clock Tower F2"; $@RiftX[342] = 268; $@RiftY[342] = 26; $@RiftLevel[342] = 156;
-	$@RiftFind$[342] = "0:101 twisted clock tower f2 ctower2|2916:41 big ben formless earth medium card|2919:41 neo punk plant wind small card|2478:12 nightmare rideword formless neutral small|2479:3 nightmare mimic formless neutral medium|2920:1 arc elder demihuman human neutral large card|2918:1 time keeper formless neutral large nightmare timer card|2921:1 owl viscount demon neutral large boss card";
-	$@RiftMaps$[343] = "a4_rift2_14"; $@RiftNames$[343] = "Nightmare Glastheim F2"; $@RiftX[343] = 104; $@RiftY[343] = 31; $@RiftLevel[343] = 146; $@RiftBoss[343] = 1;
-	$@RiftFind$[343] = "0:101 nightmare glastheim f2 glcas02|2477:60 nightmare wander man demon wind medium|2479:19 nightmare mimic formless neutral medium|2478:10 nightmare rideword formless neutral small|2480:4 nightmare evil druid undead large|2734:2 swift wanderer nightm demon wind medium nightmare wander man card|1185:1 whisper undead ghost small|1203:1 mysteltainn formless dark shadow large boss card|1275:1 alice demihuman human neutral medium card|2483:1 nightmare baphomet demon dark shadow large boss mvp card|2485:1 nightmare chimera brute fire large boss card";
+	$@RiftMaps$[314] = "a6_rift1_03"; $@RiftNames$[314] = "Amicitia General Lab"; $@RiftX[314] = 242; $@RiftY[314] = 244; $@RiftLevel[314] = 228;
+	$@RiftFind$[314] = "0:101 amicitia general lab amicitia1|20924:25 amitera brute earth medium card|20925:25 litus demihuman human wind medium card|20926:25 fillia brute fire medium card|20927:25 vanilaqus formless water small card";
+	$@RiftMaps$[315] = "a6_rift1_06"; $@RiftNames$[315] = "Forgotten Time Zone 1"; $@RiftX[315] = 159; $@RiftY[315] = 35; $@RiftLevel[315] = 263;
+	$@RiftFind$[315] = "0:101 forgotten time zone 1 fordun01|22194:9 g blue earth spirit formless wind large boss card|22198:9 g blue flame spirit formless water large boss card|22202:9 g strong wind spirit formless large boss card|22206:9 g cold water spirit formless large boss card|22193:8 blue earth spirit formless wind medium boss card|22197:8 blue flame spirit formless water medium boss card|22201:8 strong wind spirit formless medium boss card|22205:8 cold water spirit formless medium boss card|22192:6 l blue earth spirit formless wind small card|22196:6 l blue flame spirit formless water small card|22200:6 l strong wind spirit formless small card|22204:6 l cold water spirit formless small card|22195:2 m blue earth spirit formless wind large boss card|22199:2 blue flame mutant spirit formless water large boss card|22203:2 m strong wind spirit formless large boss card|22207:2 m cold water spirit formless large boss card";
+	$@RiftMaps$[316] = "a6_rift1_00"; $@RiftNames$[316] = "Oz Labyrinth F2"; $@RiftX[316] = 142; $@RiftY[316] = 279; $@RiftLevel[316] = 200; $@RiftBoss[316] = 1;
+	$@RiftFind$[316] = "0:101 oz labyrinth f2 ozdun02|21298:41 hot molar brute neutral medium card|21299:24 volcaring formless fire small card|21297:17 spark formless fire small card|21300:17 lava toad brute fire medium card|21301:1 burning fang brute fire large boss mvp card";
+	$@RiftMaps$[317] = "a6_rift1_01"; $@RiftNames$[317] = "Rudus Disposal F4"; $@RiftX[317] = 370; $@RiftY[317] = 156; $@RiftLevel[317] = 214; $@RiftBoss[317] = 1;
+	$@RiftFind$[317] = "0:101 rudus disposal f4 experiment waste sprudus4|20929:20 giant caput formless neutral large card|20930:20 dolorian demihuman human poison medium card|20931:20 plagarion dragon neutral large card|20932:20 deadre demihuman human dark shadow medium card|20933:20 venedi brute poison medium card|20934:0 r001bestia brute dark shadow large boss mvp card";
+	$@RiftMaps$[318] = "a6_rift1_05"; $@RiftNames$[318] = "Niflheim Dungeon F2"; $@RiftX[318] = 149; $@RiftY[318] = 23; $@RiftLevel[318] = 254; $@RiftBoss[318] = 1;
+	$@RiftFind$[318] = "0:101 niflheim dungeon f2 nifdun02|20936:25 disguiser demon undead medium card|20940:25 blue moon loli ruri demon water large card|20941:25 grote demon earth large card|20942:25 pierrotzoist demon dark shadow medium card|20943:0 death witch demihuman human dark shadow medium boss mvp card";
+	$@RiftMaps$[319] = "a6_rift1_02"; $@RiftNames$[319] = "Niflheim Dungeon F1"; $@RiftX[319] = 145; $@RiftY[319] = 85; $@RiftLevel[319] = 214;
+	$@RiftFind$[319] = "0:101 niflheim dungeon f1 nifdun01|20935:25 gan ceann formless neutral medium card|20937:25 brutal murderer demihuman human neutral large card|20938:25 ghost cube undead small card|20939:25 lude gal undead small card";
+	$@RiftMaps$[320] = "a6_rift1_04"; $@RiftNames$[320] = "Amicitia General Lab F2"; $@RiftX[320] = 146; $@RiftY[320] = 274; $@RiftLevel[320] = 244; $@RiftBoss[320] = 1;
+	$@RiftFind$[320] = "0:101 amicitia general lab f2 amicitia2|20920:25 lavaeter formless fire small card|20921:25 fulgor brute water medium card|20922:25 napeo plant wind medium card|20923:25 galensis demihuman human earth medium card|20928:0 the one formless neutral large boss mvp card";
+	$@RiftMaps$[321] = "a6_rift1_07"; $@RiftNames$[321] = "Forgotten Time Zone 2"; $@RiftX[321] = 33; $@RiftY[321] = 55; $@RiftLevel[321] = 263;
+	$@RiftFind$[321] = "0:101 forgotten time zone 2 fordun02|22218:9 g hot water spirit formless fire large boss card|22222:9 g dry wind spirit formless earth large boss card|22226:9 g red flame spirit formless fire large boss card|22230:9 g solid earth spirit formless large boss card|22217:8 hot water spirit formless fire medium boss card|22221:8 dry wind spirit formless earth medium boss card|22225:8 red flame spirit formless fire medium boss card|22229:8 solid earth spirit formless medium boss card|22216:7 l hot water spirit formless fire small card|22220:7 l dry wind spirit formless earth small card|22224:7 l red flame spirit formless fire small card|22228:7 l solid earth spirit formless small card|22219:2 m hot water spirit formless fire large boss card|22223:2 m dry wind spirit formless earth large boss card|22227:2 m red flame spirit formless fire large boss card|22231:2 m solid earth spirit formless large boss card";
+	$@RiftMaps$[322] = "a1_rift2_01"; $@RiftNames$[322] = "Baryo Mahiwaga"; $@RiftX[322] = 40; $@RiftY[322] = 272; $@RiftLevel[322] = 108;
+	$@RiftFind$[322] = "0:101 baryo mahiwaga mafild01|2313:38 tikbalang brute wind large card|2314:38 tiyanak demon dark shadow small|2316:23 jejeling plant earth large card|2631:1 elusive tiyanak demon dark shadow small card";
+	$@RiftMaps$[323] = "a1_rift2_05"; $@RiftNames$[323] = "Rudus Disposal F1"; $@RiftX[323] = 185; $@RiftY[323] = 258; $@RiftLevel[323] = 123;
+	$@RiftFind$[323] = "0:101 rudus disposal f1 experiment waste sprudus|20361:33 dolor demihuman human poison medium card|20363:33 venenum brute poison medium card|20365:33 twin caput demihuman human dark shadow medium card";
+	$@RiftMaps$[324] = "a1_rift2_02"; $@RiftNames$[324] = "Forest"; $@RiftX[324] = 248; $@RiftY[324] = 36; $@RiftLevel[324] = 115;
+	$@RiftFind$[324] = "0:101 forest mafild02|2309:28 bungisngis demihuman human earth large card|2312:21 mangkukulam demon neutral medium card|2310:18 engkanto demihuman human neutral medium card|2315:18 wakwak demon dark shadow small card|2316:14 jejeling plant earth large card|2879:1 solid bungisngis demihuman human earth large card";
+	$@RiftMaps$[325] = "a1_rift2_06"; $@RiftNames$[325] = "Monastery Churchyard"; $@RiftX[325] = 148; $@RiftY[325] = 144; $@RiftLevel[325] = 121; $@RiftBoss[325] = 1;
+	$@RiftFind$[325] = "0:101 monastery churchyard glchyard|2481:50 nightmare wraith dead undead large|2479:19 nightmare mimic formless neutral medium|1291:17 wraith dead undead large card|2480:12 nightmare evil druid undead large|2733:1 elusive wraith dead nig undead large nightmare card|1272:1 dark lord demon undead large boss mvp card";
+	$@RiftMaps$[326] = "a1_rift2_03"; $@RiftNames$[326] = "Undersea Tunnel B6"; $@RiftX[326] = 141; $@RiftY[326] = 187; $@RiftLevel[326] = 113; $@RiftBoss[326] = 1;
+	$@RiftFind$[326] = "0:101 undersea tunnel b6 izdun05|2204:36 sedora fish water medium card|2201:30 sropho fish water medium card|2203:18 pot dofle fish water small card|2198:15 king dramoh fish water large boss card|2669:1 furious lamp rey fish water medium sedora card|2202:1 kraken fish water large boss mvp card";
+	$@RiftMaps$[327] = "a1_rift2_00"; $@RiftNames$[327] = "Bangungot Hospital F1"; $@RiftX[327] = 150; $@RiftY[327] = 9; $@RiftLevel[327] = 107;
+	$@RiftFind$[327] = "0:101 bangungot hospital f1 madun01|2311:36 manananggal demon dark shadow medium card|2314:36 tiyanak demon dark shadow small|2315:27 wakwak demon dark shadow small card|2766:2 manananggal ringleader demon dark shadow medium card";
+	$@RiftMaps$[328] = "a1_rift2_04"; $@RiftNames$[328] = "Special Border Area OS"; $@RiftX[328] = 260; $@RiftY[328] = 357; $@RiftLevel[328] = 120;
+	$@RiftFind$[328] = "0:101 special border area os spos|20355:50 heart hunter bellare demihuman human neutral medium card|20357:48 heart hunter sanare demihuman human neutral medium card|20363:2 venenum brute poison medium card";
+	$@RiftMaps$[329] = "a4_rift2_05"; $@RiftNames$[329] = "Abyss - Warrior's Way"; $@RiftX[329] = 10; $@RiftY[329] = 27; $@RiftLevel[329] = 142; $@RiftBoss[329] = 1;
+	$@RiftFind$[329] = "0:101 abyss warriors way corridor of the gld2prt|2285:25 dark hammer kobold demihuman human poison medium|2286:25 dark mace kobold demihuman human fire medium|2287:25 dark kobold archer demihuman human fire small|2284:18 dark axe kobold demihuman human wind medium|2288:4 treasure chest formless holy small boss|2817:1 furious dark hammer kobo demihuman human poison medium kobold card|2249:1 angry student pyuriel demihuman human fire medium boss mvp card|2250:1 warrior laura demihuman human fire small boss lola card";
+	$@RiftMaps$[330] = "a4_rift2_04"; $@RiftNames$[330] = "Abyss - Ancient Wind"; $@RiftX[330] = 119; $@RiftY[330] = 27; $@RiftLevel[330] = 140; $@RiftBoss[330] = 1;
+	$@RiftFind$[330] = "0:101 abyss ancient wind corridor of the gld2pay|1290:48 skeleton general undead medium card|1309:24 gajomart formless fire small card|1301:20 am mut demon dark shadow small card|2288:4 treasure chest formless holy small boss|2658:2 skeleton general ringlea undead medium ringleader card|2253:1 general daehyun demihuman human earth large boss mvp daehyon card|2254:1 samurai soheon demihuman human wind medium boss armed guard card";
+	$@RiftMaps$[331] = "a4_rift2_06"; $@RiftNames$[331] = "Abyss - Dead Man Hill"; $@RiftX[331] = 28; $@RiftY[331] = 199; $@RiftLevel[331] = 145; $@RiftBoss[331] = 1;
+	$@RiftFind$[331] = "0:101 abyss dead man hill corridor of the gld2gef|2281:62 dark shadow formless small|2282:15 dark frame demon shadow medium|2283:15 dark priest demon undead medium|2288:4 treasure chest formless holy small boss|2819:2 swift dark shadow formless small card|1302:1 dark illusion demon undead large boss card|2255:1 dark guardian kades formless shadow large boss mvp card|2256:1 rudo angel holy small boss card";
+	$@RiftMaps$[332] = "a4_rift2_01"; $@RiftNames$[332] = "Luina Guild F2"; $@RiftX[332] = 25; $@RiftY[332] = 160; $@RiftLevel[332] = 139; $@RiftBoss[332] = 1;
+	$@RiftFind$[332] = "0:101 luina guild f2 dungeon glddun022|2133:53 angra mantis insect earth medium card|1294:39 killer mantis insect earth medium card|1289:4 maya purple insect earth large boss|2901:3 swift angra mantis insect earth medium card|1147:1 maya insect earth large boss mvp card";
+	$@RiftMaps$[333] = "a4_rift2_12"; $@RiftNames$[333] = "Somatology Lab 4th Basement"; $@RiftX[333] = 245; $@RiftY[333] = 56; $@RiftLevel[333] = 142;
+	$@RiftFind$[333] = "0:101 somatology lab 4th basement laboratory lhzdun04|2223:23 celia demihuman human ghost medium card|2225:16 gertie demon poison medium card|2221:12 randel demihuman human holy medium card|2222:12 flamel demihuman human fire medium card|2224:12 chen demon water medium card|2226:12 alphoccio demihuman human wind medium card|2227:12 trentini demihuman human wind medium card|2875:1 celia ringleader demihuman human ghost medium card|2228:0 paladin randel demihuman human holy medium boss|2229:0 creator flamel demihuman human fire medium boss|2230:0 professor celia demihuman human ghost medium boss|2231:0 champion chen demihuman human water medium boss|2232:0 stalker gertie demon poison medium boss|2233:0 clown alphoccio demihuman human wind medium boss|2234:0 gypsy trentini demihuman human wind medium boss";
+	$@RiftMaps$[334] = "a4_rift2_11"; $@RiftNames$[334] = "Blooming Flower Land"; $@RiftX[334] = 205; $@RiftY[334] = 76; $@RiftLevel[334] = 142;
+	$@RiftFind$[334] = "0:101 blooming flower land eclfild01|2363:50 menblatt insect wind medium card|2364:50 petal brute wind medium card|2758:1 elusive menblatt insect wind medium card";
+	$@RiftMaps$[335] = "a4_rift2_00"; $@RiftNames$[335] = "Baldur Guild F2"; $@RiftX[335] = 119; $@RiftY[335] = 19; $@RiftLevel[335] = 139; $@RiftBoss[335] = 1;
+	$@RiftFind$[335] = "0:101 baldur guild f2 dungeon glddun012|1290:57 skeleton general undead medium card|1309:23 gajomart formless fire small card|1301:17 am mut demon dark shadow small card|2659:2 furious skeleton general undead medium card|1115:1 eddga brute fire large boss mvp card";
+	$@RiftMaps$[336] = "a4_rift2_10"; $@RiftNames$[336] = "Verus - Central Plaza"; $@RiftX[336] = 121; $@RiftY[336] = 20; $@RiftLevel[336] = 141;
+	$@RiftFind$[336] = "0:101 verus central plaza verus03|3155:33 repair robot plant wind small|3156:33 exploration rover demihuman human neutral large|3159:27 illegal promotion formless neutral small|3158:7 ruin grace believer demihuman human neutral medium";
+	$@RiftMaps$[337] = "a4_rift2_15"; $@RiftNames$[337] = "Underground Bunker"; $@RiftX[337] = 98; $@RiftY[337] = 91; $@RiftLevel[337] = 146;
+	$@RiftFind$[337] = "0:101 underground bunker unbunker|3256:38 smelly zombie formless neutral small|3255:33 smelly ghoul plant wind small|3250:13 can robot formless neutral small scrap robots card|3252:7 machine component formless dark shadow medium dr815 card|3251:5 machine component formless dark shadow small gc109 card|1051:3 thief bug insect neutral small card|1011:1 chonchon insect wind small card|1084:0 black mushroom plant earth small";
+	$@RiftMaps$[338] = "a4_rift2_13"; $@RiftNames$[338] = "Prontera Dungeon"; $@RiftX[338] = 160; $@RiftY[338] = 290; $@RiftLevel[338] = 144;
+	$@RiftFind$[338] = "0:101 prontera dungeon prtprison|3443:50 taffy brute earth medium card|3444:30 watcher formless wind small card|3442:20 frozen wolf brute water medium card";
+	$@RiftMaps$[339] = "a4_rift2_02"; $@RiftNames$[339] = "Valkyrie Guild F2"; $@RiftX[339] = 42; $@RiftY[339] = 35; $@RiftLevel[339] = 142; $@RiftBoss[339] = 1;
+	$@RiftFind$[339] = "0:101 valkyrie guild f2 dungeon glddun032|2285:27 dark hammer kobold demihuman human poison medium|2286:27 dark mace kobold demihuman human fire medium|2287:27 dark kobold archer demihuman human fire small|2284:15 dark axe kobold demihuman human wind medium|2818:2 elusive dark hammer kobo demihuman human poison medium kobold card|1296:1 kobold leader demihuman human wind medium card|1785:1 atroce brute dark shadow large boss mvp card";
+	$@RiftMaps$[340] = "a4_rift2_03"; $@RiftNames$[340] = "Britoniah Guild F2"; $@RiftX[340] = 110; $@RiftY[340] = 25; $@RiftLevel[340] = 144; $@RiftBoss[340] = 1;
+	$@RiftFind$[340] = "0:101 britoniah guild f2 dungeon glddun042|2281:57 dark shadow formless small|2282:19 dark frame demon shadow medium|2283:19 dark priest demon undead medium|2820:3 solid dark shadow formless small card|1272:1 dark lord demon undead large boss mvp card|1302:1 dark illusion demon undead large boss card";
+	$@RiftMaps$[341] = "a4_rift2_09"; $@RiftNames$[341] = "Laboratory-OPTATIO"; $@RiftX[341] = 243; $@RiftY[341] = 62; $@RiftLevel[341] = 157;
+	$@RiftFind$[341] = "0:101 laboratoryoptatio verus01|3247:50 green cenere formless wind small card|3248:25 repair robot turbo formless neutral small card|3249:25 explorer robot turbo formless neutral large exploration rover card";
+	$@RiftMaps$[342] = "a4_rift2_08"; $@RiftNames$[342] = "Sewage Treatment Plant"; $@RiftX[342] = 10; $@RiftY[342] = 149; $@RiftLevel[342] = 141;
+	$@RiftFind$[342] = "0:101 sewage treatment plant bapw02|20686:29 sewage cramp brute poison small card|20685:22 sewage venenum demon dark shadow large card|20687:22 sewage waterfall formless poison medium card|20688:22 elite bellare demihuman human ghost medium card|20680:5 heart hunter skirmisher demihuman human neutral medium card";
+	$@RiftMaps$[343] = "a4_rift2_07"; $@RiftNames$[343] = "Magic Power Plant F1"; $@RiftX[343] = 91; $@RiftY[343] = 288; $@RiftLevel[343] = 143;
+	$@RiftFind$[343] = "0:101 magic power plant f1 bapw01|20688:36 elite bellare demihuman human ghost medium card|20689:32 spell addicted dolor demihuman human ghost medium card|20690:20 released spell formless ghost medium card|20630:6 broken beta formless neutral medium|20680:6 heart hunter skirmisher demihuman human neutral medium card";
+	$@RiftMaps$[344] = "a4_rift2_16"; $@RiftNames$[344] = "Twisted Clock Tower F2"; $@RiftX[344] = 268; $@RiftY[344] = 26; $@RiftLevel[344] = 156;
+	$@RiftFind$[344] = "0:101 twisted clock tower f2 ctower2|2916:41 big ben formless earth medium card|2919:41 neo punk plant wind small card|2478:12 nightmare rideword formless neutral small|2479:3 nightmare mimic formless neutral medium|2920:1 arc elder demihuman human neutral large card|2918:1 time keeper formless neutral large nightmare timer card|2921:1 owl viscount demon neutral large boss card";
+	$@RiftMaps$[345] = "a4_rift2_14"; $@RiftNames$[345] = "Nightmare Glastheim F2"; $@RiftX[345] = 104; $@RiftY[345] = 31; $@RiftLevel[345] = 146; $@RiftBoss[345] = 1;
+	$@RiftFind$[345] = "0:101 nightmare glastheim f2 glcas02|2477:60 nightmare wander man demon wind medium|2479:19 nightmare mimic formless neutral medium|2478:10 nightmare rideword formless neutral small|2480:4 nightmare evil druid undead large|2734:2 swift wanderer nightm demon wind medium nightmare wander man card|1185:1 whisper undead ghost small|1203:1 mysteltainn formless dark shadow large boss card|1275:1 alice demihuman human neutral medium card|2483:1 nightmare baphomet demon dark shadow large boss mvp card|2485:1 nightmare chimera brute fire large boss card";
 	end;
 }
 
@@ -5640,6 +5644,50 @@ a6_rift1_05,0,0	monster	Grote	20941,80
 a6_rift1_05,0,0	monster	Pierrotzoist	20942,80
 a6_rift1_05,0,0	monster	Blue Moon Loli Ruri	20940,80
 a6_rift1_05,0,0	boss_monster	Death Witch	20943,1,1800000,600000,0
+
+// a6_rift1_06: for_dun01
+a6_rift1_06	mapflag	nomemo
+a6_rift1_06	mapflag	loadevent
+a6_rift1_06	mapflag	nosave	a6_camp,60,80
+a6_rift1_06,154,41,0	warp	a6_rift1_06_camp	1,1,a6_camp,60,80
+a6_rift1_06,0,0	monster	--ja--	22192,12
+a6_rift1_06,0,0	monster	--ja--	22193,16
+a6_rift1_06,0,0	monster	--ja--	22194,18
+a6_rift1_06,0,0	monster	--ja--	22196,12
+a6_rift1_06,0,0	monster	--ja--	22197,16
+a6_rift1_06,0,0	monster	--ja--	22198,18
+a6_rift1_06,0,0	monster	--ja--	22200,12
+a6_rift1_06,0,0	monster	--ja--	22201,16
+a6_rift1_06,0,0	monster	--ja--	22202,18
+a6_rift1_06,0,0	monster	--ja--	22204,12
+a6_rift1_06,0,0	monster	--ja--	22205,16
+a6_rift1_06,0,0	monster	--ja--	22206,18
+a6_rift1_06,0,0	monster	--ja--	22195,4
+a6_rift1_06,0,0	monster	--ja--	22199,4
+a6_rift1_06,0,0	monster	--ja--	22203,4
+a6_rift1_06,0,0	monster	--ja--	22207,4
+
+// a6_rift1_07: for_dun02
+a6_rift1_07	mapflag	nomemo
+a6_rift1_07	mapflag	loadevent
+a6_rift1_07	mapflag	nosave	a6_camp,60,80
+a6_rift1_07,25,50,0	warp	a6_rift1_07_camp	1,1,a6_camp,60,80
+a6_rift1_07,0,0	monster	--ja--	22216,24
+a6_rift1_07,0,0	monster	--ja--	22217,28
+a6_rift1_07,0,0	monster	--ja--	22218,32
+a6_rift1_07,0,0	monster	--ja--	22220,24
+a6_rift1_07,0,0	monster	--ja--	22221,28
+a6_rift1_07,0,0	monster	--ja--	22222,32
+a6_rift1_07,0,0	monster	--ja--	22224,24
+a6_rift1_07,0,0	monster	--ja--	22225,28
+a6_rift1_07,0,0	monster	--ja--	22226,32
+a6_rift1_07,0,0	monster	--ja--	22228,24
+a6_rift1_07,0,0	monster	--ja--	22229,28
+a6_rift1_07,0,0	monster	--ja--	22230,32
+a6_rift1_07,0,0	monster	--ja--	22219,7
+a6_rift1_07,0,0	monster	--ja--	22223,7
+a6_rift1_07,0,0	monster	--ja--	22227,7
+a6_rift1_07,0,0	monster	--ja--	22231,7
 
 // a1_rift2_00: ma_dun01
 a1_rift2_00	mapflag	nomemo

@@ -3927,4 +3927,12 @@ ws_anvil.rsw#a6_anvil.rsw#
 ws_anvil.gat#a6_anvil.gat#
 ws_anvil.gnd#a6_anvil.gnd#
 유저인터페이스\map\ws_anvil.bmp#유저인터페이스\map\a6_anvil.bmp#
+a6_rift1_06.rsw#for_dun01.rsw#
+a6_rift1_06.gat#for_dun01.gat#
+a6_rift1_06.gnd#for_dun01.gnd#
+유저인터페이스\map\a6_rift1_06.bmp#유저인터페이스\map\for_dun01.bmp#
+a6_rift1_07.rsw#for_dun02.rsw#
+a6_rift1_07.gat#for_dun02.gat#
+a6_rift1_07.gnd#for_dun02.gnd#
+유저인터페이스\map\a6_rift1_07.bmp#유저인터페이스\map\for_dun02.bmp#
 // --- End of custom maps ---

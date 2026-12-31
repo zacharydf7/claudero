@@ -25,11 +25,11 @@ Each act's rift holds its own set of classic maps. Their monsters' average level
 - **Soulfall:** 17 maps, from level 139 to 157 (below).
 - **Skyfall:** 8 maps, from level 161 to 184 (below).
 - **The Forge's Heart:** 5 maps, from level 185 to 193 (below).
-- **The Unmade:** 6 maps, from level 200 to 254 (below). They're for the Standstill and the Vacancy too.
+- **The Unmade:** 8 maps, from level 200 to 263 (below). They're for the Standstill, the Vacancy and the Last Anvil too.
 
 Each rift opens 10 of its maps at a time and moves on to the next 10 every Monday at 00:00 UTC, working through all
 of them in turn. Act 5's rift has only 7, the Tidefall's only 10, Skyfall's only 8, the Forge's Heart's only 5, the
-Unmade's only 6 and Emberfall's only 7, so they're always open.
+Unmade's only 8 and Emberfall's only 7, so they're always open.
 
 Each map has its official renewal spawns: the same monsters, counts and MVPs as on an official renewal server. The rare
 ones come back sooner, though: MVPs in 30 to 40 minutes, and other rare monsters within 20. An MVP leaves a
@@ -146,16 +146,21 @@ were finished long ago, so they don't harden the way the Unmade's own do:
 - **Amicitia General Lab F2:** the room where the laboratory grew its homunculi, level 243 to 245, for when you're in the
   Vacancy. The One, an MVP, is here too.
 - **Niflheim Dungeon F2:** a collapsed opera house and its clowns, level 253 to 255. The Death Witch, an MVP, is here too.
+- **Forgotten Time Zone 1 and 2:** dark halls with torches and carved pillars, and then pale stone full of deep pits. The
+  spirits of fire, water, wind and earth live there, level 262 to 264, for when you're in the Last Anvil. Half of them
+  look like one element and are another: Hot Water is Fire, Blue Flame is Water, Blue Earth is Wind and Dry Wind is
+  Earth. There's no MVP here.
 
 The monsters in Rudus and on Niflheim's first floor have two to four times the HP of the Unmade's, but give only about
 half as much base EXP for each point of HP. Those on the lab's first floor give only about a third as much as the
 Standstill's. The monsters on the second floors of the lab and Niflheim have two to ten times the HP of the Vacancy's, but
-give only about a fifth as much base EXP for each point of HP. Go to all five maps for their cards, the bestiary and the
-MVPs, in the best gear you have.
+give only about a fifth as much base EXP for each point of HP. The Forgotten Time Zones' spirits have about twice the HP
+of the Last Anvil's monsters, and give about half as much base EXP for each point of HP. Go to all these maps for their
+cards, the bestiary and the MVPs, in the best gear you have.
 
 ## Why go
 
-- **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. They fill 53 sets of
+- **Cards:** most classic monsters live only in the rifts, so this is where their cards drop. They fill 54 sets of
   your card album, the Rift Collections, each with a title and a bonus of its own (see the
   [Card album guide](/guide/album#rift-collections)).
 - **Common cards:** the Poring, Fabre and other common cards that fit any equipment come from classic monsters, so

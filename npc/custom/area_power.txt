@@ -2173,6 +2173,14 @@ OnInit:
 	$@MapAttack_a6_rift1_05 = 9644;
 	$@MapDefense_a6_rift1_05 = 7203;
 	$@MapHit_a6_rift1_05 = 18134;
+	$@MapPower_a6_rift1_06 = 7699;
+	$@MapAttack_a6_rift1_06 = 7699;
+	$@MapDefense_a6_rift1_06 = 5417;
+	$@MapHit_a6_rift1_06 = 20783;
+	$@MapPower_a6_rift1_07 = 7591;
+	$@MapAttack_a6_rift1_07 = 7591;
+	$@MapDefense_a6_rift1_07 = 5391;
+	$@MapHit_a6_rift1_07 = 21590;
 	$@MapPower_a6_roots = 4713;
 	$@MapAttack_a6_roots = 4713;
 	$@MapDefense_a6_roots = 3782;

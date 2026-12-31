@@ -113,6 +113,7 @@ PLACES = {
     'Verus': r'verus\d+|un_bunker',
     'Outlaws and Jailers': r'rockmi\d|prt_prison',
     'Gray Wolf Forest and Oz': r'gw_fild\d+|oz_dun\d+',
+    'Forgotten Time Zone': r'for_dun\d+',
 }
 # The judgment calls: {card: (its set, why)}.
 MOVED = {

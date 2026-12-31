@@ -1886,4 +1886,6 @@ ws_small.rsw#Waystone: The Small Country#
 ws_smith.rsw#Waystone: The Smithy#
 ws_anvil.rsw#Waystone: The Last Anvil#
 ws_field.rsw#Waystone: The Last Field#
+a6_rift1_06.rsw#Memory Rift: Forgotten Time Zone 1#
+a6_rift1_07.rsw#Memory Rift: Forgotten Time Zone 2#
 // --- End of custom maps ---

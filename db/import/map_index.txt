@@ -535,3 +535,5 @@ ws_small
 ws_smith
 ws_anvil
 ws_field
+a6_rift1_06
+a6_rift1_07

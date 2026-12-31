@@ -43253,6 +43253,378 @@ Body:
   - Id: 21301  # Burning Fang
     DamageTaken: 100
     MvpExp: 3290663
+  # The Forgotten Time Zones' spirits, for the Last Anvil's two maps in the Unmade's Memory Rift (#313). Officially they
+  # take a tenth of all damage and have two to three times the RES and MRES of our toughest monsters there. Here they take
+  # all of it, with half the RES and MRES, which is still more than most of ours have, and 30% less ATK. They drop no
+  # cards officially, so ours are one for each kind.
+  - Id: 22192  # L Blue Earth Spirit
+    Attack: 14900
+    Resistance: 467
+    MagicResistance: 634
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Blue_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22193  # Blue Earth Spirit
+    Attack: 15100
+    Resistance: 475
+    MagicResistance: 643
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22194  # G Blue Earth Spirit
+    Attack: 15300
+    Resistance: 484
+    MagicResistance: 652
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22195  # M Blue Earth Spirit
+    Attack: 16800
+    Resistance: 689
+    MagicResistance: 906
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Earth_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22196  # L Blue Flame Spirit
+    Attack: 12900
+    Resistance: 415
+    MagicResistance: 580
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Blue_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22197  # Blue Flame Spirit
+    Attack: 11600
+    Resistance: 341
+    MagicResistance: 517
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22198  # G Blue Flame Spirit
+    Attack: 11700
+    Resistance: 346
+    MagicResistance: 523
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22199  # Blue Flame Mutant Spirit
+    Attack: 14500
+    Resistance: 585
+    MagicResistance: 823
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Blue_Flame_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22200  # L Strong Wind Spirit
+    Attack: 14400
+    Resistance: 445
+    MagicResistance: 668
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Strong_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22201  # Strong Wind Spirit
+    Attack: 14600
+    Resistance: 453
+    MagicResistance: 677
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Strong_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22202  # G Strong Wind Spirit
+    Attack: 14900
+    Resistance: 461
+    MagicResistance: 687
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Strong_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22203  # M Strong Wind Spirit
+    Attack: 16300
+    Resistance: 656
+    MagicResistance: 953
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Strong_Wind_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22204  # L Cold Water Spirit
+    Attack: 11400
+    Resistance: 335
+    MagicResistance: 510
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Cold_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22205  # Cold Water Spirit
+    Attack: 13000
+    Resistance: 422
+    MagicResistance: 587
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Cold_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22206  # G Cold Water Spirit
+    Attack: 13200
+    Resistance: 429
+    MagicResistance: 595
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Cold_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22207  # M Cold Water Spirit
+    Attack: 14500
+    Resistance: 609
+    MagicResistance: 823
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Cold_Water_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22216  # L Hot Water Spirit
+    Attack: 13700
+    Resistance: 349
+    MagicResistance: 525
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Hot_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22217  # Hot Water Spirit
+    Attack: 15700
+    Resistance: 440
+    MagicResistance: 606
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Hot_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22218  # G Hot Water Spirit
+    Attack: 14100
+    Resistance: 360
+    MagicResistance: 538
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Hot_Water_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22219  # M Hot Water Spirit
+    Attack: 17500
+    Resistance: 610
+    MagicResistance: 850
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Hot_Water_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22220  # L Dry Wind Spirit
+    Attack: 13600
+    Resistance: 415
+    MagicResistance: 580
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Dry_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22221  # Dry Wind Spirit
+    Attack: 13800
+    Resistance: 422
+    MagicResistance: 587
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Dry_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22222  # G Dry Wind Spirit
+    Attack: 14000
+    Resistance: 429
+    MagicResistance: 595
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Dry_Wind_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22223  # M Dry Wind Spirit
+    Attack: 15300
+    Resistance: 609
+    MagicResistance: 823
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Dry_Wind_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22224  # L Red Flame Spirit
+    Attack: 15500
+    Resistance: 432
+    MagicResistance: 598
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Red_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22225  # Red Flame Spirit
+    Attack: 15700
+    Resistance: 440
+    MagicResistance: 606
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Red_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22226  # G Red Flame Spirit
+    Attack: 14100
+    Resistance: 359
+    MagicResistance: 537
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Red_Flame_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22227  # M Red Flame Spirit
+    Attack: 17400
+    Resistance: 608
+    MagicResistance: 848
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Red_Flame_Spirit_Card
+        Rate: 5
+        StealProtected: true
+  - Id: 22228  # L Solid Earth Spirit
+    Attack: 13600
+    Resistance: 415
+    MagicResistance: 580
+    DamageTaken: 100
+    Drops:
+      - Index: 6
+        Item: Solid_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22229  # Solid Earth Spirit
+    Attack: 13800
+    Resistance: 422
+    MagicResistance: 587
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Solid_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22230  # G Solid Earth Spirit
+    Attack: 14000
+    Resistance: 429
+    MagicResistance: 595
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Solid_Earth_Spirit_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 22231  # M Solid Earth Spirit
+    Attack: 15300
+    Resistance: 609
+    MagicResistance: 823
+    DamageTaken: 100
+    Modes:
+      Crowd: true
+    Drops:
+      - Index: 6
+        Item: Solid_Earth_Spirit_Card
+        Rate: 5
+        StealProtected: true
   # Cards drop at the same rate from every ordinary monster (CARDS.md): 1, and 5 from those with a gang (Swift, Solid,
   # Furious, Elusive and Ringleaders), who are as rare as minibosses. The official rates of low-level monsters are higher.
   # A Ringleader drops its own card (#328, #329).

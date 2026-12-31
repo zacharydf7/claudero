@@ -1676,3 +1676,31 @@ Body:
       bonus bDelayrate,-4;
       bonus2 bAddClass,Class_All,4;
       bonus2 bMagicAddClass,Class_All,4;
+  - Combos:
+      - Combo:
+          - Red_Flame_Spirit_Card
+          - Hot_Water_Spirit_Card
+    Script: |
+      bonus2 bAddEle,Ele_Earth,10;
+      bonus2 bMagicAddEle,Ele_Earth,10;
+  - Combos:
+      - Combo:
+          - Cold_Water_Spirit_Card
+          - Blue_Flame_Spirit_Card
+    Script: |
+      bonus2 bAddEle,Ele_Fire,10;
+      bonus2 bMagicAddEle,Ele_Fire,10;
+  - Combos:
+      - Combo:
+          - Strong_Wind_Spirit_Card
+          - Blue_Earth_Spirit_Card
+    Script: |
+      bonus2 bAddEle,Ele_Water,10;
+      bonus2 bMagicAddEle,Ele_Water,10;
+  - Combos:
+      - Combo:
+          - Solid_Earth_Spirit_Card
+          - Dry_Wind_Spirit_Card
+    Script: |
+      bonus2 bAddEle,Ele_Wind,10;
+      bonus2 bMagicAddEle,Ele_Wind,10;

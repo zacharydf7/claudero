@@ -37,7 +37,7 @@ character did. Phase 1 began tying them together.
 | Existing system | What it already does | Endgame role |
 |---|---|---|
 | Act instances (instances.txt) | Five private instances, nine objectives, party scaling, a chest, daily bonus rolls, mini-map marks | The base of the instance framework: its objectives, chest and party scaling are reused, made general |
-| Memory Rifts (rifts.txt) | Copies of 344 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
+| Memory Rifts (rifts.txt) | Copies of 346 official maps with their spawns and MVPs; weekly rotation | A ready pool of map layouts and MVPs for Waystones and the Sanctum, and the daily Hot Zone |
 | Act maps | About 60 custom maps already in the client patch, each with its own uniques, cards and rare monster | Waystone maps whose own uniques come with them, which gives target farming from the start |
 | Map Stars (stars.txt) and the Star Atlas | Account stars per map, drop bonuses, chests and keys, hunting streaks | The map device, and the start of the farming specialization tree (the Atlas tree) |
 | Power (#45, #69), area_power.txt, @power | Attack and defense power for each character, a recommended power for each area | Recommendations for Waystone tiers, bosses and depths, used for advice and never as gates |
@@ -523,7 +523,7 @@ level 215 or higher. Drillmaster Goll lets them in from Selvage.
 
 ### How much variety this gives
 
-There are about 60 act maps and 344 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
+There are about 60 act maps and 346 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
 steering, nine bands and forty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 

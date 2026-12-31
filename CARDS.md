@@ -1307,6 +1307,31 @@ cards and the bonus.
 | Strike While It's Hot | The Smithy | Firedog, Tongs, Drop Forge | The first hit on a monster each time it's Struck is critical; Critical damage +15% |
 | Famous Last Words | The Last Anvil | Cliffhanger, To Be Continued, Big Finish | Physical and magic damage +8% |
 
+## The Forgotten Time Zones' cards (#313)
+
+The spirits on the two Forgotten Time Zones, in the Unmade's Memory Rift, have no cards officially, so ours are one for
+each kind. Every size of a spirit drops the same one, at 0.1%, and the few mutant ones (M) at 0.5%.
+
+| Card | Slot | Effect |
+| --- | --- | --- |
+| Red Flame Spirit | Accessory | Physical and magic damage to Earth monsters +12%; STR +6; INT +6 |
+| Hot Water Spirit | Garment | Fire damage taken -18%; Water damage taken -9%; Max HP +3% |
+| Cold Water Spirit | Accessory | Physical and magic damage to Fire monsters +12%; DEX +6; INT +6 |
+| Blue Flame Spirit | Garment | Water damage taken -18%; Fire damage taken -9%; Max HP +3% |
+| Strong Wind Spirit | Accessory | Physical and magic damage to Water monsters +12%; AGI +6; DEX +6 |
+| Blue Earth Spirit | Garment | Wind damage taken -18%; Earth damage taken -9%; Max HP +3% |
+| Solid Earth Spirit | Accessory | Physical and magic damage to Wind monsters +12%; VIT +6; STR +6 |
+| Dry Wind Spirit | Garment | Earth damage taken -18%; Wind damage taken -9%; Max HP +3% |
+
+Half of them look like one element and are another. Each card set is two that are the same one:
+
+| Set | Cards | Bonus |
+| --- | --- | --- |
+| Two Kinds of Fire | Red Flame Spirit, Hot Water Spirit | Physical and magic damage to Earth monsters +10% |
+| Two Kinds of Water | Cold Water Spirit, Blue Flame Spirit | Physical and magic damage to Fire monsters +10% |
+| Two Kinds of Wind | Strong Wind Spirit, Blue Earth Spirit | Physical and magic damage to Water monsters +10% |
+| Two Kinds of Earth | Solid Earth Spirit, Dry Wind Spirit | Physical and magic damage to Wind monsters +10% |
+
 ## Ringleaders' cards (#329)
 
 The Ringleaders in the Memory Rifts drop cards of their own, at 0.5%. Each does what its kind's card does, about half as

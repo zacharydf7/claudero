@@ -1410,6 +1410,14 @@ OnInit:
 	callsub S_Card, 63574, 6, 1, 2, 3, 4, 4;	// Happy Ending Card
 	callsub S_Card, 63575, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 121, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The End Card
 	callsub S_Card, 63576, 8, 1, 2, 3, 4, 5;	// The Other Side Card
+	callsub S_Card, 63577, 85, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 5;	// Red Flame Spirit Card
+	callsub S_Card, 63578, 104, 2, 4, 6, 8, 9, 110, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Hot Water Spirit Card
+	callsub S_Card, 63579, 86, 2, 3, 4, 5, 6, 4, 1, 2, 3, 4, 5, 3, 1, 2, 3, 4, 5;	// Cold Water Spirit Card
+	callsub S_Card, 63580, 110, 2, 4, 6, 8, 9, 104, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Blue Flame Spirit Card
+	callsub S_Card, 63581, 91, 2, 3, 4, 5, 6, 1, 1, 2, 3, 4, 5, 4, 1, 2, 3, 4, 5;	// Strong Wind Spirit Card
+	callsub S_Card, 63582, 111, 2, 4, 6, 8, 9, 103, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Blue Earth Spirit Card
+	callsub S_Card, 63583, 92, 2, 3, 4, 5, 6, 2, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5;	// Solid Earth Spirit Card
+	callsub S_Card, 63584, 103, 2, 4, 6, 8, 9, 111, 1, 2, 3, 4, 5, 8, 1, 2, 3, 3, 3;	// Dry Wind Spirit Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

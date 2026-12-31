@@ -3262,7 +3262,7 @@ test("rifts_ShouldSayWhereEachCollectionsCardsDrop_WhenGivenTheCollectionsView",
   assert.match(await (await get("/journal?tab=rifts", cookie)).text(), /view=collections">Rift Collections<\/a>/);
   const body = await (await get("/journal?tab=rifts&view=collections&set=poring-family", cookie)).text();
   assert.match(body, /class="here" aria-current="page">Rifts<\/a>/);
-  assert.equal(body.match(/<details class="card fold" id="/g)?.length, 53);
+  assert.equal(body.match(/<details class="card fold" id="/g)?.length, 54);
   // The set that was asked for is open, with where the Poring Card drops, that the album has it and that it lacks
   // Mastering's.
   assert.equal(body.match(/<details class="card fold" id="[^"]*" open>/g)?.length, 1);
@@ -4248,9 +4248,9 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,658<\/strong> cards in your album/);
+  assert.match(body, /<strong>2 of 1,666<\/strong> cards in your album/);
   assert.match(body, /<strong>0 of 90<\/strong> area sets full</);
-  assert.match(body, /<strong>0 of 53<\/strong> Rift Collections full</);
+  assert.match(body, /<strong>0 of 54<\/strong> Rift Collections full</);
   assert.match(body, new RegExp(/Register:<\/strong> 3 cards in your\s+storage and lockers are new to your /.source
     + /album: Card 4515, Card 63804, Poring Card\./.source));
   assert.match(body,
@@ -4360,7 +4360,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1658);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1666);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);
@@ -4384,7 +4384,7 @@ test("journal_ShouldCallTheirBossCardsRare_WhenGivenTheRiftCollections", async (
   const count = `1 of ${PORINGS.regular.length} cards, 0 of ${PORINGS.bosses.length} rare cards`;
   const body = await (await get(`/journal?tab=album&act=${PORINGS.act}`, cookie)).text();
   const list = body.slice(body.indexOf("<h2>Rift Collections</h2>"));
-  assert.match(list, /^<h2>Rift Collections<\/h2>\s*<span class="muted">0 of 53 sets full; they belong to no act</);
+  assert.match(list, /^<h2>Rift Collections<\/h2>\s*<span class="muted">0 of 54 sets full; they belong to no act</);
   assert.match(list,
     new RegExp(`Poring Family</h3>[^]*?${count}[^]*?; with its rare cards: [^]*?<details><summary>Its cards`));
   assert.match(list, /Card 4197<\/span><span class="muted">rare, missing</);

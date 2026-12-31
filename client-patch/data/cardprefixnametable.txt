@@ -1771,6 +1771,14 @@
 63574#Happy#
 63575#Final#
 63576#Opposing#
+63577#Fiery#
+63578#Scalding#
+63579#Icy#
+63580#Coldly Burning#
+63581#Gale-Force#
+63582#Airy#
+63583#Rock-Solid#
+63584#Dusty#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -3979,6 +3987,14 @@
 73574#Happy#
 73575#Final#
 73576#Opposing#
+73577#Fiery#
+73578#Scalding#
+73579#Icy#
+73580#Coldly Burning#
+73581#Gale-Force#
+73582#Airy#
+73583#Rock-Solid#
+73584#Dusty#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5497,6 +5513,14 @@
 83572#Continued#
 83573#Grand#
 83574#Happy#
+83577#Fiery#
+83578#Scalding#
+83579#Icy#
+83580#Coldly Burning#
+83581#Gale-Force#
+83582#Airy#
+83583#Rock-Solid#
+83584#Dusty#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

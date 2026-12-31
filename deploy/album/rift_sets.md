@@ -4,7 +4,7 @@ The card album's sets for the Memory Rifts (#331): every card that drops in a ri
 set holds already, is in exactly one. [build.py](build.py) writes this from the rules in
 [rift_sets.py](rift_sets.py), and reads it back so that a card keeps its set when the maps of the rifts change.
 
-53 sets hold 895 cards, 489 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
+54 sets hold 903 cards, 497 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
 
 | Set | Regular | Rare |
 |---|---|---|
@@ -61,6 +61,7 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | Verus | 6 | 0 |
 | Outlaws and Jailers | 6 | 1 |
 | Gray Wolf Forest and Oz | 7 | 1 |
+| Forgotten Time Zone | 8 | 0 |
 
 ## Poring Family
 
@@ -1221,3 +1222,16 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | 300216 | Lava Toad | Lava Toad | 211 | regular | home | The Unmade |
 | 300214 | Hot Molar | Hot Molar | 212 | regular | home | The Unmade |
 | 300217 | Burning Fang | Burning Fang | 212 | rare | home | The Unmade |
+
+## Forgotten Time Zone
+
+| ID | Card | Monster | Level | Part | Placed by | Rifts |
+|---|---|---|---|---|---|---|
+| 63577 | Red Flame Spirit | L Red Flame Spirit | 262 | regular | home | The Unmade |
+| 63578 | Hot Water Spirit | L Hot Water Spirit | 262 | regular | home | The Unmade |
+| 63579 | Cold Water Spirit | L Cold Water Spirit | 262 | regular | home | The Unmade |
+| 63580 | Blue Flame Spirit | L Blue Flame Spirit | 262 | regular | home | The Unmade |
+| 63581 | Strong Wind Spirit | L Strong Wind Spirit | 262 | regular | home | The Unmade |
+| 63582 | Blue Earth Spirit | L Blue Earth Spirit | 262 | regular | home | The Unmade |
+| 63583 | Solid Earth Spirit | L Solid Earth Spirit | 262 | regular | home | The Unmade |
+| 63584 | Dry Wind Spirit | L Dry Wind Spirit | 262 | regular | home | The Unmade |
