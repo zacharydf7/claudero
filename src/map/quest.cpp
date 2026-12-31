@@ -890,6 +890,37 @@ int32 quest_update_status(map_session_data *sd, int32 quest_id, e_quest_state st
 	return 0;
 }
 
+/// Completes many quests at once, those the player never took included, with one save and one quest done event for all
+/// of them.
+void quest_finish(map_session_data &sd, const std::vector<int32> &quest_ids)
+{
+	for (int32 quest_id : quest_ids) {
+		if (quest_search(quest_id) == nullptr) {
+			ShowError("quest_finish: quest %d not found in DB.\n", quest_id);
+			continue;
+		}
+
+		int32 i;
+
+		ARR_FIND(0, sd.num_quests, i, sd.quest_log[i].quest_id == quest_id);
+		if (i == sd.num_quests) {
+			RECREATE(sd.quest_log, struct quest, ++sd.num_quests);
+			sd.quest_log[i] = {};
+			sd.quest_log[i].quest_id = quest_id;
+		} else if (i < sd.avail_quests) {
+			// The completed ones are at the end.
+			std::swap(sd.quest_log[i], sd.quest_log[--sd.avail_quests]);
+			i = sd.avail_quests;
+			clif_quest_delete(&sd, quest_id);
+		}
+		sd.quest_log[i].state = Q_COMPLETE;
+	}
+	sd.save_quest = true;
+	if (save_settings & CHARSAVE_QUEST)
+		chrif_save(&sd, CSAVE_NORMAL);
+	npc_script_event_now(sd, NPCE_QUESTDONE);
+}
+
 /**
  * Queries quest information for a character.
  * @param sd : Character's data

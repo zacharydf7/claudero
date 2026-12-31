@@ -1,7 +1,7 @@
 # Camp services
 
 Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
-Master who hires out mercenaries.
+Master who hires out mercenaries. Hunter's Rest also has a Ghostwriter, who finishes Act 1 for your other characters.
 
 ## The Camp Cook
 
@@ -207,3 +207,20 @@ The Cleric's perks:
 - **Saving Grace (rank 10):** once every 2 minutes, when you drop below 25% HP, the Cleric heals you fully.
 
 "Ranks and perks" at the Hire Master shows your ranks and the XP toward the next.
+
+## The Ghostwriter
+
+Once one of your characters has finished every quest of Act 1, main and side, the Ghostwriter in Hunter's Rest can
+finish the act for your other characters, at any level. The daily bounty doesn't count, and neither do Emberfall's
+quests, which only open after the Valkyrie Queen. He leaves those to you.
+
+- **The price:** 1,000,000 zeny for a character that hasn't finished any of the act, and less for one that has. You only
+  pay for the quests that are left.
+- **What you get:** the quests are done, with everything they open, such as the road to Act 2. The Rotwood Den's skill
+  point and The Herbalist's Satchel's 2 stat points come with them. A character that hasn't reached its second class yet
+  gets the skill point when it does.
+- **What you don't get:** the experience, zeny and items the quests pay.
+- **Your choices:** he makes the ones this character hasn't made yet. The Wounded Matriarch goes free, Magistrate Thale
+  gets the rope, the Reedcutters stay in the fen and Wick's ghost keeps the ring.
+
+It can't be taken back. He says what it costs first, and starts when you type SKIP.

@@ -612,7 +612,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 91019,
@@ -634,7 +635,8 @@
        15
       ]
      ],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 91020,
@@ -654,7 +656,8 @@
        "label": "roots",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 91021,
@@ -674,7 +677,8 @@
        "label": "slag",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 91022,
@@ -2353,7 +2357,8 @@
      "description": "On Emberfall Road, two monsters of the same kind that stay close together in a fight melt into one. Let three or more become one, beat it, and bring Brandr the plate inside.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 91111,
@@ -2366,7 +2371,8 @@
      "description": "Carry Brandr's plate to Emberfall Hollow and keep up with the walking fire for 40 seconds, near it but not in it. Then take it back to him on Emberfall Road.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 91112,
@@ -2386,7 +2392,8 @@
        "label": "marks",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 91113,
@@ -2404,7 +2411,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 91114,

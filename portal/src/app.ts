@@ -1289,7 +1289,7 @@ export function createApp(options: AppOptions): Hono<Env> {
         ...dailies.map((quest) => quest.day)]) : new Map<string, number>(),
       character ? store.characterArrays(accountId, character.charId, BOARD_KEYS) : new Map<string, number[]>(),
       character ? store.characterItems(accountId, character.charId, "inventory") : [],
-      store.storageItems(accountId), store.accountNumbers(accountId, ["#Features"])]);
+      store.storageItems(accountId), store.accountNumbers(accountId, ["#Features", "#ActsWritten"])]);
     // The bounty boards offer a new bounty on a new day (act1_side.txt, mirage_oasis.txt), so the old one is gone.
     const renewed = new Set(dailies.filter((quest) => numbers.get(quest.day) !== gameDay(now()))
       .map((quest) => quest.id));
@@ -1299,7 +1299,8 @@ export function createApp(options: AppOptions): Hono<Env> {
       : questZones(listed[0], database).find((z) => z.zone === c.req.query("zone"))?.zone ?? null;
     const show = QUEST_SHOWS.find((s) => character && s.show === c.req.query("show"))?.show ?? "all";
     return page(c, "Quests", questsPage(acts, database, { act, zone, show, query: (c.req.query("q") ?? "").trim()
-      .slice(0, 60), walkthroughs: wikiIndex.quests, characters, character, log, numbers, board, carried, stored }));
+      .slice(0, 60), walkthroughs: wikiIndex.quests, characters, character, log, numbers, board, carried, stored,
+      written: features.get("#ActsWritten")?.[0] ?? 0 }));
   });
 
   // How far one of the account's characters (chosenCharacter) has come in an act (chosenAct).

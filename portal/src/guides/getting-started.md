@@ -14,7 +14,7 @@ New characters start in Hunter's Rest, the camp of Act 1. Everyone stands in a r
 - **Southeast:** the Hire Master, the Caravan Master and the Event Courier.
 - **Southwest:** Farmer Hetty and the Old Delver, who open Act 1's Venture, instance and Memory Rift.
 - **West:** the Job Master and the Mastery Keeper.
-- **Northwest:** the keepers of the Bestiary, the Album, Collections and Legacy.
+- **Northwest:** the keepers of the Bestiary, the Album, Collections and Legacy, and the [Ghostwriter](/guide/camp).
 
 Every act's camp keeps this order, with its own leader in the north and its own people in the southwest.
 

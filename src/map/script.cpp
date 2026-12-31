@@ -22172,6 +22172,35 @@ BUILDIN_FUNC(completequest)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Completes every quest in an array, those the player never took included (quest_finish).
+///
+/// finishquests <array>
+BUILDIN_FUNC(finishquests)
+{
+	map_session_data *sd;
+	script_data *data = script_getdata(st, 2);
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	if (!data_isreference(data)) {
+		ShowError("buildin_finishquests: The argument isn't an array.\n");
+		script_reportdata(data);
+		st->state = END;
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	reg_db *ref = reference_getref(data);
+	const int32 id = reference_getid(data);
+	const uint32 size = script_array_highest_key(st, sd, reference_getname(data), ref);
+	std::vector<int32> quests;
+
+	for (uint32 i = 0; i < size; i++)
+		quests.push_back(static_cast<int32>(get_val2_num(st, reference_uid(id, i), ref)));
+	quest_finish(*sd, quests);
+	pc_show_questinfo(sd);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /**
  * changequest <ID>,<ID2>{,<char_id>};
  **/
@@ -29954,6 +29983,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(setquest, "i?"),
 	BUILDIN_DEF(erasequest, "i?"),
 	BUILDIN_DEF(completequest, "i?"),
+	BUILDIN_DEF(finishquests, "r"),
 	BUILDIN_DEF(checkquest, "i??"),
 	BUILDIN_DEF(isbegin_quest,"i?"),
 	BUILDIN_DEF(changequest, "ii?"),

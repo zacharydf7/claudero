@@ -66,7 +66,7 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 			mes "^0000FFWest, the training yard^000000: the Job Master, who changes your job when you're ready, and " +
 				"the Mastery Keeper.";
 			mes "^0000FFNorthwest, the records hall^000000: the keepers of legacies, collections, the Bestiary and " +
-				"the card album.";
+				"the card album. And the Ghostwriter, who'll want to know how it all went.";
 			next;
 			break;
 		case 3:

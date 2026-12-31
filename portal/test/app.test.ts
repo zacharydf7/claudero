@@ -126,7 +126,7 @@ const ACTS: ActsData = { acts: [
     { ...QUEST, id: 91013, kind: "side", title: "The Last Shift: Lost Tags", area: "Rotwood Den", place: "Rotwood Den",
       targets: [] },
     { ...QUEST, id: 91014, kind: "side", title: "The Last Shift: Laid to Rest", area: "Rotwood Den F2",
-      place: "Rotwood Den", targets: [] }],
+      place: "Rotwood Den", later: true, targets: [] }],
     respawns: [{ map: "a1_fild01", place: "Greenwood Road", mob: 1002, amount: 1, minutes: [30, 50] },
       { map: "a1_fild02", place: "Wolfrun Hills", mob: 1063, amount: 2, minutes: [20, 20] }] },
   { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" },
@@ -2366,6 +2366,20 @@ test("quests_ShouldShowWhereTheCharacterStandsOnEachQuest_WhenGivenItsQuestLog",
     /The Pack Leader<\/strong>[^]*?Under way[^]*?<li>0 \/ 1 <a href="\/database\/monsters\/1002">Poring<\/a>\s*<\/li>/);
   assert.match(body, /Spoiled Rations<\/strong>[^]*?<li>7 \/ 10\s*<a href="\/database\/items\/909">Jellopy<\/a><\/li>/);
   assert.match(body, /Wanted: Elites<\/strong> <span class="badge">Daily<\/span>[^]*?Not started/);
+});
+
+test("quests_ShouldSayWhatTheGhostwriterAsks_WhenAnotherCharacterHasFinishedTheAct", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.quests.set(150000, [{ questId: 90001, state: 2, counts: [20, 0, 0] }]);
+  const cookie = await signIn();
+  assert.doesNotMatch(await (await get("/quests?act=1", cookie)).text(), /Ghostwriter/);
+  store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [1]]]));
+  // Two main quests and five side quests, without the daily bounty and the one that opens after a later act: one of the
+  // other five is done.
+  assert.match(await (await get("/quests?act=1", cookie)).text(),
+    /Ghostwriter<\/a> in\s+Hunter&#39;s Rest can finish the 4 of 5 quests[^]*?for 800,000 zeny/);
+  assert.doesNotMatch(await (await get("/quests?act=2", cookie)).text(), /Ghostwriter/);
 });
 
 test("acts_ShouldCountTheActsProgress_WhenGivenAQuestLog", async () => {

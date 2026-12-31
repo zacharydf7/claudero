@@ -269,6 +269,13 @@ def board_jobs(names):
                         re.findall(r'callfunc "F_A2BountyAdd", \d, \d+, (\d+), "(\w+)", "([^"]+)";', text)]
 
 
+@cache
+def left_to_the_player():
+    """The quests the Ghostwriter doesn't finish: the daily ones, and those that only open after a later act."""
+    text = (ROOT / 'npc/custom/ghostwriter.txt').read_text(encoding='utf-8')
+    return {int(qid) for qid in re.search(r'setarray \.Leaves, ([\d, ]+);', text)[1].split(',')}
+
+
 def quest(data, scripts, act, qid, kind):
     """Quest <qid> as the portal reads it, given by an NPC in <scripts>; <act> is None for an event's."""
     db, text, names, mob_ids = data
@@ -282,7 +289,8 @@ def quest(data, scripts, act, qid, kind):
             'targets': [target(t, names, mob_ids) for t in db[qid].get('Targets', [])],
             'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else [],
             **({'jobs': board_jobs(names)} if qid == OASIS_BOARD else {}),
-            **({'feature': feature[2]} if feature else {})}
+            **({'feature': feature[2]} if feature else {}),
+            **({'later': True} if qid in left_to_the_player() and not day_variable(act, qid) else {})}
 
 
 def render():

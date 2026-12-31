@@ -10720,6 +10720,13 @@ Change the state for the given quest <ID> to "complete" and remove from the user
 
 ---------------------------------------
 
+*finishquests <array of IDs>;
+
+Completes every quest in the array for the attached player, those they never took included. It saves the character once,
+and runs OnPCQuestDoneEvent once, for all of them (custom).
+
+---------------------------------------
+
 *erasequest <ID>{,<char_id>};
 
 Remove the quest of the given <ID> from the user's quest log.

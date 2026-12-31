@@ -4,6 +4,7 @@ import { ACTS_STYLE, questList, statusOf, type QuestView } from "./actsViews.ts"
 import type { Database } from "./database.ts";
 import { JOURNAL_STYLE } from "./journalViews.ts";
 import type { AccountCharacter } from "./store.ts";
+import { count } from "./views.ts";
 
 const QUESTS_STYLE = `
   .story { margin: 1rem 0 0; }
@@ -22,6 +23,8 @@ export interface QuestsView extends QuestView {
   show: QuestShow;
   query: string;
   characters: AccountCharacter[];
+  /** The acts the Ghostwriter can write for the account, a bit for each (#ActsWritten, npc/custom/ghostwriter.txt). */
+  written: number;
 }
 
 const questsHref = (view: QuestsView, change: Partial<Pick<QuestsView, "act" | "zone" | "show" | "character">>) => {
@@ -59,6 +62,18 @@ function zoneQuests(quests: ActQuest[], view: QuestsView, database: Database) {
         true)}`)}`;
 }
 
+/** What the Ghostwriter would ask to finish the rest of an act for the character (npc/custom/ghostwriter.txt). */
+function ghostwriter(act: ActsData["acts"][number], view: QuestsView, database: Database) {
+  const quests = act.quests.filter((quest) => !quest.daily && !quest.feature && !quest.later);
+  const left = quests.length - inState(quests, "done", view).length;
+  if (!(view.written & 1 << act.act - 1) || !left) return "";
+  return html`<p>The <a href="/guide/camp">Ghostwriter</a> in
+    ${database.acts.find((a) => a.act === act.act)?.areas[0][1]} can finish the ${left} of ${quests.length} quests that
+    ${view.character!.name} has left here, for ${count(Math.floor(1_000_000 * act.act * left / quests.length))} zeny.
+    You don't get their experience, zeny or items. Daily quests don't count, and neither do those that only open after a
+    later act.</p>`;
+}
+
 /** Every act's quests, by act and zone, with where the chosen character stands on each. */
 export function questsPage(data: ActsData, database: Database, view: QuestsView) {
   const words = view.query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -70,7 +85,7 @@ export function questsPage(data: ActsData, database: Database, view: QuestsView)
     .flatMap((a) => questZones(a, database).map((z) => ({ act: a.act, ...z })));
   const matched = zones.filter(({ zone }) => view.zone === null || zone === view.zone)
     .map((z) => ({ ...z, quests: z.quests.filter(matches) }));
-  const count = (show: QuestShow) => inState(matched.flatMap((z) => z.quests), show, view).length;
+  const amount = (show: QuestShow) => inState(matched.flatMap((z) => z.quests), show, view).length;
   const shown = matched.map((z) => ({ ...z, quests: inState(z.quests, view.show, view) }))
     .filter(({ quests }) => quests.length);
   return html`<style>${raw(JOURNAL_STYLE)}${raw(ACTS_STYLE)}${raw(QUESTS_STYLE)}</style>
@@ -95,7 +110,8 @@ export function questsPage(data: ActsData, database: Database, view: QuestsView)
         { zone }), zone === view.zone, html`${zone} <small>${view.character
           ? `${inState(quests, "done", view).length}/` : ""}${quests.length}</small>`))}</nav>`}
       ${view.character ? html`<nav class="journal-filters" aria-label="Status">${QUEST_SHOWS.map(
-        ({ show, label }) => link(questsHref(view, { show }), show === view.show, `${label} (${count(show)})`))}</nav>
+        ({ show, label }) => link(questsHref(view, { show }), show === view.show, `${label} (${amount(show)})`))}</nav>
+        ${data.acts.filter((a) => a.act === view.act).map((a) => ghostwriter(a, view, database))}
         <p class="muted">Everything here is as the game last saved it.</p>` : ""}
     </section>
     ${shown.length ? shown.map(({ act, zone, quests }) => html`<section class="card">
