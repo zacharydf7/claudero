@@ -21,6 +21,7 @@
 #include "evening.hpp" // struct s_evening
 #include "shadow.hpp" // struct s_shadow
 #include "struck.hpp" // struct s_hallmark
+#include "toys.hpp" // struct s_toy
 #include "unit.hpp" // unit_stop_walking(), unit_stop_attack()
 
 struct guardian_data;
@@ -345,6 +346,7 @@ struct s_mob_db {
 	int8 shadow; // Custom: how many cells its shadow reaches (shadow.hpp), or SHADOW_BY_SIZE
 	e_evening evening; // Custom: what it makes of the low sun (evening.hpp)
 	e_drift drift; // Custom: what running water does with it (current.hpp)
+	e_toy toy; // Custom: what kind of toy it is (toys.hpp)
 	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
 	uint8 votes; // Custom: how it votes on a motion (e_votes in motions.hpp)
 	int32 group_id;
@@ -516,6 +518,7 @@ struct mob_data : public block_list {
 	s_shadow shadow; // Custom: who pins it by its shadow (shadow.hpp)
 	s_evening evening; // Custom: whether it has dropped yet (evening.hpp)
 	s_risen risen; // Custom: how far it has risen (current.hpp)
+	s_toy toy; // Custom: its color, and what it did last as a toy (toys.hpp)
 	s_fight fight; // Custom: how long it has been fought (UMOB_FOUGHT)
 	int32 family; // Custom: the number of the family a script has put it in (UMOB_FAMILY), or 0
 	s_vote vote; // Custom: its vote on the motion that has been called (motions.hpp)

@@ -2,7 +2,7 @@
 
 At the end of the lane out of Selvage there's a village where it's always the last hour of the day, and in its smithy
 somebody makes things that he never quite finishes. This is where fourth classes hunt from level 255. Evenfall takes you to
-level 259 and the Hammermill to 263, and more of the road opens later.
+level 259, the Hammermill to 263 and the Small Country to 267, and more of the road opens later.
 
 You get in from [Selvage](/guide/unmade), down the lane in the southwest. Nearly There, small god of the last bit of the
 road, is sitting on it. Start with his quest, **Mind the Blow**, once you're level 250 and have finished The Pen. It teaches
@@ -76,6 +76,32 @@ Keep them even, and bring them down together. They come back about an hour after
 Each always drops a Worn Spindle, and everybody who helped gets one more if nobody was ever pulled up, and one more if nothing
 hit anybody. Once you've finished Hired Hand, One More gives you 3 Anvil Tempering Stones for one, and a Kerchief takes five.
 
+## The Small Country
+
+Levels 263 to 267, over the bridge in the east of the Hammermill, once you've finished Hired Hand. The waypoint is at 46, 208, just
+inside the barn door. All five acts stand on the floor here, at knee height.
+
+- **Click on a piece of scenery to pick it up.** Attack a monster to throw it there, or sit down to put it in front of you. It
+  goes back to its place 20 seconds after it lands. A mountain Strikes what it lands on, a wood holds the monsters near
+  it, a pyramid is a wall, a lighthouse blinds them and they forget about you, and a monster that falls beside a graveyard
+  drops everything twice as often.
+- **Stuffing** comes in five colors, each with an element of its own.
+- **Tin Soldiers** stand four in a line. Knock over the first, and they all go down.
+- **Kickballs** fly the way you hit them, and Strike what they run into.
+- **Model Citizens** stand their fallen friends back up, and those pay in full a second time.
+- **Pack Rats** run from you with up to three Inch-High Palaces. Any shop gives you 55,000 zeny for one, which makes this [the
+  region's place for zeny](/guide/loot).
+
+### Mouser
+
+The barn cat goes for whatever moved last. Stand still, and send a Kickball or a piece of scenery past her: she jumps on it, plays
+with it for 4 seconds, and is Struck while she does. From half her HP on she throws mountains. She comes back about an hour after
+she's been beaten.
+
+She always drops an Inch-High Palace and Mouser's Bell. Everybody who helped gets one more bell if neither her jumps nor
+her mountains hit anybody, and nobody fell. Once you've finished The World at Knee Height, Mind Your Feet gives you 3 Anvil
+Tempering Stones for a bell, and a Mini Tree takes five.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.
@@ -91,13 +117,15 @@ hit anybody. Once you've finished Hired Hand, One More gives you 3 Anvil Temperi
 - **Anvil Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the last
   step](/guide/crafting).
 - **Ancient uniques.**
-- **Thirteen cards,** with three sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and Mill
-  Ox) and Once More Around (Fenja and Menja).
+- **Nineteen cards,** with four sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and Mill
+  Ox), Once More Around (Fenja and Menja) and Toy Box (Stuffing, Kickball and Tin Soldier).
 - **Fair-Weather Friend,** from the Weathercock, for any class: 25% more damage to anything that isn't facing you.
 - **Work Song,** from Fenja and Menja, for any class: use three different skills in a row, and a hammer comes down where the
   third one lands.
-- **The Straw Hat** and **the Kerchief,** from [the Hatter](/guide/hatter) in Selvage, and **a smith's breakfast** and
-  **buttered dumplings,** from the [cook](/guide/camp) there.
+- **Soft Paws,** from Mouser, for any class: a skill that you use 10 or more cells from where you used the last one is a pounce.
+  It Strikes the monsters around where it lands, and you do 30% more damage for 4 seconds.
+- **The Straw Hat,** **the Kerchief** and **the Mini Tree,** from [the Hatter](/guide/hatter) in Selvage, and **a smith's
+  breakfast,** **buttered dumplings** and **dumplings on a stick,** from the [cook](/guide/camp) there.
 
 ## Quests
 
@@ -106,5 +134,8 @@ hit anybody. Once you've finished Hired Hand, One More gives you 3 Anvil Temperi
 3. **Home Before Dark** (Bettany, in Evenfall, once you've started Mind the Blow): three children, and supper's getting cold.
 4. **Hired Hand** (Harbard, in Evenfall, after No Such Address): one shift at the mill, for one answer.
 5. **Short Measure** (Hob Groat, in the Hammermill, after Mind the Blow): every sack's a cup short in the morning.
+6. **The World at Knee Height** (Mind Your Feet, in the Small Country, after Hired Hand): five scenes, the way you left them.
+7. **Lost in the Post** (Lettie, in Evenfall, after Hired Hand): a letter for somebody two inches tall.
 
-[Evenfall's walkthrough](/wiki/evenfall) and [the Hammermill's](/wiki/hammermill) take you through all of them.
+The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill) and [the Small Country](/wiki/small-country)
+take you through all of them.

@@ -59,6 +59,7 @@
 #include "pet.hpp" // pet_unlocktarget()
 #include "quest.hpp"
 #include "skill.hpp" // skill_isCopyable()
+#include "scenery.hpp"
 #include "script.hpp" // struct script_reg, struct script_regstr
 #include "searchstore.hpp"  // struct s_search_store_info
 #include "status.hpp" // OPTION_*, struct weapon_atk
@@ -10596,6 +10597,7 @@ int32 pc_dead(map_session_data *sd,block_list *src)
 	struct map_data *mapdata = map_getmapdata(sd->m);
 
 	sd->keystone.bleed = {}; // What Slow to Bleed put off doesn't follow the character back to life.
+	piece_drop(*sd);
 
 	// Activate Steel body if a super novice dies at 99+% exp [celest]
 	// Super Novices have no kill or die functions attached when saved by their angel

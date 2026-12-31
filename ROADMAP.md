@@ -72,7 +72,8 @@ item on the board.
   Evenfall: five monsters, a boss who starts out as a shadow, the story's first two parts, a quest, a hat, a dish, the
   tenth re-forging step and the first Ancient uniques. Then the Hammermill: running water under three hammers, five
   monsters that each have their own way with it, two bosses in one fight, the story's third part, a quest, a hat, a dish
-  and a pail of the water for any other map.
+  and a pail of the water for any other map. And the Small Country: all five acts at knee height, with scenery to
+  carry and throw, five kinds of toys, a cat for a boss, the story's fourth part and the region's valuable.
 - Waystone Tiers 36 to 40 (#312), on the Vacancy's five maps with everything that happens there, where one monster of
   each three is Acting, and whoever's first takes its place when it falls, and a guardian who forgets the ground the
   players stand on.

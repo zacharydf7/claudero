@@ -2575,6 +2575,13 @@ QuestInfoList[90624] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[90626] = {
+	Title = "The Last Blow: The World at Knee Height",
+	Description = {
+		"Everything that has happened stands on the floor of Harbard's barn, at knee height, in the Small Country, over the bridge in the east of the Hammermill. The cat has been through five scenes that you're in. Put them back the way you left them: the wolf in the Howling Crown, whoever came when you blew the horn, what the smith under the vault got to see, where Liv went, and who has the pen. Your map marks them. There's a card under each for you to fill in, and once all five stand, somebody's waiting at the back door, in the east."
+	},
+	Summary = "The Small Country"
+}
 QuestInfoList[90625] = {
 	Title = "The Last Blow: Hired Hand",
 	Description = {
@@ -2700,6 +2707,13 @@ QuestInfoList[99018] = {
 		"Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall."
 	},
 	Summary = "Evenfall"
+}
+QuestInfoList[99020] = {
+	Title = "Lost in the Post",
+	Description = {
+		"Lettie, by the well in Evenfall, has a letter as big as a sesame seed, for somebody two inches tall: Tuppence, the Lighthouse, the Sea. That's in Harbard's barn, in the Small Country. Your map marks where to go next. If nobody's home, read the note on the door."
+	},
+	Summary = "The Small Country"
 }
 QuestInfoList[99019] = {
 	Title = "Short Measure",
@@ -3362,6 +3376,13 @@ QuestInfoList[96081] = {
 	Title = "Hat: Straw Hat",
 	Description = {
 		"The Hatter in Selvage will make you a Straw Hat for 120 Scrap of Dusk, 5 Gilt Feather and 1,100,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Last Anvil"
+}
+QuestInfoList[96083] = {
+	Title = "Hat: Mini Tree",
+	Description = {
+		"The Hatter in Selvage will make you a Mini Tree for 120 Painted Splinter, 5 Mouser's Bell and 1,200,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "The Last Anvil"
 }

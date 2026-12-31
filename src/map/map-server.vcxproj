@@ -229,7 +229,9 @@
     <ClInclude Include="evening.hpp" />
     <ClInclude Include="featured.hpp" />
     <ClInclude Include="shadow.hpp" />
+    <ClInclude Include="scenery.hpp" />
     <ClInclude Include="struck.hpp" />
+    <ClInclude Include="toys.hpp" />
     <ClInclude Include="thread.hpp" />
     <ClInclude Include="ink.hpp" />
     <ClInclude Include="goback.hpp" />
@@ -1539,7 +1541,9 @@
     <ClCompile Include="evening.cpp" />
     <ClCompile Include="featured.cpp" />
     <ClCompile Include="shadow.cpp" />
+    <ClCompile Include="scenery.cpp" />
     <ClCompile Include="struck.cpp" />
+    <ClCompile Include="toys.cpp" />
     <ClCompile Include="thread.cpp" />
     <ClCompile Include="ink.cpp" />
     <ClCompile Include="goback.cpp" />

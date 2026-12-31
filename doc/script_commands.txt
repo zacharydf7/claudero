@@ -8968,10 +8968,30 @@ Returns whether that cell lies in a building's shade (shadeground).
 
 Marks the ground around a cell and brings a blow down there, which leaves the monsters and players it
 hits Struck (SC_STRUCK: no RES and no MRES) and takes <hurts> percent of a player's Max HP (default
-35). The mark reaches <cells> cells from its middle (default 2) and shows for <warns> milliseconds first
+35; 0 leaves players alone). The mark reaches <cells> cells from its middle (default 2) and shows for <warns> milliseconds first
 (default 1500). <GID> is any unit on that map, and the mark goes when it does (src/map/struck.hpp).
 Somebody a script struck has a val2 of 0 in SC_STRUCK, and after a Hallmarked monster's blow it's the
 player that blow was meant for.
+
+---------------------------------------
+
+*setpiece <GID>,<kind>,<carried look>;
+
+Makes an NPC a piece of scenery that players can pick up and throw (src/map/scenery.hpp). Where it stands
+now is its place, and it goes back there 20 seconds after it was thrown. <kind> is what it does where it
+lands: PIECE_MOUNTAIN, PIECE_WOOD, PIECE_PYRAMID, PIECE_LIGHTHOUSE or PIECE_GRAVEYARD. <carried look> is
+its look while somebody has it on their shoulder.
+
+---------------------------------------
+
+*liftpiece(<GID>,<piece's GID>)
+*throwpiece(<GID>,<x>,<y>)
+*carriedpiece(<GID>)
+
+Has a player or a monster pick up a piece of scenery, or throw the one they carry. Each returns whether
+they could. A monster takes aim first, while a mark shows where it comes down (PIECE_AIMED). A player
+who carries one also throws it by attacking a monster, and puts it down by sitting. carriedpiece returns
+the GID of the piece somebody carries, or 0.
 
 ---------------------------------------
 

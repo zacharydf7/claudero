@@ -187,6 +187,8 @@ OnInit:
 	setarray .Cost31964, 60847, 40;	// The Weathercock
 	// The Hammermill (a6_mill): Bolted Flour. Fenja comes with her sister.
 	setarray .Cost31974, 60853, 40;	// Menja
+	// The Small Country (a6_small): Painted Splinters
+	setarray .Cost31983, 60857, 40;	// Mouser
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

@@ -171,8 +171,11 @@ function	script	F_CampMeal	{
 	// are what it does.
 	setarray .@mill, 60853, 60812;
 	.@millOpen = .@camp == 6 && checkquest(90625) == 2;
+	// The Small Country's, after The World at Knee Height (90626): the mill's flour on five Painted Splinters.
+	// scenery.cpp is what it does.
+	.@smallOpen = .@camp == 6 && checkquest(90626) == 2;
 	// Every dish and the menu's options after them.
-	.@dishes = 33;
+	.@dishes = 34;
 
 	// Each dish d: its name, its effect short enough for a menu option (they don't wrap) and in full, the act it first
 	// appears in, what it takes (.@na of the first common drop, .@nb of the second, .@nr of the rare one and .@zeny),
@@ -554,6 +557,18 @@ function	script	F_CampMeal	{
 			setarray .@sc[.@s], SC_CAMP_DUMPLINGS;
 			setarray .@val[.@s], 1;
 			break;
+		case 33:
+			.@name$[.@d] = "Dumplings on a stick";
+			.@short$[.@d] = "The Small Country's scenery goes farther and stays longer";
+			.@effect$[.@d] = "a better throwing arm in the Small Country: scenery goes 12 cells instead of 9, and " +
+				"stays 30 seconds where it lands instead of 20 (keep the stick)";
+			.@smallDish[.@d] = 1;
+			.@ia[.@d] = .@mill[0];
+			.@ib[.@d] = 60857;
+			.@zeny[.@d] = .@vacantZeny;
+			setarray .@sc[.@s], SC_CAMP_SKEWERS;
+			setarray .@val[.@s], 1;
+			break;
 		}
 		.@here[.@d] = .@act >= .@from[.@d] && (!.@emberDish[.@d] || .@emberOpen) && (!.@glassDish[.@d] || .@glassOpen)
 			&& (!.@tideDish[.@d] || .@tideOpen) && (!.@soulDish[.@d] || .@soulOpen)
@@ -569,7 +584,8 @@ function	script	F_CampMeal	{
 			&& (!.@drawerDish[.@d] || .@drawerOpen)
 			&& (!.@inkDish[.@d] || .@inkOpen)
 			&& (!.@evenDish[.@d] || .@evenOpen)
-			&& (!.@millDish[.@d] || .@millOpen);
+			&& (!.@millDish[.@d] || .@millOpen)
+			&& (!.@smallDish[.@d] || .@smallOpen);
 		.@count[.@d] = getarraysize(.@sc) - .@s;
 		.@s += .@count[.@d];
 		if (.@from[.@d] < getarraysize(.@price))
@@ -676,7 +692,7 @@ function	script	F_CampMeal	{
 	}
 	if (.@n == 1)
 		mes "The " + strtolower(.@name$[.@cook[0]]) +
-			(.@cook[0] == 14 || .@cook[0] == 19 || .@cook[0] == 25 || .@cook[0] == 32 ? " give " : " gives ") +
+			(.@cook[0] == 14 || .@cook[0] == 19 || .@cook[0] == 25 || .@cook[0] >= 32 ? " give " : " gives ") +
 			.@effect$[.@cook[0]] + " for an hour.";
 	else {
 		mes "Each of these lasts an hour:";

@@ -3028,6 +3028,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 	if (md->hallmark.on)
 		flag |= 1024;
 
+	if (md->db->toy == TOY_COLORS)
+		flag |= 2048;
+
 	if (!flag) { // No special status required.
 		// Custom: a player's clone (#237) and a training dummy (#188) keep what setunitdata gave them when a buff or debuff
 		// recalculates everything.
@@ -3044,6 +3047,9 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 
 	status = md->base_status;
 	memcpy(status, &md->db->status, sizeof(struct status_data));
+
+	if (flag&2048) // Toys of many colors (toys.hpp)
+		status->def_ele = toy_element(*md);
 
 	if (flag&(8|16))
 		mbl = map_id2bl(md->master_id);

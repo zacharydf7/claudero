@@ -145,6 +145,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Weathercock, and the Hatter offers it once you've finished **No Such Address**.
 - **Kerchief:** 120 Bolted Flour and 5 Worn Spindle, plus 1,150,000 zeny. Both drop in the Hammermill, the second one from
   Fenja and Menja, and the Hatter offers it once you've finished **Hired Hand**.
+- **Mini Tree:** 120 Painted Splinter and 5 Mouser's Bell, plus 1,200,000 zeny. Both drop in the Small Country, the second one
+  from Mouser, and the Hatter offers it once you've finished **The World at Knee Height**.
 
 ## Costumes
 

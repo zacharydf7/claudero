@@ -446,6 +446,11 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  - Status: Camp_Skewers
+    Icon: EFST_STEAMPACK
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # A blow from the Last Anvil has hit it: no RES and no MRES for a while (src/map/struck.hpp)
   - Status: Struck
     Icon: EFST_BROKENARMOR

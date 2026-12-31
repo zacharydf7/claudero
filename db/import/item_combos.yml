@@ -1625,6 +1625,14 @@ Body:
       bonus bDelayrate,-4;
   - Combos:
       - Combo:
+          - Stuffing_Card
+          - Kickball_Card
+          - Tin_Soldier_Card
+    Script: |
+      bonus bAllStats,6;
+      bonus bMaxHPrate,5;
+  - Combos:
+      - Combo:
           - Turnsole_Card
           - Drayman_Card
           - Nightjar_Card

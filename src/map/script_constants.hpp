@@ -2092,6 +2092,7 @@
 	export_constant(SC_EVENING);
 	export_constant(SC_CAMP_BREAKFAST);
 	export_constant(SC_CAMP_DUMPLINGS);
+	export_constant(SC_CAMP_SKEWERS);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
@@ -11233,6 +11234,13 @@
 	export_constant(GUILDINFO_NEXTEXP);
 	export_constant(GUILDINFO_MASTERID);
 	export_constant(GUILDINFO_MASTERNAME);
+
+	// Custom: scenery.hpp
+	export_constant(PIECE_MOUNTAIN);
+	export_constant(PIECE_WOOD);
+	export_constant(PIECE_PYRAMID);
+	export_constant(PIECE_LIGHTHOUSE);
+	export_constant(PIECE_GRAVEYARD);
 
 	#undef export_constant
 	#undef export_constant2

@@ -99,7 +99,7 @@ static int32 struck_under(block_list *bl, va_list ap)
 	const s_hammer &blow = *va_arg(ap, const s_hammer *);
 	block_list *by = map_id2bl(blow.by);
 
-	if (status_isdead(*bl))
+	if (status_isdead(*bl) || (blow.hurts == 0 && bl->type == BL_PC))
 		return 0;
 
 	const map_session_data *eater = BL_CAST(BL_MOB, bl) != nullptr ? BL_CAST(BL_PC, by) : nullptr;
@@ -117,6 +117,7 @@ static int32 struck_under(block_list *bl, va_list ap)
 		return 0;
 	}
 	current_flatten(*BL_CAST(BL_MOB, bl));
+	toy_struck(*BL_CAST(BL_MOB, bl));
 	return 1;
 }
 
@@ -133,7 +134,7 @@ static TIMER_FUNC(struck_lands)
 
 	coming.erase(found);
 	struck_erase(mark);
-	if (const mob_data *md = map_id2md(id); blow.by != 0 && (md == nullptr || md->prev == nullptr || status_isdead(*md)))
+	if (const mob_data *md = map_id2md(id); blow.by != 0 && map_id2nd(id) == nullptr && (md == nullptr || md->prev == nullptr || status_isdead(*md)))
 		return 0;
 
 	const int32 monsters = map_foreachinallarea(struck_under, blow.m, blow.x - blow.cells, blow.y - blow.cells, blow.x + blow.cells,

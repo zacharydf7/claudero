@@ -1573,6 +1573,7 @@ enum sc_type : int16 {
 	SC_EVENING,	// shadow.hpp
 	SC_CAMP_BREAKFAST,	// another meal (struck.hpp)
 	SC_CAMP_DUMPLINGS,	// another: monsters can't pin, grip or reel in whoever had it (evening.hpp, current.hpp)
+	SC_CAMP_SKEWERS,	// another: whoever had it throws the Small Country's scenery farther, and it stays longer (scenery.hpp)
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

@@ -7384,6 +7384,30 @@ else {
 }
 @verseend = .@now + 10000;
 showscript @versetwo ? "And two" : "One", getcharid(3), SELF;''', jobs='all', exclusive=True),
+    # The Small Country's, from Mouser (npc/custom/small_country.txt)
+    Unique(61798, 'Soft Paws', 2415, 255, [], "You can't hear them. That's what they're for.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('A skill that you use 10 or more cells from where you used the last one is a pounce: monsters within 3 cells of where '
+         'it lands are Struck for 6 seconds, with no RES or MRES, and you do 30% more damage for 4 seconds. Once every 5 '
+         'seconds', 'autobonus3 "{}",1000,1,0,EVENT;'),
+        ('Max HP +3500, movement speed +10%', 'bonus bMaxHP,3500; bonus bSpeedRate,10;'),
+    ], step='40% more', event='''.@now = gettimetick(0);
+getmapxy(.@map$, .@x, .@y);
+.@ran = .@map$ == @pawsmap$ ? distance(.@x, .@y, @pawsx, @pawsy) : 0;
+@pawsmap$ = .@map$;
+@pawsx = .@x;
+@pawsy = .@y;
+if (.@ran < 10 || .@now < @pawsnext)
+	break;
+@pawsnext = .@now + 5000;
+.@more = 30 + 10 * callfunc("F_UniqueStep", 61798);
+bonus_script "{ bonus2 bAddClass,Class_All," + .@more + "; bonus2 bMagicAddClass,Class_All," + .@more + "; }", 4,
+	1|8|1024, 1;
+.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 20, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
+specialeffect2 EF_CONCENTRATION;
+showscript "Pounce!", getcharid(3), SELF;''', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

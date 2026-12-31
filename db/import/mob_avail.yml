@@ -1911,3 +1911,16 @@ Body:
     Sprite: MM_SARAH
   - Mob: A6_MENJA
     Sprite: EP16_2_E_BOLKOBA
+  # The Small Country (#313). A Stuffing picks one of five when it spawns (toys.hpp), and Mouser waits for a sprite of her own.
+  - Mob: A6_STUFFING
+    Sprite: G_ILL_TEDDY_BEAR_R
+  - Mob: A6_TIN_SOLDIER
+    Sprite: PAYONSOLDIER
+  - Mob: A6_KICKBALL
+    Sprite: SOCCER_BALL
+  - Mob: A6_MODEL_CITIZEN
+    Sprite: EP18_ARMED_VILLAGER01
+  - Mob: A6_PACK_RAT
+    Sprite: XMAS_SMOKEY_GIFT
+  - Mob: A6_MOUSER
+    Sprite: WILD_ROSE

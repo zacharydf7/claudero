@@ -5500,6 +5500,27 @@ function	script	F_UniqueEvent	{
 		@verseend = .@now + 10000;
 		showscript @versetwo ? "And two" : "One", getcharid(3), SELF;
 		break;
+	case 61798:	// Soft Paws
+		if (@uniquecast || !@skillcast)
+			break;
+		.@now = gettimetick(0);
+		getmapxy(.@map$, .@x, .@y);
+		.@ran = .@map$ == @pawsmap$ ? distance(.@x, .@y, @pawsx, @pawsy) : 0;
+		@pawsmap$ = .@map$;
+		@pawsx = .@x;
+		@pawsy = .@y;
+		if (.@ran < 10 || .@now < @pawsnext)
+			break;
+		@pawsnext = .@now + 5000;
+		.@more = 30 + 10 * callfunc("F_UniqueStep", 61798);
+		bonus_script "{ " + callfunc("F_Grows", 61798) + "bonus2 bAddClass,Class_All," + .@more + "; bonus2 bMagicAddClass,Class_All," + .@more + "; }", 4,
+			1|8|1024, 1;
+		.@n = callfunc("F_UniqueFoes", @skillx, @skilly, 3, 20, 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
+		specialeffect2 EF_CONCENTRATION;
+		showscript "Pounce!", getcharid(3), SELF;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

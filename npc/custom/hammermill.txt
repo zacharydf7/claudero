@@ -550,8 +550,8 @@ a6_mill,103,158,4	script	Bunks#ml	CLEAR_NPC,{
 }
 a6_mill,331,108,4	script	Barn Road#ml	2_BOARD1,{
 	mes "\"^0000FFTHE BARN.^000000\"";
-	mes "^777777A note's pinned under it, at the height of your knee, in very small writing: \"^0000FFNOT YET. MIND " +
-		"THE CAT.^777777\"^000000";
+	mes "^777777A note's pinned under it, at the height of your knee, in very small writing: \"^0000FFLIFT YOUR " +
+		"FEET. MIND THE CAT.^777777\"^000000";
 	close;
 }
 

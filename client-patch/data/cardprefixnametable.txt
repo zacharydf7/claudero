@@ -1763,6 +1763,12 @@
 63554#Yoked#
 63555#Unresting#
 63556#Tireless#
+63557#Many-Colored#
+63558#Drilled#
+63559#Bouncing#
+63560#Mended#
+63561#Hoarding#
+63562#Pouncing#
 63533#Affirmative#
 63534#Contrary#
 63535#Three-Line#
@@ -3939,6 +3945,12 @@
 73554#Yoked#
 73555#Unresting#
 73556#Tireless#
+73557#Many-Colored#
+73558#Drilled#
+73559#Bouncing#
+73560#Mended#
+73561#Hoarding#
+73562#Pouncing#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5441,6 +5453,11 @@
 83552#Croaking#
 83553#Pinching#
 83554#Yoked#
+83557#Many-Colored#
+83558#Drilled#
+83559#Bouncing#
+83560#Mended#
+83561#Hoarding#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

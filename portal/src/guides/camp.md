@@ -139,6 +139,11 @@ And once you've finished **Hired Hand**, in the Hammermill, one more:
 - **Buttered dumplings:** no monster in Evenfall or the Hammermill can hold you where you are or pull you closer. Takes 5 Bolted
   Flour and 5 Biscuit Crumb.
 
+And once you've finished **The World at Knee Height**, in the Small Country, one more:
+
+- **Dumplings on a stick:** scenery that you throw in the Small Country goes 12 cells instead of 9, and stays 30 seconds instead of
+  20. Takes 5 Bolted Flour and 5 Painted Splinter.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.

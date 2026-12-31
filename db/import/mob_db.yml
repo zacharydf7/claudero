@@ -33815,6 +33815,311 @@ Body:
       - Item: Menja_Card
         Rate: 1
         StealProtected: true
+  # The Small Country (a6_small, npc/custom/small_country.txt, #313). toys.hpp is what Toy does.
+  - Id: 31978
+    AegisName: A6_STUFFING
+    Name: Stuffing
+    Level: 263
+    Hp: 5500000
+    BaseExp: 500000
+    JobExp: 645000
+    Attack: 6300
+    Attack2: 630
+    Defense: 480
+    MagicDefense: 20
+    Resistance: 75
+    MagicResistance: 75
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 900
+    AttackMotion: 780
+    ClientAttackMotion: 600
+    DamageMotion: 504
+    Ai: 13
+    Toy: Colors
+    Drops:
+      - Item: Painted_Splinter
+        Rate: 1800
+      - Item: Inch_High_Palace
+        Rate: 40
+      - Item: Stuffing_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31979
+    AegisName: A6_TIN_SOLDIER
+    Name: Tin Soldier
+    Level: 264
+    Hp: 11200000
+    BaseExp: 1230000
+    JobExp: 1586700
+    Attack: 6100
+    Attack2: 3000
+    Defense: 940
+    MagicDefense: 30
+    Resistance: 270
+    MagicResistance: 110
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1500
+    AttackMotion: 792
+    ClientAttackMotion: 768
+    DamageMotion: 360
+    Ai: 05
+    Toy: Topples
+    Modes:
+      NoRandomWalk: true
+    Drops:
+      - Item: Painted_Splinter
+        Rate: 3500
+      - Item: Inch_High_Palace
+        Rate: 80
+      - Item: Tin_Soldier_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31980
+    AegisName: A6_KICKBALL
+    Name: Kickball
+    Level: 265
+    Hp: 9000000
+    BaseExp: 970000
+    JobExp: 1251300
+    Attack: 6700
+    Attack2: 670
+    Defense: 560
+    MagicDefense: 34
+    Resistance: 150
+    MagicResistance: 150
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 96
+    Ai: 13
+    Toy: Flies
+    Drops:
+      - Item: Painted_Splinter
+        Rate: 3000
+      - Item: Inch_High_Palace
+        Rate: 70
+      - Item: Kickball_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31981
+    AegisName: A6_MODEL_CITIZEN
+    Name: Model Citizen
+    Level: 266
+    Hp: 12000000
+    BaseExp: 1290000
+    JobExp: 1664100
+    Attack: 6500
+    Attack2: 650
+    Defense: 640
+    MagicDefense: 56
+    Resistance: 130
+    MagicResistance: 320
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 210
+    AttackDelay: 1300
+    AttackMotion: 864
+    ClientAttackMotion: 432
+    DamageMotion: 360
+    Ai: 13
+    Toy: Mends
+    Drops:
+      - Item: Painted_Splinter
+        Rate: 4000
+      - Item: Inch_High_Palace
+        Rate: 120
+      - Item: Model_Citizen_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31982
+    AegisName: A6_PACK_RAT
+    Name: Pack Rat
+    Level: 267
+    Hp: 6200000
+    BaseExp: 560000
+    JobExp: 722400
+    Attack: 5400
+    Attack2: 540
+    Defense: 600
+    MagicDefense: 26
+    Resistance: 90
+    MagicResistance: 90
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Poison
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1200
+    AttackMotion: 576
+    ClientAttackMotion: 576
+    DamageMotion: 420
+    Ai: 01
+    Bolts: Away
+    Spills: Dropped_Coin
+    Modes:
+      CanAttack: false
+    Drops:
+      - Item: Inch_High_Palace
+        Rate: 600
+      - Item: Inch_High_Palace
+        Rate: 300
+      - Item: Inch_High_Palace
+        Rate: 100
+      - Item: Pack_Rat_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31983
+    AegisName: A6_MOUSER
+    Name: Mouser
+    Level: 267
+    Hp: 2250000000
+    BaseExp: 11000000
+    JobExp: 14190000
+    Attack: 9500
+    Attack2: 4200
+    Defense: 1060
+    MagicDefense: 62
+    Resistance: 245
+    MagicResistance: 245
+    Str: 278
+    Agi: 278
+    Vit: 186
+    Int: 268
+    Dex: 330
+    Luk: 172
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1100
+    AttackMotion: 864
+    ClientAttackMotion: 840
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Mousers_Bell
+        Rate: 10000
+      - Item: Inch_High_Palace
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Soft_Paws
+        Rate: 150
+      - Item: Mouser_Card
+        Rate: 1
+        StealProtected: true
+  # What the Small Country's scenery looks like where it stands, and over somebody's head (deploy/sprites, scenery.hpp)
+  - Id: 31676
+    AegisName: SMALL_MOUNTAIN
+    Name: Mountain
+    Level: 263
+  - Id: 31677
+    AegisName: SMALL_MOUNTAIN_UP
+    Name: Mountain
+    Level: 263
+  - Id: 31678
+    AegisName: SMALL_WOOD
+    Name: Wood
+    Level: 263
+  - Id: 31679
+    AegisName: SMALL_WOOD_UP
+    Name: Wood
+    Level: 263
+  - Id: 31680
+    AegisName: SMALL_PYRAMID
+    Name: Pyramid
+    Level: 263
+  - Id: 31681
+    AegisName: SMALL_PYRAMID_UP
+    Name: Pyramid
+    Level: 263
+  - Id: 31682
+    AegisName: SMALL_LIGHT
+    Name: Lighthouse
+    Level: 263
+  - Id: 31683
+    AegisName: SMALL_LIGHT_UP
+    Name: Lighthouse
+    Level: 263
+  - Id: 31684
+    AegisName: SMALL_GRAVE
+    Name: Graveyard
+    Level: 263
+  - Id: 31685
+    AegisName: SMALL_GRAVE_UP
+    Name: Graveyard
+    Level: 263
   # Gloamhaven Manor's monsters (#269), each with a sprite of its own (deploy/sprites). Nothing spawns them yet: their
   # stats are placeholders, and the dungeon will bring their real ones, EXP, drops and skills.
   - Id: 31820

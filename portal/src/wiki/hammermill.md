@@ -127,6 +127,6 @@ Each always drops a Worn Spindle. Everybody who helped gets one more from Menja 
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler The Hammermill's chests
-- **The first:** At 189, 18, at 68, 276, at 338, 214 or at 118, 137.
-- **The second:** At 21, 35, at 297, 53 or at 112, 44.
+- **The first:** At 34, 30, at 293, 276, at 157, 160 or at 342, 120.
+- **The second:** At 240, 28, at 156, 50 or at 94, 42.
 :::

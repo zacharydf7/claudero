@@ -1197,6 +1197,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Mill Ox | The Hammermill | Shield | RES +40; VIT +8; You can't be knocked back |
 | Fenja | The Hammermill | Headgear | Damage to Struck monsters +20%; ATK +4%; MATK +4% |
 | Menja | The Hammermill | Shoes | After-cast delay -8%; Attack speed +8%; Movement speed +10% |
+| Stuffing | The Small Country | Shield | Fire damage taken -10%; Wind damage taken -10%; Earth damage taken -10%; Water damage taken -10%; VIT +8 |
+| Tin Soldier | The Small Country | Weapon | Ranged damage +8%; ATK +4% |
+| Kickball | The Small Country | Shoes | Max HP +9%; AGI +8 |
+| Model Citizen | The Small Country | Accessory | Healing given +20%; MATK +4% |
+| Pack Rat | The Small Country | Garment | Your kills drop a Dropped Coin 30% of the time; AGI +8; FLEE +25 |
+| Mouser | The Small Country | Weapon | Damage to Struck monsters +20%; Critical damage +15%; ATK +5% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1283,6 +1289,7 @@ cards and the bonus.
 | Long Shadows | Evenfall | Turnsole, Drayman, Nightjar | Damage to monsters that aren't facing you +8%; ATK +4%; MATK +4% |
 | Daily Bread | The Hammermill | Grist, Rising Dough, Mill Ox | Max HP +5%; RES +20; Healing received +10% |
 | Once More Around | The Hammermill | Fenja, Menja | Damage to Struck monsters +10%; After-cast delay -4% |
+| Toy Box | The Small Country | Stuffing, Kickball, Tin Soldier | All stats +6; Max HP +5% |
 
 ## Ringleaders' cards (#329)
 

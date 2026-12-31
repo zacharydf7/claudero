@@ -1588,6 +1588,23 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bStruckRate,10;
+  - Id: 18553
+    Slots: 1
+    Defense: 4
+    Weight: 50
+    EquipLevelMin: 263
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAllStats,8;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
   - Id: 18541
     Slots: 1
     Defense: 4
@@ -13731,6 +13748,135 @@ Body:
       bonus bDelayrate,-8;
       bonus bAspdRate,8;
       bonus bSpeedRate,10;
+  # The Small Country (npc/custom/small_country.txt, #313)
+  - Id: 60857
+    AegisName: Painted_Splinter
+    Name: Painted Splinter
+    Type: Etc
+    Buy: 4700
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60858
+    AegisName: Mousers_Bell
+    Name: Mouser's Bell
+    Type: Etc
+    Buy: 13500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60859
+    AegisName: Inch_High_Palace
+    Name: Inch-High Palace
+    Type: Etc
+    Buy: 110000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60860
+    AegisName: C_Mini_Tree
+    Name: Costume Mini Tree
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 727
+  - Id: 60861
+    AegisName: Pocket_Mountain
+    Name: Pocket Mountain
+    Type: Usable
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      callfunc "F_PocketMountain";
+  # The Small Country's cards (mob_db.yml, small_country.txt)
+  - Id: 63557
+    AegisName: Stuffing_Card
+    Name: Stuffing Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus2 bSubEle,Ele_Wind,10;
+      bonus2 bSubEle,Ele_Earth,10;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bVit,8;
+  - Id: 63558
+    AegisName: Tin_Soldier_Card
+    Name: Tin Soldier Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLongAtkRate,8;
+      bonus bAtkRate,4;
+  - Id: 63559
+    AegisName: Kickball_Card
+    Name: Kickball Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bAgi,8;
+  - Id: 63560
+    AegisName: Model_Citizen_Card
+    Name: Model Citizen Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bHealPower,20;
+      bonus bMatkRate,4;
+  - Id: 63561
+    AegisName: Pack_Rat_Card
+    Name: Pack Rat Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bAddMonsterDropItem,60829,3000;
+      bonus bAgi,8;
+      bonus bFlee,25;
+  - Id: 63562
+    AegisName: Mouser_Card
+    Name: Mouser Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStruckRate,20;
+      bonus bCritAtkRate,15;
+      bonus bAtkRate,5;
   # What motherlodes leave (npc/custom/gathering.txt, which does all that it does)
   - Id: 63543
     AegisName: Overgrown_Patch_Card
@@ -41351,6 +41497,27 @@ Body:
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61797; }";
       bonus bStruckRate,15;
       bonus bMaxHP,3500;
+  - Id: 61798
+    AegisName: Soft_Paws
+    Name: Soft Paws
+    Type: Armor
+    Buy: 34000
+    Weight: 300
+    Defense: 54
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,3;
+      bonus bMdef,3;
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
+      bonus bMaxHP,3500; bonus bSpeedRate,10;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -94949,6 +95116,28 @@ Body:
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61797; }";
       bonus bStruckRate,15;
       bonus bMaxHP,3500;
+  - Id: 687982
+    AegisName: Soft_Paws_S2
+    Original: Soft_Paws
+    Name: Soft Paws
+    Type: Armor
+    Buy: 34000
+    Weight: 300
+    Defense: 54
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,3;
+      bonus bMdef,3;
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
+      bonus bMaxHP,3500; bonus bSpeedRate,10;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -129579,6 +129768,101 @@ Body:
       bonus bDelayrate,-9;
       bonus bAspdRate,9;
       bonus bSpeedRate,12;
+  - Id: 73557
+    AegisName: Foil_Stuffing_Card
+    Name: Foil Stuffing Card
+    Original: Stuffing_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,12;
+      bonus2 bSubEle,Ele_Wind,12;
+      bonus2 bSubEle,Ele_Earth,12;
+      bonus2 bSubEle,Ele_Water,12;
+      bonus bVit,9;
+  - Id: 73558
+    AegisName: Foil_Tin_Soldier_Card
+    Name: Foil Tin Soldier Card
+    Original: Tin_Soldier_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,9;
+      bonus bAtkRate,5;
+  - Id: 73559
+    AegisName: Foil_Kickball_Card
+    Name: Foil Kickball Card
+    Original: Kickball_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bAgi,9;
+  - Id: 73560
+    AegisName: Foil_Model_Citizen_Card
+    Name: Foil Model Citizen Card
+    Original: Model_Citizen_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bHealPower,24;
+      bonus bMatkRate,5;
+  - Id: 73561
+    AegisName: Foil_Pack_Rat_Card
+    Name: Foil Pack Rat Card
+    Original: Pack_Rat_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddMonsterDropItem,60829,3600;
+      bonus bAgi,9;
+      bonus bFlee,30;
+  - Id: 73562
+    AegisName: Foil_Mouser_Card
+    Name: Foil Mouser Card
+    Original: Mouser_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStruckRate,20;
+      bonus bCritAtkRate,18;
+      bonus bAtkRate,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -154182,6 +154466,85 @@ Body:
       bonus bRes,40;
       bonus bVit,11;
       bonus bNoKnockback;
+  - Id: 83557
+    AegisName: Elite_Stuffing_Card
+    Name: Elite Stuffing Card
+    Original: Stuffing_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,14;
+      bonus2 bSubEle,Ele_Wind,14;
+      bonus2 bSubEle,Ele_Earth,14;
+      bonus2 bSubEle,Ele_Water,14;
+      bonus bVit,11;
+  - Id: 83558
+    AegisName: Elite_Tin_Soldier_Card
+    Name: Elite Tin Soldier Card
+    Original: Tin_Soldier_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,11;
+      bonus bAtkRate,6;
+  - Id: 83559
+    AegisName: Elite_Kickball_Card
+    Name: Elite Kickball Card
+    Original: Kickball_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,12;
+      bonus bAgi,11;
+  - Id: 83560
+    AegisName: Elite_Model_Citizen_Card
+    Name: Elite Model Citizen Card
+    Original: Model_Citizen_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHealPower,28;
+      bonus bMatkRate,6;
+  - Id: 83561
+    AegisName: Elite_Pack_Rat_Card
+    Name: Elite Pack Rat Card
+    Original: Pack_Rat_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddMonsterDropItem,60829,4200;
+      bonus bAgi,11;
+      bonus bFlee,35;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -163889,6 +164252,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 140;
+  - Id: 62191
+    AegisName: Album_TheSmallCountry
+    Name: The Small Country Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 141;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -217481,6 +217854,33 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bStruckRate,10;
+  - Id: 859852
+    AegisName: Mini_Tree_S2
+    Original: Mini_Tree
+    Name: Mini Tree
+    Type: Armor
+    Buy: 20
+    Weight: 50
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 727
+    Script: |
+      bonus bAllStats,8;
+      bonus bAtkRate,3;
+      bonus bMatkRate,3;
+    EquipLevelMin: 263
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
   # End of socketed gear.
 
 

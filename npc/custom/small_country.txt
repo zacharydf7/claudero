@@ -1,0 +1,847 @@
+//===== EvermoreRO Script ====================================
+//= The Small Country (a6_small, act6.txt, #313), the third map of the Last Anvil, levels 263 to 267: he keeps the whole
+//= world on the floor of his barn, at knee height.
+//= - The pieces (SmallPiece): scenery that players pick up, carry and throw (src/map/scenery.hpp).
+//= - A lamp in each act's camp, lit while somebody is really there (CampLamp).
+//= - The World at Knee Height (90626), part four of The Last Blow, from Mind Your Feet. The cat has been through five
+//=   scenes. A6Knee has a bit for each one that's back the way the player left it, and A6Why two for each, with what
+//=   they wrote on its card (1 to 3). Harbard waits at the back door once all five are.
+//= - Lost in the Post (99020), from Lettie (evenfall.txt): A6Post has 1 and 2 for the notes on the two doors and 4 for
+//=   the answer that Tuppence gives them.
+//= - Mind Your Feet glues a Pocket Mountain for Painted Splinters (F_PocketMountain).
+//= - Mouser, the boss (MouserFight).
+//============================================================
+a6_small	mapflag	loadevent
+a6_small	mapflag	hallmark
+
+//===== The pieces ===========================================
+-	script	SmallPiece	-1,{
+	if (carriedpiece(getcharid(3))) {
+		dispbottom "You've got your arms full. Attack a monster to throw it there, or sit down to put it in front of " +
+			"you.",
+			0xFFAA66;
+		end;
+	}
+	if (!liftpiece(getcharid(3), getnpcid(0)))
+		end;
+	.@kind = atoi(charat(strnpcinfo(2), 0));
+	dispbottom strnpcinfo(1) + ": " + .Does$[.@kind] + " Attack a monster to throw it there, or sit down to put it " +
+		"in front of you. It goes back 20 seconds after it lands.", 0x99CCFF;
+	end;
+
+OnInit:
+	if (strnpcinfo(4) == "") {	// SmallPiece itself, which stands nowhere
+		setarray .Does$[1], "it Strikes what it lands on.", "it holds the monsters near it.", "it's a wall.",
+			"it blinds the monsters near it, and they forget about you.", "a monster that falls beside it drops " +
+			"everything twice as often.";
+		end;
+	}
+	// #<kind>-<number>: PIECE_MOUNTAIN is 1, and a piece's look while it's carried comes right after its own
+	.@kind = atoi(charat(strnpcinfo(2), 0));
+	setpiece getnpcid(0), .@kind, 31675 + .@kind * 2;
+	.Piece[.Pieces] = getnpcid(0);
+	.Kind[.Pieces] = .@kind;
+	.Pieces++;
+	end;
+}
+a6_small,226,116,4	duplicate(SmallPiece)	Mountain#1-0	31676
+a6_small,274,100,4	duplicate(SmallPiece)	Mountain#1-1	31676
+a6_small,322,90,4	duplicate(SmallPiece)	Mountain#1-2	31676
+a6_small,304,62,4	duplicate(SmallPiece)	Mountain#1-3	31676
+a6_small,246,80,4	duplicate(SmallPiece)	Mountain#1-4	31676
+a6_small,356,96,4	duplicate(SmallPiece)	Mountain#1-5	31676
+a6_small,150,72,4	duplicate(SmallPiece)	Mountain#1-6	31676
+a6_small,60,128,4	duplicate(SmallPiece)	Mountain#1-7	31676
+a6_small,78,92,4	duplicate(SmallPiece)	Wood#2-8	31678
+a6_small,124,108,4	duplicate(SmallPiece)	Wood#2-9	31678
+a6_small,100,66,4	duplicate(SmallPiece)	Wood#2-10	31678
+a6_small,66,60,4	duplicate(SmallPiece)	Wood#2-11	31678
+a6_small,118,134,4	duplicate(SmallPiece)	Wood#2-12	31678
+a6_small,44,90,4	duplicate(SmallPiece)	Wood#2-13	31678
+a6_small,252,330,4	duplicate(SmallPiece)	Wood#2-14	31678
+a6_small,206,296,4	duplicate(SmallPiece)	Wood#2-15	31678
+a6_small,84,326,4	duplicate(SmallPiece)	Pyramid#3-16	31680
+a6_small,120,316,4	duplicate(SmallPiece)	Pyramid#3-17	31680
+a6_small,58,302,4	duplicate(SmallPiece)	Pyramid#3-18	31680
+a6_small,128,280,4	duplicate(SmallPiece)	Pyramid#3-19	31680
+a6_small,96,256,4	duplicate(SmallPiece)	Pyramid#3-20	31680
+a6_small,54,336,4	duplicate(SmallPiece)	Pyramid#3-21	31680
+a6_small,184,322,4	duplicate(SmallPiece)	Lighthouse#4-22	31682
+a6_small,232,334,4	duplicate(SmallPiece)	Lighthouse#4-23	31682
+a6_small,250,292,4	duplicate(SmallPiece)	Lighthouse#4-24	31682
+a6_small,176,350,4	duplicate(SmallPiece)	Lighthouse#4-25	31682
+a6_small,212,348,4	duplicate(SmallPiece)	Lighthouse#4-26	31682
+a6_small,188,276,4	duplicate(SmallPiece)	Lighthouse#4-27	31682
+a6_small,304,294,4	duplicate(SmallPiece)	Graveyard#5-28	31684
+a6_small,340,302,4	duplicate(SmallPiece)	Graveyard#5-29	31684
+a6_small,310,330,4	duplicate(SmallPiece)	Graveyard#5-30	31684
+a6_small,346,262,4	duplicate(SmallPiece)	Graveyard#5-31	31684
+a6_small,292,268,4	duplicate(SmallPiece)	Graveyard#5-32	31684
+a6_small,330,348,4	duplicate(SmallPiece)	Graveyard#5-33	31684
+
+//===== The lamps ============================================
+// One in each act's camp here, lit while somebody is in the camp it stands for.
+-	script	CampLamp	-1,{
+	.@k = atoi(strnpcinfo(2));
+	.@n = getmapusers("a" + .@k + "_camp");
+	mes "^777777A lamp at the gate, as big as a lentil. " + (.@n ? "^0000FFIt's lit.^777777 Somebody's" : "It's out. " +
+		"Nobody's") + " in " + .Camp$[.@k] + " right now.^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(4) == "") {
+		setarray .Camp$[1], "Hunter's Rest", "Dunewatch", "Vinehaven", "Lanternhold", "Skyreach";
+		initnpctimer;
+	}
+	end;
+
+OnTimer4000:
+	initnpctimer;
+	if (!getmapusers("a6_small"))
+		end;
+	for (.@k = 1; .@k <= 5; .@k++) {
+		if (getmapusers("a" + .@k + "_camp"))
+			specialeffect EF_TORCH, AREA, "Tiny Lamp#" + .@k;
+	}
+	end;
+}
+a6_small,98,100,4	duplicate(CampLamp)	Tiny Lamp#1	CLEAR_NPC
+a6_small,104,288,4	duplicate(CampLamp)	Tiny Lamp#2	CLEAR_NPC
+a6_small,238,300,4	duplicate(CampLamp)	Tiny Lamp#3	CLEAR_NPC
+a6_small,324,262,4	duplicate(CampLamp)	Tiny Lamp#4	CLEAR_NPC
+a6_small,300,88,4	duplicate(CampLamp)	Tiny Lamp#5	CLEAR_NPC
+
+//===== Mind Your Feet =======================================
+a6_small,34,206,6	script	Mind Your Feet#sc	4_M_FAIRYSCHOLAR,{
+	mes "[Mind Your Feet]";
+	switch (checkquest(90626)) {
+	case -1:
+		if (checkquest(90625) == 2)
+			callsub S_Start;
+		mes "FEET! ^777777You look left, and you look right, and then you look down. He's as tall as a " +
+			"candle.^000000 You're standing on a road. There's people use that.";
+		next;
+		mes "[Mind Your Feet]";
+		mes "Keep to the boards. The boards are fine. ^777777He looks up at you, a long way.^000000 Has Harbard said " +
+			"you could come in? ^0000FFI don't let anybody in that Harbard hasn't said.^000000 I just can't stop them.";
+		close;
+	case 1:
+		if (A6Knee == 31) {
+			mes "All five. ^777777He's whispering.^000000 He's ^0000FFhere^000000. By the ^0000FFback door^000000, " +
+				"in the east. He never comes in when there's people. Take your boots — no. Leave them on. Go!";
+			close;
+		}
+		mes "That's " + callfunc("F_BitCount", A6Knee) + " of 5. They're on your map. ^0000FFThe way you left " +
+			"them^000000, mind. If it isn't, it won't stay up.";
+		mes "And if there's a mountain in your way, pick it up. They're only glued to themselves.";
+		close;
+	}
+	mes "He stood on the ^0000FFroad^000000. Harbard did. The whole time he was talking to you. ^777777He shakes his " +
+		"head.^000000 I didn't say anything. It's his road.";
+	callsub S_Trade;
+	close;
+
+S_Start:
+	mes "Harbard says I'm to let you in. ^777777He's looking at your boots.^000000 Can you lift those? All the way " +
+		"up? Show me. ^777777You show him.^000000 The other one.";
+	next;
+	mes "[Mind Your Feet]";
+	mes "^0000FFMind Your Feet.^000000 That's my name, and it's also what you do. Small god of. I've dusted this " +
+		"floor for as long as there's been one.";
+	mes "It's ^0000FFeverything^000000, this. Something happens, out there, and he hears about it. And he comes in " +
+		"at night and gets down on his knees, and he makes it. Just the way it went.";
+	next;
+	mes "[Mind Your Feet]";
+	mes "I know that coat. ^777777He's walking around you. It takes him a while.^000000 You're in here ^0000FFfive " +
+		"times^000000! There's nobody else who's in here five times. He's gone and done the buttons.";
+	mes "And then the ^0000FFcat^000000 got in.";
+	next;
+	mes "[Mind Your Feet]";
+	mes "She's been right through them. All five of yours. I can stand them back up, but I don't know how they " +
+		"^0000FFwent^000000. I wasn't there. And he won't say. He says, ^0000FFask the one in the coat^000000.";
+	next;
+	if (select("I'll put them back:Not now") == 2)
+		close;
+	setquest 90626;
+	A6Knee = A6Why = 0;
+	callfunc "F_SmallMarks";
+	questinfo_refresh;
+	mes "[Mind Your Feet]";
+	mes "They're on your map. ^0000FFThe way you left them^000000, mind, not the way you'd like. And there's a card " +
+		"under each that he wants filled in.";
+	mes "And don't look at the cat. No. Look at her. Don't ^0000FFmove^000000.";
+	close;
+
+S_Trade:
+	.@bells = callfunc("F_Have", 60858);
+	.@most = min(callfunc("F_Have", 60857) / .Splinters, 20);
+	next;
+	mes "[Mind Your Feet]";
+	mes "If you've got splinters on you, I'll glue you a mountain. ^0000FF" + .Splinters + " " + getitemname(60857) +
+		"s, one " + getitemname(60861) + "^000000. It's only a small one. You throw it and it's gone.";
+	if (.@bells)
+		mes "Is that ^0000FFher bell?^000000 I'd sleep better if that was under my bed. Three stones for it.";
+	if (!.@bells && !.@most)
+		return;
+	next;
+	.@k = select((.@most ? "Glue one mountain" : "") + ":" + (.@most > 1 ? "Glue " + .@most : "") + ":" +
+		(.@bells ? "Give him " + (.@bells > 1 ? .@bells + " bells" : "the bell") : "") + ":Not now");
+	if (.@k == 4)
+		close;
+	mes "[Mind Your Feet]";
+	if (.@k == 3) {
+		callfunc "F_Take", 60858, .@bells;
+		callfunc "F_GiveOrDrop", 60850, .@bells * 3;
+		mes "She'll only grow another one. ^777777He puts his ear to it.^000000 But until she " +
+			"does, she'll have to do without.";
+		return;
+	}
+	.@n = .@k == 1 ? 1 : .@most;
+	callfunc "F_Take", 60857, .@n * .Splinters;
+	callfunc "F_GiveOrDrop", 60861, .@n;
+	mes "Mind the top. It's wet.";
+	return;
+
+OnInit:
+	.Splinters = 40;
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_M_FAIRYSCHOLAR, 1;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90625) == 2 && checkquest(90626) == -1";
+	end;
+}
+
+a6_small,30,190,6	script	Low Sign#sc	2_BOARD1,{
+	mes "^777777It's as high as your ankle. You get down on one knee to read it.^000000";
+	mes "\"^0000FFWIPE THEM. THEN LIFT THEM.^000000\"";
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 2_BOARD1, 1;
+	end;
+}
+a6_small,171,206,4	script	Saucer#sc	CLEAR_NPC,{
+	mes "^777777A saucer. It says MOUSER on the rim. Somebody has written something under that, and they had to " +
+		"stand in the milk to do it: \"^0000FFSHE GOES FOR WHATEVER MOVED LAST. SO DON'T.^777777\"^000000";
+	close;
+}
+a6_small,374,206,4	script	Yard Door#sc	2_BOARD1,{
+	mes "\"^0000FFTHE YARD.^000000\"";
+	mes "^777777Under it there's a card, pinned at the height of your ankle: \"^0000FFHE'S TIDYING UP. IT MAY TAKE " +
+		"HIM A WHILE. HE'S NEVER DONE IT.^777777\"^000000";
+	close;
+}
+
+//===== The World at Knee Height =============================
+// F_KneeScene <number>, "<what the cat did>", "<first choice>", "<second>", "<the first, put back>", "<the second>":
+// one of the five scenes. It only stays up the way the attached player left it. Whoever has no record of what they
+// did, has it however they say.
+function	script	F_KneeScene	{
+	.@k = getarg(0);
+	if (checkquest(90626) != 1) {
+		mes "^777777Very small people, very well made. Somebody has painted their buttons on with a single hair. One " +
+			"of them looks familiar.^000000";
+		close;
+	}
+	if (A6Knee & 1 << .@k) {
+		mes "^777777It's standing the way you put it. The card's gone from under it.^000000";
+		close;
+	}
+	mes "^777777" + getarg(1) + "^000000";
+	next;
+	.@pick = select(getarg(2) + ":" + getarg(3) + ":Leave it for now");
+	if (.@pick == 3)
+		close;
+	.@was = getd($@KneeVar$[.@k]);
+	if (.@was && .@was != .@pick) {
+		mes "^777777You take your hand away. It stays up for as long as you're looking at it, and then it falls " +
+			"over, quite gently. ^0000FFThat isn't how you left it.^000000";
+		close;
+	}
+	mes "^777777" + getarg(3 + .@pick) + " ^0000FFIt stays.^000000";
+	next;
+	mes "^777777There's a card under it, in his writing: \"^0000FFWHY LIKE THAT?^777777\" He has ruled a line for " +
+		"you, and put a pencil next to it. It's a splinter.^000000";
+	next;
+	.@why = select($@KneeWhy$[1], $@KneeWhy$[2], $@KneeWhy$[3]);
+	A6Why |= .@why << .@k * 2;
+	A6Knee |= 1 << .@k;
+	callfunc "F_SmallMarks";
+	questinfo_refresh;
+	.@n = callfunc("F_BitCount", A6Knee);
+	mes "^777777You write it down, as small as you can. When you look again, the card isn't there.^000000";
+	close2;
+	dispbottom "The World at Knee Height: " + (.@n == 5 ? "that's all five. Somebody's at the back door, in the east." :
+		.@n + " of 5."), .@n == 5 ? 0xFFE070 : 0x99CCFF;
+	end;
+}
+a6_small,120,146,4	script	Tiny Wolf#k0	31002,{
+	callfunc "F_KneeScene", 0,
+		"A ring of standing stones, as tall as your thumb, and a wolf on her back in the middle with her feet in the " +
+			"air. There's a figure in your coat, face down. The cat has sat on all of it.",
+		"The wolf's up, and on her way out", "The wolf's down, and stays down",
+		"You stand her at the edge of the ring, going, and the one in your coat behind her, with something in its " +
+			"hand no bigger than a splinter.",
+		"You lay her on her side among the stones, and you stand the one in your coat over her. Harbard's done " +
+		"the fur with a brush.";
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 31002, 1;
+	end;
+}
+a6_small,328,112,4	script	Tiny Captain#k1	4_F_VALKYRIE2,{
+	callfunc "F_KneeScene", 1,
+		"A stair made of chips, with a chair at the top, and two armies no bigger than pins, all in one heap. The " +
+			"one in your coat has a horn at its mouth. You can't tell who's meant to be coming.",
+		"The giants come", "The Valkyries come",
+		"You pick the giants out of the heap, one by one, and you stand them along the walls with their hands up. " +
+			"They're holding the walls.",
+		"You pick the Valkyries out of the heap, one by one, and you stand them around the chair. They're in step, " +
+			"even standing still.";
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_F_VALKYRIE2, 1;
+	end;
+}
+a6_small,272,64,4	script	Tiny Smith#k2	4_F_VALKYRIE2,{
+	callfunc "F_KneeScene", 2,
+		"A room with an anvil in it the size of a tooth. The smith's on her back, and so is the one in your coat. " +
+			"And there's a raven, no bigger than a crumb, that has rolled under the anvil.",
+		"The raven's out where she can see it", "The raven's out of her sight",
+		"You put the raven down between the two of them. She still has the hammer, but it isn't up.",
+		"You leave the raven where it is, and you stand the one in your coat in front of it. From where she is, she " +
+			"can't see it.";
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_F_VALKYRIE2, 1;
+	end;
+}
+a6_small,208,330,4	script	Tiny Girl#k3	4_F_KID2,{
+	callfunc "F_KneeScene", 3,
+		"A pier with a lot of people on it, the size of rice, all looking up. There's a girl in the sea next to it, " +
+			"with a lantern. It's a cloth. She's quite dry.",
+		"She's off to light the lamps", "She's next to her mother",
+		"You stand her at the end of the pier, by herself, with the lantern up. She's looking back at them, and she " +
+		"isn't sad.",
+		"You find her mother, in the third row, and you stand her there. They're the same height, if you count the " +
+		"lantern.";
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_F_KID2, 1;
+	end;
+}
+a6_small,344,84,4	script	Tiny Desk#k4	CLEAR_NPC,{
+	callfunc "F_KneeScene", 4,
+		"An island on a string, turning, with a desk on it. The pen has rolled off, and somebody very small has " +
+			"rolled after it, and seven more after her.",
+		"She's holding the pen", "The pen's in the ink, by itself",
+		"You put the pen into her arms. It's twice as long as she is. She doesn't seem to have noticed.",
+		"You stand the pen in the ink, and her beside it, with a page under her arm. Her other hand's nearly " +
+		"touching it.";
+}
+
+// Harbard, who never comes in while there's anybody here
+a6_small,356,200,2	script	Harbard#sc	1_M_SMITH,{
+	if (checkquest(90626) != 1 || A6Knee != 31)
+		end;
+	mes "[Harbard]";
+	mes "^777777He's standing on a road. He has all five cards in one hand, and he's read them, and he's reading " +
+		"them again.^000000";
+	mes "I make it just the way it went. ^0000FFThe coat, and the fur, and where the raven was.^000000 I thought, if " +
+		"I get it exactly right, then I'll see it.";
+	next;
+	mes "[Harbard]";
+	mes "A whole barn of what people did. ^777777He looks at it, all the way to the far wall.^000000 And I never " +
+		"once knew ^0000FFwhy^000000.";
+	next;
+	for (.@k = 0; .@k < 5; .@k++)
+		.@n[A6Why >> .@k * 2 & 3]++;
+	.@most = 1;
+	for (.@w = 2; .@w <= 3; .@w++) {
+		if (.@n[.@w] > .@n[.@most])
+			.@most = .@w;
+	}
+	mes "[Harbard]";
+	mes "\"^0000FF" + $@KneeWhy$[.@most] + ".^000000\" " + (.@n[.@most] == 5 ? "It's on all of them." : "It's on " +
+		.@n[.@most] + " of them.");
+	switch (.@most) {
+	case 1:
+		mes "I looked for that. I had a lamp, and I got down on the floor and I looked for it. ^777777He puts that " +
+			"card on top.^000000 You can't see it from up here.";
+		break;
+	case 2:
+		mes "I asked for a lot of things. ^777777He turns the card over. There's nothing on the back.^000000 I never " +
+			"thought about who'd still have it in their hands afterward.";
+		break;
+	default:
+		mes "^777777He turns the card over, as if it might say something else on the back.^000000 I thought that was " +
+			"only me.";
+	}
+	next;
+	mes "[Harbard]";
+	mes "I stopped because I couldn't see how any of it would end well. ^777777He bends down. It takes him some " +
+		"time. He's looking at the one in your coat.^000000 ^0000FFThey don't know that.^000000 They've just gone on " +
+		"with it.";
+	next;
+	if (!callfunc("F_ChairReward", "Harbard", 60850))
+		close;
+	if (checkquest(90626) != 1)
+		close;
+	completequest 90626;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 32, 300, "The World at Knee Height";
+	callfunc "F_SelvageGrows";
+	callfunc "F_SmallMarks";
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "The rest's across the yard. ^0000FFThe ones I never finished.^000000 You've met some of them. You'll have " +
+		"hit some of them. ^777777He puts his hand on the back door, where a handle would be, and he pushes. It " +
+		"sticks.^000000 I'd want to tidy up first.";
+	close2;
+	cloakonnpcself strnpcinfo(3);
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90626) == 1 && A6Knee == 31";
+	end;
+}
+
+// F_SmallMarks: what's next in The World at Knee Height and Lost in the Post, on the attached player's minimap, and
+// whether Harbard is at the back door.
+function	script	F_SmallMarks	{
+	if (strcharinfo(3) != "a6_small")
+		return;
+	.@on = checkquest(90626) == 1;
+	setarray .@who$, "Tiny Wolf#k0", "Tiny Captain#k1", "Tiny Smith#k2", "Tiny Girl#k3", "Tiny Desk#k4";
+	for (.@k = 0; .@k < 5; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@who$[.@k];
+		viewpoint .@on && !(A6Knee & 1 << .@k) ? 1 : 2, .@x, .@y, 196 + .@k, 0xFFCC44;
+	}
+	.@waits = .@on && A6Knee == 31;
+	viewpoint .@waits ? 1 : 2, 356, 200, 201, 0xFFE070;
+	if (.@waits)
+		cloakoffnpcself "Harbard#sc";
+	else
+		cloakonnpcself "Harbard#sc";
+	setarray .@door$, "Tiny Door#p0", "Tiny Door#p1", "Tuppence#sc", "Farthing#sc";
+	.@at = A6Post & 4 ? 3 : A6Post & 2 ? 2 : A6Post & 1;
+	for (.@k = 0; .@k < 4; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@door$[.@k];
+		viewpoint checkquest(99020) == 1 && .@at == .@k ? 1 : 2, .@x, .@y, 202 + .@k, 0x99CCFF;
+	}
+	return;
+}
+
+-	script	SmallCountry	-1,{
+OnInit:
+	setarray $@KneeVar$, "WolfChoice", "A5Side", "A5Queen", "A6Liv", "#A6Pen";
+	setarray $@KneeWhy$[1], "It was the kind thing to do", "It's what I was asked to do", "I didn't know what else " +
+		"to do";
+	end;
+
+OnPCLoadMapEvent:
+	callfunc "F_SmallMarks";
+	end;
+}
+
+//===== Lost in the Post =====================================
+// F_PostNote <number>, "<note>": one of the doors that Tuppence has moved out of.
+function	script	F_PostNote	{
+	mes "^777777A door as tall as your fingernail, and a note on it. You need the lens that Lettie has.^000000";
+	if (checkquest(99020) != 1)
+		close;
+	mes "^777777She's lent it to you. Through it you can read: \"^0000FF" + getarg(1) + "^777777\"^000000";
+	if (!(A6Post & 1 << getarg(0))) {
+		A6Post |= 1 << getarg(0);
+		callfunc "F_SmallMarks";
+	}
+	close;
+}
+a6_small,206,322,4	script	Tiny Door#p0	CLEAR_NPC,{
+	callfunc "F_PostNote", 0, "MOVED. PEOPLE KEEP PICKING UP MY HOUSE. NOW AT: UNDER THE BIG MOUNTAIN, THE FLOUR.";
+}
+a6_small,290,136,4	script	Tiny Door#p1	CLEAR_NPC,{
+	callfunc "F_PostNote", 1, "MOVED. SAME REASON. NOW AT: THE HOUSE BY THE WINDMILL, THE WOODS. IT'S NAILED DOWN.";
+}
+a6_small,142,86,4	script	Tuppence#sc	4_F_FAIRYKID2,{
+	mes "[Tuppence]";
+	switch (checkquest(99020)) {
+	case -1:
+		mes "Are you going to pick up my house? ^777777She's standing in front of it with her arms out.^000000 It's " +
+			"^0000FFnailed down^000000. I did it myself. I'm just telling you.";
+		close;
+	case 1:
+		break;
+	default:
+		mes "He's asked me what I had for ^0000FFlunch^000000! ^777777She has a whole stack of them, as high as a " +
+			"coin.^000000 He always asks. I had lunch. I'm going to tell him.";
+		close;
+	}
+	if (A6Post & 4) {
+		mes "It says ^0000FFyes^000000. By the chapel, on the gray. You can't miss it, it's all he's got.";
+		close;
+	}
+	mes "Is that for me? ^777777She reads it standing up. Then she sits down on her step and reads it again. It's " +
+		"one line.^000000";
+	next;
+	mes "[Tuppence]";
+	mes "It's from ^0000FFFarthing^000000. He's my brother. He lives by the chapel, on the gray. He says, " +
+		"\"^0000FFIs the cat still in the middle?^000000\"";
+	next;
+	mes "[Tuppence]";
+	mes "It's three hundred steps for you. It's a week for me, and ^0000FFthen there's the cat^000000. So we write. " +
+		"And it goes out by the door, and all around by the village, and I don't know how long that takes. How old's " +
+		"he now?";
+	next;
+	mes "[Tuppence]";
+	mes "You've got the legs for it. ^777777She writes something on the back of his, and folds it until there's " +
+		"hardly any of it left.^000000 Would you? It says ^0000FFyes^000000.";
+	A6Post = 7;
+	callfunc "F_SmallMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_F_FAIRYKID2, 1;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99020) == 1 && !(A6Post & 4)";
+	end;
+}
+a6_small,344,324,4	script	Farthing#sc	4_M_FAIRYKID2,{
+	mes "[Farthing]";
+	if (checkquest(99020) == 2) {
+		mes "I've asked her what she had for lunch. ^777777He's looking west, and he's shading his eyes.^000000 It's " +
+			"good, having something to look forward to.";
+		close;
+	}
+	if (checkquest(99020) != 1 || !(A6Post & 4)) {
+		mes "Is there any ^0000FFpost?^000000 ^777777He looks behind you, in case it's there.^000000 No. It's all " +
+			"right. It's only been a while.";
+		close;
+	}
+	mes "\"^0000FFYes.^000000\" ^777777He reads it out, and then he reads it out again, differently.^000000 That's " +
+		"her! That's how she does her S!";
+	next;
+	mes "[Farthing]";
+	mes "I'd better not go over, then. ^777777He's delighted. He turns it around to see if there's any more.^000000 " +
+		"I'll write back. I'll ask her something ^0000FFlonger^000000.";
+	next;
+	callfunc "F_SideDone", 99020, "#AnvilLegacy", 64, 250, "Lost in the Post";
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 500000;
+	getitem 60850, 3;	// Anvil Tempering Stone
+	callfunc "F_SmallMarks";
+	questinfo_refresh;
+	mes "[Farthing]";
+	mes "You have to have something. That's how post works. ^777777He looks all around for it.^000000 Do you want a " +
+		"^0000FFmountain^000000? There's one that's always in my light.";
+	getitem 60861, 1;	// Pocket Mountain
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 4_M_FAIRYKID2, 1;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99020) == 1 && A6Post & 4";
+	end;
+}
+
+// F_LettiePost: Lettie's part of it (evenfall.txt).
+function	script	F_LettiePost	{
+	switch (checkquest(99020)) {
+	case -1:
+		if (checkquest(90625) != 2)
+			return;
+		break;
+	case 1:
+		mes "[Lettie]";
+		mes "Have you got the lens? And did you find ^0000FFTuppence^000000? Try not to breathe out in there. I did, " +
+			"once, at the door. They thought it was autumn.";
+		close;
+	default:
+		mes "[Lettie]";
+		mes "They write every day now! ^777777She holds up a thimble. It's full.^000000 I've had to get a smaller bag.";
+		close;
+	}
+	mes "[Lettie]";
+	mes "This one's for you. No. It isn't ^0000FFfor^000000 you. ^777777She has it on the tip of her finger. It's as " +
+		"big as a sesame seed, and there's a stamp on it.^000000 It came out of ^0000FFthe barn^000000. And it's " +
+		"^0000FFgoing^000000 to the barn!";
+	next;
+	mes "[Lettie]";
+	mes "I had to borrow a lens. It says, \"^0000FFTuppence, the Lighthouse, the Sea.^000000\" And I can't go in " +
+		"there. I've got big feet. Everybody says so. Well, one person does, and he's very loud, for his size.";
+	next;
+	if (select("I'll take it:Not now") == 2)
+		close;
+	setquest 99020;
+	A6Post = 0;
+	questinfo_refresh;
+	mes "[Lettie]";
+	mes "Take the lens too. And don't sneeze!";
+	close;
+}
+
+//===== Pocket Mountain ======================================
+// F_PocketMountain: the attached player throws it, four cells in front of them.
+function	script	F_PocketMountain	{
+	if (gettimetick(2) < @mountready) {
+		dispbottom "Your arm needs a moment. (" + (@mountready - gettimetick(2)) + " seconds)", 0xFFAA66;
+		return;
+	}
+	setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+	.@dir = playerdir();
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	delitem 60861, 1;
+	@mountready = gettimetick(2) + 30;
+	strikeground getcharid(3), .@x + .@dx[.@dir] * 4, .@y + .@dy[.@dir] * 4, 2, 600, 0;
+	dispbottom "It's a small mountain. It's still a mountain.", 0x99CCFF;
+	return;
+}
+
+//===== Mouser ===============================================
+// She goes for whatever has moved last: a player, a Kickball that has been hit, or a piece that somebody has thrown.
+// What isn't a player she jumps on at once and plays with, and while she does she's Struck. Then she's had enough of
+// toys for a while. From half her HP on she picks up mountains and throws them.
+-	script	MouserFight	-1,{
+OnInit:
+	.Map$ = "a6_small";
+	.Mob = 31983;
+	.Toy = 31980;	// Kickball
+	.X = 200;
+	.Y = 196;
+	.Range = 27;	// the chalk ring
+	.Flies = 5;	// how many cells a ball has to go in half a second for her to look at it
+	.Cells = 2;	// her jump: how far around her it hits, how long its mark shows first and what it takes
+	.Warns = 1300;
+	.Hurts = 35;
+	// In half seconds: between two jumps at a player, how long she plays, how long she has then had enough of toys, how
+	// long she sits there if nobody moves, and between two mountains
+	.Jumps = 14;
+	.Plays = 8;
+	.Sated = 24;
+	.Sits = 8;
+	.Throws = 24;
+	.Lifts = 50;	// the percent of her HP at which the mountains start
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		.Quarry = .@near;
+		mapannounce .Map$, "In the middle of the barn something has opened one eye. It's looking at whoever moved.",
+			bc_map,
+			0xFFB366;
+	}
+	callsub S_Look;
+	if (!.@near) {
+		if (++.Idle >= .IdleFor * 2) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	.Beat++;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range)
+		unitslide .Boss, .X, .Y;
+	if (.Lands) {
+		if (--.Lands == 1)
+			.Struck = .@mob[UMOB_STRUCK];	// the blow lands before the next look
+		else if (!.Lands)
+			callsub S_Land;
+		return;
+	}
+	if (.Busy) {	// playing, held since her jump
+		.Busy--;
+		return;
+	}
+	if (.Quarry && .IsToy) {
+		callsub S_Jump;
+		return;
+	}
+	if (!.Quarry) {
+		if (++.Bored >= .Sits)
+			.Quarry = .@near;	// and she looks where they are first
+		return;
+	}
+	.Bored = 0;
+	if (.@mob[UMOB_MODE] != getmonsterinfo(.Mob, MOB_MODE))
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	if (.@mob[UMOB_TARGETID] != .Quarry)
+		unitattack .Boss, .Quarry;
+	if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Lifts)
+		callsub S_Mountain, .@mob[UMOB_X], .@mob[UMOB_Y];
+	if (.Beat >= .NextJump)
+		callsub S_Jump;
+	return;
+
+// S_Look: who or what has moved since the last look. .Quarry is one of those, or stays the same if nothing has.
+S_Look:
+	.@carried[0] = carriedpiece(.Boss);
+	.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@carried[.@i + 1] = carriedpiece(.@aids[.@i]);
+		attachrid .@aids[.@i];
+		.@alive = !isdead();
+		.@seen = .@alive && !checkoption(OPTION_HIDE | OPTION_CLOAK | OPTION_CHASEWALK);
+		// By her jump or her mountain, not by something Hallmarked. Whoever it kills isn't Struck anymore.
+		if (!.@alive || (getstatus(SC_STRUCK) && !getstatus(SC_STRUCK, 2)))
+			.Hit = true;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		detachrid;
+		if (.@seen) {
+			.@id[.@k] = .@aids[.@i];
+			.@at[.@k++] = .@x * 1000 + .@y;
+		}
+	}
+	.@players = .@k;
+	.@n = getareaunits(BL_MOB, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@unit;
+		if (.@unit[UMOB_MOBID] != .Toy || .@unit[UMOB_HP] <= 0)
+			continue;
+		.@id[.@k] = .@gids[.@i];
+		.@at[.@k++] = .@unit[UMOB_X] * 1000 + .@unit[UMOB_Y];
+	}
+	.@balls = .@k;
+	.@n = getvariableofnpc(.Pieces, "SmallPiece");
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@piece = getvariableofnpc(.Piece[.@i], "SmallPiece");
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@piece;
+		// One that's being carried goes with whoever carries it.
+		.@cell = .@x * 1000 + .@y;
+		if (distance(.@x, .@y, .X, .Y) > .Range || inarray(.@carried, .@piece) >= 0)
+			continue;
+		.@id[.@k] = .@piece;
+		.@at[.@k++] = .@cell;
+	}
+	for (.@i = 0; .@i < .@k; .@i++) {
+		.@was = inarray(.Seen, .@id[.@i]);
+		.@there |= .@id[.@i] == .Quarry;
+		if (.@id[.@i] == .Quarry)
+			.QuarryAt = .@at[.@i];
+		.@old = .SeenAt[max(.@was, 0)];
+		// A ball that rolls along by itself doesn't count. One that somebody has hit flies farther than that.
+		.@ball = .@i >= .@players && .@i < .@balls;
+		.@far = .@was < 0 ? !.@ball : distance(.@old / 1000, .@old % 1000, .@at[.@i] / 1000, .@at[.@i] % 1000);
+		if (.@far < (.@ball ? .Flies : 1) || (.@i >= .@players && .Beat < .Toys) ||
+			(.@id[.@i] == .Thrown && .Beat < .ThrownTo))
+			continue;
+		.@stays |= .@id[.@i] == .Quarry;
+		.@moved[.@movers++] = .@i;
+	}
+	deletearray .Seen;
+	deletearray .SeenAt;
+	copyarray .Seen, .@id, .@k;
+	copyarray .SeenAt, .@at, .@k;
+	if (.Lands || .Busy)
+		return;
+	if (.@movers && !.@stays) {
+		.@i = .@moved[rand(.@movers)];
+		.Quarry = .@id[.@i];
+		.QuarryAt = .@at[.@i];
+		.IsToy = .@i >= .@players;
+	} else if (.Quarry && !.@there) {
+		.Quarry = .IsToy = 0;
+		callfunc "F_BossHold", .Boss;
+	}
+	return;
+
+// S_Jump: she's crouching, and its mark shows where she comes down.
+S_Jump:
+	.LandX = .QuarryAt / 1000;
+	.LandY = .QuarryAt % 1000;
+	callfunc "F_BossHold", .Boss;
+	strikeground .Boss, .LandX, .LandY, .Cells, .Warns, .Hurts;
+	.Lands = 3;
+	return;
+
+// S_Land: she has come down.
+S_Land:
+	unitslide .Boss, .LandX, .LandY;
+	.NextJump = .Beat + .Jumps;
+	if (!.IsToy) {
+		if (!.Struck)
+			sc_end SC_STRUCK, .Boss;	// not by her own jump
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+		return;
+	}
+	.Busy = .Plays;
+	.Toys = .Beat + .Plays + .Sated;
+	.Quarry = .IsToy = 0;
+	sc_start SC_STRUCK, .Plays * 500, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .Boss;
+	unittalk .Boss, "Mouser : (She has it between her paws. She isn't looking at anything else.)";
+	return;
+
+// S_Mountain <x>, <y>: she takes a mountain that's free, wherever it stands, and throws it at somebody.
+S_Mountain:
+	if (carriedpiece(.Boss)) {
+		.@aid = callfunc("F_Living", .Map$, getarg(0), getarg(1), 8);
+		if (.Beat < .NextThrow || !.@aid)
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		.@piece = carriedpiece(.Boss);
+		if (throwpiece(.Boss, .@x, .@y)) {
+			.NextThrow = .Beat + .Throws - 4;	// she picks the next one up 4 before that
+			.Thrown = .@piece;	// she doesn't go for that one herself, until it's down
+			.ThrownTo = .Beat + 6;
+		}
+		return;
+	}
+	if (.Beat < .NextThrow)
+		return;
+	.@n = getvariableofnpc(.Pieces, "SmallPiece");
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getvariableofnpc(.Kind[.@i], "SmallPiece") != PIECE_MOUNTAIN)
+			continue;
+		if (liftpiece(.Boss, getvariableofnpc(.Piece[.@i], "SmallPiece"))) {
+			.NextThrow = .Beat + 4;
+			unittalk .Boss, "Mouser : (She has a mountain by the scruff of its neck.)";
+			return;
+		}
+	}
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.Fighting = .Idle = .Beat = .Lands = .Busy = .Bored = .Hit = .Quarry = .IsToy = .NextJump = .NextThrow = .Toys =
+		.Thrown = .ThrownTo = .Struck = 0;
+	deletearray .Seen;
+	deletearray .SeenAt;
+	if (.Boss)
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+}
+
+// F_MouserPay <account ids>, <count>: one more Mouser's Bell for everybody who helped to beat her, if neither her
+// jumps nor her mountains ever hit anybody and nobody died near her.
+function	script	F_MouserPay	{
+	if (getvariableofnpc(.Hit, "MouserFight"))
+		return;
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60858, 1;
+		dispbottom "She never hit anybody, and neither did her mountains. That's 1 more " + getitemname(60858) +
+			" for you.", 0xFFE070;
+	}
+	return;
+}

@@ -97,6 +97,8 @@ most maps around it do:
 | The Standstill: The Splash | 223 to 227 | Starfall Glass | 45,000 | 6% from every monster |
 | The Vacancy: Underfoot | 243 to 247 | Pearl Button | 50,000 | 1.5% to 6% from every monster |
 | The Vacancy: Underfoot | 243 to 247 | Dropped Coin | 800 | One for each hit on Loose Change, up to 12 |
+| The Last Anvil: The Small Country | 263 to 267 | Inch-High Palace | 55,000 | Up to three from each Pack Rat (18%, 9% and 3%), and 1.2% to 3.6% from the others |
+| The Last Anvil: The Small Country | 263 to 267 | Dropped Coin | 800 | One for each hit on a Pack Rat, up to 12 |
 
 Each of these maps except Forgefall Crater and Pale Crypt F1 also has a mini-boss or boss that always drops its
 valuable. On other maps, some thieves and raiders, such as the Roadside Cutpurses of Fallowfield Farms and the Grave

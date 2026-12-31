@@ -36,6 +36,7 @@
 #include "path.hpp"
 #include "pc.hpp"
 #include "pet.hpp"
+#include "scenery.hpp"
 #include "storage.hpp"
 #include "trade.hpp"
 
@@ -316,6 +317,7 @@ int32 unit_walktoxy_sub(block_list *bl)
 	}
 
 	unit_walktoxy_nextcell(*bl, true, gettick());
+	piece_walk(*bl);
 
 	return 1;
 }
@@ -1746,6 +1748,7 @@ bool unit_stop_walking( block_list* bl, int32 type, t_tick canmove_delay ){
 	ud->walkpath.path_pos = 0;
 	ud->to_x = bl->x;
 	ud->to_y = bl->y;
+	piece_walk(*bl);
 
 	if( canmove_delay > 0 ){
 		ud->canmove_tick = gettick() + canmove_delay;
@@ -3608,6 +3611,7 @@ int32 unit_remove_map_(block_list *bl, clr_type clrtype, const char* file, int32
 
 	FreeBlockLock freeLock;
 
+	piece_drop(*bl);
 	if (ud->walktimer != INVALID_TIMER)
 		unit_stop_walking(bl,USW_RELEASE_TARGET);
 

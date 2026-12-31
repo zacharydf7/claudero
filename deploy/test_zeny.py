@@ -19,7 +19,7 @@ TREASURES = [int(n) for kind in ('Treasures', 'GrandTreasures')
 # Each level band's zeny maps, by the first level of its maps' monsters
 ZENY_MAPS = {1: ['a1_fild06'], 33: ['a2_fild08'], 57: ['a3_cove'], 73: ['a4_shore'], 87: ['a5_wyrm01', 'a5_wyrm02'],
              105: ['a1_ember03'], 112: ['a2_sealed'], 125: ['a3_shrine'], 140: ['a4_crypt01'], 160: ['a5_vault01'],
-             185: ['a5_beds'], 200: ['a6_gnawed'], 215: ['a6_splash'], 235: ['a6_under'], 255: []}
+             185: ['a5_beds'], 200: ['a6_gnawed'], 215: ['a6_splash'], 235: ['a6_under'], 255: ['a6_small']}
 
 
 class ZenyTests(unittest.TestCase):

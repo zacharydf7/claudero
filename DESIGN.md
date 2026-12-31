@@ -1206,6 +1206,14 @@ to the next, so a new player always knows where to go and never has to look up a
 - The Hammermill (#313, hammermill.txt): its bands come from the map's own source (mill.py in the art folder), so they
   have to be read from there again if the race moves. MillRace drops the three hammers in turn with strikeground.
   MillFight walks Fenja and Menja around the stone. Only Menja has a spawn, and Fenja comes and goes with her.
+- Scenery (#313, scenery.cpp): NPCs that setpiece makes a piece of. While somebody carries one it walks along with them
+  (piece_walk, from unit.cpp), an attack throws it (piece_attack, from clif.cpp) and sitting puts it down. piece_timer runs
+  what it does where it lies and takes it home. A mountain is a struck_blow whose owner is the NPC, so it goes on if the
+  thrower dies, with `by` set to the player it counts for.
+- Toys (#313, toys.cpp): a monster's Toy in mob_db.yml is what it does. One that a Model Citizen stands back up is a new
+  monster without a spawn line, with toy.mended set, so nothing can be stood up twice, and it goes away after two minutes.
+- The Small Country (#313, small_country.txt): SmallPiece's duplicates are the pieces, named #<kind>-<number>. MouserFight
+  compares where everybody, every Kickball and every loose piece is every half second to know who moved last.
 - At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
 - Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
   highest level it had. UMOB_FOUGHT is how long the fight took.

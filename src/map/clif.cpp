@@ -53,6 +53,7 @@
 #include "pc_groups.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "scenery.hpp"
 #include "script.hpp"
 #include "skill.hpp"
 #include "status.hpp"
@@ -11815,6 +11816,11 @@ void clif_parse_ActionRequest_sub( map_session_data& sd, uint8 action_type, int3
 
 	if(target_id<0 && -target_id == sd.id) // for disguises [Valaris]
 		target_id = sd.id;
+
+	// Custom: whoever carries scenery throws it or puts it down (scenery.hpp).
+	if (action_type == DMG_SIT_DOWN ? piece_put_down(sd)
+		: (action_type == DMG_NORMAL || action_type == DMG_REPEAT) && piece_attack(sd, target_id))
+		return;
 
 	switch(action_type)
 	{

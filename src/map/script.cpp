@@ -70,6 +70,7 @@
 #include "pet.hpp"
 #include "quest.hpp"
 #include "storage.hpp"
+#include "scenery.hpp"
 #include "struck.hpp"
 #include "thread.hpp"
 
@@ -20884,6 +20885,57 @@ BUILDIN_FUNC(pourpail)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Makes an NPC a piece of scenery that can be carried and thrown (scenery.hpp). <kind> is what it does where it comes
+/// down, one of the PIECE_* constants, and <carried look> its look while it's carried. Where it stands now is its
+/// place.
+///
+/// setpiece <GID>,<kind>,<carried look>;
+BUILDIN_FUNC(setpiece)
+{
+	npc_data *nd = map_id2nd(script_getnum(st, 2));
+	const int32 kind = script_getnum(st, 3);
+
+	if (nd == nullptr || kind <= PIECE_NONE || kind >= PIECE_MAX) {
+		ShowError("buildin_setpiece: NPC %d can't be piece %d.\n", script_getnum(st, 2), kind);
+		return SCRIPT_CMD_FAILURE;
+	}
+	piece_set(*nd, static_cast<e_piece>(kind), script_getnum(st, 4));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Has a player or monster pick up a piece of scenery (scenery.hpp). Returns whether they could.
+///
+/// liftpiece(<GID>,<piece's GID>)
+BUILDIN_FUNC(liftpiece)
+{
+	block_list *who = map_id2bl(script_getnum(st, 2));
+	npc_data *nd = map_id2nd(script_getnum(st, 3));
+
+	script_pushint(st, who != nullptr && nd != nullptr && piece_lift(*who, *nd));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Has a player or monster throw the piece of scenery they carry (scenery.hpp). Returns whether they could.
+///
+/// throwpiece(<GID>,<x>,<y>)
+BUILDIN_FUNC(throwpiece)
+{
+	block_list *who = map_id2bl(script_getnum(st, 2));
+
+	script_pushint(st, who != nullptr && piece_throw(*who, static_cast<int16>(script_getnum(st, 3)),
+		static_cast<int16>(script_getnum(st, 4))));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// The GID of the piece of scenery somebody carries (scenery.hpp), or 0.
+///
+/// carriedpiece(<GID>)
+BUILDIN_FUNC(carriedpiece)
+{
+	script_pushint(st, piece_carried(script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Shows a thread on the floor for a player, from each of these cells to the next (thread.hpp), instead of the one they
 /// laid before. Without any cells it only takes that one away.
 ///
@@ -29702,6 +29754,10 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(setcurrent,"siiiiiiii"),
 	BUILDIN_DEF(washunits,"siiiiii"),
 	BUILDIN_DEF(pourpail,""),
+	BUILDIN_DEF(setpiece,"iii"),
+	BUILDIN_DEF(liftpiece,"ii"),
+	BUILDIN_DEF(throwpiece,"iii"),
+	BUILDIN_DEF(carriedpiece,"i"),
 	BUILDIN_DEF(drawthread,"i*"),
 	BUILDIN_DEF(laythread,"i*"),
 	BUILDIN_DEF(mobhole,"sii"),

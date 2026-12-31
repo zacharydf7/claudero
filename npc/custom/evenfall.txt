@@ -102,7 +102,10 @@ function	script	F_EvenStands	{
 		cloakonnpcself "Harbard#ev";
 		cloakoffnpcself "Harbard#sun";
 	} else {
-		cloakoffnpcself "Harbard#ev";
+		if (checkquest(90626) == 1 && A6Knee == 31)
+			cloakonnpcself "Harbard#ev";	// at the barn's back door (small_country.txt)
+		else
+			cloakoffnpcself "Harbard#ev";
 		cloakonnpcself "Harbard#sun";
 	}
 	if (checkquest(99018) == 2) {
@@ -266,11 +269,16 @@ a6_even,210,201,3	script	Lettie#ev	4_F_HUGIRL,{
 		"^777777A wide hat! And there's a bird on it! ^000000And then she takes the hat off, to scratch her head. " +
 			"The bird's made of straw."))
 		close;
+	callfunc "F_LettiePost";	// Lost in the Post (small_country.txt)
 	mes "[Lettie]";
 	mes checkquest(90624) == 2 ? "Harbard sent a letter! It was only a bill, for a hinge. But ^0000FFhe wrote it " +
 		"outside^000000. There was pollen on it." :
 		"I know everybody's handwriting. It's not reading other people's letters. It's reading their envelopes.";
 	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90625) == 2 && checkquest(99020) == -1";
+	end;
 }
 a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
 	if (callfunc("F_AskAround", 4, "Grandad Poole",
@@ -314,8 +322,8 @@ a6_even,262,101,2	script	Grandad Poole#ev	4_M_HUOLDARMY,{
 				"others. There are a lot of shelves.^000000 The last bit's the hard bit. After that it's just a hinge.";
 			break;
 		default:
-			mes "The barn's not ready for you. He's still sweeping. He does it with a toothbrush. ^777777He " +
-				"holds the file up to the light, and then he remembers where he is, and takes it down again.^000000";
+			mes "The barn's ready for you, if you lift your feet. He's swept it. He does it with a toothbrush. " +
+				"^777777He holds the file up to the light, and then he remembers where he is, and takes it down again.^000000";
 		}
 		close;
 	}
@@ -395,9 +403,10 @@ S_Paid:
 	callfunc "F_EvenMarks";
 	questinfo_refresh;
 	mes "[Harbard]";
-	mes "That was two things. I'll let you have the one. ^777777He's nearly smiling. He leaves it at that.^000000 There's a " +
-		"^0000FFbarn^000000 past the mill, with more of mine in it that I never got to the end of. He won't let you in yet. He " +
-		"thinks you'd step on it.";
+	mes "That was two things. I'll let you have the one. ^777777He's nearly smiling. He leaves it at that.^000000 " +
+		"There's a ^0000FFbarn^000000 past the mill, with more of mine in it that I never got to the end of. " +
+		"There's somebody at the door who looks after it. ^0000FFSay I sent you.^000000 He thinks everybody's going " +
+		"to step on it.";
 	close;
 
 OnInit:

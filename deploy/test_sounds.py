@@ -15,9 +15,9 @@ LONGEST_NAME = 23
 
 
 def used_sounds():
-    """{sound: where}, by the name under data\\wav, that npc/custom's scripts play."""
+    """{sound: where}, by the name under data\\wav, that npc/custom's scripts and the map server play."""
     sounds = {}
-    for path in sorted((ROOT / 'npc/custom').rglob('*.txt')):
+    for path in sorted([*(ROOT / 'npc/custom').rglob('*.txt'), *(ROOT / 'src/map').glob('*.cpp')]):
         for number, line in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
             for name in re.findall(r'"([^"]+\.wav)"', line):
                 sounds[name.replace('\\\\', '\\')] = f'{path.name}:{number}'
@@ -26,11 +26,11 @@ def used_sounds():
 
 class SoundTests(unittest.TestCase):
     # The client stops with an error box for a sound it can't find.
-    def test_sounds_should_fit_the_packet_when_given_every_custom_script(self):
+    def test_sounds_should_fit_the_packet_when_given_every_script_and_source_file(self):
         self.assertEqual({name: where for name, where in used_sounds().items() if len(name) > LONGEST_NAME}, {})
 
     @unittest.skipUnless(CLIENT.is_dir(), 'needs the game client')
-    def test_sounds_should_be_in_the_client_when_given_every_custom_script(self):
+    def test_sounds_should_be_in_the_client_when_given_every_script_and_source_file(self):
         client = Client(CLIENT)
 
         self.assertEqual({name: where for name, where in used_sounds().items()

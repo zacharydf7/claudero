@@ -2295,6 +2295,66 @@ tbl_custom = {
 		ClassNum = 343,
 		costume = true
 	},
+
+	[60857] = {
+		unidentifiedDisplayName = "Painted Splinter",
+		unidentifiedResourceName = "나무조각",
+		unidentifiedDescriptionName = { "Red on one side. Somebody was going to do the other side after lunch.", "From everything that lives in the Small Country but the Pack Rats.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Painted Splinter",
+		identifiedResourceName = "나무조각",
+		identifiedDescriptionName = { "Red on one side. Somebody was going to do the other side after lunch.", "From everything that lives in the Small Country but the Pack Rats.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60858] = {
+		unidentifiedDisplayName = "Mouser's Bell",
+		unidentifiedResourceName = "고양이방울",
+		unidentifiedDescriptionName = { "It's to warn the birds. She has learned to walk so that it doesn't ring.", "Mouser, in the Small Country, always drops one.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mouser's Bell",
+		identifiedResourceName = "고양이방울",
+		identifiedDescriptionName = { "It's to warn the birds. She has learned to walk so that it doesn't ring.", "Mouser, in the Small Country, always drops one.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60859] = {
+		unidentifiedDisplayName = "Inch-High Palace",
+		unidentifiedResourceName = "inch_high_palace",
+		unidentifiedDescriptionName = { "Every room has furniture in it. He must have been at it for a week, and then he thought: who'd live there?", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Inch-High Palace",
+		identifiedResourceName = "inch_high_palace",
+		identifiedDescriptionName = { "Every room has furniture in it. He must have been at it for a week, and then he thought: who'd live there?", "Sell this to any shop. It has no other use.", "_______________________", "^0000CCType:^000000 Valuable", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60861] = {
+		unidentifiedDisplayName = "Pocket Mountain",
+		unidentifiedResourceName = "돌멩이",
+		unidentifiedDescriptionName = { "It has its own snow.", "Throw it, and it lands 4 cells in front of you. Monsters within 2 cells of it, bosses too, are Struck: no RES or MRES for 6 seconds. Once every 30 seconds.", "From Mind Your Feet in the Small Country.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pocket Mountain",
+		identifiedResourceName = "돌멩이",
+		identifiedDescriptionName = { "It has its own snow.", "Throw it, and it lands 4 cells in front of you. Monsters within 2 cells of it, bosses too, are Struck: no RES or MRES for 6 seconds. Once every 30 seconds.", "From Mind Your Feet in the Small Country.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60860] = {
+		unidentifiedDisplayName = "Costume Mini Tree",
+		unidentifiedResourceName = "미니트리",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Mini Tree.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Mini Tree",
+		identifiedResourceName = "미니트리",
+		identifiedDescriptionName = { "A costume the Hatter made from a Mini Tree.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 727,
+		costume = true
+	},
+
 	[60836] = {
 		unidentifiedDisplayName = "Folded Ballot",
 		unidentifiedResourceName = "매끈한종이",
@@ -11292,6 +11352,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't get it out of your head. Neither could they.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you use three different skills in a row, a hammer comes down where the third one lands, and monsters within 2 cells of it are Struck for 6 seconds, with no RES or MRES. Once every 10 seconds^000000", "^C47A0015% more damage to Struck monsters^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: once every 6 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 20^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 16,
+		costume = false
+	},
+	[61798] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Soft Paws",
+		identifiedResourceName = "슬리퍼",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't hear them. That's what they're for.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00A skill that you use 10 or more cells from where you used the last one is a pounce: monsters within 3 cells of where it lands are Struck for 6 seconds, with no RES or MRES, and you do 30% more damage for 4 seconds. Once every 5 seconds^000000", "^C47A00Max HP +3500, movement speed +10%^000000", "^2E8B57At +15: 40% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "LUK +3", "MDEF +3", "Class:^6666CC Footgear^000000", "Defense:^0000FF 54^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
 		costume = false
 	},
 	[61192] = {
@@ -38792,6 +38863,17 @@ tbl_custom = {
 		ClassNum = 16,
 		costume = false
 	},
+	[687982] = {
+		unidentifiedDisplayName = "Unique Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Soft Paws",
+		identifiedResourceName = "슬리퍼",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't hear them. That's what they're for.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00A skill that you use 10 or more cells from where you used the last one is a pounce: monsters within 3 cells of where it lands are Struck for 6 seconds, with no RES or MRES, and you do 30% more damage for 4 seconds. Once every 5 seconds^000000", "^C47A00Max HP +3500, movement speed +10%^000000", "^2E8B57At +15: 40% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "LUK +3", "MDEF +3", "Class:^6666CC Footgear^000000", "Defense:^0000FF 54^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -64379,6 +64461,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73557] = {
+		unidentifiedDisplayName = "Foil Stuffing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -12%", "Wind damage taken -12%", "Earth damage taken -12%", "Water damage taken -12%", "VIT +9", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Stuffing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -12%", "Wind damage taken -12%", "Earth damage taken -12%", "Water damage taken -12%", "VIT +9", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73558] = {
+		unidentifiedDisplayName = "Foil Tin Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ranged damage +9%", "ATK +5%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tin Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ranged damage +9%", "ATK +5%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73559] = {
+		unidentifiedDisplayName = "Foil Kickball Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +10%", "AGI +9", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Kickball Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +10%", "AGI +9", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73560] = {
+		unidentifiedDisplayName = "Foil Model Citizen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Healing given +24%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Model Citizen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Healing given +24%", "MATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73561] = {
+		unidentifiedDisplayName = "Foil Pack Rat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Your kills drop a Dropped Coin 36% of the time", "AGI +9", "FLEE +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pack Rat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Your kills drop a Dropped Coin 36% of the time", "AGI +9", "FLEE +30", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73562] = {
+		unidentifiedDisplayName = "Foil Mouser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +20%", "Critical damage +18%", "ATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Mouser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +20%", "Critical damage +18%", "ATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -86583,6 +86731,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83557] = {
+		unidentifiedDisplayName = "Elite Stuffing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -14%", "Wind damage taken -14%", "Earth damage taken -14%", "Water damage taken -14%", "VIT +11", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Stuffing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -14%", "Wind damage taken -14%", "Earth damage taken -14%", "Water damage taken -14%", "VIT +11", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83558] = {
+		unidentifiedDisplayName = "Elite Tin Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ranged damage +11%", "ATK +6%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Tin Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ranged damage +11%", "ATK +6%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83559] = {
+		unidentifiedDisplayName = "Elite Kickball Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +12%", "AGI +11", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Kickball Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +12%", "AGI +11", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83560] = {
+		unidentifiedDisplayName = "Elite Model Citizen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Healing given +28%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Model Citizen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Healing given +28%", "MATK +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83561] = {
+		unidentifiedDisplayName = "Elite Pack Rat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Your kills drop a Dropped Coin 42% of the time", "AGI +11", "FLEE +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Pack Rat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Your kills drop a Dropped Coin 42% of the time", "AGI +11", "FLEE +35", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -94566,6 +94769,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Hammermill Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Hammermill with one card still tucked inside.", "Opens into a random regular card from the Hammermill set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62191] = {
+		unidentifiedDisplayName = "The Small Country Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Small Country with one card still tucked inside.", "Opens into a random regular card from the Small Country set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Small Country Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Small Country with one card still tucked inside.", "Opens into a random regular card from the Small Country set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -148440,6 +148654,17 @@ tbl_custom = {
 		ClassNum = 343,
 		costume = false
 	},
+	[859852] = {
+		unidentifiedDisplayName = "Mini Tree",
+		unidentifiedResourceName = "미니트리",
+		unidentifiedDescriptionName = { "Off the edge of a wood. It hasn't noticed yet.", "All stats +8", "ATK +3%", "MATK +3%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 5^000000", "Required level:^009900 263^000000" },
+		identifiedDisplayName = "Mini Tree",
+		identifiedResourceName = "미니트리",
+		identifiedDescriptionName = { "Off the edge of a wood. It hasn't noticed yet.", "All stats +8", "ATK +3%", "MATK +3%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 5^000000", "Required level:^009900 263^000000" },
+		slotCount = 2,
+		ClassNum = 727,
+		costume = false
+	},
 	-- End of socketed gear.
 	-- The kinds' cards, written by deploy/cards/kinds.py.
 	[64201] = {
@@ -151745,6 +151970,19 @@ tbl_override = {
 		ClassNum = 343,
 		costume = false
 	},
+
+	[18553] = {
+		unidentifiedDisplayName = "Mini Tree",
+		unidentifiedResourceName = "미니트리",
+		unidentifiedDescriptionName = { "Off the edge of a wood. It hasn't noticed yet.", "All stats +8", "ATK +3%", "MATK +3%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 5^000000", "Required level:^009900 263^000000" },
+		identifiedDisplayName = "Mini Tree",
+		identifiedResourceName = "미니트리",
+		identifiedDescriptionName = { "Off the edge of a wood. It hasn't noticed yet.", "All stats +8", "ATK +3%", "MATK +3%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 5^000000", "Required level:^009900 263^000000" },
+		slotCount = 1,
+		ClassNum = 727,
+		costume = false
+	},
+
 	[18541] = {
 		unidentifiedDisplayName = "Little Feather Hat",
 		unidentifiedResourceName = "리틀페더햇",
@@ -156821,6 +157059,79 @@ tbl_override = {
 		ClassNum = 0,
 		costume = false
 	},
+
+	[63557] = {
+		unidentifiedDisplayName = "Stuffing Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -10%", "Wind damage taken -10%", "Earth damage taken -10%", "Water damage taken -10%", "VIT +8", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Stuffing Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -10%", "Wind damage taken -10%", "Earth damage taken -10%", "Water damage taken -10%", "VIT +8", "^2E8B57Toy Box set, with the Kickball and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63558] = {
+		unidentifiedDisplayName = "Tin Soldier Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Ranged damage +8%", "ATK +4%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tin Soldier Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Ranged damage +8%", "ATK +4%", "^2E8B57Toy Box set, with the Stuffing and Kickball Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63559] = {
+		unidentifiedDisplayName = "Kickball Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "AGI +8", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Kickball Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "AGI +8", "^2E8B57Toy Box set, with the Stuffing and Tin Soldier Cards: All stats +6, Max HP +5%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63560] = {
+		unidentifiedDisplayName = "Model Citizen Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Healing given +20%", "MATK +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Model Citizen Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Healing given +20%", "MATK +4%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63561] = {
+		unidentifiedDisplayName = "Pack Rat Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Your kills drop a Dropped Coin 30% of the time", "AGI +8", "FLEE +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pack Rat Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Your kills drop a Dropped Coin 30% of the time", "AGI +8", "FLEE +25", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63562] = {
+		unidentifiedDisplayName = "Mouser Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage to Struck monsters +20%", "Critical damage +15%", "ATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Mouser Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage to Struck monsters +20%", "Critical damage +15%", "ATK +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
 	[63533] = {
 		unidentifiedDisplayName = "Aye Card",
 		unidentifiedResourceName = "이름없는카드",

@@ -62,11 +62,13 @@
 #include "pc.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "scenery.hpp"
 #include "evening.hpp"
 #include "shadow.hpp"
 #include "stopped.hpp"
 #include "storage.hpp"
 #include "struck.hpp"
+#include "toys.hpp"
 #include "thread.hpp"
 #include "trade.hpp"
 
@@ -5519,6 +5521,8 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_shadow();
 	do_init_evening();
 	do_init_current();
+	do_init_scenery();
+	do_init_toys();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

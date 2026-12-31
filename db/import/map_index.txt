@@ -523,3 +523,4 @@ a6_rift1_04
 a6_rift1_05
 a6_even
 a6_mill
+a6_small

@@ -47,6 +47,7 @@
 #include "pc.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "scenery.hpp"
 
 using namespace rathena;
 
@@ -1607,6 +1608,7 @@ int32 mob_spawn (mob_data *md)
 	hallmark_spawn(*md);
 	evening_spawn(*md);
 	current_spawn(*md);
+	toy_spawn(*md);
 	status_calc_mob(md, SCO_FIRST);
 	followed_spawn(*md);
 	hats_spawn(*md);
@@ -3463,6 +3465,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	hats_hurt(*md);
 	bolt_hurt(*md, src);
 	current_rise(*md);
+	toy_hurt(*md, src);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -3537,6 +3540,8 @@ int32 mob_getdroprate(block_list *src, std::shared_ptr<s_mob_db> mob, int32 base
 		drop_rate = drop_rate * battle_config.elite_minion_drop_rate / 100 * mob_elite_reward_rate(*md) / 100;
 	if (md != nullptr && md->hallmark.on)	// Custom: struck.hpp
 		drop_rate *= HALLMARK_WORTH;
+	if (md != nullptr)	// Custom: scenery.hpp
+		drop_rate *= piece_drops(*md);
 
 	if (src) {
 		if (battle_config.drops_by_luk) // Drops affected by luk as a fixed increase [Valaris]
@@ -3697,6 +3702,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	}
 
 	FreeBlockLock freeLock;
+
+	toy_fell(*md);
 
 	memset(pt,0,sizeof(pt));
 
@@ -5896,6 +5903,7 @@ s_mob_db::s_mob_db()
 	this->shadow = SHADOW_BY_SIZE;
 	this->evening = EVENING_NONE;
 	this->drift = DRIFT_USUAL;
+	this->toy = TOY_NONE;
 	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6511,6 +6519,21 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			mob->drift = found->second;
 		else {
 			this->invalidWarning(node["Current"], "Unknown way to be in the water %s.\n", what.c_str());
+			return 0;
+		}
+	}
+
+	if (this->nodeExists(node, "Toy")) {
+		static const std::unordered_map<std::string, e_toy> kinds = { { "Colors", TOY_COLORS }, { "Topples", TOY_TOPPLES },
+			{ "Flies", TOY_FLIES }, { "Mends", TOY_MENDS } };
+		std::string what;
+
+		if (!this->asString(node, "Toy", what))
+			return 0;
+		if (const auto found = kinds.find(what); found != kinds.end())
+			mob->toy = found->second;
+		else {
+			this->invalidWarning(node["Toy"], "Unknown kind of toy %s.\n", what.c_str());
 			return 0;
 		}
 	}

@@ -39,8 +39,8 @@ struct s_hammer {
 	int16 m = -1, x = 0, y = 0;
 	int32 cells = HALLMARK_CELLS;
 	t_tick warns = HALLMARK_WARNS;
-	int32 hurts = HALLMARK_HURTS; ///< The percent of a player's Max HP it takes
-	int32 by = 0; ///< The player a Hallmarked monster meant it for, whose death calls it off, or 0 for a script's
+	int32 hurts = HALLMARK_HURTS; ///< The percent of a player's Max HP it takes. 0 leaves players alone.
+	int32 by = 0; ///< The player a Hallmarked monster meant it for, or who threw it (scenery.hpp). 0 for a script's.
 };
 
 /// What a monster has of the smith's mark

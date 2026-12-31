@@ -212,7 +212,13 @@
     <ClInclude Include="shadow.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="scenery.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="struck.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="toys.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="thread.hpp">
@@ -400,7 +406,13 @@
     <ClCompile Include="shadow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="scenery.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="struck.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="toys.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="thread.cpp">
