@@ -18,12 +18,12 @@ Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vaul
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
 a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even,
 a6_mill, a6_small and a6_smith), the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank), the
-acts' instances (a1_deep to a5_deep) and five of the Ventures (a1_feast, a4_mines, dra_hoard, tou_ring and a2_caravan)
-are maps of our own, built from official tiles and models.
+acts' instances (a1_deep to a5_deep), the Ventures (a1_feast, a4_mines, dra_hoard, tou_ring, a2_caravan, a3_temple
+and a5_abbey) and six Waystones (ws_church to ws_geffen) are maps of our own, built from official tiles and models.
 Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
-soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep and venture folders of texture/ and model/. All but the
-manor take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map
-they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the
+soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep, venture and star folders of texture/ and model/. All
+but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the
+map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the
 client has none for, are drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
@@ -226,9 +226,10 @@ CLONES = [
      for i, source in enumerate(sources)]
 
 # The Star Atlas's Waystone maps (npc/custom/waystones.txt, deploy/waystones.py): instance copies of six Act 4 and 5
-# areas and six classic dungeon floors, with the monsters of the map each copies. The last value is the cell a run
-# starts from, or None for the one nearest the map's middle; the four given have twice the ground for objectives within
-# a run's reach, or more. They come after the rifts so that adding them keeps every other map's ID.
+# areas, and six classic dungeons on ground of our own, with the monsters of the map each is listed as a copy of. The
+# last value is the cell a run starts from, or None for the one nearest the map's middle; those given on the first six
+# have twice the ground for objectives within a run's reach, or more. They come after the rifts so that adding them
+# keeps every other map's ID.
 WAYSTONES = [
     ("ws_heath", "a4_fild01", "Waystone: Gallows Heath", (323, 227)),
     ("ws_abbey", "a4_abbey02", "Waystone: Ashen Cathedral", None),
@@ -236,12 +237,12 @@ WAYSTONES = [
     ("ws_cloud", "a5_fild02", "Waystone: Cloudbreak Ridge", (227, 313)),
     ("ws_rime", "a5_ice02", "Waystone: Rimeholt", None),
     ("ws_temple", "a5_tem02", "Waystone: Allfather's Temple", (260, 115)),
-    ("ws_church", "gl_chyard", "Waystone: Glast Heim Churchyard", None),
-    ("ws_payon", "pay_dun04", "Waystone: Payon Cave", None),
-    ("ws_clock", "c_tower4", "Waystone: Clock Tower", None),
-    ("ws_pyramid", "moc_pryd04", "Waystone: Pyramid", None),
-    ("ws_ship", "treasure02", "Waystone: Sunken Ship", None),
-    ("ws_geffen", "gef_dun01", "Waystone: Geffen Dungeon", None),
+    ("ws_church", "gl_chyard", "Waystone: Glast Heim Churchyard", (96, 30)),
+    ("ws_payon", "pay_dun04", "Waystone: Payon Cave", (94, 30)),
+    ("ws_clock", "c_tower4", "Waystone: Clock Tower", (112, 24)),
+    ("ws_pyramid", "moc_pryd04", "Waystone: Pyramid", (84, 26)),
+    ("ws_ship", "treasure02", "Waystone: Sunken Ship", (98, 26)),
+    ("ws_geffen", "gef_dun01", "Waystone: Geffen Dungeon", (94, 24)),
 ]
 CLONES += [(name, source, shown, None) for name, source, shown, _ in WAYSTONES]
 # The Limbo band's own (Tiers 31 to 35, #308): the Standstill's five areas, as in WAYSTONES, and the board its guardian
@@ -300,13 +301,13 @@ CLONES += [
 CLONES += [
     ("a2_caravan", "moc_fild12", "The Caravan Road", "evermore_a2_caravan_road"),
 ]
-# The Sunken Temple (npc/custom/ventures.txt), last for the same reason: Bakonawa Lake, a ring of shore and flooded
-# temple steps around the lake.
+# The Sunken Temple (npc/custom/ventures.txt), last for the same reason. Our own: a court in the shape of the moon,
+# in dark water inside a ring that shows its phases.
 CLONES += [
     ("a3_temple", "1@ma_b", "The Sunken Temple", "evermore_a3_sunken_temple"),
 ]
-# The Fallen Monastery (npc/custom/ventures.txt), last for the same reason: St. Capitolina Abbey's grounds, the Monk
-# guild's mountain monastery.
+# The Fallen Monastery (npc/custom/ventures.txt), last for the same reason. Our own: five round courts around a
+# great one, above the clouds.
 CLONES += [
     ("a5_abbey", "prt_monk", "The Fallen Monastery", None),
 ]
@@ -538,7 +539,7 @@ CLONES += [("a6_even", "hu_fild01", "Evenfall", 99), ("a6_mill", "ein_fild06", "
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.
-SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03"), "yuno") | {
+SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03", "a5_abbey"), "yuno") | {
     "a5_vault02": "gonryun", "a6_desk": "", "a6_folio": "", "a6_under": "", "a6_drawer": "", "a6_ink": "",
     "a6_house": "", "a6_even": "", "a6_mill": "", "a6_small": "", "a6_smith": ""}
 

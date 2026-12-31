@@ -139,48 +139,48 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: ws_church
-      X: 151
-      Y: 152
+      X: 96
+      Y: 30
   - Id: 117
     Name: "Waystone: Payon Cave"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_payon
-      X: 116
-      Y: 122
+      X: 94
+      Y: 30
   - Id: 118
     Name: "Waystone: Clock Tower"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_clock
-      X: 100
-      Y: 109
+      X: 112
+      Y: 24
   - Id: 119
     Name: "Waystone: Pyramid"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_pyramid
-      X: 100
-      Y: 117
+      X: 84
+      Y: 26
   - Id: 120
     Name: "Waystone: Sunken Ship"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_ship
-      X: 95
-      Y: 56
+      X: 98
+      Y: 26
   - Id: 121
     Name: "Waystone: Geffen Dungeon"
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: ws_geffen
-      X: 153
-      Y: 151
+      X: 94
+      Y: 24
   - Id: 147
     Name: "Waystone: The Standing Sea"
     TimeLimit: 0
@@ -339,16 +339,16 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: a3_temple
-      X: 64
-      Y: 51
+      X: 76
+      Y: 28
   - Id: 137
     Name: The Fallen Monastery
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a5_abbey
-      X: 240
-      Y: 90
+      X: 92
+      Y: 26
   - Id: 138
     Name: The Reckoning Ring
     TimeLimit: 0

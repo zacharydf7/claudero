@@ -1263,9 +1263,8 @@ to the next, so a new player always knows where to go and never has to look up a
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its
   own rule, and 'Slips keeps the feat. The run sits in LabRun and LabFav, as the Labyrinth's does, so F_FavIn finds it and
   every Favor works in both.
-- The camps, every field and dungeon floor from Act 1 to the Vacancy and Gloamhaven Manor are maps of our own, and
-  so are the five act instances, five of the Ventures (#306) and the Waystone maps and Labyrinth floors that copy an
-  area. The other act maps, the
+- The camps, every field and dungeon floor from Act 1 to the Vacancy and Gloamhaven Manor are maps of our own, and so
+  are the five act instances, the Labyrinth's floors, the Ventures and the Waystones (#306). The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
   content stays where it was. deploy/maps.py builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1429,18 +1428,18 @@ to the next, so a new player always knows where to go and never has to look up a
   the wreck east of the road, whose strongbox adds a sixth crate, and its five stars give the title Dunewarden
   and the Costume Hat of the Sun God.
   The seventh is the Sunken Temple (npc/custom/ventures.txt), opened by Sister Maren in Vinehaven once the account
-  has reached the Rootdeep, on a copy of Bakonawa Lake for levels 62 to 70. Three tide wheels on the shore drain the
+  has reached the Rootdeep, on a map of its own, for levels 62 to 70. Three tide wheels on its outer ring drain the
   flooded temple: each turns for 20 seconds while a player stays beside it, and every drowned acolyte that climbs out
   of the lake and reaches it jams it back five seconds. Then the cult's packs in the drained court, and Bakonawa,
   which can't be targeted while any of its corrupted crystals stands, dives every 45 seconds while its Wills rise, and
   surfaces elsewhere with new crystals. The chest adds Act 3 materials and armor with Water resistance, and the
   temple's monsters drop aquatic cards. Bakonawa drops Moon-Eater's Scales, the Tidewall Shield and the Pearl of the
   Drowned Moon, and Empowered (crystals that grow back unless a set is broken within 30 seconds, and acolytes with
-  elements) sometimes leaves Bakonawa's Fang. Its secret is a cracked stone on the east shore that opens the
+  elements) sometimes leaves Bakonawa's Fang. Its secret is a cracked stone in the northeast of the ring that opens the
   treasury, whose pearls add a second piece of armor to every share, and its five stars give the title Moonkeeper
   and the Costume Shark Hat.
   The eighth is the Fallen Monastery (npc/custom/ventures.txt), opened by Brother Anselm in Skyreach once the account
-  has reached Rimeholt, on a copy of St. Capitolina Abbey for levels 90 to 99. Fallen Monks and Acolytes hold the
+  has reached Rimeholt, on a map of its own above the clouds, for levels 90 to 99. Fallen Monks and Acolytes hold the
   cloister's courts. Each monk near a player gathers a spirit sphere every six seconds, shown as a Spirit Orb beside
   it, and at five it announces Asura Strike, which lands four seconds later on the nearest player within nine cells
   for 60% of their Max HP unless one of its orbs is broken first. Then the abbey bell calls three masters one at a
@@ -1450,8 +1449,8 @@ to the next, so a new player always knows where to go and never has to look up a
   and one third of its HP. The chest adds Act 5 materials and a piece of gear. The Spirit drops the First Master's
   Knuckles, the Litany Vestment and the Abbot's Rosary, and Empowered (the masters together, and a Spirit that rises
   once more at a third of its HP) sometimes leaves the Tolling Bell. Its secret is three spirit bells around the
-  courts, rung in the order the scripture in the hall names, which unseal a reliquary whose relic gives every share a
-  one in ten chance at one of the Spirit's uniques. Its five stars give the title Abbot and the
+  courts, rung in the order the scripture in the altar court names, which unseal a reliquary whose relic gives every
+  share a one in ten chance at one of the Spirit's uniques. Its five stars give the title Abbot and the
   Costume Monk Hat.
   The Adventure Board (npc/custom/adventure.txt) lists every Venture in one place: deploy/adventure/build.py reads
   each one's entrance, levels, uniques and stars from its scripts, for the portal's Adventures page (with the
@@ -2420,16 +2419,16 @@ in depth; a few starting points:
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
-  dungeons from the Memory Rifts), of the Standstill's five from Tier 31 up or of the Vacancy's from Tier 36 up, for a
-  character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 40, each band of five opened by the
-  guardian of the one before) whose random options hold its map and up to four modifiers (more monsters, or monsters
-  with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to level 98
-  plus 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act 5's with EXP
-  and finds that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques drop three
-  times as often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the account's
-  best clear for Marks. Monsters on Act 5's maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and those of
-  level 105 and up anywhere ones of about their own level, elites and bosses far more often than the rest. The Atlas
-  also works Waystones with the shards, and with catalysts that bring monsters of a race or element with cards; a
+  dungeons redrawn as maps of our own), of the Standstill's five from Tier 31 up or of the Vacancy's from Tier 36 up,
+  for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 40, each band of five opened
+  by the guardian of the one before) whose random options hold its map and up to four modifiers (more monsters, or
+  monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to
+  level 98 plus 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act
+  5's with EXP and finds that grow with the tier and the modifiers, and usually a Waystone back; the map's own uniques
+  drop three times as often. The Atlas opens a plain Tier 1 for free and sells plain Waystones up to one tier past the
+  account's best clear for Marks. Monsters on Act 5's maps and in the later Memory Rifts drop Tier 1 to 3 Waystones, and
+  those of level 105 and up anywhere ones of about their own level, elites and bosses far more often than the rest. The
+  Atlas also works Waystones with the shards, and with catalysts that bring monsters of a race or element with cards; a
   Corruption Shard is final and may change the tier. The Atlas and the run's brief show each Waystone's recommended
   attack and defense power (F_WayRec), from its tier and its Hardened, Armored, Savage and Hasty modifiers; advice only.
 - Fortune (npc/custom/fortune.txt, ENDGAME.md section 9): the account gains six charges a day and banks up to 42.

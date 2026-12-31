@@ -12,8 +12,9 @@ from test_loose_roots import places
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = (ROOT / 'npc/custom/ventures.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
-FEAST, MINES, HOARD, TOURNAMENT, CARAVAN = ('a1_feast', 1), ('a4_mines', 2), ('dra_hoard', 4), ('tou_ring', 5), (
-    'a2_caravan', 6)
+FEAST, MINES, HOARD, TOURNAMENT, CARAVAN, TEMPLE, ABBEY = MAPS = (
+    ('a1_feast', 1), ('a4_mines', 2), ('dra_hoard', 4), ('tou_ring', 5), ('a2_caravan', 6), ('a3_temple', 7),
+    ('a5_abbey', 8))
 
 
 def setup(venture, *names):
@@ -43,7 +44,7 @@ class VentureMonstersTest(unittest.TestCase):
 
 
 class VentureMapsTest(unittest.TestCase):
-    """Five Ventures stand on maps of our own (#306), which have to fit every stage of their runs."""
+    """Seven Ventures stand on maps of our own (#306), which have to fit every stage of their runs."""
 
     def reach(self, name):
         x, y = (int(n) for n in re.search(rf'Map: {name}\s+X: (\d+)\s+Y: (\d+)', INSTANCES).groups())
@@ -59,14 +60,14 @@ class VentureMapsTest(unittest.TestCase):
 
     def test_maps_should_have_no_ground_out_of_reach_when_given_the_way_in(self):
         # A monster in a pocket nobody can walk to would hold up a run that waits for its kill (#303).
-        for name, _ in (FEAST, MINES, TOURNAMENT, CARAVAN):
+        for name, _ in {*MAPS} - {HOARD}:    # the Hoard's nest has a test of its own
             with self.subTest(name):
                 self.assertEqual(sum(cell in (0, 3, 6) for cell in map_cells(name)[2]), len(self.reach(name)))
 
     def test_people_and_finds_should_be_within_reach_when_given_each_map(self):
         # The other end of the nest's ledges, and the challenger up in the stands, who jumps down by himself.
         apart = {'Tunnel Ledge#204', 'Masked Challenger#205'}
-        for name, _ in (FEAST, MINES, HOARD, TOURNAMENT, CARAVAN):
+        for name, _ in MAPS:
             with self.subTest(name):
                 reach, people = self.reach(name), places(name, SCRIPT)
                 out = {who for who, (x, y) in people.items()
@@ -135,6 +136,36 @@ class VentureMapsTest(unittest.TestCase):
             steps = walk_steps(CARAVAN[0], road[setup(CARAVAN[1], 'AmbushAt')[i // 2][0]])
             far = max(steps.get((x + a, y + b), 0) for a in range(-2, 3) for b in range(-2, 3))
             self.assertLessEqual(far, LONGEST_WALK, (x, y))
+
+    def test_the_temple_should_have_room_for_each_stage_when_given_the_moons_court(self):
+        reach = self.reach(TEMPLE[0])
+        self.check_room(reach, setup(TEMPLE[1], 'WheelX', 'WheelY'), 4, .5)    # where its guard has to stay
+        self.check_room(reach, setup(TEMPLE[1], 'PackX', 'PackY'), 5, .9)
+        self.check_room(reach, setup(TEMPLE[1], 'SurfX', 'SurfY'), 4, .7)
+        self.check_room(reach, setup(TEMPLE[1], 'CrystalX', 'CrystalY'), 1, 1)
+
+    def test_acolytes_should_reach_their_wheel_in_one_walk_when_they_climb_out(self):
+        rush = [*zip(*([int(n) for n in re.search(rf"'Rush{axis}, ([\d, ]+);", SCRIPT)[1].split(',')] for axis in 'XY'))]
+        wheels = setup(TEMPLE[1], 'WheelX', 'WheelY')
+        self.assertEqual(len(rush), 3 * len(wheels))
+        for i, (x, y) in enumerate(rush):
+            steps = walk_steps(TEMPLE[0], wheels[i // 3])
+            far = max(steps.get((x + a, y + b), 99) for a in range(-1, 2) for b in range(-1, 2))
+            self.assertLessEqual(far, LONGEST_WALK, (x, y))
+
+    def test_the_treasury_should_be_shut_off_when_its_door_is_closed(self):
+        x, y, size = (int(n) for n in re.search(
+            r'setwall instance_mapname\("a3_temple"\), (\d+), (\d+), (\d+), 6,', SCRIPT).groups())
+        wall, people = {(x + i, y) for i in range(size)}, places(TEMPLE[0], SCRIPT)
+        self.assertIn(people['Treasury Door#207'], wall)
+        self.assertLessEqual(wall, set(self.reach(TEMPLE[0])))    # setwall does nothing when its first cell is blocked
+        self.assertNotIn(people['Reliquary#207'], walk_steps(TEMPLE[0], people['Diver Talo#207'], wall))
+
+    def test_the_monastery_should_have_room_for_each_stage_when_given_its_courts(self):
+        reach = self.reach(ABBEY[0])
+        self.check_room(reach, setup(ABBEY[1], 'PackX', 'PackY'), 6, .9)
+        self.check_room(reach, setup(ABBEY[1], 'MasterX', 'MasterY'), 10, .9)
+        self.check_room(reach, setup(ABBEY[1], 'BossX', 'BossY'), 9, .85)
 
 
 if __name__ == '__main__':

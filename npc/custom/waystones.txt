@@ -370,7 +370,7 @@ function	script	F_WaySetup	{
 function	script	F_WayBossText	{
 	.@boss$ = getmonsterinfo('BossId, MOB_NAME);
 	'Goal$[3] = "Kill " + .@boss$ + "!";
-	'Brief$[3] = .@boss$ + " rules this memory from its far edge. Kill it.";
+	'Brief$[3] = .@boss$ + " rules this memory. Follow the red mark on your mini-map to find it, then kill it.";
 	return;
 }
 

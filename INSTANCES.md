@@ -394,11 +394,11 @@ acts) and proves the Escort objective. Stops along the way: a sandstorm survival
 and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement speed, weight).
 Empowered: the camel has less HP and every ambush brings a Raider Captain.
 
-**The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes; live). A drowned temple on a copy of Bakonawa Lake.
-Activate three mechanisms (Braziers with a new look), break corrupted crystals that shield the boss, find an optional
-treasure chamber behind a hidden switch, then fight the lake's guardian, our own version of Bakonawa, which dives
-(becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic cards.
-Empowered: the crystals regrow if not broken in time.
+**The Sunken Temple** (Act 3, levels 62 to 70, about 15 minutes; live). A drowned temple in the shape of the moon that
+Bakonawa swallowed. Activate three mechanisms (Braziers with a new look), break corrupted crystals that shield the boss,
+find an optional treasure chamber behind a hidden switch, then fight the lake's guardian, our own version of Bakonawa,
+which dives (becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and
+aquatic cards. Empowered: the crystals regrow if not broken in time.
 
 **The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes; live). A collapsed mine of five round chambers,
 each deeper than the last. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or
@@ -408,12 +408,12 @@ Tyrant. Rewards follow the veins: ore gives Tempering Stones, crystal gives shar
 bases with good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter
 rises faster and the deepest level adds an elite foreman.
 
-**The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes; live). A copy of St. Capitolina Abbey, taken by
-corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph); breaking
-the spirit orbs around them stops it. Three masters guard the cloister, one at a time, and the Spirit of the Abbey waits
-at the altar. It's the class-themed Venture the brief asks for: its uniques are for Monks, Champions, Priests and High
-Priests, and its chest sometimes gives a Spiritual Masterwork found nowhere else. Empowered: the masters fight together,
-and the Spirit gains a resurrection phase.
+**The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes; live). St. Capitolina Abbey, five courts around a
+great one above the clouds, taken by corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike
+at five (a long telegraph); breaking the spirit orbs around them stops it. Three masters guard the cloister, one at a
+time, and the Spirit of the Abbey waits at the altar. It's the class-themed Venture the brief asks for: its uniques are
+for Monks, Champions, Priests and High Priests, and its chest sometimes gives a Spiritual Masterwork found nowhere else.
+Empowered: the masters fight together, and the Spirit gains a resurrection phase.
 
 ### Endgame Ventures (Paragon, shown to players as Ascendancy)
 
@@ -859,26 +859,26 @@ adding the next Venture is mostly data.
   - **Builds.** One (live 2026-12-14): the map, the run (Escort, the sandstorm, the camp and Ashur), the chest, the
     uniques, the stars, the secret and mastery.
 - **The Sunken Temple** next, the shielded-boss Venture (Act 3, levels 62 to 70, about 15 minutes).
-  - **How it plays.** Sister Maren, a lake priestess, stands in the southwest of Vinehaven and sends players
-    out once the account has reached the Rootdeep. The map is a copy of Bakonawa Lake (1@ma_b): a ring of shore and
-    flooded temple steps around a lake, with side courts off the ring. The temple was built to keep Bakonawa, the
-    serpent that swallows the moon, asleep under the lake; the Drowned Tyrant's cult has flooded it and fed the
-    serpent with corrupted crystals. Diver Talo, the temple's last keeper, leads the run. A run is three stages: the
-    tide wheels, the flooded court and Bakonawa.
-  - **The tide wheels.** Three stone wheels stand on the shore, west, north and east, and turning all three drains
+  - **How it plays.** Sister Maren, a lake priestess, stands in the southwest of Vinehaven and sends players out once
+    the account has reached the Rootdeep. The map is our own (#306): a court in the shape of the moon, in dark water
+    with the serpent's coils in it, inside a ring that shows the moon's eight phases. The temple was built to keep
+    Bakonawa, the serpent that swallows the moon, asleep under the lake; the Drowned Tyrant's cult has flooded it and
+    fed the serpent with corrupted crystals. Diver Talo, the temple's last keeper, leads the run. A run is three stages:
+    the tide wheels, the flooded court and Bakonawa.
+  - **The tide wheels.** Three stone wheels stand on the ring, west, north and east, and turning all three drains
     the temple. A player starts a wheel by talking to it, and it turns for 20 seconds while a guard stays within four
     cells of it. Drowned acolytes and kappas climb out of the lake at it while it turns, and one that reaches the
     wheel jams it, setting it back five seconds. The wheels can be taken in any order, one at a time or all at once.
-  - **The flooded court.** With the water down, the court south of the lake holds the cult's packs (the Packs
-    objective): kappas, swordfish and Temple Mermen, and two Tide Priests by the lake.
-  - **Bakonawa.** The serpent surfaces at the shore with four corrupted crystals around the lake. While any crystal
-    stands, Bakonawa can't be hurt (the engine's damage immunity) and the crystals glow on the minimap. Breaking all
-    four drops the shield. Every 45 seconds above water it dives: it leaves the map for 15 seconds, Bakonawa's Wills
-    rise from the lake, and it surfaces at another shore spot with its HP as it left it and two fresh crystals (three
-    once below half HP).
-  - **The secret.** A cracked stone on the east shore is a hidden switch. Pressing it opens the wall across the
-    mouth of the northwest court, where the temple's treasury holds a reliquary of moon pearls: taking them adds a
-    second piece of armor to every share of the chest.
+  - **The flooded court.** With the water down, the moon's court holds the cult's packs (the Packs objective): kappas,
+    swordfish and Temple Mermen, and two Tide Priests.
+  - **Bakonawa.** The serpent surfaces at the pier with four corrupted crystals around it. While any crystal stands,
+    Bakonawa can't be hurt (the engine's damage immunity) and the crystals glow on the minimap. Breaking all four drops
+    the shield. Every 45 seconds above water it dives: it leaves the map for 15 seconds, Bakonawa's Wills rise from the
+    lake, and it surfaces at another of its four spots with its HP as it left it and two fresh crystals (three once
+    below half HP).
+  - **The secret.** A cracked stone in the northeast of the ring is a hidden switch. Pressing it opens the stone door of
+    a passage in the northwest, where the temple's treasury holds a reliquary of moon pearls: taking them adds a second
+    piece of armor to every share of the chest.
   - **The chest.** The act's chest at Act 3, four each of three Act 3 materials, and a piece of armor with Water
     resistance among its bonuses. The temple's monsters drop official aquatic cards (Kapha, Swordfish, Merman, Marse
     and Marc) at the usual card rates. An account's first clear gives a Medusa's pet egg and one of the uniques.
@@ -894,29 +894,28 @@ adding the next Venture is mostly data.
     and the Costume Shark Hat at the Hatter.
   - **Builds.** One (live 2026-12-14): the map, the run, the chest, the uniques, the stars, the secret and mastery.
 - **The Fallen Monastery** next, the class-themed Venture (Act 5, levels 90 to 99, about 20 minutes).
-  - **How it plays.** Brother Anselm, a monk who escaped, stands in the southwest of Skyreach and sends
-    players out once the account has reached Rimeholt. The map is a copy of St. Capitolina Abbey's grounds (prt_monk),
-    the Monk guild's mountain monastery: a path up from the south gate, a court of pillars, and side courts around the
-    abbey hall. Act 4's Ashen Cathedral stood on the Nameless Island abbey then, so this Venture takes St. Capitolina
-    instead. The abbey's masters fell to the Valkyrie Queen's crusade and now guard its relic for her. A run is three
-    stages: the cloister, the three masters and the Spirit of the Abbey.
-  - **The cloister.** Fallen Monks and Fallen Acolytes, custom monsters in the Monk's and Priest's job sprites, hold
-    the pillared court and the side courts (the Packs objective). A Fallen Monk with a player within nine cells of it
+  - **How it plays.** Brother Anselm, a monk who escaped, stands in the southwest of Skyreach and sends players out once
+    the account has reached Rimeholt. The map is our own (#306): five round courts around a great one, like a monk's
+    spirit spheres, on a mountaintop above the clouds. Act 4's Ashen Cathedral stood on the Nameless Island abbey then,
+    so this Venture takes St. Capitolina instead. The abbey's masters fell to the Valkyrie Queen's crusade and now guard
+    its relic for her. A run is three stages: the cloister, the three masters and the Spirit of the Abbey.
+  - **The cloister.** Fallen Monks and Fallen Acolytes, custom monsters in the Monk's and Priest's job sprites, hold the
+    great court and three of the side courts (the Packs objective). A Fallen Monk with a player within nine cells of it
     gathers a spirit sphere every six seconds, shown as a Spirit Orb floating beside it, up to five. At five it
-    announces Asura Strike and casts it four seconds later at the nearest player within nine cells, for 60% of their
-    Max HP. Breaking an orb takes a sphere away and stops a strike that's coming.
-  - **The masters.** Three masters wait in the court, one at a time, each called by a bell:
+    announces Asura Strike and casts it four seconds later at the nearest player within nine cells, for 60% of their Max
+    HP. Breaking an orb takes a sphere away and stops a strike that's coming.
+  - **The masters.** Three masters come to the great court, one at a time, each called by a bell:
     - The Master of the Fist combos and gathers orbs twice as fast.
     - The Master of Litanies brings acolytes and heals them, and lays Evil Land, a corrupted Sanctuary, where players
       stand (chosen before Renewal, when Magnus Exorcismus couldn't hurt players).
     - The Master of the Bell casts Assumptio on itself, raises Safety Walls and marks a player with Lex Aeterna
       before a heavy blow.
-  - **The Spirit of the Abbey.** It waits at the altar inside the hall, Neutral 1 under the immunity rule (Ghost
+  - **The Spirit of the Abbey.** It waits at the altar in the northern court, Neutral 1 under the immunity rule (Ghost
     would cut physical damage to a quarter). At two thirds and one third of its HP it calls an echo of one of the
     masters.
-  - **The secret.** Three spirit bells hang around the courts, and a scripture in the hall names the order to ring
-    them, a new order each run. Ringing them in that order unseals the reliquary behind the altar, whose relic gives
-    every share of the chest a one in ten chance at one of the Spirit's uniques.
+  - **The secret.** Three spirit bells hang around the courts, and a scripture in the altar court names the order
+    to ring them, a new order each run. Ringing them in that order unseals the reliquary behind the altar, whose relic
+    gives every share of the chest a one in ten chance at one of the Spirit's uniques.
   - **The chest.** The act's chest at Act 5, four each of three Act 5 materials, and a piece of gear. One time in three
     it's a Masterwork of the Spiritual family (#96), which only the Monastery gives. An account's first clear gives a
     Sohee's pet egg and one of the uniques.

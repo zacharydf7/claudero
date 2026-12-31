@@ -336,7 +336,7 @@ function	script	F_VenSetup	{
 			"Break the crystals and defeat Bakonawa!";
 		setarray 'Brief$,
 			"Maren sent you? Then listen. The cult has flooded the temple to wake what sleeps under the lake. Three " +
-			"tide wheels stand on the shore, west, north and east. Start each one and stay beside it while it " +
+			"tide wheels stand on the outer ring, west, north and east. Start each one and stay beside it while it " +
 			"turns, and once all three have turned, the water drains. The drowned will climb out to stop you. Each " +
 			"one that reaches a wheel jams it.",
 			"The court is clear of water, but not of the cult. Their kappas, swordfish and mermen are camped all " +
@@ -347,25 +347,25 @@ function	script	F_VenSetup	{
 		// acolytes who rush them ('RusherId) and the kappas who come with them ('WheelMob)
 		setarray 'WheelNpc$, "West Wheel#207", "North Wheel#207", "East Wheel#207";
 		setarray 'WheelName$, "west", "north", "east";
-		setarray 'WheelX, 30, 108, 120;
-		setarray 'WheelY, 88, 98, 43;
+		setarray 'WheelX, 25, 76, 127;
+		setarray 'WheelY, 78, 129, 78;
 		'RusherId = 31471;	// Drowned Acolyte
 		'WheelMob = 31472;	// Lake Kappa
 		// The flooded court's packs
 		setarray 'PackMob, 31472, 31473, 31474, 31475;	// Lake Kappas, Temple Swordfish, Temple Mermen, Tide Priests
 		setarray 'PackN, 4, 4, 4, 2;
-		setarray 'PackX, 42, 75, 110, 75;
-		setarray 'PackY, 42, 34, 37, 72;
+		setarray 'PackX, 76, 56, 96, 76;
+		setarray 'PackY, 58, 72, 72, 72;
 		setarray 'PackName$, "kappas", "swordfish", "mermen", "Tide Priests";
 		// Bakonawa: where it surfaces ('SurfX, 'SurfY, 'SurfName$), where its crystals grow ('CrystalX, 'CrystalY)
 		// and the Wills it sends while under water
 		'BossId = 31477;	// Bakonawa
-		setarray 'SurfX, 78, 60, 94, 75;
-		setarray 'SurfY, 79, 87, 88, 72;
-		setarray 'SurfName$, "pier", "west shore", "east shore", "south court";
+		setarray 'SurfX, 76, 51, 101, 76;
+		setarray 'SurfY, 102, 87, 87, 60;
+		setarray 'SurfName$, "pier", "west tip of the court", "east tip of the court", "south side of the court";
 		'CrystalId = 31476;	// Corrupted Crystal
-		setarray 'CrystalX, 61, 96, 62, 90;
-		setarray 'CrystalY, 96, 96, 70, 74;
+		setarray 'CrystalX, 62, 90, 76, 76;
+		setarray 'CrystalY, 66, 66, 88, 114;
 		'WillId = 31478;	// Bakonawa's Will
 		'Done$ = "The lake is quiet again. Take your share from the chest; it'll send you back to Vinehaven.";
 		'ChestText$ = "Coins, shard dust and a few finds, with the temple's thanks.";
@@ -411,21 +411,21 @@ function	script	F_VenSetup	{
 		// ('OrbId).
 		setarray 'PackMob, 31479, 31480, 31479, 31479;	// Fallen Monks, Fallen Acolytes and two more of monks
 		setarray 'PackN, 3, 4, 3, 3;
-		setarray 'PackX, 222, 200, 145, 268;
-		setarray 'PackY, 145, 198, 205, 196;
-		setarray 'PackName$, "monks of the lower court", "acolytes of the great court", "monks of the west court",
+		setarray 'PackX, 60, 92, 41, 143;
+		setarray 'PackY, 42, 86, 103, 103;
+		setarray 'PackName$, "monks of the southwest court", "acolytes of the great court", "monks of the west court",
 			"monks of the east court";
 		'MonkId = 31479;	// Fallen Monk
 		'OrbId = 31481;	// Spirit Orb
 		// The masters, called to the great court, and the acolytes who come with the Master of Litanies
 		setarray 'MasterId, 31482, 31483, 31484;	// the Master of the Fist, of Litanies and of the Bell
-		'MasterX = 205;
-		'MasterY = 200;
+		'MasterX = 92;
+		'MasterY = 86;
 		'AcolyteId = 31480;	// Fallen Acolyte
-		// The Spirit, at the altar in the hall
+		// The Spirit, at the altar
 		'BossId = 31485;	// Spirit of the Abbey
-		'BossX = 237;
-		'BossY = 258;
+		'BossX = 92;
+		'BossY = 142;
 		'BossFirst = 31486;	// its first life in an Empowered run, without drops
 		'Done$ = "The abbey is at peace. Take your share from the chest; it'll send you back to Skyreach.";
 		'ChestText$ = "Coins, shard dust and a few finds, from the abbey's offering box.";
@@ -2836,8 +2836,8 @@ function	script	F_TemWheels	{
 	else if (.@do$ == "goal")
 		return 'Goal$['Stage];
 	else if (.@do$ == "start") {
-		setarray 'RushX, 32, 31, 42, 105, 117, 110, 108, 127, 128;
-		setarray 'RushY, 76, 100, 88, 86, 88, 90, 35, 54, 42;
+		setarray 'RushX, 27, 27, 37, 64, 88, 76, 125, 125, 115;
+		setarray 'RushY, 90, 66, 78, 127, 127, 117, 90, 66, 78;
 	} else if (.@do$ == "mark") {
 		for (.@i = 0; .@i < 3; .@i++)
 			if (!'WheelDone[.@i])
@@ -3179,34 +3179,33 @@ a3_camp,62,60,7	script	Sister Maren	4_F_SISTER,{
 		"it, and Talo, our last keeper, is holding the door alone.";
 	mes "Drain it and put Bakonawa back to sleep, and the temple will thank you from its treasury.";
 	callfunc "F_VenOffer", 7, "Sister Maren", "Go to the temple:The Temple's stars:Not now", 62, 70, "a3_temple",
-		"The Sunken Temple", "V7Temple", "The old keepers hid their treasury from thieves. They say the way in " +
-		"is somewhere on the east shore.";
+		"The Sunken Temple", "V7Temple", "The old keepers hid their treasury from thieves. They say whatever " +
+		"opens it is somewhere on the outer ring, to the northeast.";
 	end;
 }
 
 // The Temple's tide wheels (F_TemWheel).
-a3_temple,30,88,4	script	West Wheel#207	4_EP20_DEVICE_BLUE,{
+a3_temple,25,78,4	script	West Wheel#207	4_EP20_DEVICE_BLUE,{
 	callfunc "F_TemWheel", 0;
 }
 
-a3_temple,108,98,4	script	North Wheel#207	4_EP20_DEVICE_BLUE,{
+a3_temple,76,129,4	script	North Wheel#207	4_EP20_DEVICE_BLUE,{
 	callfunc "F_TemWheel", 1;
 }
 
-a3_temple,120,43,4	script	East Wheel#207	4_EP20_DEVICE_BLUE,{
+a3_temple,127,78,4	script	East Wheel#207	4_EP20_DEVICE_BLUE,{
 	callfunc "F_TemWheel", 2;
 }
 
-// The Temple's secret: a cracked stone on the east shore opens the wall across the northwest court ('VaultWall$), and
-// the treasury's reliquary there adds a second piece of armor to every share ('StarSecret, F_TemPayout). The wall goes
-// up when the instance starts and comes down with it.
-a3_temple,126,90,4	script	Cracked Stone#207	4_CRACK,{
+// The Temple's secret: a cracked stone in the northeast of the ring opens the treasury's door in the northwest, a slab
+// in front of a wall ('VaultWall$), and the reliquary behind it adds a second piece of armor to every share
+// ('StarSecret, F_TemPayout). The wall goes up when the instance starts and comes down with it.
+a3_temple,117,115,4	script	Cracked Stone#207	4_CRACK,{
 	if ('VaultOpen) {
 		mes "The stone is pressed flat. Somewhere to the northwest, the treasury stands open.";
 		close;
 	}
-	mes "A crack runs through a stone set in the shore. One edge is worn smooth, as if hands pressed it for " +
-		"centuries.";
+	mes "A crack runs through a stone in the wall. One edge is worn smooth, as if hands pressed it for centuries.";
 	if ('State != 1 && 'State != 4)
 		close;
 	next;
@@ -3216,14 +3215,15 @@ a3_temple,126,90,4	script	Cracked Stone#207	4_CRACK,{
 		close;
 	'VaultOpen = 1;
 	delwall 'VaultWall$;
-	viewpointmap instance_mapname("a3_temple"), 1, 47, 100, 50, 0x66CCFF;
+	disablenpc instance_npcname("Treasury Door#207");
+	viewpointmap instance_mapname("a3_temple"), 1, 40, 140, 50, 0x66CCFF;
 	instance_announce 0, 'GuideShort$ + ": Hear that? Stone grinding, far off to the northwest. The keepers' treasury!",
 		bc_map, "0x66CCFF";
 	close;
 
 OnInstanceInit:
 	'VaultWall$ = "TempleVault" + instance_id();
-	setwall instance_mapname("a3_temple"), 43, 94, 9, 6, 0, 'VaultWall$;
+	setwall instance_mapname("a3_temple"), 38, 127, 4, 6, 0, 'VaultWall$;
 	end;
 
 OnInstanceDestroy:
@@ -3232,7 +3232,12 @@ OnInstanceDestroy:
 	end;
 }
 
-a3_temple,46,106,4	script	Reliquary#207	4_TREASURE_BOX,{
+a3_temple,40,127,4	script	Treasury Door#207	4_RUNESTONE,{
+	mes "A slab of black stone fills the passage. It has no lock, no handle and no hinges.";
+	close;
+}
+
+a3_temple,40,140,4	script	Reliquary#207	4_TREASURE_BOX,{
 	if ('StarSecret) {
 		mes "The reliquary's moon pearls are counted and set aside. Every share of the chest gets a piece of the " +
 			"treasury.";
@@ -3253,8 +3258,8 @@ a3_temple,46,106,4	script	Reliquary#207	4_TREASURE_BOX,{
 	close;
 }
 
-a3_temple,62,52,4	duplicate(DeepGuide)	Diver Talo#207	4_M_MALAYA
-a3_temple,66,51,4	duplicate(DeepChest)	Temple Chest#207	4_TREASURE_BOX
+a3_temple,81,27,4	duplicate(DeepGuide)	Diver Talo#207	4_M_MALAYA
+a3_temple,71,27,4	duplicate(DeepChest)	Temple Chest#207	4_TREASURE_BOX
 
 //===== The Fallen Monastery =================================
 
@@ -3402,8 +3407,8 @@ function	script	F_AbbAsura	{
 	return;
 }
 
-// The cloister: the Packs objective (F_VenPacks) in the lower, great, west and east courts, whose Fallen Monks gather
-// spirit spheres (F_AbbSpheres).
+// The cloister: the Packs objective (F_VenPacks) in the southwest, great, west and east courts, whose Fallen Monks
+// gather spirit spheres (F_AbbSpheres).
 function	script	F_AbbCloister	{
 	.@do$ = getarg(0);
 	if (.@do$ == "goal")
@@ -3642,21 +3647,21 @@ function	script	F_AbbMasterwork	{
 // The scenes before the masters and the Spirit.
 function	script	F_AbbBell	{
 	callfunc "F_VenSay", "Ilse: The cloister is clear... Listen.";
-	callfunc "F_VenSay", "High above the court, the abbey bell begins to toll on its own.";
+	callfunc "F_VenSay", "Behind the altar, the abbey's great bell begins to toll on its own.";
 	callfunc "F_VenSay", "Ilse: The bell is calling the masters. Be ready!";
 	return;
 }
 
 function	script	F_AbbAltar	{
-	callfunc "F_VenSay", "Ilse: The masters are at rest. Only the hall is left.";
-	callfunc "F_VenSay", "The doors of the abbey hall swing open, and a cold light gathers over the altar.";
+	callfunc "F_VenSay", "Ilse: The masters are at rest. Only the altar is left.";
+	callfunc "F_VenSay", "The great bell falls silent, and a cold light gathers over the altar.";
 	callfunc "F_VenSay", "Ilse: The Spirit of the Abbey. It watched over us once. Lay it to rest!";
 	return;
 }
 
 // F_AbbRing <bell>: a spirit bell's talk. The Monastery's secret: the three bells (0 to 2, for Matins, Vespers and
-// Compline) rung in the order the scripture in the hall names ('BellOrder, shuffled for each run). 'BellRung counts
-// the bells rung in order so far, and a bell out of turn starts it over. All three unseal the reliquary behind the
+// Compline) rung in the order the scripture in the altar court names ('BellOrder, shuffled for each run). 'BellRung
+// counts the bells rung in order so far, and a bell out of turn starts it over. All three unseal the reliquary behind the
 // altar, whose relic adds a chance at a unique to every share ('StarSecret, F_AbbPayout).
 function	script	F_AbbRing	{
 	.@b = getarg(0);
@@ -3685,7 +3690,7 @@ function	script	F_AbbRing	{
 		instance_announce 0, "The bell of " + .@hour$[.@b] + " rings out over the abbey.", bc_map, "0x66CCFF";
 		close;
 	}
-	viewpointmap instance_mapname("a5_abbey"), 1, 237, 266, 50, 0x66CCFF;
+	viewpointmap instance_mapname("a5_abbey"), 1, 92, 156, 50, 0x66CCFF;
 	instance_announce 0, 'GuideShort$ + ": All three bells, in their order! Something came unsealed behind the " +
 		"altar.", bc_map, "0x66CCFF";
 	close;
@@ -3701,29 +3706,29 @@ a5_camp,62,60,7	script	Brother Anselm	4_M_MONK,{
 		close;
 	}
 	mes "I was a monk of St. Capitolina Abbey, high in the mountains. When the Valkyrie Queen's crusade came, our " +
-		"masters knelt to her. I ran. Novice Ilse hid in the bell tower, and she's still there.";
+		"masters knelt to her. I ran. Novice Ilse hid under the great bell. She'll meet you at the gate.";
 	mes "Free the abbey and lay its Spirit to rest, and the abbey will reward you.";
 	callfunc "F_VenOffer", 8, "Brother Anselm", "Go to the abbey:The Monastery's stars:Not now", 90, 99, "a5_abbey",
 		"The Fallen Monastery", "V8Abbey", "The abbey rang its three bells in an order of its own, and the " +
-		"scripture in the hall still keeps it.";
+		"scripture in the altar court still keeps it.";
 	end;
 }
 
 // The Monastery's spirit bells (F_AbbRing).
-a5_abbey,192,142,4	script	Spirit Bell#2080	4_ENERGY_YELLOW,{
+a5_abbey,129,35,4	script	Spirit Bell#2080	4_ENERGY_YELLOW,{
 	callfunc "F_AbbRing", 0;
 }
 
-a5_abbey,130,250,4	script	Spirit Bell#2081	4_ENERGY_YELLOW,{
+a5_abbey,31,106,4	script	Spirit Bell#2081	4_ENERGY_YELLOW,{
 	callfunc "F_AbbRing", 1;
 }
 
-a5_abbey,276,204,4	script	Spirit Bell#2082	4_ENERGY_YELLOW,{
+a5_abbey,153,106,4	script	Spirit Bell#2082	4_ENERGY_YELLOW,{
 	callfunc "F_AbbRing", 2;
 }
 
-// The scripture in the hall names the order the bells are rung in, shuffled for each run ('BellOrder).
-a5_abbey,226,240,4	script	Scripture#208	4_VR_BOOK_WHITE,{
+// The scripture in the altar court names the order the bells are rung in, shuffled for each run ('BellOrder).
+a5_abbey,99,128,4	script	Scripture#208	4_VR_BOOK_WHITE,{
 	setarray .@hour$, "Matins", "Vespers", "Compline";
 	mes "A great book lies open on a lectern, its pages ruled for the hours of prayer. One line is written larger " +
 		"than the rest:";
@@ -3742,7 +3747,7 @@ OnInstanceInit:
 	end;
 }
 
-a5_abbey,237,266,4	script	Reliquary#208	4_TREASURE_BOX,{
+a5_abbey,92,156,4	script	Reliquary#208	4_TREASURE_BOX,{
 	if ('StarSecret) {
 		mes "The reliquary is empty. Its relic is set aside, and every share of the chest will carry its blessing.";
 		close;
@@ -3763,5 +3768,5 @@ a5_abbey,237,266,4	script	Reliquary#208	4_TREASURE_BOX,{
 	close;
 }
 
-a5_abbey,236,91,4	duplicate(DeepGuide)	Novice Ilse#208	4_F_ACOLYTE
-a5_abbey,244,91,4	duplicate(DeepChest)	Abbey Chest#208	4_TREASURE_BOX
+a5_abbey,97,28,4	duplicate(DeepGuide)	Novice Ilse#208	4_F_ACOLYTE
+a5_abbey,87,28,4	duplicate(DeepChest)	Abbey Chest#208	4_TREASURE_BOX

@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 from maps import BLANK, BOARD, LIMBO, OBLIVION, WAYSTONES, read_cache  # noqa: E402
 from stars.build import walk_steps  # noqa: E402
 from waystones import (  # noqa: E402
-    BOSS_ROOM, CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, WARD_ROOM, WARD_SIDES, WARD_WALK, WELL_FAR,
-    WELL_NEAR, bestiary, steps_from, walkable)
+    BOSS_ROOM, CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, THRONES, WARD_ROOM, WARD_SIDES, WARD_WALK,
+    WELL_FAR, WELL_NEAR, bestiary, steps_from, walkable)
 
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
@@ -49,7 +49,11 @@ class WaystoneMapsTest(unittest.TestCase):
                 reach = steps_from(zlib.decompress(packed), xs, ys, (int(enter[1]), int(enter[2])))
                 found = places(name)
                 boss = re.search(r"'BossX = (\d+);\s+'BossY = (\d+);", case(name))
-                spots = list(found.values()) + [(int(boss[1]), int(boss[2]))]
+                spots = list(found.values())
+                if name in THRONES:
+                    self.assertIn((int(boss[1]), int(boss[2])), reach)    # drawn for it, and may be farther
+                else:
+                    spots.append((int(boss[1]), int(boss[2])))
                 # A guide, a ward, ten relics, four braziers and a chest, and the Atlas tree's two chests and three veins
                 self.assertEqual(len(found), 22)
                 for spot in spots:
@@ -63,8 +67,7 @@ class WaystoneMapsTest(unittest.TestCase):
                 cells = zlib.decompress(packed)
                 near = range(-BOSS_ROOM, BOSS_ROOM + 1)
                 room = sum(walkable(cells, xs, ys, x + i, y + j) for i in near for j in near)
-                least = 0.7 if name in ('ws_clock', 'ws_ship') else 1    # two cramped official floors
-                self.assertGreaterEqual(room, least * len(near) ** 2)
+                self.assertEqual(room, len(near) ** 2)
 
     def test_board_should_have_ground_past_it_on_one_side_only_when_given_its_corner_and_size(self):
         # Stalemate lands on any square, and F_WayBoard only looks south for players who have left the board.

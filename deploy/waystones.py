@@ -44,9 +44,13 @@ INSTANCE_DB = ROOT / 'db/import/instance_db.yml'
 FIRST_INSTANCE, FIRST_LIMBO, FIRST_OBLIVION = 110, 147, 156
 # Objectives stay within this many steps of the entrance, so a run's walking stays short on big fields.
 REACH = 70
-# The ground is open for this many cells around the boss, or for as many as the map has, so it doesn't stand in a doorway
-# or on a bridge.
+# The ground is open for this many cells around the boss, so it doesn't stand in a doorway or on a bridge.
 BOSS_ROOM = 5
+# Where the boss stands on the six classic maps, which were drawn around it: before the mausoleum, the fox's shrine, on
+# the clock's face, in the king's court, on the stern and before the great mirror. On the others it stands as far from
+# the entrance as REACH allows.
+THRONES = {'ws_church': (96, 91), 'ws_payon': (94, 150), 'ws_clock': (128, 72), 'ws_pyramid': (84, 82),
+           'ws_ship': (64, 88), 'ws_geffen': (94, 149)}
 # How far the four Frost Wells are from the boss's cell, in cells and in steps to walk: Pyrehowl is put out within 3
 # cells of one (F_WayHeat), so none may be near where it stands.
 WELL_NEAR, WELL_FAR = 7, 13
@@ -109,7 +113,7 @@ def open_ground(cells, xs, ys, x, y, r=1):
 def ward_room(cells, xs, ys, ward):
     """How many of the 25 cells a pack comes on are a short walk from the ward, on its tightest side."""
     x, y = ward
-    close = steps_from(cells, xs, ys, ward, WARD_WALK)
+    close = steps_from(cells, xs, ys, ward, WARD_WALK, corners=False)
     return min(sum((x + i + a, y + j + b) in close for a in range(-2, 3) for b in range(-2, 3))
                for i, j in WARD_SIDES)
 
@@ -142,8 +146,10 @@ def write_block(path, begin, end, lines):
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
-def steps_from(cells, xs, ys, start, most=float('inf')):
-    """Walking steps (eight directions) from <start> to every cell reachable from it in at most <most>."""
+def steps_from(cells, xs, ys, start, most=float('inf'), corners=True):
+    """Walking steps (eight directions) from <start> to every cell reachable from it in at most <most>. Without
+    <corners>, never diagonally past a wall, as the server has everybody walk. With them it comes out a few steps short,
+    which is fine for placing objectives."""
     steps = {start: 0}
     queue = deque([start])
     while queue:
@@ -153,7 +159,8 @@ def steps_from(cells, xs, ys, start, most=float('inf')):
         for i in (-1, 0, 1):
             for j in (-1, 0, 1):
                 cell = (x + i, y + j)
-                if cell not in steps and walkable(cells, xs, ys, *cell):
+                if (cell not in steps and walkable(cells, xs, ys, *cell) and (corners or (
+                        walkable(cells, xs, ys, x + i, y) and walkable(cells, xs, ys, x, y + j)))):
                     steps[cell] = steps[(x, y)] + 1
                     queue.append(cell)
     return steps
@@ -316,14 +323,12 @@ def main():
         assert open_ground(cells, xs, ys, *door), f'{name}: the start {door} is not on open ground'
         reach = steps_from(cells, xs, ys, door)
         near = [c for c, s in reach.items() if 12 <= s <= REACH and open_ground(cells, xs, ys, *c)]
-        for r in range(BOSS_ROOM, 0, -1):
-            if roomy := [c for c in near if open_ground(cells, xs, ys, *c, r)]:
-                break
-        boss_at = max(roomy, key=lambda c: reach[c])
+        roomy = [c for c in near if open_ground(cells, xs, ys, *c, BOSS_ROOM)]
+        boss_at = THRONES.get(name) or max(roomy, key=lambda c: reach[c])
         [ward] = spread([c for c in near if ward_room(cells, xs, ys, c) >= WARD_ROOM], [door, boss_at], 1)
         braziers = spread(near, [door, boss_at, ward], 4)
         relics = spread(near, [door, boss_at, ward, *braziers], 10)
-        spots = [boss_at, ward, *braziers, *relics]
+        spots = [ward, *braziers, *relics] + ([] if name in THRONES else [boss_at])    # a throne can be far from them all
         wells = spread([c for c, s in steps_from(cells, xs, ys, boss_at).items() if s <= WELL_FAR
                         and max(abs(c[0] - boss_at[0]), abs(c[1] - boss_at[1])) >= WELL_NEAR], [boss_at], 4)
         roam = (min(x for x, _ in spots), min(y for _, y in spots), max(x for x, _ in spots),
