@@ -85,7 +85,7 @@ OnLootFilter:
 				.@does$ = "keep " + .@keep + "+, " + .@rest$ + " rest";
 			.@menu$ += .@name$[.@i] + " - ^0000FF" + .@does$ + "^000000:";
 		}
-		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust rank 5" : "keep all") + "^000000:";
+		.@menu$ += "Uniques & sets - ^0000FF" + (LootUnique ? "dust rank 5+" : "keep all") + "^000000:";
 		.@menu$ += "Clicked loot - ^0000FF" + (LootClickKeep ? "keep all" : "filter it") + "^000000:";
 		.@wanted = callsub(S_KeepCount);
 		.@menu$ += "Keep list - ^0000FF" + .@wanted + (.@wanted == 1 ? " bonus" : " bonuses") + "^000000:";
@@ -107,11 +107,12 @@ OnLootFilter:
 		}
 		mes "[Loot Filter]";
 		if (.@q == .@kinds) {
-			mes "Uniques and set items: keep them all, or salvage the ones at rank 5? Salvaging turns them into "
-				+ "Shard Dust.";
+			mes "Uniques and set items: keep them all, or salvage the ones at rank 5 or higher? Salvaging turns them "
+				+ "into Shard Dust.";
+			mes "The Collector still takes copies past rank 5. A salvaged one doesn't count toward the next rank.";
 			mes "^FF0000There's no getting them back, even for another character to wear.^000000";
 			next;
-			LootUnique = select("Keep them all:Dust the ones at rank 5") - 1;
+			LootUnique = select("Keep them all:Dust the ones at rank 5 or higher") - 1;
 			callfunc "F_LootSave";
 			continue;
 		}

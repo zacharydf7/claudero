@@ -81,7 +81,7 @@ def worn(item_id):
 
 def script_lines(item_id, inherent, requires, refine, focus=None):
     """The item script of the Masterwork <item_id>, or of its form with <focus>: the inherent bonuses and the focus,
-    then each step and pair bonus behind its check."""
+    then each step and pair bonus behind its check. The account's rank for the Masterwork raises all but the pairs."""
     lines = [script for script, _ in inherent] + ([FOCI[focus][0]] if focus else [])
     if requires:
         stat, steps = requires
@@ -90,9 +90,9 @@ def script_lines(item_id, inherent, requires, refine, focus=None):
     if refine:
         lines.append('.@refine = getrefine();')
         lines += ['if (.@refine >= %d) { %s }' % (at, ' '.join(s for s, _ in bonuses)) for at, bonuses in refine]
-    lines += ['if (%s) { %s }' % (worn(partner), ' '.join(s for s, _ in bonuses))
-              for piece, partner, bonuses in PAIRS if piece == item_id]
-    return lines
+    pairs = ['if (%s) { %s }' % (worn(partner), ' '.join(s for s, _ in bonuses))
+             for piece, partner, bonuses in PAIRS if piece == item_id]
+    return lines + (['norefinescale;'] + pairs if pairs else [])
 
 
 def partners(item_id):

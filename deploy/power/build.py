@@ -1,8 +1,8 @@
 """Writes the power values (#45 on the request board) that npc/custom/power.txt adds up into its OnInit, between
 POWER_START and POWER_END: one for each piece of equipment (its ATK or DEF and its bonuses), each card and each random
-option, plus the part of a unique's, mythic's or set piece's value that refining or ranks scale and each Masterwork
-step's value (#96). Weights are in weights.py. A bonus the weights can't score (an autospell, a bonus under an if) counts
-DEFAULT_MECHANIC, and a bonus type with no weight is listed so it can get one.
+option, plus the part of a unique's, mythic's, set piece's or Masterwork's value that refining or ranks scale and each
+Masterwork step's value (#96). Weights are in weights.py. A bonus the weights can't score (an autospell, a bonus under
+an if) counts DEFAULT_MECHANIC, and a bonus type with no weight is listed so it can get one.
 
 Rerun it after changing item, card or option scripts, from anywhere:
 python deploy/power/build.py
@@ -33,6 +33,9 @@ POWER_END = '\t// End of power values.\n'
 # Refining scales the script bonuses of uniques and mythics, and ranks those of uniques and set pieces, up to a
 # norefinescale (pc_refine_scale in src/map/pc.cpp).
 OWN_SCALES = (range(61000, 63000), range(66000, 67000))
+
+# What a set gives from rank 10 on (SET_STATS in deploy/uniques/build.py), which is nothing below it.
+SET_STATS = re.compile(r'if \(\.@n >= \d+\) \{ bonus bAllStats,max\(5, wornrank[^}]*\}')
 
 PLAIN = re.compile(r'^bonus\s+(\w+)\s*(?:,\s*(-?\d+))?$')
 # A quoted target (a skill name) reaches here as "", since script_power blanks quoted text.
@@ -226,6 +229,7 @@ def main():
             # A Masterwork's inherent bonuses always count; its steps count once they're active (.MwStats, .MwRefines).
             base, inherent, requires, refine = masterworks[i]
             p = script_power(' '.join(script for script, _ in inherent), unknown)
+            out['Scale'][i] = round(p)
             if base != i:
                 # A focused form's steps are its Masterwork's (.MwBase).
                 requires, refine = None, []
@@ -237,7 +241,7 @@ def main():
             if base == i and any(piece == i for piece, _, _ in PAIRS):
                 steps.append('\tsetarray .MwPairs%d, %s;\n' % (i, pair_powers(i, unknown)))
         else:
-            p = script_power(item.get('Script'), unknown)
+            p = script_power(SET_STATS.sub('', item.get('Script') or ''), unknown)
         if kind == 'Card':
             out['Card'][i] = round(p)
             continue

@@ -377,11 +377,20 @@ def with_events(script, item_id):
     return re.sub(r'\bEVENT(?::(\d+))?', lambda m: event_call(item_id, m[1]), script)
 
 
-def growing(code, item_id):
-    """code with each timed bonus (bonus_script) it gives made to grow with the unique (F_Grows), as the bonuses in its
-    item script do. One that starts with norefinescale keeps its values."""
+def growing(code, grows):
+    """code with each timed bonus (bonus_script) it gives made to grow with what gives it, by the call `grows`, as the
+    bonuses in its item script do. One that starts with norefinescale keeps its values."""
     return re.sub(r'bonus_script "\{ (?!norefinescale)(" \+ )?',
-                  lambda m: 'bonus_script "{ " + callfunc("F_Grows", %d) + %s' % (item_id, '' if m[1] else '"'), code)
+                  lambda m: 'bonus_script "{ " + callfunc(%s) + %s' % (grows, '' if m[1] else '"'), code)
+
+
+def unique_grows(u):
+    return '"F_Grows", %d' % u.id
+
+
+def set_grows(s):
+    """The timed bonuses of a set all come from having every piece on."""
+    return '"F_SetGrows", %d, %d' % (s.pieces[0].id, s.pieces[-1].id)
 
 
 def own_lines(u):
@@ -408,20 +417,27 @@ def unique_tier_bonus(u, base):
 # What the Crazy Quilt does, which every set piece's script has in it, the hand-written ones' (62001 to 62021), too: it
 # counts as another piece of the set, or two from +15, and each full set adds to its wearer's damage.
 QUILT_COUNTS = '.@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);'
-QUILT_ADDS = ('if (.@n >= %d && isequipped(61799)) { bonus2 bAddClass,Class_All,5; '
+QUILT_ADDS = ('if (.@n >= %d && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; '
               'bonus2 bMagicAddClass,Class_All,5; }')
+# What ranks past 5 add to a set's bonuses, in every set piece's script as well: 1% for each that all of the pieces that
+# count have, and All stats +2 at every fifth from 10 on that the whole set has. Each takes the set's first and last
+# piece and how many count.
+SET_SCALE = 'refinescale 95 + max(5, wornrank(%d,%d,%d));'
+SET_STATS = 'if (.@n >= %d) { bonus bAllStats,max(5, wornrank(%d,%d,%d)) / 5 * 2 - 2; }'
 
 
 def set_script_lines(s, i):
     """The script of the set's piece i: its own bonuses, then the set's, which only the lowest worn piece adds and which
-    its rank doesn't raise."""
+    grow with the set's ranks, not with the piece's."""
     piece = s.pieces[i]
     lines = [script for _, script in piece.effects]
     ids = [p.id for p in s.pieces]
     lines.append('norefinescale;')
     lines += ['.@n = %s;' % ' + '.join('isequipped(%d)' % n for n in ids), QUILT_COUNTS]
-    tiers = ['if (.@n >= %d) { %s }' % (n, ' '.join(script for _, script in bonuses if script))
-             for n, bonuses in sorted(s.bonuses.items())]
+    tiers = [SET_STATS % (len(ids), ids[0], ids[-1], len(ids))]
+    tiers += ['if (.@n >= %d) { %s }' % (n, ' '.join([SET_SCALE % (ids[0], ids[-1], n)]
+                                                     + [script for _, script in bonuses if script]))
+              for n, bonuses in sorted(s.bonuses.items())]
     tiers.append(QUILT_ADDS % len(ids))
     tiers = [with_events(tier, ids[0]) for tier in tiers]
     if i == 0:
@@ -818,13 +834,14 @@ def write_npc():
                            '\t// End of the portal\'s prices.\n', marks)
     text = replace_between(text, '\t// by deploy/uniques/build.py.\n', '\t// End of Act uniques that re-forge.\n',
                            '\tsetarray .Reforge, %s;\n' % ', '.join(str(u.id) for u in REFORGED))
-    kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n' % (u.name, u.id, indent(growing(u.kill, u.id), 2))
-                    for u in UNIQUES if u.kill)
+    kills = ''.join('\t// %s\n\tif (isequipped(%d)) {\n%s\t}\n'
+                    % (u.name, u.id, indent(growing(u.kill, unique_grows(u)), 2)) for u in UNIQUES if u.kill)
     text = replace_between(text, '\t// Skill uniques\' kills, written by deploy/uniques/build.py.\n',
                            '\t// End of skill uniques\' kills.\n', kills)
     # (F_UniqueEvent case, name, event, labels) of the uniques and sets
-    scripted = [(u.id, u.name, growing(u.event, u.id), growing(u.labels, u.id)) for u in UNIQUES]
-    scripted += [(s.pieces[0].id, s.name, s.event, s.labels) for s in SETS]
+    scripted = [(u.id, u.name, growing(u.event, unique_grows(u)), growing(u.labels, unique_grows(u))) for u in UNIQUES]
+    scripted += [(s.pieces[0].id, s.name, growing(s.event, set_grows(s)), growing(s.labels, set_grows(s)))
+                 for s in SETS]
     # An endgame unique's on-skill event runs once a cast, not for every monster the cast hits (@skillcast, set by
     # src/map/skill.cpp). The older uniques are tuned for every hit.
     casts = {u.id for u in UNIQUES if u.step and 'autobonus3' in '\n'.join(own_lines(u))}
@@ -837,7 +854,8 @@ def write_npc():
     text = replace_between(text, '// Skill uniques\' labels, written by deploy/uniques/build.py.\n',
                            '// End of skill uniques\' labels.\n', labels)
     kills = ''.join('\t// %s\n\tif (isequipped(%s)) {\n%s\t}\n'
-                    % (s.name, ', '.join(str(p.id) for p in s.pieces), indent(s.kill, 2)) for s in SETS if s.kill)
+                    % (s.name, ', '.join(str(p.id) for p in s.pieces), indent(growing(s.kill, set_grows(s)), 2))
+                    for s in SETS if s.kill)
     text = replace_between(text, '\t// Sets\' kills, written by deploy/uniques/build.py.\n',
                            '\t// End of sets\' kills.\n', kills)
     UNIQUES_NPC.write_text(text, encoding='utf-8', newline='\n')

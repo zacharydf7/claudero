@@ -38,6 +38,13 @@ static TIMER_FUNC(thread_pull);
 /// Whether what the others take is landing right now, which doesn't pull at anything itself
 static bool pulling = false;
 
+/// Whether what lands now is the part that a thread passes on. That has no echo (battle_damage): an echo pulls at the
+/// thread again, so the two would feed each other without end.
+bool thread_is_pulling()
+{
+	return pulling;
+}
+
 static s_thread &thread_new(t_tick lasts, int32 share, int32 &id)
 {
 	static int32 last = 0;

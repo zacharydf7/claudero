@@ -93,6 +93,11 @@ class SplashTests(unittest.TestCase):
         source = (ROOT / 'src/map/battle.cpp').read_text(encoding='utf-8')
         self.assertLess(source.index('echo_blow('), source.index('keystone_bleed('))
 
+    def test_echo_should_skip_what_a_thread_passes_on_when_echoing_monsters_are_tied(self):
+        # An echo pulls at the thread again, so without this the two feed each other for as long as the monsters live.
+        source = (ROOT / 'src/map/battle.cpp').read_text(encoding='utf-8')
+        self.assertIn('&& !thread_is_pulling())', source[:source.index('echo_blow(')][-200:])
+
     def test_wrong_order_should_undo_nothing_when_told_to_liv(self):
         wrong = STORY[STORY.index('if (.@right < 6)'):STORY.index('So it got light')]
         self.assertNotRegex(wrong, r'A6Splash|A6Echo|erasequest|setquest')

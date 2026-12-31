@@ -60,7 +60,7 @@ export interface WebRequest {
     | "StatUp"
     | "SkillUp" | "SkillPlan" | "AlbumRegister" | "AlbumRank" | "AlbumTrade" | "AlbumSalvage"
     | "LockerBuy" | "LockerGrow" | "LockerName" | "LockerKinds" | "RestockBuy" | "RelicBuy" | "RelicDust"
-    | "RelicBoots" | "CaneDust" | "UniqueRank" | "Repair" | "Crate"
+    | "RelicBoots" | "CaneDust" | "UniqueRank" | "UniqueMerge" | "Repair" | "Crate"
     | "AtlasTake" | "AtlasDrop" | "Garden" | "RiftGo" | "PageKey" | "PageRune";
   arg: string;
   createdAt: Date;
@@ -69,6 +69,12 @@ export interface WebRequest {
   message: string;
   /** When the game applied or refused it; null while it's pending. */
   doneAt: Date | null;
+}
+
+/** Copies of a unique or set piece that an account gave for its rank (rank_log, F_RankLog in
+ * npc/custom/collections.txt), or Deepwood Knots in one's place, with the Shard Dust and the rank before and after. */
+export interface RankEvent {
+  at: Date; item: number; copies: number; knots: number; dust: number; from: number; to: number;
 }
 
 /** A step of an account's bestiary progress (bestiary_log, F_BestLog in npc/custom/bestiary.txt): the tier a monster
@@ -362,6 +368,8 @@ export interface Store {
   accountStreaks(accountId: number): Promise<Streak[]>;
   /** The account's latest bestiary progress, newest first (#163). */
   bestiaryLog(accountId: number): Promise<BestiaryEvent[]>;
+  /** The account's latest `most` ranks, newest first. */
+  rankLog(accountId: number, most: number): Promise<RankEvent[]>;
   /** The monsters the account pinned to its Bestiary (#163), in the order it pinned them. */
   bestiaryPins(accountId: number): Promise<number[]>;
   /** Pins a monster to the account's Bestiary, or unpins it; pinning a pinned monster changes nothing. */

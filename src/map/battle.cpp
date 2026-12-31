@@ -333,8 +333,9 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (isspdamage)
 		return status_zap(target, 0, damage, 0);
 
-	// What Fair Share passes on goes no further (meant.hpp).
-	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK && !share_is_landing())
+	// What Fair Share passes on goes no further (meant.hpp), and what a thread does has no echo of its own.
+	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK && !share_is_landing()
+		&& !thread_is_pulling())
 		echo_blow(*src, *target, damage, skill_id);
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target

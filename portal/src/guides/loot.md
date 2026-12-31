@@ -224,35 +224,59 @@ Your account keeps count for each tier. If no unique of a tier has dropped for y
 would take, the chance doubles, and at three times one drops for certain. For Tier 1, that's 20,000 and 30,000 kills of
 monsters that roll it. Finding a unique of the tier starts the count over.
 
-### Unique and set ranks
+### Unique, set and Masterwork ranks
 
-A second copy of a unique or set piece is worth keeping. Every unique and set piece has a rank for your whole account,
-from 0 to 5, and a spare copy raises it by one. Each rank raises the item's own bonuses on any copy that any of your
+A second copy of a unique, set piece or Masterwork is worth keeping, and so is a tenth. Each of them has a rank for
+your whole account, and spare copies raise it. Each rank raises the item's own bonuses on any copy that any of your
 characters wears:
 
-- **Uniques and shadow gear:** 2% a rank, on top of what refining and re-forging give. At rank 5, that's 10%.
-- **Other set pieces:** 10% a rank, because refining doesn't raise their bonuses. At rank 5, that's 50%. Results round to
-  the nearest whole number, so a small bonus such as AGI +2 first grows at rank 3. What you get for wearing several
-  pieces of the set stays the same.
+| | A rank up to 5 | At rank 5 | A rank past 5 |
+| --- | --- | --- | --- |
+| **Uniques and shadow gear**, on top of refining and re-forging | 2% | 10% | 1% |
+| **Other set pieces**, which refining doesn't raise, **and Masterworks** | 10% | 50% | 5% |
+
+Results round to the nearest whole number, so a small bonus such as AGI +2 on a set piece first grows at rank 3. On a
+Masterwork, the bonuses of its steps and its focus grow too, but its pair bonus doesn't.
+
+Rank 5 isn't the end, and there's no last rank. Past 5, two more things grow:
+
+- **All stats:** at rank 10, an item also gives whoever wears it All stats +1, and another +1 at rank 15, 20 and every
+  fifth rank after that.
+- **Sets:** a set's bonuses for wearing several pieces grow by 1% for each rank past 5 of the lowest-ranked piece they
+  count. If you wear more pieces than a bonus asks for, your highest-ranked ones count. A whole set at rank 10 also
+  gives All stats +2, and another +2 at every fifth rank after that.
 
 Here's how to raise a rank:
 
-- **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques). Both list every unique and
-  set piece you own, with your copies and your ranks. Pick one to see each copy, its bonuses and where it is, then pick
-  the copy to use up.
-- **What it takes:** a spare, and Shard Dust from your bag, Kafra storage or lockers: 20 times the item's tier,
-  times the rank you're going to. The first rank of a Tier 1 unique takes 20, the fifth rank of an Empyrean one takes
-  600, and that of an Unwritten one 700.
-- **Without a spare:** for a unique, you can use Deepwood Knots from the World Root, under Selvage, instead: 3 times the
-  item's tier, times the rank you're going to.
+- **Where:** talk to the Collector in any act's camp, or use the [Uniques page](/uniques). Both list every unique,
+  set piece and Masterwork you own, with your copies and your ranks. Pick one to see each copy, its bonuses and where it
+  is, then pick the copy to use up.
+- **What it takes up to rank 5:** a spare, and Shard Dust from your bag, Kafra storage or lockers: 20 times the item's
+  tier, times the rank you're going to. The first rank of a Tier 1 unique takes 20, the fifth rank of an Empyrean one
+  takes 600, and that of an Unwritten one 700.
+- **What it takes past rank 5:** only spares, one more each time. Rank 6 takes one, rank 7 two and rank 10 five. You can
+  give them one at a time.
+- **Without a spare:** for a unique up to rank 5, you can use Deepwood Knots from the World Root, under Selvage,
+  instead: 3 times the item's tier, times the rank you're going to.
 - **Where the spare can be:** anywhere on your account. That's your bag, cart, Kafra storage or lockers, or another
   character's bag or cart.
-- **Which copy:** its rolls and card slots don't matter, so give up the worst one. It has to be identified. A copy
-  that's worn, marked as a favorite, refined, re-forged, carded or rented is never taken, and the list says so.
+- **Which copy:** its rolls don't matter, so give up the worst one. It has to be identified, and one that's worn, marked
+  as a favorite or rented is never taken. If it has cards in it, the Artisan has to take them out first. You can give up
+  a copy you've worked on, such as a refined, re-forged, corrupted or attuned one, or an Ancient one, and the list says
+  what you'd lose with it.
+- **All at once:** the Collector and the Uniques page can also merge every spare you have. You pick how many copies of
+  each item stay, counting the ones you wear, and both show what would go before you say yes. A merge starts with the
+  worst rolls. It leaves out every Ancient copy and any you've had work done on: refined, re-forged, corrupted, attuned,
+  given a card slot or an Essence, or with a bonus moved in or locked. It can't tell which rolls you're after, so mark
+  any copy you're saving as a favorite first. Masterworks only go if you ask for them.
 - **What grows:** the item's fixed bonuses, a unique's rolled bonuses, and any drawbacks. Fused bonuses, and the
   chances of its effects, stay the same.
 
-Mythics have no ranks.
+Naturalist's Spectacles have their own rule, because most of what they do isn't a bonus: up to rank 5, each rank takes
+one off the 20 monsters you need for +1% damage, down to 15, and makes each kill count for a tenth of a kill more, from
+2 up to 2.5. Past 5, each rank raises the extra 1.5 by 1%.
+
+The Uniques page also has a list of what you've given for your ranks. Mythics have no ranks.
 
 ### Exclusive uniques
 
@@ -319,8 +343,8 @@ changes it for every character that uses it, within a few seconds. New character
 - **Gear:** loot gear, charms, Masterworks and other gear each have their own setting. Keep all of it, only the pieces
   with at least 1 to 4 bonuses, or none, and turn the rest into Shard Dust, leave it on the ground or hide it. Loot gear
   is the Normal, Magic and Rare gear monsters drop, and other gear is the rest, rare official drops included.
-- **Uniques and sets:** a filter can turn the uniques and set items your account has at rank 5 into Shard Dust, 20 for
-  each tier.
+- **Uniques and sets:** a filter can turn the uniques and set items your account has at rank 5 or higher into Shard
+  Dust, 20 for each tier. Leave it off to keep raising their ranks with the copies.
 - **Keep list:** up to 20 bonuses you're hunting, such as Cart Cannon damage, each with an optional minimum value. Gear
   and charms with one of them are picked up whatever the setting for their kind says.
 - **Potions, materials and other loot:** pick up, hide or sell an item, or all monster materials or other consumables at

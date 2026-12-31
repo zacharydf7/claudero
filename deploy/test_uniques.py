@@ -242,7 +242,7 @@ class EffectTests(unittest.TestCase):
         r'IgnoreM?[Dd]ef(Race|Class)(Rate)?)\b', re.I)
     # The effect is in loot.txt, or the number grows with the account or trades off against a drawback.
     EXCEPTIONS = {61002: 'elites drop more', 61028: 'grows with base level', 61088: 'trades away Max HP',
-                  61095: 'cuts through boss DEF but takes more damage', 61194: 'grows with Legacy', 61195: 'grows with mastered monsters',
+                  61095: 'cuts through boss DEF but takes more damage', 61194: 'grows with Legacy',
                   61629: 'whispers where a boss is, and helps against it (into_the_sun.txt)',
                   61656: 'no Mandrake Shrieker calls others to its wearer (strangler.txt)',
                   61664: 'keeps the holes of Rootborers open for longer (rootdeep.txt)',
@@ -435,7 +435,7 @@ class ThirdClassUniqueTests(unittest.TestCase):
                     self.assertLessEqual(value * 2.25, cap)
 
     def test_timed_bonuses_should_grow_with_the_unique_when_a_script_gives_them(self):
-        # The set bonuses keep their values, as they do in the pieces' scripts.
+        # The set bonuses grow with the ranks of all of their pieces, as they do in the pieces' scripts.
         script = uniques.UNIQUES_NPC.read_text(encoding='utf-8')
         timed = list(re.finditer(r'bonus_script "\{ (.*)', script))
         self.assertGreater(len(timed), 60)
@@ -443,17 +443,27 @@ class ThirdClassUniqueTests(unittest.TestCase):
             giver = int(re.findall(r'(?:isequipped\(|case )(6\d{4})', script[:bonus.start()])[-1])
             if '.@banner' in script[bonus.start() - 400:bonus.start()]:
                 giver = 61077  # the Warlord's Ring's aura, which runs under .@banner
-            if not 62000 <= giver < 63000:
-                with self.subTest(giver, bonus=bonus[1]):
+            with self.subTest(giver, bonus=bonus[1]):
+                if 62000 <= giver < 63000:
+                    grows = re.match(r'" \+ callfunc\("F_SetGrows", (\d+), (\d+)\) \+ ', bonus[1])
+                    first, last = map(int, grows.groups())
+                    self.assertTrue(first <= giver <= last)
+                else:
                     self.assertRegex(bonus[1], rf'^(" \+ callfunc\("F_Grows", {giver}\)|norefinescale;)')
 
+    def test_autobonus_should_take_the_new_scale_when_its_worn_item_gains_a_rank_or_a_step(self):
+        # Neither takes the item off, so the bonus is still there when its item's script runs again.
+        source = (uniques.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
+        there = source[source.index('\nbool pc_addautobonus('):]
+        self.assertIn('autobonus->refine_scale = current_refine_scale;', there[:there.index('return false;')])
+
     def test_growing_should_leave_a_bonus_alone_when_it_starts_with_norefinescale(self):
-        self.assertEqual(uniques.growing('bonus_script "{ bonus bFlee,20; }", 5;', 61574),
+        self.assertEqual(uniques.growing('bonus_script "{ bonus bFlee,20; }", 5;', '"F_Grows", 61574'),
                          'bonus_script "{ " + callfunc("F_Grows", 61574) + "bonus bFlee,20; }", 5;')
-        self.assertEqual(uniques.growing('bonus_script "{ " + .@arm$ + " }", 5;', 61608),
+        self.assertEqual(uniques.growing('bonus_script "{ " + .@arm$ + " }", 5;', '"F_Grows", 61608'),
                          'bonus_script "{ " + callfunc("F_Grows", 61608) + .@arm$ + " }", 5;')
         kept = 'bonus_script "{ norefinescale; bonus bFlee2,20; }", 3;'
-        self.assertEqual(uniques.growing(kept, 61542), kept)
+        self.assertEqual(uniques.growing(kept, '"F_Grows", 61542'), kept)
 
     def test_healing_uniques_should_not_use_a_timed_bonus_when_every_hit_taken_triggers_them(self):
         # Every trigger works the wearer's bonuses out again, and each time starts a bRegenPercentHP's interval over.

@@ -363,8 +363,9 @@ struct s_autobonus {
 	char *bonus_script, *other_script;
 	int32 active;
 	uint32 pos;
-	/// Set when the script that registered this autobonus ran with refine scaling, so its bonuses scale too
-	bool refine_scales;
+	/// What scaled the bonuses of the script that registered this autobonus (current_refine_scale), so its own scale
+	/// too
+	int32 refine_scale;
 
 	~s_autobonus();
 };
@@ -1860,6 +1861,8 @@ bool pc_is_same_equip_index(enum equip_index eqi, const int16* equip_index, int1
 /// Percent by which the bonus commands scale their values while an item's bonuses run; 0 (no scaling) otherwise.
 extern int32 current_refine_scale;
 int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled = false );
+int32 pc_unique_rank(const map_session_data& sd, t_itemid nameid);
+int32 pc_rank_stats(int32 rank);
 /// Check if player is Taekwon Ranker and the level is >= 90 (battle_config.taekwon_ranker_min_lv)
 #define pc_is_taekwon_ranker(sd) (((sd)->class_&MAPID_SECONDMASK) == MAPID_TAEKWON && (sd)->status.base_level >= battle_config.taekwon_ranker_min_lv && pc_famerank((sd)->status.char_id,MAPID_TAEKWON))
 

@@ -30,11 +30,14 @@ export type ScriptContext = {
   baseJob?: number;
   baseClass?: number;
   constants?: Record<string, number>;
+  /** The account's rank for a unique or set piece, by its ID, for wornrank. */
+  rankOf?: (id: number) => number;
 };
 
 /** One bonus statement that ran: bonus2 bAddRace,RC_All,5 is { command: 2, name: "bAddRace", args: ["RC_All", 5] }.
- * `fixed` when it comes after a norefinescale, which keeps the item's refine and rank from raising it. */
-export type BonusCall = { command: number; name: string; args: Value[]; fixed?: true };
+ * `scale` is the percentage of it that counts when the script says so itself, instead of the item's refine and rank: a
+ * refinescale's, or 0 after a norefinescale, for as it is. */
+export type BonusCall = { command: number; name: string; args: Value[]; scale?: number };
 
 export type ScriptResult = {
   bonuses: BonusCall[];
@@ -106,7 +109,7 @@ const IGNORED_STATEMENTS = new Set(["specialeffect", "specialeffect2", "hateffec
 class Interpreter {
   private pos = 0;
   private vars = new Map<string, Value>();
-  private fixed = false;
+  private scale: number | undefined;
   readonly result: ScriptResult = { bonuses: [], mechanics: [], unscored: [] };
   private tokens: Token[];
   private ctx: ScriptContext;
@@ -181,7 +184,14 @@ class Interpreter {
       if (live === false) return;
       const text = this.text(start);
       if (live === "unknown" || args.some((arg) => Number.isNaN(arg as number))) this.result.unscored.push(text);
-      else this.result.bonuses.push({ command, name, args, ...this.fixed ? { fixed: true } : {} });
+      else this.result.bonuses.push({ command, name, args, ...this.scale === undefined ? {} : { scale: this.scale } });
+      return;
+    }
+    if (token.text === "refinescale") {
+      this.pos++;
+      const scale = Number(this.expression());
+      this.expect(";");
+      if (live === true) this.scale = scale;
       return;
     }
     if (token.kind === "id" && this.peek(1)?.text !== "=" && !/^[.@$]/.test(token.text) &&
@@ -191,7 +201,7 @@ class Interpreter {
       this.skipArguments();
       if (live === false) return;
       const text = this.text(start);
-      if (token.text === "norefinescale") this.fixed = true;
+      if (token.text === "norefinescale") this.scale = 0;
       else if (MECHANIC_STATEMENTS.has(token.text)) this.result.mechanics.push(text);
       else if (token.text === "set") this.assignFromSet(start, live);
       else if (!IGNORED_STATEMENTS.has(token.text)) this.result.unscored.push(text);
@@ -319,6 +329,12 @@ class Interpreter {
         return ctx.weaponLevel ?? 0;
       case "isequipped":
         return args.every((id) => ctx.wornIds.includes(Number(id))) ? 1 : 0;
+      case "wornrank": {
+        const [first, last = first, most = 1] = args.map(Number);
+        const ranks = [...new Set(ctx.wornIds)].filter((id) => id >= first && id <= last)
+          .map((id) => ctx.rankOf?.(id) ?? 0).sort((a, b) => b - a);
+        return ranks[Math.min(most, ranks.length) - 1] ?? 0;
+      }
       case "readparam":
         return ctx.params[String(args[0])] ?? UNKNOWN;
       case "getskilllv":

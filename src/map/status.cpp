@@ -4495,6 +4495,9 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 					return 1;
 			}
 		}
+		// Custom (#340): what every fifth rank past 5 of a unique, set piece or Masterwork adds
+		if (int32 stats = pc_rank_stats(pc_unique_rank(*sd, itemdb_original(sd->inventory_data[index]))))
+			pc_bonus(sd, SP_ALL_STATS, stats);
 	}
 
 	if(sd->equip_index[EQI_AMMO] >= 0) {

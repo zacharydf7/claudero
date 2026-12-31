@@ -3407,6 +3407,8 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 	for( std::shared_ptr<s_autobonus> autobonus : bonus ){
 		if( autobonus->pos == pos && strcmp( script, autobonus->bonus_script ) == 0
 			&& ( !onskill || autobonus->atk_type == flag ) ){
+			// Its item may have gained a rank or a gear step since.
+			autobonus->refine_scale = current_refine_scale;
 			return false;
 		}
 	}
@@ -3439,7 +3441,7 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 	entry->active = INVALID_TIMER;
 	entry->atk_type = flag;
 	entry->pos = pos;
-	entry->refine_scales = current_refine_scale != 0;
+	entry->refine_scale = current_refine_scale;
 	entry->bonus_script = aStrdup(script);
 	entry->other_script = (other_script ? aStrdup(other_script) : nullptr);
 
@@ -3470,7 +3472,7 @@ void pc_delautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobon
 			}
 
 			if( ( equip_pos_idx&b->pos ) == b->pos ){
-				script_run_autobonus(b->bonus_script, &sd, b->pos, b->refine_scales);
+				script_run_autobonus(b->bonus_script, &sd, b->pos, b->refine_scale);
 			}else{
 				// Not all required items equipped anymore
 				restore = false;
@@ -3506,7 +3508,7 @@ void pc_exeautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobon
 				equip_pos_idx |= sd.inventory.u.items_inventory[sd.equip_index[j]].equip;
 		}
 		if((equip_pos_idx&autobonus->pos) == autobonus->pos)
-			script_run_autobonus(autobonus->other_script,&sd,autobonus->pos,autobonus->refine_scales);
+			script_run_autobonus(autobonus->other_script,&sd,autobonus->pos,autobonus->refine_scale);
 	}
 
 	autobonus->active = add_timer(gettick()+autobonus->duration, pc_endautobonus, sd.id, (intptr_t)bonus);
@@ -6451,25 +6453,47 @@ static t_itemid pc_loot_base(const struct item& item)
 	return data != nullptr ? itemdb_original(data) : item.nameid;
 }
 
-/// The percentage of its own bonuses each rank adds to a unique or a piece of shadow gear, whose bonuses also grow with
-/// refining (F_RankBonus, npc/custom/bonuses.txt).
+/// The percentage of its own bonuses each rank up to UNIQUE_RANK_FULL adds to a unique or a piece of shadow gear, whose
+/// bonuses also grow with refining (F_RankBonus, npc/custom/bonuses.txt).
 constexpr int32 UNIQUE_RANK_BONUS = 2;
 
-/// The percentage of its own bonuses each rank adds to any other set piece.
+/// The percentage of its own bonuses each rank up to UNIQUE_RANK_FULL adds to any other set piece or a Masterwork.
 constexpr int32 SET_RANK_BONUS = 10;
 
-/// The highest rank a unique or set piece can have.
-constexpr int32 UNIQUE_RANK_MOST = 5;
+/// The first Masterwork, and the first of their focused forms, two to each in the same order
+/// (deploy/masterwork/spec.py). A form counts for its Masterwork's rank.
+constexpr t_itemid MASTERWORK_FIRST = 67000;
+constexpr t_itemid MASTERWORK_FORM_FIRST = 67100;
+constexpr t_itemid MASTERWORK_END = 68000;
 
-/// The player's account's rank for a unique or set piece, by its ID (#UniqueRank, npc/custom/collections.txt). 0 for
-/// anything else.
-static int32 pc_unique_rank(const map_session_data& sd, t_itemid nameid)
+/// The last rank that adds all of that. Each one after it adds half, and there's no last one.
+constexpr int32 UNIQUE_RANK_FULL = 5;
+
+/// The player's account's rank for a unique, set piece or Masterwork, by its ID (#UniqueRank,
+/// npc/custom/collections.txt). 0 for anything else.
+int32 pc_unique_rank(const map_session_data& sd, t_itemid nameid)
 {
 	// Stats are first worked out before the account's variables arrive. The Collection NPC's login event does it again.
-	if (!sd.vars_ok || nameid < 61000 || nameid >= 63000)
+	if (!sd.vars_ok)
+		return 0;
+	if (nameid >= MASTERWORK_FORM_FIRST && nameid < MASTERWORK_END)
+		nameid = MASTERWORK_FIRST + (nameid - MASTERWORK_FORM_FIRST) / 2;
+	if ((nameid < 61000 || nameid >= 63000) && (nameid < MASTERWORK_FIRST || nameid >= MASTERWORK_FORM_FIRST))
 		return 0;
 	return static_cast<int32>(pc_readaccountreg(&sd, reference_uid(add_str("#UniqueRank"),
 		static_cast<int32>(nameid) - 61000)));
+}
+
+/// What a rank adds to All stats, whatever the item does: 1 at every fifth rank past UNIQUE_RANK_FULL.
+int32 pc_rank_stats(int32 rank)
+{
+	return max(rank - UNIQUE_RANK_FULL, 0) / 5;
+}
+
+/// The percentage of its own bonuses an item gives at a rank, when each full rank adds `bonus`.
+static int32 pc_rank_scale(int32 rank, int32 bonus)
+{
+	return 100 + bonus * min(rank, UNIQUE_RANK_FULL) + bonus / 2 * max(rank - UNIQUE_RANK_FULL, 0);
 }
 
 /// The kind of loot an item is ($@LootKind, npc/custom/loot.txt).
@@ -6651,7 +6675,7 @@ static int64 pc_lootgear(const map_session_data& sd, const struct item& item)
 		case LOOTKIND_UNIQUE:
 		case LOOTKIND_SET:
 			return pc_readglobalreg(&sd, add_str("LootUnique")) != 0
-				&& pc_unique_rank(sd, pc_loot_base(item)) >= UNIQUE_RANK_MOST ? LOOTGEAR_SALVAGE : LOOTGEAR_PICKUP;
+				&& pc_unique_rank(sd, pc_loot_base(item)) >= UNIQUE_RANK_FULL ? LOOTGEAR_SALVAGE : LOOTGEAR_PICKUP;
 		case LOOTKIND_CHARM:
 			keep = "LootCharmKeep";
 			rest = "LootCharmRest";
@@ -16235,10 +16259,10 @@ int32 current_refine_scale = 0;
  * as much. Rolled bonuses stop growing at +10, and an endgame unique's fused ones (a unique that needs level 100 or
  * more, F_IsEndgame in npc/custom/bonuses.txt) don't grow at all. Only uniques (61000-61999) and mythics (66000-66999)
  * scale, socketed copies included; other gear gets just refining's usual ATK or DEF, though a set piece's (62000-62999)
- * own bonuses grow with the account's rank for it alone. F_RefineScale and F_RolledScale
- * (npc/custom/bonuses.txt) follow it. The item's gear step (gear_steps.yml) and the account's rank for a unique
- * (pc_unique_rank) multiply both, together (F_StepScale), from the step an endgame unique starts at, and its fused bonuses
- * were rescaled as the item was re-forged.
+ * and a Masterwork's (67000-67999) own bonuses grow with the account's rank for it alone. F_RefineScale and
+ * F_RolledScale (npc/custom/bonuses.txt) follow it. The item's gear step (gear_steps.yml) and the account's rank for a
+ * unique (pc_unique_rank) multiply both, together (F_StepScale), from the step an endgame unique starts at, and its
+ * fused bonuses were rescaled as the item was re-forged.
  * @param pos Equip positions of the item
  * @param rolled Whether the bonus is one of the item's random options
  * @return The percentage, or 0 when nothing scales
@@ -16253,10 +16277,12 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 			continue;
 		t_itemid nameid = itemdb_original( sd->inventory_data[index] );
 
-		if( nameid >= 62000 && nameid < 63000 && !rolled ){
+		bool set_piece = nameid >= 62000 && nameid < 63000;
+
+		if( !rolled && ( set_piece || ( nameid >= MASTERWORK_FIRST && nameid < MASTERWORK_END ) ) ){
 			int32 bonus = sd->inventory_data[index]->type == IT_SHADOWGEAR ? UNIQUE_RANK_BONUS : SET_RANK_BONUS;
 
-			return 100 + bonus * pc_unique_rank( *sd, nameid );
+			return pc_rank_scale( pc_unique_rank( *sd, nameid ), bonus );
 		}
 		if( ( nameid >= 61000 && nameid < 62000 ) || ( nameid >= 66000 && nameid < 67000 ) ){
 			int32 refine = sd->inventory.u.items_inventory[index].refine;
@@ -16268,7 +16294,7 @@ int32 pc_refine_scale( const map_session_data* sd, uint32 pos, bool rolled ){
 			int32 scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );
 			std::shared_ptr<s_gear_step> step = gear_step_db.find( sd->inventory.u.items_inventory[index].enchantgrade );
 			std::shared_ptr<s_gear_step> first = gear_step_db.find( status_first_step( *sd->inventory_data[index] ) );
-			int32 steps = 100 + UNIQUE_RANK_BONUS * pc_unique_rank( *sd, nameid );
+			int32 steps = pc_rank_scale( pc_unique_rank( *sd, nameid ), UNIQUE_RANK_BONUS );
 
 			if( step != nullptr )
 				steps += step->bonus - ( first != nullptr ? first->bonus : 0 );

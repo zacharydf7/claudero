@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { NOT_CARDS, slotCards, STAT_NAMES } from "./accountViews.ts";
 import type { GearStep } from "./calc/game.ts";
 import {
-  firstStep, rankBonus, refineScale as scaleAt, refineScales, rolledScaleMax, stepScale, stepStats, UNIQUE_RANKS,
+  firstStep, rankBonus, rankItem, rankOf, refineScale as scaleAt, refineScales, rolledScaleMax, stepScale, stepStats,
+  UNIQUE_RANKS,
 } from "./calc/status.ts";
 import { type Database, type DbItem, plainLine } from "./database.ts";
 import type { AccountCharacter, ItemHolding, ItemStack } from "./store.ts";
@@ -77,6 +78,8 @@ export interface CraftingData {
   rankKnots: [item: number, each: number];
   /** The [first, last] item IDs whose power is set (uniques, set items, mythics and Waystones). */
   fixedPower: [number, number][];
+  /** The option IDs of the bonuses that Essences give. */
+  essenceBonuses: number[];
   /** The [first, last] option IDs of the corruptions, which a Corruption Shard writes. */
   corruptions: [number, number];
   /** The [first, last] IDs of the uniques, whose bonuses a Radiant Shard rerolls within their ranges. */
@@ -193,58 +196,137 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, p
 
 /** The percentage `rank` adds to an item's own bonuses. */
 const ranked = (db: Database, original: number, rank: number) =>
-  rankBonus(original, db.item.get(original)?.type ?? "") * rank;
+  rankBonus(original, db.item.get(original)?.type ?? "", rank);
 
 /** An account's rank for a unique, a set piece or a copy of one, from its #UniqueRank (F_UniqueRank). */
 export const uniqueRank = (data: CraftingData, ranks: number[], itemId: number) =>
-  ranks[originalOf(data, itemId) - data.uniques[0]] ?? 0;
+  rankOf(ranks, originalOf(data, itemId));
 
-/** A unique or set piece an account owns: how many copies are alike, the places they're in, the item they count as
- * (`unique`) and what keeps them from being used up (usedNote). Giving one up takes that item to `rank`, one above its
- * rank now, for `dust` Shard Dust, which brings its rank bonus to `bonus` percent. `knots` Deepwood Knots can take the
- * copy's place, or none can if it's 0. */
+/** A unique, set piece or Masterwork an account owns: how many copies are alike, the places they're in, the item they
+ * count as (`unique`), its tier, what keeps them from being used up (copyNote) and what would be lost with them
+ * (copyLost). `rank` is that item's next one, which brings its rank bonus to `bonus` percent. It takes `needs` copies,
+ * `given` of them so far, and `dust` Shard Dust. `knots` Deepwood Knots can take a copy's place, or none can if it's 0.
+ * */
 export interface OwnedCopy {
-  stack: ItemStack; count: number; places: string[]; unique: number; note: string;
-  rank: number; dust: number; bonus: number; knots: number;
+  stack: ItemStack; count: number; places: string[]; unique: number; tier: number; note: string; lost: string;
+  rank: number; needs: number; given: number; dust: number; bonus: number; knots: number;
 }
+
+/** The copies a rank takes, and its Shard Dust for an item of a tier (F_RankDust). */
+const rankCopies = (rank: number) => Math.max(rank - UNIQUE_RANKS.full, 1);
+const rankDust = (data: CraftingData, tier: number, rank: number) =>
+  rank > UNIQUE_RANKS.full ? 0 : data.rankDust * tier * rank;
 
 /** Items in one place, such as "Kafra storage", in the order F_FindCopies searches the places. */
 export interface ItemPlace { where: string; items: ItemStack[] }
 
-/** Whether a copy can raise its item's rank now. */
-export const canRank = ({ note, rank }: OwnedCopy) => !note && rank <= UNIQUE_RANKS.most;
+/** Whether a copy can go toward its item's next rank. */
+export const canRank = ({ note }: OwnedCopy) => !note;
 
 /** Whether Deepwood Knots can raise a copy's item instead, however the copy is. */
-export const canKnot = ({ knots, rank }: OwnedCopy) => knots > 0 && rank <= UNIQUE_RANKS.most;
+export const canKnot = ({ knots }: OwnedCopy) => knots > 0;
 
 /** A rank paid for with Deepwood Knots, as F_WebUniqueRank takes it. */
 export const knotKey = ({ unique, rank }: OwnedCopy) => `${unique},${rank},knots`;
 
-/** The uniques and set pieces in an account's `places` (F_FindCopies), with those alike in item, bonuses and note as
- * one. */
+/** The uniques, set pieces and Masterworks in an account's `places` (F_FindCopies), with those alike in item, bonuses
+ * and notes as one. `given` has the copies the account gave toward each one's next rank, as `ranks` has its rank. */
 export function ownedCopies(data: CraftingData, db: Database, { uniques, setTiers }: UniqueData, places: ItemPlace[],
-  ranks: number[]) {
+  ranks: number[], given: number[] = []) {
   const copies = new Map<string, OwnedCopy>();
   for (const { where, items } of places) for (const stack of items) {
-    const unique = originalOf(data, stack.itemId);
-    const tier = setTiers[unique] ?? uniques.find((entry) => entry.id === unique)?.tier;
+    const unique = rankItem(originalOf(data, stack.itemId));
+    const tier = data.salvage.masterworks.includes(unique) ? itemTier(data, db, unique, 0)
+      : setTiers[unique] ?? uniques.find((entry) => entry.id === unique)?.tier;
     if (!tier) continue;
     const rank = uniqueRank(data, ranks, unique) + 1;
-    const note = stack.identified ? usedNote(stack) : "not identified";
-    const key = `${spareKey({ stack, rank })},${note}`;
+    const note = copyNote(stack), lost = copyLost(data, db, stack);
+    const key = `${spareKey({ stack, rank })},${note},${lost}`;
     const alike = copies.get(key);
     if (alike) {
       alike.count++;
       if (!alike.places.includes(where)) alike.places.push(where);
-    } else copies.set(key, { stack, count: 1, places: [where], unique, note, rank, dust: data.rankDust * tier * rank,
-      bonus: ranked(db, unique, rank), knots: within(unique, data.uniques) ? data.rankKnots[1] * tier * rank : 0 });
+    } else copies.set(key, { stack, count: 1, places: [where], unique, tier, note, lost, rank, needs: rankCopies(rank),
+      given: uniqueRank(data, given, unique), dust: rankDust(data, tier, rank), bonus: ranked(db, unique, rank),
+      knots: within(unique, data.uniques) && rank <= UNIQUE_RANKS.full ? data.rankKnots[1] * tier * rank : 0 });
   }
   return [...copies.values()];
 }
 
-/** What tells a spare from others: the item, the rank it raises to and its bonuses, as F_WebUniqueRank takes them. */
+/** What tells a spare from others: the item, the rank it goes toward and its bonuses, refine, gear step and Ancient
+ * bonus, as F_WebUniqueRank takes them. */
 export const spareKey = ({ stack, rank }: Pick<OwnedCopy, "stack" | "rank">) =>
-  `${stack.itemId},${rank},${entryBonuses(stack)}`;
+  `${stack.itemId},${rank},${entryBonuses(stack)},${stack.refine},${stack.step},${stack.ancient?.join(":") ?? ""}`;
+
+/** What keeps a copy from raising a rank, such as "worn, a favorite", or "" (F_CopyNote). */
+const copyNote = (stack: ItemStack) => stack.identified ? notes(stack.equip && "worn", stack.favorite && "a favorite",
+  stack.cards.some(Boolean) && "carded", stack.rental && "rented") : "not identified";
+
+/** What somebody put into a copy, or found with it, that's lost when it raises a rank (F_CopyLost). */
+const copyLost = (data: CraftingData, db: Database, stack: ItemStack) => notes(
+  stack.refine && `refined to +${stack.refine}`, stack.step && "re-forged",
+  originalOf(data, stack.itemId) !== stack.itemId && "socketed",
+  attunedFrom(data, originalOf(data, stack.itemId)) && "attuned", stack.locks && "a locked bonus",
+  stack.moved >= 0 && "a moved bonus",
+  stack.options.some(([option]) => data.essenceBonuses.includes(option)) && "an Essence",
+  stack.options.some(([option]) => within(option, data.corruptions)) && "corrupted", stack.ancient && "Ancient",
+  stack.options.some(([option]) => !within(option, data.corruptions))
+    && isEndgame(data, db, originalOf(data, stack.itemId)) && "fused");
+
+/** How good a copy's rolled bonuses are: the sum of each one's percentage of the best a drop of its tier can have
+ * (F_CopyScore). */
+const copyScore = (data: CraftingData, db: Database, { stack, unique }: OwnedCopy) =>
+  stack.options.reduce((sum, [option, value]) => {
+    const family = data.families.find((f) => f.options.includes(option));
+    const best = family ? dropRange(family, itemTier(data, db, unique, 0))[1] : 0;
+    return sum + (best ? Math.trunc(value * 100 / best) : 100);
+  }, 0);
+
+/** What merging an item's spare copies does: how many go, which ones, the ranks before and after, the copies it then
+ * has toward the next and the Shard Dust. */
+export interface Merge {
+  unique: number; used: number; goes: OwnedCopy[]; from: number; to: number; given: number; dust: number;
+}
+
+/** What merging every spare in `copies` does, leaving `keep` of each item and spending at most `dust` Shard Dust
+ * (F_MergeCopies). It takes no copy that has a note or would lose something, and starts with the worst bonuses. */
+export function mergePlan(data: CraftingData, db: Database, copies: OwnedCopy[], keep: number, dust: number): Merge[] {
+  return [...Map.groupBy(copies, ({ unique }) => unique)].flatMap(([unique, of]) => {
+    const total = of.reduce((sum, copy) => sum + copy.count, 0);
+    const spares = of.filter(({ note, lost }) => !note && !lost)
+      .sort((a, b) => copyScore(data, db, a) - copyScore(data, db, b)).flatMap((copy) => Array(copy.count).fill(copy));
+    const [{ rank, given }] = of;
+    const merge: Merge = { unique, used: 0, goes: [], from: rank - 1, to: rank - 1, given, dust: 0 };
+    for (const copy of spares.slice(0, Math.max(total - keep, 0))) {
+      const cost = rankDust(data, copy.tier, merge.to + 1);
+      if (cost > dust) break;
+      dust -= cost;
+      merge.dust += cost;
+      merge.used++;
+      merge.given++;
+      if (!merge.goes.includes(copy)) merge.goes.push(copy);
+      if (merge.given >= rankCopies(merge.to + 1)) {
+        merge.given = 0;
+        merge.to++;
+      }
+    }
+    return merge.used ? [merge] : [];
+  });
+}
+
+/** The longest argument a web request takes (web_request in npc/custom/webrequests.txt). */
+const REQUEST_ARG = 255;
+
+/** The arguments of the requests that do a plan, as F_WebUniqueMerge takes them, with as many items in each as fit. */
+export function mergeRequests(plan: Merge[], keep: number): string[] {
+  const requests: string[] = [];
+  for (const { unique, used } of plan) {
+    const item = `,${unique}:${used}`;
+    if (requests.length && requests.at(-1)!.length + item.length <= REQUEST_ARG) requests[requests.length - 1] += item;
+    else requests.push(`${keep}${item}`);
+  }
+  return requests;
+}
 
 /** The percentage refining to +`level` scales an item's own bonuses by on a unique or mythic (pc_refine_scale); 0 at +0
  * or on other gear. */
@@ -401,10 +483,10 @@ function changeAmounts(text: string, amounts: RegExp,
 /**
  * An item's own effects: every bonus line of its description. On an item whose refine scales its bonuses by `scale`
  * percent, each amount its script's bonuses give that refining raises (data.refine.amounts) comes with its refined
- * value, except its set's, which keep theirs. One that something else gives too (data.refine.shared) is raised only in
- * a line that's nothing but bonuses. A bonus for each refine level, base level or base stat comes as what it gives
- * `wearer` at +`refine`, which for a card is the refine of the gear it's in. Amounts only words give ("Immune") and
- * those worked out as you play that the data doesn't list stay as written.
+ * value, except its set's and those it gives with a partner, which keep theirs. One that something else gives too
+ * (data.refine.shared) is raised only in a line that's nothing but bonuses. A bonus for each refine level, base level
+ * or base stat comes as what it gives `wearer` at +`refine`, which for a card is the refine of the gear it's in.
+ * Amounts only words give ("Immune") and those worked out as you play that the data doesn't list stay as written.
  */
 export function ownEffects(data: CraftingData, item: DbItem, scale: number, refine = 0, wearer = NOBODY): GearEffect[] {
   const [own, shared] = [data.refine.amounts, data.refine.shared]
@@ -430,7 +512,7 @@ export function ownEffects(data: CraftingData, item: DbItem, scale: number, refi
           const refined = raised.includes(Math.abs(amount)) ? scaleAmount(total, scale) : total;
           return [refined, /Refine/.test(each.name) ? refined : 0];
         }
-        if (known.some(({ name }) => /pieces/.test(name))) return undefined;
+        if (known.some(({ name }) => /pieces|^Worn with/.test(name))) return undefined;
         if (!raised.includes(Math.abs(amount))) return undefined;
         // The game rounds the total of a bonus for each of something, not what each adds.
         const places = PER_UNIT.test(body) && !before.endsWith("up to ") ? 10 : 1;
@@ -516,7 +598,7 @@ export const isTrade = (kind: string): kind is TradeKind =>
 /** Whether a web request's kind is one the Crafting page lists: a trade, a unique bought with Marks, a refine, a fusion,
  * a re-forge, a card pull, a salvage or a shard spent on gear. */
 export const isCrafting = (kind: string) => isTrade(kind) || kind === "UniqueBuy"
-  || ["UniqueRank", "Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep"]
+  || ["UniqueRank", "UniqueMerge", "Reforge", "Refine", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep"]
     .includes(kind);
 
 // The weapon types whose bonuses roll from the ranged and the magic weapons' pools, and the shadow slots in the order
@@ -658,12 +740,11 @@ export function craftChoices(data: CraftingData, db: Database, stack: ItemStack,
 
 /** Whether an item is worn, a favorite, refined, re-forged, carded or rented, which keeps it from being used up
  * (F_EntryUsed). */
-const isUsed = (stack: ItemStack) => usedNote(stack) !== "";
+const isUsed = (stack: ItemStack) => !!(stack.equip || stack.favorite || stack.refine || stack.step
+  || stack.cards.some(Boolean) || stack.rental);
 
-/** The reasons an item is used, such as "worn, refined to +7", or "" (F_EntryNote). */
-const usedNote = (stack: ItemStack) => [stack.equip && "worn", stack.favorite && "a favorite",
-  stack.refine && `refined to +${stack.refine}`, stack.step && "re-forged", stack.cards.some(Boolean) && "carded",
-  stack.rental && "rented"].filter(Boolean).join(", ");
+/** The reasons that hold, as a list such as "worn, refined to +7". */
+const notes = (...reasons: unknown[]) => reasons.filter(Boolean).join(", ");
 
 /**
  * The Shard Dust the Salvager gives for a carried item (F_SalvageYield): its tier times 1 plus its bonuses, twice that

@@ -4608,7 +4608,7 @@ static int32 db_script_free_code_sub(DBKey key, DBData *data, va_list ap)
 	return 0;
 }
 
-void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 pos, bool refine_scales)
+void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 pos, int32 refine_scale)
 {
 	struct script_code *script = (struct script_code *)strdb_get(autobonus_db, autobonus);
 
@@ -4625,7 +4625,7 @@ void script_run_autobonus(const char *autobonus, map_session_data *sd, uint32 po
 			current_equip_item_index = -1;
 			current_equip_combo_pos = pos;
 		}
-		current_refine_scale = refine_scales ? pc_refine_scale( sd, pos ) : 0;
+		current_refine_scale = refine_scale;
 		run_script(script,0,sd->id,0);
 		current_refine_scale = 0;
 	}
@@ -10178,7 +10178,8 @@ static int32 script_refine_scaled( int32 type, int32 args, int32 arg, int32 valu
 }
 
 // Custom (#268): norefinescale; the bonuses after it in an item's script keep their values, whatever the item's refine or
-// rank (script_refine_scaled). A set's bonuses need it, since the scripts of its pieces give them.
+// rank (script_refine_scaled). A set's bonuses need it, since the scripts of its pieces give them. They have a scale of
+// their own (refinescale), from the ranks past 5 that all the pieces that count have (wornrank).
 BUILDIN_FUNC(norefinescale)
 {
 	current_refine_scale = 0;
@@ -10200,6 +10201,35 @@ BUILDIN_FUNC(uniquescale)
 		}
 	}
 	script_pushint(st, scale);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom: wornrank(<first>{,<last>{,<how many>}}): the account's rank (pc_unique_rank) for the uniques or set pieces
+// the attached player wears that have an ID from <first> to <last>, or <first> itself: the lowest among the best <how
+// many>, or 1, of them. 0 when they wear none.
+BUILDIN_FUNC(wornrank)
+{
+	map_session_data* sd;
+	t_itemid first = script_getnum(st, 2);
+	t_itemid last = script_hasdata(st, 3) ? script_getnum(st, 3) : first;
+	size_t count = script_hasdata(st, 4) ? script_getnum(st, 4) : 1;
+	std::map<t_itemid, int32> worn;
+	std::vector<int32> ranks;
+
+	if (script_rid2sd(sd)) {
+		for (int16 index : sd->equip_index) {
+			if (index < 0 || sd->inventory_data[index] == nullptr)
+				continue;
+			t_itemid nameid = itemdb_original(sd->inventory_data[index]);
+
+			if (nameid >= first && nameid <= last)
+				worn[nameid] = pc_unique_rank(*sd, nameid);
+		}
+	}
+	for (const auto& [nameid, rank] : worn)
+		ranks.push_back(rank);
+	std::sort(ranks.rbegin(), ranks.rend());
+	script_pushint(st, ranks.empty() ? 0 : ranks[std::min(std::max<size_t>(count, 1), ranks.size()) - 1]);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -30156,6 +30186,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(norefinescale,""),
 	BUILDIN_DEF(refinescale,"i"),
 	BUILDIN_DEF(uniquescale,"i"),
+	BUILDIN_DEF(wornrank,"i??"),
 	BUILDIN_DEF(getstoredlist,"i"),
 	BUILDIN_DEF(delstoreditem,"iii"),
 	BUILDIN_DEF(savestorage,""),

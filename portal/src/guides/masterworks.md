@@ -9,7 +9,8 @@ their refine, garments with their refine, and accessories, which can't be refine
 One piece of gear in ten that drops at tier 3 or 4 is a Masterwork instead: the boots at tier 3 (monsters from level
 45), the garments and accessories at tier 4 (monsters from level 65). The four Fallen Monastery pieces never drop in the
 field: they come only from the Monastery's chest. Each name below links to the item's page, which lists its stat and
-refine steps. To attune one, see the [Crafting guide](/guide/crafting).
+refine steps. To attune one, see the [Crafting guide](/guide/crafting). Spare copies
+raise a Masterwork's rank, which makes its bonuses grow: see the [Loot guide](/guide/loot).
 
 ## Boots (tier 3, worn from level 45)
 

@@ -714,19 +714,24 @@ function	script	F_RefineScale	{
 	return 100 + 10 * min(.@refine, 10) + 5 * max(.@refine - 10, 0);
 }
 
-// callfunc("F_RankBonus", <item ID>): the percentage of its own bonuses each rank adds to a unique or set piece
-// (F_UniqueRank): 2, or 10 for a set piece that isn't shadow gear, whose small bonuses refining doesn't raise.
+// callfunc("F_RankBonus", <item ID>, <rank>): the percentage a rank (F_UniqueRank) adds to an item's own bonuses: 2 for
+// each rank up to 5 of a unique or shadow gear, or 10 for any other set piece and a Masterwork, whose bonuses refining
+// doesn't raise, and half of that for each one past 5 (pc_rank_scale in src/map/pc.cpp).
 function	script	F_RankBonus	{
 	.@id = originalitem(getarg(0));
-	return .@id >= 62000 && .@id < 63000 && getiteminfo(.@id, ITEMINFO_TYPE) != IT_SHADOWGEAR ? 10 : 2;
+	.@only = (.@id >= 62000 && .@id < 63000 && getiteminfo(.@id, ITEMINFO_TYPE) != IT_SHADOWGEAR)
+		|| (.@id >= 67000 && .@id < 68000);
+	.@each = .@only ? 10 : 2;
+	.@rank = getarg(1);
+	return .@each * min(.@rank, 5) + .@each / 2 * max(.@rank - 5, 0);
 }
 
-// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique, mythic or set piece gives at a
-// gear step, which raises only the first two, and the attached player's rank for it (F_UniqueRank). It multiplies what
-// refining gives (F_RefineScale), as pc_refine_scale in src/map/pc.cpp does. An endgame unique gets what a later step
-// gives beyond the one it starts at (F_FirstStep).
+// callfunc("F_StepScale", <item ID>, <step>): the percentage of its own bonuses a unique, mythic, set piece or
+// Masterwork gives at a gear step, which raises only the first two, and the attached player's rank for it
+// (F_UniqueRank). It multiplies what refining gives (F_RefineScale), as pc_refine_scale in src/map/pc.cpp does. An
+// endgame unique gets what a later step gives beyond the one it starts at (F_FirstStep).
 function	script	F_StepScale	{
-	.@scale = 100 + callfunc("F_RankBonus", getarg(0)) * callfunc("F_UniqueRank", getarg(0));
+	.@scale = 100 + callfunc("F_RankBonus", getarg(0), callfunc("F_UniqueRank", getarg(0)));
 	if (getarg(1) && callfunc("F_RefineScales", getarg(0)))
 		.@scale += getgearstep(getarg(1), "Bonus") - getgearstep(callfunc("F_FirstStep", getarg(0)), "Bonus");
 	return .@scale;
@@ -744,6 +749,12 @@ function	script	F_OwnScale	{
 // and a bonus given to somebody else grows the same. Of two that differ only in this, the stronger counts (pc.cpp).
 function	script	F_Grows	{
 	return "refinescale " + uniquescale(getarg(0)) + "; ";
+}
+
+// callfunc("F_SetGrows", <first piece>, <last piece>): the same for a timed bonus that a set gives to who wears all of
+// its pieces: 1% more for each rank past 5 that they all have (wornrank), as the set's other bonuses.
+function	script	F_SetGrows	{
+	return "refinescale " + (95 + max(5, wornrank(getarg(0), getarg(1), getarg(1) - getarg(0) + 1))) + "; ";
 }
 
 // callfunc("F_FirstStep", <item ID>): the gear step an endgame unique starts at, Emberfall's for Tier 5, Skyfall's for

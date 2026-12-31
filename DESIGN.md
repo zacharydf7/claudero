@@ -2552,11 +2552,18 @@ in depth; a few starting points:
   1 for a card, 15 more for a set's last piece), and the log gives every character on the account All stats +1 for
   every 10 uniques, Item Find +3% for each full set and ATK and MATK +1% for every 25 cards. The Collector in the camp
   shows the log. The reliquary could later keep learned mechanics account-wide.
-- Ranks (npc/custom/collections.txt, #268): each unique and set piece has an account-wide rank from 0 to 5. A spare copy
-  and Shard Dust (20 a tier and rank) raise it at the Collector or on the site, and F_FindCopies looks for the copy
-  everywhere the account keeps items. A rank adds 2% to a unique's or shadow gear piece's own bonuses, and 10% to any
-  other set piece's, since refining doesn't raise those and most are too small for 2% to show. Set bonuses stay as they
-  are: norefinescale in the pieces' scripts stops the scaling before them.
+- Ranks (npc/custom/collections.txt, #268, #340): each unique, set piece and Masterwork has an account-wide rank. Up to
+  rank 5 a spare copy and Shard Dust (20 a tier and rank) raise it by one at the Collector or on the site, and
+  F_FindCopies looks for the copy everywhere the account keeps items. A rank adds 2% to a unique's or shadow gear
+  piece's own bonuses, and 10% to any other set piece's or a Masterwork's, since refining doesn't raise those and most
+  are too small for 2% to show. There's no last rank: past 5, rank r takes r - 5 copies and no dust, and adds half as
+  much. Every fifth rank from 10 on adds All stats +1 while the item is worn (pc_rank_stats). A set's bonuses grow by 1%
+  for each rank past 5 that all of the pieces they count have, and a whole set gives All stats +2 at rank 10 and every
+  fifth after it: norefinescale in the pieces' scripts stops the item's own scaling, and refinescale with wornrank sets
+  the set's. A Masterwork's pair bonuses don't grow, and its focused forms count for it. F_MergeCopies gives every spare
+  at once, but never one somebody put something into (F_CopyLost), and Masterworks only when asked. An item whose effect
+  isn't a bonus that scales can have its own rule: up to rank 5 it reaches its limit sooner, and past 5 the limit rises
+  (Naturalist's Spectacles so far).
 - Bestiary (npc/custom/bestiary.txt): an account-wide record of the monsters hunted, opened with @bestiary or from the
   Bestiary Keeper in each camp. Each monster is discovered at 1 kill (name, level, race, element, maps) and studied at
   25 (stats, the HIT and FLEE it takes, drops over 1%, +10% to its own drops). Mastery I to IV at 100, 250, 500 and

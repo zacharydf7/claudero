@@ -150,7 +150,7 @@ class CraftingTests(unittest.TestCase):
         self.assertIn('scale = 100 + 10 * min( refine, 10 ) + ( rolled ? 0 : 5 * max( refine - 10, 0 ) );', engine)
         self.assertIn('endgame = nameid < 62000 && sd->inventory_data[index]->elv >= 100;', engine)
         self.assertIn('if( rolled && endgame )\n\t\t\t\treturn 100;', engine)
-        self.assertIn('int32 steps = 100 + UNIQUE_RANK_BONUS * pc_unique_rank( *sd, nameid );', engine)
+        self.assertIn('int32 steps = pc_rank_scale( pc_unique_rank( *sd, nameid ), UNIQUE_RANK_BONUS );', engine)
         self.assertIn('steps += step->bonus - ( first != nullptr ? first->bonus : 0 );', engine)
         self.assertIn('return scale * steps / 100;', engine)
         scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
@@ -164,22 +164,45 @@ class CraftingTests(unittest.TestCase):
         engine = (crafting.ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
         bonus = int(re.search(r'UNIQUE_RANK_BONUS = (\d+);', engine)[1])
         set_bonus = int(re.search(r'SET_RANK_BONUS = (\d+);', engine)[1])
-        most = int(re.search(r'UNIQUE_RANK_MOST = (\d+);', engine)[1])
-        self.assertIn(f'ITEMINFO_TYPE) != IT_SHADOWGEAR ? {set_bonus} : {bonus};',
-                      (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8'))
+        full = int(re.search(r'UNIQUE_RANK_FULL = (\d+);', engine)[1])
+        self.assertIn('return 100 + bonus * min(rank, UNIQUE_RANK_FULL) + bonus / 2 * max(rank - UNIQUE_RANK_FULL, 0);',
+                      engine)
+        self.assertIn('return max(rank - UNIQUE_RANK_FULL, 0) / 5;', engine)
+        scripts = (crafting.CUSTOM / 'bonuses.txt').read_text(encoding='utf-8')
+        self.assertIn(f'.@each = .@only ? {set_bonus} : {bonus};', scripts)
+        self.assertIn(f'return .@each * min(.@rank, {full}) + .@each / 2 * max(.@rank - {full}, 0);', scripts)
         collector = (crafting.CUSTOM / 'collections.txt').read_text(encoding='utf-8')
-        self.assertIn(f'callfunc("F_UniqueRank", .@id) < {most})', collector)
-        self.assertIn(f'if (getarg(1) > {most})\n\t\treturn', collector[collector.index('F_RankUp\t{'):])
-        self.assertIn(f'by {bonus}% for uniques and shadow gear, and "\n\t\t+ "by {set_bonus}% for other set pieces.',
-                      collector)
+        # Past the full ranks a rank takes one copy more each time, and neither dust nor knots.
+        self.assertIn(f'return max(getarg(0) - {full}, 1);', collector)
+        self.assertIn('rankCopies = (rank: number) => Math.max(rank - UNIQUE_RANKS.full, 1);',
+                      (crafting.ROOT / 'portal/src/crafting.ts').read_text(encoding='utf-8'))
+        self.assertIn(f'return .@rank > {full} ? 0 : ', collector[collector.index('F_RankDust\t{'):].split('\n}')[0])
+        self.assertIn(f'&& .@rank < {full} ? ', collector[collector.index('F_RankKnots\t{'):].split('\n}')[0])
+        self.assertIn(f'by {bonus}% for uniques and shadow gear, and by {set_bonus}% for other set pieces and Master',
+                      collector.replace('"\n\t\t+ "', ''))
         # Regional Albums have IDs among the set pieces', but no tier.
         self.assertIn('$@LootGear[.@id]', collector[collector.index('F_HasRank\t{'):].split('\n}')[0])
         # Shadow gear's own branch has to set the scale too, or its ranks do nothing.
         shadow = (crafting.ROOT / 'src/map/status.cpp').read_text(encoding='utf-8')
         shadow = shadow[shadow.index('type == IT_SHADOWGEAR ) { // Shadow System'):]
         self.assertIn('current_refine_scale = pc_refine_scale( sd,', shadow[:shadow.index('run_script(')])
-        self.assertIn(f'UNIQUE_RANKS = {{ most: {most}, bonus: {bonus}, set: {set_bonus} }};',
+        self.assertIn(f'UNIQUE_RANKS = {{ full: {full}, bonus: {bonus}, set: {set_bonus} }};',
                       (crafting.ROOT / 'portal/src/calc/status.ts').read_text(encoding='utf-8'))
+
+    def test_copies_should_be_kept_for_the_same_reasons_in_the_scripts_and_the_portal_when_ranks_use_them_up(self):
+        # What a merge never takes, and what a page or the Collector warns about, since there's no getting a copy back.
+        collector = (crafting.CUSTOM / 'collections.txt').read_text(encoding='utf-8')
+        portal = (crafting.ROOT / 'portal/src/crafting.ts').read_text(encoding='utf-8')
+        for script, name, more in (('F_CopyNote', 'copyNote', ['not identified']), ('F_CopyLost', 'copyLost', [])):
+            body = collector[collector.index(f'function\tscript\t{script}\t{{'):].split('\n}')[0]
+            reasons = re.findall(r'\.@note\$ \+= ", ([^"]+)"', body) + more
+            there = portal[portal.index(f'const {name} = '):].split(';\n')[0]
+            self.assertEqual([reason.replace('${stack.refine}', '')
+                              for reason in re.findall(r'(?:&&|:)\s["`]([^"`]+)["`]', there)], reasons)
+        # Without the Ancient bonus in what names a copy, the Collector could take an Ancient one for a plain one.
+        self.assertIn('@inventorylist_enchantgrade[.@i] + "," + .@ancient$;', collector)
+        self.assertIn(',${stack.step},${stack.ancient?.join(":") ?? ""}`;', portal)
+        self.assertIn('.@arg$[3] + "," + .@arg$[4] + "," + .@arg$[5]);', collector)
 
     def test_gear_steps_should_take_their_bands_stone_and_level_when_given_the_steps_file(self):
         steps = self.DATA['steps']

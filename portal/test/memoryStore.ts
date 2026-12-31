@@ -3,8 +3,8 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
-  Listing, Locker, LootFilter, OnlineCharacter, OwnParagonCharacter, RespawnTimer, RestockEntry, Sale, ServerCounts, Store,
-  Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Listing, Locker, LootFilter, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale,
+  ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
@@ -80,6 +80,7 @@ export class MemoryStore implements Store {
   streaks = new Map<number, Streak[]>();
   /** Accounts' bestiary progress, newest first, and pinned monsters, by account id. */
   bestiaryEvents = new Map<number, BestiaryEvent[]>();
+  rankEvents = new Map<number, RankEvent[]>();
   pins = new Map<number, number[]>();
   favorites = new Map<number, string[]>();
   private clock = Date.UTC(2026, 11, 1);
@@ -202,6 +203,10 @@ export class MemoryStore implements Store {
 
   async bestiaryLog(accountId: number) {
     return this.bestiaryEvents.get(accountId) ?? [];
+  }
+
+  async rankLog(accountId: number, most: number) {
+    return (this.rankEvents.get(accountId) ?? []).slice(0, most);
   }
 
   async bestiaryPins(accountId: number) {

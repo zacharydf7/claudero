@@ -9,6 +9,7 @@ import { type EventsData, loadEvents } from "../src/events.ts";
 import { createApp } from "../src/app.ts";
 import { FailedLoginLimiter, md5Hex } from "../src/auth.ts";
 import { loadBonuses } from "../src/bonuses.ts";
+import { optionText } from "../src/accountViews.ts";
 import { indexDatabase, loadDatabase } from "../src/database.ts";
 import { loadBuildGuides } from "../src/buildGuides.ts";
 import { parseGuide } from "../src/guides.ts";
@@ -1674,7 +1675,7 @@ test("uniques_ShouldSpendDeepwoodKnotsInACopysPlace_WhenTheCharacterHasEnough", 
   store.storages.set(2000000, [{ ...STACK, itemId: knot, amount: each }]);
   const listed = await (await get("/uniques", cookie)).text();
   // The set piece beside it takes copies only.
-  assert.match(listed, /enough knots for these[^]*Use knots[^]*1 you can't rank up now[^]*See copies/);
+  assert.match(listed, /enough knots for these[^]*Use knots[^]*The rest of your items \(1\)[^]*See copies/);
   const copies = await (await get(rankLink(listed, "Use knots"), cookie)).text();
   assert.match(copies, new RegExp(`Or it takes ${each} Deepwood Knots`));
   const asked = await (await get(rankLink(copies, "Use knots"), cookie)).text();
@@ -1704,9 +1705,9 @@ test("uniques_ShouldShowTheCopiesThenAskThenRaiseARank_WhenACharacterCarriesASpa
   assert.match(await (await get(link, cookie)).text(), /You need 40 more Shard Dust/);
   store.storages.set(2000000, [{ ...STACK, itemId: CRAFTING.materials.dust, amount: 40 }]);
   assert.match(await (await get(link, cookie)).text(), /rank bonus to 4% on every copy[^]*<button type="submit">Use it up/);
-  assert.equal((await post("/uniques/rank", { char: "150000", spare: "61010,3,1:5 " }, cookie)).status, 400);
-  await post("/uniques/rank", { char: "150000", spare: "61010,2,1:5 " }, cookie);
-  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueRank", "61010,2,1:5 "]]);
+  assert.equal((await post("/uniques/rank", { char: "150000", spare: "61010,3,1:5 ,0,0," }, cookie)).status, 400);
+  await post("/uniques/rank", { char: "150000", spare: "61010,2,1:5 ,0,0," }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.kind, r.arg]), [["UniqueRank", "61010,2,1:5 ,0,0,"]]);
   assert.match(await (await get("/crafting", cookie)).text(), /Raise the [^<]+ to rank 2 with a spare copy/);
 });
 
@@ -1715,7 +1716,7 @@ test("uniques_ShouldFindSparesInStorageAndOnOtherCharacters_WhenTheChosenOneCarr
   const cookie = await signIn();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }, { ...CHARACTER, accountId: 2000000, charId: 150001, name: "Mule" }];
   // Hive Warden's Mail in storage and on the other character, who has a unique that's worn, one at +4 and one that isn't
-  // identified.
+  // identified. The one at +4 could go, but it isn't a spare.
   store.storages.set(2000000, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: CRAFTING.materials.dust, amount: 60 }]);
   store.inventories.set(150001, [{ ...STACK, itemId: 62059 }, { ...STACK, itemId: 62059, options: [[1, 5]] },
     { ...STACK, itemId: 61010, equip: 2 }, { ...STACK, itemId: 61010, refine: 4 },
@@ -1723,17 +1724,97 @@ test("uniques_ShouldFindSparesInStorageAndOnOtherCharacters_WhenTheChosenOneCarr
   const listed = await (await get("/uniques?char=150000", cookie)).text();
   // The one to rank up now, then the one it can only look at.
   assert.match(listed,
-    /enough knots for these[^]*<td>3<\/td>\s*<td>Rank 1, 60 Shard Dust[^]*1 you can't rank up now[^]*<td>3<\/td>/);
+    /enough knots for these[^]*<td>3<\/td>\s*<td>Rank 1, 60 Shard Dust[^]*The rest of your items \(1\)[^]*<td>3<\/td>/);
   const kept = await (await get(rankLink(listed, "See copies"), cookie)).text();
-  assert.match(kept, /None of these can raise it\.[^]*Mule&#39;s bag[^]*>worn<[^]*>refined to \+4</);
+  assert.match(kept, /Mule&#39;s bag[^]*>worn<[^]*>Use this one<\/a><br><span class="muted">refined to \+4</);
   assert.match(kept, />Unknown<[^]*>not identified</);
-  assert.doesNotMatch(kept, /Use this one|4321/);
+  assert.doesNotMatch(kept, /4321/);
+  assert.match(await (await get(rankLink(kept, "Use this one"), cookie)).text(),
+    /You'd lose this with it: refined to \+4\./);
   const copies = await (await get(rankLink(listed, "Pick a copy"), cookie)).text();
   assert.match(copies, /<td>2 alike, in Kafra storage, Mule&#39;s bag<\/td>[^]*<td>Mule&#39;s bag<\/td>/);
   const link = rankLink(copies, "Use this one");
   assert.match(await (await get(link, cookie)).text(), /spare copy from Kafra storage for good[^]*rank bonus to 10%/);
-  await post("/uniques/rank", { char: "150000", spare: "62059,1," }, cookie);
-  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "UniqueRank", "62059,1,"]]);
+  await post("/uniques/rank", { char: "150000", spare: "62059,1,,0,0," }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "UniqueRank", "62059,1,,0,0,"]]);
+});
+
+test("uniques_ShouldTakeMoreCopiesAndSayWhatWaits_WhenAnItemIsPastRankFive", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010 }]);
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", [...Array(10).fill(0), 6]]]));
+  const listed = await (await get("/uniques", cookie)).text();
+  assert.match(listed, /<td>1<\/td>\s*<td>Rank 7, 0 of 2 copies/);
+  const copies = await (await get(rankLink(listed, "Pick a copy"), cookie)).text();
+  assert.match(copies,
+    /It&#39;s at rank 6\. Rank 7 uses up 2 copies, and you&#39;ve given 0 so far\. That brings its rank bonus to 12%/);
+  assert.match(await (await get(rankLink(copies, "Use this one"), cookie)).text(),
+    /Give up a copy of[^]*toward rank 7\?[^]*Rank 7 takes 1 more after that/);
+  await post("/uniques/rank", { char: "150000", spare: "61010,7,,0,0," }, cookie);
+  const waiting = await (await get("/uniques", cookie)).text();
+  assert.match(waiting,
+    /Waiting for the game[^]*Give a spare copy of the [^<]+ toward rank 7[^]*Waiting for Suyin to log in/);
+  assert.match(waiting, /action="\/crafting\/cancel"/);
+});
+
+test("uniques_ShouldShowEachCopysAncientBonus_WhenOneCouldBeGivenUp", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [5, 40].map((value) => ({ ...STACK, itemId: 61010, ancient: [17, value] })));
+  const copies = await (await get("/uniques/rank?char=150000&item=61010", cookie)).text();
+  for (const value of [5, 40])
+    assert.match(copies, new RegExp(`<div>Ancient: ${optionText(DATABASE, 17, value)}</div>`));
+  const spare = encodeURIComponent("61010,1,,0,0,17:40");
+  const asked = await (await get(`/uniques/rank?char=150000&spare=${spare}`, cookie)).text();
+  assert.match(asked, new RegExp(`Its bonuses: Ancient: ${optionText(DATABASE, 17, 40)}<`));
+});
+
+test("uniques_ShouldShowThenSendAMergeOfEverySpare_WhenTheAccountHasSome", async (t) => {
+  t.after(() => [62059, 67000].forEach((id) => DATABASE.item.delete(id)));
+  DATABASE.item.set(62059, { id: 62059, name: "Hive Warden's Mail", type: "Armor", weight: 1,
+    description: ["^8A2BC2Tier 3 Heroic Set: Hive Warden^000000"] });
+  DATABASE.item.set(67000, { id: 67000, name: "Ironstride Boots", type: "Armor", buy: 30000, weight: 1,
+    description: ["^1C6EA4Tier 3 Masterwork^000000"] });
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [...Array(4).fill({ ...STACK, itemId: 61010 }), { ...STACK, itemId: 61010, refine: 7 },
+    ...Array(3).fill({ ...STACK, itemId: 62059 }), ...Array(3).fill({ ...STACK, itemId: 67000 })]);
+  const ranks = Array(6001).fill(0);
+  ranks[10] = ranks[1059] = 5;
+  store.accountNumberVars.set(2000000, new Map([["#UniqueRank", ranks]]));
+  const page = async (query: string) => (await get(`/uniques/merge?char=150000${query}`, cookie)).text();
+  // The refined copy stays, so all four plain ones of the first can go.
+  const all = await page("&keep=1");
+  assert.match(all, /<td>4<\/td>[^]*Rank 5 to 7, and 1 toward rank 8[^]*<td>2<\/td>[^]*Rank 5 to 6, and 1 toward rank 7/);
+  assert.match(all, /Give up 6 copies<\/button>/);
+  assert.doesNotMatch(all, /<td>[^]*items\/67000/);
+  assert.match(await page("&keep=3&kind=uniques"), /Give up 2 copies<\/button>/);
+  assert.match(await page("&kind=Hive%20Warden"), /Give up 2 copies<\/button>/);
+  assert.match(await page("&kind=masterworks"), /There's no spare copy to merge, or not enough Shard Dust for it/);
+  assert.match(await page("&tier=7"), /There's no spare copy to merge\./);
+  const form = { char: "150000", keep: "1", tier: "0", slot: "", kind: "", wearer: "" };
+  // One copy fewer than the page showed isn't what they said yes to.
+  assert.equal((await post("/uniques/merge", { ...form, copies: "7" }, cookie)).status, 400);
+  assert.equal(store.requests.length, 0);
+  await post("/uniques/merge", { ...form, copies: "6" }, cookie);
+  assert.deepEqual(store.requests.map((r) => [r.charId, r.kind, r.arg]), [[150000, "UniqueMerge", "1,61010:4,62059:2"]]);
+  assert.match(await (await get("/crafting", cookie)).text(), /Give the Collector 6 spare copies of 2 items/);
+});
+
+test("uniques_ShouldListWhatWasGiven_WhenTheAccountHasRaisedRanks", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.match(await (await get("/uniques/history", cookie)).text(), /Nothing yet/);
+  const at = new Date(Date.UTC(2027, 0, 1));
+  store.rankEvents.set(2000000, [{ at, item: 61010, copies: 4, knots: 0, dust: 0, from: 5, to: 7 },
+    { at, item: 61010, copies: 0, knots: 3, dust: 20, from: 0, to: 1 },
+    { at, item: 61010, copies: 1, knots: 0, dust: 0, from: 7, to: 7 }]);
+  assert.match(await (await get("/uniques/history", cookie)).text(),
+    /4 copies<\/td>\s*<td>5 to 7[^]*3 Deepwood Knots, 20 Shard Dust<\/td>\s*<td>0 to 1[^]*1 copy<\/td>\s*<td>Toward 8/);
 });
 
 test("uniques_ShouldSellAShadowGearPieceAtItsSetPrice_WhenTheAccountHasTheMarks", async () => {

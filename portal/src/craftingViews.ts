@@ -10,7 +10,7 @@ import {
   reforgeReview, type ReforgeReview, type Wearer,
 } from "./crafting.ts";
 import { BANDS } from "./calc/benchmark.ts";
-import { rankBonus, UNIQUE_RANKS } from "./calc/status.ts";
+import { growsByRankAlone } from "./calc/status.ts";
 import { MARKS, MARKS_SOURCES, type MarksSource, savedMarks } from "./calc/marks.ts";
 import { savedMaterials } from "./calc/pace.ts";
 import type { Database, DbItem } from "./database.ts";
@@ -19,6 +19,7 @@ import { meter } from "./journalViews.ts";
 import { jobName } from "./jobs.ts";
 import type { LooksData } from "./looks.ts";
 import type { AccountCharacter, ItemHolding, ItemStack, WebRequest } from "./store.ts";
+import { isRankRequest, rankRequestText } from "./uniquesViews.ts";
 import { count, requestLog, switchInput, switchRules } from "./views.ts";
 
 const STYLE = `
@@ -392,7 +393,7 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
   const cards = slotCards(stack).flatMap((id) => db.item.get(id) ?? []);
   const slots = item?.slots ?? 0;
   const effects = stackEffects(data, db, stack, review.scale, wearer);
-  const refines = rankBonus(originalOf(data, stack.itemId), item?.type ?? "") !== UNIQUE_RANKS.set;
+  const refines = !growsByRankAlone(originalOf(data, stack.itemId), item?.type ?? "");
   const source = gainSource(stack, refines, review.rank);
   return html`<section class="bench-item">
     <div class="bench-title">${item ? itemIcon(item) : ""}<div><h3>${stack.refine ? `+${stack.refine} ` : ""}${item
@@ -898,9 +899,8 @@ function requestText(data: CraftingData, db: Database, request: WebRequest) {
     const [, item, , step] = request.arg.split(",").map(Number);
     return `Re-forge the ${itemName(db, item)} to ${gearStepName(step)}`;
   }
+  if (isRankRequest(request)) return rankRequestText(db, request);
   const [item, amount] = request.arg.split(",").map(Number);
-  if (request.kind === "UniqueRank") return `Raise the ${itemName(db, item)} to rank ${amount} with ${
-    request.arg.endsWith(",knots") ? "Deepwood Knots" : "a spare copy"}`;
   if (request.kind === "UniqueBuy") return `${itemName(db, item)} for ${count(amount)} Marks`;
   const trade = isTrade(request.kind) ? craftTrade(data, request.kind, item, amount) : null;
   if (!trade) return `A trade the Artisan no longer makes (${request.arg})`;

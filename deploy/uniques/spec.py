@@ -7513,10 +7513,11 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
         ('Legacy XP from kills +25%', None),
     ], [(1, 150, 300), (2, 35, 70), (242, 10, 15)]),
     Unique(61195, "Naturalist's Spectacles", 2203, 28, [], 'Ground to see the small things that matter.', [
-        ('Damage +1% for every 20 monsters mastered in your bestiary (up to +15%)',
-         'bonus2 bAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);\n'
-         'bonus2 bMagicAddRace,RC_All,min(15, getarraysize(#BestMastered) / 20);'),
-        ('Your kills count twice toward the bestiary', None),
+        ('Damage +1% for every 20 monsters mastered in your bestiary (up to +15%), or for every 15 at rank 5',
+         '.@n = min(15, getarraysize(#BestMastered) / (20 - min(5, wornrank(61195))));\n'
+         'bonus2 bAddRace,RC_All,.@n;\n'
+         'bonus2 bMagicAddRace,RC_All,.@n;'),
+        ('Your kills count twice toward the bestiary, and 2.5 times at rank 5', None),
     ], [(7, 5, 10), (18, 10, 20), (244, 20, 30)]),
     Unique(61196, 'Wardstone Ring', 2613, 35, [], 'The stone is cold, and the cold keeps things out.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

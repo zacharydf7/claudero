@@ -179,10 +179,21 @@ test("runScript_ShouldReadTheRefine_WhenAConditionChecksIt", () => {
   assert.deepEqual(runScript(source, { ...CONTEXT, refine: 6 }).bonuses.map((call) => call.name), ["bAddRace"]);
 });
 
-test("runScript_ShouldMarkTheBonusesAsFixed_WhenTheyFollowANorefinescale", () => {
+test("runScript_ShouldKeepTheBonusesAsTheyAre_WhenTheyFollowANorefinescale", () => {
   const result = runScript("bonus bMaxHPrate,5; norefinescale; bonus bDef,20;", CONTEXT);
-  assert.deepEqual(result.bonuses.map(({ name, fixed }) => [name, fixed]), [["bMaxHPrate", undefined], ["bDef", true]]);
+  assert.deepEqual(result.bonuses.map(({ name, scale }) => [name, scale]), [["bMaxHPrate", undefined], ["bDef", 0]]);
   assert.deepEqual(result.unscored, []);
+});
+
+test("runScript_ShouldScaleASetsBonusesByTheWorstOfItsBestRanks_WhenItAsksForTheRanksWorn", () => {
+  const scale = (count: number, ranks: Record<number, number>) => runScript(
+    `refinescale 95 + max(5, wornrank(62001,62003,${count})); bonus bStr,5;`,
+    { ...CONTEXT, wornIds: Object.keys(ranks).map(Number), rankOf: (id) => ranks[id] }).bonuses[0].scale;
+  const ranks = { 62001: 3, 62002: 12, 62003: 8, 61001: 40 };
+  assert.deepEqual([1, 2, 3].map((count) => scale(count, ranks)), [107, 103, 100]);
+  // Something else can stand in for a piece of the set, and then the pieces there count.
+  assert.equal(scale(3, { 62002: 12, 62003: 8 }), 103);
+  assert.equal(scale(3, {}), 100);
 });
 
 test("runScript_ShouldSetBonusesAside_WhenTheConditionIsUnknown", () => {
@@ -1347,6 +1358,34 @@ test("characterBuild_ShouldRaiseAUniquesOwnBonuses_WhenTheAccountHasRankedItUp",
   ranks[1023] = ranks[1047] = 5;
   assert.equal(maxHp(ranks, 62047, 10), 1100);
   assert.equal(maxHp(ranks, 62023), 150);
+  // Each rank past 5 adds half as much.
+  ranks[288] = ranks[1023] = 7;
+  assert.equal(maxHp(ranks), 224);
+  assert.equal(maxHp(ranks, 62023), 160);
+});
+
+test("collectBonuses_ShouldAddTheRanksOwnStatsAndRaiseTheWholeSet_WhenTheAccountIsPastRankFive", () => {
+  const sums = (rank: number, itemIds: number[]) => {
+    const uniqueRanks = Array(6200).fill(0);
+    for (const id of itemIds) uniqueRanks[id - 61000] = rank;
+    // A focused form counts for its Masterwork.
+    uniqueRanks[6000] = rank;
+    const build = characterBuild(game, { classId: 7, baseLevel: 60, jobLevel: 50, stats: [30, 30, 30, 30, 30, 30],
+      traits: NO_TRAITS, items: itemIds.map((itemId, i) =>
+        ({ itemId, equip: [0x10, 0x4, 0x40][i], refine: 0, step: 0, broken: false, cards: [0, 0, 0, 0], options: [] })),
+      skills: new Map(), jobTrained: 1, mastery: [], uniqueRanks });
+    return collectBonuses(game, build, {}).sums;
+  };
+  // The Hive Warden's three pieces: each gives +1 at rank 10, and the whole set +2.
+  const set = [62059, 62060, 62061];
+  assert.equal(sums(9, set).get("bAllStats") ?? 0, 0);
+  assert.equal(sums(10, set).get("bAllStats"), 5);
+  assert.equal(sums(15, set).get("bAllStats"), 10);
+  // The set gives DEF +20 for two pieces, and 1% more for each rank past 5.
+  assert.equal(sums(20, set).get("bDef")! - sums(5, set).get("bDef")! , 3);
+  // The Ironstride Boots of Might give STR +6: half again at rank 5, and three quarters more at rank 10.
+  const own = sums(0, []).get("bStr") ?? 0;
+  assert.deepEqual([0, 5, 10].map((rank) => sums(rank, [67100]).get("bStr")! - own), [6, 9, 11]);
 });
 
 test("collectBonuses_ShouldCompleteASet_WhenAPieceIsASocketedCopy", () => {

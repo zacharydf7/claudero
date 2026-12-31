@@ -4,12 +4,14 @@ import { test } from "node:test";
 import { BANDS } from "../src/calc/benchmark.ts";
 import {
   affixPool, canRank, catalystGroup, craftChoices, craftedRange, craftOffer, dropRange, effectText, entryBonuses,
-  fuseChoices, gearTotals, loadCrafting, MOST, openOptions, ownEffects, ownedCopies, poolShares, pullCost,
-  refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier, stepValue, salvageAll, salvageYield,
-  scaleAmount, craftTrade, tierStones, uniqueRank,
-  type AffixFamily, type CraftingData, type GearEffect, type Wearer,
+  fuseChoices, gearTotals, loadCrafting, mergePlan, mergeRequests, MOST, openOptions, ownEffects, ownedCopies,
+  poolShares, pullCost, refinedOption, reforgeReview, refineGain, refineScale, refineTry, reviewGear, rollTier,
+  spareKey, stepValue, salvageAll, salvageYield, scaleAmount, craftTrade, tierStones, uniqueRank, type AffixFamily,
+  type CraftingData, type GearEffect, type Wearer,
 } from "../src/crafting.ts";
 import { type DbItem, indexDatabase, loadDatabase, plainLine } from "../src/database.ts";
+import type { ItemStack } from "../src/store.ts";
+import { loadUniques } from "../src/uniques.ts";
 
 const family = (name: string, options: number[], weight: number, ranges = [10, 20, 0, 0, 0, 0, 0, 0]): AffixFamily =>
   ({ name, options, weights: [weight, ...Array(10).fill(0)], ranges, exclusive: false, skill: false });
@@ -268,17 +270,24 @@ test("reviewGear_ShouldAddTheRankToTheGearStep_WhenGivenARankedUnique", () => {
 });
 
 test("reviewGear_ShouldRaiseOnlyASetPiecesOwnBonuses_WhenGivenItsRank", () => {
-  // A set piece gains 10% a rank and nothing from refining; shadow gear gains a unique's 2%.
+  // A set piece gains 10% a rank and nothing from refining; shadow gear gains a unique's 2%. Past rank 5 it's half.
   const mail = { ...DB.item.get(680012)!, id: 62059, type: "Armor", description: ["^8A2BC2Tier 3 Heroic Set: Hive Warden^000000",
     "Its story.", "^2E8B57Max HP +5%^000000", "^777777Hive Warden's Mail^000000", "^2E8B572 pieces: Max HP +5%, DEF +20^000000"] };
   const db = { ...DB, item: new Map(DB.item).set(62059, mail).set(62047, { ...mail, id: 62047, type: "ShadowGear" }) };
   const review = reviewGear(DATA, db, { ...STACK, itemId: 62059, refine: 7, options: [[3, 5]] }, 50, 5);
   assert.deepEqual([review.scale, review.rolledScale], [150, 0]);
   assert.equal(reviewGear(DATA, db, { ...STACK, itemId: 62047, refine: 7 }, 50, 5).scale, 110);
+  assert.deepEqual([62059, 62047].map((itemId) => reviewGear(DATA, db, { ...STACK, itemId }, 50, 8).scale), [165, 113]);
   const data = { ...DATA, refine: { ...DATA.refine, amounts: { 62059: [5] } } };
   assert.deepEqual(ownEffects(data, mail, 150).map(effectText), ["Max HP +8%", "2 pieces: Max HP +5%, DEF +20"]);
   const each = { ...mail, description: ["^8A2BC2Tier 5 Set^000000", "Its story.", "^2E8B57DEF +5 for each refine level^000000"] };
   assert.deepEqual(ownEffects(data, each, 110, 10).map(effectText), ["DEF +55"]);
+});
+
+test("ownEffects_ShouldLeaveAPairBonusAsItIs_WhenAMasterworkHasRanks", () => {
+  const lines = ownEffects(loadCrafting(), REAL.item.get(67000)!, 150).map(effectText);
+  assert.ok(lines.includes("Worn with Forgeheart Ring (any focus): Melee physical damage +5%"), lines.join("\n"));
+  assert.ok(lines.includes("Refine +7: Max HP +6%"), lines.join("\n"));
 });
 
 test("ownedCopies_ShouldCountCopiesAlikeAndSayWhatKeepsOneFromUse_WhenGivenAnAccountsPlaces", () => {
@@ -293,17 +302,81 @@ test("ownedCopies_ShouldCountCopiesAlikeAndSayWhatKeepsOneFromUse_WhenGivenAnAcc
   const places = [{ where: "Kay's bag", items: bag },
     { where: "Kafra storage", items: [spare, { ...spare, itemId: 62059 }, { ...spare, options: [[4, 1]] as [number, number][] }] }];
   const copies = ownedCopies(DATA, DB, uniques, places, [0, 2]);
-  assert.deepEqual(copies.map(({ stack, count, places: where, unique, note }) =>
-    [stack.itemId, stack.options.length, count, where.join(", "), unique, note]),
-  [[61001, 0, 3, "Kay's bag, Kafra storage", 61001, ""], [61001, 1, 1, "Kay's bag", 61001, ""],
-    [680012, 0, 1, "Kay's bag", 61001, ""], [61001, 0, 1, "Kay's bag", 61001, "worn"], [61001, 0, 1, "Kay's bag", 61001, "a favorite"],
-    [61001, 0, 1, "Kay's bag", 61001, "refined to +1, re-forged, carded, rented"],
-    [61001, 0, 1, "Kay's bag", 61001, "not identified"], [62059, 0, 1, "Kafra storage", 62059, ""],
-    [61001, 1, 1, "Kafra storage", 61001, ""]]);
+  assert.deepEqual(copies.map(({ stack, count, places: where, unique, note, lost }) =>
+    [stack.itemId, stack.options.length, count, where.join(", "), unique, note, lost]),
+  [[61001, 0, 3, "Kay's bag, Kafra storage", 61001, "", ""], [61001, 1, 1, "Kay's bag", 61001, "", ""],
+    [680012, 0, 1, "Kay's bag", 61001, "", "socketed"], [61001, 0, 1, "Kay's bag", 61001, "worn", ""],
+    [61001, 0, 1, "Kay's bag", 61001, "a favorite", ""],
+    [61001, 0, 1, "Kay's bag", 61001, "carded, rented", "refined to +1, re-forged"],
+    [61001, 0, 1, "Kay's bag", 61001, "not identified", ""], [62059, 0, 1, "Kafra storage", 62059, "", ""],
+    [61001, 1, 1, "Kafra storage", 61001, "", ""]]);
   assert.deepEqual(copies.filter(canRank).length, 5);
   assert.deepEqual([copies[0], copies[7]].map(({ rank, dust, bonus }) => [rank, dust, bonus]),
     [[3, 240, 6], [1, 60, 10]]);
-  assert.deepEqual(ownedCopies(DATA, DB, uniques, places.slice(0, 1), [0, 5]).filter(canRank), []);
+  // Past rank 5 a rank takes more copies each time, and neither dust nor knots.
+  const [past] = ownedCopies(DATA, DB, uniques, places, [0, 7], [0, 2]);
+  assert.deepEqual([past.rank, past.needs, past.given, past.dust, past.knots, past.bonus], [8, 3, 2, 0, 0, 13]);
+});
+
+test("ownedCopies_ShouldCountAFocusedFormForItsMasterwork_WhenGivenAMasterwork", () => {
+  const uniques = { classes: [], uniques: [], wearers: [], synergies: [], shadowSets: [], setTiers: {} };
+  const items = [67001, 67103].map((itemId) => ({ ...STACK, equip: 0, itemId }));
+  const ranks = Array(6002).fill(0);
+  ranks[6001] = 1;
+  const copies = ownedCopies(loadCrafting(), REAL, uniques, [{ where: "Kay's bag", items }], ranks);
+  // Windstep Boots are tier 3, so rank 2 takes 120 dust, and no knots.
+  assert.deepEqual(copies.map(({ unique, tier, rank, dust, knots, bonus, lost }) =>
+    [unique, tier, rank, dust, knots, bonus, lost]),
+  [[67001, 3, 2, 120, 0, 20, ""], [67001, 3, 2, 120, 0, 20, "attuned"]]);
+});
+
+test("ownedCopies_ShouldTellCopiesApartByWhatWouldBeLost_WhenSomebodyWorkedOnThem", () => {
+  const plain = { ...STACK, equip: 0, itemId: 61587 };
+  const set = { ...plain, itemId: 62059 };
+  const masterwork: ItemStack = { ...plain, itemId: 67001, options: [[3, 9]] };
+  const curse = loadCrafting().corruptions[0];
+  const items: ItemStack[] = [plain, { ...plain, ancient: [3, 5] }, { ...plain, ancient: [3, 6] },
+    { ...plain, options: [[curse, 1]] }, { ...plain, options: [[3, 5]] }, set, { ...set, options: [[curse, 1]] },
+    masterwork, { ...masterwork, moved: 0 }, { ...masterwork, locks: 2 },
+    { ...masterwork, options: [[3, 9], [232, 5]] }];
+  const uniques = loadUniques();
+  const copies = ownedCopies(loadCrafting(), REAL, uniques, [{ where: "Kay's bag", items }], []);
+  assert.deepEqual(copies.map(({ lost }) => lost), ["", "Ancient", "Ancient", "corrupted", "fused", "", "corrupted", "",
+    "a moved bonus", "a locked bonus", "an Essence"]);
+  // Naming a plain copy never names an Ancient one, or one Ancient copy another.
+  assert.equal(new Set(copies.slice(0, 7).map(spareKey)).size, 7);
+  const plan = mergePlan(loadCrafting(), REAL, copies, 1, 1e6);
+  assert.deepEqual(plan.map(({ unique, used, goes }) => [unique, used, goes.map(({ lost }) => lost)]),
+    [[61587, 1, [""]], [62059, 1, [""]], [67001, 1, [""]]]);
+});
+
+test("mergePlan_ShouldTakeTheWorstRollsAndKeepSome_WhenGivenSpares", () => {
+  const spare = { ...STACK, equip: 0, itemId: 61001 };
+  const rolled = (value: number) => ({ ...spare, options: [[3, value]] as [number, number][] });
+  const uniques = { classes: [], uniques: [{ id: 61001, tier: 1, skills: [], classes: [] }], wearers: [],
+    synergies: [], shadowSets: [], setTiers: {} };
+  // Five copies could go, and the worn one and the refined one stay whatever happens.
+  const items = [rolled(20), rolled(10), spare, spare, rolled(15), { ...spare, equip: 4 }, { ...spare, refine: 4 }];
+  const plan = (rank: number, given: number, keep: number, dust: number) => mergePlan(DATA, DB,
+    ownedCopies(DATA, DB, uniques, [{ where: "Kay's bag", items }], [0, rank], [0, given]), keep, dust)
+    .map(({ used, goes, from, to, given: left, dust: cost }) =>
+      ({ used, goes: goes.map(({ stack }) => stack.options[0]?.[1] ?? 0), from, to, left, cost }));
+  assert.deepEqual(plan(5, 0, 1, 0), [{ used: 5, goes: [0, 10, 15, 20], from: 5, to: 7, left: 2, cost: 0 }]);
+  // Keeping three leaves four to take, and copies given before count.
+  assert.deepEqual(plan(6, 1, 3, 0), [{ used: 4, goes: [0, 10, 15], from: 6, to: 8, left: 0, cost: 0 }]);
+  // Ranks 4 and 5 cost 80 and 100 dust; without the second, it stops there.
+  assert.deepEqual(plan(3, 0, 1, 180), [{ used: 5, goes: [0, 10, 15, 20], from: 3, to: 7, left: 0, cost: 180 }]);
+  assert.deepEqual(plan(3, 0, 1, 179), [{ used: 1, goes: [0], from: 3, to: 4, left: 0, cost: 80 }]);
+  assert.deepEqual(plan(3, 0, 1, 79), []);
+  assert.deepEqual(plan(5, 0, 7, 0), []);
+});
+
+test("mergeRequests_ShouldFitEachRequest_WhenGivenMoreItemsThanOneTakes", () => {
+  const plan = Array.from({ length: 60 }, (_, i) =>
+    ({ unique: 61001 + i, used: 12, goes: [], from: 5, to: 6, given: 0, dust: 0 }));
+  const requests = mergeRequests(plan, 2);
+  assert.ok(requests.length > 1 && requests.every((arg) => arg.length <= 255 && arg.startsWith("2,61")));
+  assert.deepEqual(requests.flatMap((arg) => arg.split(",").slice(1)), plan.map(({ unique }) => `${unique}:12`));
 });
 
 test("ownEffects_ShouldRefineTheAmountsItsBonusesRaise_WhenGivenARefinedUnique", () => {

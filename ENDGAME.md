@@ -754,10 +754,11 @@ their value, and progress should belong to the item's identity rather than one c
 - **Rank 5, Awakened:** the item gains an awakened line. For build-defining uniques, it's an alternate or added
   signature designed by hand. For the rest, it raises the top of every range by 10%. The awakened line is added to
   every copy the account owns, so swapping to a better-rolled copy loses nothing.
-- **Built first (#205): plain ranks.** Every unique has ranks 0 to 5 at the Collector and on the portal
-  (npc/custom/collections.txt). A rank takes a spare copy and 20 Shard Dust for each of the unique's tier and rank, and
-  adds 2% to its own bonuses in pc_refine_scale. It works the same for rolled and fixed uniques, so the rank effects
-  above and the Reliquary are left for later.
+- **Built first (#205): plain ranks.** Every unique has ranks at the Collector and on the portal
+  (npc/custom/collections.txt). A rank up to 5 takes a spare copy and 20 Shard Dust for each of the unique's tier and
+  rank, and adds 2% to its own bonuses in pc_refine_scale. It works the same for rolled and fixed uniques, so the rank
+  effects above and the Reliquary are left for later. Since #340 there's no last rank: each one past 5 takes a copy more
+  than the one before and adds half as much (see Ranks in DESIGN.md).
 - **Paid by the World Root (built).** Its Deepwood Knots take the spare copy's place, 3 for each of a unique's tier and
   rank. Copies still work for every rank: needing the World Root for the fifth would have taken that away.
 

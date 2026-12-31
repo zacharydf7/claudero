@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted((ROOT / 'npc/custom').glob('*.txt'))
 # An array's element, or an argument, which can be one the caller passed.
 ELEMENT = re.compile(r"[.$@#']*\w+\$?\[(?:[^\[\]]|\[[^\[\]]*\])*\]|getarg\([^()]*\)")
+# A ?: that asks whether a variable is more than 0: the variable, and both sides.
+CHOICE = re.compile(r"(?<![=!<>]= )(?<![<>] )(?<![$@.'\w])([$@.'\w]+) (?:> 0 )?\?([^;{}]*:[^;{}]*)")
 # The character variables that count a quest's finished steps where a mistake costs something else (MAPS.md), and the
 # writes of theirs that a check just before them keeps from lowering the count.
 KEPT_STEPS = dict.fromkeys(('A1Charges', 'A1Walked', 'A2Breath', 'A2Every', 'A2Gorgons', 'A2Lamps', 'A2Passed',
@@ -139,8 +141,15 @@ def guarded_rolls(text):
     """The variables a ?: asks about and also rolls up to: both sides are always worked out, and rand(0) ends the
     script."""
     code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
-    return [asked[1] for asked in re.finditer(r"(?<![=!<>]= )(?<![<>] )(?<![$@.'\w])([$@.'\w]+) (?:> 0 )?\?([^;{}]*:[^;{}]*)", code)
-            if f'rand({asked[1]})' in asked[2]]
+    return [asked[1] for asked in CHOICE.finditer(code) if f'rand({asked[1]})' in asked[2]]
+
+
+def guarded_divisions(text):
+    """The variables a ?: asks about and also divides by: both sides are always worked out, and a division by 0 ends the
+    script."""
+    code = re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text)
+    return [asked[1] for asked in CHOICE.finditer(code)
+            if not asked[1].isdigit() and re.search(rf'[/%] {re.escape(asked[1])}(?![\w\[])', asked[2])]
 
 
 def unguarded_indexes(text):
@@ -389,6 +398,15 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_guard_a_roll_with_a_choice_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(guarded_rolls(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_guarded_divisions_should_find_only_what_can_be_0_when_given_choices(self):
+        self.assertEqual(guarded_divisions('.@a += .@n ? .@b * 100 / .@n : 100;'), ['.@n'])
+        self.assertEqual(guarded_divisions('if (.@n)\n\t.@a = .@b / .@n;\n.@c = .@n ? .@b / .@name : 1;'), [])
+        self.assertEqual(guarded_divisions('.@a = .@b % 10 ? 1 : .@b / 10;'), [])
+
+    def test_scripts_should_not_guard_a_division_with_a_choice_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(guarded_divisions(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_unguarded_indexes_should_find_only_what_can_go_below_0_when_given_conditions(self):
         self.assertEqual(unguarded_indexes('if (.@m < 0 || !$@T[.@m] || .@n)\n\tend;'), ['.@m'])

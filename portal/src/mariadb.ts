@@ -4,9 +4,9 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
-  Listing, Locker, LootFilter, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RespawnTimer, RestockEntry,
-  Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack, Listing,
+  Locker, LootFilter, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RankEvent, RespawnTimer,
+  RestockEntry, Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
@@ -408,6 +408,14 @@ export class MariaDbStore implements Store {
       [accountId]);
     return rows.map((row) => ({ at: row.time, character: row.char_name, monster: Number(row.mob_id),
       tier: Number(row.tier), map: row.map }));
+  }
+
+  // The game makes rank_log when the map server starts (npc/custom/collections.txt).
+  async rankLog(accountId: number, most: number): Promise<RankEvent[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT nameid, copies, knots, dust, old_rank, new_rank, "
+      + "created FROM rank_log WHERE account_id = ? ORDER BY id DESC LIMIT ?", [accountId, most]);
+    return rows.map((row) => ({ at: row.created, item: Number(row.nameid), copies: Number(row.copies),
+      knots: Number(row.knots), dust: Number(row.dust), from: Number(row.old_rank), to: Number(row.new_rank) }));
   }
 
   async bestiaryPins(accountId: number): Promise<number[]> {

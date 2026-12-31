@@ -1161,7 +1161,8 @@ OnNPCKillEvent:
 	// Full sets (db/import/item_db.yml, IDs 62000-62999)
 	// Wanderer's Kit: Wanderlust
 	if (isequipped(62001, 62002, 62003) && rand(100) < 20) {
-		bonus_script "{ bonus bAspdRate,10; bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
+		bonus_script "{ " + callfunc("F_SetGrows", 62001, 62003) + "bonus bAspdRate,10; bonus bSpeedAddRate,25; }",
+			5, 1|8|1024, 1;
 		specialeffect2 EF_HASTEUP;
 	}
 	// Gravewarden's Vigil
@@ -1182,14 +1183,14 @@ OnNPCKillEvent:
 	// Pathfinder's Gear
 	if (isequipped(62028, 62029, 62030)) {
 		if (rand(100) < 25) {
-			bonus_script "{ bonus bLongAtkRate,15; bonus bAspdRate,10; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_SetGrows", 62028, 62030) + "bonus bLongAtkRate,15; bonus bAspdRate,10; }", 5, 1|8|1024, 1;
 			specialeffect2 EF_HASTEUP;
 		}
 	}
 	// Sunforged
 	if (isequipped(62065, 62066, 62067)) {
 		if (rand(100) < 15)
-			bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_SetGrows", 62065, 62067) + "bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;
 	}
 	// Bloodsworn Regalia
 	if (isequipped(62031, 62032, 62033, 62034)) {
@@ -1910,7 +1911,7 @@ OnWraithBlink:
 		if ((.@nx != .@x || .@ny != .@y) && checkcell(.@map$, .@nx, .@ny, cell_chkpass)) {
 			specialeffect2 EF_TELEPORTATION;
 			unitwarp getcharid(3), .@map$, .@nx, .@ny;
-			bonus_script "{ bonus bFlee,50; }", 3, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_SetGrows", 62043, 62046) + "bonus bFlee,50; }", 3, 1|8|1024, 1;
 			end;
 		}
 	}
@@ -5594,7 +5595,7 @@ function	script	F_UniqueEvent	{
 			.@after += .@mob[UMOB_TARGETID] == getcharid(3);
 		}
 		if (.@after <= 1)
-			bonus_script "{ bonus2 bSubClass,Class_All,15; }", 5, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_SetGrows", 62059, 62061) + "bonus2 bSubClass,Class_All,15; }", 5, 1|8|1024, 1;
 		break;
 	case 62062:	// Hivebreaker
 		if (@uniquecast)
@@ -5603,7 +5604,7 @@ function	script	F_UniqueEvent	{
 		.@n = getareaunits(BL_MOB, .@map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
 		.@up = min(5, .@n) * 3;
 		if (.@up)
-			bonus_script "{ bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;
+			bonus_script "{ " + callfunc("F_SetGrows", 62062, 62064) + "bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;
 		break;
 	case 62043:	// Wraithwalker's Shroud
 		if (@uniquecast)

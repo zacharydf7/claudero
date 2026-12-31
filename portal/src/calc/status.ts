@@ -41,7 +41,8 @@ export type Build = {
   trained?: number;
   /** The account's class mastery ranks by job line, as #Mastery holds them (npc/custom/mastery.txt). */
   mastery?: number[];
-  /** The account's rank for each unique it has raised, by the unique's ID less 61000 (#UniqueRank). */
+  /** The account's rank for each unique, set piece and Masterwork it has raised, by the item's ID less 61000
+   * (#UniqueRank). */
   uniqueRanks?: number[];
   /** Buffs that are up, by SC_ name, with their level (buffs.ts). */
   buffs?: Record<string, number>;
@@ -122,13 +123,32 @@ export const refineScale = (level: number): number => 100 + 10 * Math.min(level,
 export const rolledScaleMax = (itemId: number, equipLevel: number): number =>
   itemId < 62000 && equipLevel >= 100 ? 100 : 200;
 
-/** The highest rank a unique or set piece can have, and the percentage each adds to the own bonuses of a unique or
- * shadow gear piece (`bonus`) and of any other set piece (`set`), as collections.txt has them. */
-export const UNIQUE_RANKS = { most: 5, bonus: 2, set: 10 };
+/** The percentage each rank up to `full` adds to the own bonuses of a unique or shadow gear piece (`bonus`) and of any
+ * other set piece or a Masterwork (`set`), as collections.txt has them. Each rank past it adds half, and there's no
+ * last one. */
+export const UNIQUE_RANKS = { full: 5, bonus: 2, set: 10 };
 
-/** The percentage each rank adds to an item's own bonuses (F_RankBonus). */
-export const rankBonus = (itemId: number, type: string): number =>
-  itemId >= 62000 && itemId < 63000 && type.toLowerCase() !== "shadowgear" ? UNIQUE_RANKS.set : UNIQUE_RANKS.bonus;
+/** Whether only its rank raises an item's own bonuses, not refining: a Masterwork or a set piece that isn't shadow
+ * gear. */
+export const growsByRankAlone = (itemId: number, type: string): boolean => (itemId >= 67000 && itemId < 68000)
+  || (itemId >= 62000 && itemId < 63000 && type.toLowerCase() !== "shadowgear");
+
+/** The item whose rank a copy of an original item counts for: the Masterwork that a focused form was attuned from, or
+ * the item itself (F_RankItem). */
+export const rankItem = (itemId: number): number =>
+  itemId >= 67100 && itemId < 68000 ? 67000 + Math.trunc((itemId - 67100) / 2) : itemId;
+
+/** An original item's rank in #UniqueRank, or its copies in #RankCopies. */
+export const rankOf = (ranks: number[] | undefined, itemId: number): number => ranks?.[rankItem(itemId) - 61000] ?? 0;
+
+/** The percentage a rank adds to an item's own bonuses (F_RankBonus). */
+export function rankBonus(itemId: number, type: string, rank: number): number {
+  const each = growsByRankAlone(itemId, type) ? UNIQUE_RANKS.set : UNIQUE_RANKS.bonus;
+  return each * Math.min(rank, UNIQUE_RANKS.full) + each / 2 * Math.max(rank - UNIQUE_RANKS.full, 0);
+}
+
+/** What a rank adds to All stats, whatever the item does (pc_rank_stats). */
+export const rankStats = (rank: number): number => Math.trunc(Math.max(rank - UNIQUE_RANKS.full, 0) / 5);
 
 /** The gear step an endgame unique starts at, Emberfall's for Tier 5, Skyfall's for Tier 6 and Selvage's for Tier 7, or 0
  * for any other item (F_FirstStep). */
@@ -143,7 +163,7 @@ export function stepStats(steps: GearStep[], itemId: number, equipLevel: number,
 }
 
 /** The percentage of its own bonuses an item gives at a gear step, which raises a unique's or mythic's, and at its rank,
- * which adds `ranked` percent (rankBonus for each), on top of refining (F_StepScale). An endgame unique gets what a later
+ * which adds `ranked` percent (rankBonus), on top of refining (F_StepScale). An endgame unique gets what a later
  * step gives beyond the one it starts at. */
 export const stepScale = (steps: GearStep[], itemId: number, equipLevel: number, step = 0, ranked = 0): number =>
   100 + ranked + (step && refineScales(itemId) ? steps[step - 1].bonus
@@ -392,12 +412,12 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
   const base: ScriptContext = {
     refine: 0, baseLevel: build.baseLevel, jobLevel: build.jobLevel, jobId: build.job, params,
     skills: build.skills, equipRefines, equipIds, wornIds, jobIds: game.jobIds, eaclass, baseJob, baseClass,
-    constants: game.data.scriptConstants,
+    constants: game.data.scriptConstants, rankOf: (id) => rankOf(build.uniqueRanks, id),
     weaponLevel: weapon ? game.item(weapon.item).weaponLevel : 0,
   };
   const run = (script: string | undefined, ctx: ScriptContext, scale: number, arrow: boolean) => {
     const result = runScript(script, ctx);
-    for (const call of result.bonuses) add(call, call.fixed ? 0 : scale, arrow);
+    for (const call of result.bonuses) add(call, call.scale ?? scale, arrow);
     bonuses.mechanics.push(...result.mechanics);
     bonuses.unscored.push(...result.unscored);
   };
@@ -408,13 +428,15 @@ export function collectBonuses(game: Game, build: Build, params: Record<string, 
     const own = game.originalOf(item);
     worn.add(own.aegis);
     const ctx = { ...base, refine: piece.refine ?? 0 };
+    const rank = rankOf(build.uniqueRanks, own.id);
     const stepped = stepScale(game.data.gearSteps, own.id, own.equipLevel ?? 0, piece.step,
-      rankBonus(own.id, own.type) * (build.uniqueRanks?.[own.id - 61000] ?? 0));
+      rankBonus(own.id, own.type, rank));
     const refines = refineScales(own.id);
     const scale = refines ? Math.trunc(refineScale(piece.refine ?? 0) * stepped / 100) : stepped > 100 ? stepped : 0;
     const rolledMax = rolledScaleMax(own.id, own.equipLevel ?? 0);
     const arrow = piece.slot === "EQI_AMMO";
     run(item.script, ctx, scale, arrow);
+    if (rankStats(rank)) add({ command: 1, name: "bAllStats", args: [rankStats(rank)] });
     for (const card of piece.cards ?? []) {
       const cardItem = game.items.get(card);
       if (cardItem) {

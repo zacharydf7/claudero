@@ -8,7 +8,7 @@ import type { ObtainableKind } from "./obtainable.ts";
 export type DatabaseKind = "items" | "monsters" | "maps";
 
 /** One filter's choice: its value in the address, its name in the list and what it keeps. */
-interface Choice<T> { value: string; label: string; keeps: (entry: T) => boolean }
+export interface Choice<T> { value: string; label: string; keeps: (entry: T) => boolean }
 
 /** A filter with its choices. `any` names the choice that keeps everything, whose value is empty. */
 interface Filter<T> { name: string; label: string; any: string; choices: Choice<T>[] }
@@ -24,7 +24,8 @@ const goesOn = (item: DbItem, places: string[]) =>
 const slot = (value: string, label: string, ...places: string[]) =>
   ({ value, label, keeps: (item: DbItem) => goesOn(item, places) });
 
-const SLOTS: Choice<DbItem>[] = [
+/** The slots an item can go in. */
+export const SLOTS: Choice<DbItem>[] = [
   slot("weapon", "Weapon", "Right_Hand", "Both_Hand", "Weapon"),
   slot("shield", "Shield", "Left_Hand", "Shield"),
   slot("headgear", "Headgear", "Head_Top", "Head_Mid", "Head_Low"),

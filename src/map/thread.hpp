@@ -38,6 +38,7 @@ constexpr int32 LAID_MOST = 128;
 bool thread_pick_up(map_session_data &sd, t_tick hold, t_tick lasts);
 int32 thread_tie(const std::vector<mob_data *> &monsters, t_tick lasts);
 void thread_hit(const block_list &src, mob_data &md, int64 damage, uint16 skill_id);
+bool thread_is_pulling();
 void thread_lay(map_session_data &sd, const std::vector<std::pair<int16, int16>> &corners);
 void do_init_thread();
 

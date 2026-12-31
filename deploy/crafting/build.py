@@ -11,8 +11,8 @@ It reads:
 - src/map's class IDs (deploy/calc/build.py's class_maps), for the jobs in each class line as F_SkillFits checks them;
 - npc/custom/crafting.txt: the Artificer's shards and offering, F_LockPrice's prices, what F_FusePrice and F_FuseDust
   make of them for moving a bonus, the Salvager's Shard Dust and dust prices, the Shard Exchange's line,
-  F_WebTradeMost, the Essences, the item ranges of F_FixedPower, the option range of F_IsCorrupted and the uniques'
-  range, which F_Corrupt rerolls with F_RollUnique;
+  F_WebTradeMost, the Essences and their bonuses, the item ranges of F_FixedPower, the option range of F_IsCorrupted
+  and the uniques' range, which F_Corrupt rerolls with F_RollUnique;
 - npc/custom/collections.txt: what F_RankDust asks for a unique's next rank;
 - npc/custom/refiner.txt: the chances, stone tiers, stones, fee and Warding Seal;
 - db/re/refine.yml: the ATK or DEF each refine level adds (#137);
@@ -336,7 +336,7 @@ def script_amounts(scaled):
     found = {}
     def add(ids, code):
         raised, others = bonus_amounts(code, scaled)
-        if 'F_Grows' not in code or 'norefinescale' in code:
+        if '"F_Grows"' not in code or 'norefinescale' in code:
             raised, others = set(), raised | others
         for item_id in ids:
             sets = found.setdefault(item_id, (set(), set()))
@@ -360,7 +360,7 @@ def script_amounts(scaled):
                 add(numbers(m[1].replace(',', ' ')), text[m.end():text.index(';', m.end())])
         # Some run under a variable that holds what isequipped gave, such as the Warlord's Ring's aura.
         for item_id, code in re.findall(r'callfunc\("F_Grows", (\d+)\) \+ ("(?:\\.|[^"\\])*")', text):
-            add([int(item_id)], f'F_Grows {code}')
+            add([int(item_id)], f'"F_Grows" {code}')
     event = re.search(r'function\tscript\tF_UniqueEvent\t\{(.*?)\n\}', (CUSTOM / 'uniques.txt').read_text(
         encoding='utf-8'), re.S)[1]
     # Each case's code, from its labels (several can share one) to the next label.
@@ -435,7 +435,7 @@ def render():
                  'dust': int(re.search(r'\? 0 : callfunc\("F_ItemTier", getarg\(0\), getarg\(1\)\) \* (\d+);',
                                        script)[1])},
         # Each rank of a unique takes this much Shard Dust for each of its tier and rank.
-        'rankDust': int(re.search(r'return (\d+) \* \$@LootGear', function_body('F_RankDust', 'collections.txt'))[1]),
+        'rankDust': int(re.search(r'(\d+) \* \$@LootGear', function_body('F_RankDust', 'collections.txt'))[1]),
         # What takes a spare unique's place, and how many for each of its tier and rank
         'rankKnots': [int(re.search(r'F_Take\((\d+), \.@knots\)', function_body('F_RankUp', 'collections.txt'))[1]),
                       int(re.search(r'\? (\d+) \* \$@LootGear', function_body('F_RankKnots', 'collections.txt'))[1])],
@@ -451,6 +451,7 @@ def render():
                    'fee': int(re.search(r'\.Fee = (\d+);', refiner)[1]),
                    'safe': int(re.search(r'\.Safe = (\d+);', refiner)[1])},
         'fixedPower': id_ranges(script, 'F_FixedPower'),
+        'essenceBonuses': array(essences, 'Option'),
         'corruptions': id_ranges(script, 'F_IsCorrupted')[0],
         'uniqueRolls': unique_rolls(),
         'uniques': [int(n) - i for i, n in enumerate(

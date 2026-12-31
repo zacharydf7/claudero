@@ -20,8 +20,8 @@ import { savedAccountLayer } from "./calc/status.ts";
 import { COMMUNITY_PLAYERS, communityPage } from "./communityViews.ts";
 import {
   attunedFrom, canKnot, canRank, catalystKey, craftChoices, craftOffer, craftTrade, fuseChoices, haveIn, isCrafting,
-  isTrade, knotKey, materialIds, type OwnedCopy, ownedCopies, POOLS, pullCost, reforgeReview, refineTry, salvageAll,
-  salvageYield, spareKey, type CraftingData, uniqueRank,
+  isTrade, knotKey, materialIds, mergePlan, mergeRequests, type OwnedCopy, ownedCopies, POOLS, pullCost,
+  reforgeReview, refineTry, salvageAll, salvageYield, spareKey, type CraftingData, uniqueRank,
 } from "./crafting.ts";
 import {
   corruptConfirmPage, craftingPage, fuseConfirmPage, fuseValue, pullConfirmPage, salvageConfirmPage, type BenchView,
@@ -40,7 +40,10 @@ import type { Obtainable } from "./obtainable.ts";
 import {
   ENDGAME_TIER, findUniques, foundSynergies, shadowSetRows, synergyKey, UNIQUE_TIERS, type UniqueData, uniquePrice,
 } from "./uniques.ts";
-import { uniqueBuyPage, uniqueCopiesPage, uniqueRankPage, uniquesPage } from "./uniquesViews.ts";
+import {
+  inPick, isRankRequest, MERGE_KEEPS, uniqueBuyPage, uniqueCopiesPage, uniqueHistoryPage, uniqueMergePage,
+  uniqueRankPage, uniquesPage,
+} from "./uniquesViews.ts";
 import { databasePage, itemPage, mapPage, monsterPage } from "./databaseViews.ts";
 import {
   decodeSession, encodeSession, FailedLoginLimiter, generatePassword, GM_GROUP, md5Hex, passwordMatches,
@@ -184,6 +187,8 @@ const RECORDS_SHOWN = 50;
 const REQUESTS_READ = 30;
 /** A character can have this many requests waiting for the game at once: enough to spend a few points one by one. */
 const MAX_PENDING = 20;
+/** How many ranks the history on the Uniques page goes back. */
+const RANK_EVENTS = 200;
 /** The quest to beat the Valkyrie Queen, which opens the third-class areas and re-forging. */
 const VALKYRIE_QUEST = 90404;
 /** How often a page with a request waiting for the game reloads in a browser without scripts, in seconds. */
@@ -477,7 +482,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.webRequests(account.accountId, REQUESTS_READ), store.accountMarks(account.accountId)]);
     const character = characters.find((ch) => ch.charId === charId) ?? chosenCharacter(c, characters);
     const inventory = character ? await store.characterItems(account.accountId, character.charId, "inventory") : [];
-    const [fails, quests, best, offer, ranks] = await Promise.all([
+    const [fails, quests, best, offer, { ranks }] = await Promise.all([
       store.refineFails(inventory.filter((s) => s.equip).map((s) => s.uniqueId)),
       character ? store.characterQuests(account.accountId, character.charId) : [],
       store.accountReforged(account.accountId), character ? waitingOffer(account.accountId, character.charId) : null,
@@ -523,15 +528,18 @@ export function createApp(options: AppOptions): Hono<Env> {
 
   app.get("/relics", (c) => showRelics(c));
 
-  /** The account's rank for each unique and set piece it has raised (#UniqueRank). */
-  const uniqueRanks = async (accountId: number) =>
-    (await store.accountNumbers(accountId, ["#UniqueRank"])).get("#UniqueRank") ?? [];
+  /** The account's rank for each unique and set piece it has raised (#UniqueRank), and the copies it has given toward
+   * the next one (#RankCopies). */
+  const uniqueRanks = async (accountId: number) => {
+    const numbers = await store.accountNumbers(accountId, ["#UniqueRank", "#RankCopies"]);
+    return { ranks: numbers.get("#UniqueRank") ?? [], given: numbers.get("#RankCopies") ?? [] };
+  };
 
   /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques and
    * set pieces the account has, wherever they are. */
   const loadCopies = async (c: Context<Env>, accountId: number, charId?: number | null) => {
-    const [characters, ranks, lockers] = await Promise.all([store.accountCharacters(accountId), uniqueRanks(accountId),
-      store.accountLockers(accountId)]);
+    const [characters, { ranks, given }, lockers] = await Promise.all([store.accountCharacters(accountId),
+      uniqueRanks(accountId), store.accountLockers(accountId)]);
     const character = charId === undefined ? chosenCharacter(c, characters)
       : characters.find((ch) => ch.charId === charId) ?? null;
     // In the order F_FindCopies searches: what the character carries, storage, then the other characters.
@@ -545,7 +553,7 @@ export function createApp(options: AppOptions): Hono<Env> {
       ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
     const [knot] = crafting.rankKnots;
     const knots = character ? haveIn(await store.itemHoldings(accountId, [knot]), character)(knot) : 0;
-    return { characters, character, knots, copies: ownedCopies(crafting, database, uniques, places, ranks),
+    return { characters, character, knots, copies: ownedCopies(crafting, database, uniques, places, ranks, given),
       rank: (id: number) => uniqueRank(crafting, ranks, id) };
   };
 
@@ -563,8 +571,10 @@ export function createApp(options: AppOptions): Hono<Env> {
     // tier's uniques unless a class's skills narrow the list.
     const shadow = !pick.className && [0, ENDGAME_TIER].includes(pick.tier)
       ? shadowSetRows(uniques, database, (id) => obtainable.isHidden("items", id), pick.search) : [];
+    const requests = account ? (await store.webRequests(account.accountId, REQUESTS_READ))
+      .filter((r) => r.state === "pending" && isRankRequest(r)) : [];
     return page(c, "Uniques", uniquesPage(uniques, database, pick, rows, shadow, account
-      ? { marks: await store.accountMarks(account.accountId), ...await loadCopies(c, account.accountId),
+      ? { requests, marks: await store.accountMarks(account.accountId), ...await loadCopies(c, account.accountId),
         synergies: foundSynergies(uniques, await store.accountNumbers(account.accountId,
           [...new Set(uniques.synergies.map(({ enabler }) => synergyKey(enabler)))])) } : null));
   });
@@ -1611,17 +1621,17 @@ export function createApp(options: AppOptions): Hono<Env> {
     return c.redirect(`/your-page#c${character.charId}`);
   });
 
-  // Sends a crafting request for the character, unless the account already has MAX_PENDING waiting, and goes back to
-  // the workbench's item and job or the tab it came from (`back`).
+  // Sends a crafting request for the character, or one for each of several args, unless the account already has
+  // MAX_PENDING waiting, and goes back to the workbench's item and job or the tab it came from (`back`).
   const sendCrafting = async (c: Context<Env>, accountId: number, charId: number, kind: WebRequest["kind"],
-    arg: string, back: Partial<BenchView>) => {
+    args: string | string[], back: Partial<BenchView>) => {
     const pending = (await store.webRequests(accountId, REQUESTS_READ))
       .filter((r) => isCrafting(r.kind) && r.state === "pending").length;
     if (pending >= MAX_PENDING) {
       return showCrafting(c, charId, `You have ${pending} crafting requests waiting for the game. Take some back, or `
         + "try again once they're applied.", back);
     }
-    await store.addWebRequest(accountId, charId, kind, arg);
+    for (const arg of [args].flat()) await store.addWebRequest(accountId, charId, kind, arg);
     const query = Object.entries(back).flatMap(([name, value]) => (value === null ? [] : [`&${name}=${value}`]))
       .join("");
     return c.redirect(`/crafting?char=${charId}${query}#requests`);
@@ -1696,6 +1706,48 @@ export function createApp(options: AppOptions): Hono<Env> {
     return sendCrafting(c, accountId, character.charId, "UniqueRank",
       spare.byKnots ? knotKey(spare.copy) : spareKey(spare.copy), {});
   });
+
+  /** What a merge asks for: how many copies stay, and which items it's about. */
+  const mergePick = (query: (name: string) => unknown) => {
+    const [keep, tier] = [query("keep"), query("tier")].map(wholeNumber);
+    const text = (name: string) => String(query(name) ?? "");
+    return { keep: Math.min(Math.max(keep ?? 1, 1), MERGE_KEEPS), tier: tier ?? 0, slot: text("slot"), kind: text("kind"),
+      wearer: text("wearer") };
+  };
+
+  /** What a merge would do now, for the account's character with an ID, or the one chosenCharacter picks. */
+  const loadMerge = async (c: Context<Env>, pick: ReturnType<typeof mergePick>, charId?: number | null) => {
+    const { accountId } = me(c);
+    const { character, copies } = await loadCopies(c, accountId, charId);
+    const dust = character
+      ? haveIn(await store.itemHoldings(accountId, [crafting.materials.dust]), character)(crafting.materials.dust) : 0;
+    return { character, copies, dust, plan: mergePlan(crafting, database,
+      copies.filter((copy) => inPick(uniques, database, pick, copy)), pick.keep, dust) };
+  };
+
+  // Every spare copy at once: what it would come to, then the merge.
+  app.get("/uniques/merge", async (c) => {
+    const pick = mergePick((name) => c.req.query(name));
+    const { character, copies, dust, plan } = await loadMerge(c, pick);
+    if (!character) return c.redirect("/uniques");
+    return page(c, "Uniques", uniqueMergePage(uniques, database, character, copies, pick, plan, dust));
+  });
+
+  app.post("/uniques/merge", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody();
+    const charId = wholeNumber(form.char);
+    const pick = mergePick((name) => form[name]);
+    const { character, plan } = await loadMerge(c, pick, charId);
+    // The copies have to be as many as the page showed.
+    if (!character || !plan.length || plan.reduce((sum, { used }) => sum + used, 0) !== wholeNumber(form.copies)) {
+      return showCrafting(c, charId, "Your copies have changed since. Reload the merge page and look again.");
+    }
+    return sendCrafting(c, accountId, character.charId, "UniqueMerge", mergeRequests(plan, pick.keep), {});
+  });
+
+  app.get("/uniques/history", async (c) =>
+    page(c, "Uniques", uniqueHistoryPage(database, await store.rankLog(me(c).accountId, RANK_EVENTS))));
 
   // A Refine button on a worn item: the game refines it as the Refiner does.
   app.post("/crafting/refine", async (c) => {

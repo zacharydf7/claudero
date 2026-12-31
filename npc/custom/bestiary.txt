@@ -205,8 +205,14 @@ function	script	F_BestKill	{
 		.@there = .@here[.@i] == .@killer;
 		callfunc "F_SureFoil", .@mob, .@there ? getarg(5, 0) : 0, .@there ? getarg(6, 0) : 0;
 		callfunc "F_BestCount", .@mob;
-		if (isequipped(61195))
-			callfunc "F_BestCount", .@mob;	// Naturalist's Spectacles: kills count twice
+		if (isequipped(61195)) {
+			// Naturalist's Spectacles: kills count twice, a tenth more for each rank up to 5, and past it the extra
+			// part grows by 1% a rank. What isn't a whole kill is the chance for one more.
+			.@rank = wornrank(61195);
+			.@more = (100 + 10 * min(5, .@rank)) * (95 + max(5, .@rank)) / 100 + rand(100);
+			for (; .@more >= 100; .@more -= 100)
+				callfunc "F_BestCount", .@mob;
+		}
 		callfunc "F_LegacyKill", .@mob, getarg(4, .@n), getarg(3, 100);
 	}
 	attachrid .@here[0];

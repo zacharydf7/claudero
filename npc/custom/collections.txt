@@ -9,14 +9,14 @@
 //= - set items: 3 Marks each and 15 more for a set's last piece; Item Find +3% for each full set (loot.txt adds it)
 //= - cards: 1 Mark each; ATK and MATK +1% for every 25
 //=
-//= A unique or set piece also has a rank, 0 to 5 (F_UniqueRank): spare copies from anywhere on the account and Shard Dust
-//= raise it, and each rank adds a share of its own bonuses on every copy the account's characters wear (F_StepScale,
-//= bonuses.txt).
+//= A unique or set piece also has a rank (F_UniqueRank): spare copies from anywhere on the account and, up to rank 5,
+//= Shard Dust raise it, and each rank adds a share of its own bonuses on every copy the account's characters wear
+//= (F_StepScale, bonuses.txt). Past 5 there's no last rank (#340): each takes one copy more than the one before.
 //=
 //= The log is kept in account variables: the bit fields #CollU, #CollS and #CollC (31 entries a word, numbered from the
 //= first unique and set item, and by F_CardBit in album.txt for cards) and the counts #CollUN, #CollSN, #CollCN and
-//= #CollSets, and the ranks in #UniqueRank, by the item's ID less 61000. OnPCStatCalcEvent (see mastery.txt) runs
-//= without an NPC, so it reads only the counts.
+//= #CollSets, the ranks in #UniqueRank and the copies given toward the next one past 5 in #RankCopies, both by the
+//= item's ID less 61000. OnPCStatCalcEvent (see mastery.txt) runs without an NPC, so it reads only the counts.
 //=
 //= The Collector in each camp shows the log; act2.txt duplicates this one. The events are in the Collection NPC below,
 //= so that a duplicate doesn't run them twice, and the settings in its $@Coll arrays, which the functions share.
@@ -36,7 +36,7 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 			+ #CollSets + " full sets, Item Find +" + (3 * #CollSets) + "%.";
 		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
 		next;
-		switch (select("The sets:The synergies:The rewards:Rank up a unique or set piece:Leave")) {
+		switch (select("The sets:The synergies:The rewards:Rank up uniques, sets and Masterworks:Leave")) {
 		case 1:
 			mes "[Collector]";
 			for (.@s = 0; .@s < $@CollSets; .@s++)
@@ -73,12 +73,29 @@ S_Rank:
 	// The lists below can take more loop steps than the script engine's runaway-loop guard allows.
 	freeloop(1);
 	mes "[Collector]";
-	mes "I keep a rank for each unique and each set piece, from 0 to 5. Each rank takes a spare copy and some Shard Dust.";
+	mes "I keep a rank for each unique, each set piece and each Masterwork. Up to rank 5, each rank takes a spare copy "
+		+ "and some Shard Dust.";
 	if (F_Have(60776))
-		mes "Deepwood Knots, too? For a unique, those do in place of the copy.";
-	mes "Each rank raises the item's own bonuses on any copy your characters wear: by 2% for uniques and shadow gear, and "
-		+ "by 10% for other set pieces. The spare's rolls don't matter.";
+		mes "Deepwood Knots, too? For a unique, those do in place of the copy, up to rank 5.";
+	mes "Each rank raises the item's own bonuses on any copy your characters wear: by 2% for uniques and shadow gear, "
+		+ "and by 10% for other set pieces and Masterworks. The spare's rolls don't matter.";
 	next;
+	mes "[Collector]";
+	mes "Past 5 there's no last rank, and I only want copies: one for rank 6, two for rank 7, three for rank 8. Each of "
+		+ "those ranks raises the item's bonuses by half as much.";
+	mes "At rank 10, the item also gives whoever wears it All stats +1, and one more every fifth rank after that. And a "
+		+ "set's bonuses grow with its lowest piece: 1% for each rank past 5.";
+	next;
+	mes "[Collector]";
+	mes "Shall I go through one item with you, or take every spare you have?";
+	next;
+	.@kind = select("One item:Every spare unique and set piece:Every spare Masterwork:Never mind");
+	if (.@kind == 4)
+		return;
+	if (.@kind > 1) {
+		callsub S_Merge, .@kind == 2 ? "all" : "masterworks";
+		return;
+	}
 	mes "[Collector]";
 	if (callfunc("F_FindCopies") < 0) {
 		mes "Close your storage first, so I can look in there.";
@@ -89,20 +106,21 @@ S_Rank:
 	.@copies = @Copies;
 	copyarray .@item, @CopyItem, .@copies;
 	copyarray .@count, @CopyCount, .@copies;
-	copyarray .@bonuses$, @CopyBonuses$, .@copies;
 	copyarray .@where$, @CopyWhere$, .@copies;
 	copyarray .@places$, @CopyPlaces$, .@copies;
 	copyarray .@note$, @CopyNote$, .@copies;
+	copyarray .@lost$, @CopyLost$, .@copies;
+	copyarray .@key$, @CopySpare$, .@copies;
 	// What the account owns, with how many copies of each and whether one can raise its rank now.
 	for (.@i = 0; .@i < .@copies; .@i++) {
-		.@id = originalitem(.@item[.@i]);
+		.@id = callfunc("F_RankItem", .@item[.@i]);
 		for (.@k = 0; .@k < .@n && .@owned[.@k] != .@id; .@k++);
 		if (.@k == .@n) {
 			.@owned[.@n] = .@id;
 			.@n++;
 		}
 		.@total[.@k] += .@count[.@i];
-		if (.@note$[.@i] == "" && callfunc("F_UniqueRank", .@id) < 5)
+		if (.@note$[.@i] == "" && .@lost$[.@i] == "")
 			.@ready[.@k] = 1;
 	}
 	.@knots = F_Have(60776);
@@ -112,7 +130,8 @@ S_Rank:
 			.@ready[.@k] = 1;
 	}
 	if (!.@n) {
-		mes "I can't find a unique or a set piece on any of your characters, in your storage or in your lockers.";
+		mes "I can't find a unique, a set piece or a Masterwork on any of your characters, in your storage or in your "
+			+ "lockers.";
 		next;
 		return;
 	}
@@ -133,9 +152,9 @@ S_Rank:
 		.@name$ = getitemname(.@owned[.@k]) + " x" + .@total[.@k] + ", rank " + callfunc("F_UniqueRank", .@owned[.@k]);
 		.@list$[.@i] = .@ready[.@k] ? "^0000FF" + .@name$ + "^000000" : .@name$;
 	}
-	mes "Here's every unique and set piece you own, and how many copies. The ones in blue have a copy I can use for "
-		+ "their next rank" + (.@knots ? ", or you have the Deepwood Knots for it" : "") + ". Pick one, and I'll show you "
-		+ "your copies.";
+	mes "Here's every unique, set piece and Masterwork you own, and how many copies. The ones in blue have an "
+		+ "untouched spare for their next rank" + (.@knots ? ", or you have the Deepwood Knots for it" : "")
+		+ ". Pick one, and I'll show you your copies.";
 	next;
 	while (true) {
 		.@pick = callfunc("F_PickLine", .@list$, .@n);
@@ -143,38 +162,43 @@ S_Rank:
 			return;
 		.@id = .@owned[.@order[.@pick]];
 		.@rank = callfunc("F_UniqueRank", .@id) + 1;
+		.@given = #RankCopies[.@id - 61000];
+		.@needs = callfunc("F_RankCopies", .@rank);
 		mes "[Collector]";
-		mes "Your " + mesitemlink(.@id, false) + (.@rank > 5 ? " is at rank 5, the highest there is."
-			: " is at rank " + (.@rank - 1) + ". These are your copies:");
+		mes "Your " + mesitemlink(.@id, false) + " is at rank " + (.@rank - 1) + ". " + (.@needs == 1 ? "" :
+			"You've given me " + .@given + " of the " + .@needs + " copies for rank " + .@rank + ". ")
+			+ "These are your copies:";
 		deletearray .@e;
 		deletearray .@choice$;
 		.@shown = 0;
 		.@spares = 0;
 		for (.@i = 0; .@i < .@copies; .@i++) {
-			if (originalitem(.@item[.@i]) != .@id)
+			if (callfunc("F_RankItem", .@item[.@i]) != .@id)
 				continue;
 			.@shown++;
 			mes " ";
 			mes "^0000FF" + .@shown + ".^000000 " + (.@count[.@i] > 1 ? .@count[.@i] + " alike, in " : "")
-				+ .@places$[.@i] + (.@note$[.@i] != "" ? " ^777777(" + .@note$[.@i] + ")^000000" : "");
+				+ .@places$[.@i] + (.@note$[.@i] + .@lost$[.@i] != "" ? " ^777777(" + .@note$[.@i]
+				+ (.@note$[.@i] != "" && .@lost$[.@i] != "" ? ", " : "") + .@lost$[.@i] + ")^000000" : "");
 			// An unidentified copy keeps its bonuses to itself.
 			if (.@note$[.@i] != "not identified")
-				callsub S_Bonuses, .@item[.@i], .@bonuses$[.@i];
-			if (.@rank <= 5 && .@note$[.@i] == "") {
+				callsub S_Bonuses, .@item[.@i], .@key$[.@i];
+			if (.@note$[.@i] == "") {
 				.@e[.@spares] = .@i;
 				.@choice$[.@spares] = "Copy " + .@shown + ", " + .@where$[.@i];
 				.@spares++;
 			}
 		}
-		if (!.@spares && .@rank <= 5) {
+		if (!.@spares) {
 			mes " ";
 			mes "None of these can raise its rank. I need a copy that's identified, and I leave alone any that's worn, "
-				+ "marked as a favorite, refined, re-forged, carded or rented.";
+				+ "marked as a favorite or rented. If it has cards in it, have the Artisan take them out first.";
 		}
 		.@need = callfunc("F_RankKnots", .@id);
 		if (.@need && .@knots) {
 			mes " ";
-			mes "Or bring me ^0000FF" + .@need + " Deepwood Knots^000000 (you have " + .@knots + "), and keep your copies.";
+			mes "Or bring me ^0000FF" + .@need + " Deepwood Knots^000000 (you have " + .@knots + "), and keep your "
+				+ "copies.";
 			if (.@knots >= .@need) {
 				.@e[.@spares] = -1;
 				.@choice$[.@spares] = .@need + " Deepwood Knots";
@@ -198,34 +222,88 @@ S_Rank:
 		mes .@need + " Deepwood Knots, and all of your copies stay where they are.";
 	} else {
 		.@id = .@item[.@spare];
-		.@paid$ = .@bonuses$[.@spare];
+		.@paid$ = .@key$[.@spare];
 		mes "This one, from " + .@where$[.@spare] + ":";
 		mes mesitemlink(.@id, false);
 		callsub S_Bonuses, .@id, .@paid$;
+		if (.@lost$[.@spare] != "")
+			mes "^FF0000You'd lose this with it: " + .@lost$[.@spare] + ".^000000";
 	}
-	mes "I keep " + (.@spare < 0 ? "them" : "it") + " for good, with " + callfunc("F_RankDust", .@id) + " Shard Dust (you have " + F_Have(60006)
-		+ "). That brings its rank bonus to " + callfunc("F_RankBonus", .@id) * .@rank
-		+ "% on every copy your characters wear.";
+	.@more = .@needs - 1 - .@given;
+	mes "I keep " + (.@spare < 0 ? "them" : "it") + " for good" + (.@rank > 5 ? "" : ", with " + callfunc("F_RankDust",
+		.@id) + " Shard Dust (you have " + F_Have(60006) + ")") + ". " + (.@more ? "Rank " + .@rank + " takes " + .@more
+		+ " more after that." : "That brings its rank bonus to " + callfunc("F_RankBonus", .@id, .@rank)
+		+ "% on every copy your characters wear.");
 	next;
-	if (select("Raise it to rank " + .@rank + ":Never mind") == 2)
+	if (select(.@more ? "Give it to the Collector" : "Raise it to rank " + .@rank, "Never mind") == 2)
 		return;
 	mes "[Collector]";
 	.@error$ = callfunc("F_RankUp", .@id, .@rank, .@paid$);
-	mes .@error$ != "" ? .@error$ : getitemname(originalitem(.@id)) + " is at rank " + .@rank + " now.";
+	mes .@error$ != "" ? .@error$ : callfunc("F_RankNow", .@id);
 	next;
 	return;
 
-// S_Bonuses <item>, <bonuses>: a line for each of a copy's own bonuses, and one for card slots its original doesn't
-// have.
+// S_Merge <which>: takes every spare copy the account has of "all" uniques and set pieces or of its "masterworks",
+// except as many of each item as the player wants to keep.
+S_Merge:
+	mes "[Collector]";
+	mes "I only take the ones nobody would miss, worst rolls first. I leave alone:";
+	mes "- any that's worn, a favorite, unidentified, carded or rented";
+	mes "- any you've had work done on: refined, re-forged, corrupted, attuned, given a card slot or an Essence, or "
+		+ "with a bonus moved in or locked";
+	mes "- every Ancient one";
+	mes "I can't tell which rolls you're after, so mark any copy you're saving as a favorite first.";
+	mes "Ranks up to 5 still take Shard Dust, so I only take the copies yours covers.";
+	mes "How many copies of each item do you keep, counting the ones you wear?";
+	next;
+	.@leave = select("One:Two:Three:Never mind");
+	if (.@leave == 4)
+		return;
+	mes "[Collector]";
+	.@error$ = callfunc("F_MergeCopies", .@leave + "," + getarg(0), true);
+	if (.@error$ != "") {
+		mes .@error$;
+		next;
+		return;
+	}
+	mes "That's ^0000FF" + @MergeCopies + "^000000 " + (@MergeCopies == 1 ? "copy" : "copies") + " of " + @Merged
+		+ (@Merged == 1 ? " item" : " items") + (@MergeDust ? ", and ^0000FF" + @MergeDust
+		+ "^000000 Shard Dust for the ranks up to 5 (you have " + F_Have(60006) + ")" : "") + ":";
+	// What it takes in the end is what this list says, whatever turns up while the menu waits.
+	.@what$ = .@leave;
+	for (.@i = 0; .@i < @Merged; .@i++) {
+		mes "- " + getitemname(@MergeItem[.@i]) + " x" + @MergeUsed[.@i] + (@MergeTo[.@i] > @MergeFrom[.@i] ? ": rank "
+			+ @MergeFrom[.@i] + " to ^0000FF" + @MergeTo[.@i] + "^000000" : ": toward rank " + (@MergeTo[.@i] + 1));
+		.@what$ += "," + @MergeItem[.@i] + ":" + @MergeUsed[.@i];
+	}
+	.@copies = @MergeCopies;
+	next;
+	if (select("Give the Collector " + (.@copies == 1 ? "that copy" : "those " + .@copies + " copies"), "Never mind")
+		== 2)
+		return;
+	mes "[Collector]";
+	.@error$ = callfunc("F_MergeCopies", .@what$);
+	mes .@error$ != "" ? .@error$ : (@MergeCopies == 1 ? "One copy. I've written it down."
+		: @MergeCopies + " copies. I've written every one of them down.");
+	next;
+	return;
+
+// S_Bonuses <item>, <what F_RankUp knows it by>: a line for each of a copy's own bonuses, its Ancient one included, and
+// one for card slots its original doesn't have.
 S_Bonuses:
 	if (getarg(0) != originalitem(getarg(0)))
 		mes "- Card slots: " + getitemslots(getarg(0));
-	if (getarg(1) == "")
+	explode(.@key$, getarg(1), ",");
+	if (.@key$[0] + .@key$[3] == "")
 		mes "- No bonuses of its own";
-	explode(.@bonus$, getarg(1), " ");
+	explode(.@bonus$, .@key$[0], " ");
 	for (.@k = 0; .@k < getarraysize(.@bonus$); .@k++) {
 		explode(.@part$, .@bonus$[.@k], ":");
 		mes "- " + callfunc("F_OptionText", atoi(.@part$[0]), atoi(.@part$[1]));
+	}
+	if (.@key$[3] != "") {
+		explode(.@part$, .@key$[3], ":");
+		mes "- Ancient: " + callfunc("F_OptionText", atoi(.@part$[0]), atoi(.@part$[1]));
 	}
 	return;
 }
@@ -272,6 +350,10 @@ OnInit:
 		"Warcry Shadows", "Spellweave Shadows", "Bastion Shadows", "Mending Shadows", "Hive Warden", "Hivebreaker",
 		"Sunforged", "Strangleroot", "Tidebound";
 	$@CollSets = getarraysize($@CollSetName$);
+	query_sql "CREATE TABLE IF NOT EXISTS `rank_log` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`account_id` INT UNSIGNED NOT NULL, `nameid` INT UNSIGNED NOT NULL, `copies` INT UNSIGNED NOT NULL, `knots` "
+		+ "INT UNSIGNED NOT NULL, `dust` INT UNSIGNED NOT NULL, `old_rank` INT UNSIGNED NOT NULL, `new_rank` INT "
+		+ "UNSIGNED NOT NULL, `created` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY (`account_id`, `id`))";
 	end;
 
 // The account variables only arrive at login, after the first stat calculation.
@@ -388,19 +470,112 @@ function	script	F_CollSetFound	{
 	return .@found;
 }
 
-// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique or set piece, 0 to 5, and 0
-// for anything else. pc_unique_rank in src/map/pc.cpp repeats it.
-function	script	F_UniqueRank	{
+// callfunc("F_RankItem", <item ID>): the item whose rank a copy counts for: the one a socketed copy was made from, and
+// the Masterwork a focused form was attuned from (the forms are two to a Masterwork, from 67100, in
+// deploy/masterwork/spec.py).
+function	script	F_RankItem	{
 	.@id = originalitem(getarg(0));
-	if (.@id < 61000 || .@id >= 63000)
+	return .@id >= 67100 && .@id < 68000 ? 67000 + (.@id - 67100) / 2 : .@id;
+}
+
+// callfunc("F_UniqueRank", <item ID>): the attached player's account's rank for a unique, set piece or Masterwork, and
+// 0 for anything else. pc_unique_rank in src/map/pc.cpp repeats it.
+function	script	F_UniqueRank	{
+	.@id = callfunc("F_RankItem", getarg(0));
+	if (.@id < 61000 || (.@id >= 63000 && .@id < 67000) || .@id >= 67100)
 		return 0;
 	return #UniqueRank[.@id - 61000];
 }
 
-// callfunc("F_RankDust", <item>): the Shard Dust the next rank of a unique or set piece takes: 20 for each of its tier
-// (the one its description shows, $@LootGear in loot.txt) and rank.
+// callfunc("F_RankDust", <item>{, <rank>}): the Shard Dust an item's rank takes, by default the next one:
+// 20 for each of its tier (the one its description shows, $@LootGear in loot.txt) and rank, and none past 5.
 function	script	F_RankDust	{
-	return 20 * $@LootGear[originalitem(getarg(0))] * (callfunc("F_UniqueRank", getarg(0)) + 1);
+	.@rank = getarg(1, callfunc("F_UniqueRank", getarg(0)) + 1);
+	return .@rank > 5 ? 0 : 20 * $@LootGear[originalitem(getarg(0))] * .@rank;
+}
+
+// callfunc("F_RankCopies", <rank>): the spare copies a rank takes: one up to 6, then one more each time.
+function	script	F_RankCopies	{
+	return max(getarg(0) - 5, 1);
+}
+
+// callfunc("F_RankNow", <item>): says how far an item is.
+function	script	F_RankNow	{
+	.@id = callfunc("F_RankItem", getarg(0));
+	.@rank = callfunc("F_UniqueRank", .@id);
+	.@given = #RankCopies[.@id - 61000];
+	return getitemname(.@id) + " is at rank " + .@rank + " now" + (.@given ? ", with " + .@given + " of the "
+		+ callfunc("F_RankCopies", .@rank + 1) + " copies for rank " + (.@rank + 1) : "") + ".";
+}
+
+// callfunc("F_CopyNote", <entry>): what keeps a copy, inventory entry <entry> (from getinventorylist), from raising a
+// rank, such as "worn, a favorite", or "" if nothing does.
+function	script	F_CopyNote	{
+	.@e = getarg(0);
+	if (!@inventorylist_identify[.@e])
+		return "not identified";
+	if (@inventorylist_equip[.@e])
+		.@note$ += ", worn";
+	if (@inventorylist_favorite[.@e])
+		.@note$ += ", a favorite";
+	if (@inventorylist_card1[.@e] || @inventorylist_card2[.@e] || @inventorylist_card3[.@e]
+		|| @inventorylist_card4[.@e])
+		.@note$ += ", carded";
+	if (@inventorylist_expire[.@e])
+		.@note$ += ", rented";
+	return substr(.@note$, 2, getstrlen(.@note$) - 1);
+}
+
+// callfunc("F_CopyLost", <entry>): what somebody put into a copy, or found with it, that's lost when it raises a rank,
+// such as "refined to +7, Ancient", or "". Those are only taken one by one (F_MergeCopies).
+function	script	F_CopyLost	{
+	.@e = getarg(0);
+	if (@inventorylist_refine[.@e])
+		.@note$ += ", refined to +" + @inventorylist_refine[.@e];
+	if (@inventorylist_enchantgrade[.@e])
+		.@note$ += ", re-forged";
+	if (@inventorylist_id[.@e] != originalitem(@inventorylist_id[.@e]))
+		.@note$ += ", socketed";
+	if (originalitem(@inventorylist_id[.@e]) != callfunc("F_RankItem", @inventorylist_id[.@e]))
+		.@note$ += ", attuned";
+	// The first bonus's param has both (F_ItemLocks, F_MovedBonus).
+	if (@inventorylist_option_parameter1[.@e] & 15)
+		.@note$ += ", a locked bonus";
+	if (@inventorylist_option_parameter1[.@e] >> 4)
+		.@note$ += ", a moved bonus";
+	for (.@k = 1; .@k <= 5; .@k++)
+		if (inarray(getvariableofnpc(.Option, "Essences#camp"),
+			getd("@inventorylist_option_id" + .@k + "[" + .@e + "]")) >= 0) {
+			.@note$ += ", an Essence";
+			break;
+		}
+	if (callfunc("F_IsCorrupted", @inventorylist_option_id5[.@e]))
+		.@note$ += ", corrupted";
+	if (callfunc("F_AncientParam", @inventorylist_option_parameter2[.@e], @inventorylist_option_parameter3[.@e]))
+		.@note$ += ", Ancient";
+	// The only bonuses an endgame unique has besides its own are the ones fused into it.
+	if (@inventorylist_option_id1[.@e] && callfunc("F_IsEndgame", @inventorylist_id[.@e]))
+		.@note$ += ", fused";
+	return substr(.@note$, 2, getstrlen(.@note$) - 1);
+}
+
+// callfunc("F_CopyScore", <item>, <bonuses>): how good a copy's rolled bonuses (F_EntryBonuses) are, as the sum of each
+// one's percentage of the best that a drop of its tier can have. F_MergeCopies takes the lowest first. copyScore in
+// portal/src/crafting.ts repeats it.
+function	script	F_CopyScore	{
+	explode(.@bonus$, getarg(1), " ");
+	.@tier = callfunc("F_ItemTier", getarg(0));
+	for (.@k = 0; .@k < getarraysize(.@bonus$) && .@bonus$[.@k] != ""; .@k++) {
+		explode(.@part$, .@bonus$[.@k], ":");
+		.@family = getelementofarray(getvariableofnpc(.FamilyOf, "Affixes"), atoi(.@part$[0])) - 1;
+		.@best = callfunc("F_RangeEnd", .@family, .@tier, 0, 1);
+		// A weapon element has no range.
+		if (.@best)
+			.@score += atoi(.@part$[1]) * 100 / .@best;
+		else
+			.@score += 100;
+	}
+	return .@score;
 }
 
 // callfunc("F_RankKnots", <item>): the Deepwood Knots (world_root.txt) that take a spare copy's place for a unique's next
@@ -411,28 +586,33 @@ function	script	F_RankKnots	{
 	return .@id < 62000 && .@rank < 5 ? 3 * $@LootGear[.@id] * (.@rank + 1) : 0;
 }
 
-// callfunc("F_HasRank", <item ID>): whether the item is a unique or set piece, which have ranks. $@LootGear leaves out
-// the Regional Albums, which have IDs among the set pieces'.
+// callfunc("F_HasRank", <item ID>): whether the item is a unique, a set piece or a Masterwork, which have ranks.
+// $@LootGear leaves out the Regional Albums, which have IDs among the set pieces'.
 function	script	F_HasRank	{
-	.@id = originalitem(getarg(0));
-	return .@id >= 61000 && .@id < 63000 && $@LootGear[.@id];
+	.@id = callfunc("F_RankItem", getarg(0));
+	return ((.@id >= 61000 && .@id < 63000) || (.@id >= 67000 && .@id < 67100)) && $@LootGear[.@id];
 }
 
-// F_FindCopies: lists the attached player's account's uniques and set pieces, wherever they are, as @CopyItem,
+// F_FindCopies{ <each>}: lists the attached player's account's uniques, set pieces and Masterworks, wherever they are,
+// as @CopyItem,
 // @CopyCount, @CopyBonuses$ (as F_EntryBonuses gives them), @CopyNote$ (what keeps the copy from raising a rank, or ""
-// if nothing does), @CopyWhere$ (such as "your cart"), @CopyFrom$ (what F_RankUp takes it from) and @CopyKey. Copies
-// alike in item, bonuses and note share an entry, for the one found first: the bag, the cart, Kafra storage, the
-// lockers, then the bags and carts of the other characters. @CopyPlaces$ has every place an entry's copies are in.
-// Returns @Copies, the number of entries, or -1 while a storage window is open or loading. The locker in memory and what
-// the player carries are read as they are now, and the rest as last saved.
+// if nothing does: F_CopyNote), @CopyLost$ (what would be lost with it: F_CopyLost), @CopySpare$ (what F_RankUp knows
+// it by), @CopyWhere$ (such as "your cart"), @CopyFrom$ (what F_UseCopy takes it from) and @CopyKey. Copies alike in
+// item, bonuses and notes share an entry unless <each> is true, for the one found first: the bag, the cart, Kafra
+// storage, the lockers, then the bags and carts of the other characters. @CopyPlaces$ has every place an entry's copies
+// are in. Returns @Copies, the number of entries, or -1 while a storage window is open or loading. The locker in memory
+// and what the player carries are read as they are now, and the rest as last saved.
 function	script	F_FindCopies	{
+	@CopyEach = getarg(0, false);
 	deletearray @CopyItem;
 	deletearray @CopyCount;
 	deletearray @CopyBonuses$;
 	deletearray @CopyNote$;
+	deletearray @CopyLost$;
+	deletearray @CopySpare$;
 	deletearray @CopyWhere$;
 	deletearray @CopyPlaces$;
-	deletearray @CopyLast$;
+	deletearray @CopyAt$;
 	deletearray @CopyFrom$;
 	deletearray @CopyKey;
 	@Copies = 0;
@@ -452,7 +632,8 @@ function	script	F_FindCopies	{
 		} else if (getd("#LockerSlots" + .@place))
 			callsub S_Saved, callfunc("F_LockerTable", .@place), "`account_id` = " + getcharid(3), .@where$;
 	}
-	.@others = query_sql("SELECT `char_id`, `name` FROM `char` WHERE `account_id` = " + getcharid(3) + " AND `char_id` <> "
+	.@others = query_sql("SELECT `char_id`, `name` FROM `char` WHERE `account_id` = " + getcharid(3) + " AND `char_id` "
+		+ "<> "
 		+ getcharid(0) + " AND `online` = 0 ORDER BY `char_num`", .@char, .@name$);
 	for (.@i = 0; .@i < .@others; .@i++)
 		callsub S_Saved, "inventory", "`char_id` = " + .@char[.@i], .@name$[.@i] + "'s bag";
@@ -463,36 +644,47 @@ function	script	F_FindCopies	{
 // S_Listed <from>, <where>: adds the copies in the @inventorylist_* arrays.
 S_Listed:
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
-		if (callfunc("F_HasRank", @inventorylist_id[.@i]))
-			callsub S_Add, @inventorylist_id[.@i], callfunc("F_EntryBonuses", .@i),
-				@inventorylist_identify[.@i] ? callfunc("F_EntryNote", .@i) : "not identified", getarg(1), getarg(0),
-				@inventorylist_idx[.@i];
+		if (!callfunc("F_HasRank", @inventorylist_id[.@i]))
+			continue;
+		.@bonus = callfunc("F_AncientParam", @inventorylist_option_parameter2[.@i],
+			@inventorylist_option_parameter3[.@i]);
+		.@ancient$ = .@bonus ? .@bonus + ":" + callfunc("F_AncientParam", @inventorylist_option_parameter4[.@i],
+			@inventorylist_option_parameter5[.@i]) : "";
+		callsub S_Add, @inventorylist_id[.@i], callfunc("F_EntryBonuses", .@i), callfunc("F_CopyNote", .@i), getarg(1),
+			getarg(0), @inventorylist_idx[.@i], callfunc("F_CopyLost", .@i), @inventorylist_refine[.@i] + ","
+			+ @inventorylist_enchantgrade[.@i] + "," + .@ancient$;
 	}
 	return;
 
 // S_Saved <table>, <whose, in SQL>, <where>: adds the copies in a table, as last saved.
 S_Saved:
 	@inventorylist_count = query_sql("SELECT `id`, `nameid`, `identify`, `equip`, "
-		+ (getarg(0) == "inventory" ? "`favorite`" : "0") + ", `refine`, `enchantgrade`, `expire_time`, `card0`, `card1`, "
-		+ "`card2`, `card3`, `option_id0`, `option_val0`, `option_id1`, `option_val1`, `option_id2`, `option_val2`, "
-		+ "`option_id3`, `option_val3`, `option_id4`, `option_val4` FROM `" + getarg(0) + "` WHERE " + getarg(1)
+		+ (getarg(0) == "inventory" ? "`favorite`" : "0") + ", `refine`, `enchantgrade`, `expire_time`, `card0`, "
+		+ "`card1`, `card2`, `card3`, `option_id0`, `option_val0`, `option_id1`, `option_val1`, `option_id2`, "
+		+ "`option_val2`, `option_id3`, `option_val3`, `option_id4`, `option_val4`, `option_parm0`, "
+		+ "`option_parm1`, `option_parm2`, `option_parm3`, `option_parm4` FROM `" + getarg(0) + "` WHERE " + getarg(1)
 		+ " AND `nameid` >= 61000 ORDER BY `id`", @inventorylist_idx, @inventorylist_id, @inventorylist_identify,
 		@inventorylist_equip, @inventorylist_favorite, @inventorylist_refine, @inventorylist_enchantgrade,
 		@inventorylist_expire, @inventorylist_card1, @inventorylist_card2, @inventorylist_card3, @inventorylist_card4,
 		@inventorylist_option_id1, @inventorylist_option_value1, @inventorylist_option_id2, @inventorylist_option_value2,
 		@inventorylist_option_id3, @inventorylist_option_value3, @inventorylist_option_id4, @inventorylist_option_value4,
-		@inventorylist_option_id5, @inventorylist_option_value5);
+		@inventorylist_option_id5, @inventorylist_option_value5, @inventorylist_option_parameter1,
+		@inventorylist_option_parameter2, @inventorylist_option_parameter3, @inventorylist_option_parameter4,
+		@inventorylist_option_parameter5);
 	callsub S_Listed, getarg(0), getarg(2);
 	return;
 
-// S_Add <item>, <bonuses>, <note>, <where>, <from>, <key>: adds a copy, or counts it if one like it is listed.
+// S_Add <item>, <bonuses>, <note>, <where>, <from>, <key>, <lost>, <refine, gear step and Ancient bonus>: adds a copy,
+// or counts it if one like it is listed.
 S_Add:
-	for (.@k = 0; .@k < @Copies; .@k++)
-		if (@CopyItem[.@k] == getarg(0) && @CopyBonuses$[.@k] == getarg(1) && @CopyNote$[.@k] == getarg(2))
+	.@spare$ = getarg(1) + "," + getarg(7);
+	for (.@k = @CopyEach ? @Copies : 0; .@k < @Copies; .@k++)
+		if (@CopyItem[.@k] == getarg(0) && @CopySpare$[.@k] == .@spare$ && @CopyNote$[.@k] == getarg(2)
+			&& @CopyLost$[.@k] == getarg(6))
 			break;
 	@CopyCount[.@k]++;
-	if (@CopyLast$[.@k] != getarg(3)) {
-		@CopyLast$[.@k] = getarg(3);
+	if (@CopyAt$[.@k] != getarg(3)) {
+		@CopyAt$[.@k] = getarg(3);
 		@CopyPlaces$[.@k] += (.@k < @Copies ? ", " : "") + getarg(3);
 	}
 	if (.@k < @Copies)
@@ -500,6 +692,8 @@ S_Add:
 	@CopyItem[.@k] = getarg(0);
 	@CopyBonuses$[.@k] = getarg(1);
 	@CopyNote$[.@k] = getarg(2);
+	@CopyLost$[.@k] = getarg(6);
+	@CopySpare$[.@k] = .@spare$;
 	@CopyWhere$[.@k] = getarg(3);
 	@CopyFrom$[.@k] = getarg(4);
 	@CopyKey[.@k] = getarg(5);
@@ -507,22 +701,148 @@ S_Add:
 	return;
 }
 
-// callfunc("F_RankUp", <item>, <rank>, <bonuses>): raises a unique or set piece to <rank> with a spare <item> that has
-// exactly those bonuses, from wherever F_FindCopies finds one, or a unique with Deepwood Knots if <bonuses> is "knots",
-// and the Shard Dust. Returns "", or why it did nothing.
+// F_UseCopy <entry>: takes the copy that entry <entry> of F_FindCopies names, for good.
+function	script	F_UseCopy	{
+	.@from$ = @CopyFrom$[getarg(0)];
+	if (.@from$ == "bag")
+		delitemidx @CopyKey[getarg(0)], 1;
+	else if (.@from$ == "0" || atoi(.@from$))
+		delstoreditem atoi(.@from$), @CopyKey[getarg(0)], 1;
+	else
+		query_sql "DELETE FROM `" + .@from$ + "` WHERE `id` = " + @CopyKey[getarg(0)];
+	return;
+}
+
+// F_RankLog <item>, <copies>, <knots>, <dust>, <rank before>: keeps what a rank took for the site's history.
+function	script	F_RankLog	{
+	query_sql "INSERT INTO `rank_log` (`account_id`, `nameid`, `copies`, `knots`, `dust`, `old_rank`, `new_rank`) "
+		+ "VALUES ("
+		+ getcharid(3) + ", " + getarg(0) + ", " + getarg(1) + ", " + getarg(2) + ", " + getarg(3) + ", " + getarg(4)
+		+ ", " + callfunc("F_UniqueRank", getarg(0)) + ")";
+	return;
+}
+
+// callfunc("F_MergeCopies", "<keep>,<item>:<copies>,..."{, <only look>}): gives the Collector up to so many spare
+// copies of each item, "<keep>,all" for every unique and set piece or "<keep>,masterworks" for every Masterwork, and as
+// many ranks as they and the account's Shard Dust are worth. It takes no copy that has a note or would lose something
+// (F_FindCopies), leaves at least <keep> of each item, counting those, and starts with the worst bonuses (F_CopyScore).
+// Returns "", or why it did nothing. @Merged is the number of items, in
+// @MergeItem, @MergeUsed (copies), @MergeFrom and @MergeTo (ranks), @MergeCopies the copies in all and @MergeDust the
+// Shard Dust. If <only look> is true, that's all it does.
+function	script	F_MergeCopies	{
+	freeloop(1);
+	.@look = getarg(1, false);
+	explode(.@arg$, getarg(0), ",");
+	.@keep = max(atoi(.@arg$[0]) + 0, 1);
+	deletearray @MergeItem;
+	deletearray @MergeUsed;
+	deletearray @MergeFrom;
+	deletearray @MergeTo;
+	@Merged = 0;
+	@MergeCopies = 0;
+	@MergeDust = 0;
+	if (callfunc("F_FindCopies", true) < 0)
+		return "Close your storage first.";
+	if (.@arg$[1] == "all" || .@arg$[1] == "masterworks") {
+		.@masterworks = .@arg$[1] == "masterworks";
+		for (.@i = 0; .@i < @Copies; .@i++) {
+			.@id = callfunc("F_RankItem", @CopyItem[.@i]);
+			if (!.@seen[.@id - 61000] && (.@id >= 67000) == .@masterworks) {
+				.@seen[.@id - 61000] = true;
+				.@items++;
+				.@arg$[.@items] = .@id + ":9999";
+			}
+		}
+	} else
+		.@items = getarraysize(.@arg$) - 1;
+	.@dust = F_Have(60006);
+	for (.@a = 1; .@a <= .@items; .@a++) {
+		explode(.@part$, .@arg$[.@a], ":");
+		.@id = atoi(.@part$[0]);
+		.@all = 0;
+		.@spares = 0;
+		for (.@i = 0; .@i < @Copies; .@i++) {
+			if (callfunc("F_RankItem", @CopyItem[.@i]) != .@id)
+				continue;
+			.@all++;
+			if (@CopyNote$[.@i] != "" || @CopyLost$[.@i] != "")
+				continue;
+			.@score = callfunc("F_CopyScore", .@id, @CopyBonuses$[.@i]);
+			for (.@k = .@spares; .@k; .@k--) {
+				if (.@scores[.@k - 1] <= .@score)
+					break;
+				.@scores[.@k] = .@scores[.@k - 1];
+				.@spare[.@k] = .@spare[.@k - 1];
+			}
+			.@scores[.@k] = .@score;
+			.@spare[.@k] = .@i;
+			.@spares++;
+		}
+		.@n = atoi(.@part$[1]);
+		.@n = min(.@n, .@spares, .@all - .@keep);
+		.@from = callfunc("F_UniqueRank", .@id);
+		.@rank = .@from;
+		.@given = #RankCopies[.@id - 61000];
+		.@paid = 0;
+		for (.@used = 0; .@used < .@n; .@used++) {
+			.@cost = callfunc("F_RankDust", .@id, .@rank + 1);
+			if (.@cost > .@dust)
+				break;
+			.@dust -= .@cost;
+			.@paid += .@cost;
+			.@given++;
+			if (.@given >= callfunc("F_RankCopies", .@rank + 1)) {
+				.@given = 0;
+				.@rank++;
+			}
+			if (!.@look)
+				callfunc "F_UseCopy", .@spare[.@used];
+		}
+		if (!.@used)
+			continue;
+		@MergeItem[@Merged] = .@id;
+		@MergeUsed[@Merged] = .@used;
+		@MergeFrom[@Merged] = .@from;
+		@MergeTo[@Merged] = .@rank;
+		@Merged++;
+		@MergeCopies += .@used;
+		@MergeDust += .@paid;
+		if (!.@look) {
+			#UniqueRank[.@id - 61000] = .@rank;
+			#RankCopies[.@id - 61000] = .@given;
+			callfunc "F_RankLog", .@id, .@used, 0, .@paid, .@from;
+		}
+	}
+	if (!@Merged)
+		return "There's no spare copy I can take, or not enough Shard Dust for one.";
+	if (.@look)
+		return "";
+	// The copies go first: taking the dust can move the bag's entries.
+	if (@MergeDust)
+		F_Take(60006, @MergeDust);
+	recalculatestat;
+	savestorage;
+	return "";
+}
+
+// callfunc("F_RankUp", <item>, <rank>, <spare>): gives the Collector a spare <item> toward <rank>, the next one of that
+// unique or set piece: one with exactly those bonuses, refine, gear step and Ancient bonus (@CopySpare$), from wherever
+// F_FindCopies finds it, or for a unique up to rank 5 Deepwood Knots if <spare> is "knots". Up to rank 5 it takes the
+// Shard Dust, too. Returns "", or why it did nothing.
 function	script	F_RankUp	{
 	freeloop(1);
-	.@id = originalitem(getarg(0));
-	if (callfunc("F_UniqueRank", .@id) != getarg(1) - 1)
+	.@id = callfunc("F_RankItem", getarg(0));
+	.@rank = callfunc("F_UniqueRank", .@id);
+	if (.@rank != getarg(1) - 1)
 		return "The rank of your " + getitemname(.@id) + " has changed since. Start over.";
-	if (getarg(1) > 5)
-		return "Your " + getitemname(.@id) + " is at rank 5, the highest there is.";
+	.@knots = getarg(2) == "knots" ? callfunc("F_RankKnots", .@id) : 0;
+	if (getarg(2) == "knots" && !.@knots)
+		return "Deepwood Knots only raise a unique's rank, and only up to 5.";
 	if (callfunc("F_FindCopies") < 0)
 		return "Close your storage first.";
-	.@knots = getarg(2) == "knots" ? callfunc("F_RankKnots", .@id) : 0;
 	for (.@i = 0; .@i < @Copies; .@i++)
-		if (.@knots ? originalitem(@CopyItem[.@i]) == .@id : @CopyItem[.@i] == getarg(0) && @CopyBonuses$[.@i] == getarg(2)
-			&& @CopyNote$[.@i] == "")
+		if (.@knots ? originalitem(@CopyItem[.@i]) == .@id : @CopyItem[.@i] == getarg(0)
+			&& @CopySpare$[.@i] == getarg(2) && @CopyNote$[.@i] == "")
 			break;
 	if (.@i == @Copies)
 		return .@knots ? "You don't have that one anymore." : "That spare copy isn't there anymore.";
@@ -532,30 +852,46 @@ function	script	F_RankUp	{
 	if (F_Have(60006) < .@dust)
 		return "That takes " + .@dust + " Shard Dust, and you have " + F_Have(60006) + ".";
 	// The spare goes first: taking the dust can move the bag's entries.
-	.@from$ = @CopyFrom$[.@i];
 	if (.@knots)
 		F_Take(60776, .@knots);
-	else if (.@from$ == "bag")
-		delitemidx @CopyKey[.@i], 1;
-	else if (.@from$ == "0" || atoi(.@from$))
-		delstoreditem atoi(.@from$), @CopyKey[.@i], 1;
 	else
-		query_sql "DELETE FROM `" + .@from$ + "` WHERE `id` = " + @CopyKey[.@i];
-	F_Take(60006, .@dust);
-	#UniqueRank[.@id - 61000]++;
+		callfunc "F_UseCopy", .@i;
+	if (.@dust)
+		F_Take(60006, .@dust);
+	#RankCopies[.@id - 61000]++;
+	if (#RankCopies[.@id - 61000] >= callfunc("F_RankCopies", .@rank + 1)) {
+		#RankCopies[.@id - 61000] = 0;
+		#UniqueRank[.@id - 61000]++;
+	}
+	callfunc "F_RankLog", .@id, !.@knots, .@knots, .@dust, .@rank;
 	recalculatestat;
 	// The rank is saved along with what paid for it.
 	savestorage;
 	return "";
 }
 
-// F_WebUniqueRank "<item>,<rank>,<bonuses>": raises a unique or set piece to <rank> as F_RankUp does. For the portal
-// (webrequests.txt).
+// F_WebUniqueRank "<item>,<rank>,<spare>": gives a copy of a unique or set piece toward <rank> as F_RankUp does. For
+// the portal (webrequests.txt).
 function	script	F_WebUniqueRank	{
 	explode(.@arg$, getarg(0), ",");
-	.@error$ = callfunc("F_RankUp", atoi(.@arg$[0]), atoi(.@arg$[1]), .@arg$[2]);
+	.@error$ = callfunc("F_RankUp", atoi(.@arg$[0]), atoi(.@arg$[1]), .@arg$[2] == "knots" ? "knots" :
+		.@arg$[2] + "," + .@arg$[3] + "," + .@arg$[4] + "," + .@arg$[5]);
 	if (.@error$ != "")
 		return .@error$;
 	@web_ok = 1;
-	return getitemname(originalitem(atoi(.@arg$[0]))) + " is at rank " + .@arg$[1] + " now.";
+	return callfunc("F_RankNow", atoi(.@arg$[0]));
+}
+
+// F_WebUniqueMerge "<keep>,<item>:<copies>,...": gives many spare copies at once as F_MergeCopies does. For the portal.
+function	script	F_WebUniqueMerge	{
+	.@error$ = callfunc("F_MergeCopies", getarg(0));
+	if (.@error$ != "")
+		return .@error$;
+	@web_ok = 1;
+	for (.@i = 0; .@i < @Merged; .@i++)
+		.@ranks += @MergeTo[.@i] - @MergeFrom[.@i];
+	return @MergeCopies + (@MergeCopies == 1 ? " copy" : " copies") + " of " + @Merged
+		+ (@Merged == 1 ? " item" : " items") + " went to the Collector"
+		+ (@MergeDust ? ", with " + @MergeDust + " Shard Dust" : "") + (.@ranks ? ", for " + .@ranks
+		+ (.@ranks == 1 ? " rank." : " ranks.") : ". That isn't enough for another rank yet.");
 }

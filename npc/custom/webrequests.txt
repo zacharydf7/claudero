@@ -59,7 +59,8 @@ function	script	F_WebApply	{
 		"Refine", "Reforge", "Fuse", "PullCards", "Salvage", "SalvageOne", "Craft", "CraftKeep", "Reset", "StatUp", "SkillUp",
 		"SkillPlan", "PageKey", "PageRune", "AlbumRegister", "AlbumRank", "AlbumTrade", "AlbumSalvage", "LockerBuy",
 		"LockerGrow", "LockerName", "LockerKinds", "RestockBuy", "RelicBuy", "RelicDust", "RelicBoots",
-		"CaneDust", "UniqueBuy", "UniqueRank", "Repair", "Crate", "AtlasTake", "AtlasDrop", "Garden", "RiftGo";
+		"CaneDust", "UniqueBuy", "UniqueRank", "UniqueMerge", "Repair", "Crate", "AtlasTake", "AtlasDrop",
+		"Garden", "RiftGo";
 	@web_ok = 0;
 	if (inarray(.@kinds$, .@kind$) < 0)
 		.@msg$ = "The game doesn't know that request.";
