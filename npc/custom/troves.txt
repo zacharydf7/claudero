@@ -1,0 +1,478 @@
+//===== rAthena Script =======================================
+//= Troves
+//===== Description: =========================================
+//= Rare deposits that a kill can uncover on any map with stars (#335), for everybody there to open. Six kinds, each
+//= with its own light, contents and way to open it. An hour of hunting finds about one.
+//= - The chance follows the time hunted, not the kills: each kill rolls for the seconds since the map's last one, up to
+//=   $@TroveLull, so everybody on a map finds as many together as one player would. Nothing raises it.
+//= - One stands on a map at a time, for $@TroveStays seconds, and everybody there gets its full contents once. It goes
+//=   early when nobody there has anything left to take.
+//= - An account's first comes within $@TroveFirst seconds of its own hunting (#TroveTime, or -1 once one has turned up)
+//=   and is a Coin Pot, with a line on what troves are.
+//= - Shards, Tempering Stones, Warding Seals and catalysts follow F_OverLevel (loot.txt): where they'd hardly drop for
+//=   the finder of a geode or a stash, a Coin Pot turns up instead, and anybody else that far above the map gets zeny.
+//= #Troves[<kind>] counts what the account has opened, and #Troves[0] all of them, which opens the site's guide. All
+//= six kinds give the title A Nose for Gold.
+//= deploy/test_troves.py measures the zeny they add. deploy/troves/lights.py made the lights.
+//============================================================
+
+-	script	Troves	-1,{
+	end;
+
+OnInit:
+	// Each kind's name, the look and the light it has (deploy/sprites/trove_*.json, deploy/troves/lights.py), and the
+	// color of its messages and of its mark on the minimap
+	setarray $@TroveKind$[1], "Coin Pot", "Shard Geode", "Smith's Stash", "Stray Parcel", "Trophy Post", "King's Hoard";
+	setarray $@TroveLook[1], 31688, 31689, 31690, 31691, 31692, 31693;
+	setarray $@TroveLight[1], HAT_EF_2019RTC1ST_TW, HAT_EF_2019RTC1ST_TW, HAT_EF_2019RTC2ST_TW, HAT_EF_2019RTC2ST_TW,
+		HAT_EF_2019RTC3ST_TW, HAT_EF_C_2020RTC_IMP_TW;
+	setarray $@TroveColor[1], 0xFFFFFF, 0xFFFFFF, 0x77BBFF, 0x77BBFF, 0xCC88FF, 0xFFE070;
+	// The chance of each for a second hunted, out of 1080000: one every 2, 4, 6, 12, 15 and 75 hours
+	setarray $@TroveOdds[1], 150, 75, 50, 25, 20, 4;
+	$@TroveLull = 20;
+	$@TroveFirst = 1800;
+	$@TroveStays = 300;
+	$@TroveGrace = 120;	// more for whoever is still choosing when it goes
+	$@TroveMark = 85;	// on the minimap: free on every map with stars, where the client reads an ID's lowest 8 bits
+
+	// What ten minutes on the zeny map of a level's band make (deploy/test_zeny.py)
+	setarray $@TroveLevel, 1, 15, 30, 45, 65, 80, 95, 130, 170, 205, 225, 245, 265;
+	setarray $@TroveZeny, 10000, 75000, 85000, 230000, 235000, 330000, 345000, 375000, 405000, 460000, 560000, 560000,
+		650000;
+	$@TroveBlows = 10;
+
+	// A geode's taps: what each brings out, how many, and the chance in percent that it holds for it
+	setarray $@TroveShard, 60001, 60002, 60004, 60003, 60005;
+	setarray $@TroveShards, 3, 2, 2, 2, 2;
+	setarray $@TroveHolds, 100, 80, 70, 60, 50;
+
+	$@TroveStones = 5;
+	setarray $@TroveParcel, 12208, 12208, 14592, 14592, 12210;	// Battle Manual, JOB Battle Manual, Bubble Gum
+	setarray $@TroveFood, 12202, 12203, 12204, 12205, 12206, 12207;	// a sixth of the time, one of each +10 dish
+
+	// A hoard's zeny in Coin Pots, its monsters, for how many seconds each one that falls bursts, and how many bursts
+	// make a Coin Pot
+	$@TroveHoardPots = 6;
+	$@TroveRush = 20;
+	$@TroveRushTime = 20;
+	$@TroveBursts = 5;
+	end;
+
+// Every second while a trove stands anywhere: takes away the ones that are over, and every third second marks the
+// others for everybody who has something left to take.
+OnTimer1000:
+	.Beat = (.Beat + 1) % 3;
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < getarraysize($@TroveMap$); .@i++) {
+		if ($@TroveMap$[.@i] == "")
+			continue;
+		.@left = 0;
+		.@n = getmapunits(BL_PC, $@TroveMap$[.@i], .@gids);
+		for (.@p = 0; .@p < .@n; .@p++)
+			.@left += !getd("$@TroveDone_" + .@i + "[" + .@gids[.@p] + "]");
+		if (.@now >= $@TroveRushEnds[.@i])
+			callsub S_RushOver, .@i;
+		if (.@now >= $@TroveEnds[.@i] + $@TroveGrace || (.@n && !.@left && .@now >= $@TroveRushEnds[.@i])) {
+			callsub S_Close, .@i;
+			continue;
+		}
+		.@standing = true;
+		if (.@now >= $@TroveEnds[.@i]) {
+			if (!$@TroveShut[.@i]) {
+				$@TroveShut[.@i] = true;
+				disablenpc $@TroveNpc$[.@i];
+				viewpointmap $@TroveMap$[.@i], 2, 0, 0, $@TroveMark, 0;
+			}
+			continue;
+		}
+		if (.Beat)
+			continue;
+		for (.@p = 0; .@p < .@n; .@p++) {
+			.@open = !getd("$@TroveDone_" + .@i + "[" + .@gids[.@p] + "]");
+			viewpoint .@open ? 1 : 2, $@TroveX[.@i], $@TroveY[.@i], $@TroveMark, $@TroveColor[$@TroveIs[.@i]],
+				convertpcinfo(.@gids[.@p], CPC_CHAR);
+		}
+	}
+	if (.@standing)
+		initnpctimer;
+	else
+		stopnpctimer;
+	end;
+
+// S_RushOver <slot>: takes away what's left of a hoard's monsters.
+S_RushOver:
+	copyarray .@mobs, getd("$@TroveMob_" + getarg(0)), $@TroveRush;
+	deletearray getd("$@TroveMob_" + getarg(0));
+	for (.@m = 0; .@m < getarraysize(.@mobs); .@m++)
+		if (.@mobs[.@m] && unitexists(.@mobs[.@m]))
+			unitkill .@mobs[.@m];
+	return;
+
+// S_Close <slot>: takes a trove off its map.
+S_Close:
+	.@s = getarg(0);
+	viewpointmap $@TroveMap$[.@s], 2, 0, 0, $@TroveMark, 0;
+	unloadnpc $@TroveNpc$[.@s];
+	deletearray getd("$@TroveDone_" + .@s);
+	deletearray getd("$@TroveStep_" + .@s);
+	deletearray getd("$@TroveFits_" + .@s);
+	$@TroveMap$[.@s] = "";
+	return;
+}
+
+// Every trove is a copy of this, named for its kind and its slot in $@TroveMap$. $@TroveNpc$ has its unique name.
+-	script	Trove#trove	-1,{
+	callfunc "F_TroveOpen", atoi(replacestr(strnpcinfo(2), "trove", ""));
+	end;
+}
+
+// F_TroveZeny <level>: what ten minutes on the zeny map for that level make.
+function	script	F_TroveZeny	{
+	.@i = getarraysize($@TroveLevel) - 1;
+	while (.@i && getarg(0) < $@TroveLevel[.@i])
+		.@i--;
+	if (.@i == getarraysize($@TroveLevel) - 1)
+		return $@TroveZeny[.@i];
+	return $@TroveZeny[.@i] + ($@TroveZeny[.@i + 1] - $@TroveZeny[.@i]) * (getarg(0) - $@TroveLevel[.@i])
+		/ ($@TroveLevel[.@i + 1] - $@TroveLevel[.@i]);
+}
+
+// F_TroveKill <monster>, <x>, <y>, <elite>, <account ids>, <count>, <level>, ...: a kill hook (killhook.txt). It rolls
+// for a trove, and bursts what a hoard called.
+function	script	F_TroveKill	{
+	.@map$ = strcharinfo(3);
+	.@slot = inarray($@TroveMap$, .@map$);
+	if (.@slot >= 0) {
+		if (gettimetick(2) < $@TroveRushEnds[.@slot])
+			callfunc "F_TroveBurst", .@slot, killedgid, getarg(1), getarg(2), getarg(4), getarg(5);
+		return;
+	}
+	if (callfunc("F_StarAt", .@map$) < 0 || callfunc("F_XmasMap", .@map$) || !getmonsterinfo(getarg(0), MOB_BASEEXP))
+		return;
+	.@last$ = "$@TroveLast_" + .@map$;
+	.@now = gettimetick(2);
+	.@mine = min($@TroveLull, .@now - @TroveAt);
+	.@time = min(.@mine, .@now - getd(.@last$));
+	setd .@last$, .@now;
+	@TroveAt = .@now;
+	.@roll = rand(1080000);
+	for (.@i = 1; .@i < getarraysize($@TroveOdds) && !.@kind; .@i++) {
+		.@roll -= $@TroveOdds[.@i] * .@time;
+		if (.@roll < 0)
+			.@kind = .@i;
+	}
+	if (!#Troves[0] && #TroveTime >= 0) {
+		#TroveTime += .@mine;
+		.@kind = .@kind || #TroveTime >= $@TroveFirst;
+	}
+	if (!.@kind)
+		return;
+	if ((.@kind == 2 || .@kind == 3) && rand(100) >= callfunc("F_OverLevel", BaseLevel - getarg(6)))
+		.@kind = 1;
+	callfunc "F_TroveUncover", .@kind, getarg(6), getarg(0);
+	return;
+}
+
+// F_TroveUncover <kind>, <level>, <monster>: a trove beside the attached player, for everybody on the map. None while a
+// boss is near.
+function	script	F_TroveUncover	{
+	if (callfunc("F_BossNear"))
+		return;
+	getmapxy(.@map$, .@x, .@y);
+	getfreecell .@map$, .@tx, .@ty, .@x, .@y, 3, 3, 2;
+	.@slot = max(0, inarray($@TroveMap$, ""));
+	if ($@TroveMap$[.@slot] != "")
+		.@slot = getarraysize($@TroveMap$);
+	.@npc$ = duplicate("Trove#trove", .@map$, .@tx, .@ty, $@TroveKind$[getarg(0)] + "#trove" + .@slot,
+		$@TroveLook[getarg(0)], DIR_SOUTHWEST);
+	if (.@npc$ == "")
+		return;
+	$@TroveNpc$[.@slot] = .@npc$;
+	$@TroveShut[.@slot] = false;
+	$@TroveMap$[.@slot] = .@map$;
+	$@TroveIs[.@slot] = getarg(0);
+	$@TroveMapLevel[.@slot] = getarg(1);
+	$@TroveFrom[.@slot] = getarg(2);
+	$@TroveFinder[.@slot] = getcharid(3);
+	$@TroveX[.@slot] = .@tx;
+	$@TroveY[.@slot] = .@ty;
+	$@TroveEnds[.@slot] = gettimetick(2) + $@TroveStays;
+	$@TroveRushEnds[.@slot] = 0;
+	hateffect $@TroveLight[getarg(0)], true, getnpcid(0, .@npc$);
+	specialeffect EF_MAPPILLAR2, AREA, .@npc$;
+	#TroveTime = -1;
+
+	.@what$ = "a " + $@TroveKind$[getarg(0)];
+	.@color = $@TroveColor[getarg(0)];
+	.@finder$ = strcharinfo(0);
+	.@me = getcharid(3);
+	.@n = getmapunits(BL_PC, .@map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == .@me || !attachrid(.@gids[.@i]))
+			continue;
+		announce .@finder$ + " uncovered " + .@what$ + "! There's plenty for you, too. It's marked on your minimap.",
+			bc_self, .@color;
+		soundeffect "effect\\ef_angelus.wav", 0;
+	}
+	attachrid .@me;
+	announce "You uncovered " + .@what$ + "! It's right beside you.", bc_self, .@color;
+	soundeffect "effect\\ef_angelus.wav", 0;
+	if (!#Troves[0])
+		dispbottom "Troves like this can turn up wherever you hunt. The color of the light says how rare one is. " +
+			"Click on it to open it. It stays for " + $@TroveStays / 60 + " minutes.", 0xFFE070;
+	donpcevent "Troves::OnTimer1000";
+	return;
+}
+
+// F_TroveOpen <slot>: the attached player goes at the trove they clicked.
+function	script	F_TroveOpen	{
+	.@slot = getarg(0);
+	.@kind = $@TroveIs[.@slot];
+	.@aid = getcharid(3);
+	.@done$ = "$@TroveDone_" + .@slot + "[" + .@aid + "]";
+	if (getd(.@done$))
+		return;
+	.@npc$ = strnpcinfo(3);
+	.@color = $@TroveColor[.@kind];
+	.@zeny = callfunc("F_TroveZeny", BaseLevel);
+	getmapxy(.@map$, .@x, .@y);
+	// Whether it has anything for somebody of their level, rolled once. The finder's roll for a geode or a stash was
+	// made when it turned up.
+	.@fits$ = "$@TroveFits_" + .@slot + "[" + .@aid + "]";
+	if (!getd(.@fits$))
+		setd .@fits$, .@kind < 4 && .@aid == $@TroveFinder[.@slot]
+			|| rand(100) < callfunc("F_OverLevel", BaseLevel - $@TroveMapLevel[.@slot]) ? 1 : 2;
+	.@useful = getd(.@fits$) == 1;
+
+	switch (.@kind) {
+	case 1:
+		.@step$ = "$@TroveStep_" + .@slot + "[" + .@aid + "]";
+		.@blow = getd(.@step$) + 1;
+		setd .@step$, .@blow;
+		soundeffect "_hit_mace.wav", 0;
+		specialeffect EF_HIT2, SELF, .@npc$;
+		specialeffect EF_STEALCOIN, SELF, .@npc$;
+		Zeny += .@zeny / $@TroveBlows;
+		dispbottom "Blow " + .@blow + " of " + $@TroveBlows + ": " + callfunc("F_InsertComma", .@zeny / $@TroveBlows) +
+			" zeny.", .@color;
+		if (.@blow < $@TroveBlows)
+			return;
+		specialeffect EF_COIN, SELF, .@npc$;
+		break;
+
+	case 2:
+		if (!.@useful) {
+			callfunc "F_TroveOld", .@zeny;
+			break;
+		}
+		.@step$ = "$@TroveStep_" + .@slot + "[" + .@aid + "]";
+		.@tap = getd(.@step$);
+		setd .@step$, .@tap + 1;
+		soundeffect "_hit_mace.wav", 0;
+		if (rand(100) >= $@TroveHolds[.@tap]) {
+			specialeffect EF_ICECRASH, SELF, .@npc$;
+			dispbottom "Tap " + (.@tap + 1) + ": the geode shatters. What's out of it is yours.", .@color;
+			break;
+		}
+		specialeffect EF_HIT2, SELF, .@npc$;
+		for (.@i = 0; .@i < $@TroveShards[.@tap]; .@i++)
+			makeitem $@TroveShard[.@tap], 1, .@map$, .@x, .@y, true, getcharid(0);
+		dispbottom "Tap " + (.@tap + 1) + ": " + $@TroveShards[.@tap] + " " + getitemname($@TroveShard[.@tap]) + "s.",
+			.@color;
+		if (.@tap + 1 < getarraysize($@TroveHolds)) {
+			dispbottom "It's cracking. The next tap goes well " + $@TroveHolds[.@tap + 1] + "% of the time.", .@color;
+			return;
+		}
+		dispbottom "That was the last of it, and it never broke.", .@color;
+		break;
+
+	case 3:
+		if (!.@useful) {
+			callfunc "F_TroveOld", .@zeny;
+			break;
+		}
+		if (!callfunc("F_TroveStash", .@slot))
+			return;
+		break;
+
+	case 4:
+		progressbar "77BBFF", 2;
+		mes "^777777It's addressed to \"" + callfunc("F_Rand", "Mrs. Underhill", "Osric the Younger",
+			"Whoever Finds It", "Fenrir (no, the other one)", "The Third Door on the Left", "Aunt Brynhild") +
+			"\", and it has been rained on for " + rand(2, 40) + " years. Nobody's coming for it now.^000000";
+		close2;
+		if (rand(6) == 0)
+			for (.@i = 0; .@i < getarraysize($@TroveFood); .@i++)
+				callfunc "F_GiveOrDrop", $@TroveFood[.@i], 1;
+		else
+			callfunc "F_GiveOrDrop", $@TroveParcel[rand(getarraysize($@TroveParcel))], 1;
+		break;
+
+	case 5:
+		progressbar "CC88FF", 2;
+		.@marks = rand(10) ? 15 : 50;
+		#CASHPOINTS += .@marks;
+		specialeffect EF_COIN, SELF, .@npc$;
+		dispbottom "You take " + .@marks + " Marks off the post. Whoever hung them there has stopped counting.",
+			.@color;
+		break;
+
+	case 6:
+		progressbar "FFE070", 3;
+		specialeffect EF_POKJUK;
+		if (!$@TroveRushEnds[.@slot])
+			callfunc "F_TroveRush", .@slot;
+		callfunc "F_TroveHoard", .@zeny, .@useful, $@TroveMapLevel[.@slot], .@map$, .@x, .@y;
+		break;
+	}
+
+	setd .@done$, 1;
+	cloakonnpcself .@npc$;
+	viewpoint 2, 0, 0, $@TroveMark, 0;
+	#Troves[0] = #Troves[0] + 1;
+	#Troves[.@kind] = #Troves[.@kind] + 1;
+	if (#Troves[.@kind] > 1)
+		return;
+	for (.@i = 1; .@i < getarraysize($@TroveKind$); .@i++)
+		.@kinds += #Troves[.@i] > 0;
+	dispbottom "That's " + .@kinds + " of the " + (getarraysize($@TroveKind$) - 1) + " kinds of trove." +
+		(.@kinds == 1 ? " The site's Guide has a page on them now." : ""), 0xFFE070;
+	if (.@kinds == getarraysize($@TroveKind$) - 1 && !achievementexists(290013))
+		achievementcomplete 290013;	// the title A Nose for Gold
+	return;
+}
+
+// F_TroveOld <zeny>: what a geode or a stash holds for somebody far above its map.
+function	script	F_TroveOld	{
+	Zeny += getarg(0);
+	specialeffect EF_STEALCOIN, SELF, strnpcinfo(3);
+	dispbottom "You've outgrown what's in it, but somebody hid " + callfunc("F_InsertComma", getarg(0)) +
+		" zeny under it.", 0xFFFFFF;
+	return;
+}
+
+// F_TroveStone <level>: the Tempering Stone that monsters of the level drop.
+function	script	F_TroveStone	{
+	copyarray .@level, getvariableofnpc(.MaterialLevel, "Loot"), 128;
+	copyarray .@stone, getvariableofnpc(.RefineStones, "Loot"), 128;
+	copyarray .@band, getvariableofnpc(.BandStones, "Loot"), 128;
+	.@i = getarraysize(.@level) - 1;
+	while (.@i && getarg(0) < .@level[.@i])
+		.@i--;
+	return .@band[.@i] ? .@band[.@i] : .@stone[.@i];
+}
+
+// F_TroveStash <slot>: the attached player picks one of a stash's three. Returns false when they leave it for later.
+function	script	F_TroveStash	{
+	.@stone = callfunc("F_TroveStone", $@TroveMapLevel[getarg(0)]);
+	.@seals = 1 + ($@TroveMapLevel[getarg(0)] >= 105);
+	mes "^777777Somebody meant to come back for this. You can take ^0000FFone^777777 of the three.^000000";
+	next;
+	switch (select($@TroveStones + " " + getitemname(.@stone) + "s", .@seals + " Warding Seal" +
+		(.@seals > 1 ? "s" : ""), "2 catalysts of your choice", "Leave it for now")) {
+	case 1:
+		close2;
+		callfunc "F_GiveOrDrop", .@stone, $@TroveStones;
+		return true;
+	case 2:
+		close2;
+		callfunc "F_GiveOrDrop", 60056, .@seals;
+		return true;
+	case 3:
+		for (.@i = 60186; .@i <= 60205; .@i++)
+			.@menu$ += getitemname(.@i) + ":";
+		while (.@n < 2) {
+			mes .@n ? "^777777And the other one?^000000" : "^777777Which one first?^000000";
+			next;
+			.@pick[.@n] = 60185 + select(.@menu$);
+			.@n++;
+		}
+		mes "^777777" + getitemname(.@pick[0]) + " and " + getitemname(.@pick[1]) + ".^000000";
+		close2;
+		callfunc "F_GiveOrDrop", .@pick[0], 1;
+		callfunc "F_GiveOrDrop", .@pick[1], 1;
+		return true;
+	}
+	close2;
+	return false;
+}
+
+// F_TroveHoard <zeny>, <useful>, <level>, <map>, <x>, <y>: a hoard's contents for the attached player.
+function	script	F_TroveHoard	{
+	.@zeny = getarg(0) * $@TroveHoardPots * (getarg(1) ? 1 : 2);
+	Zeny += .@zeny;
+	#CASHPOINTS += 25;
+	dispbottom "The hoard holds " + callfunc("F_InsertComma", .@zeny) + " zeny, 25 Marks and more.", 0xFFE070;
+	makeitem 12208, 1, getarg(3), getarg(4), getarg(5), true, getcharid(0);
+	if (!getarg(1))
+		return;
+	setarray .@item, callfunc("F_TroveStone", getarg(2)), 60056, 60003, 60005;
+	setarray .@many, 10, 2, 3, 2;
+	for (.@i = 0; .@i < getarraysize(.@item); .@i++)
+		for (.@n = 0; .@n < .@many[.@i]; .@n += .@pile) {
+			.@pile = .@i ? 1 : 2;
+			makeitem .@item[.@i], .@pile, getarg(3), getarg(4), getarg(5), true, getcharid(0);
+		}
+	return;
+}
+
+// F_TroveRush <slot>: the map's own monsters come for a hoard, too greedy to hurt anybody, and everybody online hears
+// of it and gets ten more minutes of Bubble Gum.
+function	script	F_TroveRush	{
+	.@slot = getarg(0);
+	getmapxy(.@map$, .@x, .@y);
+	.@me = getcharid(3);
+	.@star = callfunc("F_StarAt", .@map$);
+	explode(.@ids$, $@StarMobs$[.@star], " ");
+	.@n = getarraysize(.@ids$) - 1;	// the list starts with a space
+	if (.@n < 1) {	// a map can have none that count for its stars, so more of what uncovered the hoard come
+		.@ids$[1] = $@TroveFrom[.@slot];
+		.@n = 1;
+	}
+	for (.@i = 0; .@i < $@TroveRush; .@i++) {
+		areamonster .@map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", atoi(.@ids$[1 + rand(.@n)]), 1;
+		.@gid = $@mobid[0];
+		setunitdata .@gid, UMOB_ATKMIN, 1;
+		setunitdata .@gid, UMOB_ATKMAX, 1;
+		setunitdata .@gid, UMOB_MATKMIN, 1;
+		setunitdata .@gid, UMOB_MATKMAX, 1;
+		setd "$@TroveMob_" + .@slot + "[" + .@i + "]", .@gid;
+		unitattack .@gid, .@me;
+	}
+	$@TroveRushEnds[.@slot] = gettimetick(2) + $@TroveRushTime;
+	announce strcharinfo(0) + " has opened a King's Hoard in " + $@StarNames$[.@star] + "! Ten minutes of Bubble Gum " +
+		"for everybody online.", bc_all, 0xFFE070;
+	announce "Monsters rush in for the gold! For " + $@TroveRushTime + " seconds, each of them bursts into more when " +
+		"you kill it.", bc_self, 0xFFE070;
+	.@n = getunits(BL_PC, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		.@left = getstatus(SC_ITEMBOOST) ? getstatus(SC_ITEMBOOST, 5) : 0;
+		if (.@left < 0)	// without an end (@setdroprate)
+			continue;
+		sc_start SC_ITEMBOOST, .@left + 600000, 100;
+	}
+	attachrid .@me;
+	return;
+}
+
+// F_TroveBurst <slot>, <game ID>, <x>, <y>, <account ids>, <count>: one of a hoard's monsters bursts for each of them.
+function	script	F_TroveBurst	{
+	.@mobs$ = "$@TroveMob_" + getarg(0);
+	.@at = inarray(getd(.@mobs$), getarg(1));
+	if (.@at < 0)
+		return;
+	setd .@mobs$ + "[" + .@at + "]", 0;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (!attachrid(getelementofarray(getarg(4), .@i)))
+			continue;
+		.@zeny = callfunc("F_TroveZeny", BaseLevel) / $@TroveBursts;
+		Zeny += .@zeny;
+		dispbottom callfunc("F_InsertComma", .@zeny) + " zeny.", 0xFFE070;
+		specialeffect2 EF_STEALCOIN;
+		if (rand(100) < callfunc("F_OverLevel", BaseLevel - $@TroveMapLevel[getarg(0)]))
+			makeitem $@TroveShard[rand(3)], 1, strcharinfo(3), getarg(2), getarg(3), true, getcharid(0);
+	}
+	return;
+}

@@ -191,12 +191,8 @@ function	script	F_GatherUncover	{
 			return;
 		unloadnpc @GatherNpc$;
 	}
-	.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@near);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@near[.@i], .@unit;
-		if (.@unit[UMOB_MODE] & MD_STATUSIMMUNE)
-			return;
-	}
+	if (callfunc("F_BossNear"))
+		return;
 	@GatherNpc$ = duplicate_dynamic($@GatherSpot$[getarg(0)] + "#gather");
 	if (@GatherNpc$ == "")
 		return;

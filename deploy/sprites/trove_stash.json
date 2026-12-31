@@ -1,0 +1,12 @@
+{
+  "sprite": "TROVE_STASH", "id": 31690, "model": "model.fbx", "texture": "texture_base_color.png", "height": 100, "saturation": 0.85,
+  "sounds": {"attack": "monster_plant.wav", "hurt": "flora_damage.wav", "die": "flora_die.wav"},
+  "actions": [
+    {"name": "idle", "delay": 140, "roll": [0, 0, 0, 0, 0, 0, 0, 0],
+     "stretch": [1, 1.006, 1.01, 1.006, 1, 0.994, 0.99, 0.994], "spin": [45, 45, 45, 45, 45, 45, 45, 45]},
+    {"name": "walk", "delay": 140, "stretch": [1], "spin": [45]},
+    {"name": "attack", "delay": 140, "hit": 0, "stretch": [1], "spin": [45]},
+    {"name": "hurt", "delay": 140, "stretch": [1], "spin": [45]},
+    {"name": "die", "delay": 140, "stretch": [1], "spin": [45]}
+  ]
+}

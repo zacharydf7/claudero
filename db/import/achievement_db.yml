@@ -119,3 +119,9 @@ Body:
     Rewards:
       TitleId: 1111
     Score: 20
+  # All six kinds of trove (npc/custom/troves.txt)
+  - Id: 290013
+    Name: A Nose for Gold
+    Rewards:
+      TitleId: 1112
+    Score: 20

@@ -51,6 +51,7 @@ import { isImage, MAX_FILE_BYTES, MAX_FILE_MB, MAX_FILES, parseFiles } from "./f
 import type { HuntData } from "./hunt.ts";
 import { GUIDE_OPENS, type Guide } from "./guides.ts";
 import { trainingCard, trainingTests } from "./training.ts";
+import { trovesOpened } from "./troves.ts";
 import { WIKI_KINDS, type WikiKind, type WikiPage } from "./wiki.ts";
 import { indexWiki } from "./wikiIndex.ts";
 import { withMentions, wikiIndexPage, wikiPage } from "./wikiViews.ts";
@@ -426,7 +427,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/guide/:slug", async (c) => {
     const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
-    return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug)));
+    const troves = guide.slug === "troves" &&
+      (await store.accountNumbers(c.get("account")!.accountId, ["#Troves"])).get("#Troves");
+    return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug),
+      troves ? trovesOpened(troves) : ""));
   });
 
   const wikiIndex = indexWiki(wiki, guides, database, acts, journal.bestiary);

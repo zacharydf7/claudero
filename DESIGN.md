@@ -361,6 +361,24 @@ random, so gear keeps improving between drops and there's a reason to keep every
   worth 20 more.
 - Not Like I Remember (98015) introduces them, and nothing is locked behind it.
 
+## The Troves
+
+- Troves (npc/custom/troves.txt, #335) are something to open, next to drops and elites: six kinds of deposit that a kill
+  can uncover on any map with stars, about one an hour. The pillar's color gives away how rare it is before anybody can
+  see what it is.
+- The chance follows the seconds hunted and not the kills, for the map as a whole, so slow and fast builds find the same,
+  a party finds as many as one player, and one-hit kills on low maps gain nothing. Nothing raises it. Everybody on the
+  map gets the full contents, so company only adds.
+- What they add to an hour in a level's band: about 10% of its zeny map's zeny, about 12% of its shards, up to a sixth
+  of its Tempering Stones, and 1.6 Marks next to about 20 (deploy/test_troves.py has the zeny). Zeny goes by the opener's
+  level, and what upgrades gear by the map's, with the loot rules' roll for somebody far above it.
+- A player's first comes within half an hour of their own hunting and is a Coin Pot, with a line on what troves are.
+  That's all the teaching there is: no quest, and the site's guide opens with it.
+- A trove goes after five minutes, or once everybody on its map has opened it. A dialog that's still open then has two
+  more minutes, since a player whose NPC is gone can't move until the dialog times out.
+- Their lights are hat effects on the NPC, in files that the client's table names but doesn't have
+  (deploy/troves/lights.py), so they show for everybody who comes by later, too.
+
 ## Refining
 
 Refining is a second way to improve gear, and a sink for zeny and materials late in the game.

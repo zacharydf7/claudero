@@ -268,7 +268,8 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     uniques: UNIQUES,
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
-      parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood.")],
+      parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood."),
+      parseGuide("troves", "# Troves\n\nPots.")],
     wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
     builds: loadBuildGuides(),
@@ -398,6 +399,15 @@ test("guide_ShouldHideAFeaturesGuide_WhenTheAccountHasNotMetTheFeature", async (
   store.accountNumberVars.set(2000000, new Map([["#A2SunCoin", [2]]]));
   assert.equal((await get("/guide/sun-coins", cookie)).status, 200);
   assert.match(await (await get("/guide", cookie)).text(), /Sun Coins/);
+});
+
+test("guide_ShouldCountTheTrovesOfEachKind_WhenTheAccountHasOpenedSome", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  assert.equal((await get("/guide/troves", cookie)).status, 404);
+  store.accountNumberVars.set(2000000, new Map([["#Troves", [6, 4, 0, 2]]]));
+  const body = await (await get("/guide/troves", cookie)).text();
+  assert.match(body, /opened 6: Coin Pot 4, Shard Geode 0, Smith&#39;s Stash 2, Stray Parcel 0, Trophy Post 0, King&#39;s Hoard 0\./);
 });
 
 test("guide_ShouldOpenOnlyForItsOwnBit_WhenTheFeatureIsOneOfABitmask", async () => {

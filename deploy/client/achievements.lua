@@ -186,3 +186,17 @@ achievement_tbl[290012] = {
 	reward = { title = 1111 },
 	score = 20
 }
+achievement_tbl[290013] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "A Nose for Gold",
+	content = {
+		summary = "Open all six kinds of trove.",
+		details = "Open a trove of each of the six kinds that can turn up wherever you hunt."
+	},
+	resource = { [1] = { text = "Open all six kinds of trove" } },
+	reward = { title = 1112 },
+	score = 20
+}

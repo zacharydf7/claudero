@@ -22,7 +22,7 @@ class LevelPenaltyTests(unittest.TestCase):
     def test_over_level_should_only_cut_what_upgrades_gear_when_a_kill_or_a_chest_pays(self):
         texts = {path.name: path.read_text(encoding='utf-8') for path in CUSTOM.glob('*.txt')}
         self.assertEqual({name for name, text in texts.items() if 'callfunc("F_OverLevel"' in text},
-                         {'loot.txt', 'instances.txt'})
+                         {'loot.txt', 'instances.txt', 'troves.txt'})
         shards = {str(item) for item in range(60001, 60009)}
         chest = re.search(r'setarray \.@rareid, (.*);', texts['instances.txt'])[1]
         self.assertLessEqual(set(chest.split(', ')), shards | {'60056'})
@@ -34,6 +34,16 @@ class LevelPenaltyTests(unittest.TestCase):
         self.assertIn('.Supplies[.@i] >= 60001 && .Supplies[.@i] <= 60008)\n'
                       '\t\t\t.@chance = .SupplyChance[.@i] * .@shardboost / 100 * .@rare;', roll)
         self.assertEqual(roll.count('.@rare'), len(cut) + 2)
+
+    def test_troves_should_roll_for_the_openers_level_when_they_give_what_upgrades_gear(self):
+        script = (CUSTOM / 'troves.txt').read_text(encoding='utf-8')
+        functions = dict(re.findall(r'^function\tscript\t(\w+)\t\{\n(.*?)^}', script, re.M | re.S))
+        rolls = 'rand(100) < callfunc("F_OverLevel", BaseLevel - $@TroveMapLevel['
+        # Only the finder of a geode (2) or a stash (3) had their roll when it turned up.
+        self.assertIn('.@kind < 4 && .@aid == $@TroveFinder[.@slot]\n\t\t\t|| ' + rolls, functions['F_TroveOpen'])
+        self.assertIn('if ((.@kind == 2 || .@kind == 3) && rand(100) >= callfunc("F_OverLevel"',
+                      functions['F_TroveKill'])
+        self.assertIn(rolls + 'getarg(0)]))\n\t\t\tmakeitem', functions['F_TroveBurst'])
 
 
 if __name__ == '__main__':

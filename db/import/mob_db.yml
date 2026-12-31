@@ -25512,6 +25512,31 @@ Body:
     AegisName: OVERGROWN_LODE
     Name: Motherlode
     Level: 50
+  # The looks of the troves (troves.txt)
+  - Id: 31688
+    AegisName: TROVE_COIN_POT
+    Name: Coin Pot
+    Level: 50
+  - Id: 31689
+    AegisName: TROVE_GEODE
+    Name: Shard Geode
+    Level: 50
+  - Id: 31690
+    AegisName: TROVE_STASH
+    Name: Smith's Stash
+    Level: 50
+  - Id: 31691
+    AegisName: TROVE_PARCEL
+    Name: Stray Parcel
+    Level: 50
+  - Id: 31692
+    AegisName: TROVE_TROPHY
+    Name: Trophy Post
+    Level: 50
+  - Id: 31693
+    AegisName: TROVE_HOARD
+    Name: King's Hoard
+    Level: 50
   # The Unlit Forge's (unlit_forge.txt), level 185 to 189: six castings and hands, Piecework, and the porter and the
   # stations, which only their script brings out.
   - Id: 31640

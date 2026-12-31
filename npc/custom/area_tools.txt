@@ -127,6 +127,19 @@ function	script	F_EliteName	{
 	return true;
 }
 
+// F_BossNear: whether a boss is within 14 cells of the attached player. A crowd of boss-class monsters (MD_CROWD in
+// db/import/mob_db.yml) counts as normal monsters.
+function	script	F_BossNear	{
+	getmapxy(.@map$, .@x, .@y);
+	.@n = getareaunits(BL_MOB, .@map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@near);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@near[.@i], .@unit;
+		if ((.@unit[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
+			return true;
+	}
+	return false;
+}
+
 // F_BroodCall <boss>, <map>, <monster>, <count>{, <target>}: the boss calls <count> monsters to its side, after its
 // target or the one given, if there is one.
 function	script	F_BroodCall	{

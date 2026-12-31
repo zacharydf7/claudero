@@ -1083,13 +1083,15 @@ export function guideIndexPage(guides: Guide[]) {
     <p class="muted">${raw(guide.summary)}</p></a>`)}`;
 }
 
-/** One guide's page. `walkthrough` is whether the Wiki has one by the same name. */
-export function guidePage(guide: Guide, walkthrough: boolean) {
+/** One guide's page. `walkthrough` is whether the Wiki has one by the same name, and `record` a line about what the
+ * account has done of it. */
+export function guidePage(guide: Guide, walkthrough: boolean, record: string) {
   return html`<div class="card guide">
     <p class="muted"><a href="/guide">Guide</a></p>
     <h1>${guide.title}</h1>
     ${walkthrough ? html`<p>The <a href="/wiki/${guide.slug}">Wiki</a> has a full walkthrough, with every answer hidden until you
       click it.</p>` : ""}
+    ${record && html`<p><strong>${record}</strong></p>`}
     ${raw(guide.html)}
   </div>`;
 }
