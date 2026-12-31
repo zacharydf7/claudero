@@ -71,7 +71,7 @@ function ghostwriter(act: ActsData["acts"][number], view: QuestsView, database: 
     ${database.acts.find((a) => a.act === act.act)?.areas[0][1]} can finish the ${left} of ${quests.length} quests that
     ${view.character!.name} has left here, for ${count(Math.floor(1_000_000 * act.act * left / quests.length))} zeny.
     You don't get their experience, zeny, items or titles. Daily quests don't count, and neither do those that only open
-    after a later act.</p>`;
+    once you've beaten the Valkyrie Queen.</p>`;
 }
 
 /** Every act's quests, by act and zone, with where the chosen character stands on each. */

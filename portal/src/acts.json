@@ -9318,7 +9318,8 @@
        "label": "strips",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 94010,
@@ -9331,7 +9332,8 @@
      "description": "Sergeant Crane, in the north of the Burdened Fields, doesn't believe his company was sent up until he can count them. Carry 40 souls at once and talk to him. The Toll-Taker comes for anyone who carries that many.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 94011,
@@ -9351,7 +9353,8 @@
        "label": "march",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 94012,
@@ -9364,7 +9367,8 @@
      "description": "Oona Oake sold her name to the Black Broker, and can't be read out without it. She's by the way into the Pale Crypt, under the abbey on the Listening Shore. Get it back for her in one of three ways: pay 150 Ferry Pennies, defeat 40 monsters on the first floor while you hold three of the Broker's bargains, or beat the Broker or take his chest. Then talk to Oona.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 94013,
@@ -9382,7 +9386,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 94014,
@@ -9402,7 +9407,8 @@
        "label": "pyres",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 94015,
@@ -9422,7 +9428,8 @@
        "label": "muster",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 94016,
@@ -9444,7 +9451,8 @@
        12
       ]
      ],
-     "counters": []
+     "counters": [],
+     "later": true
     }
    ],
    "respawns": [
@@ -10296,7 +10304,8 @@
        "label": "rings",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95010,
@@ -10316,7 +10325,8 @@
        "label": "march",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95011,
@@ -10336,7 +10346,8 @@
        "label": "letters",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95012,
@@ -10349,7 +10360,8 @@
      "description": "Gudny cooks for both armies on Cloudbreak Coil, at the pot on the round island. Bring her 8 Ogre Salt from the giants' side and 8 Storm Barley from the wardens'. You can't take anything from the army whose banner you carry. Then take a bowl each to Bergthora and Captain Sunniva by the parley stone. What's in your storage counts too.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95013,
@@ -10369,7 +10381,8 @@
        "label": "seals",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95014,
@@ -10382,7 +10395,8 @@
      "description": "The Armsbearer in the middle hall of the Allfather's Vault keeps his master's order book. He hands it over to whoever beats him after he has taken at least two relics, so leave at least two of the four shutters up. He doesn't start the fight, you do. Then go back to the Rune-Reader, in the same hall.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95015,
@@ -10402,7 +10416,8 @@
        "label": "word",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95016,
@@ -10415,7 +10430,8 @@
      "description": "Sit in the empty chair at the top of the Allfather's Vault for a few seconds, and beat whoever comes to ask you to get up. Do what it says until it's down to half its HP. After that, only do what \"The Allfather says\". Then tell Thought in the garden.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95017,
@@ -10428,7 +10444,8 @@
      "description": "The Rimesmith in Rimeholt Asunder lost three ingots, frozen in blocks on the round pool in the west. Click a block to shove it directly away from you, until it hits something or has gone 8 cells. Get one block onto each of the three marks. Everybody at the pool shoves the same blocks. The bell on the sled puts them back where they started.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95018,
@@ -10448,7 +10465,8 @@
        "label": "fakes",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95019,
@@ -10468,7 +10486,8 @@
        "label": "roosts",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95020,
@@ -10488,7 +10507,8 @@
        "label": "boards",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95021,
@@ -10508,7 +10528,8 @@
        "label": "stops",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95022,
@@ -10528,7 +10549,8 @@
        "label": "hoist",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95023,
@@ -10541,7 +10563,8 @@
      "description": "On the night the hammering started, somebody in the Restless Hall got up and never lay down again. Look at the four empty beds, in rooms 8, 21, 32 and 44, which your mini-map marks. Then lift the blanket on hers and tell Aslaug, in the south hall, what's under it. The hatch in the southeast of the Unlit Forge leads down to the hall.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95024,
@@ -10559,7 +10582,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95025,
@@ -10572,7 +10596,8 @@
      "description": "Brokka gave you five tags and a list of eight names the Hall has lost. There are five cups turned over at the long table in the east hall of the Restless Hall, which your mini-map marks. Decide who sits at each and hang a tag on it, then tell Egil, in the south hall. There's no wrong choice, and you can take a name back until you've told him.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95026,
@@ -10585,7 +10610,8 @@
      "description": "Carry Egil's six cups from the south hall of the Restless Hall to Vigdis at the high table, in the north, within 75 seconds. Each hit you take spills one, and a teleport spills them all. She takes four or more. If you lose them, Egil has more.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95027,
@@ -10598,7 +10624,8 @@
      "description": "The one with the hammer is in the west chamber of the Forge's Heart, down the pit in the Restless Hall. She thinks the Allfather gave her orders, and you know that they were Memory's. Tell her, or don't: you can't change it later. Then keep what the Heart brings away from her for nine strokes, 20 seconds each, and talk to her again. If one gets within 2 cells of her, she starts that stroke again.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95028,
@@ -10616,7 +10643,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 95029,
@@ -10636,7 +10664,8 @@
        "label": "cold",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 95030,
@@ -10649,7 +10678,8 @@
      "description": "Svava can make you over as a fourth class. The forge had already started on a casting of you, and that has to go first. Talk to her in the west chamber of the Forge's Heart, then fight the casting alone. Losing costs nothing. Then spend all your skill points, put away your mount, falcon and cart, and lie down on the anvil.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     }
    ],
    "respawns": [

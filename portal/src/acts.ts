@@ -34,7 +34,7 @@ export interface ActQuest {
   jobs?: [number, string][];
   /** For a quest that opens a feature for the whole account, the feature's bit of #Features. */
   feature?: number;
-  /** Set for a quest that only opens after a later act, which the Ghostwriter leaves to the player. */
+  /** Set for a quest that only opens once the Valkyrie Queen is beaten, which the Ghostwriter leaves to the player. */
   later?: true;
 }
 

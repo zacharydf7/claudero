@@ -2385,8 +2385,8 @@ test("quests_ShouldSayWhatTheGhostwriterAsks_WhenAnotherCharacterHasFinishedTheA
   const cookie = await signIn();
   assert.doesNotMatch(await (await get("/quests?act=1", cookie)).text(), /Ghostwriter/);
   store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [1]]]));
-  // Two main quests and five side quests, without the daily bounty and the one that opens after a later act: one of the
-  // other five is done.
+  // Two main quests and five side quests, without the daily bounty and the one that opens after the Valkyrie Queen: one
+  // of the other five is done.
   assert.match(await (await get("/quests?act=1", cookie)).text(),
     /Ghostwriter<\/a> in\s+Hunter&#39;s Rest can finish the 4 of 5 quests[^]*?for 800,000 zeny/);
   assert.doesNotMatch(await (await get("/quests?act=2", cookie)).text(), /Ghostwriter/);

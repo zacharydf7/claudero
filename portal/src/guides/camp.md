@@ -1,8 +1,8 @@
 # Camp services
 
 Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
-Master who hires out mercenaries. Hunter's Rest, Dunewatch and Vinehaven also have a Ghostwriter, who finishes their act
-for your other characters.
+Master who hires out mercenaries. Each camp of Acts 1 to 5 also has a Ghostwriter, who finishes its act for your other
+characters.
 
 ## The Camp Cook
 
@@ -217,20 +217,26 @@ The Cleric's perks:
 ## The Ghostwriter
 
 Once one of your characters has finished every quest of an act, main and side, the Ghostwriter in its camp can finish
-the act for your other characters, at any level. He writes Act 1 in Hunter's Rest, Act 2 in Dunewatch and Act 3 in
-Vinehaven. Daily quests don't count, and neither do those of Emberfall, the Glassfall and the Tidefall, which only open
-once you've beaten the Valkyrie Queen. He leaves those to you.
+the act for your other characters, at any level. He writes Act 1 in Hunter's Rest, Act 2 in Dunewatch, Act 3 in
+Vinehaven, Act 4 in Lanternhold and Act 5 in Skyreach. Daily quests don't count, and neither do those of Emberfall, the
+Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart, which only open once you've beaten the Valkyrie Queen.
+He leaves those to you.
 
-- **The price:** 1,000,000 zeny for Act 1, 2,000,000 for Act 2 and 3,000,000 for Act 3, for a character that hasn't
-  finished any of the act, and less for one that has. You only pay for the quests that are left.
-- **What you get:** the quests are done, with everything they open, such as the road to the next act. The act's
-  skill point comes with them, and so does its lasting reward: The Herbalist's Satchel's 2 stat points for Act 1, The
-  Silted Well's extra 3% Max HP for Act 2, or The Drowned Hymns' 5 stat points for Act 3. A character that hasn't reached
-  its second class yet gets the skill point when it does.
+- **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each act after it, up to 5,000,000 for Act 5. That's
+  for a character that hasn't finished any of the act, and it's less for one that has. You only pay for the quests that
+  are left.
+- **What you get:** the quests are done, with everything they open, such as the road to the next act. Finishing Act 5
+  counts as beating the Valkyrie Queen, so it also opens the six areas named above, from Emberfall to the Forge's Heart.
+  They're for level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let you in before level
+  185, and some of the areas' last maps still need a quest that he leaves to you.
+- **What lasts:** the act's skill point and its permanent reward come with the quests. That's The Herbalist's Satchel's 2 stat
+  points for Act 1, The Silted Well's extra 3% Max HP for Act 2, The Drowned Hymns' 5 stat points for Act 3, The Lantern
+  Road's extra 3% Max SP for Act 4, or The Allfather's Questions' extra point in every stat for Act 5. A character that
+  hasn't reached its second class yet gets the skill point when it does.
 - **What you don't get:** the experience, zeny, items and titles that the quests pay. Act 3's title
   Paper Trail is lost too if you're still missing one of the Open Ledger's six seals from before the Tyrant's Throne,
   because you can't find those anymore.
-- **Your choices:** he makes the ones this character hasn't made yet, listed below. Act 3 doesn't have any.
+- **Your choices:** he makes the ones this character hasn't made yet, listed below. Acts 3 to 5 don't have any.
 - **His choices in Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the
   fen and Wick's ghost keeps the ring.
 - **His choices in Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex

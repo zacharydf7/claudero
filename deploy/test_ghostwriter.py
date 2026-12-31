@@ -33,9 +33,12 @@ def notes(first, more, taken):
 
 class GhostwriterTests(unittest.TestCase):
     def test_he_should_leave_the_daily_quests_and_the_later_areas_to_the_player_when_an_act_is_written(self):
-        # What the names of the areas that open after a later act start with
+        # What the names of the areas that open after the Valkyrie Queen start with
         later = {1: ('Emberfall', 'Forgefall'), 2: ('Glass', 'The Sealed Tomb'),
-                 3: ('Tidefall', 'Rotmire', 'Stormtide', 'The Coral')}
+                 3: ('Tidefall', 'Rotmire', 'Stormtide', 'The Coral'),
+                 4: ('Wakeful Heath', 'Burdened Fields', 'Listening Shore', 'Pale Crypt'),
+                 5: ('Windscar Adrift', 'Cloudbreak Coil', 'Rimeholt Asunder', "Allfather's Vault", 'The Unlit Forge',
+                     'The Restless Hall', "The Forge's Heart")}
         left = {quest['id'] for act in WRITTEN for quest in ACTS[act]
                 if quest['daily'] or quest['area'].startswith(later[act])}
         self.assertEqual(set(numbers('.Leaves', WRITER)), left)
@@ -43,7 +46,9 @@ class GhostwriterTests(unittest.TestCase):
     def test_notes_on_clues_should_go_when_he_finishes_their_quest(self):
         for act in WRITTEN:
             calls = [call for path in NPC.glob('*.txt')
-                     if path.name not in ('emberfall.txt', 'glassfall.txt', 'tidefall.txt')
+                     if path.stem not in ('emberfall', 'glassfall', 'tidefall', 'pale_crypt', 'windscar_adrift',
+                                          'allfathers_vault', 'vault_orders', 'unlit_forge', 'restless_hall',
+                                          'forges_heart')
                      for text in [path.read_text(encoding='utf-8', errors='replace')] if f'\na{act}_' in text
                      for call in re.findall(r'callfunc "F_ClueNotes", (97\d{3})([^,]*), ([^;]+);', text)]
             # A note that no quest takes away is there to stay.
@@ -82,7 +87,7 @@ class GhostwriterTests(unittest.TestCase):
             self.assertEqual(len(re.findall('"[^"]+"', row)), len(WRITTEN), name)
 
     def test_choices_should_be_kept_where_their_quests_look_for_them_when_he_settles_them(self):
-        for act in WRITTEN:
+        for act in (1, 2, 3):    # Acts 4 and 5 leave nothing up to the player
             kept, says = (re.findall(r'"([^"]*)"', re.search(rf'setarray \.{name}{act}\$, ([^;]+);', WRITER)[1])
                           for name in ('Settles', 'Says'))
             self.assertEqual([len(kept)] * 2, [len(says), len(numbers(f'.To{act}', WRITER))])
