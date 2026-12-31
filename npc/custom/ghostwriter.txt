@@ -1,21 +1,37 @@
 //===== EvermoreRO Script ====================================
-//= The Ghostwriter (#338): finishes the rest of an act's quests for a character, once another one of its account has
-//= finished all of them. He stands with the keepers of each camp whose act he can write.
-//= - #ActsWritten has a bit for each act (1 << act - 1) whose main and side quests a character of the account has all
-//=   finished. It stays when that character is deleted. The daily ones don't count, and neither do those that only open
-//=   once the Valkyrie Queen is beaten (.Leaves), Emberfall's in Act 1, the Glassfall's in Act 2, the Tidefall's in Act
-//=   3, Soulfall's in Act 4, and Skyfall's and the Forge's Heart's in Act 5.
-//= - He costs 1,000,000 zeny for each act up to and including this one (Act 2 costs 2,000,000), less the share of the
-//=   quests that the character has finished already.
+//= The Ghostwriter (#338): finishes the rest of a part of the story for a character, once another one of its account has
+//= finished all of it. Parts 1 to 5 are the acts. 6 to 11 are the areas that open in their camps once the Valkyrie Queen
+//= is beaten: Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart. He stands with the keepers
+//= of each camp that he can write a part for (.Camp).
+//= - #ActsWritten has a bit for each part (1 << part - 1) whose main and side quests a character of the account has all
+//=   finished. It stays when that character is deleted. The daily ones don't count, and an act's own don't include the
+//=   later areas' (.Leaves).
+//= - He costs 1,000,000 zeny for each part up to and including this one (Act 2 costs 2,000,000, Emberfall 6,000,000),
+//=   less the share of the quests that the character has finished already.
 //= - The quests' rewards are lost, their titles too, but not the act quest's skill point and the side quest's boon
 //=   (boons.txt).
 //= - What a quest leaves up to the player, he settles the first way it can go, unless they've settled it already.
 //============================================================
 
-// F_ActRest <act>, <array>: how many main and side quests of the act he can finish. The array gets those the character
-// hasn't finished.
-function	script	F_ActRest	{
+// F_PartName <part>: "Act 1", or the later area's name.
+function	script	F_PartName	{
+	return getarg(0) > 5 ? getelementofarray(getvariableofnpc(.Area$, "Ghostwriter#a1"), getarg(0))
+		: callfunc("F_ActName", getarg(0));
+}
+
+// F_PartRest <part>, <array>: how many main and side quests of the part he can finish. The array gets those the
+// character hasn't finished.
+function	script	F_PartRest	{
 	.@act = getarg(0);
+	if (.@act > 5) {
+		.@all = getarraysize(getvariableofnpc(getd(".Quests" + .@act), "Ghostwriter#a1"));
+		for (.@i = 0; .@i < .@all; .@i++) {
+			.@quest = getelementofarray(getvariableofnpc(getd(".Quests" + .@act), "Ghostwriter#a1"), .@i);
+			if (checkquest(.@quest) != 2)
+				set getelementofarray(getarg(1), .@n++), .@quest;
+		}
+		return .@all;
+	}
 	.@mains = getvariableofnpc(.Main[.@act], "Act Progress");
 	.@all = .@mains + getvariableofnpc(.Side[.@act], "Act Progress");
 	for (.@i = 1; .@i <= .@all; .@i++) {
@@ -34,8 +50,29 @@ function	script	F_ActRest	{
 
 a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	.@act = atoi(charat(strnpcinfo(4), 1));
-	.@act$ = callfunc("F_ActName", .@act);
-	.@all = callfunc("F_ActRest", .@act, .@rest);
+	if (checkquest(90404) == 2) {
+		for (.@i = 1; .@i < getarraysize(.Camp); .@i++) {
+			if (.Camp[.@i] != .@act)
+				continue;
+			deletearray .@rest;
+			callfunc "F_PartRest", .@i, .@rest;
+			.@part[.@n] = .@i;
+			.@menu$ += callfunc("F_PartName", .@i) + " (" + (getarraysize(.@rest) ? getarraysize(.@rest) + " left" : "done") +
+				"):";
+			.@n++;
+		}
+		mes "[Ghostwriter]";
+		mes "You've seen the end of it. ^777777He counts his pages.^000000 There's more, though. There always is. Which " +
+			"part?";
+		next;
+		.@pick = select(.@menu$ + "None of them") - 1;
+		if (.@pick == .@n)
+			close;
+		.@act = .@part[.@pick];
+		deletearray .@rest;
+	}
+	.@act$ = callfunc("F_PartName", .@act);
+	.@all = callfunc("F_PartRest", .@act, .@rest);
 	.@left = getarraysize(.@rest);
 	mes "[Ghostwriter]";
 	if (!.@left) {
@@ -48,24 +85,33 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 		mes "I write down what people have done. They don't have to have done it. ^777777He has ink on both cuffs, " +
 			"and on one ear.^000000";
 		mes "But I have to know how it goes, and none of yours can tell me yet. ^0000FFFinish every quest of " +
-			.@act$ + " on one character^000000, main and side. Never mind the daily ones, or " + .Later$[.@act] +
-			"'s. Then I'll write it for any of your others, for a price.";
+			.@act$ + " on one character^000000, main and side." + (.@act > 5 ? "" : " Never mind the daily ones, or " +
+			.Later$[.@act] + "'s.") + " Then I'll write it for any of your others, for a price.";
 		mes "You've finished " + (.@all - .@left) + " of " + .@all + ".";
+		close;
+	}
+	if (.@act == 11 && checkquest(95014) != 2) {
+		mes "The Forge's Heart comes after Skyfall. ^777777He holds up two pages, and then one behind the other.^000000 I " +
+			"don't write out of order. Finish ^0000FFUnder Whose Rules^000000 in Skyfall first, or let me write Skyfall.";
 		close;
 	}
 	.@price = 1000000 * .@act * .@left / .@all;
 	mes "I know how " + .@act$ + " goes. One of yours has told me all of it, some of it twice.";
 	mes "You have ^0000FF" + .@left + " of its " + .@all + " quests^000000 left. I can write you into the rest for " +
 		"^0000FF" + callfunc("F_InsertComma", .@price) + " zeny^000000. Then you've done them, and everybody remembers it.";
-	mes "I leave the daily ones and " + .Later$[.@act] + "'s to you.";
+	if (.@act < 6)
+		mes "The daily ones stay yours, and I write " + .Later$[.@act] + "'s separately, for whoever's beaten the " +
+			"Valkyrie Queen.";
+	else if (.@act == 11)
+		mes "^0000FFReforged^000000 stays yours. Nobody else can become a fourth class for you.";
 	next;
 	if (select("What do I get, and what don't I?:Write me in:I'll do it myself") == 3)
 		close;
 	if (@menu == 1) {
 		mes "[Ghostwriter]";
 		mes "You get what those quests open. The roads, the areas, and the people who only talk to somebody who's " +
-			"helped them. And your skill point and " + .Boon$[.@act] + ", because you can't get those anywhere else. " +
-			"The skill point waits for your second class, if you haven't reached it yet.";
+			"helped them." + (.@act > 5 ? "" : " And your skill point and " + .Boon$[.@act] + ", because you can't get " +
+			"those anywhere else. The skill point waits for your second class, if you haven't reached it yet.");
 		mes "^FF0000You don't get what they pay.^000000 No experience, no zeny, no items, no titles. You weren't there.";
 		mes "You don't pay for the ones you've finished.";
 		next;
@@ -75,7 +121,7 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 		strcharinfo(0) + ", without the quests' rewards, for " + callfunc("F_InsertComma", .@price) + " zeny.";
 	for (.@i = 0; .@i < getarraysize(getd(".Settles" + .@act + "$")); .@i++) {
 		.@says$ = getd(".Says" + .@act + "$[" + .@i + "]");
-		if (.@says$ == "" || getd(getd(".Settles" + .@act + "$[" + .@i + "]")) >= getd(".To" + .@act + "[" + .@i + "]"))
+		if (.@says$ == "" || !callsub(S_Undecided, .@act, .@i))
 			continue;
 		if (!.@said++)
 			mes "Some of it was up to you, and you haven't decided. I'll put down that:";
@@ -105,10 +151,11 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 		F_Take(.@item, F_Have(.@item));
 	}
 	for (.@i = 0; .@i < getarraysize(getd(".Settles" + .@act + "$")); .@i++) {
-		.@var$ = getd(".Settles" + .@act + "$[" + .@i + "]");
-		if (getd(.@var$) < getd(".To" + .@act + "[" + .@i + "]"))
-			setd .@var$, getd(".To" + .@act + "[" + .@i + "]");
+		if (callsub(S_Undecided, .@act, .@i))
+			setd getd(".Settles" + .@act + "$[" + .@i + "]"), getd(".To" + .@act + "[" + .@i + "]");
 	}
+	if (.@act == 10 && A5Side == 1)
+		#ReforgeBest[7] = 1;	// what the giants give for good, as the quest itself does (vault_orders.txt)
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
 	recalculatestat;	// for a boon that raises a stat (boons.txt)
@@ -120,19 +167,36 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	mes "There. That's " + .@act$ + ". You were very good in it. I gave you better lines.";
 	close;
 
+// S_Undecided <part>, <i>: whether something that the part leaves up to the player is still open. The five cups' names are
+// a digit each (restless_hall.txt), so what counts there is how many of them hang.
+S_Undecided:
+	.@var$ = getd(".Settles" + getarg(0) + "$[" + getarg(1) + "]");
+	if (.@var$ == "A5Names")
+		return callfunc("F_NamesHung") < 5;
+	return getd(.@var$) < getd(".To" + getarg(0) + "[" + getarg(1) + "]");
+
 OnInit:
-	// The quests he leaves to the player: each act's daily ones, and those that only open once the Valkyrie Queen is
-	// beaten, with the name of their area
-	setarray .Leaves, 91005, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113, 92005, 92009, 92010, 92011, 92012,
-		92013, 92014, 92015, 92016, 92024, 92034, 93005, 93009, 93010, 93011, 93012, 93013, 93014, 93015,
-		94005, 94009, 94010, 94011, 94012, 94013, 94014, 94015, 94016, 95005, 95009, 95010, 95011, 95012, 95013, 95014,
-		95015, 95016, 95017, 95018, 95019, 95020, 95021, 95022, 95023, 95024, 95025, 95026, 95027, 95028, 95029, 95030;
 	setarray .Later$[1], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall's and the Forge's Heart";
+	// The parts after the acts: the area's name and its quests
+	setarray .Area$[6], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall", "the Forge's Heart";
+	setarray .Quests6, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113;
+	setarray .Quests7, 92009, 92010, 92011, 92012, 92013, 92014, 92015;
+	setarray .Quests8, 93009, 93010, 93011, 93012, 93013, 93014, 93015;
+	setarray .Quests9, 94009, 94010, 94011, 94012, 94013, 94014, 94015, 94016;
+	setarray .Quests10, 95009, 95010, 95011, 95012, 95013, 95014, 95015, 95016, 95017, 95018, 95019;
+	setarray .Quests11, 95020, 95021, 95022, 95023, 95024, 95025, 95026, 95027, 95028, 95029;
+	setarray .Camp[1], 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5;	// whose camp he writes each part in
+	// What isn't part of an act: the daily quests, Reforged (95030), which is the change to a fourth class itself and part
+	// of nothing, and the later areas' quests
+	deletearray .Leaves;	// each of the other camps' duplicates runs this again
+	setarray .Leaves, 91005, 92005, 92016, 92024, 92034, 93005, 94005, 95005, 95030;
+	for (.@part = 6; .@part < getarraysize(.Camp); .@part++)
+		copyarray .Leaves[getarraysize(.Leaves)], getd(".Quests" + .@part), getarraysize(getd(".Quests" + .@part));
 	setarray .SkillQuest[1], 90002, 90101, 90201, 90302, 90402;
 	// What the act's side quest gives for good (boons.txt)
 	setarray .Boon$[1], "your stat points", "your extra 3% Max HP", "your stat points", "your extra 3% Max SP",
 		"your extra point in every stat";
-	// What an act's quests leave up to the player: the variable that keeps it, what it is for the first way it can go,
+	// What a part's quests leave up to the player: the variable that keeps it, what it is for the first way it can go,
 	// and what he says that is. One that's kept without a choice says nothing. Acts 4 and 5 have none.
 	setarray .Settles1$, "WolfChoice", "A1Verdict", "A1Village", "A1Ring", "A1Pilgrim", "A1Lamps";
 	setarray .To1, 1, 1, 1, 1, 1, 31;
@@ -146,6 +210,25 @@ OnInit:
 	setarray .Settles3$, "A3Trunks";
 	setarray .To3, 31;
 	setarray .Says3$, "";
+	setarray .Settles6$, "A1Brandr";
+	setarray .To6, 1;
+	setarray .Says6$, "Brandr stayed in the crater to hold the line";
+	setarray .Settles7$, "A2Ruya";
+	setarray .To7, 1;
+	setarray .Says7$, "";
+	setarray .Settles8$, "A3Ferry";
+	setarray .To8, 1;
+	setarray .Says8$, "";
+	setarray .Settles9$, "A4List";
+	setarray .To9, 1;
+	setarray .Says9$, "Nib kept the last list";
+	setarray .Settles10$, "A5Side";
+	setarray .To10, 1;
+	setarray .Says10$, "you took the giants' side on the Cloudbreak Coil";
+	setarray .Settles11$, "A5Names", "A5Queen";
+	setarray .To11, 54321, 1;
+	setarray .Says11$, "the first five names on Brokka's list got the empty places at the Feast",
+		"you told the Valkyrie Queen whose orders she was following";
 	// The quest log's notes on clues (F_ClueNotes), which only their own quests would take away
 	setarray .Notes1, 97001, 97006;
 	setarray .Notes2, 97026, 97027, 97028, 97029, 97030, 97031, 97032, 97033, 97034, 97035, 97037, 97038;
@@ -153,7 +236,12 @@ OnInit:
 		97055, 97056, 97059, 97060, 97063;
 	setarray .Notes4, 97004;
 	setarray .Notes5, 97005;
-	// The bound items that its quests ask for, which nobody else would take. Acts 3 to 5 have none.
+	setarray .Notes6, 97002;
+	setarray .Notes7, 97010;
+	setarray .Notes9, 97011;
+	setarray .Notes10, 97013, 97014, 97015;
+	setarray .Notes11, 97016, 97019, 97020, 97021, 97022, 97023, 97024;
+	// The bound items that its quests ask for, which nobody else would take. Only Acts 1 and 2 have any.
 	setarray .Items1, 60044, 60334, 60335, 60366, 60367, 60368, 60369, 60370, 60382, 60383, 60487;
 	setarray .Items2, 60618;
 	end;
@@ -163,7 +251,7 @@ a3_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a3	1_M_LIBRARYMASTER
 a4_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a4	1_M_LIBRARYMASTER
 a5_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a5	1_M_LIBRARYMASTER
 
-// Notices when a character finishes the last of an act's quests, or has already when they log in.
+// Notices when a character finishes the last of a part's quests, or has already when they log in.
 -	script	ActsWritten	-1,{
 	end;
 
@@ -173,21 +261,19 @@ OnPCLoginEvent:
 
 OnPCQuestDoneEvent:
 	freeloop(1);
-	for (.@act = 1; .@act <= .Acts; .@act++) {
-		if (#ActsWritten & 1 << .@act - 1)
+	.@parts = getarraysize(getvariableofnpc(.Camp, "Ghostwriter#a1"));
+	for (.@part = 1; .@part < .@parts; .@part++) {
+		if (#ActsWritten & 1 << .@part - 1)
 			continue;
 		deletearray .@rest;
-		callfunc "F_ActRest", .@act, .@rest;
+		callfunc "F_PartRest", .@part, .@rest;
 		if (getarraysize(.@rest))
 			continue;
-		#ActsWritten |= 1 << .@act - 1;
-		dispbottom "The Ghostwriter in " + getd("$@A" + .@act + "Names$[0]") + " knows how " +
-			callfunc("F_ActName", .@act) + " goes now, and can finish its quests for your other characters, for a " +
+		#ActsWritten |= 1 << .@part - 1;
+		.@camp = getelementofarray(getvariableofnpc(.Camp, "Ghostwriter#a1"), .@part);
+		dispbottom "The Ghostwriter in " + getd("$@A" + .@camp + "Names$[0]") + " knows how " +
+			callfunc("F_PartName", .@part) + " goes now, and can finish its quests for your other characters, for a " +
 				"price.", 0xFFE070;
 	}
-	end;
-
-OnInit:
-	.Acts = 5;	// those he stands in the camp of
 	end;
 }

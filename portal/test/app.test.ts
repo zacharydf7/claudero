@@ -126,7 +126,7 @@ const ACTS: ActsData = { acts: [
     { ...QUEST, id: 91013, kind: "side", title: "The Last Shift: Lost Tags", area: "Rotwood Den", place: "Rotwood Den",
       targets: [] },
     { ...QUEST, id: 91014, kind: "side", title: "The Last Shift: Laid to Rest", area: "Rotwood Den F2",
-      place: "Rotwood Den", later: true, targets: [] }],
+      place: "Rotwood Den", later: 6, targets: [] }],
     respawns: [{ map: "a1_fild01", place: "Greenwood Road", mob: 1002, amount: 1, minutes: [30, 50] },
       { map: "a1_fild02", place: "Wolfrun Hills", mob: 1063, amount: 2, minutes: [20, 20] }] },
   { act: 2, quests: [{ ...QUEST, id: 90101, title: "The Embalmer", giver: "Sheriff", place: "Dunewatch" },
@@ -134,7 +134,8 @@ const ACTS: ActsData = { acts: [
       place: "Mirage Oasis", area: "Act 2", targets: [],
       jobs: [[0, ""], [30, "Scrapper Kobolds in Sunscorch Flats"], [3, "elites in Sunscorch Flats"],
         [1, "the Jackal Lord in Embalmer's Crypt"]] }],
-    respawns: [{ map: "a2_fild01", place: "Sunscorch Flats", mob: 1002, amount: 1, minutes: [240, 270] }] }] };
+    respawns: [{ map: "a2_fild01", place: "Sunscorch Flats", mob: 1002, amount: 1, minutes: [240, 270] }] }],
+  later: [{ part: 6, act: 1, name: "Emberfall" }] };
 
 const EVENTS: EventsData = { events: [{ key: "christmas",
   quests: [{ ...QUEST, id: 90501, title: "The Stolen Presents", giver: "Santa Claus", place: "Lutie",
@@ -2380,17 +2381,26 @@ test("quests_ShouldShowWhereTheCharacterStandsOnEachQuest_WhenGivenItsQuestLog",
 });
 
 test("quests_ShouldSayWhatTheGhostwriterAsks_WhenAnotherCharacterHasFinishedTheAct", async () => {
-  const { get, signIn, store } = setup();
+  const [first, ...others] = ACTS.acts;
+  const { get, signIn, store } = setup(undefined, undefined, undefined, { acts: {
+    acts: [{ ...first, quests: [...first.quests, { ...QUEST, id: 95020, later: 11 }, { ...QUEST, id: 95030, later: 0 }] },
+      ...others], later: [...ACTS.later, { part: 11, act: 1, name: "The Forge's Heart" }] } });
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.quests.set(150000, [{ questId: 90001, state: 2, counts: [20, 0, 0] }]);
   const cookie = await signIn();
   assert.doesNotMatch(await (await get("/quests?act=1", cookie)).text(), /Ghostwriter/);
   store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [1]]]));
-  // Two main quests and five side quests, without the daily bounty and the one that opens after the Valkyrie Queen: one
+  // Two main quests and five side quests, without the daily bounty and the three that open after the Valkyrie Queen: one
   // of the other five is done.
-  assert.match(await (await get("/quests?act=1", cookie)).text(),
-    /Ghostwriter<\/a> in\s+Hunter&#39;s Rest can finish the 4 of 5 quests[^]*?for 800,000 zeny/);
+  const act = await (await get("/quests?act=1", cookie)).text();
+  assert.match(act, /Ghostwriter<\/a> in Hunter&#39;s Rest[^]*?<li>Act 1: 4 of 5 quests left, for\s+800,000 zeny<\/li>/);
+  assert.doesNotMatch(act, /<li>Emberfall:/);
   assert.doesNotMatch(await (await get("/quests?act=2", cookie)).text(), /Ghostwriter/);
+  store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [32 | 1024]]]));
+  assert.match(await (await get("/quests?act=1", cookie)).text(),
+    new RegExp("<ul><li>Emberfall: 1 of 1 quests left, for\\s+6,000,000 zeny \\(only after beating the Valkyrie Queen\\)</li>"
+      + "<li>The Forge&#39;s Heart: 1 of 1 quests left, for\\s+11,000,000 zeny \\(only after beating the Valkyrie Queen and "
+      + "finishing Under Whose Rules\\)</li></ul>"));
 });
 
 test("acts_ShouldCountTheActsProgress_WhenGivenAQuestLog", async () => {

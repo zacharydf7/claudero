@@ -23,7 +23,7 @@ export interface QuestsView extends QuestView {
   show: QuestShow;
   query: string;
   characters: AccountCharacter[];
-  /** The acts the Ghostwriter can write for the account, a bit for each (#ActsWritten, npc/custom/ghostwriter.txt). */
+  /** The parts the Ghostwriter can write for the account, a bit for each (#ActsWritten, npc/custom/ghostwriter.txt). */
   written: number;
 }
 
@@ -62,16 +62,23 @@ function zoneQuests(quests: ActQuest[], view: QuestsView, database: Database) {
         true)}`)}`;
 }
 
-/** What the Ghostwriter would ask to finish the rest of an act for the character (npc/custom/ghostwriter.txt). */
-function ghostwriter(act: ActsData["acts"][number], view: QuestsView, database: Database) {
-  const quests = act.quests.filter((quest) => !quest.daily && !quest.feature && !quest.later);
-  const left = quests.length - inState(quests, "done", view).length;
-  if (!(view.written & 1 << act.act - 1) || !left) return "";
-  return html`<p>The <a href="/guide/camp">Ghostwriter</a> in
-    ${database.acts.find((a) => a.act === act.act)?.areas[0][1]} can finish the ${left} of ${quests.length} quests that
-    ${view.character!.name} has left here, for ${count(Math.floor(1_000_000 * act.act * left / quests.length))} zeny.
-    You don't get their experience, zeny, items or titles. Daily quests don't count, and neither do those that only open
-    once you've beaten the Valkyrie Queen.</p>`;
+/** What the Ghostwriter would ask to finish the rest of the act, or of an area that opens in it later, for the character. */
+function ghostwriter(data: ActsData, view: QuestsView, database: Database) {
+  const act = data.acts.find((a) => a.act === view.act);
+  if (!act) return "";
+  const own = act.act < 6 ? [{ part: act.act, name: actName(act.act) }] : [];
+  const offers = [...own, ...data.later.filter((l) => l.act === act.act)].flatMap(({ part, name }) => {
+    const quests = act.quests.filter((q) => !q.daily && !q.feature && q.later === (part > 5 ? part : undefined));
+    const left = quests.length - inState(quests, "done", view).length;
+    return view.written & 1 << part - 1 && left ? [{ part, name, left, all: quests.length }] : [];
+  });
+  if (!offers.length) return "";
+  return html`<p>The <a href="/guide/camp">Ghostwriter</a> in ${database.acts.find((a) => a.act === act.act)?.areas[0][1]}
+      can finish what ${view.character!.name} has left here:</p>
+    <ul>${offers.map(({ part, name, left, all }) => html`<li>${name}: ${left} of ${all} quests left, for
+      ${count(Math.floor(1_000_000 * part * left / all))} zeny${part < 6 ? "" : ` (only after beating the Valkyrie Queen${
+        part === 11 ? " and finishing Under Whose Rules" : ""})`}</li>`)}</ul>
+    <p>You don't get their experience, zeny, items or titles. Daily quests don't count.</p>`;
 }
 
 /** Every act's quests, by act and zone, with where the chosen character stands on each. */
@@ -111,7 +118,7 @@ export function questsPage(data: ActsData, database: Database, view: QuestsView)
           ? `${inState(quests, "done", view).length}/` : ""}${quests.length}</small>`))}</nav>`}
       ${view.character ? html`<nav class="journal-filters" aria-label="Status">${QUEST_SHOWS.map(
         ({ show, label }) => link(questsHref(view, { show }), show === view.show, `${label} (${amount(show)})`))}</nav>
-        ${data.acts.filter((a) => a.act === view.act).map((a) => ghostwriter(a, view, database))}
+        ${ghostwriter(data, view, database)}
         <p class="muted">Everything here is as the game last saved it.</p>` : ""}
     </section>
     ${shown.length ? shown.map(({ act, zone, quests }) => html`<section class="card">

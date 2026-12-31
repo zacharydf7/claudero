@@ -218,17 +218,20 @@ The Cleric's perks:
 
 Once one of your characters has finished every quest of an act, main and side, the Ghostwriter in its camp can finish
 the act for your other characters, at any level. He writes Act 1 in Hunter's Rest, Act 2 in Dunewatch, Act 3 in
-Vinehaven, Act 4 in Lanternhold and Act 5 in Skyreach. Daily quests don't count, and neither do those of Emberfall, the
-Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart, which only open once you've beaten the Valkyrie Queen.
-He leaves those to you.
+Vinehaven, Act 4 in Lanternhold and Act 5 in Skyreach. Daily quests don't count.
 
-- **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each act after it, up to 5,000,000 for Act 5. That's
-  for a character that hasn't finished any of the act, and it's less for one that has. You only pay for the quests that
-  are left.
-- **What you get:** the quests are done, with everything they open, such as the road to the next act. Finishing Act 5
-  counts as beating the Valkyrie Queen, so it also opens the six areas named above, from Emberfall to the Forge's Heart.
-  They're for level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let you in before level
-  185, and some of the areas' last maps still need a quest that he leaves to you.
+In the same camps he also writes the areas that open once you've beaten the Valkyrie Queen: Emberfall in Act 1, the
+Glassfall in Act 2, the Tidefall in Act 3, Soulfall in Act 4, and Skyfall and the Forge's Heart in Act 5. Each counts as
+a part of its own. One of your characters must have finished all of its quests, and the one he writes it for must have
+beaten the Valkyrie Queen. For the Forge's Heart, that one also needs to have finished **Under Whose Rules** in
+[Skyfall](/guide/sky).
+
+- **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each part after it: 5,000,000 for Act 5, then
+  6,000,000 for Emberfall, up to 11,000,000 for the Forge's Heart. That's for a character that hasn't finished any of
+  it, and it's less for one that has. You only pay for the quests that are left.
+- **What you get:** the quests are done, with everything they open, such as the road to the next act or an area's last
+  maps. Finishing Act 5 counts as beating the Valkyrie Queen, so it also opens the six areas named above. They're for
+  level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let you in before level 185.
 - **What lasts:** the act's skill point and its permanent reward come with the quests. That's The Herbalist's Satchel's 2 stat
   points for Act 1, The Silted Well's extra 3% Max HP for Act 2, The Drowned Hymns' 5 stat points for Act 3, The Lantern
   Road's extra 3% Max SP for Act 4, or The Allfather's Questions' extra point in every stat for Act 5. A character that
@@ -236,11 +239,17 @@ He leaves those to you.
 - **What you don't get:** the experience, zeny, items and titles that the quests pay. Act 3's title
   Paper Trail is lost too if you're still missing one of the Open Ledger's six seals from before the Tyrant's Throne,
   because you can't find those anymore.
-- **Your choices:** he makes the ones this character hasn't made yet, listed below. Acts 3 to 5 don't have any.
+- **Your choices:** he makes the ones this character hasn't made yet, listed below. The parts that aren't listed don't
+  have any.
 - **His choices in Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the
   fen and Wick's ghost keeps the ring.
 - **His choices in Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex
   Calloway out, you take the Sun King's crown (but don't get the Whispering Crown itself) and Brakk gets his toolbox
   back.
+- **His choices in the later areas:** in Emberfall, Brandr stays in the crater. In Soulfall, Nib keeps the last list. In
+  Skyfall, you take the giants' side on the Cloudbreak Coil. In the Forge's Heart, the first five names on Brokka's list
+  get the empty places at the Feast, and you tell the Valkyrie Queen whose orders she was following.
+- **What stays yours:** **Reforged**, the quest that makes a character a fourth class. Once one of your characters has
+  done it, the Job Master can change your others.
 
 It can't be taken back. He says what it costs first, and starts when you type SKIP.

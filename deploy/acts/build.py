@@ -270,10 +270,16 @@ def board_jobs(names):
 
 
 @cache
-def left_to_the_player():
-    """The quests the Ghostwriter doesn't finish: the daily ones, and those that only open after the Valkyrie Queen."""
+def written_later():
+    """The parts the Ghostwriter writes after the acts, and the part of each quest that opens after the Valkyrie Queen: 0
+    for one he leaves to the player, as he does the daily ones, which have it too."""
     text = (ROOT / 'npc/custom/ghostwriter.txt').read_text(encoding='utf-8')
-    return {int(qid) for qid in re.search(r'setarray \.Leaves, ([\d,\s]+);', text)[1].split(',')}
+    numbers = lambda name: [int(n) for n in re.search(rf'setarray \.{name}, ([\d,\s]+);', text)[1].split(',')]
+    camps, names = numbers(r'Camp\[1\]'), re.search(r'setarray \.Area\$\[6\], ([^;]+);', text)[1]
+    parts = [{'part': part, 'act': camps[part - 1], 'name': name[0].upper() + name[1:]}
+             for part, name in enumerate(re.findall(r'"([^"]+)"', names), 6)]
+    return parts, {**dict.fromkeys(numbers('Leaves'), 0),
+                   **{qid: part['part'] for part in parts for qid in numbers(f'Quests{part["part"]}')}}
 
 
 def quest(data, scripts, act, qid, kind):
@@ -290,7 +296,7 @@ def quest(data, scripts, act, qid, kind):
             'items': fetch_items(scripts, qid), 'counters': counters(scripts, act, qid) if act else [],
             **({'jobs': board_jobs(names)} if qid == OASIS_BOARD else {}),
             **({'feature': feature[2]} if feature else {}),
-            **({'later': True} if qid in left_to_the_player() and not day_variable(act, qid) else {})}
+            **({'later': written_later()[1][qid]} if qid in written_later()[1] and not day_variable(act, qid) else {})}
 
 
 def render():
@@ -302,7 +308,7 @@ def render():
         quests = [quest(data, scripts, act, qid, kind) for kind, ids in (('main', main_ids(act)), ('side', [*side_ids(act), *FEATURES.get(act, ())]))
                   for qid in ids if qid in data[0]]
         acts.append({'act': act, 'quests': quests, 'respawns': respawns(f'a{act}_', data[2])})
-    return json.dumps({'acts': acts}, indent=1, ensure_ascii=False) + '\n'
+    return json.dumps({'acts': acts, 'later': written_later()[0]}, indent=1, ensure_ascii=False) + '\n'
 
 
 def render_events():

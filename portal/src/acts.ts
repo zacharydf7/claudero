@@ -34,8 +34,8 @@ export interface ActQuest {
   jobs?: [number, string][];
   /** For a quest that opens a feature for the whole account, the feature's bit of #Features. */
   feature?: number;
-  /** Set for a quest that only opens once the Valkyrie Queen is beaten, which the Ghostwriter leaves to the player. */
-  later?: true;
+  /** For a quest that only opens once the Valkyrie Queen is beaten, the part of ActsData's later it's in, or 0 if none. */
+  later?: number;
 }
 
 /** A slow spawn on one of the act's maps: one the map server keeps respawn times for. */
@@ -50,6 +50,8 @@ export interface ActRespawn {
 
 export interface ActsData {
   acts: { act: number; quests: ActQuest[]; respawns: ActRespawn[] }[];
+  /** What the Ghostwriter writes after the acts (npc/custom/ghostwriter.txt), by its number, and the act it's in. */
+  later: { part: number; act: number; name: string }[];
 }
 
 /** What an act is called: the one after the five is the Unmade (F_ActName in npc/custom/acts.txt). */
