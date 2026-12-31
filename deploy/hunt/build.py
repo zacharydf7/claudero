@@ -74,7 +74,7 @@ INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the E
                       31854: ('1@spa2', 'the Tomb of Remorse'), 31907: ('a6_street', 'Everyone in Their Places'),
                       31908: ('a6_wind', 'Five of You'), 20785: ('8@thts', 'Thanatos Tower'),
                       31947: ('a6_house', 'House Rules'), 31955: ('1@tcamp', 'Thor Military Base'),
-                      30955: ('a6_table', 'A Table for Twelve')})
+                      30955: ('a6_table', 'A Table for Twelve'), 30965: ('1@jorlab', 'Bagot Laboratory')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"

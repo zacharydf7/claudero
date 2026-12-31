@@ -22,6 +22,7 @@
 #include "followed.hpp" // s_crowd
 #include "ink.hpp" // s_ink
 #include "keystone.hpp" // s_keystone_state
+#include "echo.hpp" // s_second_look
 #include "page.hpp" // s_page_state
 #include "stopped.hpp" // s_still
 #include "map.hpp" // RC_ALL
@@ -657,6 +658,7 @@ public:
 	t_tick hat_guard; // Custom: until when a bailiff they've hired stands by them (hats.hpp)
 	t_tick hat_nurses, hat_calls; // Custom: when their own nurse's cap and crier's hat work again (hats.hpp)
 	s_crowd crowd; // Custom: how many monsters are around them (followed.hpp)
+	s_second_look second_look; // Custom: the hardest of their last few hits (echo.hpp)
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;
@@ -742,6 +744,7 @@ public:
 		int32 from_behind; // bFromBehind: the percent more damage to monsters that don't face their attacker (evening.hpp)
 		int32 struck_rate; // bStruckRate: the percent more damage to monsters that are Struck (struck.hpp)
 		int32 struck_crits; // bStruckCrits: the first hit on a monster each time it's Struck is critical (struck.hpp)
+		int32 second_look; // bSecondLook: the hardest of every ten hits lands again for that percent (echo.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)

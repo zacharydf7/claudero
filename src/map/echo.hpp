@@ -22,6 +22,23 @@ constexpr t_tick ECHO_TOGETHER = 400;
 /// How many cells around the spot it reaches
 constexpr int16 ECHO_REACH = 1;
 
+/// bSecondLook: of every this many blows that its wearer lands on monsters, the hardest one lands once more, for that
+/// percent of its damage, on what the last one hit and everything within ECHO_REACH of it
+constexpr int32 SECOND_LOOK_BLOWS = 10;
+/// How long after the last of them
+constexpr t_tick SECOND_LOOK_AFTER = 300;
+/// Whatever one skill hits within this many milliseconds is one blow, or it would count for everyone in a crowd
+constexpr t_tick SECOND_LOOK_TOGETHER = 50;
+
+/// The hardest blow since the last time, as damage to a monster that shrugs off nothing
+struct s_second_look {
+	int32 blows = 0;
+	int64 damage = 0;
+	uint16 skill_id = 0;
+	uint16 last_id = 0; ///< The last blow's skill, and when it landed
+	t_tick last = 0;
+};
+
 void echo_blow(block_list &src, const block_list &target, int64 damage, uint16 skill_id);
 bool echo_is_landing();
 

@@ -35101,6 +35101,179 @@ Body:
     AegisName: A6_LANTERN_PURPLE
     Name: Purple Lantern
     Level: 1
+  # Bagot Laboratory (npc/custom/bagot_lab.txt, #313): what comes out of the still, what those bring with them, and how the
+  # ten ingredients look
+  - Id: 30964
+    AegisName: LAB_SMALL_BATCH
+    Name: Small Batch
+    Level: 270
+    Hp: 350000000
+    BaseExp: 3000000
+    JobExp: 3870000
+    Attack: 8600
+    Attack2: 3600
+    Defense: 900
+    MagicDefense: 60
+    Resistance: 220
+    MagicResistance: 220
+    Str: 276
+    Agi: 276
+    Vit: 180
+    Int: 262
+    Dex: 330
+    Luk: 160
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1200
+    AttackMotion: 772
+    ClientAttackMotion: 576
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Elunium
+        Rate: 1000
+      - Item: Oridecon
+        Rate: 1000
+  - Id: 30965
+    AegisName: LAB_THE_REMAINDER
+    Name: The Remainder
+    Level: 274
+    Hp: 1300000000
+    BaseExp: 12000000
+    JobExp: 15480000
+    MvpExp: 5000000
+    Attack: 9900
+    Attack2: 4600
+    Defense: 1100
+    MagicDefense: 70
+    Resistance: 260
+    MagicResistance: 260
+    Str: 285
+    Agi: 285
+    Vit: 190
+    Int: 275
+    Dex: 338
+    Luk: 178
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Formless
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 772
+    ClientAttackMotion: 576
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Anvil_Tempering_Stone
+        Rate: 6000
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Second_Look
+        Rate: 200
+  - Id: 30966
+    AegisName: LAB_WRONG_FROG
+    Name: Wrong Frog
+    Level: 268
+    Hp: 6000000
+    Attack: 6500
+    Attack2: 650
+    Defense: 520
+    MagicDefense: 24
+    Resistance: 90
+    MagicResistance: 90
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+  - Id: 30967
+    AegisName: LAB_PIECE_OF_SHELL
+    Name: Piece of Shell
+    Level: 270
+    Hp: 9000000
+    Defense: 700
+    MagicDefense: 40
+    Resistance: 120
+    MagicResistance: 120
+    Vit: 170
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    Ai: 06
+  - Id: 30968
+    AegisName: LAB_QUICKSILVER
+    Name: Quicksilver
+    Level: 1
+  - Id: 30969
+    AegisName: LAB_FIREDAMP
+    Name: Firedamp
+    Level: 1
+  - Id: 30970
+    AegisName: LAB_LODESTONE
+    Name: Lodestone
+    Level: 1
+  - Id: 30971
+    AegisName: LAB_FROGSPAWN
+    Name: Frogspawn
+    Level: 1
+  - Id: 30972
+    AegisName: LAB_NIGHTCAP
+    Name: Nightcap
+    Level: 1
+  - Id: 30973
+    AegisName: LAB_ECHO
+    Name: Echo
+    Level: 1
+  - Id: 30974
+    AegisName: LAB_LEAD
+    Name: Lead
+    Level: 1
+  - Id: 30975
+    AegisName: LAB_EGGSHELL
+    Name: Eggshell
+    Level: 1
+  - Id: 30976
+    AegisName: LAB_FLASH
+    Name: Flash Powder
+    Level: 1
+  - Id: 30977
+    AegisName: LAB_HEART
+    Name: Half a Heart
+    Level: 1
   # The water on the anvil's face, when it all ends in a flood
   - Id: 31696
     AegisName: SURF

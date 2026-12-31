@@ -4413,6 +4413,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.struck_crits += val;
 			break;
+		case SP_SECOND_LOOK: // bonus bSecondLook,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.second_look += val;
+			break;
 		case SP_LEARNS: // bonus bLearns,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.learns += val;

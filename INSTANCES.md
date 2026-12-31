@@ -292,6 +292,22 @@ for a party.
 - **The Entertainment** shows a phrase and plays it, and the three kinds of phrases ask for memory, not speed: one
   quarter a note, two at a time, and backward. A phrase that hits nobody is 7 seconds at half as much damage again.
 
+**Bagot Laboratory (#313)** is the Last Anvil's second, opened by Torhild from level 265, once a character has finished
+Unfinished. The official map is used with a run of ours (npc/custom/bagot_lab.txt), for one player as well as for a
+party. The game has no official script of it to turn off.
+
+- **The players make what they fight.** Seven of ten ingredients are on the shelf, a different seven every time. Two go
+  into the first creature, two into the second, and whatever is left is The Remainder.
+- **Nothing on the shelf is only bad.** Each ingredient has something it does to the players and something they can use,
+  and its label says both, with its numbers. So the choice is about what goes together, not about which are weak.
+- **All of it gets used.** What the players keep out of the first two creatures is in the last one, and what went in
+  first of all comes back when that one is down to half its HP.
+- **Stars are how hard an ingredient is,** one to three, and they're the players' to spend: 6 of them in The Remainder pay
+  one more relic, and 8 pay two. The relics' price goes by one more in a middling run.
+- **What goes in first gives a creature its body and its element,** so a party can also mix for what it's good at.
+- **HP.** The first two have 350 million each and The Remainder 1.3 billion, less than the House or The Entertainment for
+  its band, because an Eggshell or a Lead costs time.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -326,6 +342,7 @@ portal's Relics page:
 | Loaded Dice (House Rules) | 180 House Token | 60 |
 | Marching Orders (Thor Military Base) | 180 Discharge Papers | 60 |
 | Napkin Ring (A Table for Twelve) | 180 Place Card | 60 |
+| Second Look (Bagot Laboratory) | 240 Jar Label | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

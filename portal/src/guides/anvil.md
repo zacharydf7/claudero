@@ -161,6 +161,15 @@ it, together with the two next to them. But some of them can't stand each other,
 every plate. When everybody has eaten, there's a piano that nobody booked. [The walkthrough](/wiki/supper) says who does
 what, and who can't sit next to whom.
 
+## Bagot Laboratory
+
+Bagot is trying to make a god out of whatever gets delivered. It's a Memory Instance for one player or a party, from level
+265, once you've finished **Unfinished**, and Torhild opens this one, too.
+
+**You mix what you fight.** There are seven things on the shelf. Two go into the first creature, two into the second, and
+the three that are left are the last boss. Each of them does something to you and gives you something to use. [The
+walkthrough](/wiki/bagot) says what goes together.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.

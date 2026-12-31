@@ -905,6 +905,7 @@
 	export_constant2("bFromBehind", SP_FROM_BEHIND);
 	export_constant2("bStruckRate", SP_STRUCK_RATE);
 	export_constant2("bStruckCrits", SP_STRUCK_CRITS);
+	export_constant2("bSecondLook", SP_SECOND_LOOK);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 

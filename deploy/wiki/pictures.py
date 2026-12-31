@@ -175,7 +175,7 @@ PLACES = {
     'anvil-one-last-thing': ('last_anvil', 'One Last Thing#an'), 'anvil-nail': ('last_anvil', 'Bent Nail#1'),
     'anvil-harbard': ('last_blow', 'Harbard#lb'), 'anvil-door': ('evenfall', 'The Door#ev'),
     'house-fairplay': ('house_rules', 'Fair Play#hr'),
-    'supper-harbard': ('supper', 'Harbard#tw'),
+    'supper-harbard': ('supper', 'Harbard#tw'), 'bagot-bagot': ('bagot_lab', 'Bagot#bl'),
     'thor-dozer': ('thor_base', 'Private Dozer#tb'), 'thor-valve': ('thor_base', 'Valve 2#tbvalve1'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
     'five-oddny': ('five_of_you', 'Oddny#fv'), 'five-gate': ('five_of_you', 'Gate#fvg1'),
@@ -226,6 +226,7 @@ def pictures():
     all_of['anvil-the-end'] = wild('a6_end', 74, 50, '3449')
     all_of['house-house'] = wild('a6_house', 70, 70, '1244')
     all_of['supper-entertainment'] = wild('a6_table', 62, 45, '3073')
+    all_of['bagot-remainder'] = wild('1@jorlab', 60, 69, '20928')
     all_of['thor-general'] = wild('1@tcamp', 42, 96, '2555')
     all_of['places-latecomer'] = wild('a6_street', 58, 53, '2921')
     all_of['five-overtime'] = wild('a6_wind', 56, 84, '31908')

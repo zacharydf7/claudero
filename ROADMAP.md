@@ -93,6 +93,9 @@ item on the board.
 - A Table for Twelve, the Last Anvil's instance (#313): a supper at night where the players decide who sits where. Twelve
   of sixteen people from all the acts pass four dishes around, everyone helps in their own way, and some of them can't
   stand each other. Then a piano plays the dance floor. With an accessory that serves four courses in a fight.
+- Bagot Laboratory, the Last Anvil's second instance (#313): the players mix what they fight, out of seven things that do
+  something to them and give them something to use, and what they leave on the shelf is the last boss. With goggles that
+  land the hardest of every ten hits once more.
 - Your Page (#312): a page in Folio for each fourth-class character, with one of two keystones made for its class's skills
   and two of twelve runes, the Labyrinth's Favors at about half their strength. A quest fills it in, and it can be changed
   for free after that, in-game or on the site.

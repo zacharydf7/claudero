@@ -464,6 +464,10 @@ Body:
       Map: 1@tcamp
       X: 170
       Y: 185
+  - Id: 74
+    # The official Bagot Laboratory, with a run of ours (npc/custom/bagot_lab.txt, #313). Its map is the official one.
+    TimeLimit: 0
+    IdleTimeOut: 300
   - Id: 66
     # The official Memory of Thanatos, with a run of ours (npc/custom/thanatos_tower.txt, #308). Its maps are the official ones.
     TimeLimit: 0

@@ -1962,3 +1962,9 @@ Body:
     Sprite: DEVIRUCHI
   - Mob: A6_THE_ENTERTAINMENT
     Sprite: GRAND_PERE
+  - Mob: LAB_SMALL_BATCH
+    Sprite: CHIMERA_VANILAQUS
+  - Mob: LAB_THE_REMAINDER
+    Sprite: CHIMERA_THEONE
+  - Mob: LAB_WRONG_FROG
+    Sprite: RODA_FROG

@@ -854,5 +854,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "Bagot Laboratory",
+  "guide": "Torhild in Selvage",
+  "boss": 30965,
+  "bossLevel": 274,
+  "run": "Mem22",
+  "pays": [
+   60868,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60868,
+    "dust": 4,
+    "perClear": 4
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61802,
+    "price": [
+     [
+      60868,
+      240
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

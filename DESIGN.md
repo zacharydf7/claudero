@@ -1277,6 +1277,10 @@ to the next, so a new player always knows where to go and never has to look up a
   the lower guest times 100 plus the higher. The dish is one NPC that moves from seat to seat ('At) with its picture drawn
   high over its feet (deploy/sprites/supper_things.py, which also makes the piano's notes). The creatures walk with
   F_WalkTo a few cells at a time (S_Walk), as unitwalk refuses longer ways.
+- Bagot Laboratory (#313, bagot_lab.txt) is a Memory Instance, in INSTANCES.md. An ingredient's number is its place in
+  every list, and 'In has the numbers of what the creature is made of. S_Does is what each does now and then, S_Lands what
+  follows a moment later, S_Mode what the creature may do and S_Taken how much damage it takes, so a new ingredient is a
+  row in the lists and a case in those. The hard hits that the Second Look repeats go through the echoes (echo.cpp).
 - The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
   against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its

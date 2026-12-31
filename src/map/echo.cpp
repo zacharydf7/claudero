@@ -36,7 +36,7 @@ struct s_echo {
 	std::vector<s_blow> blows;
 };
 
-/// Every echo on its way, the next one first: they all take as long
+/// Every echo on its way, the next one first
 static std::deque<s_echo> echoes;
 static bool landing = false;
 
@@ -46,6 +46,48 @@ static TIMER_FUNC(echo_timer);
 bool echo_is_landing()
 {
 	return landing;
+}
+
+/// Sends an echo on its way, behind those that land before it.
+static void echo_send(s_echo echo)
+{
+	const auto next = std::find_if(echoes.rbegin(), echoes.rend(), [&echo](const s_echo &e) {
+		return DIFF_TICK(e.due, echo.due) <= 0;
+	});
+
+	add_timer(echo.due, echo_timer, 0, 0);
+	echoes.insert(next.base(), std::move(echo));
+}
+
+/// What a blow on the monster would have done if it shrugged off nothing (UMOB_DAMAGETAKEN). Where everything echoes, one
+/// that takes more than it should keeps taking more.
+static int64 echo_whole(const mob_data &md, int64 damage)
+{
+	if (md.damagetaken <= 0 || (md.damagetaken >= 100 && map_getmapflag(md.m, MF_ECHO) > 0))
+		return damage;
+	return damage * 100 / md.damagetaken;
+}
+
+/// Counts a blow for bSecondLook. After the last one, the hardest of them is on its way to where that one hit.
+static void second_look(map_session_data &sd, const mob_data &md, int64 damage, uint16 skill_id)
+{
+	s_second_look &look = sd.second_look;
+	const t_tick tick = gettick();
+	const bool counted = skill_id == look.last_id && DIFF_TICK(tick, look.last) < SECOND_LOOK_TOGETHER;
+
+	if (counted && look.blows == 0)	// the rest of the last blow, which is already on its way
+		return;
+	if (damage = echo_whole(md, damage); damage > look.damage) {
+		look.damage = damage;
+		look.skill_id = skill_id;
+	}
+	look.last_id = skill_id;
+	look.last = tick;
+	if (counted || ++look.blows < SECOND_LOOK_BLOWS)
+		return;
+	echo_send({ sd.id, false, md.m, tick + SECOND_LOOK_AFTER, look.skill_id, 100,
+		{ { md.id, md.x, md.y, look.damage * sd.bonus.second_look / 100 } } });
+	look = { 0, 0, 0, skill_id, tick };
 }
 
 /**
@@ -61,7 +103,16 @@ void echo_blow(block_list &src, const block_list &target, int64 damage, uint16 s
 	const status_change_entry *pudding = eaten != nullptr ? eaten->getSCE(SC_CAMP_PUDDING) : nullptr;
 
 	// What hits a stopped unit lands later as its pile (stopped.hpp), and that echoes.
-	if ((here <= 0 && pudding == nullptr) || landing || damage <= 0 || (sc != nullptr && sc->hasSCE(SC_STOPPED)))
+	if (landing || damage <= 0 || (sc != nullptr && sc->hasSCE(SC_STOPPED)))
+		return;
+
+	const mob_data *md = BL_CAST(BL_MOB, &target);
+
+	// A stopped unit's pile is many blows that land as one.
+	if (map_session_data *sd = BL_CAST(BL_PC, &src); sd != nullptr && md != nullptr && !md->pile_landing
+		&& sd->bonus.second_look > 0)
+		second_look(*sd, *md, damage, skill_id);
+	if (here <= 0 && pudding == nullptr)
 		return;
 
 	const t_tick due = gettick() + ECHO_AFTER;
@@ -72,17 +123,13 @@ void echo_blow(block_list &src, const block_list &target, int64 damage, uint16 s
 	if (echo == echoes.rend() || DIFF_TICK(due, echo->due) > ECHO_TOGETHER) {
 		const int32 rate = here + (pudding != nullptr && rnd_chance(pudding->val1, 100) ? 100 : 0);
 
-		echoes.push_back({ src.id, battle_get_master(&src)->type == BL_MOB, target.m, due, skill_id, rate, {} });
+		echo_send({ src.id, battle_get_master(&src)->type == BL_MOB, target.m, due, skill_id, rate, {} });
 		echo = echoes.rbegin();
-		add_timer(due, echo_timer, 0, 0);
 	}
 	if (echo->rate <= 0)
 		return;
-
-	// Where everything echoes, a monster that takes more than it should keeps taking more.
-	if (const mob_data *md = BL_CAST(BL_MOB, &target); md != nullptr && md->damagetaken > 0
-		&& (here <= 0 || md->damagetaken < 100))
-		damage = damage * 100 / md->damagetaken;
+	if (md != nullptr)
+		damage = echo_whole(*md, damage);
 
 	auto blow = std::find_if(echo->blows.begin(), echo->blows.end(), [&target](const s_blow &b) {
 		return b.target_id == target.id && b.x == target.x && b.y == target.y;

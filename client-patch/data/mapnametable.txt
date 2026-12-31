@@ -54,6 +54,9 @@ prt_mz03_i.rsw#Twisted Labyrinth Forest#
 // Thor Military Base (npc/custom/thor_base.txt, #312)
 1@tcamp.rsw#Thor Military Base#
 
+// Bagot Laboratory (npc/custom/bagot_lab.txt, #313)
+1@jorlab.rsw#Bagot Laboratory#
+
 mag_dun03.rsw#Nogg Road Dungeon F3#
 gl_cas01_.rsw#Abyss Glastheim Castle F1#
 

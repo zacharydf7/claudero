@@ -6349,6 +6349,15 @@
    "sure": 14.5
   },
   {
+   "item": 61802,
+   "name": "Second Look",
+   "kind": "exclusive",
+   "source": "The Remainder (L274), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6561,6 +6570,13 @@
    "item": 61801,
    "name": "Napkin Ring",
    "instance": "A Table for Twelve",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61802,
+   "name": "Second Look",
+   "instance": "Bagot Laboratory",
    "clears": 60,
    "hours": 14.5
   }

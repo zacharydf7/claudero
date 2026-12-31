@@ -43,6 +43,8 @@ level:
 - **House Rules:** 3 House Token. Torhild has this one from level 240, once you've finished **Three Signatures**.
 - **Thor Military Base:** 3 Discharge Papers. Torhild has it too, from level 245, after the same quest.
 - **A Table for Twelve:** 3 Place Cards. Torhild has it from level 262, once you've finished **The Last Blow**.
+- **Bagot Laboratory:** 3 Jar Labels, and up to 2 more for a harder last boss. Torhild has it from level 265, once you've
+  finished **Unfinished**.
 
 **The locked chest** appears near the last boss after a clear. One Fortune charge (see the
 [Waystones guide](/guide/waystones)) opens your share: 5 more relics, or 20 in the Endless Tower, and a cache of the kind you
@@ -211,6 +213,13 @@ Four dishes later there's a piano on the dance floor. **It shows you which quart
 then it plays them in that order.** Every plate you kept safe at the table is 1% more damage to it. [The
 walkthrough](/wiki/supper) says who does what.
 
+### The shelf in Bagot Laboratory
+
+Seven things have been delivered, and all of them have to be used today. **Put two into the still, and fight what gets
+up.** Then do it again. The three that are left are the last boss. The labels say what each thing does to you, and what
+you can do about it, and the stars say how hard it is: with 6 in the last boss you get 1 more Jar Label, and with 8 you
+get 2 more. Whatever you put in first comes back at the end. [The walkthrough](/wiki/bagot) says what goes together.
+
 ## Trading relics
 
 Talk to the guide who opens the instance and choose **Memory Instances**, then **Trade relics**. You can also trade on
@@ -267,6 +276,8 @@ Spirit) drops it 2% of the time, less often from 6 levels past the boss and neve
   seconds.
 - **Napkin Ring**, from A Table for Twelve: 180 Place Cards. An accessory that brings you a course every 6 seconds of a
   fight: one heals you, one protects you, one makes you stronger, and one does all three.
+- **Second Look**, from Bagot Laboratory: 240 Jar Labels. Goggles that make the hardest of every ten hits you land on
+  monsters land once more, for twice its damage.
 
 The hospital's relics also buy official gear:
 

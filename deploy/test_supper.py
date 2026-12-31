@@ -31,9 +31,9 @@ MIDDLE, END = (number('.MidX', SCRIPT), number('.MidY', SCRIPT)), number('.End',
 FLOOR, HALF = (number('.FloorX', SCRIPT), number('.FloorY', SCRIPT)), number('.Half', SCRIPT)
 
 
-def words(name):
+def words(name, script=SCRIPT):
     """A list of texts in the script. Each text can be in several pieces."""
-    listed = re.search(rf'setarray \.{name}\$(?:\[\d+\])?,\s(.*?);\n', SCRIPT, re.S)[1]
+    listed = re.search(rf'setarray \.{name}\$(?:\[\d+\])?,\s(.*?);\n', script, re.S)[1]
     return re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r'"\s*\+\s*"', '', listed))
 
 

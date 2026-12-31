@@ -7451,6 +7451,13 @@ if (@napkin == 1 || @napkin == 4)
 setarray .@course$[1], "Soup.", "Fish.", "The roast!", "Pudding!";
 specialeffect2 @napkin < 3 ? EF_HEAL : EF_CONCENTRATION;
 showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=True, look=2601),
+    # Bagot Laboratory's, from The Remainder (npc/custom/bagot_lab.txt). Its hits come back in src/map/echo.cpp.
+    Unique(61802, 'Second Look', 2224, 255, [], "Whatever it was, it's worth looking at again. From farther away.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the '
+         'tenth one\'s target and everything next to it', 'bonus bSecondLook,getrefine() >= 15 ? 250 : 200;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='250% of its damage', jobs='all', exclusive=True, look=2224),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

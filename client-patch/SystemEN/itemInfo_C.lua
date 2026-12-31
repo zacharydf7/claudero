@@ -2251,6 +2251,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60868] = {
+		unidentifiedDisplayName = "Jar Label",
+		unidentifiedResourceName = "ÄíÆù",
+		unidentifiedDescriptionName = { "It says what was in there, and then, in the same hand, that it wasn't. A relic of Bagot Laboratory, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Jar Label",
+		identifiedResourceName = "ÄíÆù",
+		identifiedDescriptionName = { "It says what was in there, and then, in the same hand, that it wasn't. A relic of Bagot Laboratory, for the guide in Selvage.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60851] = {
 		unidentifiedDisplayName = "Costume Evening Straw Hat",
 		unidentifiedResourceName = "¹ÐÂ¤¸ðÀÚ",
@@ -11479,6 +11490,17 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's a name in it. It isn't yours, but they'd like you to have it.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Every 6 seconds of a fight, the next of four courses comes. The soup gives you back 15% of your HP and SP. The fish takes 30% off the damage done to you, and the roast adds 50% to the damage you do, until the next one. The pudding is all three^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: the roast adds 60%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 0,
+		costume = false
+	},
+	[61802] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Second Look",
+		identifiedResourceName = "°í±Û",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Whatever it was, it's worth looking at again. From farther away.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the tenth one's target and everything next to it^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 250% of its damage^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 1,
 		costume = false
 	},
 	[61192] = {
@@ -39065,6 +39087,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's a name in it. It isn't yours, but they'd like you to have it.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Every 6 seconds of a fight, the next of four courses comes. The soup gives you back 15% of your HP and SP. The fish takes 30% off the damage done to you, and the roast adds 50% to the damage you do, until the next one. The pudding is all three^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: the roast adds 60%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 0,
+		costume = false
+	},
+	[688021] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Second Look",
+		identifiedResourceName = "°í±Û",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Whatever it was, it's worth looking at again. From farther away.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the tenth one's target and everything next to it^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 250% of its damage^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 1,
+		costume = false
+	},
+	[688022] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "Çï¸§",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Second Look",
+		identifiedResourceName = "°í±Û",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Whatever it was, it's worth looking at again. From farther away.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the tenth one's target and everything next to it^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 250% of its damage^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 1,
 		costume = false
 	},
 	[681921] = {

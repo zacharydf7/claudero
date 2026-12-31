@@ -100,7 +100,8 @@ class Model:
             shape = m if len(nodes) == 1 else times(m, moved(*node['offset']))
             placed.append((node, [apply(times(shape, node['matrix']), p) for p in node['points']]))
             for child in nodes:
-                if child['parent'] == node['name'] and child is not node:
+                # Each part once: the parts of one official lamp (lamp_y_01) are each other's parents.
+                if child['parent'] == node['name'] and all(child is not done for done, _ in placed):
                     place(child, m)
 
         place(next((n for n in nodes if n['name'] == main), nodes[0]), IDENTITY)

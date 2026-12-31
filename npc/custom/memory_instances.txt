@@ -7,9 +7,10 @@
 //= (glast_fall.txt), the Tomb of Remorse (tomb_of_remorse.txt), Thanatos Tower (thanatos_tower.txt) and Thor Military
 //= Base (thor_base.txt), on the official maps, and Everyone in Their Places (lantern_rise.txt), Five of You
 //= (five_of_you.txt), House Rules (house_rules.txt) and A Table for Twelve (supper.txt), on maps of our own, are ours,
-//= with monsters of ours. There are no cooldowns, though, and every clear pays relics, which the guide trades
-//= (relics.txt, #193). Each opens from the camp of the act or third-class area whose levels match most of its monsters
-//= (PROGRESSION.md, Instances and currencies), and the last one from the table in Morrow, too (morrow.txt).
+//= with monsters of ours, and so is Bagot Laboratory (bagot_lab.txt), on the official map. There are no cooldowns,
+//= though, and every clear pays relics, which the guide trades (relics.txt, #193). Each opens from the camp of the act
+//= or third-class area whose levels match most of its monsters (PROGRESSION.md, Instances and currencies), and the
+//= supper from the table in Morrow, too (morrow.txt).
 //= The official exits lead to classic maps; a player who arrives on one of them from here goes back beside the guide
 //= (OnPCLoadMapEvent below). The first time any of an account's characters is there when an instance's last boss falls,
 //= it gets a one-time Legacy XP reward, as for an MVP's first kill (F_MemClear). Those bosses are spawned with a death
@@ -36,57 +37,58 @@ OnInit:
 		"Bangungot Hospital 2F", "Old Glast Heim", "Buwaya Cave", "Culvert", "Horror Toy Factory", "Isle of Bios",
 		"Sky Fortress Invasion", "Temple of the Demon God", "Water Garden Hard", "Villa of Deception",
 		"Fall of Glast Heim", "Tomb of Remorse", "Everyone in Their Places", "Five of You", "Thanatos Tower",
-		"House Rules", "Thor Military Base", "A Table for Twelve";
+		"House Rules", "Thor Military Base", "A Table for Twelve", "Bagot Laboratory";
 	setarray $@MemLabel$, "Orc's Memory", "Endless Tower", "Sealed Shrine", "Nidhogg's Nest", "Bangungot Hospital",
 		"Old Glast Heim", "Buwaya Cave", "Malangdo Culvert", "Horror Toy Factory", "Isle of Bios", "Sky Fortress",
 		"Temple of the Demon God", "Water Garden", "Villa of Deception", "The Fall of Glast Heim", "Tomb of Remorse",
 		"Everyone in Their Places", "Five of You", "Thanatos Tower", "House Rules", "Thor Military Base",
-		"A Table for Twelve";
-	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6;
+		"A Table for Twelve", "Bagot Laboratory";
+	setarray $@MemAct, 3, 5, 2, 3, 1, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6;
 	setarray $@MemMinLv, 30, 50, 75, 70, 100, 130, 130, 140, 140, 160, 160, 170, 185, 190, 200, 200, 215, 225, 229, 240,
-		245, 262;
+		245, 262, 265;
 	setarray $@MemPowerLv, 35, 50, 75, 90, 100, 130, 135, 145, 145, 158, 166, 172, 187, 192, 203, 206, 219, 231, 231,
-		244, 246, 270;
+		244, 246, 270, 271;
 	setarray $@MemBossLv, 80, 99, 98, 117, 115, 150, 151, 155, 160, 159, 170, 175, 195, 197, 214, 215, 224, 233, 233,
-		248, 250, 273;
-	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1;
+		248, 250, 273, 274;
+	setarray $@MemParty, 3, 4, 4, 6, 3, 5, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1;
 	// Buwaya Cave and the Culvert are the Tidefall's (#205), the next two Soulfall's, the next two Skyfall's (#236) and
 	// the next two the Forge's Heart's (#237), so they wait for the Valkyrie Queen like those areas do. The next two are
 	// the Unmade's (#276), and wait for the way there. The next is for whoever knows Tarry's people (#308), and
 	// the one after for whoever has been let into the clock. The next opens once the clock runs again, the two
 	// after it, the Vacancy's (#312), once the Long Desk has heard of its player, and the Last Anvil's (#313) after
-	// The Last Blow.
+	// The Last Blow and after Unfinished.
 	setarray $@MemQuest, 0, 0, 0, 0, 0, 0, 90404, 90404, 90404, 90404, 90404, 90404, 90404, 90404, 90601, 90601, 90610,
-		90613, 90614, 90616, 90616, 90629;
+		90613, 90614, 90616, 90616, 90629, 90627;
 	setarray $@MemErase$, "12059", "60200,60201", "3040,3041", "3135,3136", "9222,9223,9224", "12317,12318,12319,12322",
 		"4229", "12254,12271,12272,12273,12274", "12330,12331", "15005,15006,15007,15008", "9418",
 		"7593,7596,7597,7601,7602,7603,7604,7605", "16437,16438,16439", "12520,12521,12522", "", "", "", "", "", "", "",
+		"", "";
+	setarray $@MemPre$, "", "", "", "", "", "12318", "", "", "", "", "", "7593", "", "", "", "", "", "", "", "", "", "",
 		"";
-	setarray $@MemPre$, "", "", "", "", "", "12318", "", "", "", "", "", "7593", "", "", "", "", "", "", "", "", "", "";
 	setarray $@MemBoss, 1984, 1956, 1929, 2022, 2327, 2476, 2319, 2189, 2996, 3029, 3473, 3097, 20668, 21317, 31811,
-		31854, 31907, 31908, 20785, 31947, 31955, 30955;
+		31854, 31907, 31908, 20785, 31947, 31955, 30955, 30965;
 	// A last boss that comes in two: the Culvert's is a coin flip between two Coelacanths, and the toy factory's Celine
 	// Kimi and her phantom fight together. Whichever falls last ends the run.
-	setarray $@MemBossAlt, 0, 0, 0, 0, 0, 0, 0, 2190, 2997, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+	setarray $@MemBossAlt, 0, 0, 0, 0, 0, 0, 0, 2190, 2997, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
 	setarray $@MemLootBoss, 1984, 1956, 1929, 2022, 2317, 2476, 2319, 2189, 2996, 3029, 3473, 3097, 20668, 21317, 31811,
-		31854, 31907, 31908, 20785, 31947, 31955, 30955;
+		31854, 31907, 31908, 20785, 31947, 31955, 30955, 30965;
 	setarray $@MemBossMap$, "2@orcs", "6@tower", "2@cata", "2@nyd", "1@ma_h", "2@gl_k", "1@ma_c", "2@pump", "1@xm_d",
 		"1@dth3", "1@sthd", "1@eom", "1@ghg", "1@advs", "1@gl_prq", "1@spa2", "a6_street", "a6_wind", "8@thts",
-		"a6_house", "1@tcamp", "a6_table";
-	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;	// Ancient Grudge
-	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+		"a6_house", "1@tcamp", "a6_table", "1@jorlab";
+	setarray $@MemReward, 0, 0, 0, 0, 6499, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;	// Ancient Grudge
+	setarray $@MemRewardN, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
 	setarray $@MemRelic, 968, 6000, 6004, 6091, 6499, 6607, 6518, 6423, 60544, 6684, 6960, 25212, 25781, 1000405, 60742,
-		60764, 60801, 60803, 60804, 60840, 60841, 60852;
-	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3;
-	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
+		60764, 60801, 60803, 60804, 60840, 60841, 60852, 60868;
+	setarray $@MemRelicN, 3, 12, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3;
+	setarray $@MemChestN, 5, 20, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
 	// The trade (trades.txt) whose materials every clear also pays, for a trade with no rich spot in the instance's area,
 	// and how many. The Forge's Heart has none for Brewing or Runes.
-	setarray $@MemTrade, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0;
+	setarray $@MemTrade, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0;
 	$@MemTradeN = 24;
 	// None of Buwaya Cave's monsters but Buwaya drops a card, none of the Culvert's but its Coelacanths and its level
 	// 34 Hydras, none of the Sky Fortress's or the Villa's but their bosses, and none of Glast Heim's fall's or the
 	// Tomb's, so their caches hold shards (F_FortuneCache). None of Thanatos Tower's, House Rules', Thor Military
-	// Base's or the supper's do either, so theirs hold a card of their area's.
+	// Base's, the supper's or the laboratory's do either, so theirs hold a card of their area's.
 	setarray $@MemCards$, "1023,1152,1153,1189,1213", "1163,1219,1294,1303,1305", "1117,1132,1290,1291,1298,1869",
 		"2015,2016,2019,2020,2021,2023", "2311,2312", "1132,1163,1219,1268", "", "", "2987,2989,2991,2992,2993,2994,2995",
 		"3010,3011,3012,3013,3014,3015,3016,3017,3018", "", "3091,3092,3105,3106",
@@ -97,6 +99,8 @@ OnInit:
 			+ "31937,31938,31940,31941,31942,31943",
 		"31916,31917,31918,31919,31920,31922,31923,31924,31925,31926,31928,31929,31930,31931,31932,31934,31935,31936,"
 			+ "31937,31938,31940,31941,31942,31943",
+		"31959,31960,31961,31962,31963,31968,31969,31970,31971,31972,31979,31980,31981,31982,31984,31985,31986,31987,"
+			+ "31988,31990,31991,31992,31993,31994,31995",
 		"31959,31960,31961,31962,31963,31968,31969,31970,31971,31972,31979,31980,31981,31982,31984,31985,31986,31987,"
 			+ "31988,31990,31991,31992,31993,31994,31995";
 	// Where each act's guide stands, as the instance guides' own exits (instances.txt).
@@ -389,3 +393,4 @@ a6_wind,52,26,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem17	4_TREASURE_BOX
 a6_house,70,79,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem19	4_TREASURE_BOX
 1@tcamp,57,98,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem20	4_TREASURE_BOX
 a6_table,72,77,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem21	4_TREASURE_BOX
+1@jorlab,62,60,4	duplicate(Locked Chest#Mem0)	Locked Chest#Mem22	4_TREASURE_BOX
