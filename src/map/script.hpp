@@ -549,6 +549,7 @@ enum unitdata_mobtypes {
 	UMOB_STRUCK,
 	UMOB_HALLMARK,
 	UMOB_FROMAFAR,
+	UMOB_FROMFRONT,
 };
 
 enum unitdata_homuntypes {

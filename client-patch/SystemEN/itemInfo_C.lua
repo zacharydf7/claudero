@@ -11591,6 +11591,39 @@ tbl_custom = {
 		ClassNum = 45,
 		costume = false
 	},
+	[61805] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Oilskin",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't keep the water out. It makes it wait.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Half of the damage that monsters do to you is held back for up to 5 seconds, and then all of it lands at once. If you kill something in that time, what's held back hits the monsters within 5 cells of the corpse instead, 200 times over^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 60% of the damage is held back^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61806] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Reading Glasses",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You've met before. You know how this one ends.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 10% more damage to a monster for each level of Mastery you have on it in the bestiary, up to 40% at Mastery IV^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 12% for each level, up to 48%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 3,
+		costume = false
+	},
+	[61807] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Door Knocker",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Three times, and then you wait. It costs nothing.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 30% more damage to monsters that haven't hurt you in the last 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 38% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -39241,6 +39274,72 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Twelve points, and all of them are the same height. He measured.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Whenever you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 75% of it^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 45,
+		costume = false
+	},
+	[688051] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Oilskin",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't keep the water out. It makes it wait.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Half of the damage that monsters do to you is held back for up to 5 seconds, and then all of it lands at once. If you kill something in that time, what's held back hits the monsters within 5 cells of the corpse instead, 200 times over^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 60% of the damage is held back^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688052] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Oilskin",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't keep the water out. It makes it wait.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Half of the damage that monsters do to you is held back for up to 5 seconds, and then all of it lands at once. If you kill something in that time, what's held back hits the monsters within 5 cells of the corpse instead, 200 times over^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 60% of the damage is held back^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[688061] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Reading Glasses",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You've met before. You know how this one ends.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 10% more damage to a monster for each level of Mastery you have on it in the bestiary, up to 40% at Mastery IV^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 12% for each level, up to 48%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 3,
+		costume = false
+	},
+	[688062] = {
+		unidentifiedDisplayName = "Unique Glasses",
+		unidentifiedResourceName = "글래스",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Reading Glasses",
+		identifiedResourceName = "글래스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You've met before. You know how this one ends.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 10% more damage to a monster for each level of Mastery you have on it in the bestiary, up to 40% at Mastery IV^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 12% for each level, up to 48%^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Middle^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 3,
+		costume = false
+	},
+	[688071] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Door Knocker",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Three times, and then you wait. It costs nothing.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 30% more damage to monsters that haven't hurt you in the last 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 38% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688072] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Door Knocker",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Three times, and then you wait. It costs nothing.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00You do 30% more damage to monsters that haven't hurt you in the last 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 38% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
 		costume = false
 	},
 	[681921] = {

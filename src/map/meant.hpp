@@ -28,6 +28,15 @@ constexpr int32 LANTERN_CELLS = 2;
 constexpr t_tick SHARE_GATHERS = 100;
 constexpr int32 SHARE_CELLS = 4;
 
+/// bPutOff, the Tyrant's: that percent of what a monster does to its wearer waits before it lands. A kill in that time
+/// sends all of it at the monsters around what fell instead, and there each point is worth more.
+constexpr t_tick PUT_OFF_WAITS = 5000;
+constexpr int32 PUT_OFF_CELLS = 5;
+constexpr int64 PUT_OFF_WORTH = 200;
+
+/// bUnhurt, the Queen's: that percent more damage to monsters that haven't hurt its wearer for this long.
+constexpr t_tick UNHURT_AFTER = 10000;
+
 /// The rule At arm's length: from farther away than this, a hit does only UMOB_FROMAFAR percent of its damage.
 constexpr int32 AFAR_CELLS = 7;
 
@@ -47,8 +56,17 @@ struct s_even_share {
 	uint16 skill_id = 0;
 };
 
+/// What waits for a player before it lands
+struct s_put_off {
+	int32 timer = INVALID_TIMER;
+	int64 held = 0;
+};
+
 void lantern_step(map_session_data &sd);
-int64 lantern_damage(const block_list &src, const block_list &bl, int64 damage);
+int64 meant_damage(const block_list &src, const block_list &bl, int64 damage);
+int64 meant_held_off(const block_list &src, const mob_data &md, int64 damage);
+int64 meant_hurt(map_session_data &sd, const block_list &src, int64 damage);
+void put_off_turns(map_session_data &sd, const block_list &fallen);
 void share_hit(block_list &src, const mob_data &md, int64 damage, uint16 skill_id);
 bool share_is_landing();
 

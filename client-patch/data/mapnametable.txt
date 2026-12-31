@@ -1890,4 +1890,7 @@ a6_rift1_06.rsw#Memory Rift: Forgotten Time Zone 1#
 a6_rift1_07.rsw#Memory Rift: Forgotten Time Zone 2#
 a6_lady.rsw#The Lady's Garden#
 a6_sunk.rsw#The Sun King's Dial#
+a6_tide.rsw#The Tyrant's Harbor#
+a6_list.rsw#The Pale King's List#
+a6_knock.rsw#The Queen's Hall#
 // --- End of custom maps ---

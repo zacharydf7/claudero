@@ -18,16 +18,16 @@ Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vaul
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
 a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil
 (a6_even, a6_mill, a6_small, a6_smith, a6_anvil, a6_end and a6_table), Morrow (a6_morrow), the rooms behind Harbard's
-drawings (a6_lady and a6_sunk), the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank), the
-Last Field (ws_field), the acts' instances (a1_deep to a5_deep), the Ventures (a1_feast, a4_mines, dra_hoard, tou_ring,
-a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to ws_geffen), the Reckoning Ring (a4_ring), the Gathering
-Garden (garden), the Training Grounds (drill_yard) and the Lady's guest room (a1_guest) are maps of our own, built from
-official tiles and models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to
-act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep, venture, star and side
-folders of texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless
-SKIES gives them another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2,
-1@tcamp, 1@jorlab and 1@thts to 8@thts, which the client has none for, are drawn from their grounds' textures, and so is
-un_bunker's, from above."""
+drawings (a6_lady, a6_sunk, a6_tide, a6_list and a6_knock), the Proving Hall (a6_prove), the Long Game (ws_board), the
+Blank Page (ws_blank), the Last Field (ws_field), the acts' instances (a1_deep to a5_deep), the Ventures (a1_feast,
+a4_mines, dra_hoard, tou_ring, a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to ws_geffen), the
+Reckoning Ring (a4_ring), the Gathering Garden (garden), the Training Grounds (drill_yard) and the Lady's guest room
+(a1_guest) are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs,
+market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still, vacant,
+anvil, blank, deep, venture, star and side folders of texture/ and model/. All but the manor take only their music,
+unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of. The
+minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp, 1@jorlab and 1@thts to 8@thts, which the client has none for, are
+drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path
@@ -561,16 +561,19 @@ CLONES += [(name, source, shown, None) for name, source, shown, _ in [*RAGNAROK,
 
 # The two Forgotten Time Zones in the Unmade's Memory Rift, for the Last Anvil (#313), last for the same reason.
 CLONES += rift_clones(9)[6:]
-# Two of the acts' last rooms again, as Harbard meant their villains (#313), last for the same reason.
+# The acts' last rooms again, as Harbard meant their villains (#313), last for the same reason.
 CLONES += [("a6_lady", "lou_dun03", "The Lady's Garden", "evermore_a1_moonlit_lady"),
-           ("a6_sunk", "ayo_dun02", "The Sun King's Dial", "evermore_a2_sun_kings_sanctum")]
+           ("a6_sunk", "ayo_dun02", "The Sun King's Dial", "evermore_a2_sun_kings_sanctum"),
+           ("a6_tide", "tur_dun04", "The Tyrant's Harbor", "evermore_a3_throne"),
+           ("a6_list", "gefenia04", "The Pale King's List", None),
+           ("a6_knock", "valkyrie", "The Queen's Hall", None)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.
 SKIES = dict.fromkeys(("a5_fild01", "a5_fild02", "a5_tem01", "a5_tem02", "a5_tem03", "a5_abbey"), "yuno") | {
     "a5_vault02": "gonryun", "a6_desk": "", "a6_folio": "", "a6_under": "", "a6_drawer": "", "a6_ink": "",
     "a6_house": "", "a6_even": "", "a6_mill": "", "a6_small": "", "a6_smith": "", "a6_anvil": "", "a6_end": "",
-    "a6_table": "", "a6_lady": "", "ws_field": ""}
+    "a6_table": "", "a6_lady": "", "a6_tide": "", "a6_list": "", "a6_knock": "", "ws_field": ""}
 
 BEGIN = "// --- Custom maps, written by deploy/maps.py ---"
 END = "// --- End of custom maps ---"

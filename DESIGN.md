@@ -1282,8 +1282,8 @@ to the next, so a new player always knows where to go and never has to look up a
   follows a moment later, S_Mode what the creature may do and S_Taken how much damage it takes, so a new ingredient is a
   row in the lists and a case in those. The hard hits that the Second Look repeats go through the echoes (echo.cpp).
 - As Meant (#313, as_meant.txt) is in ENDGAME.md, section 8. One script runs every room: 'Who is the villain's place in
-  the lists, and a function each does what theirs does every quarter of a second (S_Lady, S_Sun). They have no attacks of
-  their own. A mark on the ground goes through F_MeantBlow and every hit through F_MeantHurt, so that the heat and its
+  the lists, and a function each does what theirs does every quarter of a second (S_Lady to S_Queen). They have no attacks
+  of their own. A mark on the ground goes through F_MeantBlow and every hit through F_MeantHurt, so that the heat and its
   rules count for all of them. Ground that's lit is kept by the server (light.cpp), so what players see is what counts.
 - The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
   against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on

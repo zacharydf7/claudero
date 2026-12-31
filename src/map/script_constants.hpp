@@ -908,6 +908,9 @@
 	export_constant2("bSecondLook", SP_SECOND_LOOK);
 	export_constant2("bLanterns", SP_LANTERNS);
 	export_constant2("bEvenShare", SP_EVEN_SHARE);
+	export_constant2("bPutOff", SP_PUT_OFF);
+	export_constant2("bByHeart", SP_BY_HEART);
+	export_constant2("bUnhurt", SP_UNHURT);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -4172,6 +4175,7 @@
 	export_constant(UMOB_HPMARK);
 	export_constant(UMOB_HALLMARK);
 	export_constant(UMOB_FROMAFAR);
+	export_constant(UMOB_FROMFRONT);
 	export_constant(UMOB_DUELIST);
 	export_constant(UMOB_SIDE);
 	export_constant(UMOB_DUMMY);

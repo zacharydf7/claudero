@@ -1,7 +1,8 @@
 // How an account has done against the villains in Harbard's drawings (#313, npc/custom/as_meant.txt).
 
 /** Whose drawings there are, in the order of .Name$ there, with the unique only they leave. */
-const DRAWINGS = [["the Lady", "Hall Light"], ["the Sun King", "Fair Share"]];
+const DRAWINGS = [["the Lady", "Hall Light"], ["the Sun King", "Fair Share"], ["the Tyrant", "Oilskin"],
+  ["the Pale King", "Reading Glasses"], ["the Queen", "Door Knocker"]];
 
 /** Where the count toward their unique (#MeantFill) makes it certain, and how many heats there are. */
 const CERTAIN = 360, HEATS = 10;

@@ -521,6 +521,30 @@ Body:
       Map: a6_sunk
       X: 66
       Y: 22
+  - Id: 170
+    Name: "As Meant: The Tyrant"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_tide
+      X: 66
+      Y: 13
+  - Id: 171
+    Name: "As Meant: The Pale King"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_list
+      X: 66
+      Y: 15
+  - Id: 172
+    Name: "As Meant: The Queen"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_knock
+      X: 66
+      Y: 15
   - Id: 68
     # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
     TimeLimit: 0

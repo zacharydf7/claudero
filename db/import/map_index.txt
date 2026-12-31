@@ -539,3 +539,6 @@ a6_rift1_06
 a6_rift1_07
 a6_lady
 a6_sunk
+a6_tide
+a6_list
+a6_knock

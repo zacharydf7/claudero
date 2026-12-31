@@ -141,3 +141,18 @@ Body:
     Rewards:
       TitleId: 1115
     Score: 20
+  - Id: 290017
+    Name: Critic
+    Rewards:
+      TitleId: 1116
+    Score: 20
+  - Id: 290018
+    Name: Harsh Critic
+    Rewards:
+      TitleId: 1117
+    Score: 20
+  - Id: 290019
+    Name: Worst Critic
+    Rewards:
+      TitleId: 1118
+    Score: 20

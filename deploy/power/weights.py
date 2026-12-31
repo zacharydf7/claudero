@@ -66,6 +66,12 @@ BONUS = {
     # The percent of the hardest hit that everything nearby takes that wasn't hit. It's worth nothing to somebody who hits
     # all of it anyway, and a lot to somebody who hits one at a time.
     'bEvenShare': 1.5,
+    # The percent of what monsters do to its wearer that waits, and that a kill takes away: about half of it never lands
+    'bPutOff': 1.5,
+    # The percent more damage for each level of Mastery, of which a player has about two of whatever they hunt
+    'bByHeart': 10,
+    # The percent more damage to whatever hasn't hurt its wearer lately: about half of what they fight
+    'bUnhurt': 2.5,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

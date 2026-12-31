@@ -1859,6 +1859,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 	if (killer != nullptr) {
 		keystone_kill(*killer, *target, skill_id, overkill);
 		page_kill(*killer, *target, skill_id);
+		put_off_turns(*killer, *target);
 	}
 	/** [Skotlex]
 	* NOTE: These dead functions should return:
@@ -2980,6 +2981,7 @@ int32 status_calc_mob_(mob_data* md, uint8 opt)
 		md->droprate = 100;
 		md->exprate = 100;
 		md->from_afar = 100;
+		md->from_front = 100;
 		md->resist_ele = ELE_NEUTRAL;
 		md->resist_rate = 0;
 		md->hit_ele = ELE_NEUTRAL;

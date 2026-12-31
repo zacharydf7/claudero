@@ -1973,6 +1973,12 @@ Body:
     Sprite: MOONLIGHT
   - Mob: A6_MEANT_SUN
     Sprite: OSIRIS
+  - Mob: A6_MEANT_TYRANT
+    Sprite: GOBLIN_KING
+  - Mob: A6_MEANT_PALE
+    Sprite: LORD_OF_DEATH
+  - Mob: A6_MEANT_QUEEN
+    Sprite: RANDGRIS
   - Mob: LAB_SMALL_BATCH
     Sprite: CHIMERA_VANILAQUS
   - Mob: LAB_THE_REMAINDER

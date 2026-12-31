@@ -19573,6 +19573,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_STRUCK, md->sc.hasSCE(SC_STRUCK));
 			getunitdata_sub(UMOB_HALLMARK, md->hallmark.on);
 			getunitdata_sub(UMOB_FROMAFAR, md->from_afar);
+			getunitdata_sub(UMOB_FROMFRONT, md->from_front);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -19973,6 +19974,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
 			case UMOB_HALLMARK: hallmark_rival(*md); break;
 			case UMOB_FROMAFAR: md->from_afar = (uint16)value; break;
+			case UMOB_FROMFRONT: md->from_front = (uint16)value; break;
 			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;

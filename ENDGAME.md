@@ -619,7 +619,7 @@ fight is about leaving the guardian in a lane and being out of it yourself: it l
 seconds. From half its HP the riders come back through the lanes they left out. Kills are counted in
 #WayRagnarokGuardian and earn the twelfth Honor, Ragnarok's Aftermath. It drops its own card.
 
-**Built in part (#313): As Meant, the pinnacles.** Harbard finishes the acts' five villains the way he meant them, and
+**Built (#313): As Meant, the pinnacles.** Harbard finishes the acts' five villains the way he meant them, and
 each waits behind a drawing in Morrow (npc/custom/as_meant.txt). The key is three Drawing Pins, from everything around:
 the Last Anvil's bosses, the last guardians, the Reckoning Ring with a vow kept, and Memory Instances once a day each. A
 drawing stays up until it's beaten, so losing costs time and nothing else. Torment became ten **heats**: 8% HP and 5%
@@ -630,7 +630,15 @@ attacks of their own: each fight is one idea.
 
 - **The Lady** walks a round through her garden, and only the light behind her is safe.
 - **The Sun King** can only be hurt in the hour that's lit, and so can the players. Off his dial they lose HP.
-- The Tyrant, the Pale King and the Valkyrie Queen come second, with titles for beating all five.
+- **The Tyrant** holds back a wave from four boats. The harder he's hit, the sooner he slips, and whoever stands in the
+  waves' way then buys everybody time to hurt him.
+- **The Pale King** reads names off his list. If everybody he calls comes into the light, and nobody's in it who
+  shouldn't be, he looks up.
+- **The Queen** asks which of her three attacks they'd like. The harder the answer, the longer she's open afterward.
+
+Beating all five gives a title, and so does each of them at heat 5 and at heat 10. Whoever has been beaten lives in Morrow
+and does something for the account: a way back to where they left off, day or night, a daily crate of Tempering Stones, a
+list of the monsters they've never beaten, and practice at any heat and rules, for nothing.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

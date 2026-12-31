@@ -6374,6 +6374,30 @@
    "p90": null
   },
   {
+   "item": 61805,
+   "name": "Oilskin",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61806,
+   "name": "Reading Glasses",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61807,
+   "name": "Door Knocker",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",

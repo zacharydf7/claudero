@@ -154,12 +154,12 @@ Legacy XP the first time on your account.
 ## As Meant
 
 This one starts in Morrow, on the other side of that door, once you've finished The Last Blow. Harbard has finished his five
-villains, and two of them are ready for you.
+villains, and they're ready for you.
 
 1. Talk to **Harbard** by the smithy in Morrow, at 258, 224. He gives you three Drawing Pins.
 2. Go to the board by the smithy's door, at 250, 239, and hang up a drawing. It takes the three pins.
 3. Go in, and talk to whoever's there. The first time it's at **heat 1**, without any extra rules.
-4. **Win once,** against either of them. If you lose, the drawing stays up, so go straight back in.
+4. **Win once,** against any of them. If you lose, the drawing stays up, so go straight back in.
 
 You get whatever the fight pays, and 400 Legacy XP the first time on your account, with 300 more for the first win against each
 of them. After that the guide has a page about the fights, their rules and where to find more pins.
@@ -172,6 +172,23 @@ light, she takes half again as much damage for 8 seconds. Step aside when foxfir
 :::spoiler How to beat the Sun King
 Only what stands in the lit hour can be hurt, him and you. He walks up to whoever's closest, so lead him into it. Rest outside
 it for a moment if you need to, but after 12 seconds he sends it to you. Don't step off his dial.
+:::
+
+:::spoiler How to beat the Tyrant
+The harder you hit him, the sooner he slips. Then three waves go for the boats, one after the other. Stand in the way of as
+many as you can, because each one that breaks on you gives you 4 more seconds to do half again as much damage. One that gets
+to a boat heals him.
+:::
+
+:::spoiler How to beat the Pale King
+When he reads your name, step into the light in front of his desk within 5 seconds. When nobody here has that name, keep the
+light free. If everybody gets it right, he takes half again as much damage for 6 seconds.
+:::
+
+:::spoiler How to beat the Queen
+Stand on one of the three signs when she asks. **Spear:** step out of the line she throws along. **Shield:** get behind her.
+**Wings:** stand in the light when she comes down. While she catches her breath afterward, she takes half again as much
+damage. The wings are the hardest, and she needs the longest after them. Don't pick the same one twice in a row.
 :::
 
 ## What's hidden here

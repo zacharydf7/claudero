@@ -7471,6 +7471,25 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
          'bonus bEvenShare,getrefine() >= 15 ? 75 : 60;'),
         ('Max HP +3500', 'bonus bMaxHP,3500;'),
     ], step='they take 75% of it', jobs='all', exclusive=True),
+    Unique(61805, 'Oilskin', 2505, 255, [], "It doesn't keep the water out. It makes it wait.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Half of the damage that monsters do to you is held back for up to 5 seconds, and then all of it lands at once. If '
+         "you kill something in that time, what's held back hits the monsters within 5 cells of the corpse instead, 200 times "
+         'over', 'bonus bPutOff,getrefine() >= 15 ? 60 : 50;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='60% of the damage is held back', jobs='all', exclusive=True),
+    Unique(61806, 'Reading Glasses', 2203, 255, [], "You've met before. You know how this one ends.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('You do 10% more damage to a monster for each level of Mastery you have on it in the bestiary, up to 40% at Mastery IV',
+         'bonus bByHeart,getrefine() >= 15 ? 12 : 10;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='12% for each level, up to 48%', jobs='all', exclusive=True),
+    Unique(61807, 'Door Knocker', 2611, 255, [], 'Three times, and then you wait. It costs nothing.', [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ("You do 30% more damage to monsters that haven't hurt you in the last 10 seconds",
+         'bonus bUnhurt,getrefine() >= 15 ? 38 : 30;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='they take 38% more', jobs='all', exclusive=True, look=2976),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

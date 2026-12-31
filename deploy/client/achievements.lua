@@ -242,3 +242,45 @@ achievement_tbl[290016] = {
 	reward = { title = 1115 },
 	score = 20
 }
+achievement_tbl[290017] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Critic",
+	content = {
+		summary = "Beat all five drawings.",
+		details = "Beat the Lady, the Sun King, the Tyrant, the Pale King and the Queen as Harbard meant them."
+	},
+	resource = { [1] = { text = "Beat all five" } },
+	reward = { title = 1116 },
+	score = 20
+}
+achievement_tbl[290018] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Harsh Critic",
+	content = {
+		summary = "Beat all five drawings at heat 5.",
+		details = "At heat 5 or hotter, beat each of the five villains as Harbard meant them."
+	},
+	resource = { [1] = { text = "Beat all five at heat 5" } },
+	reward = { title = 1117 },
+	score = 20
+}
+achievement_tbl[290019] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Worst Critic",
+	content = {
+		summary = "Beat all five drawings at heat 10.",
+		details = "At heat 10, beat each of the five villains as Harbard meant them."
+	},
+	resource = { [1] = { text = "Beat all five at heat 10" } },
+	reward = { title = 1118 },
+	score = 20
+}

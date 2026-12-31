@@ -1,7 +1,8 @@
 //===== As Meant =============================================
-//= The villains of the acts the way Harbard drew them, before the first blow (#313): behind each of his drawings on the
-//= smithy's wall in Morrow (morrow.txt) one of them waits in the room at the end of their act, finished this time.
-//= They're not evil. They'd like to know whether they'd have been any good at it.
+//= The villains of the acts the way Harbard drew them, before the first blow (#313): behind each of his drawings on
+//= the smithy's wall in Morrow (morrow.txt) one of them waits in the room at the end of their act, finished this time.
+//= They're not evil. They'd like to know whether they'd have been any good at it. Whoever has been beaten moves into
+//= one of Morrow's empty houses, and does something for the account there.
 //= - A drawing goes up with .Pins Drawing Pins (F_PinFor), and stays up until whoever put it up has won (#MeantUp).
 //=   Their party comes in with them for free.
 //= - Ten heats. A new one opens for the account once any of the drawings has been beaten at the one before
@@ -15,6 +16,11 @@
 //= - The Lady (.S_Lady) walks around her garden with her lantern held up behind her, and its light is the only safe
 //=   ground. Now and then she turns around to see who's behind her.
 //= - The Sun King (.S_Sun) stands on a dial. What's in the hour that's lit can be hurt, and nothing else, him included.
+//= - The Tyrant (.S_Tyrant) holds back the sea, so that the boats behind him can sleep. He slips now and then, and
+//=   sooner the harder he's hit. Then waves go for the boats, unless somebody stands in their way.
+//= - The Pale King (.S_Pale) reads names from his list, and looks up from it once whoever he has called is in the
+//=   light.
+//= - The Queen (.S_Queen) asks how they'd like it. The harder the answer, the longer she lets her guard down afterward.
 //============================================================
 
 a6_lady	mapflag	loadevent
@@ -29,15 +35,39 @@ a6_sunk	mapflag	nomemo
 a6_sunk	mapflag	nosave	SavePoint
 a6_sunk	mapflag	nobranch
 a6_sunk	mapflag	nopenalty
+a6_tide	mapflag	loadevent
+a6_tide	mapflag	noteleport
+a6_tide	mapflag	nomemo
+a6_tide	mapflag	nosave	SavePoint
+a6_tide	mapflag	nobranch
+a6_tide	mapflag	nopenalty
+a6_list	mapflag	loadevent
+a6_list	mapflag	noteleport
+a6_list	mapflag	nomemo
+a6_list	mapflag	nosave	SavePoint
+a6_list	mapflag	nobranch
+a6_list	mapflag	nopenalty
+a6_knock	mapflag	loadevent
+a6_knock	mapflag	noteleport
+a6_knock	mapflag	nomemo
+a6_knock	mapflag	nosave	SavePoint
+a6_knock	mapflag	nobranch
+a6_knock	mapflag	nopenalty
 
 -	script	AsMeant	-1,{
 	end;
 
 OnInit:
-	setarray .Map$, "a6_lady", "a6_sunk";
-	setarray .Name$, "The Lady", "The Sun King";
-	setarray .Mob, 30982, 30983;
-	setarray .Unique, 61803, 61804;
+	setarray .Map$, "a6_lady", "a6_sunk", "a6_tide", "a6_list", "a6_knock";
+	setarray .Name$, "The Lady", "The Sun King", "The Tyrant", "The Pale King", "The Queen";
+	setarray .Mob, 30982, 30983, 30984, 30985, 30986;
+	setarray .Unique, 61803, 61804, 61805, 61806, 61807;
+	// By the way in, where players wake up when they've lost, and what each of the five says at half of their HP
+	setarray .DoorX, 70, 66, 66, 66, 66;
+	setarray .DoorY, 14, 22, 13, 15, 15;
+	setarray .Half$, "You're quick. I'll have to look where I'm going.", "Ah. You'd like the seconds as well.",
+		"It's gotten heavier. Is that you?", "There are a lot of you today. I'll have to do two at a time.", "Two at " +
+		"once, then? I was hoping that you'd say that.";
 	setarray .Region, 61796, 61797, 61798, 61799, 61800;	// what the bosses of the Last Anvil's lands leave
 	.Pins = 3;
 	.Heats = 10;
@@ -45,15 +75,15 @@ OnInit:
 	.HeatHurt = 5;
 	setarray .Rule$, "Thirst", "Frailty", "One breath", "Haste", "Motion", "Short notice", "Second thoughts", "Company",
 		"Thin paper", "Dry ink", "Cold hands", "Fresh paint", "Thick pencil", "At arm's length";
-	setarray .Says$, "every item you use heals the drawing by 2%", "the drawing hits half again as hard", "while your " +
-		"HP is below a third, the drawing heals by 4% every 10 seconds", "after 6 minutes the drawing hits harder " +
-		"every minute", "where you stand still for 5 seconds, the ground bursts", "marks on the ground show for half " +
-		"as long", "every marked blow lands twice", "two more join in every 30 seconds", "Max HP -25%", "your skills " +
-		"cost twice as much SP", "healing does 40% less, except from items that heal a percentage", "the drawing " +
-		"takes half the damage for 10 of every 45 seconds", "marks on the ground reach a cell farther", "the " +
+	setarray .Says$, "every item you use heals the drawing by 2%", "the drawing hits half again as hard", "while " +
+		"your HP is below a third, the drawing heals by 4% every 10 seconds", "after 6 minutes the drawing hits " +
+		"harder every minute", "where you stand still for 5 seconds, the ground bursts", "marks on the ground show " +
+		"for half as long", "every marked blow lands twice", "two more join in every 30 seconds", "Max HP -25%",
+		"your skills cost twice as much SP", "healing does 40% less, except from items that heal a percentage", "the " +
+		"drawing takes half the damage for 10 of every 45 seconds", "marks on the ground reach a cell farther", "the " +
 		"drawing takes half the damage from more than 7 cells away";
 	// Who joins in with the rule of Company: two of the act's own, with the strength of this region's
-	setarray .Company, 31072, 31253;
+	setarray .Company, 31072, 31253, 31016, 31024, 31043;
 	// The Lady's round, sixteen spots from the north clockwise. She starts in the south, where players come in.
 	setarray .LadyX, 70, 80, 88, 93, 95, 93, 88, 80, 70, 60, 52, 47, 45, 47, 52, 60;
 	setarray .LadyY, 89, 87, 82, 74, 64, 54, 46, 41, 39, 41, 46, 54, 64, 74, 82, 87;
@@ -65,13 +95,27 @@ OnInit:
 	setarray .HourY, 1000, 866, 500, 0, -500, -866, -1000, -866, -500, 0, 500, 866;
 	setarray .LineX, 259, 707, 966, 966, 707, 259, -259, -707, -966, -966, -707, -259;
 	setarray .LineY, 966, 707, 259, -259, -707, -966, -966, -707, -259, 259, 707, 966;
+	setarray .Lane, 34, 50, 82, 98;	// where the Tyrant's four boats lie, and which way the waves come
+	// Who else is on the Pale King's list
+	setarray .Stranger$, "Aldous Fenn", "Bettony Crewe", "Old Marrick", "Sister Ilse", "Tam the Younger", "Wenna Pike",
+		"Corporal Hask", "Little Odile", "Jory Blackwater", "Dame Perrin", "Hob Lantry", "Ysolde Marsh";
+	// The Queen's three signs, and for how many ticks each lets her guard down
+	setarray .SignX, 46, 66, 86;
+	setarray .SignY, 74, 66, 74;
+	setarray .SignOpen, 20, 32, 48;
+	setarray .Sign$, "spear", "shield", "wings";
+	setarray .Asks$, "She throws it. Step out of its way", "You can't hurt her from in front", "Get into the light " +
+		"before she comes down";
+	// A step in each direction, as units face, from the north counterclockwise
+	setarray .StepX, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .StepY, 1, 1, 0, -1, -1, -1, 0, 1;
 	end;
 
-// It's night in both rooms. OnPCLoadMapEvent doesn't run in an instance's own scripts.
+// It's night in the first two rooms. OnPCLoadMapEvent doesn't run in an instance's own scripts.
 OnPCLoadMapEvent:
 	.@run = callfunc("F_MeantRun");
 	if (.@run)
-		setnight !getinstancevar('Noon, .@run);
+		setnight getinstancevar('Who, .@run) < 2 && !getinstancevar('Noon, .@run);
 	end;
 
 OnPCDieEvent:
@@ -131,8 +175,8 @@ OnBegin:
 	// Each player after the first counts for half as much HP again, up to six players (F_MemBossHp), but that many
 	// don't fit in a monster's HP, so it takes less damage instead.
 	'Share = 200 / (1 + min(6, getmapusers('Room$)));
-	setunitdata 'Boss, UMOB_KILLEVENT, 1;
-	setunitdata 'Boss, UMOB_LOOKDIR, 4;
+	setunitdata 'Boss, UMOB_KILLEVENT, !'Practice;
+	setunitdata 'Boss, UMOB_LOOKDIR, 'Who == 2 ? 0 : 4;	// The Tyrant has his back to the boats.
 	setunitdata 'Boss, UMOB_FROMAFAR, callfunc("F_MeantRule", 13) ? 50 : 100;
 	'State = 1;
 	'Tick = 0;
@@ -141,7 +185,9 @@ OnBegin:
 	'Paint = 0;
 	'Half = false;
 	'Taken = 0;
-	setunitdata 'Boss, UMOB_EXPRATE, 90 + 10 * 'Heat;
+	setunitdata 'Boss, UMOB_EXPRATE, 'Practice ? 0 : 90 + 10 * 'Heat;
+	if ('Practice)
+		setunitdata 'Boss, UMOB_DROPRATE, 0;
 	getmapunits BL_PC, 'Room$, .@aids;
 	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
 		attachrid .@aids[.@i];
@@ -152,7 +198,8 @@ OnBegin:
 		@mtused = @ItemsUsed;
 		detachrid;
 	}
-	if ('Who == 0) {
+	switch ('Who) {
+	case 0:
 		'Leg = 8;
 		'Way = 1;
 		'Rest = 16;	// She waits a moment for everybody.
@@ -161,7 +208,8 @@ OnBegin:
 		'Reach = 4;
 		'LightX = 0;
 		setunitdata 'Boss, UMOB_SPEED, 600;
-	} else {
+		break;
+	case 1:
 		'Hour = 6;	// where they come in
 		'Sends = 0;
 		'Hand = 0;
@@ -169,13 +217,33 @@ OnBegin:
 		'Steps = 0;
 		setunitdata 'Boss, UMOB_SPEED, 320;
 		callsub S_Hour, 6;
+		break;
+	case 2:
+		'Strain = 0;
+		'Said = 0;
+		'Waves = 0;
+		'WasHp = .@hp;
+		break;
+	case 3:
+		'Names = 0;
+		'NextName = 24;
+		lightground 'Boss, 66, 86, 4;
+		break;
+	case 4:
+		'Last = -1;
+		callsub S_Ask;
+		break;
 	}
 	initnpctimer;
+	end;
+
+OnNoReward:
 	end;
 
 OnTimer250:
 	if ('State != 1)
 		end;
+	freeloop(1);	// Some of what they do is a hundred marks at once.
 	initnpctimer;
 	'Tick++;
 	if (!callfunc("F_Alive", 'Boss))
@@ -183,8 +251,7 @@ OnTimer250:
 	getunitdata 'Boss, 'B;
 	if (!'Half && 'B[UMOB_HP] < 'B[UMOB_MAXHP] / 2) {
 		'Half = true;
-		unittalk 'Boss, callfunc("F_MeantIs", "Name$", 'Who) + " : " + ('Who ? "Ah. You'd like the seconds as well."
-			: "You're quick. I'll have to look where I'm going.");
+		unittalk 'Boss, callfunc("F_MeantIs", "Name$", 'Who) + " : " + callfunc("F_MeantIs", "Half$", 'Who);
 	}
 	if ('Tick % 4 == 0) {
 		callsub S_Rules;
@@ -193,10 +260,23 @@ OnTimer250:
 			end;
 		}
 	}
-	if ('Who == 0)
+	switch ('Who) {
+	case 0:
 		callsub S_Lady;
-	else
+		break;
+	case 1:
 		callsub S_Sun;
+		break;
+	case 2:
+		callsub S_Tyrant;
+		break;
+	case 3:
+		callsub S_Pale;
+		break;
+	case 4:
+		callsub S_Queen;
+		break;
+	}
 	// How much damage it takes: more when it has let its guard down, and less under a fresh coat of paint
 	.@taken = 'Share * ('Open > 'Tick ? 150 : 100) / ('Paint > 'Tick ? 200 : 100);
 	if (.@taken != 'Taken) {
@@ -253,8 +333,9 @@ S_Rules:
 	}
 	if (callfunc("F_MeantRule", 7) && .@time % 30 == 0) {
 		.@mob = callfunc("F_MeantIs", "Company", 'Who);
+		// Practice doesn't count them either: a monster with a label of its own runs no kill hooks.
 		areamonster 'Room$, 'B[UMOB_X] - 6, 'B[UMOB_Y] - 6, 'B[UMOB_X] + 6, 'B[UMOB_Y] + 6, "--ja--",
-			.@mob, 2;
+			.@mob, 2, 'Practice ? 'Npc$ + "::OnNoReward" : "";
 		setarray .@new[0], $@mobid[0], $@mobid[1];
 		for (.@i = 0; .@i < 2; .@i++) {
 			callfunc "F_Lesser", .@new[.@i], 100;
@@ -514,7 +595,403 @@ S_Night:
 		setnight getarg(0), convertpcinfo(.@aids[.@i], CPC_CHAR);
 	return;
 
+//----- The Tyrant -------------------------------------------
+S_Tyrant:
+	if ('Waves) {
+		callsub S_Waves;
+		return;
+	}
+	// What he's holding gets heavier on its own, and faster the harder he's hit. At 1000 he slips.
+	.@lost = 'WasHp - 'B[UMOB_HP];
+	'WasHp = 'B[UMOB_HP];
+	'Strain += 6;
+	if (.@lost > 0)
+		'Strain += min(10, .@lost * 3300 / 'B[UMOB_MAXHP]);
+	if ('Strain >= 1000) {
+		callsub S_Slips;
+		return;
+	}
+	if ('Strain >= 500 && !'Said) {
+		'Said = 1;
+		unittalk 'Boss, "The Tyrant : I've got it. I've got it.";
+	} else if ('Strain >= 800 && 'Said == 1) {
+		'Said = 2;
+		unittalk 'Boss, "The Tyrant : It's going! Somebody get in front of the boats!";
+	}
+	if ('Tick % 4 == 0)
+		showscript "Holding: " + (100 - 'Strain / 10) + "%", 'Boss, AREA;
+	if ('Tick % 16 == 0)
+		callsub S_Under;
+	if ('Tick % 60 == 0) {	// a swell over half of the quay
+		.@east = rand(2);
+		.@apart = 9 + 2 * callfunc("F_MeantRule", 12);
+		instance_announce 0, "A swell's coming in over the " + (.@east ? "east" : "west") + " side!", bc_map, 0x99CCFF;
+		for (.@x = 0; .@x < 48; .@x += .@apart) {
+			for (.@y = 89; .@y > 17; .@y -= .@apart)
+				callfunc "F_MeantBlow", .@east ? 70 + .@x : 62 - .@x, .@y, 4, 3000, 30;
+		}
+	}
+	return;
+
+// S_Slips: some of the water gets past him, a wave at a time.
+S_Slips:
+	'Strain = 0;
+	'Said = 0;
+	'Open = 'Tick + 48;
+	'Waves = 'Half ? 4 : 3;
+	'Loose = 'Waves;
+	for (.@k = 0; .@k < 4; .@k++)
+		.@lane[.@k] = callfunc("F_MeantIs", "Lane", .@k);
+	for (.@k = 3; .@k > 0; .@k--) {
+		.@j = rand(.@k + 1);
+		.@was = .@lane[.@k];
+		.@lane[.@k] = .@lane[.@j];
+		.@lane[.@j] = .@was;
+	}
+	for (.@k = 0; .@k < 'Waves; .@k++) {
+		'WaveX[.@k] = .@lane[.@k];
+		'WaveY[.@k] = 78;
+		'WaveAt[.@k] = 'Tick + 8 + 12 * .@k;
+	}
+	unittalk 'Boss, "The Tyrant : No, no, no!";
+	instance_announce 0, "He has slipped, and " + 'Waves + " waves are going for the boats. Get in their way!", bc_map,
+		0xFFE080;
+	return;
+
+// S_Waves: every half second they're three cells farther. One breaks on whoever stands in its way, and he gets longer
+// to find his feet. One that gets to a boat wakes somebody up, and they shout for him.
+S_Waves:
+	if ('Tick % 2)
+		return;
+	.@n = callsub(S_Up);
+	for (.@k = 0; .@k < 'Waves; .@k++) {
+		if (!'WaveX[.@k] || 'Tick < 'WaveAt[.@k])
+			continue;
+		'WaveY[.@k] -= 3;
+		.@broke = false;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@off = 'AidX[.@i] - 'WaveX[.@k];
+			.@far = 'AidY[.@i] - 'WaveY[.@k];
+			if (.@off < -4 || .@off > 4 || .@far < -1 || .@far > 4)
+				continue;
+			.@broke = true;
+			callfunc "F_Struck", 'Aid[.@i], callfunc("F_MeantHurt", 22), "It breaks on you, and that's as far as it " +
+				"gets.";
+		}
+		if (.@broke)
+			'Open = max('Open, 'Tick) + 16;
+		else if ('WaveY[.@k] <= 18) {
+			callsub S_Mend, 4;
+			instance_announce 0, "A boat's awake, and they're shouting for him. That does him good.", bc_map, 0xFF9966;
+		} else {
+			for (.@j = 0; .@j < 3; .@j++) {
+				.@piece$ = instance_npcname("Wave#mt" + (3 * .@k + .@j));
+				.@x = 'WaveX[.@k] + 3 * .@j - 3;
+				if ('WaveY[.@k] == 75) {
+					movenpc .@piece$, .@x, 78;
+					cloakoffnpc .@piece$;
+				}
+				npcwalkto .@x, 'WaveY[.@k], .@piece$;
+			}
+			continue;
+		}
+		callsub S_WaveGone, .@k;
+		'Loose--;
+	}
+	if (!'Loose)
+		'Waves = 0;
+	return;
+
+// S_WaveGone <wave>
+S_WaveGone:
+	'WaveX[getarg(0)] = 0;
+	for (.@j = 0; .@j < 3; .@j++)
+		cloakonnpc instance_npcname("Wave#mt" + (3 * getarg(0) + .@j));
+	return;
+
+//----- The Pale King ----------------------------------------
+S_Pale:
+	if ('Names) {
+		if ('Tick >= 'NameDue)
+			callsub S_Answer;
+		return;
+	}
+	if ('Tick >= 'NextName) {
+		callsub S_Call;
+		return;
+	}
+	if ('Tick % 20 == 0)
+		callsub S_Under;
+	if ('Tick % 64 == 0) {	// a draft from the doors, over every other strip of the hall
+		.@apart = 7 + 2 * callfunc("F_MeantRule", 12);
+		instance_announce 0, "The doors blow open. There's a draft!", bc_map, 0x99CCFF;
+		for (.@y = 45 + .@apart * rand(2); .@y <= 117; .@y += 2 * .@apart) {
+			for (.@x = 34; .@x <= 99; .@x += .@apart)
+				callfunc "F_MeantBlow", .@x, .@y, 3, 2500, 25;
+		}
+	}
+	return;
+
+// S_Call: he reads the next name, and two in one breath once half of his HP is gone. A 0 in 'Name is a stranger's.
+S_Call:
+	.@n = callsub(S_Up);
+	'Names = 1 + 'Half;
+	'NameAt = 0;
+	'Right = true;
+	for (.@k = 0; .@k < 'Names; .@k++) {
+		'Name[.@k] = 0;
+		if (.@n && (rand(5) > 1 || (.@k && !'Name[0])))
+			'Name[.@k] = 'Aid[rand(.@n)];
+		if (.@k && 'Name[.@k] == 'Name[0])
+			'Name[.@k] = 0;
+		if ('Name[.@k])
+			'Called$[.@k] = rid2name('Name[.@k]);
+		else
+			'Called$[.@k] = callfunc("F_MeantIs", "Stranger$", rand(12));
+	}
+	unittalk 'Boss, "The Pale King : " + 'Called$[0] + ('Names > 1 ? ". And then " + 'Called$[1] : "") + ".";
+	callsub S_Name, 'Tick + 20;
+	return;
+
+// S_Name <tick>: whoever 'NameAt is has until then.
+S_Name:
+	'NameDue = getarg(0);
+	.@after = 'NameAt + 1;
+	.@say$ = 'Name['NameAt] ? 'Called$['NameAt] + ", into the light!" : "Nobody here has that name. Keep the light free!";
+	if (.@after < 'Names)
+		.@say$ += " " + ('Name[.@after] ? "And then " + 'Called$[.@after] + "." : "And then keep it free.");
+	instance_announce 0, .@say$, bc_map, 0xFFE080;
+	if (!'Name['NameAt]) {
+		.@who$ = instance_npcname("Somebody#mt");
+		movenpc .@who$, 66, 74, 0;
+		cloakoffnpc .@who$;
+		npcwalkto 66, 83, .@who$;
+	}
+	return;
+
+// S_Answer: whether whoever he called has come, and nobody's in the light of somebody who isn't here. Somebody who has
+// fallen since doesn't have to.
+S_Answer:
+	.@n = callsub(S_Up);
+	.@aid = 'Name['NameAt];
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@lit = litground('Boss, 'AidX[.@i], 'AidY[.@i]);
+		if (.@aid && .@aid == 'Aid[.@i] && !.@lit) {
+			'Right = false;
+			callfunc "F_Struck", .@aid, callfunc("F_MeantHurt", 40), "He gets up, and he comes and gets you.";
+			unitslide .@aid, 66, 86;
+		} else if (!.@aid && .@lit) {
+			'Right = false;
+			callfunc "F_Struck", 'Aid[.@i], callfunc("F_MeantHurt", 30), "That wasn't your name. You're in " +
+				"somebody's light.";
+		}
+	}
+	if (!.@aid)
+		cloakonnpc instance_npcname("Somebody#mt");
+	'NameAt++;
+	if ('NameAt < 'Names) {
+		callsub S_Name, 'Tick + 12;
+		return;
+	}
+	'Names = 0;
+	if (!'Right) {
+		'NextName = 'Tick + 16;
+		unittalk 'Boss, "The Pale King : No. The next one, then.";
+		return;
+	}
+	'Open = 'Tick + ('Half ? 36 : 24);
+	'NextName = 'Open + 12;
+	unittalk 'Boss, "The Pale King : There you are.";
+	instance_announce 0, "He's looking up from his list. Now!", bc_map, 0x99FF99;
+	return;
+
+//----- The Queen --------------------------------------------
+// 'Phase is 0 while she waits for an answer, 1 during the round and 2 when she has let her guard down, until 'Until.
+S_Queen:
+	if ('Tick >= 'Until) {
+		switch ('Phase) {
+		case 0:
+			callsub S_Chosen;
+			break;
+		case 1:
+			'Phase = 2;
+			'Open = 'Tick + 'OpenFor;
+			'Until = 'Open;
+			setunitdata 'Boss, UMOB_FROMFRONT, 100;
+			lightground 'Boss;
+			unittalk 'Boss, "The Queen : That was lovely!";
+			instance_announce 0, "She's catching her breath. Now!", bc_map, 0x99FF99;
+			break;
+		case 2:
+			callsub S_Ask;
+			break;
+		}
+		return;
+	}
+	if ('Phase == 2 && 'Tick % 20 == 0)
+		callsub S_Under;
+	if ('Phase != 1)
+		return;
+	.@t = 'Tick - 'Since;
+	if (('Does & 1) && .@t % 14 == 4)
+		callsub S_Spears;
+	if (('Does & 2) && .@t % 4 == 0)
+		callsub S_Turns;
+	if (('Does & 2) && .@t % 14 == 10) {
+		.@dir = 'B[UMOB_LOOKDIR];
+		callfunc "F_MeantBlow", 'B[UMOB_X] + 3 * callfunc("F_MeantIs", "StepX", .@dir),
+			'B[UMOB_Y] + 3 * callfunc("F_MeantIs", "StepY", .@dir), 3, 1200, 35;
+	}
+	if (('Does & 4) && .@t % 20 == 2)
+		callsub S_Spot;
+	if (('Does & 4) && .@t % 20 == 18)
+		callsub S_Swoop;
+	return;
+
+// S_Ask: back at the door, she knocks.
+S_Ask:
+	'Phase = 0;
+	'Until = 'Tick + 36;
+	unitwarp 'Boss, 'Room$, 66, 100;
+	setunitdata 'Boss, UMOB_LOOKDIR, 4;
+	unittalk 'Boss, "The Queen : *knock knock knock* How would you like it?";
+	instance_announce 0, "She's asking! Stand on the spear, the shield or the wings.", bc_map, 0xFFE080;
+	return;
+
+// S_Chosen: she does what most of them are standing on.
+S_Chosen:
+	.@n = callsub(S_Up);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		for (.@k = 0; .@k < 3; .@k++) {
+			if (distance('AidX[.@i], 'AidY[.@i], callfunc("F_MeantIs", "SignX", .@k), callfunc("F_MeantIs", "SignY",
+				.@k)) <= 5)
+				.@on[.@k]++;
+		}
+	}
+	.@pick = rand(3);
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.@on[.@k] > .@most) {
+			.@most = .@on[.@k];
+			.@pick = .@k;
+		}
+	}
+	'OpenFor = callfunc("F_MeantIs", "SignOpen", .@pick);
+	if (!.@most) {
+		'OpenFor /= 2;
+		unittalk 'Boss, "The Queen : Then I'll pick. Next time, tell me.";
+	} else if (.@pick == 'Last) {
+		'OpenFor /= 2;
+		unittalk 'Boss, "The Queen : Again? I know how that one goes.";
+	} else
+		unittalk 'Boss, "The Queen : The " + callfunc("F_MeantIs", "Sign$", .@pick) + "! All right.";
+	'Last = .@pick;
+	'Does = 1 << .@pick;
+	.@say$ = "The " + callfunc("F_MeantIs", "Sign$", .@pick) + ": " + callfunc("F_MeantIs", "Asks$", .@pick) + ".";
+	if ('Half) {	// and one of the others with it
+		.@more = (.@pick + 1 + rand(2)) % 3;
+		'Does |= 1 << .@more;
+		'OpenFor += 12;
+		.@say$ += " And the " + callfunc("F_MeantIs", "Sign$", .@more) + ": " + callfunc("F_MeantIs", "Asks$", .@more) +
+			".";
+	}
+	instance_announce 0, .@say$, bc_map, 0xFFE080;
+	'Phase = 1;
+	'Since = 'Tick;
+	'Until = 'Tick + 60;
+	'LightX = callfunc("F_MeantIs", "SignX", .@pick);	// Most of them are on it, so the first light isn't too far.
+	'LightY = callfunc("F_MeantIs", "SignY", .@pick);
+	if ('Does & 2)
+		setunitdata 'Boss, UMOB_FROMFRONT, 5;
+	return;
+
+// S_Spears: one at each of three of them, on through them to the far wall.
+S_Spears:
+	.@n = callsub(S_Up);
+	.@first = rand(max(1, .@n));
+	for (.@i = 0; .@i < min(3, .@n); .@i++) {
+		.@who = (.@first + .@i) % .@n;
+		.@dx = 'AidX[.@who] - 'B[UMOB_X];
+		.@dy = 'AidY[.@who] - 'B[UMOB_Y];
+		.@far = distance(0, 0, .@dx, .@dy);
+		if (!.@far) {	// right where she stands
+			.@dy = -1;
+			.@far = 1;
+		}
+		for (.@k = 2; .@k <= 60; .@k += 3) {
+			.@x = 'B[UMOB_X] + .@dx * .@k / .@far;
+			.@y = 'B[UMOB_Y] + .@dy * .@k / .@far;
+			if (!checkcell('Room$, .@x, .@y, cell_chkpass))
+				break;
+			callfunc "F_MeantBlow", .@x, .@y, 1, 1500, 30;
+		}
+	}
+	return;
+
+// S_Turns: she turns to whoever is closest, a step at a time, so that somebody can get behind her shield.
+S_Turns:
+	.@n = callsub(S_Up);
+	.@best = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@far = distance('AidX[.@i], 'AidY[.@i], 'B[UMOB_X], 'B[UMOB_Y]);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.@dx = 'AidX[.@i] - 'B[UMOB_X];
+			.@dy = 'AidY[.@i] - 'B[UMOB_Y];
+		}
+	}
+	for (.@k = 0; .@k < 8; .@k++) {	// the direction that goes closest to them
+		.@along = (.@dx * callfunc("F_MeantIs", "StepX", .@k) + .@dy * callfunc("F_MeantIs", "StepY", .@k)) *
+			(.@k % 2 ? 7 : 10);
+		if (.@along > .@most) {
+			.@most = .@along;
+			.@to = .@k;
+		}
+	}
+	.@turn = (.@to - 'B[UMOB_LOOKDIR] + 8) % 8;
+	if (.@turn)
+		setunitdata 'Boss, UMOB_LOOKDIR, ('B[UMOB_LOOKDIR] + (.@turn <= 4 ? 1 : 7)) % 8;
+	return;
+
+// S_Spot: where it's safe from her next, some way from the last one.
+S_Spot:
+	.@wasx = 'LightX;
+	.@wasy = 'LightY;
+	do {
+		'LightX = rand(48, 84);
+		'LightY = rand(58, 94);
+		.@far = distance('LightX, 'LightY, .@wasx, .@wasy);
+	} while (.@far < 10 || .@far > 18);
+	lightground 'Boss, 'LightX, 'LightY, 3;
+	return;
+
+// S_Swoop: she comes down on whoever isn't in it.
+S_Swoop:
+	.@n = callsub(S_Up);
+	specialeffect EF_ANGEL, AREA, 'Boss;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!litground('Boss, 'AidX[.@i], 'AidY[.@i]))
+			callfunc "F_Struck", 'Aid[.@i], callfunc("F_MeantHurt", 45), "Wings, all at once, and you're on the floor.";
+	}
+	lightground 'Boss;
+	return;
+
 //----- What they share --------------------------------------
+// S_Up: everybody who's on their feet, and where: 'Aid[], 'AidX[] and 'AidY[]. Returns how many.
+S_Up:
+	deletearray 'Aid;
+	getmapunits BL_PC, 'Room$, .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp) {
+			getmapxy .@m$, 'AidX[.@n], 'AidY[.@n], BL_PC;
+			'Aid[.@n] = .@aids[.@i];
+			.@n++;
+		}
+		detachrid;
+	}
+	return .@n;
+
 // S_Outside: whoever is out of her light, or off his dial, loses more HP with every second.
 S_Outside:
 	getmapunits BL_PC, 'Room$, .@aids;
@@ -534,12 +1011,12 @@ S_Outside:
 	}
 	return;
 
-// S_Under: a blow under everybody who's in the light, six of them at most.
+// S_Under: a blow under six of them at most, and with the Lady and the Sun King only under those in the light.
 S_Under:
 	getmapunits BL_PC, 'Room$, .@aids;
 	for (.@i = 0; .@i < min(6, getarraysize(.@aids)); .@i++) {
 		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
-		if ('Noon || litground('Boss, .@x, .@y))
+		if ('Who > 1 || 'Noon || litground('Boss, .@x, .@y))
 			callfunc "F_MeantBlow", .@x, .@y, 1, 1500, 20;
 	}
 	return;
@@ -555,7 +1032,7 @@ S_Lost:
 			recovery 0, getcharid(0);
 		dispbottom "You wake up by the way in. The drawing is still up, so you can try again whenever you like.",
 			0xCCCCCC;
-		warp 'Room$, 'Who ? 66 : 70, 'Who ? 22 : 14;
+		warp 'Room$, callfunc("F_MeantIs", "DoorX", 'Who), callfunc("F_MeantIs", "DoorY", 'Who);
 		detachrid;
 	}
 	end;
@@ -565,6 +1042,10 @@ S_Over:
 	stopnpctimer;
 	if ('Noon)
 		callsub S_Night, true;
+	for (.@k = 0; 'Who == 2 && .@k < 4; .@k++)
+		callsub S_WaveGone, .@k;
+	if ('Who == 3)
+		cloakonnpc instance_npcname("Somebody#mt");
 	killmonster 'Room$, "All";
 	enablenpc instance_npcname(callfunc("F_MeantIs", "Name$", 'Who) + "#mt" + 'Who);
 	return;
@@ -576,12 +1057,15 @@ OnWon:
 	'State = 2;
 	.@time = gettimetick(2) - 'Start;
 	instance_announce 0, callfunc("F_MeantIs", "Name$", 'Who) + " is beaten! That took you " + .@time / 60 + ":" +
-		(.@time % 60 < 10 ? "0" : "") + .@time % 60 + ".", bc_map, 0x99FF99;
-	$MeantWon['Owner] = true;	// F_MeantDown
+		(.@time % 60 < 10 ? "0" : "") + .@time % 60 + "." +
+		('Practice ? " That was practice, so it pays nothing." : ""), bc_map, 0x99FF99;
+	if (!'Practice)
+		$MeantWon['Owner] = true;	// F_MeantDown
 	.@n = getmapunits(BL_PC, 'Room$, .@aids);
 	logmes "Run cleared: Meant" + 'Who + " as_meant, " + .@n + " inside at the end, heat " + 'Heat + ", rules " +
-		'Rules +
-		", " + .@time + " s";
+		'Rules + ('Practice ? ", for practice" : "") + ", " + .@time + " s";
+	if ('Practice)
+		end;
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (attachrid(.@aids[.@i]))
 			callfunc "F_MeantPays", 'Who, 'Heat;
@@ -589,6 +1073,39 @@ OnWon:
 	end;
 }
 a6_sunk,1,1,0	duplicate(Meant#mt0)	Meant#mt1	-1
+a6_tide,1,1,0	duplicate(Meant#mt0)	Meant#mt2	-1
+a6_list,1,1,0	duplicate(Meant#mt0)	Meant#mt3	-1
+a6_knock,1,1,0	duplicate(Meant#mt0)	Meant#mt4	-1
+
+// The waves that get past the Tyrant, in pieces three cells apart, and whoever the Pale King calls who isn't a player
+a6_tide,66,84,4	script	Wave#mt0	HIDDEN_NPC,{
+	end;
+
+OnInstanceInit:
+	setnpcdisplay strnpcinfo(3), "Water", 31696, 0;
+	npcspeed 160, strnpcinfo(3);
+	cloakonnpc strnpcinfo(3);
+	end;
+}
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt1	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt2	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt3	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt4	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt5	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt6	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt7	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt8	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt9	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt10	HIDDEN_NPC
+a6_tide,66,84,4	duplicate(Wave#mt0)	Wave#mt11	HIDDEN_NPC
+a6_list,66,74,0	script	Somebody#mt	4_GHOST_STAND,{
+	end;
+
+OnInstanceInit:
+	npcspeed 330, strnpcinfo(3);
+	cloakonnpc strnpcinfo(3);
+	end;
+}
 
 // F_MeantRule <rule>: whether this fight has that rule.
 function	script	F_MeantRule	{
@@ -625,8 +1142,10 @@ a6_lady,70,39,4	script	The Lady#mt0	1150,{
 		close;
 	}
 	if (getcharid(3) != 'Owner) {
-		mes ('Who ? "Everybody gets a turn. " : "You aren't late, I hope. ") + "This is ^0000FF" +
-			rid2name('Owner) + "'s^000000 drawing, so it starts when they say so.";
+		setarray .@say$, "You aren't late, I hope.", "Everybody gets a turn.", "Come in, but quietly.",
+			"I'll get to you.", "Oh, there are more of you! Lovely.";
+		mes .@say$['Who] + " This is ^0000FF" + rid2name('Owner) +
+			"'s^000000 drawing, so it starts when they say so.";
 		close;
 	}
 	if (!#MeantWins['Who]) {
@@ -638,10 +1157,15 @@ a6_lady,70,39,4	script	The Lady#mt0	1150,{
 		close;
 	'Heat = .@heat;
 	'Rules = .@rules;
-	#MeantRules = .@rules;
+	if (!'Practice)
+		#MeantRules = .@rules;
 	mes "[" + strnpcinfo(1) + "]";
-	mes 'Who ? "^777777He steps onto the middle of the dial.^000000 It's six. We'll start with yours." :
-		"^777777She turns away, and holds the lantern up behind her.^000000 Stay close, then.";
+	setarray .@say$, "^777777She turns away, and holds the lantern up behind her.^000000 Stay close, then.",
+		"^777777He steps onto the middle of the dial.^000000 It's six. We'll start with yours.", "^777777He plants " +
+		"his feet, and he spreads his arms.^000000 All right. Mind the boats.", "^777777He licks his finger, and " +
+		"finds the line.^000000 From the top, then.", "^777777She puts her helmet on, and she goes outside, and she " +
+		"closes the door behind her. And then she knocks.^000000";
+	mes .@say$['Who];
 	close2;
 	if (!'State)
 		donpcevent 'Npc$ + "::OnBegin";
@@ -649,7 +1173,25 @@ a6_lady,70,39,4	script	The Lady#mt0	1150,{
 
 // S_Before: what they say the first time
 S_Before:
-	if ('Who) {
+	switch ('Who) {
+	case 0:
+		mes "^777777There's a woman in the garden, with a lantern. She's holding it up behind her, and she's looking " +
+			"the other way.^000000 Is somebody there? I can't see. I've got the light on the wrong side.";
+		next;
+		mes "[The Lady]";
+		mes "No. It's on the ^0000FFright^000000 side. ^777777She says it as if somebody had only just told her." +
+			"^000000 It's for whoever's behind me.";
+		next;
+		mes "[The Lady]";
+		mes "I'll go around the garden, and you walk with me. ^0000FFStay in the light.^000000 It isn't safe where " +
+			"it's dark. If I hear that somebody's behind me, I'll turn around, and if ^0000FFeverybody's " +
+			"there^000000, I'll be so pleased that you can do what you like.";
+		next;
+		mes "[The Lady]";
+		mes "And if somebody isn't, I'll go back and get them. ^777777She thinks about it.^000000 You won't like " +
+			"that. I hurry.";
+		break;
+	case 1:
 		mes "^777777There's a man standing very straight in the middle of the floor, and the numbers go all the way " +
 			"around him. He's counting something on his fingers.^000000 Twelve. It's always twelve. I check.";
 		next;
@@ -664,40 +1206,90 @@ S_Before:
 		next;
 		mes "[The Sun King]";
 		mes "I'll come to you, so you can walk me into it. And at ^0000FFnoon^000000 it's everybody's.";
-		return;
+		break;
+	case 2:
+		mes "^777777There's a wave at the end of the harbor, as high as a church. It isn't coming any closer. " +
+			"There's a man in front of it, up to his waist in the water, with his arms out.^000000 Not so loud. " +
+			"They've only just dropped off.";
+		next;
+		mes "[The Tyrant]";
+		mes "^777777He nods at the boats behind you, without looking around.^000000 I only have to stand here. " +
+			"^0000FFIt's not that heavy. It just doesn't stop.^000000 The other one told everybody to be quiet. I " +
+			"only want the water to be.";
+		next;
+		mes "[The Tyrant]";
+		mes "I slip now and then, and ^0000FFsooner if you hit me hard^000000. When I do, some of it gets past me, " +
+			"and it goes for the boats. It'll break on ^0000FFanybody who's in the way^000000. That hurts. But it " +
+			"gives me longer to find my feet, and you can do what you like until then.";
+		next;
+		mes "[The Tyrant]";
+		mes "If it gets there, it wakes them up, and they'll shout for me. ^777777He's a little embarrassed.^000000 " +
+			"I could do anything, when they shout.";
+		break;
+	case 3:
+		mes "^777777The list comes in at the door, goes all through the hall, and ends at a desk. There's a tall man " +
+			"behind it with his finger on a line.^000000 Don't tell me. I'll get to it.";
+		next;
+		mes "[The Pale King]";
+		mes "I'm told that there was another one, and that he called everybody at once. ^777777He looks down the " +
+			"list, all the way to the door.^000000 You can't. You have to do it ^0000FFone at a time^000000, or " +
+			"nobody hears theirs.";
+		next;
+		mes "[The Pale King]";
+		mes "So. When it's ^0000FFyour name^000000, step into the light, there in front of me. When it's anybody " +
+			"else's, ^0000FFkeep the light free^000000. They've come a long way. If I've got everybody where they " +
+			"should be, I look up, and I don't see much of anything else.";
+		next;
+		mes "[The Pale King]";
+		mes "And if you don't come, I come and get you. ^777777He turns a page that isn't there.^000000 I'm not " +
+			"cross. But it isn't gentle.";
+		break;
+	case 4:
+		mes "^777777There's a knock at the big door. Three times. And then nothing happens for a while, so you say " +
+			"that it's open.^000000 Oh, good! Is now all right?";
+		next;
+		mes "[The Queen]";
+		mes "I'm told that there was another one who never asked. ^777777She takes her helmet off again, and she " +
+			"holds it in front of her with both hands.^000000 I don't see how you'd enjoy that. So: ^0000FFhow would " +
+			"you like it?^000000";
+		next;
+		mes "[The Queen]";
+		mes "There are three signs on the floor. Stand on one. The ^0000FFspear^000000: I throw it, so don't stay " +
+			"where it's going. The ^0000FFshield^000000: you'll have to get behind me. The ^0000FFwings^000000: I come down " +
+			"on everything but one spot, and that's where the light is.";
+		next;
+		mes "[The Queen]";
+		mes "The spear's the easy one, and the wings are the hard one, and ^0000FFthe harder it was, the longer I " +
+			"need to catch my breath^000000. Don't pick the same one twice in a row. I'd be ready for it.";
+		break;
 	}
-	mes "^777777There's a woman in the garden, with a lantern. She's holding it up behind her, and she's looking the " +
-		"other way.^000000 Is somebody there? I can't see. I've got the light on the wrong side.";
-	next;
-	mes "[The Lady]";
-	mes "No. It's on the ^0000FFright^000000 side. ^777777She says it as if somebody had only just told her.^000000 " +
-		"It's for whoever's behind me.";
-	next;
-	mes "[The Lady]";
-	mes "I'll go around the garden, and you walk with me. ^0000FFStay in the light.^000000 It isn't safe where it's " +
-		"dark. If I hear that somebody's behind me, I'll turn around, and if ^0000FFeverybody's there^000000, I'll " +
-		"be so pleased that you can do what you like.";
-	next;
-	mes "[The Lady]";
-	mes "And if somebody isn't, I'll go back and get them. ^777777She thinks about it.^000000 You won't like that. I " +
-		"hurry.";
 	return;
 
 // S_After: and once it's over
 S_After:
-	if ('Who)
-		mes "^777777He's sitting on the edge of the dial, and his crown's next to him.^000000 I gave it all away. " +
-			"Every hour. ^777777He turns his hands over, and there's nothing in them.^000000 It was lovely.";
-	else
-		mes "^777777She has put the lantern down between the two of you.^000000 I turned around, and there was " +
-			"somebody there. ^777777She's still smiling about it.^000000 Every time.";
+	setarray .@say$, "^777777She has put the lantern down between the two of you.^000000 I turned " +
+		"around, and there was somebody there. ^777777She's still smiling about it.^000000 Every time.",
+		"^777777He's sitting on the edge of the dial, and his crown's next to him.^000000 I gave it all away. Every " +
+		"hour. ^777777He turns his hands over, and there's nothing in them.^000000 It was lovely.",
+		"^777777The wave has lain down, like a dog. He's sitting on the end of the quay, and he's wringing out a " +
+		"sleeve.^000000 They're asleep. ^777777He says it very quietly.^000000 All four boats.",
+		"^777777He has put his finger on the last line, and he keeps it there.^000000 That's everybody. ^777777He " +
+		"looks as if he'd like to start again from the top.^000000 They all came.",
+		"^777777She's sitting on the floor with her back against the door, and she's out of breath.^000000 That was " +
+		"the best one. You picked so well! ^777777She means it.^000000";
+	mes .@say$['Who];
 	next;
 	mes "[" + strnpcinfo(1) + "]";
-	mes "The way out's by the way in. ^777777There's nothing on the back of the paper.^000000 " + ('Who ? "Go on. " +
-		"The day's yours." : "Mind the step. I'll hold the light.");
+	setarray .@say$, "Mind the step. I'll hold the light.", "Go on. The day's yours.", "It's slippery. " +
+		"That's my fault.", "I've made a note of you.", "Leave the door open?";
+	mes "The way out's by the way in. ^777777There's nothing on the back of the paper.^000000 " +
+		.@say$['Who];
 	return;
 }
 a6_sunk,66,70,4	duplicate(The Lady#mt0)	The Sun King#mt1	1038
+a6_tide,66,90,0	duplicate(The Lady#mt0)	The Tyrant#mt2	20118
+a6_list,66,100,4	duplicate(The Lady#mt0)	The Pale King#mt3	1373
+a6_knock,66,100,4	duplicate(The Lady#mt0)	The Queen#mt4	1751
 
 a6_lady,74,10,4	script	Way Out#mt0	4_EP18_PAPERS,{
 	if ('State == 1) {
@@ -710,17 +1302,22 @@ a6_lady,74,10,4	script	Way Out#mt0	4_EP18_PAPERS,{
 	end;
 }
 a6_sunk,70,18,4	duplicate(Way Out#mt0)	Way Out#mt1	4_EP18_PAPERS
+a6_tide,70,9,4	duplicate(Way Out#mt0)	Way Out#mt2	4_EP18_PAPERS
+a6_list,71,11,4	duplicate(Way Out#mt0)	Way Out#mt3	4_EP18_PAPERS
+a6_knock,71,11,4	duplicate(Way Out#mt0)	Way Out#mt4	4_EP18_PAPERS
 
 // F_MeantAsk "<name>", <heat>, <rules>: asks whoever put the drawing up for the heat and its rules, and ends the dialog
-// if they'd rather not start.
+// if they'd rather not start. For practice every heat is open, and any of the rules.
 function	script	F_MeantAsk	{
-	.@heats = min(getvariableofnpc(.Heats, "AsMeant"), #MeantHeat + 1);
+	.@heats = min(getvariableofnpc(.Heats, "AsMeant"), 'Practice ? 99 : #MeantHeat + 1);
+	.@all = getarraysize(getvariableofnpc(.Rule$, "AsMeant"));
 	.@heat = 1;
 	if (.@heats > 1) {
 		mes "[" + getarg(0) + "]";
-		mes "How hot would you like it? ^777777Every heat above the first adds " + getvariableofnpc(.HeatHp, "AsMeant") +
-			"% HP, " + getvariableofnpc(.HeatHurt, "AsMeant") + "% damage and a rule that you pick. " +
-			"A new heat opens when you've won at the hottest you have, against anybody.^000000";
+		mes "How hot would you like it? ^777777Every heat above the first adds " +
+			getvariableofnpc(.HeatHp, "AsMeant") +
+			"% HP, " + getvariableofnpc(.HeatHurt, "AsMeant") + "% damage and a rule that you pick." + ('Practice ? "" :
+			" A new heat opens when you've won at the hottest you have, against anybody.") + "^000000";
 		next;
 		for (.@k = 1; .@k <= .@heats; .@k++)
 			.@menu$ += "Heat " + .@k + (.@k == #MeantBest['Who] ? " (your best here)" : "") + ":";
@@ -732,7 +1329,7 @@ function	script	F_MeantAsk	{
 	explode(.@pile$, #MeantPile$, ",");
 	do {
 		.@rules = 0;
-		if (.@need && callfunc("F_BitCount", #MeantRules) == .@need) {
+		if (.@need && !'Practice && callfunc("F_BitCount", #MeantRules) == .@need) {
 			mes "[" + getarg(0) + "]";
 			mes "The same rules as last time?";
 			callfunc "F_MeantRules", #MeantRules;
@@ -741,16 +1338,19 @@ function	script	F_MeantAsk	{
 				.@rules = #MeantRules;
 		}
 		for (.@n = callfunc("F_BitCount", .@rules); .@n < .@need; .@n++) {
-			// The first three of the pile that aren't picked yet
-			deletearray .@offer;
-			for (.@k = 0; getarraysize(.@offer) < 3; .@k++) {
-				if (!(.@rules & 1 << atoi(.@pile$[.@k])))
-					.@offer[getarraysize(.@offer)] = atoi(.@pile$[.@k]);
+			// The first three of the pile that aren't picked yet, or all of them for practice
+			.@offers = 0;	// counted, because the first rule is a 0, which getarraysize leaves out at the end
+			for (.@k = 0; .@k < .@all && ('Practice || .@offers < 3); .@k++) {
+				.@rule = 'Practice ? .@k : atoi(.@pile$[.@k]);
+				if (!(.@rules & 1 << .@rule)) {
+					.@offer[.@offers] = .@rule;
+					.@offers++;
+				}
 			}
 			mes "[" + getarg(0) + "]";
 			mes "Rule ^0000FF" + (.@n + 1) + " of " + .@need + "^000000. Which one?";
 			.@menu$ = "";
-			for (.@k = 0; .@k < 3; .@k++) {
+			for (.@k = 0; .@k < .@offers; .@k++) {
 				callfunc "F_MeantRules", 1 << .@offer[.@k];
 				.@menu$ += callfunc("F_MeantIs", "Rule$", .@offer[.@k]) + ":";
 			}
@@ -804,6 +1404,16 @@ function	script	F_MeantPays	{
 	#MeantWins[.@who]++;
 	.@best = #MeantBest[.@who];
 	#MeantBest[.@who] = max(.@best, .@heat);
+	.@least = getvariableofnpc(.Heats, "AsMeant");	// what every one of them has been beaten at
+	for (.@k = 0; .@k < getarraysize(getvariableofnpc(.Map$, "AsMeant")); .@k++) {
+		.@best = #MeantBest[.@k];
+		.@least = min(.@least, .@best);
+	}
+	setarray .@title, 1, 5, 10;	// Critic, Harsh Critic and Worst Critic
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.@least >= .@title[.@k])
+			achievementcomplete 290017 + .@k;
+	}
 	if (.@heat > #MeantHeat) {
 		#MeantHeat = .@heat;
 		if (.@heat < getvariableofnpc(.Heats, "AsMeant"))
@@ -975,8 +1585,8 @@ a6_morrow,250,239,4	script	Drawings#mt	2_BOARD1,{
 			callfunc "F_MeantIn", .@who;
 		close;
 	}
-	mes "^777777A board, with five drawings leaning against it, and the ink's dry on ^0000FFtwo^777777 of them. It " +
-		"takes " + getvariableofnpc(.Pins, "AsMeant") + " Drawing Pins to hang one up, and you have ^0000FF" +
+	mes "^777777A board, with five drawings leaning against it, and the ink's dry on all of them. It takes " +
+		getvariableofnpc(.Pins, "AsMeant") + " Drawing Pins to hang one up, and you have ^0000FF" +
 		callfunc("F_Have", 60874) + "^777777.^000000";
 	for (.@k = 0; .@k < getarraysize(getvariableofnpc(.Map$, "AsMeant")); .@k++) {
 		.@menu$ += callfunc("F_MeantIs", "Name$", .@k) + ":";
@@ -1021,13 +1631,16 @@ OnInit:
 	end;
 }
 
-// F_MeantIn <who>: into the room behind that drawing, in the attached player's run or their party's.
+// F_MeantIn <who>{, <practice>}: into the room behind that drawing, in the attached player's run or their party's.
+// Practice costs nothing and pays nothing.
 function	script	F_MeantIn	{
 	clear;
 	.@name$ = "As Meant: " + callfunc("F_MeantIs", "Name$", getarg(0));
 	.@run = callfunc("F_DeepOpen", callfunc("F_MeantIs", "Map$", getarg(0)), .@name$, "Harbard");
 	if (!getinstancevar('Owner, .@run))
 		setinstancevar 'Owner, getcharid(3), .@run;
+	if (getinstancevar('Owner, .@run) == getcharid(3) && !getinstancevar('State, .@run))
+		setinstancevar 'Practice, getarg(1, false), .@run;
 	if (getinstancevar('State, .@run) == 1) {
 		mes "[Harbard]";
 		mes "They've started. ^777777You can hear it through the paper.^000000 Wait until it's over.";
@@ -1109,6 +1722,130 @@ a6_morrow,208,233,3	script	The Sun King#mw1	1038,{
 	mes MtSky ? "There. That's yours, wherever you go. ^777777He's very pleased.^000000 Where they've got a night or " +
 		"a day of their own to show you, you'll have to share." : "As it comes. ^777777He nods.^000000 That's how I " +
 		"like it, too.";
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+// The Tyrant, by the house with the high coat hook: the harbors send him things, and he doesn't need any of it.
+a6_morrow,155,139,5	script	The Tyrant#mw2	20118,{
+	mes "[The Tyrant]";
+	mes "Everybody who has slept in a boat sends me something in the morning. ^777777There's a crate by the door, and " +
+		"it's still wet.^000000 I don't need any of it. I've got a ^0000FFcoat hook^000000.";
+	if (#MeantBoat == gettime(DT_YYYYMMDD)) {
+		next;
+		mes "[The Tyrant]";
+		mes "You've had today's. ^777777He looks at the water, out of habit.^000000 The next boat's tomorrow.";
+		close;
+	}
+	next;
+	mes "[The Tyrant]";
+	mes "One a day. Where do you want it from? There are ^0000FF4 Tempering Stones^000000 in every one of them, but " +
+		"they're not the same everywhere.";
+	copyarray .@stone, getvariableofnpc(.Stones, "Refiner#camp"), 128;
+	deletearray .@stone, getvariableofnpc(.BandTier, "Refiner#camp");	// the five acts' own
+	for (.@k = 0; .@k < getarraysize(.@stone); .@k++)
+		.@menu$ += replacestr(getitemname(.@stone[.@k]), " Tempering Stone", "") + ":";
+	next;
+	.@k = select(.@menu$ + "Not today") - 1;
+	if (.@k == getarraysize(.@stone))
+		close;
+	#MeantBoat = gettime(DT_YYYYMMDD);
+	callfunc "F_GiveOrDrop", .@stone[.@k], 4;
+	mes "[The Tyrant]";
+	mes "^777777He lifts the lid with one finger. He's used to heavier.^000000 There. Mind the splinters.";
+	close;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+// The Pale King, by the house with the key in the door: his list for a player is of the monsters they haven't met yet.
+a6_morrow,225,147,3	script	The Pale King#mw3	1373,{
+	mes "[The Pale King]";
+	mes "I've started a new one. ^777777He turns the list around for you. It's yours.^000000 Not who's gone. " +
+		"^0000FFWho you haven't met.^000000 Somebody should tell you how many there are.";
+	next;
+	freeloop(1);
+	for (.@act = 1; .@act <= $@Acts; .@act++)
+		.@menu$ += callfunc("F_ActName", .@act) + ":";
+	.@act = select(.@menu$ + "Not now");
+	if (.@act > $@Acts)
+		close;
+	.@areas = getarraysize(getd("$@A" + .@act + "Maps$"));
+	for (.@a = 0; .@a < .@areas; .@a++)
+		.@map$[.@a] = " " + getd("$@A" + .@act + "Maps$[" + .@a + "]") + " ";
+	for (.@i = 0; .@i < getarraysize($@BestMobs); .@i++) {
+		.@mob = $@BestMobs[.@i];
+		if (#BestKill[.@mob])
+			continue;
+		for (.@a = 0; .@a < .@areas; .@a++) {
+			if (compare($@BestMaps$[.@mob], .@map$[.@a])) {
+				.@left[.@a]++;
+				.@who$[.@a] += (.@who$[.@a] == "" ? "" : ", ") + getmonsterinfo(.@mob, MOB_NAME) + " (" +
+					getmonsterinfo(.@mob, MOB_LV) + ")";
+			}
+		}
+	}
+	for (.@a = 0; .@a < .@areas; .@a++) {
+		if (.@left[.@a]) {
+			.@line$[.@n] = getd("$@A" + .@act + "Names$[" + .@a + "]") + " (" + .@left[.@a] + ")";
+			.@at[.@n] = .@a;
+			.@n++;
+		}
+	}
+	mes "[The Pale King]";
+	if (!.@n) {
+		mes "Nobody. ^777777He goes down the list again with his finger, to be sure.^000000 You've met them all, out " +
+			"there. I didn't think that I'd get to say that.";
+		close;
+	}
+	mes "There's still somebody in each of these. ^777777He reads them out properly, one at a time.^000000";
+	next;
+	while (true) {
+		.@pick = callfunc("F_PickLine", .@line$, .@n, .@pick);
+		if (.@pick < 0)
+			close;
+		mes "[The Pale King]";
+		mes "^0000FF" + .@line$[.@pick] + "^000000";
+		mes .@who$[.@at[.@pick]] + ".";
+		next;
+	}
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+
+// The Queen, by the house that used to sound empty: she's up for a fight against any of the five, for practice.
+a6_morrow,153,227,5	script	The Queen#mw4	1751,{
+	mes "[The Queen]";
+	mes "^777777She has left the door open, and she's sitting where she can see who comes.^000000 Did you want " +
+		"something, or do you want to ^0000FFpractice^000000? I can do the others, too. I do their voices.";
+	next;
+	mes "[The Queen]";
+	mes "It's ^0000FFany heat and any rules^000000 that you like. It doesn't take any pins, and nobody keeps count, " +
+		"so there's nothing in it for you. Except practice!";
+	for (.@k = 0; .@k < getarraysize(getvariableofnpc(.Map$, "AsMeant")); .@k++)
+		.@menu$ += (#MeantWins[.@k] ? callfunc("F_MeantIs", "Name$", .@k) : "") + ":";
+	next;
+	.@who = select(.@menu$ + "Not now") - 1;
+	if (.@who == .@k)
+		close;
+	.@party = instance_id(IM_PARTY);
+	if (.@party > 0) {
+		if (getinstancevar('Map$, .@party) == callfunc("F_MeantIs", "Map$", .@who) &&
+			getinstancevar('Owner, .@party) != getcharid(3) && getinstancevar('State, .@party) != 2) {
+			mes "[The Queen]";
+			mes "Somebody in your party has that one up. Go and help them! ^777777She waves you off toward the " +
+				"smithy.^000000";
+			close;
+		}
+	}
+	callfunc "F_MeantIn", .@who, true;
 	close;
 
 OnInit:

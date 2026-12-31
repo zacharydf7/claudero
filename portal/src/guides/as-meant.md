@@ -1,11 +1,11 @@
 # As Meant
 
-Harbard sat down one night and did the last bit on all five of his villains. It took a minute each. Now they're finished,
-the way he meant them, and they'd like to know if they'd have been any good at it.
+Harbard sat down one night and did the last bit on all five of his villains. It took a minute each. Now they're
+finished, the way he meant them, and they'd like to know if they'd have been any good at it.
 
-It starts with Harbard in Morrow, once you've finished The Last Blow. The board by the smithy's door has his drawings, and
-behind each one there's somebody waiting. Two of them are ready: **the Lady** and **the Sun King**. You can beat
-either one alone. In a party they take less damage from each of you.
+It starts with Harbard in Morrow, once you've finished The Last Blow. The board by the smithy's door has his drawings,
+and behind each one there's somebody waiting: **the Lady**, **the Sun King**, **the Tyrant**, **the Pale King** and
+**the Queen**. You can beat any of them alone. In a party they take less damage from each of you.
 
 ## Putting one up
 
@@ -27,9 +27,9 @@ started As Meant gets the pins, so you don't have to share them. Harbard gives y
 
 ## Heats
 
-You pick how hot you'd like it when you start. **Each heat above the first adds 8% HP, 5% damage and a rule** for the whole
-fight. You choose the rule from three. A new heat opens for your account when you win at the hottest one you have, against
-anybody. There are ten.
+You pick how hot you'd like it when you start. **Each heat above the first adds 8% HP, 5% damage and a rule** for the
+whole fight. You choose the rule from three. A new heat opens for your account when you win at the hottest one you have,
+against anybody. There are ten.
 
 | Rule | What it does |
 | --- | --- |
@@ -67,8 +67,9 @@ seconds, and another one comes down where she's standing. Each time she has turn
 
 ## The Sun King
 
-He stands on a sundial with twelve hours, and **only what's in the hour that's lit can be hurt.** That goes for him, and it
-goes for you. He walks up to whoever's closest, so lead him into the light. It moves on to the next hour every 6 seconds.
+He stands on a sundial with twelve hours, and **only what's in the hour that's lit can be hurt.** That goes for him, and
+it goes for you. He walks up to whoever's closest, so lead him into the light. It moves on to the next hour every 6
+seconds.
 
 - **You can rest outside it,** but after 12 seconds he sends the hour to you.
 - **Stay on the dial.** He doesn't leave it, and off it you lose more HP with every second.
@@ -79,24 +80,82 @@ goes for you. He walks up to whoever's closest, so lead him into the light. It m
 Below half his HP the second hand goes around, too, and it hits you outside the lit hour as well. It doesn't reach the
 middle.
 
+## The Tyrant
+
+There's a wave at the end of the harbor, and he's holding it back so that the people in the four boats behind him can
+sleep. What he's holding gets heavier by itself, and **the harder you hit him, the sooner he slips.** The percentage over
+his head is how much strength he has left to hold it, and at 0% he slips.
+
+When he slips, three waves go for the boats, one after the other.
+
+- **Stand in a wave's way and it breaks on you.** That takes 22% of your Max HP.
+- **He takes half again as much damage** for 12 seconds after he slips, and for 4 more with each wave that breaks on one
+  of you.
+- **A wave that gets to a boat wakes somebody up.** They shout for him, and that heals him by 4%.
+
+While he's holding on, a blow comes down under you every 4 seconds, and every 15 seconds a swell comes in over half of
+the quay. You're told which side, and you have 3 seconds. Below half his HP there are four waves instead of three.
+
+## The Pale King
+
+He's reading names off a very long list, and he doesn't look up. In front of his desk there's a patch of light. When he
+reads a name, you have 5 seconds:
+
+- **It's yours:** step into the light. If you don't, he comes and gets you, and that takes 40% of your Max HP.
+- **Nobody here has it:** keep the light free. Somebody comes for it, and whoever's in their way loses 30%.
+
+**If everybody got it right, he looks up,** and takes half again as much damage for 6 seconds. If not, he reads another
+one.
+
+In between, a blow comes down under you every 5 seconds, and every 16 seconds the doors blow open and there's a draft
+through every other strip of the hall. Below half his HP he reads two names in one breath, and you have 3 seconds more
+for the second. Then he looks up for 9 seconds.
+
+## The Queen
+
+She knocks, and she asks how you'd like it. There are three signs on the floor, and you have 9 seconds to stand on one.
+In a party, the sign with the most of you on it counts. She fights that way for 15 seconds. Then she has to catch her
+breath, and takes half again as much damage until she has.
+
+| Sign | What she does | She catches her breath for |
+| --- | --- | --- |
+| Spear | She throws one at each of you, up to three at a time, and it goes on to the wall. Step out of the line | 5 seconds |
+| Shield | From in front she takes only 5% of the damage, and she turns to whoever's closest. Get behind her | 8 seconds |
+| Wings | Every 5 seconds she comes down on everything but one patch of light | 12 seconds |
+
+If it's a tie, the easier sign counts. If you pick the same one twice in a row, or none at all, she only needs half as
+long. Below half her HP she does
+another one of the three at the same time, and needs 3 seconds more.
+
 ## What you get
 
 Everybody who's there at the end gets the same chances.
 
 - **Anvil Tempering Stones and Socket Shards,** more at each heat.
 - **One of the five uniques that the bosses of the Last Anvil's lands leave:** 15% at heat 1, and up to 50% at heat 10.
-- **Their own unique:** 2% each time, and for sure on the 40th win without one at heat 1. The hotter it is, the sooner that
-  comes, up to twice as soon.
+- **Their own unique:** 2% each time, and for sure on the 40th win without one at heat 1. The hotter it is, the sooner
+  that comes, up to twice as soon.
 - **Any unique from here can be Ancient:** one in 20 at heat 1, and one in four at heat 10.
 
 | From | Unique | What it does |
 | --- | --- | --- |
 | The Lady | Hall Light, an accessory | Every 5 steps you leave a light behind you, three at most. Monsters in one take 40% more damage from you |
 | The Sun King | Fair Share, a headgear | When you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well |
+| The Tyrant | Oilskin, a garment | Half of the damage monsters do to you is held back for up to 5 seconds, and then all of it lands at once. If you kill something in that time, what's held back hits the monsters around the corpse instead, 200 times over |
+| The Pale King | Reading Glasses, a mid headgear | 10% more damage to a monster for each level of Mastery you have on it in the bestiary, up to 40% |
+| The Queen | Door Knocker, an accessory | 30% more damage to monsters that haven't hurt you in the last 10 seconds |
+
+There are titles, too: **Critic** once you've beaten all five, **Harsh Critic** once you've beaten each of them at heat
+5 or hotter, and **Worst Critic** once you've beaten each of them at heat 10.
 
 ## They move in
 
 The first time you beat one, they move into one of the empty houses in Morrow, for your whole account.
 
-- **The Lady** walks you back to the spot where you last left a map for town. Instances, rifts and Waystones don't count.
+- **The Lady** walks you back to the spot where you last left a map for town. Instances, rifts and Waystones don't
+  count.
 - **The Sun King** gives you day or night, whichever you like, wherever you go. Nobody else sees it.
+- **The Tyrant** has a crate for you once a day, with 4 Tempering Stones from any area you like, Emberfall or later.
+- **The Pale King** has a new list: the monsters that you've never beaten, area by area.
+- **The Queen** practices with you. She plays any of the five you've beaten, at any heat and with any rules. It costs
+  nothing, but it doesn't count, and it pays nothing.

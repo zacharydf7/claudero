@@ -662,6 +662,8 @@ public:
 	s_second_look second_look; // Custom: the hardest of their last few hits (echo.hpp)
 	s_lanterns lanterns; // Custom: the lights they've left behind (meant.hpp)
 	s_even_share even_share; // Custom: their last hits, before the hardest is shared (meant.hpp)
+	s_put_off put_off; // Custom: the damage that waits for them (meant.hpp)
+	std::vector<std::pair<int32, t_tick>> hurt_by; // Custom: the monsters that have hurt them lately, and when (meant.hpp)
 	std::vector<s_add_drop> add_drop;
 	std::vector<s_addele2> subele2;
 	std::vector<s_vanish_bonus> sp_vanish, hp_vanish;
@@ -750,6 +752,9 @@ public:
 		int32 second_look; // bSecondLook: the hardest of every ten hits lands again for that percent (echo.hpp)
 		int32 lanterns; // bLanterns: the percent more damage to monsters in the lights they leave behind (meant.hpp)
 		int32 even_share; // bEvenShare: the percent of the hardest hit that goes to the monsters around it (meant.hpp)
+		int32 put_off; // bPutOff: the percent of what monsters do to them that waits for a while (meant.hpp)
+		int32 by_heart; // bByHeart: the percent more damage for each level of Mastery the bestiary has of the target (meant.hpp)
+		int32 unhurt; // bUnhurt: the percent more damage to monsters that haven't hurt them (meant.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)
@@ -1577,6 +1582,7 @@ enum e_bestiary_bonus : uint8 {
 };
 
 int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus);
+int32 pc_bestiary_mastery(const map_session_data& sd, uint32 mob_id);
 bool pc_dropitem(map_session_data *sd,int32 n,int32 amount);
 
 bool pc_isequipped(map_session_data *sd, t_itemid nameid);

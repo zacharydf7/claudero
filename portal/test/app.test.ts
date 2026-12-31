@@ -431,7 +431,8 @@ test("guide_ShouldCountTheWins_WhenTheAccountHasBeatenADrawing", async () => {
     ["#MeantFill", [90]]]));
   const body = await (await get("/guide/as-meant", cookie)).text();
   assert.match(body, /beaten the Lady 4 times \(best heat: 3\), and Hall Light is 25% of the way to certain\./);
-  assert.match(body, /beaten the Sun King yet\. Heat 4 is the hottest you can pick\./);
+  assert.match(body, /beaten the Sun King yet\./);
+  assert.match(body, /beaten the Queen yet\. Heat 4 is the hottest you can pick\./);
 });
 
 test("guide_ShouldOpenOnlyForItsOwnBit_WhenTheFeatureIsOneOfABitmask", async () => {

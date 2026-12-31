@@ -60,7 +60,9 @@ a6_morrow,268,236,4	script	Small Anvil#mw	CLEAR_NPC,{
 -	script	EmptyHouse	-1,{
 	switch (atoi(replacestr(strnpcinfo(2), "mw", ""))) {
 	case 0:
-		mes "^777777You knock. It's the kind of knock that only an empty house has.^000000";
+		mes #MeantWins[4] ? "^777777The door's open. You knock anyway, and from somewhere in there the Queen says that " +
+			"you have a very good knock.^000000" : "^777777You knock. It's the kind of knock that only an empty house " +
+			"has.^000000";
 		break;
 	case 1:
 		mes #MeantWins[1] ? "^777777Twelve beds, and they've all been slept in for exactly as long.^000000" :
@@ -71,10 +73,14 @@ a6_morrow,268,236,4	script	Small Anvil#mw	CLEAR_NPC,{
 			"Lady has taken the lamp down.^000000" : "^777777There's a nail by the door, for a lamp. There isn't a lamp.^000000";
 		break;
 	case 3:
-		mes "^777777There's a coat hook at a height for somebody very tall, and one for somebody who isn't.^000000";
+		mes #MeantWins[2] ? "^777777There's a very large coat on the high hook. It's dripping. There's a very small " +
+			"one on the other, and nobody will tell you whose it is.^000000" : "^777777There's a coat hook at a " +
+			"height for somebody very tall, and one for somebody who isn't.^000000";
 		break;
 	case 4:
-		mes "^777777The key's in the door, on the outside. There's a label on it: ^0000FF\"FOR WHOEVER.\"^000000";
+		mes #MeantWins[3] ? "^777777The key's still in the door, on the outside. Somebody has crossed out the label " +
+			"and written a name on it, and then another one, and it goes on around the back.^000000" : "^777777The " +
+			"key's in the door, on the outside. There's a label on it: ^0000FF\"FOR WHOEVER.\"^000000";
 		break;
 	default:
 		mes "^777777There's a light on. You knock, and somebody in there stops doing whatever it was. You wait. They " +

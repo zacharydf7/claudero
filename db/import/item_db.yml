@@ -42131,6 +42131,60 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bEvenShare,getrefine() >= 15 ? 75 : 60;
       bonus bMaxHP,3500;
+  - Id: 61805
+    AegisName: Oilskin
+    Name: Oilskin
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bPutOff,getrefine() >= 15 ? 60 : 50;
+      bonus bMaxHP,3500;
+  - Id: 61806
+    AegisName: Reading_Glasses
+    Name: Reading Glasses
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 255
+    Refineable: true
+    Defense: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bByHeart,getrefine() >= 15 ? 12 : 10;
+      bonus bMaxHP,3500;
+  - Id: 61807
+    AegisName: Door_Knocker
+    Name: Door Knocker
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bUnhurt,getrefine() >= 15 ? 38 : 30;
+      bonus bMaxHP,3500;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -96108,6 +96162,126 @@ Body:
       bonus bInt,2;
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bEvenShare,getrefine() >= 15 ? 75 : 60;
+      bonus bMaxHP,3500;
+  - Id: 688051
+    AegisName: Oilskin_S1
+    Original: Oilskin
+    Name: Oilskin
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bPutOff,getrefine() >= 15 ? 60 : 50;
+      bonus bMaxHP,3500;
+  - Id: 688052
+    AegisName: Oilskin_S2
+    Original: Oilskin
+    Name: Oilskin
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bPutOff,getrefine() >= 15 ? 60 : 50;
+      bonus bMaxHP,3500;
+  - Id: 688061
+    AegisName: Reading_Glasses_S1
+    Original: Reading_Glasses
+    Name: Reading Glasses
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 255
+    Refineable: true
+    Defense: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bByHeart,getrefine() >= 15 ? 12 : 10;
+      bonus bMaxHP,3500;
+  - Id: 688062
+    AegisName: Reading_Glasses_S2
+    Original: Reading_Glasses
+    Name: Reading Glasses
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 3
+    EquipLevelMin: 255
+    Refineable: true
+    Defense: 30
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bByHeart,getrefine() >= 15 ? 12 : 10;
+      bonus bMaxHP,3500;
+  - Id: 688071
+    AegisName: Door_Knocker_S1
+    Original: Door_Knocker
+    Name: Door Knocker
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bUnhurt,getrefine() >= 15 ? 38 : 30;
+      bonus bMaxHP,3500;
+  - Id: 688072
+    AegisName: Door_Knocker_S2
+    Original: Door_Knocker
+    Name: Door Knocker
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bUnhurt,getrefine() >= 15 ? 38 : 30;
       bonus bMaxHP,3500;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1

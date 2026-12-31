@@ -4425,6 +4425,18 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.even_share += val;
 			break;
+		case SP_PUT_OFF: // bonus bPutOff,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.put_off += val;
+			break;
+		case SP_BY_HEART: // bonus bByHeart,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.by_heart += val;
+			break;
+		case SP_UNHURT: // bonus bUnhurt,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.unhurt += val;
+			break;
 		case SP_LEARNS: // bonus bLearns,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.learns += val;
@@ -9102,18 +9114,12 @@ int32 pc_checkjoblevelup(map_session_data *sd)
 }
 
 /**
- * A bonus the bestiary (npc/custom/bestiary.txt) gives a player against a monster. The account's kills of it
- * (#BestKill) reach a tier on its ladder ($@BestEventTier for a calendar event's bosses, $@BestBossTier for other
- * bosses and rare spawns, and one by $@BestScarce for the others), and the bonus's array holds its value at each tier.
- * @param sd: Player
- * @param mob_id: Monster
- * @param bonus: Which bonus
- * @return The bonus, in percent
+ * The tier a player's account has reached with a monster in the bestiary (npc/custom/bestiary.txt), from 0 for one it
+ * hasn't discovered: its kills (#BestKill) on the monster's ladder ($@BestEventTier for a calendar event's bosses,
+ * $@BestBossTier for other bosses and rare spawns, and one by $@BestScarce for the others).
  */
-int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus)
+static int32 pc_bestiary_tier(const map_session_data& sd, uint32 mob_id)
 {
-	// The script's array for each bonus, by e_bestiary_bonus
-	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp", "$@BestElite" };
 	// The ladders by how scarce the monster is, as in F_BestLadder
 	static const char* ladders[] = { "$@BestTier", "$@BestHalfTier", "$@BestQuarterTier", "$@BestBossTier" };
 
@@ -9132,7 +9138,29 @@ int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bo
 	// The ladder ends at its first unset (0) entry.
 	for (int64 at; (at = mapreg_readreg(reference_uid(ladder, tier))) > 0 && kills >= at; tier++);
 
-	return static_cast<int32>(mapreg_readreg(reference_uid(add_str(arrays[bonus]), tier)));
+	return tier;
+}
+
+/**
+ * A bonus the bestiary gives a player against a monster: the bonus's array holds its value at each tier.
+ * @param sd: Player
+ * @param mob_id: Monster
+ * @param bonus: Which bonus
+ * @return The bonus, in percent
+ */
+int32 pc_bestiary_bonus(const map_session_data& sd, uint32 mob_id, e_bestiary_bonus bonus)
+{
+	// The script's array for each bonus, by e_bestiary_bonus
+	static const char* arrays[] = { "$@BestDrop", "$@BestDamage", "$@BestDefense", "$@BestExp", "$@BestElite" };
+	const int32 tier = pc_bestiary_tier(sd, mob_id);
+
+	return tier == 0 ? 0 : static_cast<int32>(mapreg_readreg(reference_uid(add_str(arrays[bonus]), tier)));
+}
+
+/// The level of Mastery a player's account has of a monster in the bestiary, from 0 to 4. The first is the third tier.
+int32 pc_bestiary_mastery(const map_session_data& sd, uint32 mob_id)
+{
+	return std::max(pc_bestiary_tier(sd, mob_id) - 2, 0);
 }
 
 /**
@@ -10627,7 +10655,9 @@ int32 pc_dead(map_session_data *sd,block_list *src)
 	t_tick tick = gettick();
 	struct map_data *mapdata = map_getmapdata(sd->m);
 
-	sd->keystone.bleed = {}; // What Slow to Bleed put off doesn't follow the character back to life.
+	// What Slow to Bleed put off doesn't follow the character back to life, and neither does what the Tyrant's Oilskin put off.
+	sd->keystone.bleed = {};
+	sd->put_off = {};
 	piece_drop(*sd);
 
 	// Activate Steel body if a super novice dies at 99+% exp [celest]

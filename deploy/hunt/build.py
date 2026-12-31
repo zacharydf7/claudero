@@ -76,7 +76,8 @@ INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the E
                       31947: ('a6_house', 'House Rules'), 31955: ('1@tcamp', 'Thor Military Base'),
                       30955: ('a6_table', 'A Table for Twelve'), 30965: ('1@jorlab', 'Bagot Laboratory')})
 # The villains in Harbard's drawings (npc/custom/as_meant.txt)
-INSTANCE_MOBS.update({30982: ('a6_lady', 'As Meant'), 30983: ('a6_sunk', 'As Meant')})
+INSTANCE_MOBS.update({30982: ('a6_lady', 'As Meant'), 30983: ('a6_sunk', 'As Meant'), 30984: ('a6_tide', 'As Meant'),
+                      30985: ('a6_list', 'As Meant'), 30986: ('a6_knock', 'As Meant')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
@@ -103,7 +104,9 @@ CRAFTED.update({
 # The villains' own, for everybody who's there when one of Harbard's drawings is beaten (F_MeantPays, as_meant.txt)
 CRAFTED.update({item_id: (f"{name} leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and"
                           " for sure after 40 wins, or fewer at a higher heat", at)
-                for item_id, name, at in ((61803, 'The Lady', 'a6_lady'), (61804, 'The Sun King', 'a6_sunk'))})
+                for item_id, name, at in ((61803, 'The Lady', 'a6_lady'), (61804, 'The Sun King', 'a6_sunk'),
+                                          (61805, 'The Tyrant', 'a6_tide'), (61806, 'The Pale King', 'a6_list'),
+                                          (61807, 'The Queen', 'a6_knock'))})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an"
               " elite, 1.5% from a boss and 4% from an MVP")

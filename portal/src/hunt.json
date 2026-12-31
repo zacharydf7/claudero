@@ -52850,6 +52850,51 @@
    }
   },
   {
+   "id": 61805,
+   "name": "Oilskin",
+   "kind": "unique",
+   "tier": 7,
+   "crafted": {
+    "text": "The Tyrant leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and for sure after 40 wins, or fewer at a higher heat",
+    "place": {
+     "map": "a6_tide",
+     "name": "As Meant",
+     "act": 6,
+     "power": null
+    }
+   }
+  },
+  {
+   "id": 61806,
+   "name": "Reading Glasses",
+   "kind": "unique",
+   "tier": 7,
+   "crafted": {
+    "text": "The Pale King leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and for sure after 40 wins, or fewer at a higher heat",
+    "place": {
+     "map": "a6_list",
+     "name": "As Meant",
+     "act": 6,
+     "power": null
+    }
+   }
+  },
+  {
+   "id": 61807,
+   "name": "Door Knocker",
+   "kind": "unique",
+   "tier": 7,
+   "crafted": {
+    "text": "The Queen leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and for sure after 40 wins, or fewer at a higher heat",
+    "place": {
+     "map": "a6_knock",
+     "name": "As Meant",
+     "act": 6,
+     "power": null
+    }
+   }
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

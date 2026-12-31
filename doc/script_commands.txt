@@ -9415,6 +9415,7 @@ Parameters (indexes) for monsters are:
 	UMOB_GOBACK (read only: 1 while a monster with GoesBack has an image to go back to, on a map with MF_GOBACK, 2 when it's
 		about to, 3 once it has or can't anymore)
 	UMOB_FROMAFAR (the percent of the damage from more than 7 cells away that it takes, 100 unless a script sets it)
+	UMOB_FROMFRONT (the percent of the damage from in front of it that it takes, 100 unless a script sets it)
 	UMOB_STRUCK (read only: whether the monster is Struck, SC_STRUCK, also in its kill's events)
 	UMOB_FOUGHT (read only: the milliseconds between the first and the last hit of the fight it's in. 30 seconds without
 		one end a fight)

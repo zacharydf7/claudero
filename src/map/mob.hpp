@@ -501,6 +501,7 @@ struct mob_data : public block_list {
 	uint16 droprate; // Custom: the percent of its drop chances it keeps (UMOB_DROPRATE), 100 unless a script sets it
 	uint16 exprate; // Custom: the percent of its base and job EXP it gives (UMOB_EXPRATE), 100 unless a script sets it
 	uint16 from_afar; // Custom: the percent of the damage from far away that it takes (UMOB_FROMAFAR, meant.hpp), 100 unless a script sets it
+	uint16 from_front; // Custom: the percent of the damage from in front that it takes (UMOB_FROMFRONT, meant.hpp), 100 unless a script sets it
 	uint8 resist_ele; // Custom: the element it resists (UMOB_RESISTELE), with resist_rate
 	uint8 resist_rate; // Custom: the percent less damage it takes from resist_ele (UMOB_RESISTRATE), 0 to 50
 	uint8 hit_ele; // Custom: the element of the last attack that hurt it (UMOB_HITELEMENT)

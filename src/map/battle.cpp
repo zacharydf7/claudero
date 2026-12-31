@@ -339,7 +339,7 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
 		&& attack_type != 0 && dmg_lv > ATK_BLOCK)
-		damage = keystone_bleed(*tsd, page_shared(*tsd, damage));
+		damage = meant_hurt(*tsd, *src, keystone_bleed(*tsd, page_shared(*tsd, damage)));
 
 	if (src != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK) {
 		mob_data &hit = *reinterpret_cast<mob_data *>(target);
@@ -2298,8 +2298,8 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 
 		if (md && md->damagetaken != 100)
 			damage = i64max(damage * md->damagetaken / 100, 1);
-		if (md != nullptr && md->from_afar != 100 && !check_distance_bl(src, bl, AFAR_CELLS))
-			damage = i64max(damage * md->from_afar / 100, 1);
+		if (md != nullptr)
+			damage = meant_held_off(*src, *md, damage);
 		// Custom: fun mode (npc/custom/fun_mode.txt). As a script bonus, this would stop at the account bonuses' cap.
 		if (tsd != nullptr && pc_readaccountreg(tsd, add_str("#FunMode")) != 0)
 			damage *= 3;
@@ -2318,7 +2318,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 	damage = motion_damage(*src, *bl, damage);
 	damage = evening_damage(*src, *bl, damage);
 	damage = struck_damage(*src, *bl, damage);
-	damage = lantern_damage(*src, *bl, damage);
+	damage = meant_damage(*src, *bl, damage);
 	damage = temper_damage(*bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
