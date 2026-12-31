@@ -158,6 +158,7 @@ function	script	F_DeepSpawn	{
 // keep their counts ('Mult) and full rewards. From Strife up a run's packs belong together (F_WayPacked in
 // waystones.txt), so it comes after F_WayScale, which gives them their kill rewards.
 function	script	F_RunHalf	{
+	freeloop(1);	// as in F_WayScale: a party's packs do it even without a tier
 	for (.@i = 0; .@i < getarg(0); .@i++) {
 		setunitdata $@mobid[.@i], UMOB_EXPRATE, 50;
 		setunitdata $@mobid[.@i], UMOB_DROPRATE, 50;

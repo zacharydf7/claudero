@@ -512,6 +512,7 @@ function	script	F_WayStart	{
 // Earth and the rest Neutral 1. Spawns that set their own element afterward (the Feast's kinglets) are optional. A
 // monster that has become another kind since (F_WayAgain) is raised again, as hurt as it is: 'WayAs is what each was.
 function	script	F_WayScale	{
+	freeloop(1);	// a run's packs take more jumps than the server's loop guard allows
 	.@to = 'WayLevel;
 	.@band = callfunc("F_WayBand", 'WayTier);
 	for (.@i = 0; .@i < getarg(0); .@i++) {

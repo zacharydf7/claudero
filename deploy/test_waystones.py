@@ -431,6 +431,12 @@ class WaystoneTiersTest(unittest.TestCase):
         self.assertIn('.@way = callfunc("F_WayAnyMap", \'WayTier);', second)
         self.assertEqual(second.count('.@way = '), 1)
 
+    def test_raising_and_halving_should_lift_the_loop_guard_when_a_run_spawns_its_packs(self):
+        for name, file in (('F_WayScale', 'waystones'), ('F_RunHalf', 'instances')):
+            script = (ROOT / f'npc/custom/{file}.txt').read_text(encoding='utf-8')
+            body = script.split(f'function\tscript\t{name}\t{{')[1].split('\n}')[0]
+            self.assertLess(body.index('\tfreeloop(1);'), body.index('\tfor ('), name)
+
 
 if __name__ == '__main__':
     unittest.main()
