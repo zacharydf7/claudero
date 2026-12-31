@@ -355,15 +355,15 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: a4_ring
-      X: 55
-      Y: 41
+      X: 62
+      Y: 34
   - Id: 139
     Name: The Gathering Garden
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: garden
-      X: 45
+      X: 61
       Y: 49
   - Id: 140
     Name: Reforged
@@ -379,8 +379,8 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: drill_yard
-      X: 107
-      Y: 43
+      X: 62
+      Y: 28
   - Id: 142
     Name: Fall of Glast Heim
     TimeLimit: 0

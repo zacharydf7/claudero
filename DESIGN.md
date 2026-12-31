@@ -322,6 +322,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
 - The Training Grounds (npc/custom/training_grounds.txt, #188) measure a build. A Drill Master in every camp opens a clearing
   for a party or a character, free and at any level, with three dummies that count what they take in 30 seconds and one that
   hits back and counts what it deals. A Training Post by each one sets its level, element, race, size, rank and defenses.
+  Beside the middle dummy is a pond to wade into, for spells whose caster has to stand in water (Water Ball).
 - The dummies are the engine's (UMOB_DUMMY), not monsters with endless HP: each hit counts in full and then the HP is back
   at its maximum, so effects that go by a monster's HP see a full bar. A dummy gives no EXP, drops or kill effects, since
   it never dies.
@@ -893,8 +894,8 @@ to the next, so a new player always knows where to go and never has to look up a
   (A1Procession): the Lady's Herald, an NPC, walks from the west halls to the Shrine Door in about 5 minutes with 6
   Masked Dancers and 4 Lady's Sworn that fight only when attacked. Breaking the escort before she gets there drops a
   Moonlit Invitation (60470) at the feet of everyone within 15 cells of her. On F4 the Fox-Sealed Door, at the back
-  of the Lady's court, takes one for 10 minutes in the Lady's guest room (a1_guest, a clone of Amatsu
-  castle's top floor): a gift box with a Silver chest's loot from F4 (F_StarLoot in stars.txt) and 3 Moon Shards,
+  of the Lady's court, takes one for 10 minutes in the Lady's guest room (a1_guest, a pavilion in her
+  lake): a gift box with a Silver chest's loot from F4 (F_StarLoot in stars.txt) and 3 Moon Shards,
   and her diary.
 - Emberfall (#164) is the pilot of a world that changes after Act 5: rather than more acts, the acts players already
   know change, with new monsters, quests and secrets for third classes at levels 105 to 112 (95 to 99 until #171). When
@@ -1264,9 +1265,10 @@ to the next, so a new player always knows where to go and never has to look up a
   own rule, and 'Slips keeps the feat. The run sits in LabRun and LabFav, as the Labyrinth's does, so F_FavIn finds it and
   every Favor works in both.
 - The camps, every field and dungeon floor from Act 1 to the Vacancy and Gloamhaven Manor are maps of our own, and so
-  are the five act instances, the Labyrinth's floors, the Ventures and the Waystones (#306). The other act maps, the
-  Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
-  content stays where it was. deploy/maps.py builds all of them on the server and in the client.
+  are the five act instances, the Labyrinth's floors, the Ventures, the Waystones, the Reckoning Ring, the Gathering
+  Garden, the Training Grounds and the Lady's guest room (#306). The other act maps, the Memory Rifts and the other
+  instances are clones of official maps with their own names, monsters and NPCs, so official content stays where it was.
+  deploy/maps.py builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
 - Gravestones (#180, npc/custom/tombs.txt): a rare monster or field boss leaves a gravestone where it fell until it
   respawns, showing who killed it, when, and how long until it returns. For a cost in its own map's materials (Kafra

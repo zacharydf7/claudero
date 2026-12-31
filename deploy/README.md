@@ -72,9 +72,10 @@ ships as its own `iro.grf` after `patch.grf`, so players download those pictures
 The maps we made are too large for `patch.grf` too, so they go in archives of their own: `act1-2.grf`, which also has
 the five acts' camps and Gloamhaven Manor, `act3-5.grf`, which also has all five acts' instances, `lands.grf`, for the
 lands after Act 5, and `still.grf`, for the Standstill, the Vacancy, the Last Anvil, Selvage, the Ventures, the six
-classic Waystones and every other minimap. `ARCHIVES` in [build-patch.py](build-patch.py) says which files each one
-takes. A new one also needs a line in DATA.INI. The client reads ten, 0 to 9, and the test client puts up to two of its
-own first, so eight is the most, and that's what there is.
+classic Waystones, the Reckoning Ring, the Gathering Garden, the Training Grounds, the Lady's guest room and every
+other minimap. `ARCHIVES` in [build-patch.py](build-patch.py) says which files each one takes. A new one also needs a
+line in DATA.INI. The client reads ten, 0 to 9, and the test client puts up to two of its own first, so eight is the
+most, and that's what there is.
 
 Two kinds of file stand in for ones the client can't find, which it answers with an error box (test_npc_looks.py and
 test_sounds.py look for more). [client-patch/data/wav/](../client-patch/data/wav/) has the client's own sounds under

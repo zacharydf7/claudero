@@ -256,9 +256,9 @@ Go through the east door. There are three rooms, each with a saucer, and each wa
 lodgers' letters have the hints. A wrong guess costs nothing.
 
 :::spoiler Which compost goes in which saucer
-- **The workshop** (85, 60), where something ate the clock: **metal**.
-- **The book room** (82, 19), where something licked the light off the candles: **magic**.
-- **The box room** (84, 81), where something took the string and the fluff: **scraps**.
+- **The workshop** (143, 60), where something ate the clock: **metal**.
+- **The book room** (140, 19), where something licked the light off the candles: **magic**.
+- **The box room** (144, 40), where something took the string and the fluff: **scraps**.
 :::
 
 ### Part 3: Room for Everyone

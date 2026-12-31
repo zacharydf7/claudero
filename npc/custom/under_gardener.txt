@@ -478,7 +478,7 @@ function	script	F_UnderLayout	{
 }
 
 //===== Bryony, in the greenhouse ============================
-garden,42,51,4	script	Bryony#garden	4_F_GON,{
+garden,58,51,4	script	Bryony#garden	4_F_GON,{
 	.@part = callfunc("F_UnderPart");
 	if (.@part == 4) {
 		if (UnderSaid < 4)

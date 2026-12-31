@@ -20,9 +20,9 @@ OnInit:
 	setarray $@Lodger$, "Cog", "Wick", "Box";
 	// By lodger: the compost it eats (metal, magic and scraps), where it sits once it has eaten, and where it lives
 	setarray $@LodgerEats, 1, 4, 5;
-	setarray $@LodgerRoomX, 86, 83, 85;
-	setarray $@LodgerRoomY, 60, 19, 81;
-	setarray $@LodgerHomeX, 82, 82, 78;
+	setarray $@LodgerRoomX, 144, 141, 145;
+	setarray $@LodgerRoomY, 60, 19, 40;
+	setarray $@LodgerHomeX, 138, 138, 134;
 	setarray $@LodgerHomeY, 15, 24, 22;
 	setarray $@LodgerAte$,
 		"The clock stops ticking and gets up. No, there's something behind it: small and gray, with a gear stuck in " +
@@ -287,7 +287,7 @@ function	script	F_LodgersEnd	{
 }
 
 //===== The east house =======================================
-garden,49,49,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
+garden,63,58,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
 	if ('East > 4)
 		callsub OnTouch;
 	.@part = callfunc("F_GardenGuest") ? 0 : callfunc("F_LodgersPart");
@@ -303,7 +303,7 @@ garden,49,49,4	script	East Door#garden	HIDDEN_WARP_NPC,1,1,{
 
 OnTouch:
 	if ('East > 4)
-		warp strcharinfo(3), 73, 47;
+		warp strcharinfo(3), 129, 47;
 	end;
 
 OnInstanceInit:
@@ -311,13 +311,13 @@ OnInstanceInit:
 	end;
 }
 
-garden,70,47,0	script	Greenhouse#east	WARPNPC,1,1,{
+garden,127,47,0	script	Greenhouse#east	WARPNPC,1,1,{
 OnTouch:
-	warp strcharinfo(3), 46, 49;
+	warp strcharinfo(3), 63, 55;
 	end;
 }
 
-garden,85,60,4	script	Saucer#lodger0	4_ED_ORB,{
+garden,143,60,4	script	Saucer#lodger0	4_ED_ORB,{
 	.@i = atoi(charat(strnpcinfo(2), 6));
 	mes "[Saucer]";
 	if (callfunc("F_GardenGuest") || callfunc("F_LodgersPart") != 5 || #LodgerFed & 1 << .@i) {
@@ -355,10 +355,10 @@ OnInstanceInit:
 		") && !@GardenVisit";
 	end;
 }
-garden,82,19,4	duplicate(Saucer#lodger0)	Saucer#lodger1	4_ED_ORB
-garden,84,81,4	duplicate(Saucer#lodger0)	Saucer#lodger2	4_ED_ORB
+garden,140,19,4	duplicate(Saucer#lodger0)	Saucer#lodger1	4_ED_ORB
+garden,144,40,4	duplicate(Saucer#lodger0)	Saucer#lodger2	4_ED_ORB
 
-garden,82,15,4	script	Cog#garden	1040,{
+garden,138,15,4	script	Cog#garden	1040,{
 	mes "[Cog]";
 	mes "^777777It ticks. If you count along, it's nearly right.^000000";
 	close;
@@ -368,7 +368,7 @@ OnInstanceInit:
 	end;
 }
 
-garden,82,24,4	script	Wick#garden	1493,{
+garden,138,24,4	script	Wick#garden	1493,{
 	mes "[Wick]";
 	mes "^777777" + ('East == 8 ? "It's under the bed with a book. The book is upside down." : "It looks " +
 		"at the book in your bag, and then at you.") + "^000000";
@@ -379,7 +379,7 @@ OnInstanceInit:
 	end;
 }
 
-garden,78,22,4	script	Box#garden	4_WOODBOX,{
+garden,134,22,4	script	Box#garden	4_WOODBOX,{
 	mes "[Box]";
 	if (callfunc("F_GardenGuest")) {
 		mes "^777777The lid opens a little. Something looks at you, and then at your shoes.^000000";

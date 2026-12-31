@@ -35,7 +35,7 @@ CROSSES = [plant for plant in PLANTS.values() if isinstance(plant['From'], list)
 WILD = {key: plant for key, plant in PLANTS.items() if 'Clue' in plant}
 RULES = garden.rules()
 PLOTS = list(zip(RULES['plotX'], RULES['plotY']))
-EAST = tuple(int(n) for n in re.search(r'warp strcharinfo\(3\), (7\d), (\d+);', LODGERS).groups())  # inside its door
+EAST = tuple(int(n) for n in re.search(r'warp strcharinfo\(3\), (12\d), (\d+);', LODGERS).groups())  # inside its door
 FIRST = [int(n) for n in re.search(r'setarray \$@PlotFirst, ([\d, ]+);', SCRIPT)[1].split(',')]
 MESSAGE_MOST = 255  # web_request.message in npc/custom/webrequests.txt
 
@@ -67,7 +67,7 @@ class GardenTests(unittest.TestCase):
         cells = [*zip(spots['LodgerRoomX'], spots['LodgerRoomY']), *zip(spots['LodgerHomeX'], spots['LodgerHomeY']),
                  *PLOTS[RULES['plotWest']:], *((x + 1, y - 1) for x, y in PLOTS[RULES['plotWest']:])]
         self.assertEqual([cell for cell in cells if cell not in walk], [])
-        self.assertNotIn(EAST, walk_steps('garden', (46, 49)))  # the door is the only way in, without a Fly Wing
+        self.assertNotIn(EAST, walk_steps('garden', (62, 49)))  # the door is the only way in, without a Fly Wing
         self.assertIn('garden\tmapflag\tnoteleport', SCRIPT)
         for lodger, plot in ((0, RULES['plotDeep']), (1, RULES['plotLoam'])):
             self.assertEqual((spots['LodgerHomeX'][lodger] - 2, spots['LodgerHomeY'][lodger]), PLOTS[plot])

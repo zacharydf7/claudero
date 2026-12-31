@@ -115,7 +115,7 @@ function	script	F_ReckonHelp	{
 }
 
 // The Reckoner in the ring: calls the bosses back, and sends players home.
-a4_ring,55,37,4	script	Reckoner#ring	4_F_VALKYRIE,{
+a4_ring,66,44,4	script	Reckoner#ring	4_F_VALKYRIE,{
 	mes "[Reckoner]";
 	if ('State) {
 		mes getmonsterinfo('Mob, MOB_NAME) + " is still standing."
@@ -263,13 +263,13 @@ OnInstanceInit:
 }
 
 // The lantern in the middle of the ring, which runs the fight.
-a4_ring,55,60,4	script	Reckoning Lantern	4_NFWISP,{
+a4_ring,62,68,4	script	Reckoning Lantern	4_NFWISP,{
 	dispbottom "It burns without oil. The ground around it is scorched with footprints.", 0xFFCC66;
 	end;
 
 OnInit:
-	.LanternX = 55;
-	.LanternY = 60;
+	.LanternX = 62;
+	.LanternY = 68;
 	.LanternRange = 9;
 	.Patience = 5;	// seconds outside the light, or in one spot, that break that vow
 	.StepEvery = 9;	// seconds between the ring's bursts
@@ -284,7 +284,7 @@ OnBegin:
 	.@map$ = instance_mapname("a4_ring");
 	// The last boss's entry for loot.txt has done its work by now.
 	$@ReckonOdds['Boss] = 0;
-	monster .@map$, 55, 66, "--ja--", 'Mob, 1, instance_npcname("Reckoning Lantern") + "::OnFallen";
+	monster .@map$, 62, 74, "--ja--", 'Mob, 1, instance_npcname("Reckoning Lantern") + "::OnFallen";
 	'Boss = $@mobid[0];
 	setunitdata 'Boss, UMOB_KILLEVENT, 1;	// the usual kill rewards, though it has an event of its own
 	$@ReckonOdds['Boss] = getelementofarray(getvariableofnpc(.Odds, "Reckoning"), callfunc("F_BitCount", 'Vows));
@@ -460,14 +460,14 @@ OnPCDieEvent:
 }
 
 // The ring's burst markers.
-a4_ring,55,60,0	script	#ringmark0	HIDDEN_NPC,{
+a4_ring,62,68,0	script	#ringmark0	HIDDEN_NPC,{
 	end;
 }
-a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark1	HIDDEN_NPC
-a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark2	HIDDEN_NPC
-a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark3	HIDDEN_NPC
-a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark4	HIDDEN_NPC
-a4_ring,55,60,0	duplicate(#ringmark0)	#ringmark5	HIDDEN_NPC
+a4_ring,62,68,0	duplicate(#ringmark0)	#ringmark1	HIDDEN_NPC
+a4_ring,62,68,0	duplicate(#ringmark0)	#ringmark2	HIDDEN_NPC
+a4_ring,62,68,0	duplicate(#ringmark0)	#ringmark3	HIDDEN_NPC
+a4_ring,62,68,0	duplicate(#ringmark0)	#ringmark4	HIDDEN_NPC
+a4_ring,62,68,0	duplicate(#ringmark0)	#ringmark5	HIDDEN_NPC
 
 a4_ring	mapflag	noteleport
 a4_ring	mapflag	monster_noteleport

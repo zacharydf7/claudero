@@ -3,13 +3,14 @@ Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import re
 import unittest
 from collections import defaultdict
+from math import dist
 from pathlib import Path
 from statistics import median
 
 import yaml
 
 from power import areas
-from stars.build import walk_steps
+from stars.build import map_cells, walk_steps
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / 'npc/custom/training_grounds.txt').read_text(encoding='utf-8')
@@ -45,6 +46,14 @@ class TrainingGroundsTest(unittest.TestCase):
                 for x, y, post in posts]
         self.assertEqual([3, 3, 3], away[:3])
         self.assertGreater(away[3], 9)
+
+    def test_yard_should_have_water_to_cast_from_near_a_quiet_dummy_when_a_spell_needs_the_caster_to_stand_in_it(self):
+        # The highest levels of Water Ball use up the water two cells around the caster, and reach 9 cells.
+        width, _, cells = map_cells('drill_yard')
+        quiet = list(zip(numbers('DummyX'), numbers('DummyY')))[:3]
+        spots = [(x, y) for x, y in walk_steps('drill_yard', ENTRY)
+                 if all(cells[x + dx + (y + dy) * width] == 3 for dx in range(-2, 3) for dy in range(-2, 3))]
+        self.assertTrue(any(dist(spot, dummy) <= 9 for spot in spots for dummy in quiet))
 
     def test_drill_masters_should_stand_within_reach_of_the_artisan_when_in_a_camp(self):
         artisans = {}

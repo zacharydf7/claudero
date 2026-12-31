@@ -19,11 +19,12 @@ World Root (root_wood, root_sand, root_sea, root_still and root_end), the Stands
 a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even,
 a6_mill, a6_small and a6_smith), the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank), the
 acts' instances (a1_deep to a5_deep), the Ventures (a1_feast, a4_mines, dra_hoard, tou_ring, a2_caravan, a3_temple
-and a5_abbey) and six Waystones (ws_church to ws_geffen) are maps of our own, built from official tiles and models.
-Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
-soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep, venture and star folders of texture/ and model/. All
-but the manor take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the
-map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the
+and a5_abbey), six Waystones (ws_church to ws_geffen), the Reckoning Ring (a4_ring), the Gathering Garden (garden), the
+Training Grounds (drill_yard) and the Lady's guest room (a1_guest) are maps of our own, built from official tiles and
+models. Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember,
+glass, tide, soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep, venture, star and side folders of
+texture/ and model/. All but the manor take only their music, unless they have a track, and their sky, unless SKIES
+gives them another, from the map they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the
 client has none for, are drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
@@ -146,7 +147,7 @@ CLONES = [
     ("a1_dun02", "lou_dun01", "Moonlit Hollows F2", "evermore_a1_moonlit_hollows"),
     ("a1_dun03", "lou_dun02", "Moonlit Hollows F3", "evermore_a1_moonlit_hollows"),
     ("a1_dun04", "lou_dun03", "Moonlit Hollows F4", "evermore_a1_moonlit_lady"),
-    # The Lady's guest room (#203): Amatsu castle's top floor, opened by her Moonlit Invitation.
+    # The Lady's guest room (#203), opened by her Moonlit Invitation. Our own: a pavilion in her lake.
     ("a1_guest", "ama_in02", "The Lady's Guest Room", "evermore_a1_moonlit_lady"),
     # Act 2, in the desert: a frontier town, canyon fields and a buried sun temple reached through volcanic caves.
     ("a2_camp", "harboro1", "Dunewatch", "evermore_a2_dunewatch"),
@@ -369,11 +370,11 @@ CLONES += [
     ("a4_crypt01", "nif_dun01", "Pale Crypt F1", None),
     ("a4_crypt02", "nif_dun02", "Pale Crypt F2", None),
 ]
-# The Reckoning Ring (npc/custom/reckoning.txt, #205): the round ruin an official instance fights its last boss in, for
-# fights with the bosses called back there. Last so that the maps before it keep their IDs.
+# The Reckoning Ring (npc/custom/reckoning.txt, #205), for fights with the bosses called back there. Our own: a round
+# floor of seven wedges, one from each of their lands. Last so that the maps before it keep their IDs.
 CLONES += [("a4_ring", "1@pop3", "The Reckoning Ring", "evermore_hub_reckoning_ring")]
-# The Gathering Garden (npc/custom/garden.txt, #231): the Geneticists' greenhouse, for growing crafting materials.
-# Last for the same reason.
+# The Gathering Garden (npc/custom/garden.txt, #231), for growing crafting materials. Our own: Fennel's glasshouse and
+# the brick house next door. Last for the same reason.
 CLONES += [("garden", "job3_gen01", "The Gathering Garden", "evermore_hub_gathering_garden")]
 # Skyfall (npc/custom/act5.txt, #236), for third classes: the islands torn off Windscar, the winding pass two armies fight
 # over, Rimeholt's caves with the roof gone, and the Vault's halls and courts. The pass plays Cloudbreak Ridge's music. Last
@@ -446,7 +447,7 @@ CLONES += [
     ("a3_wreck", "treasure01", "The Shipgraveyard", "evermore_a3_shipgraveyard"),
 ]
 
-# The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason.
+# The Training Grounds (npc/custom/training_grounds.txt, #188), last for the same reason. Our own: a clearing by a river.
 CLONES += [
     ("drill_yard", "tra_fild", "Training Grounds", "evermore_hub_training_grounds"),
 ]

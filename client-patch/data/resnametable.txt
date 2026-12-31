@@ -2431,10 +2431,6 @@ bossnia_04.gat#gef_dun03.gat#
 bossnia_04.rsw#gef_dun03.rsw#
 유저인터페이스\map\bossnia_04.bmp#유저인터페이스\map\gef_dun03.bmp#
 // --- Custom maps, written by deploy/maps.py ---
-a1_guest.rsw#ama_in02.rsw#
-a1_guest.gat#ama_in02.gat#
-a1_guest.gnd#ama_in02.gnd#
-유저인터페이스\map\a1_guest.bmp#유저인터페이스\map\ama_in02.bmp#
 xm_town.rsw#xmas.rsw#
 xm_town.gat#xmas.gat#
 xm_town.gnd#xmas.gnd#
@@ -3691,14 +3687,6 @@ a3_rift2_09.rsw#ba_bath.rsw#
 a3_rift2_09.gat#ba_bath.gat#
 a3_rift2_09.gnd#ba_bath.gnd#
 유저인터페이스\map\a3_rift2_09.bmp#유저인터페이스\map\ba_bath.bmp#
-a4_ring.rsw#1@pop3.rsw#
-a4_ring.gat#1@pop3.gat#
-a4_ring.gnd#1@pop3.gnd#
-유저인터페이스\map\a4_ring.bmp#유저인터페이스\map\1@pop3.bmp#
-garden.rsw#job3_gen01.rsw#
-garden.gat#job3_gen01.gat#
-garden.gnd#job3_gen01.gnd#
-유저인터페이스\map\garden.bmp#유저인터페이스\map\job3_gen01.bmp#
 a5_rift2_00.rsw#c_tower3_.rsw#
 a5_rift2_00.gat#c_tower3_.gat#
 a5_rift2_00.gnd#c_tower3_.gnd#
@@ -3755,10 +3743,6 @@ a5_rift3_04.rsw#ba_pw03.rsw#
 a5_rift3_04.gat#ba_pw03.gat#
 a5_rift3_04.gnd#ba_pw03.gnd#
 유저인터페이스\map\a5_rift3_04.bmp#유저인터페이스\map\ba_pw03.bmp#
-drill_yard.rsw#tra_fild.rsw#
-drill_yard.gat#tra_fild.gat#
-drill_yard.gnd#tra_fild.gnd#
-유저인터페이스\map\drill_yard.bmp#유저인터페이스\map\tra_fild.bmp#
 a6_rift1_00.rsw#oz_dun02.rsw#
 a6_rift1_00.gat#oz_dun02.gat#
 a6_rift1_00.gnd#oz_dun02.gnd#

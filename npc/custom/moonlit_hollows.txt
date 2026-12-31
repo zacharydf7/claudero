@@ -1735,7 +1735,7 @@ OnTouch:
 	close2;
 	deltimer strnpcinfo(0) + "::OnTimeUp";
 	addtimer .Stay * 1000, strnpcinfo(0) + "::OnTimeUp";
-	warp "a1_guest", 129, 164;
+	warp "a1_guest", 52, 30;
 	end;
 
 OnTimeUp:
@@ -1751,7 +1751,7 @@ OnInit:
 	end;
 }
 
-a1_guest,131,184,4	script	Lady's Gift	4_TREASURE_BOX,{
+a1_guest,52,57,4	script	Lady's Gift	4_TREASURE_BOX,{
 	if (!A1GuestGift) {
 		dispbottom "The Lady's gift box is empty. She leaves one gift for each invitation.", 0xAACCFF;
 		end;
@@ -1768,7 +1768,7 @@ a1_guest,131,184,4	script	Lady's Gift	4_TREASURE_BOX,{
 	end;
 }
 
-a1_guest,118,180,4	script	Lady's Diary	4_VR_BOOK_WHITE,{
+a1_guest,25,56,4	script	Lady's Diary	4_VR_BOOK_WHITE,{
 	mes "[Lady's Diary]";
 	mes "^777777The ink is silver, and the hand is neat.^000000";
 	mes "The pilgrims came again tonight to leave rice and lanterns at my shrine. I like their songs. I asked my " +
@@ -1788,7 +1788,7 @@ a1_guest,118,180,4	script	Lady's Diary	4_VR_BOOK_WHITE,{
 	close;
 }
 
-a1_guest,126,164,0	warp	a1_guest_dun04	1,1,a1_dun04,65,256
+a1_guest,52,27,0	warp	a1_guest_dun04	1,1,a1_dun04,65,256
 
 // Where each floor's pool of moonlight shines, the Crypt Warden's hammer lands and the Moonlit Lady's ring erupts
 a1_dun01,1,1,0	script	#hlpool0	HIDDEN_NPC,{

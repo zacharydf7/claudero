@@ -4668,7 +4668,7 @@ QuestInfoList[98008] = {
 QuestInfoList[98009] = {
 	Title = "The Lodgers: Three Complaints",
 	Description = {
-		"Three things are living in the east house. Talk to Fennel in the greenhouse. Then put the compost each one likes in the saucer in its room: the ^0000FFworkshop^000000 in the middle, the ^0000FFbook room^000000 in the south and the ^0000FFbox room^000000 in the north.",
+		"Three things are living in the east house. Talk to Fennel in the greenhouse. Then put the compost each one likes in the saucer in its room: the ^0000FFworkshop^000000 in the north, the ^0000FFbook room^000000 in the south and the ^0000FFbox room^000000 in the middle.",
 		"From the workshop: \"Something is eating my clock. It leaves the wood and the glass. I found the pendulum with a bite in it.\"",
 		"From the book room: \"Every night something licks the light off my candles and leaves the wax. I can't read in the dark.\"",
 		"From the box room: \"I have forty crates, and it has been through them all. The silver's still here. It only took the string and the fluff.\""

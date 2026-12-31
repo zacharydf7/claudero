@@ -195,7 +195,7 @@ function	script	F_ShowQuest	{
 	return;
 }
 
-garden,40,46,4	script	Show Bench#garden	4_BRICKPILE,{
+garden,56,46,4	script	Show Bench#garden	4_BRICKPILE,{
 	freeloop(1);	// F_ShowMaster looks through the whole Almanac for each trade
 	mes "[Show Bench]";
 	mes "Six stands, each with a brass plate. A showpiece takes two plants at " + $@TierName$[6] + ", one from each of its " +
@@ -227,7 +227,7 @@ OnInstanceInit:
 	end;
 }
 
-garden,33,44,4	script	Lullaby Lily#show1	1082,{
+garden,49,44,4	script	Lullaby Lily#show1	1082,{
 	.@s = atoi(charat(strnpcinfo(2), 4));
 	mes "[" + $@Show$[.@s] + "]";
 	mes $@ShowLine$[.@s];
@@ -242,8 +242,8 @@ OnInstanceInit:
 	cloakonnpc;	// until F_ShowStands
 	end;
 }
-garden,35,44,4	duplicate(Lullaby Lily#show1)	Widow's Lantern#show2	1079
-garden,37,44,4	duplicate(Lullaby Lily#show1)	Prism Rose#show3	1083
-garden,39,44,4	duplicate(Lullaby Lily#show1)	Hearthflower#show4	1078
-garden,41,44,4	duplicate(Lullaby Lily#show1)	Goldenrind#show5	1081
-garden,43,44,4	duplicate(Lullaby Lily#show1)	Bell Tulip#show6	1080
+garden,51,44,4	duplicate(Lullaby Lily#show1)	Widow's Lantern#show2	1079
+garden,53,44,4	duplicate(Lullaby Lily#show1)	Prism Rose#show3	1083
+garden,55,44,4	duplicate(Lullaby Lily#show1)	Hearthflower#show4	1078
+garden,57,44,4	duplicate(Lullaby Lily#show1)	Goldenrind#show5	1081
+garden,59,44,4	duplicate(Lullaby Lily#show1)	Bell Tulip#show6	1080

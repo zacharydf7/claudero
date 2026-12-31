@@ -171,7 +171,7 @@ drill_yard	mapflag	noteleport
 drill_yard	mapflag	nobranch
 drill_yard	mapflag	nopenalty
 
-drill_yard,110,48,4	script	Drill Master#yard	8W_SOLDIER,{
+drill_yard,66,34,4	script	Drill Master#yard	8W_SOLDIER,{
 	callfunc "F_DrillQuest";
 	mes "[Drill Master]";
 	mes "Had enough? They haven't.";
@@ -222,7 +222,7 @@ function	script	F_DrillTell	{
 // Where a post's test stands: 'Stage 0 for none, 1 while it waits for the first hit and 2 while it counts, from 'From (in
 // ms), started by the character 'Who. The dummy across the bridge ('Attack, .Attack$'s index) counts from 3 seconds after
 // the start instead, so that a fight nothing lands in counts too.
-drill_yard,80,55,4	script	Training Post#tg0	2_BOARD1,{
+drill_yard,33,48,4	script	Training Post#tg0	2_BOARD1,{
 	.@p = atoi(charat(strnpcinfo(2), 2));
 	mes "[Training Post]";
 	if ('Stage[.@p]) {
@@ -541,8 +541,8 @@ OnSetUp:
 	end;
 
 OnInit:
-	setarray .DummyX, 77, 107, 137, 107;
-	setarray .DummyY, 55, 74, 55, 152;
+	setarray .DummyX, 30, 62, 94, 62;
+	setarray .DummyY, 48, 62, 48, 110;
 	// How the dummy across the bridge attacks: the spells' skills, each one hit at level 1, and the % of MATK they deal.
 	setarray .Attack$, "Hits up close", "Shots from afar", "Fire spells", "Water spells", "Wind spells", "Earth spells",
 		"Holy spells", "Ghost spells";
@@ -555,6 +555,6 @@ OnInstanceInit:
 		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(98013) == 1 && A1Tests < 2";
 	end;
 }
-drill_yard,110,77,4	duplicate(Training Post#tg0)	Training Post#tg1	2_BOARD1
-drill_yard,134,55,4	duplicate(Training Post#tg0)	Training Post#tg2	2_BOARD1
-drill_yard,107,141,4	duplicate(Training Post#tg0)	Training Post#tg3	2_BOARD1
+drill_yard,65,65,4	duplicate(Training Post#tg0)	Training Post#tg1	2_BOARD1
+drill_yard,91,48,4	duplicate(Training Post#tg0)	Training Post#tg2	2_BOARD1
+drill_yard,62,98,4	duplicate(Training Post#tg0)	Training Post#tg3	2_BOARD1

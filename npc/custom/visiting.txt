@@ -385,7 +385,7 @@ function	script	F_PotAsk	{
 	return;
 }
 
-garden,48,53,4	script	Guest Pot#pot	4_SOIL,{
+garden,64,53,4	script	Guest Pot#pot	4_SOIL,{
 	freeloop(1);	// its menu looks through the whole Almanac for each trade
 	if (callfunc("F_GardenGuest")) {
 		callfunc "F_PotAsk", 'Owner;
@@ -417,7 +417,7 @@ OnInstanceInit:
 }
 
 //===== The slate ============================================
-garden,46,53,4	script	Slate#garden	4_BOARD3,{
+garden,62,53,4	script	Slate#garden	4_BOARD3,{
 	.@guest = callfunc("F_GardenGuest");
 	.@n = query_sql("SELECT `guest`, `remark` FROM `garden_slate` WHERE `account_id` = " + 'Owner
 		+ " ORDER BY `at` DESC LIMIT " + $@SlateMost, .@by$, .@remark);

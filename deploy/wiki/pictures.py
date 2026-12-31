@@ -108,11 +108,11 @@ def greenhouse(art):
     people = plots(0, 7, [SPROUT, '4_SOIL', SPROUT, RIPE[4], RIPE[5], RIPE[2], RIPE[1], RIPE[0]]) + standing(
         'Fennel#garden', 'Garden Chest#garden', 'Wheelbarrow#garden', 'Giants#garden', 'Sprinkler#garden',
         'Show Bench#garden', 'Guest Pot#pot', 'Slate#garden', *shows)
-    labels = [(24, 50, 'Your first four plots', -95)] + signs(
+    labels = [(40, 50, 'Your first four plots', -95)] + signs(
         Fennel=('Fennel#garden', 14), Garden_Chest=('Garden Chest#garden', 14), Guest_pot=('Guest Pot#pot', 14),
         Slate=('Slate#garden', -48), Wheelbarrow=('Wheelbarrow#garden', 14), Sprinkler=('Sprinkler#garden', 20),
         Show_bench=('Show Bench#garden', 16), Giants=('Giants#garden', 14), East_door=('East Door#garden', 0))
-    return art.scene('garden', 32, 47, 38, people, labels)[0]
+    return art.scene('garden', 48, 47, 38, people, labels)[0]
 
 
 def east_house(art):
@@ -120,7 +120,7 @@ def east_house(art):
         (*GARDEN['Cog#garden'][1:4], .5), (*GARDEN['Wick#garden'][1:4], .5), *standing('Box#garden')]
     labels = signs(Loam_plot=('Planting Bed#gp9', -95), Deep_plot=('Planting Bed#gp15', 14), Cog=('Cog#garden', 14),
                    Wick=('Wick#garden', 14), Box=('Box#garden', 14))
-    return art.scene('garden', 80, 19, 26, people, labels)[0]
+    return art.scene('garden', 136, 19, 26, people, labels)[0]
 
 
 def wild(place, x, y, look, turn=0):

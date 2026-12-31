@@ -91,7 +91,7 @@ function	script	F_GiantIdea	{
 
 //===== The greenhouse =======================================
 // The board of the biggest giants, beside the show bench.
-garden,37,46,4	script	Giants#garden	4_BOARD3,{
+garden,53,46,4	script	Giants#garden	4_BOARD3,{
 	.@n = query_sql("SELECT t.`plant`, t.`best`, t.`mine`, COALESCE((SELECT c.`name` FROM `garden_giant` g JOIN `char` c "
 		+ "ON c.`char_id` = g.`char_id` WHERE g.`plant` = t.`plant` AND g.`size` = t.`best` LIMIT 1), 'somebody') FROM "
 		+ "(SELECT `plant`, MAX(`size`) AS `best`, MAX(IF(`account_id` = " + getcharid(3) + ", `size`, 0)) AS `mine` FROM "
@@ -124,7 +124,7 @@ function	script	F_Sprinkler	{
 	return callfunc("F_BookTiers") >= $@SprinklerTiers;
 }
 
-garden,29,48,4	script	Sprinkler#garden	4_MACHINE_DEVICE,{
+garden,45,48,4	script	Sprinkler#garden	4_MACHINE_DEVICE,{
 	mes "[Sprinkler]";
 	if (callfunc("F_GardenGuest"))
 		mes "A tag on it says: ^0000FFDon't touch. It sprays. - Fennel^000000";

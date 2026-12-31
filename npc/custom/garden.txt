@@ -35,7 +35,7 @@ OnInit:
 		+ "PRIMARY KEY (`account_id`, `plant`))";
 	// The plots: two rows of four in the greenhouse, where the four on the right, by the door, are clear from the start,
 	// and then two columns of four in the east house
-	setarray $@PlotX, 17, 20, 23, 26, 17, 20, 23, 26, 77, 80, 77, 80, 77, 80, 77, 80;
+	setarray $@PlotX, 33, 36, 39, 42, 33, 36, 39, 42, 133, 136, 133, 136, 133, 136, 133, 136;
 	setarray $@PlotY, 47, 47, 47, 47, 50, 50, 50, 50, 24, 24, 21, 21, 18, 18, 15, 15;
 	setarray $@PlotFirst, 2, 3, 6, 7;
 	$@PlotWest = 8;	// how many are in the greenhouse
@@ -967,7 +967,7 @@ garden	mapflag	loadevent
 garden	mapflag	nobranch
 garden	mapflag	noteleport	// a Fly Wing would find the east house, and count as leaving
 
-garden,45,51,4	script	Fennel#garden	4_M_ALCHE_B,{
+garden,61,51,4	script	Fennel#garden	4_M_ALCHE_B,{
 	freeloop(1);	// planting every plot counts the Almanac's tiers each time
 	if (callfunc("F_GardenGuest")) {
 		callfunc "F_VisitFennel", 'Owner;
@@ -1115,7 +1115,7 @@ OnShow:
 	end;
 }
 
-garden,17,47,4	script	Planting Bed#gp0	4_SOIL,{
+garden,33,47,4	script	Planting Bed#gp0	4_SOIL,{
 	freeloop(1);	// a harvest looks through the whole Almanac a few times
 	.@p = atoi(replacestr(strnpcinfo(2), "gp", ""));
 	if (callfunc("F_GardenGuest")) {
@@ -1276,21 +1276,21 @@ S_Weeds:
 		mes callfunc("F_GardenClear", .@p);
 	close;
 }
-garden,20,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp1	4_SOIL
-garden,23,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp2	4_SOIL
-garden,26,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp3	4_SOIL
-garden,17,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp4	4_SOIL
-garden,20,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp5	4_SOIL
-garden,23,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp6	4_SOIL
-garden,26,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp7	4_SOIL
-garden,77,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp8	4_SOIL
-garden,80,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp9	4_SOIL
-garden,77,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp10	4_SOIL
-garden,80,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp11	4_SOIL
-garden,77,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp12	4_SOIL
-garden,80,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp13	4_SOIL
-garden,77,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp14	4_SOIL
-garden,80,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp15	4_SOIL
+garden,36,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp1	4_SOIL
+garden,39,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp2	4_SOIL
+garden,42,47,4	duplicate(Planting Bed#gp0)	Planting Bed#gp3	4_SOIL
+garden,33,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp4	4_SOIL
+garden,36,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp5	4_SOIL
+garden,39,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp6	4_SOIL
+garden,42,50,4	duplicate(Planting Bed#gp0)	Planting Bed#gp7	4_SOIL
+garden,133,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp8	4_SOIL
+garden,136,24,4	duplicate(Planting Bed#gp0)	Planting Bed#gp9	4_SOIL
+garden,133,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp10	4_SOIL
+garden,136,21,4	duplicate(Planting Bed#gp0)	Planting Bed#gp11	4_SOIL
+garden,133,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp12	4_SOIL
+garden,136,18,4	duplicate(Planting Bed#gp0)	Planting Bed#gp13	4_SOIL
+garden,133,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp14	4_SOIL
+garden,136,15,4	duplicate(Planting Bed#gp0)	Planting Bed#gp15	4_SOIL
 
 // F_PlantAsk <lowest tier>, "<another option, or empty>": asks for a trade and one of its plants in the Almanac at that
 // tier or above. Returns the plant, 0 to leave it or -1 for the other option.
@@ -1323,7 +1323,7 @@ function	script	F_GardenWait	{
 		" minutes") : "");
 }
 
-garden,47,46,4	script	Garden Chest#garden	4_TREASURE_BOX,{
+garden,63,46,4	script	Garden Chest#garden	4_TREASURE_BOX,{
 	if (callfunc("F_GardenGuest")) {
 		mes "[Garden Chest]";
 		mes "It's locked. What's in it isn't yours.";
