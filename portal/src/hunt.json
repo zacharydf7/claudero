@@ -52774,6 +52774,29 @@
    ]
   },
   {
+   "id": 61801,
+   "name": "Napkin Ring",
+   "kind": "unique",
+   "tier": 7,
+   "monsters": [
+    {
+     "name": "The Entertainment",
+     "level": 273,
+     "chance": 2.0,
+     "boss": true,
+     "places": [
+      {
+       "map": "a6_table",
+       "name": "A Table for Twelve",
+       "act": 6,
+       "power": null
+      }
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

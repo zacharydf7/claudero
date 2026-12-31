@@ -1876,4 +1876,5 @@ a6_smith.rsw#The Smithy#
 a6_anvil.rsw#The Last Anvil#
 a6_end.rsw#The Anvil's Face#
 a6_morrow.rsw#Morrow#
+a6_table.rsw#A Table for Twelve#
 // --- End of custom maps ---

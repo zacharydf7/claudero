@@ -1272,6 +1272,11 @@ to the next, so a new player always knows where to go and never has to look up a
   number is its bit in 'Done, and in 'Left for the ones that are still standing. Everybody who has to fall is in a
   numbered group ('Foe0 to 'Foe9, S_Muster, S_Left), so that a tick can count who's gone. S_Mood is the only place that
   changes what the general may do.
+- A Table for Twelve (#313, supper.txt) is a Memory Instance, in INSTANCES.md. One timer drives it, too, and 'Part says
+  what it's doing. 'Seat has each seat's guest, 'Foul and 'Fond the pairs that count in this run, and a pair is one number,
+  the lower guest times 100 plus the higher. The dish is one NPC that moves from seat to seat ('At) with its picture drawn
+  high over its feet (deploy/sprites/supper_things.py, which also makes the piano's notes). The creatures walk with
+  F_WalkTo a few cells at a time (S_Walk), as unitwalk refuses longer ways.
 - The Proving Hall (#308, proving_hall.txt) is in ENDGAME.md, section 7. 'W1 and 'WN are the player's damage a second
   against one and against eight, S_Weight says what a trial with that many at once goes by, and 'Strength is the percent on
   top. A trial is one function that S_Trial calls four times a second. It returns 1 when it's won and 2 when it's lost by its

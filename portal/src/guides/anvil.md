@@ -151,6 +151,16 @@ It always drops an Epilogue, and everybody who helped gets one more if all four 
 finished One Last Thing, the small god of it, by the chimney, gives you 3 Anvil Tempering Stones for each, and a Star Hat
 takes five.
 
+## A Table for Twelve
+
+Supper on Evenfall's green, at night, and everybody's coming. It's a Memory Instance for one player or a party, from
+level 262, once you've finished **The Last Blow**. Torhild opens it, in the west of Selvage.
+
+**You decide who sits where.** Four dishes go around the table, one after another, and whoever has the dish helps you keep
+it, together with the two next to them. But some of them can't stand each other, and things come out of the dark for
+every plate. When everybody has eaten, there's a piano that nobody booked. [The walkthrough](/wiki/supper) says who does
+what, and who can't sit next to whom.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.

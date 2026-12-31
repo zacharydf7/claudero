@@ -1,0 +1,1043 @@
+//===== A Table for Twelve ===================================
+//= The Last Anvil's Memory Instance (memory_instances.txt, #313): Harbard gives the supper from The Last Blow
+//= (last_blow.txt) again, and this time he has invited people from all over. It's on a map of its own (a6_table), a
+//= corner of Evenfall's green at night: a table for twelve, and a dance floor.
+//= - Twelve of the sixteen guests come (.Who$), and they sit down anywhere. The players swap them around: five pairs
+//=   can't stand each other (.Foul), and some would like to sit together (.Fond).
+//= - Four courses. Each dish goes around the table, from seat to seat. Two who like each other pass it on in half the
+//=   time, and two who don't hold it up with an argument.
+//= - Whoever has the dish and the two next to them do what they're good at (.Kind, .Does$) to whatever comes for it out
+//=   of the dark. Something that gets to a plate and isn't stopped takes it, and then it's gone.
+//= - After each course two neighbors fall out, so the table is never right for long.
+//= - The Entertainment, a grand piano that nobody booked, plays on the dance floor. It lights up quarters of the floor
+//=   in some order, each with a note of its own, and then they go off in that order. Every plate that was kept safe
+//=   is 1% more damage to it.
+//= 'Part is what's going on: 0 people can be moved, 1 a course, 2 the piano is waiting, 3 the fight, 4 over. The seats
+//= go around the table: 0 to 5 along its north side from the west, and 6 to 11 back along the south.
+//============================================================
+
+a6_table	mapflag	loadevent
+a6_table	mapflag	noteleport
+a6_table	mapflag	nomemo
+a6_table	mapflag	nosave	SavePoint
+a6_table	mapflag	nobranch
+
+// OnPCLoadMapEvent doesn't run in an instance's own scripts, so this one passes it on.
+-	script	SupperLoad	-1,{
+	end;
+
+OnPCLoadMapEvent:
+	.@run = instance_id(IM_PARTY);
+	if (strcharinfo(3) == instance_mapname("a6_table", .@run))
+		doevent instance_npcname("Supper", .@run) + "::OnMarks";
+	end;
+}
+
+a6_table,1,1,0	script	Supper	-1,{
+	end;
+
+OnInit:
+	// The guests: their names, as they're written in a sentence, what each is good at (.Does$), who they are, what
+	// they say when they help and what they say when it's over
+	setarray .Who$, "Camp Elder", "Sheriff", "Inspector Farrow", "Vex Calloway", "Shaman", "Sister Maren",
+		"Skipper Nance", "Lantern Warden", "Skyward Seer", "Bettany", "Rufus Tine", "Hob Groat", "General Muster",
+		"Svava", "Nib", "Lettie";
+	setarray .The$, "the Camp Elder", "the Sheriff", "Inspector Farrow", "Vex Calloway", "the Shaman", "Sister Maren",
+		"Skipper Nance", "the Lantern Warden", "the Skyward Seer", "Bettany", "Rufus Tine", "Hob Groat",
+		"General Muster", "Svava", "Nib", "Lettie";
+	setarray .Kind[0], 5, 1, 7, 8, 4, 6, 3, 2, 7, 6, 3, 4, 2, 1, 5, 8;
+	setarray .About$[0],
+		"^777777He has brought a lamp and put it down next to his plate.^000000 You can't sit down at somebody's " +
+			"table with nothing in your hands.",
+		"I left the gun at the door. ^777777He looks around.^000000 There isn't a door.",
+		"One: elbows. Two: nobody leaves with a spoon. Three: ^777777she has to turn the page.^000000 Three is " +
+			"\"enjoy yourself.\" I wrote that down so that I wouldn't forget.",
+		"I've never been invited before. Anywhere. I usually just come in. ^777777He's looking at the spoons.^000000",
+		"^777777The grass around his feet is wet, and nobody has asked him about it.^000000 It's a good table. It's " +
+			"a long way from the water.",
+		"I said grace. I only know the old one, and most of it's about fish. ^777777She holds out her hand for your " +
+			"plate.^000000",
+		"^777777She has put a boat hook down next to her knife.^000000 Benches! Everybody holds on to the edge, and " +
+			"nobody rocks it.",
+		"We don't eat. ^777777He's holding his spoon the right way around.^000000 But we do sit.",
+		"The soup's good. ^777777It hasn't been served yet.^000000",
+		"Sit down, it's hot! No, don't sit down. Take something while you're up.",
+		"You can tell what somebody's like from their horse. You haven't brought one. ^777777His elbow goes into the " +
+			"salt.^000000",
+		"I've counted the cups. Twelve. ^777777He has a sack under the bench, and some of it's on the grass " +
+			"already.^000000 I'll count them again.",
+		"NOBODY TOLD ME THERE'D BE SUPPER! ^777777Everybody looks at him.^000000 It's a habit.",
+		"I've set bigger tables than this one. ^777777She turns her fork over, and back.^000000 I used to choose who " +
+			"got to sit at them.",
+		"I wrote the list. ^777777She shows you. There's a neat line under your name.^000000 That means that you're " +
+			"late.",
+		"I took the invitations around. All of them, in one day! I didn't read any. ^777777She thinks about " +
+			"it.^000000 They were very short.";
+	setarray .Says$, "There. Now you can see them.", "Evening.", "That's evidence.", "Catch!", "Let it rise.",
+		"There, there.", "Off my deck!", "Be still.", "I saw that coming.", "You look hungry. Here.", "Mind my elbow!",
+		"Mind the flour!", "HALT!", "That one.", "You're on my list now.", "Coming through!";
+	setarray .After$[0],
+		"Nobody's out on the road tonight. ^777777He looks at the lamp.^000000 I can put this out, then.",
+		"^777777He has moved his plate over a little, and his hat's lying on the bench next to him.^000000 Cole " +
+			"would have liked the roast.",
+		"I've counted the plates. There's one too many. ^777777She thinks about it, and then she puts the notebook " +
+			"away.^000000",
+		"I put the spoons back. ^777777You look at him.^000000 All right. One.",
+		"It tasted of the sea. ^777777It takes him a while to say the rest.^000000 It was good.",
+		"There used to be a whole order of us at one table. It was nearly as loud as this.",
+		"^777777She's counting them, one by one, all the way around, and then once more.^000000 All aboard.",
+		"They liked the piano. ^777777There's nobody next to him that you can see.^000000 They'd like the next one " +
+			"slower.",
+		"I knew that you'd do it. ^777777She moves her cup back to where it was.^000000 I still watched.",
+		"It's all gone. ^777777She's looking into the pot, and she's holding on to it with both hands.^000000 It's " +
+			"never been all gone before.",
+		"I'm taking the rest home for the horse. ^777777It's a cake. It's most of a cake.^000000",
+		"Eleven. ^777777He looks up and down the table.^000000 Who steals a cup?",
+		"I ordered them to sit down, and they all did. ^777777He says it very quietly, for him.^000000 They were " +
+			"sitting down anyway.",
+		"Nobody here had to die for it. ^777777She's helping to put the plates together.^000000",
+		"^777777She has the list folded up very small.^000000 It's the first one I ever wrote where nobody was " +
+			"crying at the end. I'd like to keep it.",
+		"Everybody has given me a thank-you letter to take to him. ^777777She has a whole bag of them.^000000 He's " +
+			"right there!";
+	// Who can't stand whom and who likes whom, the first times 100 plus the second, and why
+	setarray .Foul, 203, 813, 810, 1011, 103, 712, 215, 713, 1415, 1114, 612, 409, 3, 515;
+	setarray .FoulWhy$[0],
+		"Inspector Farrow has been after Vex Calloway for years, and she wouldn't take her eyes off his hands.",
+		"Svava took the Seer's sister's three boys, once, for the Queen's hall. They've said good evening, and " +
+			"that's enough.",
+		"The Seer has seen Rufus Tine's elbow coming for her cup every time so far, and it has never helped.",
+		"Hob Groat says that nobody has mucked out Rufus Tine's horse in eleven hundred years. Rufus Tine heard him.",
+		"Vex Calloway sold what woke the Sun King, and the Sheriff lost his deputy to it.",
+		"The Lantern Warden has nine hundred people who've only just sat down, and General Muster shouts.",
+		"Inspector Farrow would like a list of who writes to whom. Lettie isn't giving it to her.",
+		"Svava used to choose who got into the hall. None of the Lantern Warden's people were on her list.",
+		"Lettie has asked Nib what she's writing. Twice.",
+		"Nib has twelve guests on her list, and Hob Groat has eleven cups. They've both checked.",
+		"There's one person who shouts on Skipper Nance's boat, and it isn't General Muster.",
+		"The Shaman puts salt in everything before he's tasted it, and Bettany has seen him do it.",
+		"Vex Calloway has come with a walking stick, and the Camp Elder knows whose it was.",
+		"Lettie says that it isn't reading other people's letters if it's only the envelopes. Sister Maren says that " +
+			"it is.";
+	setarray .Fond, 7, 506, 1314, 911, 406, 102, 110, 9, 815, 1214;
+	setarray .FondWhy$[0],
+		"The Camp Elder and the Lantern Warden both keep a light on for people who aren't coming.",
+		"Sister Maren and Skipper Nance have both read Captain Saltbones's ledger, and they've got a lot to say " +
+			"about it.",
+		"Nib was Svava's clerk. They haven't had a day off together yet.",
+		"Hob Groat came for Bettany's bread. It's made of his flour.",
+		"The Shaman and Skipper Nance have both lost people to the same sea.",
+		"The Sheriff and Inspector Farrow can talk about grave robbers all night.",
+		"The Sheriff has asked Rufus Tine how his horse is. Nobody ever asks that.",
+		"The Camp Elder and Bettany never sit down before everybody else has something to eat.",
+		"The Seer tells Lettie what's in the envelopes. It saves them both time.",
+		"General Muster likes a list, and Nib has one.";
+	// Why two neighbors (# and %) fall out after each course
+	setarray .Fell$, "# says that % slurps.", "# and % both wanted the tail.",
+		"# told % how to carve, and it didn't go well.";
+	// What each kind does, and how many ticks until it does it again
+	setarray .Does$[1], "Throws things: every 2 seconds, whatever's closest to the dish loses 30% of its HP.",
+		"Every 8 seconds, everything within 7 cells of the dish stops for 3. Nothing stops again for 8 seconds after " +
+			"that.",
+		"Every 6 seconds, everything within 5 cells of the dish is thrown back.",
+		"Whatever comes within 9 cells of the dish is half as fast from then on.",
+		"Whatever comes within 9 cells of the dish takes 50% more damage from then on.",
+		"Every 2 seconds, players within 12 cells of the dish get 8% of their HP and SP back.",
+		"The first thing to touch a plate gets its paw smacked, and has to start over.",
+		"The dish moves on in half the time.";
+	setarray .Again[1], 4, 16, 12, 1, 1, 4, 0, 0;
+	setarray .Shows[1], EF_BASH, EF_STONECURSE, EF_SONICBLOW, EF_FROSTDIVER, EF_PROVOKE, EF_HEAL2, EF_GUARD,
+		EF_INCAGILITY;
+	// The seats, and where a creature stands that wants the plate there
+	setarray .SeatX, 50, 55, 60, 64, 69, 74, 74, 69, 64, 60, 55, 50;
+	setarray .SeatY, 88, 88, 88, 88, 88, 88, 83, 83, 83, 83, 83, 83;
+	setarray .WantY, 90, 90, 90, 90, 90, 90, 81, 81, 81, 81, 81, 81;
+	.MidX = 62;
+	.MidY = 86;
+	.End = 19;			// this far from the middle is past either end of the table
+	// The ways in out of the dark, and where each comes out onto the green
+	setarray .WayX, 20, 38, 62, 86, 104, 102, 26;
+	setarray .WayY, 92, 120, 122, 120, 92, 62, 65;
+	setarray .InX, 40, 50, 62, 74, 84, 84, 42;
+	setarray .InY, 90, 102, 103, 102, 90, 74, 72;
+	// The courses: what comes for each, how many at a time for one player, and how many plates it takes
+	setarray .Food$, "soup", "fish", "roast", "pudding";
+	setarray .Look, 30956, 30957, 30958, 30959;
+	setarray .Foe, 30951, 30952, 30953, 30954;
+	setarray .Many, 4, 3, 1, 4;
+	setarray .Plates, 1, 1, 2, 1;
+	setarray .Warn$, "Flies. They come from every side at once.", "Cats. Nobody sees them before they're at the table.",
+		"Bears. There aren't many, and each of them takes two plates.",
+		"Something with a fork, and it runs. There's more than one of it.";
+	setarray .Ran$, "A fly has landed in", "A cat has run off with", "A bear has eaten",
+		"Something with a fork has licked its plate clean, and it was";
+	.Fly = 0;
+	.Cat = 1;
+	// The numbers below count ticks of .Tick milliseconds.
+	.Tick = 500;
+	.Stay = 12;			// how long somebody has the dish
+	.Row = 20;			// how much longer they do when they're arguing
+	.Every = 16;			// from one group to the next
+	.Bite = 4;			// how long it takes to get a plate
+	.Seen = 9;			// a cat shows this close to the dish
+	// The dance floor: its middle, how far it goes from there, and its quarters: northwest, northeast, southwest and
+	// southeast, with the light (deploy/troves/lights.py) and the note (deploy/sprites/supper_things.py) of each
+	.FloorX = 62;
+	.FloorY = 45;
+	.Half = 14;
+	setarray .Color$, "white", "gold", "blue", "purple";
+	setarray .Light, HAT_EF_2019RTC1ST_TW, HAT_EF_C_2020RTC_IMP_TW, HAT_EF_2019RTC2ST_TW, HAT_EF_2019RTC3ST_TW;
+	.Boss = 30955;
+	.Hurt = 30;
+	.Idle = 14;			// from the end of one phrase to the next
+	.Show = 2;			// a note, when it's shown
+	.Hold = 4;			// between that and the phrase itself
+	.Play = 3;			// a note, when it's played
+	.Bow = 14;
+	.Bowed = 50;			// how much more damage it takes while it bows, in percent
+	.Hands = 65;			// percent of its HP from which on it plays with both hands
+	.Turned = 35;			// and from which on it plays what it has shown from the back
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a6_table");
+	'Dish$ = instance_npcname("The Soup#tw");
+	disablenpc 'Dish$;
+	.@n = getarraysize(.Who$);
+	for (.@g = 0; .@g < .@n; .@g++) {
+		'Name$[.@g] = instance_npcname(.Who$[.@g] + "#tw" + .@g);
+		disablenpc 'Name$[.@g];
+		.@all[.@g] = .@g;
+	}
+	for (.@s = 0; .@s < 12; .@s++) {
+		.@k = rand(.@s, .@n - 1);
+		'Seat[.@s] = .@all[.@k];
+		.@all[.@k] = .@all[.@s];
+		'Here['Seat[.@s]] = true;
+	}
+	// Who can't stand whom, and who likes whom, of those who have come: each pair is one number, the first times 100
+	// plus the second.
+	callsub S_Pairs, "Foul", 5;
+	callsub S_Pairs, "Fond", 3;
+	// The first three who can't stand each other are put side by side, one after another. A later pair can pull an
+	// earlier one apart, but there's always at least one.
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@s = callsub(S_SeatOf, 'Foul[.@k] / 100);
+		.@to = callsub(S_SeatOf, 'Foul[.@k] % 100);
+		if (!callsub(S_Next, .@s, .@to))
+			callsub S_Swap, (.@s + 1) % 12, .@to;
+	}
+	for (.@s = 0; .@s < 12; .@s++)
+		callsub S_Sit, .@s;
+	initnpctimer;
+	end;
+
+// S_Pairs "<which>", <how many>: that many of the script's pairs for the run, at random, of whom both have come.
+S_Pairs:
+	.@n = getarraysize(getd("." + getarg(0)));
+	for (.@i = 0; .@i < .@n; .@i++)
+		.@left[.@i] = .@i;
+	for (.@i = 0; .@i < .@n && .@found < getarg(1); .@i++) {
+		.@k = rand(.@i, .@n - 1);
+		.@this = .@left[.@k];
+		.@left[.@k] = .@left[.@i];
+		.@pair = getd("." + getarg(0) + "[" + .@this + "]");
+		if (!'Here[.@pair / 100] || !'Here[.@pair % 100])
+			continue;
+		setd "'" + getarg(0) + "[" + .@found + "]", .@pair;
+		setd "'" + getarg(0) + "Why$[" + .@found + "]", getd("." + getarg(0) + "Why$[" + .@this + "]");
+		.@found++;
+	}
+	return;
+
+// S_SeatOf <guest>: where they sit.
+S_SeatOf:
+	for (.@k = 0; .@k < 12; .@k++) {
+		if ('Seat[.@k] == getarg(0))
+			return .@k;
+	}
+	return -1;
+
+// S_Next <seat>, <seat>: whether they're next to each other. The ends of the table count.
+S_Next:
+	return (getarg(0) + 1) % 12 == getarg(1) || (getarg(1) + 1) % 12 == getarg(0);
+
+S_Swap:
+	.@was = 'Seat[getarg(0)];
+	'Seat[getarg(0)] = 'Seat[getarg(1)];
+	'Seat[getarg(1)] = .@was;
+	return;
+
+// S_Sit <seat>: puts whoever has that seat on it.
+S_Sit:
+	.@g = 'Seat[getarg(0)];
+	movenpc 'Name$[.@g], .SeatX[getarg(0)], .SeatY[getarg(0)], getarg(0) < 6 ? DIR_SOUTH : DIR_NORTH;
+	enablenpc 'Name$[.@g];
+	return;
+
+// S_With <guest>, <guest>: -1 if they can't stand each other, 1 if they like each other, and 0 if it's all the same.
+S_With:
+	.@a = getarg(0);
+	.@b = getarg(1);
+	.@pair = min(.@a, .@b) * 100 + max(.@a, .@b);
+	if (inarray('Foul, .@pair) >= 0)
+		return -1;
+	return inarray('Fond, .@pair) >= 0;
+
+OnTimer500:
+	initnpctimer;
+	if (!getmapusers('Map$))
+		end;	// It all waits for whoever died to come back.
+	freeloop(1);
+	'Clock++;
+	switch ('Part) {
+	case 1: callsub S_Course; break;
+	case 2: callsub S_Meet; break;
+	case 3: callsub S_Tick; break;
+	}
+	end;
+
+// OnMarks: the attached player has just come onto the map (SupperLoad).
+OnMarks:
+	callsub S_Marks;
+	end;
+
+// S_Marks: the attached player's minimap: the dish, or the dance floor once the piano's there. Nobody they've asked to
+// get up is still waiting for it.
+S_Marks:
+	@twup = 0;
+	viewpoint 'Part == 1 ? 1 : 2, .SeatX['At], .SeatY['At], 1, 0xFFE070;
+	viewpoint 'Part == 2 || 'Part == 3 ? 1 : 2, .FloorX, .FloorY, 2, 0xFF4444;
+	return;
+
+S_Remark:
+	.@n = getmapunits(BL_PC, 'Map$, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callsub S_Marks;
+	}
+	if (.@n)
+		detachrid;
+	return;
+
+// S_Cap "<text>": the text with a capital letter.
+S_Cap:
+	return strtoupper(charat(getarg(0), 0)) + delchar(getarg(0), 0);
+
+// S_Say "<text>"{, <color>}: tells everybody.
+S_Say:
+	mapannounce 'Map$, getarg(0), bc_map, getarg(1, 0xFFE070);
+	return;
+
+//----- Who sits where -----
+// OnPick: the attached player has asked guest @twwho to get up, or the one that they asked before (@twup - 1) sits down
+// where @twwho was, and the other way around.
+OnPick:
+	.@g = @twwho;
+	if ('Part)
+		end;
+	if (!@twup || @twup == .@g + 1) {
+		@twup = @twup ? 0 : .@g + 1;
+		dispbottom callsub(S_Cap, .The$[.@g]) + (@twup ? " gets up. Click whoever they should swap seats with, or "
+			+ "click the same guest again to sit them back down." : " sits down again."), 0xCCCCCC;
+		end;
+	}
+	.@to = callsub(S_SeatOf, .@g);
+	.@from = callsub(S_SeatOf, @twup - 1);
+	@twup = 0;
+	callsub S_Swap, .@from, .@to;
+	callsub S_Sit, .@from;
+	callsub S_Sit, .@to;
+	.@seats[0] = .@from;
+	.@seats[1] = .@to;
+	for (.@k = 0; .@k < 2; .@k++) {
+		.@a = 'Seat[.@seats[.@k]];
+		for (.@d = 1; .@d < 12; .@d += 10) {
+			.@b = 'Seat[(.@seats[.@k] + .@d) % 12];
+			.@with = callsub(S_With, .@a, .@b);
+			if (.@with < 0)
+				npctalk "Not next to " + .The$[.@b] + "!", 'Name$[.@a];
+			else if (.@with)
+				npctalk .Who$[.@b] + "! There you are.", 'Name$[.@a];
+		}
+	}
+	end;
+
+//----- A course -----
+// OnServe: somebody has told Harbard to bring the next dish.
+OnServe:
+	if ('Part)
+		end;
+	detachrid;
+	'Part = 1;
+	'Began = 'Clock;
+	'Come = 'Kept = 0;
+	'At = 0;
+	setnpcdisplay 'Dish$, "The " + callsub(S_Cap, .Food$['Course]) + "#tw", .Look['Course];
+	callsub S_Say, "The " + .Food$['Course] + "! It starts with " + .The$['Seat[0]] + ", and it goes all the way "
+		+ "around. " + .Warn$['Course];
+	callsub S_Hand;
+	enablenpc 'Dish$;
+	callsub S_Remark;
+	end;
+
+// S_Hand: the dish has got to seat 'At.
+S_Hand:
+	.@g = 'Seat['At];
+	'Turn++;
+	'Moved = true;
+	movenpc 'Dish$, .SeatX['At], .SeatY['At];
+	.@with = callsub(S_With, .@g, 'Seat[('At + 1) % 12]);
+	.@quick = callsub(S_Near, 8);
+	'Until = .Stay;
+	if (.@with > 0 || .@quick >= 0)
+		'Until /= 2;
+	if (.@quick >= 0)
+		callsub S_Does, .@quick;
+	if (.@with < 0) {
+		'Until += .Row;
+		npctalk "I'm not giving it to " + .The$['Seat[('At + 1) % 12]] + ".", 'Name$[.@g];
+	}
+	'Until += 'Clock;
+	return;
+
+// S_Near <kind>: the guest of that kind who has the dish or sits next to it, or -1.
+S_Near:
+	for (.@d = 11; .@d < 14; .@d++) {
+		if (.Kind['Seat[('At + .@d) % 12]] == getarg(0))
+			return 'Seat[('At + .@d) % 12];
+	}
+	return -1;
+
+S_Course:
+	if ('Clock >= 'Began + 'Come * .Every)
+		callsub S_Come;
+	callsub S_Creatures;
+	callsub S_Help;
+	'Moved = false;
+	if ('Clock < 'Until)
+		return;
+	if (!'Lost)
+		'Kept++;
+	'Lost = max(0, 'Lost - 1);
+	if (++'At == 12) {
+		callsub S_Cleared;
+		return;
+	}
+	callsub S_Hand;
+	callsub S_Remark;
+	return;
+
+// S_Come: another group comes out of the dark, half as many again for each player after the first.
+S_Come:
+	'Come++;
+	.@players = max(1, min(6, getmapusers('Map$)));
+	.@n = (.Many['Course] * (1 + .@players) + 1) / 2;
+	.@w = rand(getarraysize(.WayX));
+	.@mode = getmonsterinfo(.Foe['Course], MOB_MODE) & ~(MD_AGGRESSIVE | MD_ASSIST | MD_CASTSENSORIDLE |
+		MD_CASTSENSORCHASE | MD_LOOTER) | MD_NORANDOMWALK;		// they only fight whoever hits them
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if ('Course == .Fly)
+			.@w = (.@w + 2) % getarraysize(.WayX);
+		areamonster 'Map$, .WayX[.@w] - 2, .WayY[.@w] - 2, .WayX[.@w] + 2, .WayY[.@w] + 2, "--ja--", .Foe['Course], 1;
+		.@g = $@mobid[0];
+		setunitdata .@g, UMOB_MODE, .@mode;
+		if ('Course == .Cat) {
+			setunitdata .@g, UMOB_DMGIMMUNE, 1;
+			setunitdata .@g, UMOB_SCOPTION, OPTION_CLOAK;
+			getunitdata .@g, .@mob;
+			unitwarp .@g, 'Map$, .@mob[UMOB_X], .@mob[UMOB_Y];		// or nobody's told that it's out of sight
+		}
+		'Foe['Foes] = .@g;
+		'Way['Foes] = .@w + 1;
+		'Bite['Foes] = 'Did['Foes] = 'Stood['Foes] = 'FoeX['Foes] = 'FoeY['Foes] = 'Life['Foes] = 0;
+		'Foes++;
+	}
+	return;
+
+// S_Creatures: each of them goes to whoever has the dish, and takes it if nobody does anything about it.
+S_Creatures:
+	'Closest = 0;
+	.@best = 1000;
+	.@wx = .SeatX['At];
+	.@wy = .WantY['At];
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		.@g = 'Foe[.@i];
+		if (!.@g)
+			continue;
+		if (!callfunc("F_Alive", .@g)) {
+			'Foe[.@i] = 0;
+			continue;
+		}
+		getunitdata .@g, .@mob;
+		.@x = .@mob[UMOB_X];
+		.@y = .@mob[UMOB_Y];
+		.@far = distance(.@x, .@y, .@wx, .@wy);
+		if ('Course == .Cat && .@mob[UMOB_DMGIMMUNE]) {
+			if (.@far > .Seen) {
+				callsub S_Walk, .@i, .@x, .@y, .@wx, .@wy;
+				continue;
+			}
+			setunitdata .@g, UMOB_DMGIMMUNE, 0;
+			setunitdata .@g, UMOB_SCOPTION, 0;
+			unitwarp .@g, 'Map$, .@x, .@y;
+			unittalk .@g, "Mrow.";
+		}
+		if (.@far < .@best) {
+			.@best = .@far;
+			'Closest = .@g;
+		}
+		// It isn't eating while it goes after whoever hit it, while it's stopped, or while it's losing HP: it forgets
+		// who hit it when it's stopped or stunned.
+		.@hurt = .@mob[UMOB_HP] < 'Life[.@i];
+		'Life[.@i] = .@mob[UMOB_HP];
+		if (.@mob[UMOB_TARGETID] || .@mob[UMOB_STOPPED] || .@hurt) {
+			'Bite[.@i] = 0;
+			continue;
+		}
+		if (.@far > 2) {
+			'Bite[.@i] = 0;
+			callsub S_Walk, .@i, .@x, .@y, .@wx, .@wy;
+			continue;
+		}
+		if ('Lost || ++'Bite[.@i] < .Bite)
+			continue;
+		.@guard = callsub(S_Near, 7);
+		if (.@guard >= 0) {
+			if ('Smacked[.@guard] != 'Turn) {
+				'Smacked[.@guard] = 'Turn;
+				'Bite[.@i] = 0;
+				callsub S_Does, .@guard;
+				callsub S_Shove, .@g, .@x, .@y, 8;
+				continue;
+			}
+		}
+		removemonster .@g;
+		'Foe[.@i] = 0;
+		'Lost = .Plates['Course];
+		callsub S_Say, .Ran$['Course] + " " + .The$['Seat['At]] + "'s " + .Food$['Course] + ".", 0xFFB366;
+		'Until = min('Until, 'Clock + 2);
+	}
+	return;
+
+// S_Walk <creature>, <x>, <y>, <to x>, <to y>: on it goes, in steps of 8 cells, once the dish has moved, or once it's
+// near where it was going or stands still. A slow one needs more than a tick for a cell, and it starts that over each
+// time it's sent on, so it's only sent every other tick then. First it comes out onto the green, and it goes around the
+// table.
+S_Walk:
+	.@i = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (.@x != 'FoeX[.@i] || .@y != 'FoeY[.@i])
+		'Stood[.@i] = 0;
+	else
+		'Stood[.@i]++;
+	'FoeX[.@i] = .@x;
+	'FoeY[.@i] = .@y;
+	if (!'Moved && ('Stood[.@i] ? 'Stood[.@i] % 2 : distance(.@x, .@y, 'GoX[.@i], 'GoY[.@i]) > 2))
+		return;
+	.@tx = getarg(3);
+	.@ty = getarg(4);
+	.@w = 'Way[.@i] - 1;
+	if (.@w >= 0) {
+		if (distance(.@x, .@y, .InX[.@w], .InY[.@w]) > 4) {
+			.@tx = .InX[.@w];
+			.@ty = .InY[.@w];
+		} else
+			'Way[.@i] = 0;
+	} else if (distance(.@x, 0, .MidX, 0) >= .End - 2) {		// past the end of the table: along the side only then
+		if (distance(0, .@y, 0, .@ty) > 3)
+			.@tx = .@x;
+	} else if ((.@y > .MidY) != (.@ty > .MidY)) {
+		.@tx = .@x < .MidX ? .MidX - .End : .MidX + .End;
+		.@ty = .MidY;
+	}
+	.@far = distance(.@x, .@y, .@tx, .@ty);
+	.@step = 8 - 'Stood[.@i] % 8;		// shorter while it gets nowhere, in case something's in the way
+	if (.@far > .@step) {
+		.@tx = .@x + (.@tx - .@x) * .@step / .@far;
+		.@ty = .@y + (.@ty - .@y) * .@step / .@far;
+	}
+	'GoX[.@i] = .@tx;
+	'GoY[.@i] = .@ty;
+	callfunc "F_WalkTo", 'Foe[.@i], .@tx, .@ty;
+	return;
+
+// S_Shove <creature>, <x>, <y>, <cells>: back it goes, away from the dish.
+S_Shove:
+	.@dx = getarg(1) - .SeatX['At];
+	.@dy = getarg(2) - .MidY;
+	.@len = max(.@dx, -.@dx, .@dy, -.@dy, 1);
+	for (.@far = getarg(3); .@far > 1; .@far--) {
+		.@px = getarg(1) + .@dx * .@far / .@len;
+		.@py = getarg(2) + .@dy * .@far / .@len;
+		if (checkcell('Map$, .@px, .@py, cell_chkpass)) {
+			unitslide getarg(0), .@px, .@py;
+			return;
+		}
+	}
+	return;
+
+// S_Help: whoever has the dish and the two next to them do what they're good at.
+S_Help:
+	for (.@d = 11; .@d < 14; .@d++) {
+		.@g = 'Seat[('At + .@d) % 12];
+		.@kind = .Kind[.@g];
+		if (!.Again[.@kind] || 'Clock < 'Ready[.@g])
+			continue;
+		.@did = false;
+		switch (.@kind) {
+		case 1:
+			if (!'Closest || !callfunc("F_Alive", 'Closest))
+				break;
+			.@n = getmapunits(BL_PC, 'Map$, .@aids);
+			if (!.@n)
+				break;
+			attachrid .@aids[0];	// it's a kill for the players
+			callfunc "F_SecondHit", 'Closest, 30;
+			detachrid;
+			.@did = true;
+			break;
+		case 2:
+			.@did = callfunc("F_StopAround", 'Map$, .SeatX['At], .SeatY['At], 7, 3000);
+			break;
+		case 6:
+			.@n = getareaunits(BL_PC, 'Map$, .SeatX['At] - 12, .SeatY['At] - 12, .SeatX['At] + 12, .SeatY['At] + 12,
+				.@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				attachrid .@aids[.@i];
+				if (Hp > 0 && (Hp < MaxHp || Sp < MaxSp)) {
+					percentheal 8, 8;
+					.@did = true;
+				}
+				detachrid;
+			}
+			break;
+		default:
+			.@did = callsub(S_Around, .@kind);
+		}
+		if (!.@did)
+			continue;
+		'Ready[.@g] = 'Clock + .Again[.@kind];
+		callsub S_Does, .@g;
+	}
+	return;
+
+// S_Does <guest>: shows that they're doing what they're good at. They say something the first time in each course.
+S_Does:
+	specialeffect .Shows[.Kind[getarg(0)]], AREA, 'Name$[getarg(0)];
+	if ('Spoke[getarg(0)] == 'Course + 1)
+		return;
+	'Spoke[getarg(0)] = 'Course + 1;
+	npctalk .Says$[getarg(0)], 'Name$[getarg(0)];
+	return;
+
+// S_Around <kind>: throws everything near the dish back (3), slows it down (4) or makes it take more damage (5), each
+// of the last two once. Returns whether there was anything to do it to.
+S_Around:
+	.@some = false;
+	.@reach = getarg(0) == 3 ? 5 : 9;
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		if (!'Foe[.@i] || 'Did[.@i] & 1 << getarg(0) || !callfunc("F_Alive", 'Foe[.@i]))
+			continue;
+		getunitdata 'Foe[.@i], .@mob;
+		if (.@mob[UMOB_DMGIMMUNE] || distance(.@mob[UMOB_X], .@mob[UMOB_Y], .SeatX['At], .SeatY['At]) > .@reach)
+			continue;
+		.@some = true;
+		if (getarg(0) == 3) {
+			callsub S_Shove, 'Foe[.@i], .@mob[UMOB_X], .@mob[UMOB_Y], 8;
+			continue;
+		}
+		'Did[.@i] |= 1 << getarg(0);
+		if (getarg(0) == 4)
+			setunitdata 'Foe[.@i], UMOB_SPEED, .@mob[UMOB_SPEED] * 2;
+		else
+			setunitdata 'Foe[.@i], UMOB_DAMAGETAKEN, 150;
+	}
+	return .@some;
+
+// S_Cleared: the dish has been all the way around.
+S_Cleared:
+	disablenpc 'Dish$;
+	for (.@i = 0; .@i < 'Foes; .@i++) {
+		if ('Foe[.@i] && callfunc("F_Alive", 'Foe[.@i]))
+			removemonster 'Foe[.@i];
+	}
+	'Foes = 'Lost = 0;
+	'At = 0;
+	'Eaten += 'Kept;
+	'Course++;
+	.@s$ = "The " + .Food$['Course - 1] + " has been all the way around, and " + 'Kept + " of 12 got some.";
+	if ('Course < 4) {
+		'Part = 0;
+		// Two neighbors who had nothing against each other fall out.
+		.@s = rand(12);
+		for (.@k = 0; .@k < 12; .@k++) {
+			.@a = 'Seat[(.@s + .@k) % 12];
+			.@b = 'Seat[(.@s + .@k + 1) % 12];
+			if (callsub(S_With, .@a, .@b))
+				continue;
+			.@n = getarraysize('Foul);
+			'Foul[.@n] = min(.@a, .@b) * 100 + max(.@a, .@b);
+			'FoulWhy$[.@n] = callsub(S_Cap, replacestr(replacestr(.Fell$['Course - 1], "#", .The$[.@a]), "%",
+				.The$[.@b]));
+			.@s$ += " " + 'FoulWhy$[.@n] + " They won't sit together anymore.";
+			break;
+		}
+		callsub S_Say, .@s$;
+		callsub S_Remark;
+		return;
+	}
+	callsub S_Say, .@s$ + " Somebody has opened a piano.";
+	callsub S_Piano;
+	return;
+
+//----- The Entertainment -----
+S_Piano:
+	'Part = 2;
+	monster 'Map$, .FloorX, .FloorY, "--ja--", .Boss, 1;
+	'Boss = $@mobid[0];
+	callfunc "F_BossHold", 'Boss;
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 1;
+	'Full = getmonsterinfo(.Boss, MOB_MAXHP);
+	callsub S_Remark;
+	return;
+
+// S_Meet: it doesn't start before somebody is on the floor.
+S_Meet:
+	if (!callfunc("F_Living", 'Map$, .FloorX, .FloorY, .Half - 2))
+		return;
+	'Part = 3;
+	'Step = 0;
+	'Next = 'Clock + 6;
+	setunitdata 'Boss, UMOB_DMGIMMUNE, 0;
+	setunitdata 'Boss, UMOB_MODE, getmonsterinfo(.Boss, MOB_MODE) & ~MD_CANMOVE;
+	callsub S_Taken;
+	callsub S_Say, "The Entertainment : A one, and a two... (It shows you which quarters of the floor it's going to "
+		+ "play, and then it plays them. For every plate you kept safe, it takes 1% more damage: " + 'Eaten + "%.)",
+		0xFFB366;
+	return;
+
+// S_Taken{ <percent more>}: how much damage it takes. Each player after the first counts for half as much HP again, and
+// that many don't fit in a monster's HP.
+S_Taken:
+	.@players = max(1, min(6, getmapusers('Map$)));
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, (100 + 'Eaten) * (100 + getarg(0, 0)) / 50 / (1 + .@players);
+	return;
+
+S_Tick:
+	if ('Lit && 'Clock >= 'Dark)
+		callsub S_Lamps, false;
+	if (!callfunc("F_Alive", 'Boss)) {
+		callsub S_Won;
+		return;
+	}
+	if ('Clock < 'Next)
+		return;
+	switch ('Step) {
+	case 0:		// a new phrase
+		callsub S_Compose;
+		'Step = 1;
+		'Note = 0;
+		'Next = 'Clock + 3;
+		return;
+	case 1:		// it shows it
+		callsub S_Light, 'Phrase['Note], false;
+		'Next = 'Clock + .Show;
+		if (++'Note < getarraysize('Phrase))
+			return;
+		'Step = 2;
+		'Note = 'Hit = 0;
+		'Next = 'Clock + .Hold;
+		return;
+	case 2:		// and plays it
+		callsub S_Light, 'Phrase['Back ? getarraysize('Phrase) - 1 - 'Note : 'Note], true;
+		'Next = 'Clock + .Play;
+		if (++'Note < getarraysize('Phrase))
+			return;
+		'Step = 0;
+		'Next = 'Clock + .Idle;
+		if ('Hit || !callfunc("F_Living", 'Map$, .FloorX, .FloorY, .Half))
+			return;
+		'Step = 3;
+		'Next = 'Clock + .Bow;
+		callsub S_Taken, .Bowed;
+		unittalk 'Boss, "Thank you. Thank you!";
+		callsub S_Say, "Nobody missed a step, and it takes a bow. It takes " + .Bowed + "% more damage for "
+			+ .Bow * .Tick / 1000 + " seconds.", 0x99DD77;
+		return;
+	case 3:
+		callsub S_Taken;
+		'Step = 0;
+		'Next = 'Clock + .Idle / 2;
+		return;
+	}
+	return;
+
+// S_Compose: the next phrase, each note the bits of the quarters in it. No two notes one after another are the same, and
+// with one hand, every quarter is in the first four once.
+S_Compose:
+	getunitdata 'Boss, .@mob;
+	.@share = .@mob[UMOB_HP] / ('Full / 100);
+	deletearray 'Phrase[0], getarraysize('Phrase);
+	'Back = .@share <= .Turned;
+	if (.@share > .Hands || 'Back) {
+		setarray .@q, 1, 2, 4, 8;
+		for (.@k = 0; .@k < 4; .@k++) {
+			.@r = rand(.@k, 3);
+			'Phrase[.@k] = .@q[.@r];
+			.@q[.@r] = .@q[.@k];
+		}
+		if ('Back) {
+			'Phrase[4] = 'Phrase[rand(3)];
+			unittalk 'Boss, "And now from the back!";
+			callsub S_Say, "It's going to play this one from the last note to the first.", 0xFFB366;
+		} else
+			unittalk 'Boss, "It goes like this.";
+		return;
+	}
+	setarray .@two, 3, 5, 6, 9, 10, 12;
+	.@r = rand(6);
+	for (.@k = 0; .@k < 4; .@k++) {
+		'Phrase[.@k] = .@two[.@r];
+		.@r = (.@r + rand(1, 5)) % 6;
+	}
+	unittalk 'Boss, "Both hands!";
+	return;
+
+// S_Lamps <on>: the lights over the lanterns of the quarters in 'Lit, on or off.
+S_Lamps:
+	for (.@k = 0; .@k < 20; .@k++) {
+		if ('Lit & 1 << .@k / 5)
+			hateffect .Light[.@k / 5], getarg(0), getnpcid(0, instance_npcname("Lantern#twq" + .@k));
+	}
+	if (!getarg(0))
+		'Lit = 0;
+	return;
+
+// S_Light <quarters>, <played>: they light up, or go off, and then whoever's on one of them is hit.
+S_Light:
+	for (.@q = 0; .@q < 4; .@q++) {
+		if (!(getarg(0) & 1 << .@q))
+			continue;
+		soundeffectall "supper_" + (.@q + 1) + (getarg(1) ? "b" : "a") + ".wav", 0, 'Map$;
+		.@s$ += (.@s$ == "" ? "" : " and ") + .Color$[.@q];
+		if (!getarg(1))
+			continue;
+		for (.@k = 0; .@k < 5; .@k++)
+			specialeffect EF_SUI_EXPLOSION, AREA, instance_npcname("Lantern#twq" + (.@q * 5 + .@k));
+	}
+	if (!getarg(1)) {
+		'Lit = getarg(0);
+		'Dark = 'Clock + .Show;
+		callsub S_Lamps, true;
+		showscript callsub(S_Cap, .@s$) + "...", 'Boss, AREA;
+		return;
+	}
+	.@n = getareaunits(BL_PC, 'Map$, .FloorX - .Half, .FloorY - .Half, .FloorX + .Half, .FloorY + .Half, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@q = (.@x >= .FloorX) + 2 * (.@y < .FloorY);
+		if (!(getarg(0) & 1 << .@q) || isdead(.@aids[.@i]))
+			continue;
+		'Hit++;
+		callfunc "F_Struck", .@aids[.@i], .Hurt, "That was the " + .Color$[.@q] + " quarter's note.";
+	}
+	return;
+
+S_Won:
+	'Part = 4;
+	if ('Lit)
+		callsub S_Lamps, false;
+	callsub S_Say, "Harbard : That's the best supper I've ever had. Nobody got up and left.", 0x99DD77;
+	callsub S_Remark;
+	return;
+}
+
+//----- The green -----
+a6_table,56,77,4	script	Harbard#tw	1_M_SMITH,{
+	.@main$ = instance_npcname("Supper");
+	mes "[Harbard]";
+	if ('Part == 4) {
+		mes "^777777He's looking at the plates, all the way down the table.^000000 I used to think that a thing's " +
+			"finished when there's nothing left to do to it. ^777777He picks up a crumb, and he eats it.^000000 It's " +
+			"finished when it's gone, and they'd like some more.";
+		next;
+		callsub S_Leave;
+	}
+	if ('Part) {
+		mes "^777777He has a cloth over his arm, and he's watching " + ('Part == 1
+			? "the dish.^000000 Whatever comes for it, hit it. As long as it's looking at you, it isn't eating."
+			: "the piano.^000000 I didn't book that. Did you book that?");
+		close;
+	}
+	if (!callfunc("F_MemSeen", "A Table for Twelve") && !@twtold) {
+		@twtold = true;
+		mes "I said to Bettany that I'd like to do it again, and she said, so do it again. ^777777He's in his good " +
+			"apron, and it has been ironed.^000000 So I had sixteen invitations written, because I was sure that " +
+			"half of them wouldn't come.";
+		next;
+		mes "[Harbard]";
+		mes "^0000FFThey all said yes.^000000 ^777777He lets that stand for a bit.^000000 It's a table for twelve. " +
+			"The other four are in the kitchen, and I'm told that that's the better party.";
+		next;
+	}
+	while (true) {
+		mes "[Harbard]";
+		if ('Course)
+			mes "That was the " + getvariableofnpc(.Food$['Course - 1], "Supper") + ". Two of them have fallen out " +
+				"over it. ^777777He sighs.^000000 It's on the plan. Tell me when the " +
+				getvariableofnpc(.Food$['Course], "Supper") + " can come.";
+		else
+			mes "They've sat down wherever they liked, and that won't do. Move them around, and then tell me when " +
+				"the soup can come.";
+		next;
+		switch (select("Bring the " + getvariableofnpc(.Food$['Course], "Supper") + ":What happens at a " +
+				"supper?:Leave:Not yet")) {
+		case 1:
+			close2;
+			doevent .@main$ + "::OnServe";
+			end;
+		case 2:
+			mes "[Harbard]";
+			mes "There are four dishes, and each of them goes ^0000FFall the way around the table^000000, from hand " +
+				"to hand. Whoever has it, and the two next to them, will help you, and everybody does it their own " +
+				"way. Ask them.";
+			next;
+			mes "[Harbard]";
+			mes "Two who can't stand each other don't pass it on. They argue. That's ^0000FF10 seconds more^000000, " +
+				"and it's getting cold. Two who like each other pass it on in ^0000FFhalf the time^000000. It's all " +
+				"on the plan, and you can swap seats until the dish comes, and again after it.";
+			next;
+			mes "[Harbard]";
+			mes "And it's dark out there, and all of it can smell what's cooking. Something that gets to a plate and " +
+				"is left alone for ^0000FF2 seconds^000000 has it. ^777777He shrugs.^000000 Nobody'll go home. But " +
+				"I'd like them all to get some.";
+			next;
+			break;
+		case 3:
+			callsub S_Leave;
+		case 4:
+			close;
+		}
+	}
+	end;
+
+S_Leave:
+	switch (select("Back to Selvage:" + (#Morrow && checkquest(90629) == 2 ? "Back to Morrow" : "") + ":Stay a bit")) {
+	case 1:
+		MemBack = 0;
+		warp "a6_camp", $@MemBackX[6], $@MemBackY[6];
+		end;
+	case 2:
+		MemBack = 0;
+		warp "a6_morrow", 188, 208;
+		end;
+	}
+	close;
+}
+
+a6_table,66,77,4	script	Seating Plan#tw	2_BOARD2,{
+	mes "^777777Twelve names in very neat writing, and somebody has added to it in pencil.^000000";
+	for (.@s = 0; .@s < 12; .@s++)
+		.@row$[.@s / 6] += (.@s % 6 ? ", " : "") + getvariableofnpc(.Who$['Seat[.@s]], "Supper");
+	mes "^0000FFFar side, from the left:^000000 " + .@row$[0] + ".";
+	mes "^0000FFNear side, from the right:^000000 " + .@row$[1] + ".";
+	next;
+	mes "^CC0000Not next to each other:^000000";
+	for (.@k = 0; .@k < getarraysize('Foul); .@k++)
+		mes "- " + 'FoulWhy$[.@k];
+	if (getarraysize('Fond)) {
+		next;
+		mes "^339933Good next to each other:^000000";
+		for (.@k = 0; .@k < getarraysize('Fond); .@k++)
+			mes "- " + 'FondWhy$[.@k];
+	}
+	close;
+}
+
+// Whoever is at the table: who they are and what they do, and they get up if somebody asks.
+a6_table,50,88,4	script	Camp Elder#tw0	1_M_PAY_ELDER,{
+	.@g = atoi(replacestr(strnpcinfo(2), "tw", ""));
+	.@main$ = instance_npcname("Supper");
+	if (@twup && !'Part) {
+		@twwho = .@g;
+		doevent .@main$ + "::OnPick";
+		end;
+	}
+	mes "[" + strnpcinfo(1) + "]";
+	mes 'Part == 4 ? getvariableofnpc(.After$[.@g], "Supper") : getvariableofnpc(.About$[.@g], "Supper");
+	if ('Part == 4)
+		close;
+	mes "^0000FF" + getvariableofnpc(.Does$[getvariableofnpc(.Kind[.@g], "Supper")], "Supper") + "^000000";
+	for (.@k = 0; .@k < getarraysize('Foul); .@k++) {
+		if ('Foul[.@k] / 100 == .@g || 'Foul[.@k] % 100 == .@g)
+			mes "^CC0000" + 'FoulWhy$[.@k] + "^000000";
+	}
+	for (.@k = 0; .@k < getarraysize('Fond); .@k++) {
+		if ('Fond[.@k] / 100 == .@g || 'Fond[.@k] % 100 == .@g)
+			mes "^339933" + 'FondWhy$[.@k] + "^000000";
+	}
+	if ('Part)
+		close;
+	next;
+	if (select("Could you sit somewhere else?:Never mind") == 2)
+		close;
+	close2;
+	@twwho = .@g;
+	doevent .@main$ + "::OnPick";
+	end;
+}
+a6_table,55,88,4	duplicate(Camp Elder#tw0)	Sheriff#tw1	4_M_COWRAIDERS1
+a6_table,60,88,4	duplicate(Camp Elder#tw0)	Inspector Farrow#tw2	4_M_MANAGER
+a6_table,64,88,4	duplicate(Camp Elder#tw0)	Vex Calloway#tw3	4_M_YOYOROGUE
+a6_table,69,88,4	duplicate(Camp Elder#tw0)	Shaman#tw4	4_M_UMOLDMAN
+a6_table,74,88,4	duplicate(Camp Elder#tw0)	Sister Maren#tw5	4_F_SISTER
+a6_table,74,83,4	duplicate(Camp Elder#tw0)	Skipper Nance#tw6	4_F_EDEN_MASTER
+a6_table,69,83,4	duplicate(Camp Elder#tw0)	Lantern Warden#tw7	4_M_NFDEADSWDMAN
+a6_table,64,83,4	duplicate(Camp Elder#tw0)	Skyward Seer#tw8	4_F_HUGRANMA
+a6_table,60,83,4	duplicate(Camp Elder#tw0)	Bettany#tw9	4_F_HUWOMAN
+a6_table,55,83,4	duplicate(Camp Elder#tw0)	Rufus Tine#tw10	4_M_HUMAN_01
+a6_table,50,83,4	duplicate(Camp Elder#tw0)	Hob Groat#tw11	1_M_INNKEEPER
+a6_table,50,88,4	duplicate(Camp Elder#tw0)	General Muster#tw12	2555
+a6_table,55,88,4	duplicate(Camp Elder#tw0)	Svava#tw13	4_F_VALKYRIE2
+a6_table,60,88,4	duplicate(Camp Elder#tw0)	Nib#tw14	20939
+a6_table,64,88,4	duplicate(Camp Elder#tw0)	Lettie#tw15	4_F_HUGIRL
+
+a6_table,60,89,4	script	The Soup#tw	30956,{
+	end;
+}
+
+// What else the green keeps to itself: a place that nobody has asked for. It stays open, like the plate in Morrow.
+a6_table,45,86,4	script	An Empty Place#tw	CLEAR_NPC,{
+	mes "^777777A thirteenth place, at the end of the table. There's a plate, and a glass, and a card with nothing " +
+		"on it. It isn't on the plan.^000000";
+	if ('Part == 4)
+		mes "^777777The plate has been used.^000000";
+	close;
+}
+
+//----- The dance floor -----
+// Five lanterns for each quarter: white, gold, blue and purple.
+a6_table,55,52,4	script	Lantern#twq0	30960,{
+	end;
+}
+a6_table,51,56,4	duplicate(Lantern#twq0)	Lantern#twq1	30960
+a6_table,59,56,4	duplicate(Lantern#twq0)	Lantern#twq2	30960
+a6_table,51,48,4	duplicate(Lantern#twq0)	Lantern#twq3	30960
+a6_table,59,48,4	duplicate(Lantern#twq0)	Lantern#twq4	30960
+a6_table,69,52,4	duplicate(Lantern#twq0)	Lantern#twq5	30961
+a6_table,65,56,4	duplicate(Lantern#twq0)	Lantern#twq6	30961
+a6_table,73,56,4	duplicate(Lantern#twq0)	Lantern#twq7	30961
+a6_table,65,48,4	duplicate(Lantern#twq0)	Lantern#twq8	30961
+a6_table,73,48,4	duplicate(Lantern#twq0)	Lantern#twq9	30961
+a6_table,55,38,4	duplicate(Lantern#twq0)	Lantern#twq10	30962
+a6_table,51,42,4	duplicate(Lantern#twq0)	Lantern#twq11	30962
+a6_table,59,42,4	duplicate(Lantern#twq0)	Lantern#twq12	30962
+a6_table,51,34,4	duplicate(Lantern#twq0)	Lantern#twq13	30962
+a6_table,59,34,4	duplicate(Lantern#twq0)	Lantern#twq14	30962
+a6_table,69,38,4	duplicate(Lantern#twq0)	Lantern#twq15	30963
+a6_table,65,42,4	duplicate(Lantern#twq0)	Lantern#twq16	30963
+a6_table,73,42,4	duplicate(Lantern#twq0)	Lantern#twq17	30963
+a6_table,65,34,4	duplicate(Lantern#twq0)	Lantern#twq18	30963
+a6_table,73,34,4	duplicate(Lantern#twq0)	Lantern#twq19	30963

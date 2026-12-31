@@ -447,6 +447,15 @@ Body:
       Map: a6_house
       X: 70
       Y: 33
+  - Id: 155
+    # A Memory Instance of the Last Anvil's (npc/custom/supper.txt, #313)
+    Name: A Table for Twelve
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_table
+      X: 26
+      Y: 65
   - Id: 68
     # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
     TimeLimit: 0

@@ -19,7 +19,15 @@ a6_morrow	mapflag	loadevent
 a6_morrow,188,214,4	script	Table#mw	CLEAR_NPC,{
 	mes "^777777Twelve people sat down here last night. You count the plates, because somebody has to wash them. " +
 		"There are ^0000FFthirteen^777777. They've all been used.^000000";
-	close;
+	if (checkquest(90629) != 2)
+		close;
+	next;
+	mes "^777777There's a card under one of them, with your name on it. \"^0000FFTHURSDAY AGAIN? BRING WHOEVER YOU " +
+		"LIKE. H.^777777\"^000000";
+	next;
+	if (select("Sit down:Leave it there") == 2)
+		close;
+	callfunc "F_MemEnter", inarray($@MemName$, "A Table for Twelve"), "The card";
 }
 a6_morrow,206,202,4	script	Well#mw	CLEAR_NPC,{
 	mes "^777777A long way down there's a bit of sky, and it's blue, all of it. There's nobody looking over the edge " +

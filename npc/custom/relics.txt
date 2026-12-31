@@ -20,22 +20,23 @@ OnInit:
 	// its side rooms; the Temple of the Demon God: Condensed Magic Blood; the Water Garden: Pretty Little Candle; the
 	// Villa of Deception: Amethyst Fragment; the Fall of Glast Heim: Supper Invitation; the Tomb of
 	// Remorse: Candle End; Everyone in Their Places: Torn Invitation; Five of You: Punched Time Card; Thanatos
-	// Tower: Worn Stair; House Rules: House Token; Thor Military Base: Discharge Papers.
+	// Tower: Worn Stair; House Rules: House Token; Thor Military Base: Discharge Papers; A Table for Twelve: Place
+	// Card.
 	setarray .Relics, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212,
-		25781, 1000405, 60742, 60764, 60801, 60803, 60804, 60840, 60841;
-	setarray .RelicOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20;
-	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1, 5, 5, 5, 4, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
+		25781, 1000405, 60742, 60764, 60801, 60803, 60804, 60840, 60841, 60852;
+	setarray .RelicOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21;
+	setarray .Dust, 5, 4, 5, 5, 1, 5, 15, 2, 1, 5, 5, 5, 4, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5;
 	// What the guides trade for them: each reward, its instance, its price as "relic,amount,...", and the plain item
 	// it's made from, if any. The instances' uniques, with the hospital's Bayani Bangungot Boots of Nightmare and
 	// Bangungot Agimat Tattoo, and Old Glast Heim's Temporal Boots, which its guide then upgrades (temporal_boots.txt).
 	setarray .Rewards, 61543, 61544, 61545, 61546, 61517, 2492, 2911, 61547, 2499, 61567, 61568, 61583, 61584,
-		61610, 61611, 61654, 61655, 61724, 61737, 61764, 61766, 61767, 61794, 61795;
-	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20;
+		61610, 61611, 61654, 61655, 61724, 61737, 61764, 61766, 61767, 61794, 61795, 61801;
+	setarray .RewardOf, 0, 1, 2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21;
 	setarray .Price$, "968,180", "6000,240", "6004,180", "6091,190", "6499,300", "6499,60,6524,2", "6499,60,6517,3",
 		"6607,360", "6607,60", "6518,190", "6423,215", "60544,180", "6684,240", "6960,335",
 		"25212,180", "25781,180", "1000405,180", "60742,180", "60764,180", "60801,180", "60803,180", "60804,180",
-		"60840,180", "60841,180";
-	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+		"60840,180", "60841,180", "60852,180";
+	setarray .Base, 0, 0, 0, 0, 0, 2491, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
 	.BootsOf = 5;	// the instance whose guide upgrades the boots
 	end;
 }

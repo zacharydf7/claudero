@@ -5531,6 +5531,22 @@ function	script	F_UniqueEvent	{
 		specialeffect2 EF_CONCENTRATION;
 		showscript "Pounce!", getcharid(3), SELF;
 		break;
+	case 61801:	// Napkin Ring
+		if (@uniquecast)
+			break;
+		.@now = gettimetick(0);
+		if (.@now < @napkinnext)
+			break;
+		// The meal starts over once a fight has been over for a while.
+		@napkin = .@now < @napkinnext + 10000 ? @napkin % 4 + 1 : 1;
+		@napkinnext = .@now + 6000;
+		recalculatestat;
+		if (@napkin == 1 || @napkin == 4)
+			percentheal 15, 15;
+		setarray .@course$[1], "Soup.", "Fish.", "The roast!", "Pudding!";
+		specialeffect2 @napkin < 3 ? EF_HEAL : EF_CONCENTRATION;
+		showscript .@course$[@napkin], getcharid(3), SELF;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;

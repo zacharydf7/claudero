@@ -6340,6 +6340,15 @@
    "p90": 321.3
   },
   {
+   "item": 61801,
+   "name": "Napkin Ring",
+   "kind": "exclusive",
+   "source": "The Entertainment (L273), 2.00% a kill, once a run",
+   "median": 8.46,
+   "p90": 27.55,
+   "sure": 14.5
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6545,6 +6554,13 @@
    "item": 61795,
    "name": "Marching Orders",
    "instance": "Thor Military Base",
+   "clears": 60,
+   "hours": 14.5
+  },
+  {
+   "item": 61801,
+   "name": "Napkin Ring",
+   "instance": "A Table for Twelve",
    "clears": 60,
    "hours": 14.5
   }

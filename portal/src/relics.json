@@ -823,5 +823,36 @@
    }
   ],
   "hats": []
+ },
+ {
+  "instance": "A Table for Twelve",
+  "guide": "Torhild in Selvage",
+  "boss": 30955,
+  "bossLevel": 273,
+  "run": "Mem21",
+  "pays": [
+   60852,
+   3
+  ],
+  "chest": 5,
+  "relics": [
+   {
+    "id": 60852,
+    "dust": 5,
+    "perClear": 3
+   }
+  ],
+  "rewards": [
+   {
+    "id": 61801,
+    "price": [
+     [
+      60852,
+      180
+     ]
+    ]
+   }
+  ],
+  "hats": []
  }
 ]

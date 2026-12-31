@@ -49,7 +49,7 @@ The act instances (instances.txt) and Waystones (waystones.txt) already provide 
   through UMOB_KILLEVENT.
 - **Around the runs:** the power score and recommended power per area, the hunt planner (portal and @hunt), Map Stars,
   the Bestiary, Legacy, Paragon and the mercenaries.
-- **Memory Instances:** fourteen official instances and seven of ours, four of them on official maps, opened from the
+- **Memory Instances:** fourteen official instances and eight of ours, four of them on official maps, opened from the
   camps' instance guides (section 4).
 
 What was missing has since been built (section 17): runs with more than one stage, scripted scenes, escorts, choices
@@ -275,6 +275,23 @@ official main quest stops where it would go in there.
 - **HP.** General Muster has a fifth more than the House, because the players' orders shorten his fight: his own shells
   for up to 6% at a time, and eight seconds at 160% damage for two stripes.
 
+**A Table for Twelve (#313)** is the Last Anvil's, opened by Torhild from level 262 and by the table in Morrow, once a
+character has finished The Last Blow. It's ours (npc/custom/supper.txt), on a map of its own, for one player as well as
+for a party.
+
+- **The players decide who sits where, and the table is what gets attacked.** Nobody's a tower that stands in the way:
+  a guest only helps while the dish is with them or right beside them, so what counts is the order around the table.
+- **Sixteen guests from every act, twelve of them at a time,** with eight things to do, two guests for each. Who can't
+  stand whom comes from what the players know about them, and the plan and each guest say why. None of them is somebody
+  whose fate the players decide.
+- **It's never right for long.** At least one quarrel sits side by side from the start, and after each dish two neighbors
+  fall out who had nothing against each other. A quarrel costs 10 seconds, a friendship saves 3.
+- **Something that has been hit fights back instead of eating,** so a crowd can be held as well as killed. A group
+  comes every 8 seconds for as long as the dish is out, so every quarrel costs a group and every friendship saves some.
+- **Losing plates only costs damage.** Each one that was kept safe is 1% on The Entertainment, 48% at most.
+- **The Entertainment** shows a phrase and plays it, and the three kinds of phrases ask for memory, not speed: one
+  quarter a note, two at a time, and backward. A phrase that hits nobody is 7 seconds at half as much damage again.
+
 **Relics (#193).** Bangungot Hospital was the pilot for PROGRESSION.md's relic exchanges, and phase 6 gave the other
 five theirs, as every one added since has its own: 3 relics for every clear (12 in the Endless Tower, less what its
 brazier skips), 5 more in the last boss's locked chest (20), and a unique the boss drops 2% of the time and the relics
@@ -308,6 +325,7 @@ portal's Relics page:
 | All Those Stairs (Thanatos Tower) | 180 Worn Stair | 60 |
 | Loaded Dice (House Rules) | 180 House Token | 60 |
 | Marching Orders (Thor Military Base) | 180 Discharge Papers | 60 |
+| Napkin Ring (A Table for Twelve) | 180 Place Card | 60 |
 | Night Nurse's Lamp | 300 Ancient Grudge | 52 |
 | Bayani Bangungot Boots of Nightmare | 60 Ancient Grudge, 2 Piece of Bangungot's Spirit, the plain boots | 11 |
 | Bangungot Agimat Tattoo | 60 Ancient Grudge, 3 Bangungot Doll | 11 |

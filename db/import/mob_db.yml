@@ -34871,6 +34871,236 @@ Body:
     AegisName: MORROW_LAMP
     Name: Lamp
     Level: 275
+  # A Table for Twelve (npc/custom/supper.txt, #313): what comes for each of the four dishes, the piano, and how the dishes
+  # and the lanterns on the dance floor look
+  - Id: 30951
+    AegisName: A6_SOUP_FLY
+    Name: Fly in the Soup
+    Level: 266
+    Hp: 5900000
+    BaseExp: 650000
+    JobExp: 838500
+    Attack: 6400
+    Attack2: 640
+    Defense: 520
+    MagicDefense: 22
+    Resistance: 80
+    MagicResistance: 80
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1076
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 1200
+      - Item: Elunium
+        Rate: 50
+  - Id: 30952
+    AegisName: A6_NOBODYS_CAT
+    Name: Nobody's Cat
+    Level: 268
+    Hp: 9000000
+    BaseExp: 990000
+    JobExp: 1277100
+    Attack: 7000
+    Attack2: 700
+    Defense: 600
+    MagicDefense: 34
+    Resistance: 170
+    MagicResistance: 170
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 140
+    AttackDelay: 1020
+    AttackMotion: 576
+    ClientAttackMotion: 480
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 2000
+      - Item: Elunium
+        Rate: 50
+  - Id: 30953
+    AegisName: A6_SECOND_HELPING
+    Name: Second Helping
+    Level: 270
+    Hp: 27000000
+    BaseExp: 2970000
+    JobExp: 3831300
+    Attack: 9000
+    Attack2: 900
+    Defense: 1200
+    MagicDefense: 30
+    Resistance: 450
+    MagicResistance: 120
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 210
+    AttackDelay: 1960
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 50
+  - Id: 30954
+    AegisName: A6_SWEET_TOOTH
+    Name: Sweet Tooth
+    Level: 269
+    Hp: 6200000
+    BaseExp: 680000
+    JobExp: 877200
+    Attack: 6800
+    Attack2: 680
+    Defense: 540
+    MagicDefense: 26
+    Resistance: 90
+    MagicResistance: 90
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 110
+    AttackDelay: 980
+    AttackMotion: 600
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Scrap_Of_Dusk
+        Rate: 1200
+      - Item: Oridecon
+        Rate: 50
+  - Id: 30955
+    AegisName: A6_THE_ENTERTAINMENT
+    Name: The Entertainment
+    Level: 273
+    Hp: 1600000000
+    BaseExp: 12000000
+    JobExp: 15480000
+    MvpExp: 5000000
+    Attack: 9800
+    Attack2: 4500
+    Defense: 1100
+    MagicDefense: 70
+    Resistance: 260
+    MagicResistance: 260
+    Str: 284
+    Agi: 284
+    Vit: 190
+    Int: 274
+    Dex: 336
+    Luk: 176
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Demon
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 772
+    ClientAttackMotion: 576
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Anvil_Tempering_Stone
+        Rate: 6000
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Napkin_Ring
+        Rate: 200
+  - Id: 30956
+    AegisName: A6_SUPPER_SOUP
+    Name: The Soup
+    Level: 1
+  - Id: 30957
+    AegisName: A6_SUPPER_FISH
+    Name: The Fish
+    Level: 1
+  - Id: 30958
+    AegisName: A6_SUPPER_ROAST
+    Name: The Roast
+    Level: 1
+  - Id: 30959
+    AegisName: A6_SUPPER_PUDDING
+    Name: The Pudding
+    Level: 1
+  - Id: 30960
+    AegisName: A6_LANTERN_WHITE
+    Name: White Lantern
+    Level: 1
+  - Id: 30961
+    AegisName: A6_LANTERN_GOLD
+    Name: Gold Lantern
+    Level: 1
+  - Id: 30962
+    AegisName: A6_LANTERN_BLUE
+    Name: Blue Lantern
+    Level: 1
+  - Id: 30963
+    AegisName: A6_LANTERN_PURPLE
+    Name: Purple Lantern
+    Level: 1
   # The water on the anvil's face, when it all ends in a flood
   - Id: 31696
     AegisName: SURF

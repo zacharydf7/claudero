@@ -218,9 +218,10 @@ opens its own:
   whose monsters are level 215 to 234, from base level 215, once you've finished **What Were They Doing?**; Five of You,
   whose monsters are level 231 to 233, from base level 225, once you've finished **Clear the Quay**; Thanatos Tower,
   whose monsters are level 226 to 233, from base level 229, once you've finished **The Clock**; House Rules, whose
-  monsters are level 244 to 248, from base level 240, once you've finished **Three Signatures**; and Thor Military Base,
-  whose monsters are level 246 to 250, from base level 245, after the same quest. Torhild opens them, in the west of the
-  camp.
+  monsters are level 244 to 248, from base level 240, once you've finished **Three Signatures**; Thor Military Base,
+  whose monsters are level 246 to 250, from base level 245, after the same quest; and A Table for Twelve, whose monsters
+  are level 266 to 273, from base level 262, once you've finished **The Last Blow**. Torhild opens them, in the west of
+  the camp.
 
 They only open for a party, so if you're on your own, the NPC offers to make you a party of one. The party leader
 opens the instance, and the rest of the party steps in through the same NPC. No classic quests are needed first.

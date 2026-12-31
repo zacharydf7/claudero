@@ -1952,3 +1952,13 @@ Body:
     Sprite: GOLDPORING
   - Mob: A6_THE_END
     Sprite: G_P_AMDARAIS
+  - Mob: A6_SOUP_FLY
+    Sprite: CHONCHON
+  - Mob: A6_NOBODYS_CAT
+    Sprite: BABY_LEOPARD
+  - Mob: A6_SECOND_HELPING
+    Sprite: GRIZZLY
+  - Mob: A6_SWEET_TOOTH
+    Sprite: DEVIRUCHI
+  - Mob: A6_THE_ENTERTAINMENT
+    Sprite: GRAND_PERE

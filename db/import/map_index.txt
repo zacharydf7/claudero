@@ -528,3 +528,4 @@ a6_smith
 a6_anvil
 a6_end
 a6_morrow
+a6_table

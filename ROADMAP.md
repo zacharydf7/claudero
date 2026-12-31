@@ -90,6 +90,9 @@ item on the board.
 - Thor Military Base, the Vacancy's second instance (#312): an army that nobody told about the end of its war. The
   players are the relief and put an end to two of four things that keep it going, and General Muster has the other two.
   They give the orders in his fight, through his own microphone. With shoes that give orders, too.
+- A Table for Twelve, the Last Anvil's instance (#313): a supper at night where the players decide who sits where. Twelve
+  of sixteen people from all the acts pass four dishes around, everyone helps in their own way, and some of them can't
+  stand each other. Then a piano plays the dance floor. With an accessory that serves four courses in a fight.
 - Your Page (#312): a page in Folio for each fourth-class character, with one of two keystones made for its class's skills
   and two of twelve runes, the Labyrinth's Favors at about half their strength. A quest fills it in, and it can be changed
   for free after that, in-game or on the site.

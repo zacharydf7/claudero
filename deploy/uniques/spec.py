@@ -7428,6 +7428,29 @@ if (callfunc("F_UniqueFoes", .@ownx, .@owny, 9, 1, 0, .@left, killedgid) == 0) {
         ('5% more damage for every full set you wear', None),
         ('Max HP +3500', 'bonus bMaxHP,3500;'),
     ], step='two more pieces', jobs='all', exclusive=True),
+    # A Table for Twelve's, from The Entertainment (npc/custom/supper.txt)
+    Unique(61801, 'Napkin Ring', 2611, 255, [], "There's a name in it. It isn't yours, but they'd like you to have it.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Every 6 seconds of a fight, the next of four courses comes. The soup gives you back 15% of your HP and SP. The '
+         'fish takes 30% off the damage done to you, and the roast adds 50% to the damage you do, until the next one. The '
+         'pudding is all three',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        (None, 'if (@napkin == 2 || @napkin == 4) bonus2 bSubClass,Class_All,30; '
+               'if (@napkin >= 3) { .@more = getrefine() >= 15 ? 60 : 50; '
+               'bonus2 bAddClass,Class_All,.@more; bonus2 bMagicAddClass,Class_All,.@more; }'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='the roast adds 60%', event='''.@now = gettimetick(0);
+if (.@now < @napkinnext)
+	break;
+// The meal starts over once a fight has been over for a while.
+@napkin = .@now < @napkinnext + 10000 ? @napkin % 4 + 1 : 1;
+@napkinnext = .@now + 6000;
+recalculatestat;
+if (@napkin == 1 || @napkin == 4)
+	percentheal 15, 15;
+setarray .@course$[1], "Soup.", "Fish.", "The roast!", "Pudding!";
+specialeffect2 @napkin < 3 ? EF_HEAL : EF_CONCENTRATION;
+showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=True, look=2601),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
