@@ -379,17 +379,17 @@ Lengths are for a geared solo player at the Venture's level.
 
 ### Leveling Ventures (one per act)
 
-**The Poring King's Feast** (Act 1 pilot, levels 15 to 25, about 10 minutes; live). Porings have overrun Mossbrook,
-a village near Hunter's Rest (a copy of Payon). Stage 1: clear three Poring families (Porings, Drops and Poporings)
-from three parts of the village. Stage 2: smash four Poring clutches (Nests) while they keep hatching Porings.
-Stage 3: the Poring King, a giant crowned Poring that splits off kinglets at 75%, 50% and 25% HP; they waddle back to
-him, and each one he eats heals him by 5% of his HP. It teaches stages, Nests and a boss with a rule. Rewards: the
-act instances' chest at Act 1, a Poring Egg on the account's first clear and now and then from a clutch, and the
-King's two accessories: Poring King's Signet (a ring that splits off kinglets to fight for you) and the Clutch-Shell
-Brooch (FLEE, Water and Poison resistance, and a shell that hardens when hit). Empowered: the King's copies each carry an element, and he eats faster.
+**The Poring King's Feast** (Act 1 pilot, levels 15 to 25, about 10 minutes; live). Porings have overrun Mossbrook, a
+mill village near Hunter's Rest. Stage 1: clear three Poring families (Porings, Drops and Poporings) from three parts of
+the village. Stage 2: smash four Poring clutches (Nests) while they keep hatching Porings. Stage 3: the Poring King, a
+giant crowned Poring that splits off kinglets at 75%, 50% and 25% HP; they waddle back to him, and each one he eats
+heals him by 5% of his HP. It teaches stages, Nests and a boss with a rule. Rewards: the act instances' chest at Act 1,
+a Poring Egg on the account's first clear and now and then from a clutch, and the King's two accessories: Poring King's
+Signet (a ring that splits off kinglets to fight for you) and the Clutch-Shell Brooch (FLEE, Water and Poison
+resistance, and a shell that hardens when hit). Empowered: the King's copies each carry an element, and he eats faster.
 
 **The Last Caravan** (Act 2, levels 45 to 52, about 15 minutes; live). Escort a Caravan Master's pack camel through a
-desert copy while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
+desert while the Sun King's cultists ambush it. It fits the act's story (the Caravan Masters carry players between
 acts) and proves the Escort objective. Stops along the way: a sandstorm survival stage, a raider camp to burn (Nests),
 and the cult's champion at the oasis. Rewards: Act 2 gear, desert materials and travel gear (movement speed, weight).
 Empowered: the camel has less HP and every ambush brings a Raider Captain.
@@ -400,13 +400,13 @@ treasure chamber behind a hidden switch, then fight the lake's guardian, our own
 (becomes untargetable and sends adds) and surfaces on a timer. Rewards: Water gear, water resistance and aquatic cards.
 Empowered: the crystals regrow if not broken in time.
 
-**The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes; live). A collapsed mine on a copy of an
-official mine map. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or relics),
-then choose to leave with the haul or go one level deeper. Every level deeper raises a collapse meter: more and stronger
-monsters, and if it fills, the party is thrown out with half the haul. Five levels, and the fifth has the Mine Tyrant.
-Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and Shard Dust, relics give gear bases with
-good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter rises faster
-and the deepest level adds an elite foreman.
+**The Forgotten Mines** (Act 4, levels 76 to 84, about 15 to 25 minutes; live). A collapsed mine of five round chambers,
+each deeper than the last. Each level: restart a drill and Defend it for a minute, then pick a vein (ore, crystal or
+relics), then choose to leave with the haul or go one level deeper. Every level deeper raises a collapse meter: more and
+stronger monsters, and if it fills, the party is thrown out with half the haul. Five levels, and the fifth has the Mine
+Tyrant. Rewards follow the veins: ore gives Tempering Stones, crystal gives shards and Shard Dust, relics give gear
+bases with good rolls. It's the reward-choice Venture: the vein is the target farming. Empowered: the collapse meter
+rises faster and the deepest level adds an elite foreman.
 
 **The Fallen Monastery** (Act 5, levels 90 to 99, about 20 minutes; live). A copy of St. Capitolina Abbey, taken by
 corrupted monks and priests. Monks gather spirit spheres and unleash Asura Strike at five (a long telegraph); breaking
@@ -417,17 +417,17 @@ and the Spirit gains a resurrection phase.
 
 ### Endgame Ventures (Paragon, shown to players as Ascendancy)
 
-**The Dragon's Hoard** (about 15 to 30 minutes; live). Nidhoggur's Nest, whose maps are pre-renewal and already in the
-client. Each chest opened raises the dragon's Wrath. At thresholds dragonkin arrive, and at full Wrath Nidhoggur's
-shadow wakes and must be fought or fled. The party can leave at any time with what they've taken. Rewards: rare
-treasure, the richest chests in the catalog, and Vault Waystones as a rare find once they exist. It's the brief's
-treasure extraction, on the best map for it.
+**The Dragon's Hoard** (about 15 to 30 minutes; live). The tunnels under Nidhoggur's nest, which have the shape of a
+dragon older and bigger than it. Each chest opened raises the dragon's Wrath. At thresholds dragonkin arrive, and at
+full Wrath Nidhoggur's shadow wakes and must be fought or fled. The party can leave at any time with what they've taken.
+Rewards: rare treasure, the richest chests in the catalog, and Vault Waystones as a rare find once they exist. It's the
+brief's treasure extraction.
 
-**The Tournament of Champions** (about 20 minutes; live). A Geffen arena copy and a bracket of eight opponents built
-from the Biolab's job-sprite monsters and custom clones: each fights like its class (a Sniper kites and traps, a High
-Priest heals and strikes with holy light, a Champion combos). The player picks the next opponent from two each round. At
-higher tiers, opponents use our uniques' mechanics (an opponent with Tenfold Fury, one with Last Rite). Rewards:
-class-specific uniques for the opponent beaten in the final, and mastery stars per class beaten.
+**The Tournament of Champions** (about 20 minutes; live). A ring in Geffen's hills and a bracket of eight opponents
+built from the Biolab's job-sprite monsters and custom clones: each fights like its class (a Sniper kites and traps, a
+High Priest heals and strikes with holy light, a Champion combos). The player picks the next opponent from two each
+round. At higher tiers, opponents use our uniques' mechanics (an opponent with Tenfold Fury, one with Last Rite).
+Rewards: class-specific uniques for the opponent beaten in the final, and mastery stars per class beaten.
 
 **The Living Laboratory** (about 20 minutes). A copy of the Central Laboratory. Before each of three wings, the party
 picks one of two mutations: the monsters gain something (regeneration, splitting, poison clouds) and the chest gains
@@ -657,8 +657,8 @@ Helmet) that can go in storage but not be traded. Venture stars are kept apart f
 now; they join the account's totals when the Atlas tree counts them.
 
 The Forgotten Mines are in too (Normal), with the Defend, Choice and Extract objectives: Prospector Wyn in Lanternhold
-sends players down once the account has found the Burning Deep. Each of the five levels is a chamber of a copy of the
-Einbroch mine: the drill runs for a minute while packs of the mine's four monsters come at it (a drill worn down jams,
+sends players down once the account has found the Burning Deep. Each of the five levels is a round chamber of a mine of
+its own: the drill runs for a minute while packs of the mine's four monsters come at it (a drill worn down jams,
 shaking the mine and setting it back), then whoever began the run mines one of three veins, worth the level's number,
 and chooses to leave or go deeper. The fifth level has no vein: its drill wakes the Mine Tyrant, whose hoard adds two to
 each vein's haul. Going deeper adds 12% to the collapse meter, a jam 10%, the Mine Tyrant's calls 5% each and his fight
@@ -733,9 +733,9 @@ adding the next Venture is mostly data.
     Shops and Bargains. The third (live 2026-12-14) adds the Memory Eater, its uniques, the stars and mastery.
 - **The Dragon's Hoard** next, the treasure extraction.
   - **How it plays.** The Hoard Seeker stands in the Market Square beside the Labyrinth Warden and opens a run the same
-    way, at a Waystone tier up to one past the account's best. The map is a copy of Nidhoggur's Nest's second floor:
-    a maze of tunnels, and above it the nest where Nidhoggur's Shadow sleeps. The run starts at the tunnels' south
-    end, where the guide waits.
+    way, at a Waystone tier up to one past the account's best. The map is tunnels in the shape of a dragon's bones, and
+    north of them the nest where Nidhoggur's Shadow sleeps. The run starts at the tip of the tail, in the south, where
+    the guide waits.
   - **The take.** Twelve treasure piles and four gilded hoards lie through the tunnels, each guarded by dragonkin.
     Opening one takes three seconds and adds it to the party's take. Each share of the chest pays the whole take: zeny,
     Growth Shards and Shard Dust for every pile, an Ascension Shard for every three, and a piece of top gear, a Gold Key
@@ -766,8 +766,8 @@ adding the next Venture is mostly data.
     Waystones themselves (ENDGAME, section 7), and the gilded hoards will hold them then.
 - **The Tournament of Champions** next, the duel ladder.
   - **How it plays.** The Tournament Herald stands in the Market Square beside the Hoard Seeker and opens a run the same
-    way, at a Waystone tier up to one past the account's best. The map is a copy of the Geffen Magic Tournament's
-    stadium (1@ge_st): one ring, with the guide waiting at ringside.
+    way, at a Waystone tier up to one past the account's best. The map is one ring with stands around three sides and
+    the champions' gate in the north. The guide waits at ringside, and the crowd cheers.
   - **The bracket.** Eight champions, one per class: a Lord Knight, a Paladin, a High Wizard, a Sniper, an Assassin
     Cross, a High Priest, a Champion and a Creator, each with a name and the look of its class. A run is five bouts.
     Before each, the guide names two champions the party hasn't faced this run, and whoever began the run picks one.
@@ -825,8 +825,8 @@ adding the next Venture is mostly data.
 
 - **The Last Caravan** first, the Escort Venture (Act 2, levels 45 to 52, about 15 minutes).
   - **How it plays.** Merchant Zafir stands in the southwest of Dunewatch and sends players out once the
-    account has reached the Mirage Oasis. The map is a copy of the Sograt Desert's long field (moc_fild12): a road
-    from the south gate across open sand and through two ridges to an oasis at the north end. Caravan Master Odile
+    account has reached the Mirage Oasis. The map is one long road: out of a dry wash in the southwest, over open dunes,
+    through a ridge and a raiders' camp, and along a lake to an oasis in the northeast. Caravan Master Odile
     leads the last caravan that dares the crossing, a pack camel carrying five crates, and walks beside it. A run is
     six stages: the first leg of the road, the sandstorm, the second leg, the raider camp, the last leg and the cult's
     champion.

@@ -16,15 +16,15 @@ a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall 
 Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
-a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even, a6_mill,
-a6_small and a6_smith),
-the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank) and the acts' instances
-(a1_deep to a5_deep) are maps of our own, built from official tiles and models.
+a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil (a6_even,
+a6_mill, a6_small and a6_smith), the Proving Hall (a6_prove), the Long Game (ws_board), the Blank Page (ws_blank), the
+acts' instances (a1_deep to a5_deep) and five of the Ventures (a1_feast, a4_mines, dra_hoard, tou_ring and a2_caravan)
+are maps of our own, built from official tiles and models.
 Their textures and changed models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide,
-soul, sky, forge, unmade, root, still, vacant, anvil, blank and deep folders of texture/ and model/. All but the manor take
-only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed
-as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the client has none for,
-are drawn from their grounds' textures, and so is un_bunker's, from above."""
+soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep and venture folders of texture/ and model/. All but the
+manor take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map
+they're listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the
+client has none for, are drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path
@@ -266,9 +266,9 @@ OBLIVION = [
 ]
 BLANK = ("ws_blank", "kh_mansion", "Waystone: The Blank Page", (50, 29))
 
-# The Ventures' maps (npc/custom/ventures.txt, INSTANCES.md), after the Waystone maps for the same reason: the Poring
-# King's Feast takes place in a village overrun by Porings near Hunter's Rest, and the Forgotten Mines in a collapsed
-# mine below Lanternhold.
+# The Ventures' maps (npc/custom/ventures.txt, INSTANCES.md), after the Waystone maps for the same reason. These two are
+# our own: the Poring King's Feast takes place in a mill village at harvest time, overrun by Porings, near Hunter's Rest,
+# and the Forgotten Mines in five round chambers on one long way down, in a collapsed mine below Lanternhold.
 CLONES += [
     ("a1_feast", "payon", "Mossbrook", "evermore_a1_mossbrook"),
     ("a4_mines", "ein_dun01", "The Forgotten Mines", None),
@@ -283,19 +283,20 @@ LABYRINTH = [
 ]
 CLONES += [(*floor, "evermore_hub_labyrinth") for floor in LABYRINTH]
 
-# The Dragon's Hoard (npc/custom/ventures.txt), last for the same reason: Nidhoggur's Nest's second floor, its tunnels
-# and the nest above them.
+# The Dragon's Hoard (npc/custom/ventures.txt), last for the same reason. Our own: tunnels in the shape of a dragon's
+# bones, with the nest in its skull.
 CLONES += [
     ("dra_hoard", "2@nyd", "The Dragon's Hoard", "evermore_hub_dragons_hoard"),
 ]
 
-# The Tournament of Champions (npc/custom/ventures.txt), last for the same reason: the Geffen Magic Tournament's ring.
+# The Tournament of Champions (npc/custom/ventures.txt), last for the same reason. Our own: a ring of sand in
+# Geffen's hills, with stands around three sides.
 CLONES += [
     ("tou_ring", "1@ge_st", "The Tournament of Champions", "evermore_hub_tournament"),
 ]
 
-# The Last Caravan (npc/custom/ventures.txt), last for the same reason: the Sograt Desert's long field, from its south
-# gate to the oasis in the north.
+# The Last Caravan (npc/custom/ventures.txt), last for the same reason. Our own: a road over open dunes, through
+# a ridge and a raiders' camp, and along a lake to an oasis.
 CLONES += [
     ("a2_caravan", "moc_fild12", "The Caravan Road", "evermore_a2_caravan_road"),
 ]

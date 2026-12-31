@@ -1264,7 +1264,8 @@ to the next, so a new player always knows where to go and never has to look up a
   own rule, and 'Slips keeps the feat. The run sits in LabRun and LabFav, as the Labyrinth's does, so F_FavIn finds it and
   every Favor works in both.
 - The camps, every field and dungeon floor from Act 1 to the Vacancy and Gloamhaven Manor are maps of our own, and
-  so are the five act instances and the Waystone maps and Labyrinth floors that copy an area. The other act maps, the
+  so are the five act instances, five of the Ventures (#306) and the Waystone maps and Labyrinth floors that copy an
+  area. The other act maps, the
   Memory Rifts and the other instances are clones of official maps with their own names, monsters and NPCs, so official
   content stays where it was. deploy/maps.py builds all of them on the server and in the client.
 - Each area shows its name and recommended power when a player walks in.
@@ -1348,7 +1349,7 @@ to the next, so a new player always knows where to go and never has to look up a
   anyone inside hasn't cleared the Venture yet, and whoever begins can skip it. Each account keeps its clears and best
   time, gets a gift and one of the Venture's uniques on its first clear, and each character has one bonus roll a
   day. The first is the Poring King's
-  Feast (Act 1, levels 15 to 25): Farmer Hetty in Hunter's Rest sends players to Mossbrook, a village overrun by
+  Feast (Act 1, levels 15 to 25): Farmer Hetty in Hunter's Rest sends players to Mossbrook, a mill village overrun by
   Porings, once the account has found Wolfrun Hills' waypoint. Players clear three Poring families, smash four
   clutches that keep hatching more, then fight the Poring King, who splits off kinglets at 75%, 50% and 25% HP and
   heals by eating the ones that waddle back to him. The first clear gives a Poring Egg, which clutches drop now and
@@ -1389,7 +1390,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Spindle of Memories and sometimes leaves its chase unique, the Memory Eater's Veil. Its five stars (the Warden lists
   them) give the title Threadwalker and the Costume Evil Wings at the Hatter.
   The fourth is the Dragon's Hoard (npc/custom/ventures.txt), opened by the Hoard Seeker beside the Warden at a
-  Waystone tier from 1 to 10, on a copy of Nidhoggur's Nest's second floor. Twelve treasure piles and four gilded
+  Waystone tier from 1 to 10, in tunnels in the shape of a dragon's bones: the way in is the tail, treasure lies along
+  the ribs with a gilded hoard in each foot, and the nest is in the skull. Twelve treasure piles and four gilded
   hoards, each guarded by dragonkin, go into the party's take, which every share of the chest pays in full: zeny,
   shards and Shard Dust for the piles, and gear, Gold Keys, Old Violet Boxes, Radiant and Socket Shards and sometimes
   a Waystone for the gilded hoards. The chest's EXP and zeny grow with the take too. Each piece raises the dragon's
@@ -1401,7 +1403,8 @@ to the next, so a new player always knows where to go and never has to look up a
   Hoardheart. Its secret is a Dragon Egg in the far west tunnels, whose hatchling's nest adds a quarter to the take's
   zeny, and its five stars give the title Hoardbreaker and the Costume Gold Dragon Helm.
   The fifth is the Tournament of Champions (npc/custom/ventures.txt), opened by the Tournament Herald beside the
-  Hoard Seeker at a Waystone tier from 1 to 10, in a copy of the Geffen Magic Tournament's ring. Eight champions, one
+  Hoard Seeker at a Waystone tier from 1 to 10, in a ring in Geffen's hills with a crowd of forty that cheers and groans
+  along (F_TourCheer). Eight champions, one
   per class (Lord Knight, Paladin, High Wizard, Sniper, Assassin Cross, High Priest, Champion and Creator), each with
   its class's skills; a run is five bouts of 3 minutes, each against one of two champions the party hasn't faced,
   picked by the leader at the guide, with a quarter more HP for each bout won. Running out of time ends the run with
@@ -1414,7 +1417,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the purse's zeny, and its five stars give the title Grand Champion and the Costume
   Emperor's Laurel Crown.
   The sixth is the Last Caravan (npc/custom/ventures.txt), opened by Merchant Zafir in the Act 2 camp once the
-  account has reached the Mirage Oasis, on a copy of a Sograt Desert field for levels 45 to 52. The party
+  account has reached the Mirage Oasis, on a desert road for levels 45 to 52. The party
   escorts a pack camel with five crates to the oasis in three legs: the camel walks only while a player is near it
   and no monster is, and ambushes spring at set places along the road. Beaten to its knees, the camel loses a crate
   (never the last) and gets back up at half HP. Between the legs a sandstorm blinds and wears down anyone more than

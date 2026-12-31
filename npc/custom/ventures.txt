@@ -61,8 +61,8 @@ function	script	F_VenSetup	{
 		// Stage 1: the families
 		setarray 'PackMob, 31426, 31427, 31428;	// Gorging Poring, Drops and Poporing
 		setarray 'PackN, 8, 8, 8;
-		setarray 'PackX, 150, 200, 100;
-		setarray 'PackY, 64, 104, 150;
+		setarray 'PackX, 76, 126, 42;
+		setarray 'PackY, 52, 88, 100;
 		setarray 'PackName$, "Porings", "Drops", "Poporings";
 		// Stage 2: the clutches
 		'NestMob = 31429;	// Poring Clutch
@@ -72,13 +72,13 @@ function	script	F_VenSetup	{
 		'BonusGoal$ = "If every clutch is gone within 3 minutes, the harvest is saved!";
 		'BonusWon$ = "The harvest is saved!";
 		'BonusLost$ = "Too late for the harvest, but the clutches still have to go!";
-		setarray 'NestX, 160, 230, 175, 90;
-		setarray 'NestY, 128, 150, 190, 180;
+		setarray 'NestX, 116, 134, 92, 44;
+		setarray 'NestY, 58, 112, 116, 126;
 		setarray 'HatchMob, 31426, 31427, 31428;
 		// Stage 3: the King
 		'BossId = 31430;	// Poring King
-		'BossX = 150;
-		'BossY = 220;
+		'BossX = 88;
+		'BossY = 156;
 		'KingletId = 31431;	// Poring Kinglet
 		// The secret: the Apple Thief, hiding in the apple crate on the west road.
 		'ThiefId = 31433;
@@ -131,8 +131,8 @@ function	script	F_VenSetup	{
 		'Goal$[9] = "Defeat the Mine Tyrant!";
 		'Brief$[9] = "The Mine Tyrant ruled these tunnels before the collapse. Every time he calls his diggers, the " +
 			"roof comes down a little more, so be quick.";
-		setarray 'ChamberX, 102, 198, 280, 148, 168;
-		setarray 'ChamberY, 50, 64, 100, 170, 240;
+		setarray 'ChamberX, 62, 142, 150, 82, 104;
+		setarray 'ChamberY, 154, 150, 88, 92, 36;
 		setarray 'MineMob, 31434, 31435, 31436, 31437;	// Lost Pitman, Living Ore, Obsidian Crawler and Slag Stove
 		'BossId = 31438;	// Mine Tyrant
 		'CallId = 31434;	// the Lost Pitmen he calls
@@ -174,8 +174,8 @@ function	script	F_VenSetup	{
 		'WardenId = 31443;	// Hoard Warden
 		'BossId = 31444;	// Nidhoggur's Shadow
 		'HatchId = 31445;	// Hoard Hatchling, the secret
-		'BossX = 201;
-		'BossY = 322;
+		'BossX = 131;
+		'BossY = 248;
 		'Done$ = "We made it! Take your share from the chest. It'll send you back to the Market Square.";
 		'ChestText$ = "Coins, shard dust and a few finds, with your share of the take.";
 		'RewardPotion = 60012;	// Large Health Potion
@@ -186,8 +186,8 @@ function	script	F_VenSetup	{
 		'StarTier = 5;
 		break;
 	case 5:
-		// The Tournament of Champions (the endgame, always at a Waystone tier): five bouts in the Geffen ring, each
-		// against a champion picked from two. One stage, F_TourRun.
+		// The Tournament of Champions (the endgame, always at a Waystone tier): five bouts in a ring in Geffen's hills,
+		// each against a champion picked from two. One stage, F_TourRun.
 		'Map$ = "tou_ring";
 		'Name$ = "the Tournament of Champions";
 		'Tier = 5;
@@ -216,10 +216,10 @@ function	script	F_VenSetup	{
 			"Storm Gust behind a Safety Wall", "sets traps and keeps her distance", "cloaks and strikes from " +
 			"nowhere", "heals herself and strikes with holy light", "combos into Asura Strike", "throws acid and " +
 			"summons plants";
-		'RingX = 109;	// the middle of the ring, where the chest appears after the final
-		'RingY = 48;
-		'GateX = 124;	// the champions' gate, on the east side
-		'GateY = 48;
+		'RingX = 76;	// the middle of the ring, where the chest appears after the final
+		'RingY = 66;
+		'GateX = 76;	// the champions' gate, on the north side
+		'GateY = 82;
 		// The final champions' signatures at Tier 4 and 5 (F_TourSig), by class: the skill and level, where it's
 		// aimed ('SigOn: 0 at the foe, 1 on itself, 2 at the foe's feet) and whether it strikes twice. The High
 		// Priest's, a heal and Kyrie Eleison, is the script's own.
@@ -245,7 +245,7 @@ function	script	F_VenSetup	{
 		break;
 	case 6:
 		// The Last Caravan (Act 2, levels 45 to 52): Caravan Master Odile's pack camel carries the season's last
-		// caravan up the Sograt Desert to the oasis, while the Sun King's cult and the desert raiders try to take it.
+		// caravan up the desert road to the oasis, while the Sun King's cult and the desert raiders try to take it.
 		// Six stages: three legs of the road (F_CarRoad), the sandstorm (F_CarStorm), the raiders' camp (F_CarCamp)
 		// and Ashur the Sunbrand at the oasis (F_CarAshur).
 		'Map$ = "a2_caravan";
@@ -281,29 +281,28 @@ function	script	F_VenSetup	{
 		// The road: its waypoints, ten cells or so apart ('RoadX, 'RoadY), the last one of each leg ('RoadEnd), and
 		// the waypoints where an ambush waits ('AmbushAt), each springing from two spots beside the road ('AmbushX,
 		// 'AmbushY, two by two).
-		setarray 'RoadX, 215, 214, 214, 212, 202, 198, 198, 197, 197, 197, 197, 197, 197, 193, 193, 183, 174, 166,
-			157, 157, 158, 160, 170, 180, 190, 200, 210, 220, 230, 240, 245, 245, 247, 249, 257, 252, 242, 242, 233,
-			227, 217;
-		setarray 'RoadY, 42, 52, 62, 72, 82, 92, 102, 112, 122, 132, 142, 152, 162, 172, 182, 192, 202, 212, 222,
-			232, 242, 252, 256, 256, 261, 261, 260, 260, 260, 259, 269, 279, 289, 299, 308, 318, 328, 338, 348, 358,
-			367;
-		setarray 'RoadEnd, 9, 29, 40;
-		setarray 'AmbushAt, 3, 7, 13, 18, 24, 34, 38;
-		setarray 'AmbushX, 203, 221, 187, 207, 183, 203, 148, 166, 188, 192, 253, 267, 245, 222;
-		setarray 'AmbushY, 67, 77, 112, 112, 170, 174, 218, 226, 271, 251, 315, 306, 345, 353;
+		setarray 'RoadX, 48, 54, 60, 68, 76, 84, 95, 106, 117, 128, 139, 150, 160, 170, 180, 185, 189, 194, 185, 176,
+			168, 159, 150, 142, 132, 122, 112, 109, 105, 102, 107, 112, 120, 128, 139, 150, 159, 169, 178, 186, 194,
+			202;
+		setarray 'RoadY, 42, 50, 58, 61, 65, 68, 65, 62, 66, 70, 79, 88, 92, 96, 100, 108, 116, 124, 135, 146, 148, 149,
+			150, 152, 156, 160, 164, 173, 181, 190, 201, 212, 222, 232, 240, 248, 249, 249, 250, 252, 254, 256;
+		setarray 'RoadEnd, 9, 29, 41;
+		setarray 'AmbushAt, 5, 8, 12, 17, 22, 31, 36;
+		setarray 'AmbushX, 82, 94, 112, 126, 152, 172, 206, 182, 151, 158, 100, 124, 158, 168;
+		setarray 'AmbushY, 80, 56, 78, 54, 104, 90, 130, 122, 162, 140, 222, 212, 261, 238;
 		setarray 'AmbushMob, 31463, 31464, 31465;	// Sun Cultist, Dune Raider and Raider Archer
 		'CaptainId = 31470;	// Raider Captain, with each ambush in an Empowered run
 		'StormId = 31466;	// Dust Wraith
 		// The raiders' camp, across the road past the ridge
 		'NestMob = 31467;	// Raider Wagon
 		'NestNoun$ = "wagon";
-		setarray 'NestX, 257, 265, 277, 272;
-		setarray 'NestY, 278, 291, 301, 312;
+		setarray 'NestX, 88, 122, 104, 138;
+		setarray 'NestY, 210, 200, 234, 222;
 		setarray 'HatchMob, 31464, 31465;
 		// Ashur, at the oasis
 		'BossId = 31468;	// Ashur the Sunbrand
-		'BossX = 198;
-		'BossY = 368;
+		'BossX = 222;
+		'BossY = 262;
 		'ZealotId = 31469;	// Sun Zealot
 		'Done$ = "We made it! Take your share of the cargo from the chest. It'll send you back to Dunewatch.";
 		'ChestText$ = "Coins, shard dust and a few finds, with your share of the cargo.";
@@ -1006,7 +1005,7 @@ function	script	F_FeastClutches	{
 
 function	script	F_FeastKingComes	{
 	callfunc "F_VenSay", "Bram: The clutches are gone! But who's been feeding all of them?";
-	callfunc "F_VenSay", "The ground shakes. Something huge rolls out of the old palace to the north...";
+	callfunc "F_VenSay", "The ground shakes. To the north, something huge rolls out from behind the water mill...";
 	callfunc "F_VenSay", "Bram: The Poring King! When he splits, don't let the little ones get back to him!";
 	return;
 }
@@ -1031,7 +1030,7 @@ a1_camp,62,60,7	script	Farmer Hetty	4_F_FRUIT,{
 // The apple crate at the end of Mossbrook's west road, the Feast's secret: opened while a stage is on, it lets out
 // the Apple Thief ('ThiefId), and beating it earns the secret's star ('StarSecret). It's back in the crate if it
 // vanished between stages.
-a1_feast,18,140,4	script	Apple Crate#201	4_WOODBOX,{
+a1_feast,24,73,4	script	Apple Crate#201	4_WOODBOX,{
 	if ('StarSecret || callfunc("F_Alive", 'Thief)) {
 		mes "Nothing in here now but apple cores.";
 		close;
@@ -1045,7 +1044,7 @@ a1_feast,18,140,4	script	Apple Crate#201	4_WOODBOX,{
 	// The dialog can stay open: another player may have let it out, or the run may be over.
 	if ('State != 1 || 'StarSecret || callfunc("F_Alive", 'Thief))
 		end;
-	monster instance_mapname('Map$), 22, 140, "--ja--", 'ThiefId, 1, strnpcinfo(3) + "::OnThiefDead";
+	monster instance_mapname('Map$), 28, 73, "--ja--", 'ThiefId, 1, strnpcinfo(3) + "::OnThiefDead";
 	'Thief = $@mobid[0];
 	callfunc "F_VenSpawned", 1;
 	getunitdata 'Thief, .@u;
@@ -1062,8 +1061,8 @@ OnThiefDead:
 	end;
 }
 
-a1_feast,124,53,4	duplicate(DeepGuide)	Farmer Bram#201	4_M_ORIENT02
-a1_feast,122,55,4	duplicate(DeepChest)	Feast Chest#201	4_TREASURE_BOX
+a1_feast,95,29,4	duplicate(DeepGuide)	Farmer Bram#201	4_M_ORIENT02
+a1_feast,89,30,4	duplicate(DeepChest)	Feast Chest#201	4_TREASURE_BOX
 
 //===== The Forgotten Mines ==================================
 
@@ -1430,7 +1429,7 @@ a4_camp,62,60,7	script	Prospector Wyn	4_M_EINMINER,{
 
 // The old foreman's lamp in the west tunnels, the Mines' secret: lit while a run is on, it shows the hidden seams,
 // and every vein mined after that adds one more to the haul ('StarSecret).
-a4_mines,22,100,4	script	Foreman's Lamp#202	4_ENERGY_RED,{
+a4_mines,22,122,4	script	Foreman's Lamp#202	4_ENERGY_RED,{
 	if ('StarSecret) {
 		mes "Old Brann's lamp burns bright, and seams glitter all through the walls.";
 		close;
@@ -1447,12 +1446,12 @@ a4_mines,22,100,4	script	Foreman's Lamp#202	4_ENERGY_RED,{
 	close;
 }
 
-a4_mines,105,47,4	duplicate(DeepGuide)	Foreman Holt#202	4_M_DWARF
-a4_mines,100,47,4	duplicate(DeepChest)	Ore Chest#202	4_TREASURE_BOX
-a4_mines,102,50,4	duplicate(MineDrill)	Old Drill#202	4_STEELBOX
-a4_mines,96,54,4	duplicate(MineVein)	Ore Vein#2020	4_ENERGY_WHITE
-a4_mines,108,54,4	duplicate(MineVein)	Crystal Vein#2021	4_ENERGY_BLUE
-a4_mines,102,44,4	duplicate(MineVein)	Relic Vein#2022	4_ENERGY_YELLOW
+a4_mines,65,151,4	duplicate(DeepGuide)	Foreman Holt#202	4_M_DWARF
+a4_mines,60,151,4	duplicate(DeepChest)	Ore Chest#202	4_TREASURE_BOX
+a4_mines,62,154,4	duplicate(MineDrill)	Old Drill#202	4_STEELBOX
+a4_mines,56,158,4	duplicate(MineVein)	Ore Vein#2020	4_ENERGY_WHITE
+a4_mines,68,158,4	duplicate(MineVein)	Crystal Vein#2021	4_ENERGY_BLUE
+a4_mines,62,148,4	duplicate(MineVein)	Relic Vein#2022	4_ENERGY_YELLOW
 
 //===== The Dragon's Hoard ===================================
 
@@ -1492,7 +1491,7 @@ function	script	F_HoardHunt	{
 		if (mobcount(.@map$, 'Guide$ + "::OnRunMobDead") >= .@cap)
 			return .@came;
 		getmapxy(.@m$, .@x, .@y, BL_PC, .@gid[.@i]);
-		if (.@y >= 250)	// in the nest
+		if (.@y > 220 && .@x > 99 && .@x < 166)	// in the nest, between the two northern gilded hoards
 			continue;
 		for (.@j = 0; .@j < getarg(0) * 2; .@j++) {
 			areamonster .@map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, "--ja--", 'Mobs[rand(getarraysize('Mobs))], 1,
@@ -1606,12 +1605,11 @@ function	script	F_HoardRun	{
 			end;
 		'Partial = 1;
 		getmapxy(.@m$, .@gx, .@gy, BL_NPC, 'Guide$);
-		.@n = getmapunits(BL_PC, .@map$, .@gid);
-		for (.@i = 0; .@i < .@n; .@i++)
-			unitwarp .@gid[.@i], .@map$, .@gx - 3, .@gy - 2;
 		instance_announce 0, strcharinfo(0) + " takes the hoard out" + ('Woke ? ", right from under the Shadow's nose!"
 			: "!"), bc_map, "0x66CCFF";
 		callfunc "F_DeepClear", .@gx, .@gy;
+		// Not unitwarp: the map is noteleport. And last, as a warped player hears nothing until their client is back.
+		mapwarp .@map$, .@map$, .@gx - 3, .@gy - 2;
 		end;
 	} else if (.@do$ == "dead") {
 		// A kill event can run late (the killer had a dialog open), and the dragonkin die too: only the Shadow's
@@ -1761,7 +1759,7 @@ function	script	F_HoardPayout	{
 // The Dragon Egg in a dead end of the tunnels' far west, the Hoard's secret: cracked open while the run is on, it lets
 // out a Hoard Hatchling ('HatchId), and beating it earns the secret's star ('StarSecret). Its nest is lined with gold
 // (F_HoardPayout).
-dra_hoard,63,172,4	script	Dragon Egg#204	4_DRAGON_EGG,{
+dra_hoard,24,112,4	script	Dragon Egg#204	4_DRAGON_EGG,{
 	if ('StarSecret || callfunc("F_Alive", 'Hatchling)) {
 		mes "Only bits of shell left.";
 		close;
@@ -1776,7 +1774,7 @@ dra_hoard,63,172,4	script	Dragon Egg#204	4_DRAGON_EGG,{
 	// The dialog can stay open: another player may have cracked it, or the run may be over.
 	if ('State != 1 || 'StarSecret || callfunc("F_Alive", 'Hatchling))
 		end;
-	monster instance_mapname('Map$), 63, 172, "--ja--", 'HatchId, 1, strnpcinfo(3) + "::OnHatchlingDead";
+	monster instance_mapname('Map$), 24, 112, "--ja--", 'HatchId, 1, strnpcinfo(3) + "::OnHatchlingDead";
 	'Hatchling = $@mobid[0];
 	callfunc "F_VenSpawned", 1;
 	getunitdata 'Hatchling, .@u;
@@ -1793,7 +1791,7 @@ OnHatchlingDead:
 	end;
 }
 
-// No way into the nest but the ledges, and no way out but the guide, as on the official map.
+// No way into the nest but the ledges, and no way out but the guide.
 dra_hoard	mapflag	noteleport
 dra_hoard	mapflag	monster_noteleport
 dra_hoard	mapflag	noreturn
@@ -1802,20 +1800,20 @@ dra_hoard	mapflag	nosave	SavePoint
 dra_hoard	mapflag	nobranch
 
 // The ledges between the tunnels and the nest, open once the Shadow wakes (F_HoardWake).
-dra_hoard,190,184,0	script	Nest Ledge#204	WARPNPC,1,1,{
+dra_hoard,131,210,0	script	Nest Ledge#204	WARPNPC,1,1,{
 	end;
 OnTouch:
-	warp instance_mapname('Map$), 198, 259;
+	warp instance_mapname('Map$), 131, 238;
 	end;
 OnInstanceInit:
 	disablenpc instance_npcname(strnpcinfo(0));
 	end;
 }
 
-dra_hoard,198,253,0	script	Tunnel Ledge#204	WARPNPC,1,1,{
+dra_hoard,131,232,0	script	Tunnel Ledge#204	WARPNPC,1,1,{
 	end;
 OnTouch:
-	warp instance_mapname('Map$), 190, 179;
+	warp instance_mapname('Map$), 131, 203;
 	end;
 OnInstanceInit:
 	disablenpc instance_npcname(strnpcinfo(0));
@@ -1885,24 +1883,24 @@ market,87,107,4	script	Hoard Seeker	4_M_SAGE_A,{
 	end;
 }
 
-dra_hoard,203,13,4	duplicate(DeepGuide)	Delver Ragna#204	4_F_JOB_KNIGHT
-dra_hoard,197,13,4	duplicate(DeepChest)	Hoard Chest#204	4_TREASURE_BOX
-dra_hoard,16,179,4	duplicate(HoardPile)	Treasure Pile#20400	4_ENERGY_YELLOW
-dra_hoard,383,179,4	duplicate(HoardPile)	Treasure Pile#20401	4_ENERGY_YELLOW
-dra_hoard,30,10,4	duplicate(HoardPile)	Treasure Pile#20402	4_ENERGY_YELLOW
-dra_hoard,367,11,4	duplicate(HoardPile)	Treasure Pile#20403	4_ENERGY_YELLOW
-dra_hoard,286,104,4	duplicate(HoardPile)	Treasure Pile#20404	4_ENERGY_YELLOW
-dra_hoard,113,94,4	duplicate(HoardPile)	Treasure Pile#20405	4_ENERGY_YELLOW
-dra_hoard,16,94,4	duplicate(HoardPile)	Treasure Pile#20406	4_ENERGY_YELLOW
-dra_hoard,383,94,4	duplicate(HoardPile)	Treasure Pile#20407	4_ENERGY_YELLOW
-dra_hoard,115,10,4	duplicate(HoardPile)	Treasure Pile#20408	4_ENERGY_YELLOW
-dra_hoard,283,19,4	duplicate(HoardPile)	Treasure Pile#20409	4_ENERGY_YELLOW
-dra_hoard,329,59,4	duplicate(HoardPile)	Treasure Pile#20410	4_ENERGY_YELLOW
-dra_hoard,64,131,4	duplicate(HoardPile)	Treasure Pile#20411	4_ENERGY_YELLOW
-dra_hoard,206,91,4	duplicate(HoardPile)	Gilded Hoard#20412	4_TREASURE_BOX
-dra_hoard,246,153,4	duplicate(HoardPile)	Gilded Hoard#20413	4_TREASURE_BOX
-dra_hoard,102,179,4	duplicate(HoardPile)	Gilded Hoard#20414	4_TREASURE_BOX
-dra_hoard,305,179,4	duplicate(HoardPile)	Gilded Hoard#20415	4_TREASURE_BOX
+dra_hoard,137,29,4	duplicate(DeepGuide)	Delver Ragna#204	4_F_JOB_KNIGHT
+dra_hoard,131,29,4	duplicate(DeepChest)	Hoard Chest#204	4_TREASURE_BOX
+dra_hoard,84,110,4	duplicate(HoardPile)	Treasure Pile#20400	4_ENERGY_YELLOW
+dra_hoard,178,110,4	duplicate(HoardPile)	Treasure Pile#20401	4_ENERGY_YELLOW
+dra_hoard,84,133,4	duplicate(HoardPile)	Treasure Pile#20402	4_ENERGY_YELLOW
+dra_hoard,178,133,4	duplicate(HoardPile)	Treasure Pile#20403	4_ENERGY_YELLOW
+dra_hoard,84,155,4	duplicate(HoardPile)	Treasure Pile#20404	4_ENERGY_YELLOW
+dra_hoard,178,155,4	duplicate(HoardPile)	Treasure Pile#20405	4_ENERGY_YELLOW
+dra_hoard,66,86,4	duplicate(HoardPile)	Treasure Pile#20406	4_ENERGY_YELLOW
+dra_hoard,196,86,4	duplicate(HoardPile)	Treasure Pile#20407	4_ENERGY_YELLOW
+dra_hoard,60,124,4	duplicate(HoardPile)	Treasure Pile#20408	4_ENERGY_YELLOW
+dra_hoard,202,124,4	duplicate(HoardPile)	Treasure Pile#20409	4_ENERGY_YELLOW
+dra_hoard,74,174,4	duplicate(HoardPile)	Treasure Pile#20410	4_ENERGY_YELLOW
+dra_hoard,188,174,4	duplicate(HoardPile)	Treasure Pile#20411	4_ENERGY_YELLOW
+dra_hoard,48,38,4	duplicate(HoardPile)	Gilded Hoard#20412	4_TREASURE_BOX
+dra_hoard,214,38,4	duplicate(HoardPile)	Gilded Hoard#20413	4_TREASURE_BOX
+dra_hoard,46,222,4	duplicate(HoardPile)	Gilded Hoard#20414	4_TREASURE_BOX
+dra_hoard,216,222,4	duplicate(HoardPile)	Gilded Hoard#20415	4_TREASURE_BOX
 
 //===== The Tournament of Champions ==========================
 
@@ -1973,7 +1971,15 @@ function	script	F_TourSig	{
 	return 1;
 }
 
-// F_TourBout <class>: the champion of that class comes in through the east gate, for a bout of 3 minutes. Call it
+// F_TourCheer <emotion>: about half of the crowd in the stands (Spectator#20500 to 20539) shows it at once.
+function	script	F_TourCheer	{
+	for (.@i = 0; .@i < 40; .@i++)
+		if (rand(2))
+			emotion getarg(0), getnpcid(0, instance_npcname("Spectator#205" + (.@i < 10 ? "0" : "") + .@i));
+	return;
+}
+
+// F_TourBout <class>: the champion of that class comes in through the north gate, for a bout of 3 minutes. Call it
 // only from the guide.
 function	script	F_TourBout	{
 	'Foe = getarg(0);
@@ -1993,6 +1999,7 @@ function	script	F_TourBout	{
 	setunitdata 'Champ, UMOB_HP, .@hp;
 	instance_announce 0, (.@final ? "The final: " : "Bout " + ('Won + 1) + ": ") + getmonsterinfo(.@id, MOB_NAME) +
 		" the " + 'ChampClass$['Foe] + " enters the ring! 3 minutes on the clock.", bc_map, "0xFF9900";
+	callfunc "F_TourCheer", ET_COMEON;
 	if (.@final && 'WayTier >= 4)
 		instance_announce 0, 'GuideShort$ + ": At this tier, " + getmonsterinfo(.@id, MOB_NAME) + " brings out a " +
 			"signature move every few seconds: " + 'SigText$['Foe] + "!", bc_map, "0xFF9900";
@@ -2067,6 +2074,7 @@ function	script	F_TourRun	{
 			instance_announce 0, 'GuideShort$ + ": " + .@name$ + " is down! That's " + 'Won + " of 5.", bc_map,
 				"0x66CCFF";
 			callfunc "F_TourOffer";
+			callfunc "F_TourCheer", ET_BEST;
 			return 0;
 		}
 		// The final: an account's first clear gives the final champion's unique.
@@ -2076,6 +2084,7 @@ function	script	F_TourRun	{
 		'StarChallenge = !'Slow;
 		instance_announce 0, 'GuideShort$ + ": " + .@name$ + " falls, and the crowd goes wild! You've won the " +
 			"tournament!", bc_map, "0x66CCFF";
+		callfunc "F_TourCheer", ET_CONGRATULATION;
 		callfunc "F_VenChase", 'RingX, 'RingY;
 		callfunc "F_DeepClear", 'RingX, 'RingY;
 	} else if (.@do$ == "tick") {
@@ -2123,6 +2132,7 @@ function	script	F_TourRun	{
 		'Fighting = 0;
 		killmonster .@map$, "All";
 		.@name$ = getmonsterinfo('ChampId['Foe], MOB_NAME);
+		callfunc "F_TourCheer", ET_OHNO;
 		if ('Won) {
 			'Partial = 1;
 			instance_announce 0, 'GuideShort$ + ": Time! " + .@name$ + " takes the bout, and the tournament's over " +
@@ -2189,7 +2199,7 @@ function	script	F_TourPayout	{
 // bout of its own, 3 minutes long (F_TourRun's tick), in which it fights with every class's signature in turn.
 // Beating it earns the secret's star ('StarSecret) and a quarter more zeny in the purse; running out of time only
 // sends it away, and the run goes on.
-tou_ring,104,59,4	script	Masked Challenger#205	1046,{
+tou_ring,93,85,4	script	Masked Challenger#205	1046,{
 	mes "[Masked Challenger]";
 	if ('State != 1 || 'Fighting || 'Masked || 'MaskedDone) {
 		mes "...";
@@ -2211,7 +2221,7 @@ tou_ring,104,59,4	script	Masked Challenger#205	1046,{
 	'SigTick = 0;
 	'Echo = 0;
 	hideonnpc instance_npcname(strnpcinfo(0));	// not disablenpc: a disabled NPC's OnMaskedDead wouldn't run
-	monster instance_mapname('Map$), 104, 57, "--ja--", 'MaskedId, 1, strnpcinfo(3) + "::OnMaskedDead";
+	monster instance_mapname('Map$), 89, 77, "--ja--", 'MaskedId, 1, strnpcinfo(3) + "::OnMaskedDead";
 	'Masked = $@mobid[0];
 	callfunc "F_VenSpawned", 1;
 	getunitdata 'Masked, .@u;
@@ -2220,6 +2230,7 @@ tou_ring,104,59,4	script	Masked Challenger#205	1046,{
 	setunitdata 'Masked, UMOB_HP, .@hp;
 	instance_announce 0, 'GuideShort$ + ": What's this? The Masked Challenger leaps down from the stands! 3 minutes " +
 		"on the clock.", bc_map, "0xFF9900";
+	callfunc "F_TourCheer", ET_SURPRISE;
 	end;
 
 OnMaskedDead:
@@ -2230,6 +2241,52 @@ OnMaskedDead:
 		"in the purse! (The Tournament's secret found)", bc_map, "0x66CCFF";
 	end;
 }
+
+// The crowd in the stands (F_TourCheer).
+-	script	TourCrowd	-1,{
+	end;
+}
+
+tou_ring,43,73,6	duplicate(TourCrowd)	Spectator#20500	1_F_MERCHANT_01
+tou_ring,45,62,6	duplicate(TourCrowd)	Spectator#20501	1_M_SMITH
+tou_ring,45,67,6	duplicate(TourCrowd)	Spectator#20502	1_M_BARD
+tou_ring,45,78,6	duplicate(TourCrowd)	Spectator#20503	4_M_OLDFRIAR
+tou_ring,46,72,6	duplicate(TourCrowd)	Spectator#20504	4_M_SEAMAN
+tou_ring,48,76,6	duplicate(TourCrowd)	Spectator#20505	4_M_ALCHE_C
+tou_ring,48,81,5	duplicate(TourCrowd)	Spectator#20506	1_M_LIBRARYMASTER
+tou_ring,51,54,7	duplicate(TourCrowd)	Spectator#20507	1_F_LIBRARYGIRL
+tou_ring,51,80,5	duplicate(TourCrowd)	Spectator#20508	4_M_03
+tou_ring,53,51,7	duplicate(TourCrowd)	Spectator#20509	4_F_KID2
+tou_ring,54,83,5	duplicate(TourCrowd)	Spectator#20510	4_M_JOB_BLACKSMITH
+tou_ring,55,88,5	duplicate(TourCrowd)	Spectator#20511	4_M_04
+tou_ring,56,49,7	duplicate(TourCrowd)	Spectator#20512	4_M_SAGE_A
+tou_ring,58,86,5	duplicate(TourCrowd)	Spectator#20513	4_F_KID3
+tou_ring,59,47,7	duplicate(TourCrowd)	Spectator#20514	4_M_MIDDLE1
+tou_ring,59,90,5	duplicate(TourCrowd)	Spectator#20515	1_F_GYPSY
+tou_ring,62,45,7	duplicate(TourCrowd)	Spectator#20516	4_F_01
+tou_ring,63,88,5	duplicate(TourCrowd)	Spectator#20517	4_F_HUGRANMA
+tou_ring,64,92,5	duplicate(TourCrowd)	Spectator#20518	4_M_KID1
+tou_ring,65,44,7	duplicate(TourCrowd)	Spectator#20519	1_M_MERCHANT
+tou_ring,86,44,1	duplicate(TourCrowd)	Spectator#20520	4_M_MIDDLE1
+tou_ring,86,89,3	duplicate(TourCrowd)	Spectator#20521	4_F_ALCHE
+tou_ring,87,92,3	duplicate(TourCrowd)	Spectator#20522	4_F_JOB_KNIGHT
+tou_ring,89,45,1	duplicate(TourCrowd)	Spectator#20523	1_F_LIBRARYGIRL
+tou_ring,90,87,3	duplicate(TourCrowd)	Spectator#20524	4_F_JOB_HUNTER
+tou_ring,92,47,1	duplicate(TourCrowd)	Spectator#20525	4_F_JOB_HUNTER
+tou_ring,95,49,1	duplicate(TourCrowd)	Spectator#20526	1_M_BARD
+tou_ring,96,88,3	duplicate(TourCrowd)	Spectator#20527	4_M_KNIGHT_GOLD
+tou_ring,98,51,1	duplicate(TourCrowd)	Spectator#20528	4_F_01
+tou_ring,98,82,3	duplicate(TourCrowd)	Spectator#20529	1_M_MERCHANT
+tou_ring,99,85,3	duplicate(TourCrowd)	Spectator#20530	4_M_03
+tou_ring,100,54,1	duplicate(TourCrowd)	Spectator#20531	4_M_OLDFRIAR
+tou_ring,101,79,3	duplicate(TourCrowd)	Spectator#20532	1_M_SMITH
+tou_ring,103,82,3	duplicate(TourCrowd)	Spectator#20533	4_F_KID3
+tou_ring,104,75,2	duplicate(TourCrowd)	Spectator#20534	4_M_JOB_BLACKSMITH
+tou_ring,106,61,2	duplicate(TourCrowd)	Spectator#20535	4_F_HUGRANMA
+tou_ring,106,66,2	duplicate(TourCrowd)	Spectator#20536	1_F_GYPSY
+tou_ring,106,70,2	duplicate(TourCrowd)	Spectator#20537	4_M_04
+tou_ring,106,78,2	duplicate(TourCrowd)	Spectator#20538	4_M_ALCHE_C
+tou_ring,108,74,2	duplicate(TourCrowd)	Spectator#20539	4_M_SEAMAN
 
 // No way out of the ring but the guide.
 tou_ring	mapflag	noteleport
@@ -2263,7 +2320,7 @@ market,94,107,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 			end;
 		}
 	}
-	mes "Hear ye! The Tournament of Champions is open in the Geffen ring: eight champions, each of a different " +
+	mes "Hear ye! The Tournament of Champions is open in the hills of Geffen: eight champions, each of a different " +
 		"class, and five bouts to win. Beat whoever you face in the final, and you might take home their class's " +
 		"unique.";
 	.@best = #Ven5Emp;
@@ -2303,8 +2360,8 @@ market,94,107,4	script	Tournament Herald	4_M_KNIGHT_SILVER,{
 	end;
 }
 
-tou_ring,90,48,6	duplicate(DeepGuide)	Announcer Liesl#205	4_F_TELEPORTER
-tou_ring,90,46,6	duplicate(DeepChest)	Purse Chest#205	4_TREASURE_BOX
+tou_ring,81,50,4	duplicate(DeepGuide)	Announcer Liesl#205	4_F_TELEPORTER
+tou_ring,71,50,4	duplicate(DeepChest)	Purse Chest#205	4_TREASURE_BOX
 
 //===== The Last Caravan =====================================
 
@@ -2612,7 +2669,8 @@ function	script	F_CarAshur	{
 			if (!callfunc("F_Alive", .@z))
 				continue;
 			getunitdata .@z, .@u;
-			if (distance(.@u[UMOB_X], .@u[UMOB_Y], .@cx, .@cy) <= 2) {
+			.@far = distance(.@u[UMOB_X], .@u[UMOB_Y], .@cx, .@cy);
+			if (.@far <= 2) {
 				removemonster .@z;	// burned up: no drops, experience or kill rewards
 				specialeffect EF_FIREPILLARBOMB, AREA, .@camel$;
 				if (!'Kneel) {	// a kneeling camel takes no harm
@@ -2622,7 +2680,12 @@ function	script	F_CarAshur	{
 				continue;
 			}
 			unitstopwalk .@z, USW_FORCE_STOP;
-			unitwalk .@z, .@cx, .@cy;
+			// Nine cells at a time, or fewer if one of them is blocked: sent more than 14 steps in one go, a monster
+			// stays where it is for good, and the way around a palm counts.
+			for (.@step = min(.@far, 9); .@step > 0; .@step -= 3)
+				if (unitwalk(.@z, .@u[UMOB_X] + (.@cx - .@u[UMOB_X]) * .@step / .@far,
+						.@u[UMOB_Y] + (.@cy - .@u[UMOB_Y]) * .@step / .@far))
+					break;
 			'Zeal[.@n] = .@z;
 			.@n++;
 		}
@@ -2733,7 +2796,7 @@ a2_camp,62,60,7	script	Merchant Zafir	1_M_MERCHANT,{
 
 // The wreck of Tamsin's caravan, east of the road: the Caravan's secret. While a run is on, its strongbox adds a sixth
 // crate to the cargo ('StarSecret).
-a2_caravan,240,102,4	script	Wrecked Wagon#206	4_EP18_WAGON,{
+a2_caravan,248,112,4	script	Wrecked Wagon#206	4_EP18_WAGON,{
 	if ('StarSecret) {
 		mes "The wreck's strongbox is empty now. Its crate rides on Odile's camel.";
 		close;
@@ -2754,9 +2817,9 @@ a2_caravan,240,102,4	script	Wrecked Wagon#206	4_EP18_WAGON,{
 	close;
 }
 
-a2_caravan,212,45,4	duplicate(DeepGuide)	Caravan Master Odile#206	4_F_DESERT
-a2_caravan,218,45,4	duplicate(DeepChest)	Cargo Chest#206	4_TREASURE_BOX
-a2_caravan,215,42,0	duplicate(CaravanCamel)	Pack Camel#206	4_DST_CAMEL
+a2_caravan,45,45,4	duplicate(DeepGuide)	Caravan Master Odile#206	4_F_DESERT
+a2_caravan,52,44,4	duplicate(DeepChest)	Cargo Chest#206	4_TREASURE_BOX
+a2_caravan,48,42,0	duplicate(CaravanCamel)	Pack Camel#206	4_DST_CAMEL
 //===== The Sunken Temple =====================================
 
 // The tide wheels: three wheels ('WheelNpc$), each started by a player (F_TemWheel) and turned once 'WheelSec[i]

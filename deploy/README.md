@@ -71,7 +71,8 @@ ships as its own `iro.grf` after `patch.grf`, so players download those pictures
 
 The maps we made are too large for `patch.grf` too, so they go in archives of their own: `act1-2.grf`, which also has
 the five acts' camps and Gloamhaven Manor, `act3-5.grf`, which also has all five acts' instances, `lands.grf`, for the
-lands after Act 5, and `still.grf`, for the Standstill, the Vacancy, the Last Anvil, Selvage and every other minimap. `ARCHIVES` in
+lands after Act 5, and `still.grf`, for the Standstill, the Vacancy, the Last Anvil, Selvage, the Ventures and every
+other minimap. `ARCHIVES` in
 [build-patch.py](build-patch.py) says which files each one takes. A new one also needs a line in DATA.INI. The client
 reads ten, 0 to 9, and the test client puts up to two of its own first, so eight is the most, and that's what there is.
 

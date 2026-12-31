@@ -53,11 +53,12 @@ ARCHIVES = {
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
         r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart)|a6_(roots|vale\d|ground|draft|gnawed)|root_(wood|sand|sea|still|end))\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
-    # The Standstill, the Vacancy, the Last Anvil, Selvage, which leads to all three, and the Blank Page. Every other
-    # minimap is here too, to keep patch.grf under its size limit: this is the smallest archive.
+    # The Standstill, the Vacancy, the Last Anvil, Selvage, which leads to all three, the Blank Page and the Ventures.
+    # Every other minimap is here too, to keep patch.grf under its size limit: this is the smallest archive.
     "still.grf": re.compile(
-        r"data/(a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house|even|mill|small|smith)\.(gat|gnd|rsw)"
-        r"|texture/유저인터페이스/map/.+\.bmp|(texture|model)/(still|vacant|anvil|blank)/.+)"),
+        r"data/((a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house|even|mill|small|smith)"
+        r"|a1_feast|a4_mines|dra_hoard|tou_ring|a2_caravan)\.(gat|gnd|rsw)"
+        r"|texture/유저인터페이스/map/.+\.bmp|(texture|model)/(still|vacant|anvil|blank|venture)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",
              EXTERNAL_SETTINGS.lower()}

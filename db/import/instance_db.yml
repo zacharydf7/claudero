@@ -286,16 +286,16 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: a1_feast
-      X: 121
-      Y: 50
+      X: 92
+      Y: 26
   - Id: 131
     Name: The Forgotten Mines
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a4_mines
-      X: 102
-      Y: 43
+      X: 62
+      Y: 147
   # --- The Labyrinth, written by deploy/labyrinth.py ---
   - Id: 132
     Name: The Labyrinth
@@ -315,24 +315,24 @@ Body:
     IdleTimeOut: 300
     Enter:
       Map: dra_hoard
-      X: 200
-      Y: 12
+      X: 134
+      Y: 28
   - Id: 134
     Name: The Tournament of Champions
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: tou_ring
-      X: 96
-      Y: 48
+      X: 76
+      Y: 44
   - Id: 135
     Name: The Last Caravan
     TimeLimit: 0
     IdleTimeOut: 300
     Enter:
       Map: a2_caravan
-      X: 215
-      Y: 47
+      X: 44
+      Y: 40
   - Id: 136
     Name: The Sunken Temple
     TimeLimit: 0
