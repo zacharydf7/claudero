@@ -1625,6 +1625,14 @@ Body:
       bonus bDelayrate,-4;
   - Combos:
       - Combo:
+          - Firedog_Card
+          - Tongs_Card
+          - Drop_Forge_Card
+    Script: |
+      bonus bStruckCrits,1;
+      bonus bCritAtkRate,15;
+  - Combos:
+      - Combo:
           - Stuffing_Card
           - Kickball_Card
           - Tin_Soldier_Card

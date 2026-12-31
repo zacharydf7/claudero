@@ -1,0 +1,737 @@
+//===== EvermoreRO Script ====================================
+//= The Smithy (a6_smith, act6.txt, #313), the fourth map of the Last Anvil, levels 267 to 271: one long hall in the
+//= shape of a horseshoe, with everything on its shelves that Harbard never finished.
+//= - The hearths (SmithHearth): what passes one glows, and is soft while it does. src/map/temper.hpp is how that goes
+//=   on.
+//= - Unfinished (90627), part five of The Last Blow, from Harbard in the yard: five of his drawings lie about, and each
+//=   goes with what became of it, on the five shelves. A6Shelf has a bit for each drawing that's found (1 to 16) and
+//=   for each that's back where it belongs (32 to 512).
+//= - A Proper Apprentice (99021), from That'll Do: a nail, made by the map's own rule. A6Nail has 1 for its point, 2
+//=   for its head and 4 once it has cooled by itself.
+//= - Odds and Ends, the boss (OddsFight).
+//============================================================
+a6_smith	mapflag	loadevent
+a6_smith	mapflag	hallmark
+
+//===== The hearths ==========================================
+-	script	SmithHearth	-1,{
+	if (hearthlit(getnpcid(0)))
+		mes "^777777A hearth, let into the floor, and burning. What you lead past it glows for 8 seconds, and " +
+			"^0000FFeverything hits it half again as hard^777777. You only glow if you step right into it.^000000";
+	else
+		mes "^777777A hearth, and it's cold. It has heated ten monsters, and it needs a minute. A Pilot Light would " +
+			"light it sooner.^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(4) != "")
+		sethearth getnpcid(0);
+	end;
+}
+a6_smith,49,68,4	duplicate(SmithHearth)	Hearth#1	CLEAR_NPC
+a6_smith,49,130,4	duplicate(SmithHearth)	Hearth#2	CLEAR_NPC
+a6_smith,58,199,4	duplicate(SmithHearth)	Hearth#3	CLEAR_NPC
+a6_smith,111,249,4	duplicate(SmithHearth)	Hearth#4	CLEAR_NPC
+a6_smith,188,249,4	duplicate(SmithHearth)	Hearth#5	CLEAR_NPC
+a6_smith,241,199,4	duplicate(SmithHearth)	Hearth#6	CLEAR_NPC
+a6_smith,251,130,4	duplicate(SmithHearth)	Hearth#7	CLEAR_NPC
+a6_smith,251,68,4	duplicate(SmithHearth)	Hearth#8	CLEAR_NPC
+
+a6_smith,30,54,5	script	Chalkboard#sm	2_BOARD1,{
+	mes "^777777Chalk, on a board. Somebody has gone over it every morning for a very long time.^000000";
+	mes "\"^0000FFGLOWING^000000: NOW. HIT IT NOW.\"";
+	mes "\"^0000FFGONE COLD BY ITSELF^000000: TOO LATE. IT'S HARDER THAN IT WAS. WAIT.\"";
+	mes "\"^0000FFGLOWING, AND INTO THE TUB^000000: ONE GOOD HIT, AND A QUARTER OF IT COMES OFF.\"";
+	mes "\"THAT GOES FOR YOU AS WELL.\"";
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 2_BOARD1, 1;
+	end;
+}
+a6_smith,118,57,4	script	Iron Door#sm	CLEAR_NPC,{
+	mes "^777777An iron door in the foot of the chimney, with rungs behind it, going up. It's warm. ^0000FFIt's shut " +
+		"from the other side.^000000";
+	close;
+}
+a6_smith,150,44,4	script	Under the Cloth#sm	CLEAR_NPC,{
+	mes "^777777There's another anvil under here, a small one. It's as high as your knee. It has never been " +
+		"hit.^000000";
+	close;
+}
+
+//===== Unfinished ===========================================
+// One of the drawings that lie about, which show to those who are on Unfinished until they've picked them up. What it's
+// a drawing of is .Of[], by its number.
+-	script	SmithDrawing	-1,{
+	.@k = .Of[atoi(strnpcinfo(2))];
+	if (checkquest(90627) != 1)
+		end;
+	mes "^777777" + $@DrawnOn$[.@k] + "^000000";
+	next;
+	mes "^777777You roll it up and take it along. What he wrote on it is in your quest log.^000000";
+	A6Shelf |= 1 << .@k;
+	callfunc "F_ClueNotes", 97128 + .@k, true;
+	callfunc "F_SmithMarks";
+	.@n = callfunc("F_BitCount", A6Shelf & 31);
+	close2;
+	dispbottom "Unfinished: " + .@n + " of 5 drawings found." + (.@n == 5 ? " There's a shelf for each." : ""),
+		0x99CCFF;
+	end;
+
+OnInit:
+	if (strnpcinfo(4) == "")
+		setarray .Of[0], 1, 2, 0, 4, 3;
+	else
+		cloakonnpc;
+	end;
+}
+a6_smith,56,74,4	duplicate(SmithDrawing)	Drawing#0	4_EP18_PAPERS
+a6_smith,57,126,4	duplicate(SmithDrawing)	Drawing#1	4_EP18_PAPERS
+a6_smith,104,243,4	duplicate(SmithDrawing)	Drawing#2	4_EP18_PAPERS
+a6_smith,183,242,4	duplicate(SmithDrawing)	Drawing#3	4_EP18_PAPERS
+a6_smith,244,125,4	duplicate(SmithDrawing)	Drawing#4	4_EP18_PAPERS
+
+// What became of one of them, on its shelf. The right drawing stays there, and a wrong one comes back.
+-	script	SmithShelf	-1,{
+	.@k = atoi(strnpcinfo(2));
+	mes "^777777" + $@Became$[.@k] + "^000000";
+	if (checkquest(90627) != 1) {
+		mes "^777777There's a nail in the wall above it, and nothing on the nail.^000000";
+		close;
+	}
+	if (A6Shelf & 32 << .@k) {
+		mes "^777777The drawing's on the nail above it. If you look at the one and then at the other, you can see " +
+			"what he was going to do next.^000000";
+		close;
+	}
+	for (.@d = 0; .@d < 5; .@d++) {
+		if (!(A6Shelf & 1 << .@d) || A6Shelf & 32 << .@d)
+			continue;
+		.@held[.@n++] = .@d;
+		.@menu$ += "\"" + $@DrawnShort$[.@d] + "\":";
+	}
+	if (!.@n) {
+		mes "^777777There's a nail in the wall above it, for a drawing. You haven't got one.^000000";
+		close;
+	}
+	mes "^777777There's a nail in the wall above it. ^0000FFWhich of his drawings was this going to be?^000000";
+	next;
+	.@pick = select(.@menu$ + "Leave it for now") - 1;
+	if (.@pick >= .@n)
+		close;
+	.@d = .@held[.@pick];
+	if (.@d != .@k) {
+		mes "^777777You hang it up. It curls, from the bottom, and it's back in your hand before you've let go. " +
+			"^0000FFThat isn't what this was going to be.^000000";
+		close;
+	}
+	A6Shelf |= 32 << .@k;
+	callfunc "F_ClueNotes", 97128 + .@k, false;
+	callfunc "F_SmithMarks";
+	questinfo_refresh;
+	.@done = callfunc("F_BitCount", A6Shelf >> 5);
+	mes "^777777You hang it up, and it stays. " + $@Meant$[.@k] + "^000000";
+	close2;
+	dispbottom "Unfinished: " + (.@done == 5 ? "that's all five. Harbard's in the yard, at the chimney's foot." :
+		.@done + " of 5 are back where they belong."), .@done == 5 ? 0xFFE070 : 0x99CCFF;
+	end;
+}
+a6_smith,36,116,4	duplicate(SmithShelf)	Shelf#0	CLEAR_NPC
+a6_smith,41,188,4	duplicate(SmithShelf)	Shelf#1	CLEAR_NPC
+a6_smith,149,269,4	duplicate(SmithShelf)	Shelf#2	CLEAR_NPC
+a6_smith,258,188,4	duplicate(SmithShelf)	Shelf#3	CLEAR_NPC
+a6_smith,263,116,4	duplicate(SmithShelf)	Shelf#4	CLEAR_NPC
+
+a6_smith,121,47,5	script	Harbard#sm	1_M_SMITH,{
+	mes "[Harbard]";
+	switch (checkquest(90627)) {
+	case -1:
+		callsub S_Start;
+	case 1:
+		if (A6Shelf >> 5 == 31)
+			callsub S_Done;
+		mes "That's " + callfunc("F_BitCount", A6Shelf >> 5) + " of 5. The ones you haven't found are lying " +
+			"around somewhere. They're on your map. ^777777He's hitting something, not hard.^000000 The chimney " +
+			"draws. It had them off the table before I'd turned around.";
+		mes "What I wrote on them is in your quest log. It isn't much. ^0000FFI thought I'd remember.^000000";
+		close;
+	}
+	switch (rand(3)) {
+	case 0:
+		mes "I hung a sheet over the Queen's. Then I took it off again. ^777777He's looking at the hammer.^000000 " +
+			"She'd have wanted to be asked.";
+		break;
+	case 1:
+		mes "There's one at the far end that I never drew. It's only what was left over from ^0000FFfive " +
+			"others^000000. It got up by itself. They all did, but that one's the only one I've ever been ashamed of.";
+		break;
+	default:
+		mes "^777777He nods at the iron door.^000000 I haven't been up there in a while. It's a long way, and at the " +
+			"top of it there's only the one thing to do.";
+	}
+	if (#Heartsparks > 0) {
+		next;
+		mes "[Harbard]";
+		mes "What have you got in your... ^777777He has seen your Heartsparks. He looks at the small anvil, under " +
+			"its cloth, and then he looks at the weather.^000000 It's holding up.";
+	}
+	close;
+
+S_Start:
+	mes "^777777He has a broom in one hand and a hammer in the other, and it's not the broom he's using.^000000 I " +
+		"was going to tidy up. I got as far as the ^0000FFshelves^000000.";
+	next;
+	mes "[Harbard]";
+	mes "I make a drawing first. Always. I draw what it's ^0000FFfor^000000, and then I start, and I get it as far " +
+		"as the last bit. And then I look at it, and I can see how it's going to go wrong. So I put it on a shelf, " +
+		"to think about.";
+	next;
+	mes "[Harbard]";
+	mes "And some of them ^0000FFgot tired of waiting^000000. ^777777He's looking at your coat.^000000 They went out " +
+		"as they were. No last bit. You've met five of them. You'll have been polite, I'm sure, up to a point.";
+	next;
+	mes "[Harbard]";
+	mes "I've got what they left on the shelves. And I've got the five drawings. I ^0000FFhad^000000 the five " +
+		"drawings. ^777777He points the hammer at the chimney.^000000 It draws. They're all over the hall.";
+	next;
+	mes "[Harbard]";
+	mes "I'd like them back with whoever they belong to. There's a nail over each shelf. I'd do it myself. " +
+		"^777777He doesn't say anything for a bit.^000000 ^0000FFI'd have to look at them.^000000";
+	next;
+	if (select("I'll do it:Not now") == 2)
+		close;
+	setquest 90627;
+	A6Shelf = 0;
+	callfunc "F_SmithMarks";
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "They're on your map, the drawings and the shelves. And mind the ^0000FFhearths^000000. Everything in here's " +
+		"in a bad mood, but it's a lot softer when it's hot.";
+	close;
+
+S_Done:
+	mes "^777777He hears you coming, and he puts the hammer down before you're there.^000000 ^0000FFAll five?^000000";
+	next;
+	mes "[Harbard]";
+	mes "She was for people who are late getting home. ^777777He counts on his fingers, and he starts with the " +
+		"thumb.^000000 And he was so that everybody'd get the same amount of day. And that one only had to stand in " +
+		"the sea with his arms out.";
+	next;
+	mes "[Harbard]";
+	mes "Somebody was going to remember what they were all called. And somebody was going to go around and " +
+		"^0000FFask, first^000000, before there was any fighting. ^777777He has no fingers left on that hand.^000000 " +
+		"They weren't bad ideas.";
+	next;
+	.@say = select("They were good ideas:They tried to kill me:So finish them");
+	mes "[Harbard]";
+	if (.@say == 1)
+		mes "They were, weren't they? ^777777He says it to the anvil.^000000 I only ever see the end of a thing. I " +
+			"forget I was pleased with it.";
+	else if (.@say == 2)
+		mes "They would have. ^0000FFThe last bit's the bit where you put that right.^000000 It takes about a " +
+			"minute. I had nine hundred years.";
+	else
+		mes "^777777He laughs. It surprises both of you.^000000 You can't finish somebody who's already out the " +
+			"door. You'd have to ^0000FFask them back in^000000.";
+	next;
+	mes "[Harbard]";
+	mes "I couldn't bear to look at them, and you went and hung them up. ^777777He picks up the broom. He holds it " +
+		"as if it's the other thing.^000000 I might ^0000FFhave people over^000000. I've never done that. I don't " +
+		"know that they'd come.";
+	next;
+	if (!callfunc("F_ChairReward", "Harbard", 60850))
+		close;
+	if (checkquest(90627) != 1)
+		close;
+	completequest 90627;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 128, 300, "Unfinished";
+	callfunc "F_SelvageGrows";
+	callfunc "F_SmithMarks";
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "Let me think about it. ^777777He sees your face.^000000 ^0000FFNot for nine hundred years.^000000 I'll let " +
+		"you know.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90626) == 2 && checkquest(90627) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90627) == 1 && A6Shelf >> 5 == 31";
+	end;
+}
+
+// F_SmithMarks: the drawings and the shelves that are left in Unfinished, on the attached player's minimap and, the
+// drawings, on the floor, and the anvils while A Proper Apprentice has a use for them.
+function	script	F_SmithMarks	{
+	if (strcharinfo(3) != "a6_smith")
+		return;
+	.@on = checkquest(90627) == 1;
+	for (.@k = 0; .@k < 5; .@k++) {
+		.@lies = .@on && !(A6Shelf & 1 << getvariableofnpc(.Of[.@k], "SmithDrawing"));
+		if (.@lies)
+			cloakoffnpcself "Drawing#" + .@k;
+		else
+			cloakonnpcself "Drawing#" + .@k;
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Drawing#" + .@k;
+		viewpoint .@lies ? 1 : 2, .@x, .@y, 206 + .@k, 0xFFCC44;
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Shelf#" + .@k;
+		viewpoint .@on && !(A6Shelf & 32 << .@k) ? 1 : 2, .@x, .@y, 211 + .@k, 0x99CCFF;
+	}
+	.@nail = checkquest(99021) == 1 && A6Nail < 3;
+	for (.@k = 1; .@k <= 8; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Anvil#" + .@k;
+		viewpoint .@nail ? 1 : 2, .@x, .@y, 215 + .@k, 0xFF9966;
+	}
+	return;
+}
+
+-	script	Smithy	-1,{
+OnInit:
+	// What's on each drawing, its name in a menu, what became of it, and what it was going to be: the Moonlit Lady, the
+	// Sun King, the Drowned Tyrant, the Pale King and the Valkyrie Queen. Its quest log entry is 97128 on, in that
+	// order.
+	setarray $@DrawnOn$[0],
+		"A sheet of paper, singed along one edge. It's a woman on a dark road, walking ahead, and she's holding a " +
+			"lantern up behind her, where it's no use to her at all. Underneath: \"^0000FFFOR WHOEVER'S LATE GETTING " +
+			"HOME.^777777\"",
+		"A sheet of paper, singed along one edge. It's a man standing very straight in the middle of a field, with " +
+			"numbers in a ring around him. There's a line on the grass from his feet to the 3. Underneath: " +
+			"\"^0000FFSO EVERYBODY GETS THE SAME.^777777\"",
+		"A sheet of paper, singed along one edge. It's a man up to his waist in water, with his arms out as wide as " +
+			"they go. Behind his back there are a lot of small boats, and they're asleep. Underneath: \"^0000FFHE " +
+			"ONLY HAS TO STAND THERE.^777777\"",
+		"A sheet of paper, singed along one edge. It's a man with a list that goes down to the floor and out of the " +
+			"picture. He's reading from it, and there are people looking up, one for each line. Underneath: " +
+			"\"^0000FFSOMEBODY SHOULD KNOW.^777777\"",
+		"A sheet of paper, singed along one edge. It's a woman at a door, with her helmet under her arm and her " +
+			"spear against the wall. She's about to knock. Underneath: \"^0000FFSHE ASKS FIRST.^777777\"";
+	setarray $@DrawnShort$[0], "For whoever's late getting home", "So everybody gets the same", "He only has to " +
+		"stand there", "Somebody should know", "She asks first";
+	setarray $@Became$[0],
+		"A fan, and a bell, and a mask that smiles. You know whose they are. ^0000FFShe walked ahead, and people " +
+			"followed the light, and nobody ever saw them again.^777777",
+		"A crown with rays on it, and a crook. You know whose they are. ^0000FFHe wouldn't let the day end, once it " +
+			"was his.^777777",
+		"A captain's coat, and it's wet. It'll always be wet. You know whose it is. ^0000FFHe held on to every ship " +
+			"that came in, and he let the sea in after them.^777777",
+		"A black crown, and a horse's bridle. You know whose they are. ^0000FFHe called everybody back that he could " +
+			"think of, and he forgot his own name.^777777",
+		"A helmet with a wing on each side, one of them bent. You know whose it is. ^0000FFShe'd stopped asking " +
+			"anybody anything.^777777";
+	setarray $@Meant$[0], "If she'd turned around once, she'd have seen how far behind they were.",
+		"He'd only have had to move his feet.",
+		"His arms were the wrong way around. That's all it was.",
+		"There's room for one more line, at the very bottom.",
+		"Her hand's up. It's a very small door.";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_smith")
+		callfunc "F_SmithMarks";
+	end;
+
+// The nail for That'll Do goes the way of whoever carries it.
+OnPCTemperEvent:
+	if (checkquest(99021) != 1 || A6Nail == 7)
+		end;
+	switch (@Temper) {
+	case TEMPER_HOT:
+		@nailhit = 0;
+		dispbottom "A Proper Apprentice: the iron glows, and so do you. " + (A6Nail == 3 ? "It's hammered. Stay out " +
+			"of the water, and let it cool." : "Take it to one of the anvils on your map, before it's cold."), 0xFFB366;
+		end;
+	case TEMPER_HARD:
+		if (A6Nail != 3)
+			dispbottom "A Proper Apprentice: it has gone cold, and so have you. You can go back into the fire in 12 " +
+				"seconds.", 0x99CCFF;
+		else {
+			A6Nail = 7;
+			questinfo_refresh;
+			specialeffect2 EF_GUARD;
+			dispbottom "A Proper Apprentice: it has cooled by itself, all the way through. That's a nail. Show it to " +
+				"That'll Do, in the yard.", 0xFFE070;
+		}
+		end;
+	case TEMPER_BRITTLE:
+		dispbottom "A Proper Apprentice: that went into the water too soon. It'd snap. Heat it again, and it's as it " +
+			"was.", 0xFFAA66;
+	}
+	end;
+}
+
+//===== A Proper Apprentice ==================================
+-	script	SmithAnvil	-1,{
+	if (checkquest(99021) != 1 || A6Nail >= 3) {
+		mes "^777777An anvil. The middle of it's shiny.^000000";
+		close;
+	}
+	if (!getstatus(SC_GLOWING)) {
+		mes "^777777You put the iron on the anvil. It's cold, and it isn't going to do anything for you. ^0000FFStep " +
+			"into a hearth with it^777777, one that's burning, and be quick.^000000";
+		close;
+	}
+	if (@nailhit) {
+		dispbottom "That's as much as it takes in one heat. Let it cool, and heat it again.", 0xFFAA66;
+		end;
+	}
+	@nailhit = 1;
+	A6Nail |= A6Nail & 1 ? 2 : 1;
+	callfunc "F_SmithMarks";
+	specialeffect EF_REPAIRWEAPON;
+	soundeffect "black_hammerfall.wav", 0;
+	dispbottom "A Proper Apprentice: " + (A6Nail == 3 ? "and that's the head. Now leave it alone. Stay out of the " +
+		"water until it has cooled by itself." : "that's the point. It takes another heat for the head."), 0x99CCFF;
+	end;
+}
+a6_smith,40,78,4	duplicate(SmithAnvil)	Anvil#1	CLEAR_NPC
+a6_smith,40,140,4	duplicate(SmithAnvil)	Anvil#2	CLEAR_NPC
+a6_smith,55,211,4	duplicate(SmithAnvil)	Anvil#3	CLEAR_NPC
+a6_smith,117,258,4	duplicate(SmithAnvil)	Anvil#4	CLEAR_NPC
+a6_smith,198,249,4	duplicate(SmithAnvil)	Anvil#5	CLEAR_NPC
+a6_smith,248,190,4	duplicate(SmithAnvil)	Anvil#6	CLEAR_NPC
+a6_smith,254,120,4	duplicate(SmithAnvil)	Anvil#7	CLEAR_NPC
+a6_smith,254,58,4	duplicate(SmithAnvil)	Anvil#8	CLEAR_NPC
+
+a6_smith,108,46,5	script	That'll Do#sm	4_M_FAIRYKID4,{
+	mes "[That'll Do]";
+	switch (checkquest(99021)) {
+	case -1:
+		callsub S_Start;
+	case 1:
+		if (A6Nail == 7)
+			callsub S_Done;
+		mes A6Nail == 3 ? "It's got a point and it's got a head! ^0000FFNow don't do anything.^000000 Heat it once " +
+			"more, if you have to, and then stay out of the tubs, and let it get cold by itself. That's the hard " +
+			"part. He never could." :
+			A6Nail & 1 ? "That's a point! Now the ^0000FFhead^000000. Into a hearth with it again, and onto an anvil." :
+			"^0000FFInto a hearth, and I mean into it.^000000 You'll glow. Then onto the nearest anvil, before you " +
+			"stop.";
+		mes "^777777(You take half again as much damage while you glow. Clear the place first.)^000000";
+		close;
+	}
+	mes "^777777He's looking up at the chimney. There's a nail in it, and there's nothing on the nail.^000000 I keep " +
+		"telling him we could ^0000FFhang something up^000000. He says he's thinking about it.";
+	callsub S_Trade;
+	close;
+
+S_Start:
+	mes "^0000FFThat'll do.^000000 ^777777He isn't saying it to you. He's saying it to a poker.^000000 That's what " +
+		"I'm small god of. I've been apprenticed here nine hundred years. He took me on so that there'd be somebody " +
+		"around to say it.";
+	next;
+	mes "[That'll Do]";
+	mes "And I do say it! He'll be at something, and it's perfect, and I say, that'll do. And he says, ^0000FFjust " +
+		"the last bit^000000. And then it goes on the shelf.";
+	next;
+	mes "[That'll Do]";
+	mes "So I've never finished anything either. You can't, can you, when the master hasn't. ^777777He looks around, " +
+		"and then he takes a bit of bar iron out of his sleeve.^000000 I'd like to see one. ^0000FFJust once. A " +
+		"nail.^000000";
+	next;
+	mes "[That'll Do]";
+	mes "Heat it, and hammer a point. Heat it, and hammer a head. And then you let it ^0000FFcool by itself^000000. " +
+		"If it goes into the water hot, it'll snap. Everybody puts it in the water. They can't wait.";
+	next;
+	if (select("I'll make you a nail:Not now") == 2)
+		close;
+	setquest 99021;
+	A6Nail = 0;
+	callfunc "F_SmithMarks";
+	questinfo_refresh;
+	mes "[That'll Do]";
+	mes "You'll have to take it into the hearth yourself. The tongs, um. ^777777He looks down the hall.^000000 The " +
+		"tongs aren't helping, at the moment.";
+	close;
+
+S_Done:
+	mes "Is it... ^777777He doesn't take it. He walks around your hand.^000000 It's got a point. It's got a head. " +
+		"It's cold. ^0000FFWhat's left to do on it?^000000";
+	next;
+	select "Nothing";
+	mes "[That'll Do]";
+	mes "Nothing. ^777777He sits down on the floor. Then he gets up again.^000000 I've got to say it. I've been " +
+		"practicing.";
+	next;
+	callfunc "F_SideDone", 99021, "#AnvilLegacy", 256, 250, "A Proper Apprentice";
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 500000;
+	getitem 60850, 5;	// Anvil Tempering Stone
+	questinfo_refresh;
+	mes "[That'll Do]";
+	mes "^0000FFThat'll do.^000000";
+	next;
+	mes "[That'll Do]";
+	mes "^777777He takes the nail, and he hits it into the chimney with the flat of his hand. It goes in all the way " +
+		"to the head.^000000 There. Now ^0000FFthere's something in this place that's done^000000. He'll have to " +
+		"walk past it every day.";
+	close;
+
+// What comes off Odds and Ends
+S_Trade:
+	.@bits = callfunc("F_Have", 60863);
+	if (!.@bits)
+		return;
+	next;
+	mes "[That'll Do]";
+	mes "Is that off the thing at the end? He won't have it back. I'd say it'll do. ^0000FF" + .Stones + " " +
+		getitemname(60850) + "s^000000 for each.";
+	next;
+	if (select(.@bits > 1 ? "Give him all " + .@bits : "Give it to him", "Keep it") == 2)
+		close;
+	callfunc "F_Take", 60863, .@bits;
+	callfunc "F_GiveOrDrop", 60850, .@bits * .Stones;
+	mes "[That'll Do]";
+	mes "^777777He turns it over, and he holds it against something else, and it fits.^000000 See? He'd have thought " +
+		"about that for a year.";
+	return;
+
+OnInit:
+	.Stones = 3;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90626) == 2 && checkquest(99021) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99021) == 1 && A6Nail == 7";
+	end;
+}
+
+//===== Odds and Ends ========================================
+// It's made of what was left over from five bosses, and it uses one part at a time. Whatever part it's using comes off
+// for good if it's hit hard enough while it glows, or once while it's brittle.
+-	script	OddsFight	-1,{
+OnInit:
+	.Map$ = "a6_smith";
+	.Mob = 31989;
+	.Caller = 31985;	// Filings, which the jaw calls
+	.X = 242;
+	.Y = 62;
+	.Range = 30;	// as far as the hearth and the tub nearest to where it stands
+	setarray .Part$[0], "the Pack Leader's jaw", "the Tomb Lord's wrappings", "the Reef Horror's arm", "the Head " +
+		"Jailer's axe", "a Queen's Guard's feathers";
+	setarray .Warns$[0], "It's calling the Filings.", "Get out from under them.", "It has you. Now get away from it.",
+		"Don't stand in line with it.", "Keep moving.";
+	setarray .Cells[1], 1, 3, 1, 1;	// around the middle of each of its marks, for all but the jaw
+	setarray .Hurts[1], 15, 35, 30, 25;
+	.Lands = 1400;	// milliseconds from a mark to its blow
+	// In half seconds: how long it uses a part, how often it does something with it, how long it holds still for the
+	// arm and the axe, and how long the wrappings hold somebody
+	.Uses = 18;
+	setarray .Every[0], 18, 9, 9, 9, 4;
+	.Holds = 3;
+	.Wraps = 6;
+	.Breaks = 3;	// the percent of its Max HP it has to lose while it glows, for a part to come off
+	.Loses = 20;	// how much RES and MRES go with each
+	.Calls = 3;	// how many Filings a call brings, and how many of them there are at most
+	.Most = 6;
+	.IdleFor = 60;
+	initnpctimer;
+	end;
+
+// One that it called fell.
+OnFiling:
+	end;
+
+OnTimer500:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		mapannounce .Map$, "At the east end of the hall something is getting up, one piece at a time. None of the " +
+			"pieces are from the same thing.", bc_map, 0xFFB366;
+		callsub S_NextPart;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor * 2) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range)
+		unitslide .Boss, .X, .Y;
+	callsub S_Temper;
+	if (.Off == 31) {
+		if (!.@mob[UMOB_STRUCK])
+			sc_start SC_STRUCK, 60000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .Boss;
+		return;
+	}
+	if (.Wrapping) {
+		if (!--.Wrapping)
+			callsub S_Wrap;
+	}
+	if (.Holding) {
+		if (--.Holding)
+			return;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (++.Beat >= .Uses)
+		callsub S_NextPart;
+	else if ((.Beat + .Every[.Part] - 3) % .Every[.Part] == 0)
+		callsub S_Use, .@mob[UMOB_X], .@mob[UMOB_Y];
+	return;
+
+// S_Temper: whether the part it's using has just come off.
+S_Temper:
+	getunitdata .Boss, .@mob;
+	.@now = gettemper(.Boss);
+	.@was = .Temper;
+	.Temper = .@now;
+	.@hp = .@mob[UMOB_HP];
+	.@broken = gettemperbreaks(.Boss);
+	// One hit while it's brittle does it, and so does enough of them while it glows.
+	.@off = .@broken > .Broken || (.@was == TEMPER_HOT && .Since - .@hp >= .@mob[UMOB_MAXHP] / 100 * .Breaks);
+	.Broken = .@broken;
+	if (.@now == TEMPER_HOT && .@was != TEMPER_HOT) {
+		.Since = .@hp;
+		if (.Off != 31)
+			unittalk .Boss, "Odds and Ends : (It glows. Now's the time.)";
+	}
+	if (.Off == 31 || !.@off)
+		return;
+	.Since = .@hp;
+	.Off |= 1 << .Part;
+	// From what it started with: while it's Struck, it has none to read.
+	setunitdata .Boss, UMOB_RES, getmonsterinfo(.Mob, MOB_RES) - .Loses * callfunc("F_BitCount", .Off);
+	setunitdata .Boss, UMOB_MRES, getmonsterinfo(.Mob, MOB_MRES) - .Loses * callfunc("F_BitCount", .Off);
+	specialeffect EF_CRASHEARTH, AREA, .Boss;
+	mapannounce .Map$, "Off comes " + .Part$[.Part] + "! " + (.Off == 31 ? "That was the last of it. There's nothing " +
+		"left on it but rivets." : callfunc("F_BitCount", .Off) + " of 5."), bc_map, 0xFFE070;
+	callsub S_NextPart;
+	return;
+
+// S_NextPart: it takes up another of the parts that it still has.
+S_NextPart:
+	.Beat = .Wrapping = 0;
+	if (.Holding) {
+		.Holding = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	}
+	if (.Off == 31)
+		return;
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (!(.Off & 1 << .@k) && .@k != .Part)
+			.@left[.@n++] = .@k;
+	}
+	if (.@n)	// otherwise it's down to its last one
+		.Part = .@left[rand(.@n)];
+	unittalk .Boss, "Odds and Ends : (It's using " + .Part$[.Part] + ".)";
+	return;
+
+// S_Use <x>, <y>: it does something with the part it's using, from where it stands.
+S_Use:
+	.@x = getarg(0);
+	.@y = getarg(1);
+	if (.Part == 0) {
+		.@n = .Most - mobcount(.Map$, "OddsFight::OnFiling");
+		if (.@n > .Calls)
+			.@n = .Calls;
+		if (.@n <= 0)
+			return;
+		areamonster .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "Filings", .Caller, .@n, "OddsFight::OnFiling";
+		copyarray .@gids, $@mobid, .@n;
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_Lesser", .@gids[.@i], 50;
+		unittalk .Boss, "Odds and Ends : (" + .Warns$[0] + ")";
+		return;
+	}
+	.@reach = .Cells[.Part];
+	.@hurts = .Hurts[.Part];
+	if (.Part == 3) {	// a cross, three cells wide, with room for it and whoever is next to it in the middle
+		for (.@far = 3; .@far <= 9; .@far += 3) {
+			strikeground .Boss, .@x - .@far, .@y, .@reach, .Lands, .@hurts;
+			strikeground .Boss, .@x + .@far, .@y, .@reach, .Lands, .@hurts;
+			strikeground .Boss, .@x, .@y - .@far, .@reach, .Lands, .@hurts;
+			strikeground .Boss, .@x, .@y + .@far, .@reach, .Lands, .@hurts;
+		}
+	} else {
+		.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+		deletearray .WrapX;
+		deletearray .WrapY;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			if (.Part == 2) {
+				.@tries = 0;
+				do {	// next to it, wherever there's room
+					.@to = unitslide(.@aids[.@i], .@x + rand(-1, 1), .@y + rand(-1, 1));
+				} while (!.@to && ++.@tries < 20);
+				continue;
+			}
+			getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+			strikeground .Boss, .@px, .@py, .@reach, .Lands, .@hurts;
+			if (.Part == 1) {
+				.WrapX[.@w] = .@px;
+				.WrapY[.@w++] = .@py;
+				.Wrapping = 3;	// just after the marks have come down
+			}
+		}
+		if (.Part == 2)
+			strikeground .Boss, .@x, .@y, .@reach, .Lands, .@hurts;
+	}
+	if (.Part == 2 || .Part == 3) {
+		.Holding = .Holds;
+		callfunc "F_BossHold", .Boss;
+	}
+	if (.Beat < .Every[.Part])	// once for each time it takes the part up
+		unittalk .Boss, "Odds and Ends : (" + .Warns$[.Part] + ")";
+	return;
+
+// S_Wrap: the wrappings have come down, and hold whoever's still under them.
+S_Wrap:
+	for (.@k = 0; .@k < getarraysize(.WrapX); .@k++) {
+		.@n = getareaunits(BL_PC, .Map$, .WrapX[.@k] - .Cells[1], .WrapY[.@k] - .Cells[1], .WrapX[.@k] + .Cells[1],
+			.WrapY[.@k] + .Cells[1], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			attachrid .@aids[.@i];
+			sc_start SC_ANKLE, .Wraps * 500, 0, 10000, SCSTART_NOTICKDEF;
+			dispbottom "The wrappings have you by the feet.", 0xFFAA66;
+			detachrid;
+		}
+	}
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	.Fighting = .Idle = .Beat = .Wrapping = .Holding = .Off = .Part = .Temper = .Since = 0;
+	killmonster .Map$, "OddsFight::OnFiling";
+	.Broken = gettemperbreaks(.Boss);
+	if (.Boss) {
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+		setunitdata .Boss, UMOB_RES, getmonsterinfo(.Mob, MOB_RES);
+		setunitdata .Boss, UMOB_MRES, getmonsterinfo(.Mob, MOB_MRES);
+		sc_end SC_STRUCK, .Boss;
+	}
+	return;
+}
+
+// F_OddsPay <account ids>, <count>: one more Odd Bit for everybody who helped to beat it, if all five parts had come
+// off.
+function	script	F_OddsPay	{
+	if (getvariableofnpc(.Off, "OddsFight") != 31)
+		return;
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60863, 1;
+		dispbottom "All five parts came off before it fell. That's 1 more " + getitemname(60863) + " for you.",
+			0xFFE070;
+	}
+	return;
+}

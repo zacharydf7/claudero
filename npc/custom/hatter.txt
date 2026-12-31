@@ -262,7 +262,7 @@ OnInit:
 		5130, 5359, 5972, 5135, 5028, 5530, 5667, 5102, 2295, 5314, 5091, 5294, 5038, 5121, 5131, 5115, 5243, 5389,
 		5610, 5104, 5483, 5498, 5373, 5171, 5467, 18827, 5414, 5591, 2277, 5554, 5256,
 		18913, 15920, 5316, 5009, 5574, 18645, 5060, 18646, 5024, 5544, 5427, 5422,
-		5198, 19460, 18541, 5062, 5322, 18553;
+		5198, 19460, 18541, 5062, 5322, 18553, 5291;
 	setarray .Where$, "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 2", "Act 3",
 		"Act 4", "Act 5", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 1", "Act 2", "Act 2", "Act 2",
 		"Act 2", "Act 2", "Act 2", "Act 2", "Act 2", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3", "Act 3",
@@ -270,7 +270,7 @@ OnInit:
 		"Act 4", "Act 4", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5", "Act 5",
 		"Act 5", "Act 1", "Act 2", "Act 1", "Act 3", "Act 4", "Act 5", "Act 5", "Act 6", "Act 6", "Act 6",
 		"Act 6", "Act 6", "Act 6", "Act 6", "Act 6", "Act 6", "Act 6", "Act 6", "Act 6",
-		"Act 6", "Act 6", "Act 6", "Act 6";
+		"Act 6", "Act 6", "Act 6", "Act 6", "Act 6";
 	setarray .Mats$,
 		"919,30,914,50,1025,20",	// Baseball Cap: Animal Skin, Fluff, Cobweb
 		"914,40,905,30,945,20",	// Bunny Band: Fluff, Stem, Raccoon Leaf
@@ -356,21 +356,22 @@ OnInit:
 		"60836,120,60838,5",	// Little Feather Hat (the Inkwell): Folded Ballot, Gavel
 		"60847,120,60849,5",	// Straw Hat (Evenfall): Scrap of Dusk, Gilt Feather
 		"60853,120,60854,5",	// Kerchief (the Hammermill): Bolted Flour, Worn Spindle
-		"60857,120,60858,5";	// Mini Tree (the Small Country): Painted Splinter, Mouser's Bell
+		"60857,120,60858,5",	// Mini Tree (the Small Country): Painted Splinter, Mouser's Bell
+		"60862,120,60863,5";	// Kettle Hat (the Smithy): Unfinished Nail, Odd Bit
 	setarray .Zeny, 20000, 15000, 15000, 40000, 60000, 60000, 80000, 100000, 100000, 60000, 100000, 150000, 200000,
 		15000, 15000, 25000, 30000, 35000, 50000, 60000, 40000, 50000, 60000, 80000, 70000, 80000, 120000, 120000,
 		70000, 80000, 80000, 110000, 110000, 120000, 130000, 180000, 180000, 200000, 120000, 120000, 130000, 160000,
 		160000, 170000, 170000, 190000, 260000, 260000, 280000, 180000, 190000, 200000, 240000, 250000, 260000, 260000,
 		280000, 380000, 400000, 420000, 300000, 300000, 300000, 300000, 300000, 350000,
 		400000, 450000, 500000, 550000, 600000, 650000, 700000, 750000, 800000, 850000, 900000, 950000, 1000000,
-		1050000, 1100000, 1150000, 1200000;
+		1050000, 1100000, 1150000, 1200000, 1250000;
 	// Each hat's costume (db/import/item_db.yml), in the same order.
 	setarray .Costume, 60137, 60138, 60139, 60140, 60141, 60142, 60143, 60144, 60145, 60148, 60149, 60150, 60151, 60223,
 		60224, 60225, 60226, 60227, 60228, 60229, 60230, 60231, 60232, 60233, 60234, 60235, 60236, 60237, 60238, 60239,
 		60240, 60241, 60242, 60243, 60244, 60245, 60246, 60247, 60248, 60249, 60250, 60251, 60252, 60253, 60254, 60255,
 		60256, 60257, 60258, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60274,
 		60275, 60276, 60473, 60545, 60573, 60593, 60732, 60736, 60741, 60783, 60787, 60792, 60796, 60800, 60816,
-		60825, 60831, 60835, 60839, 60851, 60856, 60860;
+		60825, 60831, 60835, 60839, 60851, 60856, 60860, 60864;
 	// The quest a character must finish to see a hat, by the hat's index: Emberfall's, the Glassfall's, the
 	// Tidefall's and Soulfall's wait for the Valkyrie Queen, Skyfall's for An Empty Chair (vault_orders.txt), the
 	// Forge's Heart's for The Last Order (forges_heart.txt), the Two Vales' for Dan (two_vales.txt), the Raising
@@ -380,8 +381,8 @@ OnInit:
 	// Desk's for Position Vacant (vacancy.txt), Folio's for Proof of Existence (folio.txt), Underfoot's for What Did He
 	// Lose? (underfoot.txt), the Bottom Drawer's for Five Wills (drawer.txt), the Inkwell's for Counting Heads
 	// (inkwell.txt) Evenfall's for No Such Address (evenfall.txt)
-	// the Hammermill's for Hired Hand (hammermill.txt), and the Small Country's for The World at Knee Height
-	// (small_country.txt).
+	// the Hammermill's for Hired Hand (hammermill.txt), the Small Country's for The World at Knee Height
+	// (small_country.txt), and the Smithy's for Unfinished (smithy.txt).
 	.HatUnlock[inarray(.Hats, 5414)] = 90404;
 	.HatUnlock[inarray(.Hats, 5591)] = 90404;
 	.HatUnlock[inarray(.Hats, 5554)] = 90404;
@@ -404,6 +405,7 @@ OnInit:
 	.HatUnlock[inarray(.Hats, 5062)] = 90624;
 	.HatUnlock[inarray(.Hats, 5322)] = 90625;
 	.HatUnlock[inarray(.Hats, 18553)] = 90626;
+	.HatUnlock[inarray(.Hats, 5291)] = 90627;
 	// Each Venture's mastery costume (L_Venture), by the Venture's number (ventures.txt).
 	setarray .VenCostume[1], 60214, 60215, 60216, 60217, 60218, 60219, 60220, 60221;
 	.AlbumCostume = 60222;	// for every album set of all five acts full (L_Venture)

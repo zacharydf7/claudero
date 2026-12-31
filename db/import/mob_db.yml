@@ -34079,6 +34079,260 @@ Body:
       - Item: Mouser_Card
         Rate: 1
         StealProtected: true
+  # The Smithy (a6_smith, npc/custom/smithy.txt, #313). temper.hpp is what Smithy does.
+  - Id: 31984
+    AegisName: A6_FIREDOG
+    Name: Firedog
+    Level: 267
+    Hp: 8600000
+    BaseExp: 950000
+    JobExp: 1225500
+    Attack: 6600
+    Attack2: 660
+    Defense: 560
+    MagicDefense: 28
+    Resistance: 120
+    MagicResistance: 120
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1020
+    AttackMotion: 504
+    ClientAttackMotion: 360
+    DamageMotion: 360
+    Ai: 13
+    Smithy: Burns
+    Drops:
+      - Item: Unfinished_Nail
+        Rate: 3000
+      - Item: Firedog_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31985
+    AegisName: A6_FILINGS
+    Name: Filings
+    Level: 267
+    Hp: 5900000
+    BaseExp: 535000
+    JobExp: 690150
+    Attack: 6400
+    Attack2: 640
+    Defense: 520
+    MagicDefense: 22
+    Resistance: 80
+    MagicResistance: 80
+    Str: 266
+    Agi: 266
+    Vit: 162
+    Int: 176
+    Dex: 310
+    Luk: 122
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Insect
+    Element: Wind
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1228
+    AttackMotion: 528
+    ClientAttackMotion: 360
+    DamageMotion: 288
+    Ai: 13
+    Smithy: Clings
+    Drops:
+      - Item: Unfinished_Nail
+        Rate: 1800
+      - Item: Filings_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31986
+    AegisName: A6_TONGS
+    Name: Tongs
+    Level: 269
+    Hp: 17000000
+    BaseExp: 1830000
+    JobExp: 2360700
+    Attack: 7700
+    Attack2: 770
+    Defense: 1160
+    MagicDefense: 32
+    Resistance: 430
+    MagicResistance: 110
+    Str: 268
+    Agi: 268
+    Vit: 164
+    Int: 178
+    Dex: 312
+    Luk: 124
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 2016
+    AttackMotion: 676
+    ClientAttackMotion: 672
+    DamageMotion: 480
+    Ai: 13
+    Smithy: Feeds
+    Drops:
+      - Item: Unfinished_Nail
+        Rate: 4500
+      - Item: Tongs_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31987
+    AegisName: A6_PILOT_LIGHT
+    Name: Pilot Light
+    Level: 268
+    Hp: 10800000
+    BaseExp: 1180000
+    JobExp: 1522200
+    Attack: 6200
+    Attack2: 620
+    Defense: 620
+    MagicDefense: 62
+    Resistance: 110
+    MagicResistance: 410
+    Str: 267
+    Agi: 267
+    Vit: 163
+    Int: 177
+    Dex: 311
+    Luk: 123
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1020
+    AttackMotion: 504
+    ClientAttackMotion: 360
+    DamageMotion: 288
+    Ai: 05
+    Smithy: Lights
+    Drops:
+      - Item: Unfinished_Nail
+        Rate: 3500
+      - Item: Pilot_Light_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31988
+    AegisName: A6_DROP_FORGE
+    Name: Drop Forge
+    Level: 270
+    Hp: 15000000
+    BaseExp: 1950000
+    JobExp: 2515500
+    Attack: 8100
+    Attack2: 810
+    Defense: 1240
+    MagicDefense: 26
+    Resistance: 450
+    MagicResistance: 120
+    Str: 269
+    Agi: 269
+    Vit: 165
+    Int: 179
+    Dex: 313
+    Luk: 125
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 230
+    AttackDelay: 720
+    AttackMotion: 576
+    ClientAttackMotion: 432
+    DamageMotion: 336
+    Ai: 13
+    Smithy: Hard
+    Drops:
+      - Item: Unfinished_Nail
+        Rate: 5000
+      - Item: Drop_Forge_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31989
+    AegisName: A6_ODDS_AND_ENDS
+    Name: Odds and Ends
+    Level: 271
+    Hp: 2400000000
+    BaseExp: 11700000
+    JobExp: 15093000
+    Attack: 9700
+    Attack2: 4400
+    Defense: 1120
+    MagicDefense: 66
+    Resistance: 250
+    MagicResistance: 250
+    Str: 282
+    Agi: 282
+    Vit: 188
+    Int: 272
+    Dex: 334
+    Luk: 174
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 772
+    ClientAttackMotion: 576
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Odd_Bit
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 5000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Crazy_Quilt
+        Rate: 150
+      - Item: Odds_and_Ends_Card
+        Rate: 1
+        StealProtected: true
+  # What two of the Smithy's monsters look like: official sprites in the smithy's colors (deploy/sprites)
+  - Id: 31686
+    AegisName: SMITH_TONGS
+    Name: Tongs
+    Level: 269
+  - Id: 31687
+    AegisName: SMITH_FORGE
+    Name: Drop Forge
+    Level: 270
   # What the Small Country's scenery looks like where it stands, and over somebody's head (deploy/sprites, scenery.hpp)
   - Id: 31676
     AegisName: SMALL_MOUNTAIN

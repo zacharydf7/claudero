@@ -6105,6 +6105,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.pin_event_name;
 	case NPCE_BLOW:
 		return script_config.blow_event_name;
+	case NPCE_TEMPER:
+		return script_config.temper_event_name;
 	case NPCE_IDENTIFY:
 		return script_config.identify_event_name;
 	case NPCE_STATCALC:

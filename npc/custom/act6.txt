@@ -4100,6 +4100,172 @@ a6_small,368,368,4,4	monster	Kickball	31980,1,5000,3000
 a6_small,200,196,18,18	monster	Kickball	31980,5,15000,5000
 a6_small,200,196,0,0	boss_monster	Mouser	31983,1,3600000,600000
 
+//===== The Smithy ===========================================
+// Packs that share a cell, one of them Hallmarked, as on the other maps of the Last Anvil, with something quick, something
+// heavy and a cloud of Filings to lead past a hearth together (temper.hpp). None of them start on the coals, in a tub or in
+// the yard. Odds and Ends has the hall's east end, and a hearth and a tub of its own.
+a6_smith,110,263,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,110,263,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,123,241,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,123,241,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,123,241,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,134,264,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,134,264,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,160,242,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,160,242,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,165,261,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,165,261,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,179,248,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,179,248,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,179,248,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,184,269,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,184,269,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,206,243,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,206,243,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,49,227,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,49,227,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,69,218,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,69,218,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,69,218,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,78,236,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,78,236,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,99,221,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,99,221,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,118,220,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,118,220,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,142,233,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,142,233,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,142,233,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,156,220,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,156,220,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,182,229,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,182,229,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,207,224,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,207,224,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,237,212,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,237,212,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,237,233,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,237,233,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,237,233,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,34,183,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,34,183,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,46,208,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,46,208,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,72,198,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,72,198,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,91,197,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,91,197,4,4	monster	Filings	31985,3,5000,3000
+a6_smith,200,205,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,200,205,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,200,205,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,221,196,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,221,196,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,221,196,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,257,197,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,257,197,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,257,197,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,30,158,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,30,158,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,30,158,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,50,153,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,50,153,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,50,153,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,52,174,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,52,174,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,72,177,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,72,177,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,72,177,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,72,153,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,72,153,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,72,153,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,210,180,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,210,180,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,210,180,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,225,158,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,225,158,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,230,179,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,230,179,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,230,179,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,258,174,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,258,174,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,258,174,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,36,136,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,36,136,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,56,134,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,56,134,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,56,134,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,76,123,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,76,123,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,76,123,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,223,133,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,223,133,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,223,133,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,241,147,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,241,147,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,262,142,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,262,142,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,262,142,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,33,109,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,33,109,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,66,105,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,66,105,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,66,105,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,214,115,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,214,115,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,214,115,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,229,94,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,229,94,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,229,94,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,237,116,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,237,116,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,267,110,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,267,110,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,267,110,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,35,89,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,35,89,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,35,89,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,40,70,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,40,70,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,57,85,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,57,85,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,57,85,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,78,89,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,78,89,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,78,89,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,84,70,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,84,70,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,214,76,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,214,76,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,214,76,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,247,86,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,247,86,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,247,86,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,266,86,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,266,86,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,269,63,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,269,63,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,269,63,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,40,47,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,40,47,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,40,47,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,56,36,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,56,36,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,56,36,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,65,54,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,65,54,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,220,48,4,4	monster	Firedog	31984,2,5000,3000
+a6_smith,220,48,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,220,48,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,265,39,4,4	monster	Drop Forge	31988,1,5000,3000
+a6_smith,265,39,4,4	monster	Pilot Light	31987,1,5000,3000
+a6_smith,265,39,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,33,28,4,4	monster	Tongs	31986,1,5000,3000
+a6_smith,33,28,4,4	monster	Filings	31985,2,5000,3000
+a6_smith,33,28,4,4	monster	Firedog	31984,1,5000,3000
+a6_smith,236,29,4,4	monster	Drop Forge	31988,2,5000,3000
+a6_smith,236,29,4,4	monster	Filings	31985,1,5000,3000
+a6_smith,242,62,0,0	boss_monster	Odds and Ends	31989,1,3600000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -4109,32 +4275,33 @@ OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small";
+		"a6_mill", "a6_small", "a6_smith";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
-		"The Inkwell", "Evenfall", "The Hammermill", "The Small Country";
+		"The Inkwell", "Evenfall", "The Hammermill", "The Small Country",
+		"The Smithy";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251, 255, 259, 263;
+		251, 255, 259, 263, 267;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255, 259, 263, 267;
+		255, 259, 263, 267, 271;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
-	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt),
-	// the Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
-	// Anvil opens with Mind the Blow (anvil.txt), the Hammermill with No Such Address, and the Small Country
-	// with Hired Hand (evenfall.txt).
+	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt), the
+	// Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
+	// Anvil opens with Mind the Blow (anvil.txt), the Hammermill with No Such Address, and the Small Country with Hired
+	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619, 90623, 90624, 90625;
+		90616, 90618, 90619, 90623, 90624, 90625, 90626;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small";
+		"a6_mill", "a6_small", "a6_smith";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103, 214, 190, 46;
+		103, 214, 190, 46, 44;
 	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172, 258,
-		204;
+		204, 54;
 	end;
 }
 
@@ -4160,6 +4327,7 @@ a6_ink,103,24,4	duplicate(Waypoint)	Waypoint#516	1_JOURNEY_STONE_D,3,3
 a6_even,214,176,4	duplicate(Waypoint)	Waypoint#517	1_JOURNEY_STONE_D,3,3
 a6_mill,190,262,4	duplicate(Waypoint)	Waypoint#518	1_JOURNEY_STONE_D,3,3
 a6_small,46,208,4	duplicate(Waypoint)	Waypoint#519	1_JOURNEY_STONE_D,3,3
+a6_smith,44,58,4	duplicate(Waypoint)	Waypoint#520	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -4171,8 +4339,9 @@ a6_small,46,208,4	duplicate(Waypoint)	Waypoint#519	1_JOURNEY_STONE_D,3,3
 // Selvage, it's the Long Desk, the ribbon in that one's west goes down to Folio, and the gap behind the last book on
 // Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt),
 // and in the east of that the ink has come through from the Inkwell (drawer.txt). Down the lane in the southwest of
-// Selvage it's Evenfall, and at the end of its road south the Hammermill, and
-// over the bridge in that one's east the Small Country, in the barn. The barn's back door, to the yard, isn't open yet.
+// Selvage it's Evenfall, at the end of its road south the Hammermill, and over the bridge in that one's east the Small
+// Country, in the barn. The barn's back door, in the east, leads across the yard to the Smithy. The way up its chimney
+// isn't open yet.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -4204,6 +4373,8 @@ a6_even,190,18,0	warp	a6_even_mill	2,1,a6_mill,176,312
 a6_mill,176,322,0	warp	a6_mill_even	2,1,a6_even,190,27
 a6_mill,342,104,0	warp	a6_mill_small	1,2,a6_small,22,200
 a6_small,12,200,0	warp	a6_small_mill	1,2,a6_mill,334,104
+a6_small,388,196,0	warp	a6_small_smith	1,2,a6_smith,24,48
+a6_smith,12,48,0	warp	a6_smith_small	1,2,a6_small,378,196
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

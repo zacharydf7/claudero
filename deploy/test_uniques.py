@@ -253,6 +253,7 @@ class EffectTests(unittest.TestCase):
                   61694: "saves a hold's goods once a day (shipgraveyard.txt)",
                   61695: "Hounds, Lookouts and Abbesses can't call others after you (F_CallHelp in area_tools.txt)",
                   61698: "isn't slowed by water (F_WaterSlow in area_tools.txt)",
+                  61799: "counts for every set (QUILT_COUNTS in uniques/build.py)",
                   61697: "Clear Notes last twice as long (S_Notes in drowned_temple.txt)",
                   61676: 'keeps the webs from slowing you (webwood.txt)'}
 
@@ -788,6 +789,16 @@ class RefineableTests(unittest.TestCase):
         self.assertEqual(bases[24321]['Type'], 'Shadowgear')
         self.assertEqual(len(shadow), 12)
         self.assertEqual({(db[p.id]['Type'], db[p.id].get('Refineable')) for p in shadow}, {('ShadowGear', True)})
+
+
+class SetTests(unittest.TestCase):
+    def test_every_set_piece_should_count_the_crazy_quilt_when_its_script_counts_the_set(self):
+        # The hand-written sets (62001 to 62021), whose scripts build.py doesn't write, as well
+        db = uniques.yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']
+        counting = [item for item in db if '.@n = isequipped(' in item.get('Script', '')]
+
+        self.assertGreater(len(counting), 200)
+        self.assertEqual([item['Id'] for item in counting if uniques.QUILT_COUNTS not in item['Script']], [])
 
 
 class EquipScriptTests(unittest.TestCase):

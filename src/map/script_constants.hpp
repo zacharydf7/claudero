@@ -903,6 +903,7 @@
 	export_constant2("bFirstBlow", SP_FIRST_BLOW);
 	export_constant2("bFromBehind", SP_FROM_BEHIND);
 	export_constant2("bStruckRate", SP_STRUCK_RATE);
+	export_constant2("bStruckCrits", SP_STRUCK_CRITS);
 	export_constant2("bHats", SP_HATS);
 	export_constant2("bSkillTime", SP_SKILL_TIME);
 
@@ -2093,6 +2094,10 @@
 	export_constant(SC_CAMP_BREAKFAST);
 	export_constant(SC_CAMP_DUMPLINGS);
 	export_constant(SC_CAMP_SKEWERS);
+	export_constant(SC_CAMP_BRITTLE);
+	export_constant(SC_GLOWING);
+	export_constant(SC_HARDENED);
+	export_constant(SC_BRITTLE);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);
@@ -11241,6 +11246,12 @@
 	export_constant(PIECE_PYRAMID);
 	export_constant(PIECE_LIGHTHOUSE);
 	export_constant(PIECE_GRAVEYARD);
+
+	// Custom: temper.hpp
+	export_constant(TEMPER_NONE);
+	export_constant(TEMPER_HOT);
+	export_constant(TEMPER_HARD);
+	export_constant(TEMPER_BRITTLE);
 
 	#undef export_constant
 	#undef export_constant2

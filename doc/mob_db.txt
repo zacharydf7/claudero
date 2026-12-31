@@ -256,6 +256,13 @@ back isn't either. 'Grips': whoever it hits can't walk for 2 seconds, once every
 
 ---------------------------------------
 
+Smithy: What the monster has to do with the Smithy's fires (custom, src/map/temper.hpp). 'Burns': it's always hot, and heats
+what it runs past. 'Clings': when one is hit, the others near it are drawn to it. 'Feeds': it winds up and throws whoever
+stands next to it toward the nearest hearth. 'Lights': it lights a cold hearth near it. 'Hard': it's hard until something
+heats it, and again once it has cooled.
+
+---------------------------------------
+
 Toy: What the monster does as one of the Small Country's toys (custom, src/map/toys.hpp). 'Colors': each one that spawns has
 one of five colors, and the element that goes with it. 'Topples': when it falls or is Struck, those within 4 cells fall over
 too, for 4 seconds, and so on. 'Flies': a hit sends it up to 8 cells away, and it Strikes what it runs into. 'Mends': it

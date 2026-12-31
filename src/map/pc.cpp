@@ -64,6 +64,7 @@
 #include "searchstore.hpp"  // struct s_search_store_info
 #include "status.hpp" // OPTION_*, struct weapon_atk
 #include "storage.hpp"
+#include "temper.hpp"
 #include "unit.hpp" // unit_stop_attack(), unit_stop_walking()
 #include "vending.hpp" // struct s_vending
 
@@ -4407,6 +4408,10 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 		case SP_STRUCK_RATE: // bonus bStruckRate,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.struck_rate += val;
+			break;
+		case SP_STRUCK_CRITS: // bonus bStruckCrits,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.struck_crits += val;
 			break;
 		case SP_LEARNS: // bonus bLearns,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
@@ -10524,6 +10529,7 @@ void pc_damage(map_session_data *sd,block_list *src,uint32 hp, uint32 sp, uint32
 		elemental_set_target(sd,src);
 
 	current_hit(*sd, *src);	// Custom: what lives in the mill's race
+	temper_hurt(*sd, src);
 
 	if(battle_config.prevent_logout_trigger&PLT_DAMAGE)
 		sd->canlog_tick = gettick();

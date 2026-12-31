@@ -2575,6 +2575,13 @@ QuestInfoList[90624] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[90627] = {
+	Title = "The Last Blow: Unfinished",
+	Description = {
+		"Harbard makes a drawing before he starts on anything, of what it's for. Five of the things he never finished got tired of waiting and left as they were, and you've fought all five. The chimney has blown their drawings all over the Smithy, across the yard from the Small Country. Find them, and hang each one over the shelf that holds what's left of the one it shows. Your map marks the drawings and the shelves, and this log keeps what's on each drawing. A wrong one comes back to you. Once all five hang, go back to Harbard in the yard, at the chimney's foot."
+	},
+	Summary = "The Smithy"
+}
 QuestInfoList[90626] = {
 	Title = "The Last Blow: The World at Knee Height",
 	Description = {
@@ -2707,6 +2714,13 @@ QuestInfoList[99018] = {
 		"Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall."
 	},
 	Summary = "Evenfall"
+}
+QuestInfoList[99021] = {
+	Title = "A Proper Apprentice",
+	Description = {
+		"That'll Do has been apprenticed at the Smithy for nine hundred years, and he has never seen anything finished. Make him a nail. Step into a burning hearth, so that the iron glows, and you with it, and hammer a point before it's cold, on one of the anvils that your map marks. Do it again for the head. Then stay out of the water until it has cooled by itself. If it goes in hot, heat it again. You take half again as much damage while you glow. He's in the yard, at the chimney's foot."
+	},
+	Summary = "The Smithy"
 }
 QuestInfoList[99020] = {
 	Title = "Lost in the Post",
@@ -3379,6 +3393,13 @@ QuestInfoList[96081] = {
 	},
 	Summary = "The Last Anvil"
 }
+QuestInfoList[96084] = {
+	Title = "Hat: Kettle Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Kettle Hat for 120 Unfinished Nail, 5 Odd Bit and 1,250,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[96083] = {
 	Title = "Hat: Mini Tree",
 	Description = {
@@ -3964,6 +3985,41 @@ QuestInfoList[97127] = {
 		"A plate, as wide as a palm, with room for a thumb. A pin, square in the middle, so that whatever's on it turns whatever it's in. A spring, a weak one, so that it comes back up by itself. A bar, a hand long, bent and smooth, because everybody's going to have hold of it. The same again, the other way around, for the other side. No lock: that's underlined twice."
 	},
 	Summary = "The Hammermill"
+}
+QuestInfoList[97128] = {
+	Title = "Unfinished: The Lantern",
+	Description = {
+		"A woman on a dark road, walking ahead, with a lantern held up behind her, where it's no use to her at all. He wrote: FOR WHOEVER'S LATE GETTING HOME."
+	},
+	Summary = "The Smithy"
+}
+QuestInfoList[97129] = {
+	Title = "Unfinished: The Numbers in a Ring",
+	Description = {
+		"A man standing very straight in a field, with numbers in a ring around him, and a line on the grass from his feet to the 3. He wrote: SO EVERYBODY GETS THE SAME."
+	},
+	Summary = "The Smithy"
+}
+QuestInfoList[97130] = {
+	Title = "Unfinished: The Arms",
+	Description = {
+		"A man up to his waist in water, with his arms out, and a lot of small boats asleep behind his back. He wrote: HE ONLY HAS TO STAND THERE."
+	},
+	Summary = "The Smithy"
+}
+QuestInfoList[97131] = {
+	Title = "Unfinished: The Long List",
+	Description = {
+		"A man reading from a list that goes down to the floor and out of the picture, and people looking up, one for each line. He wrote: SOMEBODY SHOULD KNOW."
+	},
+	Summary = "The Smithy"
+}
+QuestInfoList[97132] = {
+	Title = "Unfinished: The Door",
+	Description = {
+		"A woman at a door, with her helmet under her arm and her spear against the wall, about to knock. He wrote: SHE ASKS FIRST."
+	},
+	Summary = "The Smithy"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

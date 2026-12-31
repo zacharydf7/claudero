@@ -58,19 +58,19 @@ OnInit:
 		"a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back", "a6_last", "a6_desk", "a6_folio",
 		"a6_under", "a6_drawer", "a6_ink", "a6_even", "a6_mill",
-		"a6_small";
+		"a6_small", "a6_smith";
 	setarray $@RichTrade,
 		6, 1, 4, 2, 5, 1, 4, 6, 3,
 		3, 2, 4, 6, 4, 2, 3, 5,
 		1, 3, 5, 1, 2, 4, 1,
 		5, 4, 6, 3, 6, 5, 4,
-		2, 1, 6, 3, 5, 2, 4, 1, 3, 6, 5, 2, 4, 1, 3, 6, 5, 1, 2;
+		2, 1, 6, 3, 5, 2, 4, 1, 3, 6, 5, 2, 4, 1, 3, 6, 5, 1, 2, 4;
 	setarray $@RichChance,
 		8, 12, 9, 10, 10, 14, 11, 12, 12,
 		14, 14, 14, 16, 16, 16, 18, 18,
 		23, 20, 20, 26, 20, 20, 28,
 		22, 22, 22, 22, 22, 22, 22,
-		24, 31, 24, 24, 24, 24, 26, 33, 26, 26, 28, 28, 30, 35, 35, 35, 30, 38, 34;
+		24, 31, 24, 24, 24, 24, 26, 33, 26, 26, 28, 28, 30, 35, 35, 35, 30, 38, 34, 34;
 
 	// A crate holds this many materials, and this many more for each act or each Waystone tier.
 	$@CrateSize = 12;

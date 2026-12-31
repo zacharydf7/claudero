@@ -13,7 +13,7 @@
 
 -	script	AnvilRegion	-1,{
 OnInit:
-	setarray $@AnvilMaps$, "a6_even", "a6_mill", "a6_small";
+	setarray $@AnvilMaps$, "a6_even", "a6_mill", "a6_small", "a6_smith";
 	$@BlowHits = 2;
 	initnpctimer;
 	end;
@@ -62,7 +62,8 @@ S_Party:
 }
 
 // F_AnvilKill (a kill hook, killhook.txt): what Mind the Blow wants to see, and what the Weathercock (evenfall.txt),
-// the mill's sisters (hammermill.txt) and Mouser (small_country.txt) leave for how they were beaten.
+// the mill's sisters (hammermill.txt), Mouser (small_country.txt) and Odds and Ends (smithy.txt) leave for how they
+// were beaten.
 function	script	F_AnvilKill	{
 	if (inarray($@AnvilMaps$, strcharinfo(3)) < 0)
 		return;
@@ -76,6 +77,10 @@ function	script	F_AnvilKill	{
 	}
 	if (getarg(0) == 31983) {
 		callfunc "F_MouserPay", getarg(4), getarg(5);
+		return;
+	}
+	if (getarg(0) == 31989) {
+		callfunc "F_OddsPay", getarg(4), getarg(5);
 		return;
 	}
 	getunitdata killedgid, .@mob;
@@ -313,7 +318,8 @@ a6_camp,42,43,4	script	Signpost#a6	CLEAR_NPC,{
 }
 
 // What the story brings to the lane (F_SelvageGrows, loose_roots.txt, by #AnvilLegacy): Harbard has mended the lamp,
-// after the shift at the mill One More sends a loaf up, and after The World at Knee Height there's a hill.
+// after the shift at the mill One More sends a loaf up, after The World at Knee Height there's a hill, and after
+// Unfinished a list, of whom he'd ask.
 a6_camp,33,46,4	script	Lamp#gr	4_ENERGY_YELLOW,{
 	mes "^777777A lamp by the bench. It used to be broken. There's a label on the handle: \"Nearly done. H.\" It's " +
 		"lit.^000000";
@@ -337,6 +343,16 @@ a6_camp,31,42,4	script	Small Hill#gr	31676,{
 	mes "^777777A mountain, as high as your knee, with snow on it. There's a card stuck in the top. It says who it's " +
 		"from: \"H.\" And under that, for quite a long way down, there's nothing, and then it says: \"I had one " +
 		"left over.\"^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,34,43,4	script	A List#gr	4_EP18_PAPERS,{
+	mes "^777777A sheet of paper, under a stone. \"WHO I'D ASK\", it says at the top. He has written five names, and " +
+		"crossed them out, and written them again. At the bottom: \"^0000FFTHEY'D NEVER COME.^777777\" And under " +
+		"that, much smaller: \"^0000FFHOW MANY CHAIRS?^777777\"^000000";
 	close;
 
 OnInit:

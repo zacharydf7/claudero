@@ -2296,6 +2296,30 @@ tbl_custom = {
 		costume = true
 	},
 
+	[60862] = {
+		unidentifiedDisplayName = "Unfinished Nail",
+		unidentifiedResourceName = "나사",
+		unidentifiedDescriptionName = { "There's a point on it. The other end stops where you'd expect the head.", "From everything that lives in the Smithy.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Unfinished Nail",
+		identifiedResourceName = "나사",
+		identifiedDescriptionName = { "There's a point on it. The other end stops where you'd expect the head.", "From everything that lives in the Smithy.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60863] = {
+		unidentifiedDisplayName = "Odd Bit",
+		unidentifiedResourceName = "단단한철조각",
+		unidentifiedDescriptionName = { "It's off something. Harbard could tell you what, but he'd have to go and lie down.", "Odds and Ends, in the Smithy, always drops one.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Odd Bit",
+		identifiedResourceName = "단단한철조각",
+		identifiedDescriptionName = { "It's off something. Harbard could tell you what, but he'd have to go and lie down.", "Odds and Ends, in the Smithy, always drops one.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
 	[60857] = {
 		unidentifiedDisplayName = "Painted Splinter",
 		unidentifiedResourceName = "나무조각",
@@ -2343,6 +2367,18 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60864] = {
+		unidentifiedDisplayName = "Costume Kettle Hat",
+		unidentifiedResourceName = "주전자모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Kettle Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Kettle Hat",
+		identifiedResourceName = "주전자모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Kettle Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 318,
+		costume = true
+	},
+
 	[60860] = {
 		unidentifiedDisplayName = "Costume Mini Tree",
 		unidentifiedResourceName = "미니트리",
@@ -11362,6 +11398,17 @@ tbl_custom = {
 		identifiedResourceName = "슬리퍼",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't hear them. That's what they're for.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00A skill that you use 10 or more cells from where you used the last one is a pounce: monsters within 3 cells of where it lands are Struck for 6 seconds, with no RES or MRES, and you do 30% more damage for 4 seconds. Once every 5 seconds^000000", "^C47A00Max HP +3500, movement speed +10%^000000", "^2E8B57At +15: 40% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "LUK +3", "MDEF +3", "Class:^6666CC Footgear^000000", "Defense:^0000FF 54^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61799] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crazy Quilt",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's a piece of everything in it. Some of them are still looking for the rest.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Counts as one more piece of every set you wear a piece of, shadow gear too^000000", "^C47A005% more damage for every full set you wear^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: two more pieces^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
@@ -38874,6 +38921,28 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[687991] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crazy Quilt",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's a piece of everything in it. Some of them are still looking for the rest.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Counts as one more piece of every set you wear a piece of, shadow gear too^000000", "^C47A005% more damage for every full set you wear^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: two more pieces^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[687992] = {
+		unidentifiedDisplayName = "Unique Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Crazy Quilt",
+		identifiedResourceName = "망토",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "There's a piece of everything in it. Some of them are still looking for the rest.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Counts as one more piece of every set you wear a piece of, shadow gear too^000000", "^C47A005% more damage for every full set you wear^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: two more pieces^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 61^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -64527,6 +64596,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73563] = {
+		unidentifiedDisplayName = "Foil Firedog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -24%", "AGI +9", "Attack speed +6%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Firedog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -24%", "AGI +9", "Attack speed +6%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73564] = {
+		unidentifiedDisplayName = "Foil Filings Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "DEF +72", "VIT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Filings Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "DEF +72", "VIT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73565] = {
+		unidentifiedDisplayName = "Foil Tongs Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Melee damage +9%", "ATK +5%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Tongs Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Melee damage +9%", "ATK +5%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73566] = {
+		unidentifiedDisplayName = "Foil Pilot Light Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +14%", "MATK +5%", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Pilot Light Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +14%", "MATK +5%", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73567] = {
+		unidentifiedDisplayName = "Foil Drop Forge Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -14%", "Max HP +6%", "VIT +9", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Drop Forge Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -14%", "Max HP +6%", "VIT +9", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73568] = {
+		unidentifiedDisplayName = "Foil Odds and Ends Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +12", "ATK +7%", "MATK +7%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Odds and Ends Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +12", "ATK +7%", "MATK +7%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -86786,6 +86921,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83563] = {
+		unidentifiedDisplayName = "Elite Firedog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -28%", "AGI +11", "Attack speed +7%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Firedog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -28%", "AGI +11", "Attack speed +7%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83564] = {
+		unidentifiedDisplayName = "Elite Filings Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%", "DEF +84", "VIT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Filings Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%", "DEF +84", "VIT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83565] = {
+		unidentifiedDisplayName = "Elite Tongs Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Melee damage +11%", "ATK +6%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Tongs Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Melee damage +11%", "ATK +6%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83566] = {
+		unidentifiedDisplayName = "Elite Pilot Light Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +16%", "MATK +6%", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Pilot Light Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +16%", "MATK +6%", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83567] = {
+		unidentifiedDisplayName = "Elite Drop Forge Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -16%", "Max HP +7%", "VIT +11", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Drop Forge Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -16%", "Max HP +7%", "VIT +11", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -94780,6 +94970,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Small Country Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Small Country with one card still tucked inside.", "Opens into a random regular card from the Small Country set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62192] = {
+		unidentifiedDisplayName = "The Smithy Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Smithy with one card still tucked inside.", "Opens into a random regular card from the Smithy set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Smithy Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Smithy with one card still tucked inside.", "Opens into a random regular card from the Smithy set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -148665,6 +148866,17 @@ tbl_custom = {
 		ClassNum = 727,
 		costume = false
 	},
+	[859862] = {
+		unidentifiedDisplayName = "Kettle Hat",
+		unidentifiedResourceName = "주전자모자",
+		unidentifiedDescriptionName = { "Full when it was made. It has been a long time since anybody was thirsty.", "VIT +10", "Max HP +5%", "Fire damage taken -10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 267^000000" },
+		identifiedDisplayName = "Kettle Hat",
+		identifiedResourceName = "주전자모자",
+		identifiedDescriptionName = { "Full when it was made. It has been a long time since anybody was thirsty.", "VIT +10", "Max HP +5%", "Fire damage taken -10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 267^000000" },
+		slotCount = 2,
+		ClassNum = 318,
+		costume = false
+	},
 	-- End of socketed gear.
 	-- The kinds' cards, written by deploy/cards/kinds.py.
 	[64201] = {
@@ -151968,6 +152180,18 @@ tbl_override = {
 		identifiedDescriptionName = { "It keeps the flour out of your hair. There's still some in it.", "RES +25", "MRES +25", "Damage to Struck monsters +10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 4^000000", "Weight:^009900 10^000000", "Required level:^009900 259^000000" },
 		slotCount = 1,
 		ClassNum = 343,
+		costume = false
+	},
+
+	[5291] = {
+		unidentifiedDisplayName = "Kettle Hat",
+		unidentifiedResourceName = "주전자모자",
+		unidentifiedDescriptionName = { "Full when it was made. It has been a long time since anybody was thirsty.", "VIT +10", "Max HP +5%", "Fire damage taken -10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 267^000000" },
+		identifiedDisplayName = "Kettle Hat",
+		identifiedResourceName = "주전자모자",
+		identifiedDescriptionName = { "Full when it was made. It has been a long time since anybody was thirsty.", "VIT +10", "Max HP +5%", "Fire damage taken -10%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 267^000000" },
+		slotCount = 1,
+		ClassNum = 318,
 		costume = false
 	},
 
@@ -157055,6 +157279,78 @@ tbl_override = {
 		identifiedDisplayName = "Menja Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "After-cast delay -8%", "Attack speed +8%", "Movement speed +10%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63563] = {
+		unidentifiedDisplayName = "Firedog Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire damage taken -20%", "AGI +8", "Attack speed +5%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Firedog Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire damage taken -20%", "AGI +8", "Attack speed +5%", "^2E8B57Strike While It's Hot set, with the Tongs and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63564] = {
+		unidentifiedDisplayName = "Filings Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "DEF +60", "VIT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Filings Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "DEF +60", "VIT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63565] = {
+		unidentifiedDisplayName = "Tongs Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Melee damage +8%", "ATK +4%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Tongs Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Melee damage +8%", "ATK +4%", "^2E8B57Strike While It's Hot set, with the Firedog and Drop Forge Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63566] = {
+		unidentifiedDisplayName = "Pilot Light Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Fire magic damage +12%", "MATK +4%", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Pilot Light Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Fire magic damage +12%", "MATK +4%", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63567] = {
+		unidentifiedDisplayName = "Drop Forge Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -12%", "Max HP +5%", "VIT +8", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Drop Forge Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -12%", "Max HP +5%", "VIT +8", "^2E8B57Strike While It's Hot set, with the Firedog and Tongs Cards: your first hit on a monster each time it's Struck is critical, critical damage +15%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63568] = {
+		unidentifiedDisplayName = "Odds and Ends Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "All stats +10", "ATK +6%", "MATK +6%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Odds and Ends Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "All stats +10", "ATK +6%", "MATK +6%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

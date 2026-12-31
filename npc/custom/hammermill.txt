@@ -158,9 +158,9 @@ a6_mill,132,221,4	script	One More#ml	4_M_DWARF,{
 	.@left = 6 - callfunc("F_BitCount", A6Iron & 4032);
 	mes "^777777He looks at what you've got, and he turns it over.^000000 " + .@left + " more under a hammer. " +
 		"^0000FFIt's on the sheet^000000, what they're for, and it's on the hammers, what they do. And they come out " +
-		"in the pool, so mind your —";
+		"in the pool, so mind your...";
 	mes "^777777(The hammer comes down.)^000000";
-	mes "— and that.";
+	mes "...and that.";
 	close;
 
 S_Start:
@@ -261,7 +261,7 @@ S_Trade:
 	callfunc "F_Take", 60854, .@n;
 	callfunc "F_GiveOrDrop", 60850, .@n * 3;
 	mes "[One More]";
-	mes "And one for the — no. That's all of them.";
+	mes "And one for the... no. That's all of them.";
 	return;
 
 OnInit:

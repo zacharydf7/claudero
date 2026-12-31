@@ -1203,6 +1203,12 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Model Citizen | The Small Country | Accessory | Healing given +20%; MATK +4% |
 | Pack Rat | The Small Country | Garment | Your kills drop a Dropped Coin 30% of the time; AGI +8; FLEE +25 |
 | Mouser | The Small Country | Weapon | Damage to Struck monsters +20%; Critical damage +15%; ATK +5% |
+| Firedog | The Smithy | Garment | Fire damage taken -20%; AGI +8; ASPD +5% |
+| Filings | The Smithy | Armor | Max HP +8%; DEF +60; VIT +8 |
+| Tongs | The Smithy | Weapon | Melee damage +8%; ATK +4% |
+| Pilot Light | The Smithy | Headgear | Fire magic damage +12%; MATK +4%; INT +8 |
+| Drop Forge | The Smithy | Shield | Damage taken from Large monsters -12%; Max HP +5%; VIT +8 |
+| Odds and Ends | The Smithy | Accessory | All stats +10; ATK +6%; MATK +6%; Max HP +6% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1290,6 +1296,7 @@ cards and the bonus.
 | Daily Bread | The Hammermill | Grist, Rising Dough, Mill Ox | Max HP +5%; RES +20; Healing received +10% |
 | Once More Around | The Hammermill | Fenja, Menja | Damage to Struck monsters +10%; After-cast delay -4% |
 | Toy Box | The Small Country | Stuffing, Kickball, Tin Soldier | All stats +6; Max HP +5% |
+| Strike While It's Hot | The Smithy | Firedog, Tongs, Drop Forge | The first hit on a monster each time it's Struck is critical; Critical damage +15% |
 
 ## Ringleaders' cards (#329)
 

@@ -1924,3 +1924,16 @@ Body:
     Sprite: XMAS_SMOKEY_GIFT
   - Mob: A6_MOUSER
     Sprite: WILD_ROSE
+  # The Smithy (#313). The two brutes have their sprites from deploy/sprites.
+  - Mob: A6_FIREDOG
+    Sprite: VENATU
+  - Mob: A6_FILINGS
+    Sprite: KOBOLD_5
+  - Mob: A6_TONGS
+    Sprite: SMITH_TONGS
+  - Mob: A6_PILOT_LIGHT
+    Sprite: MAGICDECOY_FIRE
+  - Mob: A6_DROP_FORGE
+    Sprite: SMITH_FORGE
+  - Mob: A6_ODDS_AND_ENDS
+    Sprite: MM_M_CHIMERA

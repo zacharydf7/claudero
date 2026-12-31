@@ -737,6 +737,7 @@ public:
 		int32 first_blow; // bFirstBlow: the percent more damage to monsters with all of their HP (motions.hpp)
 		int32 from_behind; // bFromBehind: the percent more damage to monsters that don't face their attacker (evening.hpp)
 		int32 struck_rate; // bStruckRate: the percent more damage to monsters that are Struck (struck.hpp)
+		int32 struck_crits; // bStruckCrits: the first hit on a monster each time it's Struck is critical (struck.hpp)
 		int32 followed_rate, crowd_rate; // bFollowedRate, bCrowdRate: percent more damage for each of the target's followers, and for each monster around (followed.hpp)
 		int32 hats; // bHats: the hats (e_hat) whose jobs their gear does (hats.hpp)
 		int32 go_back; // bGoBack: this many times an hour, a hit that would kill its wearer puts them back instead (goback.hpp)

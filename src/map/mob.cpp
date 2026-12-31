@@ -1610,6 +1610,7 @@ int32 mob_spawn (mob_data *md)
 	current_spawn(*md);
 	toy_spawn(*md);
 	status_calc_mob(md, SCO_FIRST);
+	temper_spawn(*md);
 	followed_spawn(*md);
 	hats_spawn(*md);
 	family_spawn(*md);
@@ -3466,6 +3467,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	bolt_hurt(*md, src);
 	current_rise(*md);
 	toy_hurt(*md, src);
+	temper_hurt(*md, src);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -5904,6 +5906,7 @@ s_mob_db::s_mob_db()
 	this->evening = EVENING_NONE;
 	this->drift = DRIFT_USUAL;
 	this->toy = TOY_NONE;
+	this->smith = SMITH_NONE;
 	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6534,6 +6537,21 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			mob->toy = found->second;
 		else {
 			this->invalidWarning(node["Toy"], "Unknown kind of toy %s.\n", what.c_str());
+			return 0;
+		}
+	}
+
+	if (this->nodeExists(node, "Smithy")) {
+		static const std::unordered_map<std::string, e_smith> kinds = { { "Burns", SMITH_BURNS }, { "Clings", SMITH_CLINGS },
+			{ "Feeds", SMITH_FEEDS }, { "Lights", SMITH_LIGHTS }, { "Hard", SMITH_HARD } };
+		std::string what;
+
+		if (!this->asString(node, "Smithy", what))
+			return 0;
+		if (const auto found = kinds.find(what); found != kinds.end())
+			mob->smith = found->second;
+		else {
+			this->invalidWarning(node["Smithy"], "Unknown kind of smithy monster %s.\n", what.c_str());
 			return 0;
 		}
 	}

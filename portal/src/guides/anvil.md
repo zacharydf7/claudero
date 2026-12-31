@@ -2,7 +2,7 @@
 
 At the end of the lane out of Selvage there's a village where it's always the last hour of the day, and in its smithy
 somebody makes things that he never quite finishes. This is where fourth classes hunt from level 255. Evenfall takes you to
-level 259, the Hammermill to 263 and the Small Country to 267, and more of the road opens later.
+level 259, the Hammermill to 263, the Small Country to 267 and the Smithy to 271, and more of the road opens later.
 
 You get in from [Selvage](/guide/unmade), down the lane in the southwest. Nearly There, small god of the last bit of the
 road, is sitting on it. Start with his quest, **Mind the Blow**, once you're level 250 and have finished The Pen. It teaches
@@ -102,6 +102,32 @@ She always drops an Inch-High Palace and Mouser's Bell. Everybody who helped get
 her mountains hit anybody, and nobody fell. Once you've finished The World at Knee Height, Mind Your Feet gives you 3 Anvil
 Tempering Stones for a bell, and a Mini Tree takes five.
 
+## The Smithy
+
+Levels 267 to 271, out the back door in the east of the Small Country, once you've finished The World at Knee Height. The
+waypoint is at 44, 58, by the first hearth.
+
+- **Lead what's after you past a burning hearth.** It glows for 8 seconds, and takes 50% more damage. The same happens to you
+  if you step into the fire.
+- **If it cools by itself, it's hard:** 25% less damage for 12 seconds.
+- **If it goes into a tub while it glows, it's brittle:** the next hit takes a quarter of its HP on top, or 3% of a boss's.
+- **A hearth heats ten monsters,** and then it's cold for a minute.
+- **Filings** are pulled together when you hit one. Do it next to the fire.
+- **Firedogs** always glow, and heat what they run past.
+- **Tongs** throw you toward the fire, about a second after they frown.
+- **Pilot Lights** light a cold hearth again.
+- **Drop Forges** are always hard, until you've heated them.
+
+### Odds and Ends
+
+It's made of what was left over from five bosses, and it uses one part at a time. Lead it past the hearth.
+Then take 3% of its Max HP while it glows, or get it into the tub while it still glows and hit it once: the part it's using comes
+off, with 20 RES and 20 MRES. When all five are off, it's Struck until it falls. It comes back about an hour after it's been
+beaten.
+
+It always drops an Odd Bit, and everybody who helped gets one more if all five parts came off first. Once you've
+finished A Proper Apprentice, That'll Do, in the yard, gives you 3 Anvil Tempering Stones for each, and a Kettle Hat takes five.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.
@@ -117,15 +143,19 @@ Tempering Stones for a bell, and a Mini Tree takes five.
 - **Anvil Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the last
   step](/guide/crafting).
 - **Ancient uniques.**
-- **Nineteen cards,** with four sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and Mill
-  Ox), Once More Around (Fenja and Menja) and Toy Box (Stuffing, Kickball and Tin Soldier).
+- **Twenty-five cards,** with five sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and
+  Mill Ox), Once More Around (Fenja and Menja), Toy Box (Stuffing, Kickball and Tin Soldier) and Strike While It's Hot (Firedog,
+  Tongs and Drop Forge).
 - **Fair-Weather Friend,** from the Weathercock, for any class: 25% more damage to anything that isn't facing you.
 - **Work Song,** from Fenja and Menja, for any class: use three different skills in a row, and a hammer comes down where the
   third one lands.
 - **Soft Paws,** from Mouser, for any class: a skill that you use 10 or more cells from where you used the last one is a pounce.
   It Strikes the monsters around where it lands, and you do 30% more damage for 4 seconds.
-- **The Straw Hat,** **the Kerchief** and **the Mini Tree,** from [the Hatter](/guide/hatter) in Selvage, and **a smith's
-  breakfast,** **buttered dumplings** and **dumplings on a stick,** from the [cook](/guide/camp) there.
+- **Crazy Quilt,** from Odds and Ends, a garment for any class: it counts as one more piece of every set that you wear a piece
+  of, and you do 5% more damage for every full set.
+- **The Straw Hat,** **the Kerchief,** **the Mini Tree** and **the Kettle Hat,** from [the Hatter](/guide/hatter) in Selvage, and
+  **a smith's breakfast,** **buttered dumplings,** **dumplings on a stick** and **nut brittle,** from the [cook](/guide/camp)
+  there.
 
 ## Quests
 
@@ -136,6 +166,8 @@ Tempering Stones for a bell, and a Mini Tree takes five.
 5. **Short Measure** (Hob Groat, in the Hammermill, after Mind the Blow): every sack's a cup short in the morning.
 6. **The World at Knee Height** (Mind Your Feet, in the Small Country, after Hired Hand): five scenes, the way you left them.
 7. **Lost in the Post** (Lettie, in Evenfall, after Hired Hand): a letter for somebody two inches tall.
+8. **Unfinished** (Harbard, in the Smithy, after The World at Knee Height): five drawings, and what became of them.
+9. **A Proper Apprentice** (That'll Do, in the Smithy, after The World at Knee Height): one nail, finished.
 
-The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill) and [the Small Country](/wiki/small-country)
-take you through all of them.
+The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill), [the Small Country](/wiki/small-country) and
+[the Smithy](/wiki/smithy) take you through all of them.

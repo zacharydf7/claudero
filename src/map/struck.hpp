@@ -51,6 +51,7 @@ struct s_hallmark {
 
 void hallmark_spawn(mob_data &md);
 int64 struck_damage(const block_list &src, const block_list &bl, int64 damage);
+bool struck_crits(const block_list &src, const block_list &bl);
 bool struck_blow(block_list &owner, const s_hammer &blow);
 
 void do_init_struck();

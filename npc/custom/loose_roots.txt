@@ -932,6 +932,8 @@ function	script	F_SelvageGrows	{
 		cloakoffnpcself "Bread#gr";	// anvil.txt
 	if (#AnvilLegacy & 32)
 		cloakoffnpcself "Small Hill#gr";	// anvil.txt
+	if (#AnvilLegacy & 128)
+		cloakoffnpcself "A List#gr";	// anvil.txt
 	if (checkquest(90621) == 2 && #A6Pen == 1)
 		cloakonnpcself "Toggle#a6";	// she's behind the desk now (inkwell.txt)
 	callfunc "F_LivStands";	// last_second.txt

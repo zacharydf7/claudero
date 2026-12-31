@@ -1214,6 +1214,10 @@ to the next, so a new player always knows where to go and never has to look up a
   monster without a spawn line, with toy.mended set, so nothing can be stood up twice, and it goes away after two minutes.
 - The Small Country (#313, small_country.txt): SmallPiece's duplicates are the pieces, named #<kind>-<number>. MouserFight
   compares where everybody, every Kickball and every loose piece is every half second to know who moved last.
+- Temper (#313, temper.cpp): sethearth makes an NPC a hearth. What glows is in one list, which temper_timer goes through
+  four times a second to see whether it has cooled or stands in water. OnPCTemperEvent tells scripts when it's a player.
+- The Smithy (#313, smithy.txt): OddsFight compares the boss's HP every half second to know when a part comes off. Any
+  water on the map is a tub, so a new pond on it would be one, too.
 - At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
 - Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
   highest level it had. UMOB_FOUGHT is how long the fight took.

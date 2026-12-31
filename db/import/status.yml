@@ -465,6 +465,42 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+  - Status: Camp_Brittle
+    Icon: EFST_STEAMPACK
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
+  # What the Smithy's hearths and tubs do (src/map/temper.hpp)
+  - Status: Glowing
+    Icon: EFST_OVERHEAT
+    Opt3:
+      Berserk: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+  - Status: Hardened
+    Icon: EFST_STEELBODY
+    Opt3:
+      Steelbody: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+  - Status: Brittle
+    Icon: EFST_FROSTMISTY
+    Opt3:
+      Energycoat: true
+    Flags:
+      BlEffect: true
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # Whatever they kill leaves its strength to them, and they know the race of what they killed last (src/map/family.hpp)
   - Status: Forged_Will
     Icon: EFST_DA_CONTRACT

@@ -102,8 +102,8 @@ function	script	F_EvenStands	{
 		cloakonnpcself "Harbard#ev";
 		cloakoffnpcself "Harbard#sun";
 	} else {
-		if (checkquest(90626) == 1 && A6Knee == 31)
-			cloakonnpcself "Harbard#ev";	// at the barn's back door (small_country.txt)
+		if (checkquest(90626) == 2 || (checkquest(90626) == 1 && A6Knee == 31))
+			cloakonnpcself "Harbard#ev";	// at the barn's back door (small_country.txt), and then at the Smithy
 		else
 			cloakoffnpcself "Harbard#ev";
 		cloakonnpcself "Harbard#sun";

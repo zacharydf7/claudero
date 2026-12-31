@@ -128,7 +128,7 @@ a6_small,34,206,6	script	Mind Your Feet#sc	4_M_FAIRYSCHOLAR,{
 	case 1:
 		if (A6Knee == 31) {
 			mes "All five. ^777777He's whispering.^000000 He's ^0000FFhere^000000. By the ^0000FFback door^000000, " +
-				"in the east. He never comes in when there's people. Take your boots — no. Leave them on. Go!";
+				"in the east. He never comes in when there's people. Take your boots... no. Leave them on. Go!";
 			close;
 		}
 		mes "That's " + callfunc("F_BitCount", A6Knee) + " of 5. They're on your map. ^0000FFThe way you left " +
@@ -225,8 +225,8 @@ a6_small,171,206,4	script	Saucer#sc	CLEAR_NPC,{
 }
 a6_small,374,206,4	script	Yard Door#sc	2_BOARD1,{
 	mes "\"^0000FFTHE YARD.^000000\"";
-	mes "^777777Under it there's a card, pinned at the height of your ankle: \"^0000FFHE'S TIDYING UP. IT MAY TAKE " +
-		"HIM A WHILE. HE'S NEVER DONE IT.^777777\"^000000";
+	mes "^777777Under it there's a card, pinned at the height of your ankle: \"^0000FFHE'S TIDYING UP. HE'S NEVER " +
+		"DONE IT BEFORE. GO AND SEE.^777777\"^000000";
 	close;
 }
 

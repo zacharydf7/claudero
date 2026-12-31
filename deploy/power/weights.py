@@ -57,6 +57,8 @@ BONUS = {
     'bFromBehind': .35,
     # The percent more damage to monsters that are Struck, which takes a Hallmarked one's blow, or one of the mill's hammers
     'bStruckRate': .5,
+    # The first hit on each monster that's Struck is critical: one hit of the several that a kill takes
+    'bStruckCrits': 20,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

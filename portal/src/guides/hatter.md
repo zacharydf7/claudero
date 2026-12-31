@@ -147,6 +147,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   Fenja and Menja, and the Hatter offers it once you've finished **Hired Hand**.
 - **Mini Tree:** 120 Painted Splinter and 5 Mouser's Bell, plus 1,200,000 zeny. Both drop in the Small Country, the second one
   from Mouser, and the Hatter offers it once you've finished **The World at Knee Height**.
+- **Kettle Hat:** 120 Unfinished Nail and 5 Odd Bit, plus 1,250,000 zeny. Both drop in the Smithy, the second one from Odds and
+  Ends, and the Hatter offers it once you've finished **Unfinished**.
 
 ## Costumes
 

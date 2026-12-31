@@ -74,8 +74,9 @@ class PictureTests(unittest.TestCase):
 
     def test_tables_should_give_what_a_monster_is_weak_to_when_given_a_walkthrough(self):
         """They don't have to name every element, but only ones that work, and "Nothing" only when none does."""
+        # An entry without an element is only a look.
         mobs = {(mob.get('Name'), str(mob.get('Level'))): mob for mob in
-                yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body']}
+                yaml.safe_load((ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8'))['Body'] if 'Element' in mob}
         damage = {}
         for table in yaml.safe_load((ROOT / 'db/re/attr_fix.yml').read_text(encoding='utf-8'))['Body']:
             for element, targets in table.items():

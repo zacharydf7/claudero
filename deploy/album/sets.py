@@ -169,6 +169,7 @@ AREAS = [
     (12, 'Evenfall', 'Golden Hour', ['a6_even'], ('race', 'Plant', 8)),
     (12, 'The Hammermill', 'Fresh from the Mill', ['a6_mill'], ('race', 'Formless', 8)),
     (12, 'The Small Country', 'Mind Your Feet', ['a6_small'], ('size', 'Small', 8)),
+    (12, 'The Smithy', 'Strike While It\'s Hot', ['a6_smith'], ('size', 'Large', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

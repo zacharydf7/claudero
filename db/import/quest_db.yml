@@ -1133,6 +1133,8 @@ Body:
     Title: "The Last Blow: No Such Address"
   - Id: 90625
     Title: "The Last Blow: Hired Hand"
+  - Id: 90627
+    Title: "The Last Blow: Unfinished"
   - Id: 90626
     Title: "The Last Blow: The World at Knee Height"
   - Id: 99001
@@ -1171,6 +1173,8 @@ Body:
     Title: Home Before Dark
   - Id: 99019
     Title: Short Measure
+  - Id: 99021
+    Title: A Proper Apprentice
   - Id: 99020
     Title: Lost in the Post
   - Id: 99005
@@ -1417,6 +1421,8 @@ Body:
     Title: "Hat: Black Veil"
   - Id: 96082
     Title: "Hat: Kerchief"
+  - Id: 96084
+    Title: "Hat: Kettle Hat"
   - Id: 96083
     Title: "Hat: Mini Tree"
   - Id: 96081
@@ -1614,6 +1620,16 @@ Body:
     Title: "No Such Address: Harbard"
   - Id: 97127
     Title: "Hired Hand: The Order Book"
+  - Id: 97128
+    Title: "Unfinished: The Lantern"
+  - Id: 97129
+    Title: "Unfinished: The Numbers in a Ring"
+  - Id: 97130
+    Title: "Unfinished: The Arms"
+  - Id: 97131
+    Title: "Unfinished: The Long List"
+  - Id: 97132
+    Title: "Unfinished: The Door"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

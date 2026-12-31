@@ -189,6 +189,8 @@ OnInit:
 	setarray .Cost31974, 60853, 40;	// Menja
 	// The Small Country (a6_small): Painted Splinters
 	setarray .Cost31983, 60857, 40;	// Mouser
+	// The Smithy (a6_smith): Unfinished Nails
+	setarray .Cost31989, 60862, 40;	// Odds and Ends
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

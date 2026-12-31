@@ -93,6 +93,24 @@ int64 struck_damage(const block_list &src, const block_list &bl, int64 damage)
 	return damage + damage * sd->bonus.struck_rate / 100;
 }
 
+/// Whether a hit is critical because it's the first on a monster since it was Struck (bStruckCrits). Only for a hit that
+/// could be critical anyway. The status keeps in val3 that somebody has had theirs.
+bool struck_crits(const block_list &src, const block_list &bl)
+{
+	const map_session_data *sd = BL_CAST(BL_PC, &src);
+
+	if (sd == nullptr || sd->bonus.struck_crits == 0)
+		return false;
+
+	mob_data *md = map_id2md(bl.id);
+	status_change_entry *struck = md == nullptr ? nullptr : md->sc.getSCE(SC_STRUCK);
+
+	if (struck == nullptr || struck->val3 != 0)
+		return false;
+	struck->val3 = 1;
+	return true;
+}
+
 /// What a blow does to one of those under it. Returns 1 for a monster.
 static int32 struck_under(block_list *bl, va_list ap)
 {

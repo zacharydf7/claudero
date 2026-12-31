@@ -2311,6 +2311,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 	damage = motion_damage(*src, *bl, damage);
 	damage = evening_damage(*src, *bl, damage);
 	damage = struck_damage(*src, *bl, damage);
+	damage = temper_damage(*bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {
 		if (!battle_status_block_damage(src, bl, tsc, d, damage, skill_id, skill_lv)) // Statuses that reduce damage to 0.
@@ -3294,6 +3295,8 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 
 	if( skill_id && !skill_get_nk(skill_id,NK_CRITICAL) )
 		return false;
+	if (struck_crits(*src, *target))
+		return true;
 
 	status_data* sstatus = status_get_status_data(*src);
 

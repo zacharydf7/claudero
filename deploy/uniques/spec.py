@@ -7408,6 +7408,14 @@ for (.@i = 0; .@i < .@n; .@i++)
 	sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
 specialeffect2 EF_CONCENTRATION;
 showscript "Pounce!", getcharid(3), SELF;''', jobs='all', exclusive=True),
+    # The Smithy's, from Odds and Ends (npc/custom/smithy.txt). The sets' own scripts count it (QUILT_COUNTS in build.py).
+    Unique(61799, 'Crazy Quilt', 2505, 255, [], "There's a piece of everything in it. Some of them are still looking for the "
+           "rest.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Counts as one more piece of every set you wear a piece of, shadow gear too', None),
+        ('5% more damage for every full set you wear', None),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='two more pieces', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

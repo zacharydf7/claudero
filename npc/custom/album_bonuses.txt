@@ -1396,6 +1396,12 @@ OnInit:
 	callsub S_Card, 63560, 39, 2, 4, 6, 8, 10, 16, 1, 2, 3, 4, 4;	// Model Citizen Card
 	callsub S_Card, 63561, 249, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5, 30, 3, 5, 8, 10, 13;	// Pack Rat Card
 	callsub S_Card, 63562, 20, 2, 3, 5, 6, 8, 14, 1, 2, 3, 4, 5;	// Mouser Card
+	callsub S_Card, 63563, 104, 2, 4, 6, 8, 10, 1, 1, 2, 3, 4, 5, 21, 1, 2, 3, 4, 5;	// Firedog Card
+	callsub S_Card, 63564, 8, 1, 2, 3, 4, 5, 28, 6, 12, 18, 24, 30, 2, 1, 2, 3, 4, 5;	// Filings Card
+	callsub S_Card, 63565, 23, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4;	// Tongs Card
+	callsub S_Card, 63566, 95, 2, 3, 4, 5, 6, 16, 1, 2, 3, 4, 4, 3, 1, 2, 3, 4, 5;	// Pilot Light Card
+	callsub S_Card, 63567, 117, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Drop Forge Card
+	callsub S_Card, 63568, 6, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Odds and Ends Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

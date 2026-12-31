@@ -1588,6 +1588,23 @@ Body:
       bonus bRes,25;
       bonus bMRes,25;
       bonus bStruckRate,10;
+  - Id: 5291
+    Slots: 1
+    Defense: 5
+    Weight: 50
+    EquipLevelMin: 267
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bVit,10;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,10;
   - Id: 18553
     Slots: 1
     Defense: 4
@@ -13793,6 +13810,119 @@ Body:
       NoConsume: true
     Script: |
       callfunc "F_PocketMountain";
+  # The Smithy (npc/custom/smithy.txt, #313)
+  - Id: 60862
+    AegisName: Unfinished_Nail
+    Name: Unfinished Nail
+    Type: Etc
+    Buy: 4900
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60863
+    AegisName: Odd_Bit
+    Name: Odd Bit
+    Type: Etc
+    Buy: 14000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60864
+    AegisName: C_Kettle_Hat_Sewn
+    Name: Costume Kettle Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 318
+  # The Smithy's cards (mob_db.yml, smithy.txt)
+  - Id: 63563
+    AegisName: Firedog_Card
+    Name: Firedog Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Fire,20;
+      bonus bAgi,8;
+      bonus bAspdRate,5;
+  - Id: 63564
+    AegisName: Filings_Card
+    Name: Filings Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bDef,60;
+      bonus bVit,8;
+  - Id: 63565
+    AegisName: Tongs_Card
+    Name: Tongs Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bShortAtkRate,8;
+      bonus bAtkRate,4;
+  - Id: 63566
+    AegisName: Pilot_Light_Card
+    Name: Pilot Light Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus bMatkRate,4;
+      bonus bInt,8;
+  - Id: 63567
+    AegisName: Drop_Forge_Card
+    Name: Drop Forge Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_Large,12;
+      bonus bMaxHPrate,5;
+      bonus bVit,8;
+  - Id: 63568
+    AegisName: Odds_and_Ends_Card
+    Name: Odds and Ends Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAllStats,10;
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bMaxHPrate,6;
   # The Small Country's cards (mob_db.yml, small_country.txt)
   - Id: 63557
     AegisName: Stuffing_Card
@@ -41518,6 +41648,23 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
       bonus bMaxHP,3500; bonus bSpeedRate,10;
+  - Id: 61799
+    AegisName: Crazy_Quilt
+    Name: Crazy Quilt
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -42158,8 +42305,10 @@ Body:
       bonus bAgi,1;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62002
     AegisName: Wanderers_Hood
     Name: Wanderer's Hood
@@ -42177,7 +42326,8 @@ Body:
       bonus bFlee,3;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62003
     AegisName: Wanderers_Shoes
     Name: Wanderer's Shoes
@@ -42198,7 +42348,8 @@ Body:
       bonus bMaxHP,50;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62004
     AegisName: Fang_Of_Dusk
     Name: Fang of Dusk
@@ -42240,7 +42391,9 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
+      if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62005
     AegisName: Fang_Of_Dawn
     Name: Fang of Dawn
@@ -42281,7 +42434,8 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
-      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 61044
     AegisName: Oathbreaker
     Name: Oathbreaker
@@ -42847,8 +43001,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62007
     AegisName: Stormwatch_Cloak
     Name: Stormwatch Cloak
@@ -42870,7 +43026,8 @@ Body:
       bonus2 bSubEle,Ele_Wind,20;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62008
     AegisName: Stormwatch_Boots
     Name: Stormwatch Boots
@@ -42892,7 +43049,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62009
     AegisName: Gravewardens_Cowl
     Name: Gravewarden's Cowl
@@ -42915,8 +43073,10 @@ Body:
       bonus2 bAddRace,RC_Undead,5;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62010
     AegisName: Gravewardens_Lantern
     Name: Gravewarden's Lantern
@@ -42934,7 +43094,8 @@ Body:
       skill "AL_RUWACH",1;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62011
     AegisName: Gravewardens_Shroud
     Name: Gravewarden's Shroud
@@ -42956,7 +43117,8 @@ Body:
       bonus2 bSubEle,Ele_Dark,10;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62012
     AegisName: Sharpshooters_Monocle
     Name: Sharpshooter's Monocle
@@ -42975,8 +43137,10 @@ Body:
       bonus bHit,5;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62013
     AegisName: Sharpshooters_Quiver
     Name: Sharpshooter's Quiver
@@ -42993,7 +43157,8 @@ Body:
       bonus bLongAtkRate,3;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62014
     AegisName: Sharpshooters_Boots
     Name: Sharpshooter's Boots
@@ -43015,7 +43180,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62015
     AegisName: Nightstalkers_Patch
     Name: Nightstalker's Patch
@@ -43037,8 +43203,10 @@ Body:
       bonus bCritical,3;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62016
     AegisName: Nightstalkers_Coat
     Name: Nightstalker's Coat
@@ -43060,7 +43228,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62017
     AegisName: Nightstalkers_Boots
     Name: Nightstalker's Boots
@@ -43082,7 +43251,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62018
     AegisName: Tidebreakers_Helm
     Name: Tidebreaker's Helm
@@ -43105,9 +43275,11 @@ Body:
       bonus2 bSubEle,Ele_Water,10;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
       if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62019
     AegisName: Tidebreakers_Plate
     Name: Tidebreaker's Plate
@@ -43129,7 +43301,8 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62020
     AegisName: Tidebreakers_Shield
     Name: Tidebreaker's Shield
@@ -43176,7 +43349,8 @@ Body:
       bonus bDef,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62021
     AegisName: Tidebreakers_Greaves
     Name: Tidebreaker's Greaves
@@ -43198,7 +43372,8 @@ Body:
       bonus bVit,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
 
   # Mythics (MYTHICS.md): each class's chase weapon, built around one of its iconic skills, with fixed lines and no
   # random rolls. They use IDs 66000-66999, and crafting treats them like uniques (F_FixedPower in
@@ -43331,8 +43506,10 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62023
     AegisName: Brawlers_Shirt
     Name: Brawler's Shirt
@@ -43350,7 +43527,8 @@ Body:
       bonus bMaxHP,100;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62024
     AegisName: Brawlers_Sandals
     Name: Brawler's Sandals
@@ -43368,7 +43546,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62025
     AegisName: Apprentices_Hat
     Name: Apprentice's Hat
@@ -43387,8 +43566,10 @@ Body:
       bonus bInt,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62026
     AegisName: Apprentices_Hood
     Name: Apprentice's Hood
@@ -43406,7 +43587,8 @@ Body:
       bonus bMaxSP,40;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62027
     AegisName: Apprentices_Sandals
     Name: Apprentice's Sandals
@@ -43424,7 +43606,8 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62028
     AegisName: Pathfinders_Cap
     Name: Pathfinder's Cap
@@ -43446,8 +43629,10 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62029
     AegisName: Pathfinders_Jacket
     Name: Pathfinder's Jacket
@@ -43465,7 +43650,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62030
     AegisName: Pathfinders_Boots
     Name: Pathfinder's Boots
@@ -43486,7 +43672,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62059
     AegisName: Hive_Wardens_Mail
     Name: Hive Warden's Mail
@@ -43508,8 +43695,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62060
     AegisName: Hive_Wardens_Mantle
     Name: Hive Warden's Mantle
@@ -43531,7 +43720,8 @@ Body:
       bonus bMdef,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62061
     AegisName: Hive_Wardens_Greaves
     Name: Hive Warden's Greaves
@@ -43553,7 +43743,8 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62062
     AegisName: Hivebreakers_Coat
     Name: Hivebreaker's Coat
@@ -43575,8 +43766,10 @@ Body:
       bonus bBaseAtk,10; bonus bMatk,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62063
     AegisName: Hivebreakers_Wrap
     Name: Hivebreaker's Wrap
@@ -43598,7 +43791,8 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62064
     AegisName: Hivebreakers_Boots
     Name: Hivebreaker's Boots
@@ -43620,7 +43814,8 @@ Body:
       bonus bAgi,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62065
     AegisName: Sunforged_Mail
     Name: Sunforged Mail
@@ -43642,8 +43837,10 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62066
     AegisName: Sunforged_Mantle
     Name: Sunforged Mantle
@@ -43665,7 +43862,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62067
     AegisName: Sunforged_Greaves
     Name: Sunforged Greaves
@@ -43687,7 +43885,8 @@ Body:
       bonus bStr,2; bonus bInt,2;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62068
     AegisName: Strangleroot_Vest
     Name: Strangleroot Vest
@@ -43709,8 +43908,10 @@ Body:
       bonus2 bSubRace,RC_Plant,10;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62069
     AegisName: Strangleroot_Wrap
     Name: Strangleroot Wrap
@@ -43732,7 +43933,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62070
     AegisName: Strangleroot_Boots
     Name: Strangleroot Boots
@@ -43754,7 +43956,8 @@ Body:
       bonus bAgi,2; bonus bVit,2;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62071
     AegisName: Tidebound_Mail
     Name: Tidebound Mail
@@ -43776,8 +43979,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
       if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62072
     AegisName: Tidebound_Mantle
     Name: Tidebound Mantle
@@ -43799,7 +44004,8 @@ Body:
       bonus2 bSubRace,RC_Undead,8;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62073
     AegisName: Tidebound_Greaves
     Name: Tidebound Greaves
@@ -43821,7 +44027,8 @@ Body:
       bonus bVit,3; bonus bInt,3;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62074
     AegisName: Tidebound_Signet
     Name: Tidebound Signet
@@ -43841,7 +44048,8 @@ Body:
       bonus bBaseAtk,15; bonus bMatk,15;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -43864,9 +44072,11 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
       if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62032
     AegisName: Bloodsworn_Mail
     Name: Bloodsworn Mail
@@ -43888,7 +44098,8 @@ Body:
       bonus bBaseAtk,20;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62033
     AegisName: Bloodsworn_Mantle
     Name: Bloodsworn Mantle
@@ -43910,7 +44121,8 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62034
     AegisName: Bloodsworn_Signet
     Name: Bloodsworn Signet
@@ -43931,7 +44143,8 @@ Body:
       bonus bCritAtkRate,10;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62035
     AegisName: Conclave_Circlet
     Name: Conclave Circlet
@@ -43954,9 +44167,11 @@ Body:
       bonus bInt,3;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
       if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62036
     AegisName: Conclave_Robe
     Name: Conclave Robe
@@ -43979,7 +44194,8 @@ Body:
       bonus bMaxSPrate,10;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62037
     AegisName: Conclave_Mantle
     Name: Conclave Mantle
@@ -44002,7 +44218,8 @@ Body:
       bonus bMdef,5;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62038
     AegisName: Conclave_Sigil
     Name: Conclave Sigil
@@ -44022,7 +44239,8 @@ Body:
       bonus bInt,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62039
     AegisName: Dragonslayers_Helm
     Name: Dragonslayer's Helm
@@ -44045,9 +44263,11 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
       if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62040
     AegisName: Dragonslayers_Plate
     Name: Dragonslayer's Plate
@@ -44069,7 +44289,8 @@ Body:
       bonus bMaxHPrate,8;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62041
     AegisName: Dragonslayers_Manteau
     Name: Dragonslayer's Manteau
@@ -44091,7 +44312,8 @@ Body:
       bonus2 bSubEle,Ele_Neutral,5;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62042
     AegisName: Dragonslayers_Greaves
     Name: Dragonslayer's Greaves
@@ -44113,7 +44335,8 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62043
     AegisName: Wraithwalkers_Hood
     Name: Wraithwalker's Hood
@@ -44135,9 +44358,11 @@ Body:
       bonus bFlee,10;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
       if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62044
     AegisName: Wraithwalkers_Coat
     Name: Wraithwalker's Coat
@@ -44159,7 +44384,8 @@ Body:
       bonus bAgi,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62045
     AegisName: Wraithwalkers_Boots
     Name: Wraithwalker's Boots
@@ -44181,7 +44407,8 @@ Body:
       bonus bFlee2,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62046
     AegisName: Wraithwalkers_Brooch
     Name: Wraithwalker's Brooch
@@ -44201,7 +44428,8 @@ Body:
       bonus bAgi,2; bonus bLuk,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62047
     AegisName: Warcry_Shadow_Armor
     Name: Warcry Shadow Armor
@@ -44218,7 +44446,9 @@ Body:
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62048
     AegisName: Warcry_Shadow_Shoes
     Name: Warcry Shadow Shoes
@@ -44235,7 +44465,8 @@ Body:
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
-      if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62047)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62049
     AegisName: Warcry_Shadow_Earring
     Name: Warcry Shadow Earring
@@ -44252,7 +44483,8 @@ Body:
       bonus bShortAtkRate,getrefine(); bonus bLongAtkRate,getrefine();
       norefinescale;
       .@n = isequipped(62047) + isequipped(62048) + isequipped(62049);
-      if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62047) && !isequipped(62048)) { if (.@n >= 3) { bonus bAtkRate,10; bonus bAspdRate,15; bonus bDelayrate,-5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62050
     AegisName: Spellweave_Shadow_Armor
     Name: Spellweave Shadow Armor
@@ -44271,7 +44503,9 @@ Body:
       bonus bMatk,4*getrefine();
       norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62051
     AegisName: Spellweave_Shadow_Shoes
     Name: Spellweave Shadow Shoes
@@ -44290,7 +44524,8 @@ Body:
       bonus bMatk,4*getrefine();
       norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
-      if (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62050)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62052
     AegisName: Spellweave_Shadow_Earring
     Name: Spellweave Shadow Earring
@@ -44309,7 +44544,8 @@ Body:
       bonus bMatk,4*getrefine();
       norefinescale;
       .@n = isequipped(62050) + isequipped(62051) + isequipped(62052);
-      if (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62050) && !isequipped(62051)) { if (.@n >= 3) { bonus bMatkRate,10; bonus bAllStats,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62053
     AegisName: Bastion_Shadow_Pendant
     Name: Bastion Shadow Pendant
@@ -44325,7 +44561,9 @@ Body:
       bonus bMaxHPrate,getrefine();
       norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 3) { bonus bMaxHPrate,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62054
     AegisName: Bastion_Shadow_Armor
     Name: Bastion Shadow Armor
@@ -44342,7 +44580,8 @@ Body:
       bonus bDef,5*getrefine();
       norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
-      if (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62053)) { if (.@n >= 3) { bonus bMaxHPrate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62055
     AegisName: Bastion_Shadow_Shoes
     Name: Bastion Shadow Shoes
@@ -44359,7 +44598,8 @@ Body:
       bonus bMdef,2*getrefine();
       norefinescale;
       .@n = isequipped(62053) + isequipped(62054) + isequipped(62055);
-      if (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62053) && !isequipped(62054)) { if (.@n >= 3) { bonus bMaxHPrate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62056
     AegisName: Mending_Shadow_Weapon
     Name: Mending Shadow Weapon
@@ -44377,7 +44617,9 @@ Body:
       bonus2 bSubEle,Ele_All,2*getrefine();
       norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 62057
     AegisName: Mending_Shadow_Shield
     Name: Mending Shadow Shield
@@ -44395,7 +44637,8 @@ Body:
       bonus bNearAtkDef,2*getrefine();
       norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
-      if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62056)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62058
     AegisName: Mending_Shadow_Shoes
     Name: Mending Shadow Shoes
@@ -44413,7 +44656,8 @@ Body:
       bonus bLongAtkDef,2*getrefine();
       norefinescale;
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
-      if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   # End of sets.
   # Common cards: twelve common cards (Poring, Fabre and the rest) that fit any equipment, with bonuses of their own.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
@@ -95138,6 +95382,44 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
       bonus bMaxHP,3500; bonus bSpeedRate,10;
+  - Id: 687991
+    AegisName: Crazy_Quilt_S1
+    Original: Crazy_Quilt
+    Name: Crazy Quilt
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
+  - Id: 687992
+    AegisName: Crazy_Quilt_S2
+    Original: Crazy_Quilt
+    Name: Crazy Quilt
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -96497,8 +96779,10 @@ Body:
       bonus bAgi,1;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690012
     AegisName: Wanderers_Hat_S2
     Original: Wanderers_Hat
@@ -96519,8 +96803,10 @@ Body:
       bonus bAgi,1;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; }
       if (.@n >= 3) { bonus bAllStats,2; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690021
     AegisName: Wanderers_Hood_S1
     Original: Wanderers_Hood
@@ -96540,7 +96826,8 @@ Body:
       bonus bFlee,3;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690022
     AegisName: Wanderers_Hood_S2
     Original: Wanderers_Hood
@@ -96560,7 +96847,8 @@ Body:
       bonus bFlee,3;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690031
     AegisName: Wanderers_Shoes_S1
     Original: Wanderers_Shoes
@@ -96583,7 +96871,8 @@ Body:
       bonus bMaxHP,50;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690032
     AegisName: Wanderers_Shoes_S2
     Original: Wanderers_Shoes
@@ -96606,7 +96895,8 @@ Body:
       bonus bMaxHP,50;
       norefinescale;
       .@n = isequipped(62001) + isequipped(62002) + isequipped(62003);
-      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62001) && !isequipped(62002)) { if (.@n >= 2) { bonus bSpeedRate,10; bonus2 bExpAddRace,RC_All,5; } if (.@n >= 3) { bonus bAllStats,2; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690041
     AegisName: Fang_Of_Dusk_S1
     Original: Fang_Of_Dusk
@@ -96650,7 +96940,9 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
+      if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690042
     AegisName: Fang_Of_Dusk_S2
     Original: Fang_Of_Dusk
@@ -96694,7 +96986,9 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
+      if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690043
     AegisName: Fang_Of_Dusk_S3
     Original: Fang_Of_Dusk
@@ -96738,7 +97032,9 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
+      if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690044
     AegisName: Fang_Of_Dusk_S4
     Original: Fang_Of_Dusk
@@ -96782,7 +97078,9 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; }
+      if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690051
     AegisName: Fang_Of_Dawn_S1
     Original: Fang_Of_Dawn
@@ -96825,7 +97123,8 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
-      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690052
     AegisName: Fang_Of_Dawn_S2
     Original: Fang_Of_Dawn
@@ -96868,7 +97167,8 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
-      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690053
     AegisName: Fang_Of_Dawn_S3
     Original: Fang_Of_Dawn
@@ -96911,7 +97211,8 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
-      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690054
     AegisName: Fang_Of_Dawn_S4
     Original: Fang_Of_Dawn
@@ -96954,7 +97255,8 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62004) + isequipped(62005);
-      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62004)) { if (.@n >= 2) { bonus bCritical,10; bonus bAspdRate,10; bonus bCritAtkRate,15; bonus3 bAutoSpell,"AS_SONICBLOW",5,80; } if (.@n >= 2 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 680442
     AegisName: Oathbreaker_S2
     Original: Oathbreaker
@@ -98605,8 +98907,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690062
     AegisName: Stormwatch_Coat_S2
     Original: Stormwatch_Coat
@@ -98630,8 +98934,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690063
     AegisName: Stormwatch_Coat_S3
     Original: Stormwatch_Coat
@@ -98655,8 +98961,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; }
       if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690071
     AegisName: Stormwatch_Cloak_S1
     Original: Stormwatch_Cloak
@@ -98680,7 +98988,8 @@ Body:
       bonus2 bSubEle,Ele_Wind,20;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690072
     AegisName: Stormwatch_Cloak_S2
     Original: Stormwatch_Cloak
@@ -98704,7 +99013,8 @@ Body:
       bonus2 bSubEle,Ele_Wind,20;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690081
     AegisName: Stormwatch_Boots_S1
     Original: Stormwatch_Boots
@@ -98728,7 +99038,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690082
     AegisName: Stormwatch_Boots_S2
     Original: Stormwatch_Boots
@@ -98752,7 +99063,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62006) + isequipped(62007) + isequipped(62008);
-      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62006) && !isequipped(62007)) { if (.@n >= 2) { bonus bMaxSPrate,10; bonus bCastrate,-5; } if (.@n >= 3) { bonus bAllStats,3; bonus2 bSubEle,Ele_All,10; bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,100,BF_WEAPON|BF_MAGIC|BF_MISC,AUTOSPELL_FORCE_TARGET; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690091
     AegisName: Gravewardens_Cowl_S1
     Original: Gravewardens_Cowl
@@ -98777,8 +99089,10 @@ Body:
       bonus2 bAddRace,RC_Undead,5;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690092
     AegisName: Gravewardens_Cowl_S2
     Original: Gravewardens_Cowl
@@ -98803,8 +99117,10 @@ Body:
       bonus2 bAddRace,RC_Undead,5;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; }
       if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690101
     AegisName: Gravewardens_Lantern_S1
     Original: Gravewardens_Lantern
@@ -98824,7 +99140,8 @@ Body:
       skill "AL_RUWACH",1;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690102
     AegisName: Gravewardens_Lantern_S2
     Original: Gravewardens_Lantern
@@ -98844,7 +99161,8 @@ Body:
       skill "AL_RUWACH",1;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690111
     AegisName: Gravewardens_Shroud_S1
     Original: Gravewardens_Shroud
@@ -98868,7 +99186,8 @@ Body:
       bonus2 bSubEle,Ele_Dark,10;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690112
     AegisName: Gravewardens_Shroud_S2
     Original: Gravewardens_Shroud
@@ -98892,7 +99211,8 @@ Body:
       bonus2 bSubEle,Ele_Dark,10;
       norefinescale;
       .@n = isequipped(62009) + isequipped(62010) + isequipped(62011);
-      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62009) && !isequipped(62010)) { if (.@n >= 2) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; bonus2 bSubRace,RC_Undead,15; } if (.@n >= 3) { bonus bAtkEle,Ele_Holy; skill "PR_TURNUNDEAD",5; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690121
     AegisName: Sharpshooters_Monocle_S1
     Original: Sharpshooters_Monocle
@@ -98913,8 +99233,10 @@ Body:
       bonus bHit,5;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690122
     AegisName: Sharpshooters_Monocle_S2
     Original: Sharpshooters_Monocle
@@ -98935,8 +99257,10 @@ Body:
       bonus bHit,5;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; }
       if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690131
     AegisName: Sharpshooters_Quiver_S1
     Original: Sharpshooters_Quiver
@@ -98955,7 +99279,8 @@ Body:
       bonus bLongAtkRate,3;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690132
     AegisName: Sharpshooters_Quiver_S2
     Original: Sharpshooters_Quiver
@@ -98974,7 +99299,8 @@ Body:
       bonus bLongAtkRate,3;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690141
     AegisName: Sharpshooters_Boots_S1
     Original: Sharpshooters_Boots
@@ -98998,7 +99324,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690142
     AegisName: Sharpshooters_Boots_S2
     Original: Sharpshooters_Boots
@@ -99022,7 +99349,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62012) + isequipped(62013) + isequipped(62014);
-      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62012) && !isequipped(62013)) { if (.@n >= 2) { bonus bHit,10; bonus bCriticalLong,5; } if (.@n >= 3) { bonus bAtkRange,2; bonus bLongAtkRate,10; bonus4 bAutoSpellOnSkill,"AC_DOUBLE","AC_DOUBLE",10,200; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690151
     AegisName: Nightstalkers_Patch_S1
     Original: Nightstalkers_Patch
@@ -99046,8 +99374,10 @@ Body:
       bonus bCritical,3;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690152
     AegisName: Nightstalkers_Patch_S2
     Original: Nightstalkers_Patch
@@ -99071,8 +99401,10 @@ Body:
       bonus bCritical,3;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; }
       if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690161
     AegisName: Nightstalkers_Coat_S1
     Original: Nightstalkers_Coat
@@ -99096,7 +99428,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690162
     AegisName: Nightstalkers_Coat_S2
     Original: Nightstalkers_Coat
@@ -99120,7 +99453,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690163
     AegisName: Nightstalkers_Coat_S3
     Original: Nightstalkers_Coat
@@ -99144,7 +99478,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690171
     AegisName: Nightstalkers_Boots_S1
     Original: Nightstalkers_Boots
@@ -99168,7 +99503,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690172
     AegisName: Nightstalkers_Boots_S2
     Original: Nightstalkers_Boots
@@ -99192,7 +99528,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62015) + isequipped(62016) + isequipped(62017);
-      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62015) && !isequipped(62016)) { if (.@n >= 2) { bonus bCritical,5; bonus bFlee,10; } if (.@n >= 3) { bonus bCritAtkRate,20; skill "AS_CLOAKING",10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690181
     AegisName: Tidebreakers_Helm_S1
     Original: Tidebreakers_Helm
@@ -99217,9 +99554,11 @@ Body:
       bonus2 bSubEle,Ele_Water,10;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
       if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690182
     AegisName: Tidebreakers_Helm_S2
     Original: Tidebreakers_Helm
@@ -99244,9 +99583,11 @@ Body:
       bonus2 bSubEle,Ele_Water,10;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,8; }
       if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; }
       if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690191
     AegisName: Tidebreakers_Plate_S1
     Original: Tidebreakers_Plate
@@ -99270,7 +99611,8 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690192
     AegisName: Tidebreakers_Plate_S2
     Original: Tidebreakers_Plate
@@ -99294,7 +99636,8 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690193
     AegisName: Tidebreakers_Plate_S3
     Original: Tidebreakers_Plate
@@ -99318,7 +99661,8 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690201
     AegisName: Tidebreakers_Shield_S1
     Original: Tidebreakers_Shield
@@ -99367,7 +99711,8 @@ Body:
       bonus bDef,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690202
     AegisName: Tidebreakers_Shield_S2
     Original: Tidebreakers_Shield
@@ -99416,7 +99761,8 @@ Body:
       bonus bDef,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690203
     AegisName: Tidebreakers_Shield_S3
     Original: Tidebreakers_Shield
@@ -99465,7 +99811,8 @@ Body:
       bonus bDef,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690211
     AegisName: Tidebreakers_Greaves_S1
     Original: Tidebreakers_Greaves
@@ -99489,7 +99836,8 @@ Body:
       bonus bVit,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690212
     AegisName: Tidebreakers_Greaves_S2
     Original: Tidebreakers_Greaves
@@ -99513,7 +99861,8 @@ Body:
       bonus bVit,2;
       norefinescale;
       .@n = isequipped(62018) + isequipped(62019) + isequipped(62020) + isequipped(62021);
-      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62018) && !isequipped(62019) && !isequipped(62020)) { if (.@n >= 2) { bonus bMaxHPrate,8; } if (.@n >= 3) { bonus bDef,5; bonus2 bSubRace,RC_All,5; } if (.@n >= 4) { bonus bNoKnockback; autobonus2 "{ bonus2 bSubRace,RC_All,40; }",80,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ specialeffect2 EF_GUARD; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690221
     AegisName: Brawlers_Bandana_S1
     Original: Brawlers_Bandana
@@ -99534,8 +99883,10 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690222
     AegisName: Brawlers_Bandana_S2
     Original: Brawlers_Bandana
@@ -99556,8 +99907,10 @@ Body:
       bonus bBaseAtk,10;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; }
       if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690231
     AegisName: Brawlers_Shirt_S1
     Original: Brawlers_Shirt
@@ -99577,7 +99930,8 @@ Body:
       bonus bMaxHP,100;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690232
     AegisName: Brawlers_Shirt_S2
     Original: Brawlers_Shirt
@@ -99597,7 +99951,8 @@ Body:
       bonus bMaxHP,100;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690233
     AegisName: Brawlers_Shirt_S3
     Original: Brawlers_Shirt
@@ -99617,7 +99972,8 @@ Body:
       bonus bMaxHP,100;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690241
     AegisName: Brawlers_Sandals_S1
     Original: Brawlers_Sandals
@@ -99637,7 +99993,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690242
     AegisName: Brawlers_Sandals_S2
     Original: Brawlers_Sandals
@@ -99657,7 +100014,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62022) + isequipped(62023) + isequipped(62024);
-      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62022) && !isequipped(62023)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMaxHPrate,5; } if (.@n >= 3) { bonus3 bAutoSpell,"SM_MAGNUM",5,80; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690251
     AegisName: Apprentices_Hat_S1
     Original: Apprentices_Hat
@@ -99678,8 +100036,10 @@ Body:
       bonus bInt,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690252
     AegisName: Apprentices_Hat_S2
     Original: Apprentices_Hat
@@ -99700,8 +100060,10 @@ Body:
       bonus bInt,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690261
     AegisName: Apprentices_Hood_S1
     Original: Apprentices_Hood
@@ -99721,7 +100083,8 @@ Body:
       bonus bMaxSP,40;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690262
     AegisName: Apprentices_Hood_S2
     Original: Apprentices_Hood
@@ -99741,7 +100104,8 @@ Body:
       bonus bMaxSP,40;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690271
     AegisName: Apprentices_Sandals_S1
     Original: Apprentices_Sandals
@@ -99761,7 +100125,8 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690272
     AegisName: Apprentices_Sandals_S2
     Original: Apprentices_Sandals
@@ -99781,7 +100146,8 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62025) + isequipped(62026) + isequipped(62027);
-      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62025) && !isequipped(62026)) { if (.@n >= 2) { bonus bMatkRate,5; bonus bSPrecovRate,15; } if (.@n >= 3) { bonus bCastrate,-10; bonus5 bAutoSpell,"MG_SOULSTRIKE",3,100,BF_MAGIC,1; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690281
     AegisName: Pathfinders_Cap_S1
     Original: Pathfinders_Cap
@@ -99805,8 +100171,10 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690282
     AegisName: Pathfinders_Cap_S2
     Original: Pathfinders_Cap
@@ -99830,8 +100198,10 @@ Body:
       bonus bDex,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; }
       if (.@n >= 3) { bonus bSpeedAddRate,10; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690291
     AegisName: Pathfinders_Jacket_S1
     Original: Pathfinders_Jacket
@@ -99851,7 +100221,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690292
     AegisName: Pathfinders_Jacket_S2
     Original: Pathfinders_Jacket
@@ -99871,7 +100242,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690293
     AegisName: Pathfinders_Jacket_S3
     Original: Pathfinders_Jacket
@@ -99891,7 +100263,8 @@ Body:
       bonus bFlee,5;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690301
     AegisName: Pathfinders_Boots_S1
     Original: Pathfinders_Boots
@@ -99914,7 +100287,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690302
     AegisName: Pathfinders_Boots_S2
     Original: Pathfinders_Boots
@@ -99937,7 +100311,8 @@ Body:
       bonus bAgi,2;
       norefinescale;
       .@n = isequipped(62028) + isequipped(62029) + isequipped(62030);
-      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62028) && !isequipped(62029)) { if (.@n >= 2) { bonus bAspdRate,5; bonus bHit,10; } if (.@n >= 3) { bonus bSpeedAddRate,10; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690591
     AegisName: Hive_Wardens_Mail_S1
     Original: Hive_Wardens_Mail
@@ -99961,8 +100336,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690592
     AegisName: Hive_Wardens_Mail_S2
     Original: Hive_Wardens_Mail
@@ -99986,8 +100363,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690593
     AegisName: Hive_Wardens_Mail_S3
     Original: Hive_Wardens_Mail
@@ -100011,8 +100390,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; }
       if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690601
     AegisName: Hive_Wardens_Mantle_S1
     Original: Hive_Wardens_Mantle
@@ -100036,7 +100417,8 @@ Body:
       bonus bMdef,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690602
     AegisName: Hive_Wardens_Mantle_S2
     Original: Hive_Wardens_Mantle
@@ -100060,7 +100442,8 @@ Body:
       bonus bMdef,5;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690611
     AegisName: Hive_Wardens_Greaves_S1
     Original: Hive_Wardens_Greaves
@@ -100084,7 +100467,8 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690612
     AegisName: Hive_Wardens_Greaves_S2
     Original: Hive_Wardens_Greaves
@@ -100108,7 +100492,8 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62059) + isequipped(62060) + isequipped(62061);
-      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62059) && !isequipped(62060)) { if (.@n >= 2) { bonus bMaxHPrate,5; bonus bDef,20; } if (.@n >= 3) { autobonus2 "{}",1000,4000,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62059; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690621
     AegisName: Hivebreakers_Coat_S1
     Original: Hivebreakers_Coat
@@ -100132,8 +100517,10 @@ Body:
       bonus bBaseAtk,10; bonus bMatk,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690622
     AegisName: Hivebreakers_Coat_S2
     Original: Hivebreakers_Coat
@@ -100157,8 +100544,10 @@ Body:
       bonus bBaseAtk,10; bonus bMatk,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690623
     AegisName: Hivebreakers_Coat_S3
     Original: Hivebreakers_Coat
@@ -100182,8 +100571,10 @@ Body:
       bonus bBaseAtk,10; bonus bMatk,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; }
       if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690631
     AegisName: Hivebreakers_Wrap_S1
     Original: Hivebreakers_Wrap
@@ -100207,7 +100598,8 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690632
     AegisName: Hivebreakers_Wrap_S2
     Original: Hivebreakers_Wrap
@@ -100231,7 +100623,8 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690641
     AegisName: Hivebreakers_Boots_S1
     Original: Hivebreakers_Boots
@@ -100255,7 +100648,8 @@ Body:
       bonus bAgi,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690642
     AegisName: Hivebreakers_Boots_S2
     Original: Hivebreakers_Boots
@@ -100279,7 +100673,8 @@ Body:
       bonus bAgi,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62062) + isequipped(62063) + isequipped(62064);
-      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62062) && !isequipped(62063)) { if (.@n >= 2) { bonus bAtkRate,5; bonus bMatkRate,5; } if (.@n >= 3) { autobonus "{}",1000,3000,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62062; }"; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690651
     AegisName: Sunforged_Mail_S1
     Original: Sunforged_Mail
@@ -100303,8 +100698,10 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690652
     AegisName: Sunforged_Mail_S2
     Original: Sunforged_Mail
@@ -100328,8 +100725,10 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690653
     AegisName: Sunforged_Mail_S3
     Original: Sunforged_Mail
@@ -100353,8 +100752,10 @@ Body:
       bonus2 bSubEle,Ele_Fire,10;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; }
       if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690661
     AegisName: Sunforged_Mantle_S1
     Original: Sunforged_Mantle
@@ -100378,7 +100779,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690662
     AegisName: Sunforged_Mantle_S2
     Original: Sunforged_Mantle
@@ -100402,7 +100804,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690671
     AegisName: Sunforged_Greaves_S1
     Original: Sunforged_Greaves
@@ -100426,7 +100829,8 @@ Body:
       bonus bStr,2; bonus bInt,2;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690672
     AegisName: Sunforged_Greaves_S2
     Original: Sunforged_Greaves
@@ -100450,7 +100854,8 @@ Body:
       bonus bStr,2; bonus bInt,2;
       norefinescale;
       .@n = isequipped(62065) + isequipped(62066) + isequipped(62067);
-      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62065) && !isequipped(62066)) { if (.@n >= 2) { bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; } if (.@n >= 3) { bonus2 bSubEle,Ele_Fire,10; bonus bAtkRate,4; bonus bMatkRate,4; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690681
     AegisName: Strangleroot_Vest_S1
     Original: Strangleroot_Vest
@@ -100474,8 +100879,10 @@ Body:
       bonus2 bSubRace,RC_Plant,10;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690682
     AegisName: Strangleroot_Vest_S2
     Original: Strangleroot_Vest
@@ -100499,8 +100906,10 @@ Body:
       bonus2 bSubRace,RC_Plant,10;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690683
     AegisName: Strangleroot_Vest_S3
     Original: Strangleroot_Vest
@@ -100524,8 +100933,10 @@ Body:
       bonus2 bSubRace,RC_Plant,10;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; }
       if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; }
+      if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690691
     AegisName: Strangleroot_Wrap_S1
     Original: Strangleroot_Wrap
@@ -100549,7 +100960,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690692
     AegisName: Strangleroot_Wrap_S2
     Original: Strangleroot_Wrap
@@ -100573,7 +100985,8 @@ Body:
       bonus bMaxHPrate,4;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690701
     AegisName: Strangleroot_Boots_S1
     Original: Strangleroot_Boots
@@ -100597,7 +101010,8 @@ Body:
       bonus bAgi,2; bonus bVit,2;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690702
     AegisName: Strangleroot_Boots_S2
     Original: Strangleroot_Boots
@@ -100621,7 +101035,8 @@ Body:
       bonus bAgi,2; bonus bVit,2;
       norefinescale;
       .@n = isequipped(62068) + isequipped(62069) + isequipped(62070);
-      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62068) && !isequipped(62069)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Earth,10; } if (.@n >= 3) { bonus2 bAddEle,Ele_Earth,8; bonus2 bMagicAddEle,Ele_Earth,8; } if (.@n >= 3 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690711
     AegisName: Tidebound_Mail_S1
     Original: Tidebound_Mail
@@ -100645,8 +101060,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
       if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690712
     AegisName: Tidebound_Mail_S2
     Original: Tidebound_Mail
@@ -100670,8 +101087,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
       if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690713
     AegisName: Tidebound_Mail_S3
     Original: Tidebound_Mail
@@ -100695,8 +101114,10 @@ Body:
       bonus bMaxHPrate,5;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; }
       if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690721
     AegisName: Tidebound_Mantle_S1
     Original: Tidebound_Mantle
@@ -100720,7 +101141,8 @@ Body:
       bonus2 bSubRace,RC_Undead,8;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690722
     AegisName: Tidebound_Mantle_S2
     Original: Tidebound_Mantle
@@ -100744,7 +101166,8 @@ Body:
       bonus2 bSubRace,RC_Undead,8;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690731
     AegisName: Tidebound_Greaves_S1
     Original: Tidebound_Greaves
@@ -100768,7 +101191,8 @@ Body:
       bonus bVit,3; bonus bInt,3;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690732
     AegisName: Tidebound_Greaves_S2
     Original: Tidebound_Greaves
@@ -100792,7 +101216,8 @@ Body:
       bonus bVit,3; bonus bInt,3;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690741
     AegisName: Tidebound_Signet_S1
     Original: Tidebound_Signet
@@ -100814,7 +101239,8 @@ Body:
       bonus bBaseAtk,15; bonus bMatk,15;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690742
     AegisName: Tidebound_Signet_S2
     Original: Tidebound_Signet
@@ -100836,7 +101262,8 @@ Body:
       bonus bBaseAtk,15; bonus bMatk,15;
       norefinescale;
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
-      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 2) { bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -100861,9 +101288,11 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
       if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690312
     AegisName: Bloodsworn_Helm_S2
     Original: Bloodsworn_Helm
@@ -100888,9 +101317,11 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bAtkRate,8; }
       if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; }
       if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690321
     AegisName: Bloodsworn_Mail_S1
     Original: Bloodsworn_Mail
@@ -100914,7 +101345,8 @@ Body:
       bonus bBaseAtk,20;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690322
     AegisName: Bloodsworn_Mail_S2
     Original: Bloodsworn_Mail
@@ -100938,7 +101370,8 @@ Body:
       bonus bBaseAtk,20;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690323
     AegisName: Bloodsworn_Mail_S3
     Original: Bloodsworn_Mail
@@ -100962,7 +101395,8 @@ Body:
       bonus bBaseAtk,20;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690331
     AegisName: Bloodsworn_Mantle_S1
     Original: Bloodsworn_Mantle
@@ -100986,7 +101420,8 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690332
     AegisName: Bloodsworn_Mantle_S2
     Original: Bloodsworn_Mantle
@@ -101010,7 +101445,8 @@ Body:
       bonus bCritical,5;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690341
     AegisName: Bloodsworn_Signet_S1
     Original: Bloodsworn_Signet
@@ -101033,7 +101469,8 @@ Body:
       bonus bCritAtkRate,10;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690342
     AegisName: Bloodsworn_Signet_S2
     Original: Bloodsworn_Signet
@@ -101056,7 +101493,8 @@ Body:
       bonus bCritAtkRate,10;
       norefinescale;
       .@n = isequipped(62031) + isequipped(62032) + isequipped(62033) + isequipped(62034);
-      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62031) && !isequipped(62032) && !isequipped(62033)) { if (.@n >= 2) { bonus bAtkRate,8; } if (.@n >= 3) { bonus bCritical,10; bonus bCritAtkRate,15; } if (.@n >= 4) { bonus2 bHPDrainRate,100,5; autobonus2 "{ bonus bAtkRate,20; bonus bAspdRate,10; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_TWOHANDQUICKEN; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690351
     AegisName: Conclave_Circlet_S1
     Original: Conclave_Circlet
@@ -101081,9 +101519,11 @@ Body:
       bonus bInt,3;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
       if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690352
     AegisName: Conclave_Circlet_S2
     Original: Conclave_Circlet
@@ -101108,9 +101548,11 @@ Body:
       bonus bInt,3;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bMatkRate,8; }
       if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; }
       if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690362
     AegisName: Conclave_Robe_S2
     Original: Conclave_Robe
@@ -101134,7 +101576,8 @@ Body:
       bonus bMaxSPrate,10;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690363
     AegisName: Conclave_Robe_S3
     Original: Conclave_Robe
@@ -101158,7 +101601,8 @@ Body:
       bonus bMaxSPrate,10;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690372
     AegisName: Conclave_Mantle_S2
     Original: Conclave_Mantle
@@ -101182,7 +101626,8 @@ Body:
       bonus bMdef,5;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035) && !isequipped(62036)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690381
     AegisName: Conclave_Sigil_S1
     Original: Conclave_Sigil
@@ -101204,7 +101649,8 @@ Body:
       bonus bInt,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690382
     AegisName: Conclave_Sigil_S2
     Original: Conclave_Sigil
@@ -101226,7 +101672,8 @@ Body:
       bonus bInt,2; bonus bDex,2;
       norefinescale;
       .@n = isequipped(62035) + isequipped(62036) + isequipped(62037) + isequipped(62038);
-      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62035) && !isequipped(62036) && !isequipped(62037)) { if (.@n >= 2) { bonus bMatkRate,8; } if (.@n >= 3) { bonus bCastrate,-10; bonus bUseSPrate,-10; } if (.@n >= 4) { autobonus "{ bonus bMatkRate,20; bonus bCastrate,-30; }",100,5000,BF_MAGIC,"{ specialeffect2 EF_GLORIA; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690391
     AegisName: Dragonslayers_Helm_S1
     Original: Dragonslayers_Helm
@@ -101251,9 +101698,11 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
       if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690392
     AegisName: Dragonslayers_Helm_S2
     Original: Dragonslayers_Helm
@@ -101278,9 +101727,11 @@ Body:
       bonus bVit,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; }
       if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; }
       if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690401
     AegisName: Dragonslayers_Plate_S1
     Original: Dragonslayers_Plate
@@ -101304,7 +101755,8 @@ Body:
       bonus bMaxHPrate,8;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690402
     AegisName: Dragonslayers_Plate_S2
     Original: Dragonslayers_Plate
@@ -101328,7 +101780,8 @@ Body:
       bonus bMaxHPrate,8;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690403
     AegisName: Dragonslayers_Plate_S3
     Original: Dragonslayers_Plate
@@ -101352,7 +101805,8 @@ Body:
       bonus bMaxHPrate,8;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690411
     AegisName: Dragonslayers_Manteau_S1
     Original: Dragonslayers_Manteau
@@ -101376,7 +101830,8 @@ Body:
       bonus2 bSubEle,Ele_Neutral,5;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690412
     AegisName: Dragonslayers_Manteau_S2
     Original: Dragonslayers_Manteau
@@ -101400,7 +101855,8 @@ Body:
       bonus2 bSubEle,Ele_Neutral,5;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690421
     AegisName: Dragonslayers_Greaves_S1
     Original: Dragonslayers_Greaves
@@ -101424,7 +101880,8 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690422
     AegisName: Dragonslayers_Greaves_S2
     Original: Dragonslayers_Greaves
@@ -101448,7 +101905,8 @@ Body:
       bonus bStr,3;
       norefinescale;
       .@n = isequipped(62039) + isequipped(62040) + isequipped(62041) + isequipped(62042);
-      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62039) && !isequipped(62040) && !isequipped(62041)) { if (.@n >= 2) { bonus2 bAddRace,RC_Dragon,20; bonus2 bSubRace,RC_Dragon,20; } if (.@n >= 3) { bonus bMaxHPrate,15; bonus bAtkRate,10; } if (.@n >= 4) { bonus bNoKnockback; bonus5 bAutoSpellWhenHit,"KN_BOWLINGBASH",10,80,BF_WEAPON|BF_MAGIC,1; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690431
     AegisName: Wraithwalkers_Hood_S1
     Original: Wraithwalkers_Hood
@@ -101472,9 +101930,11 @@ Body:
       bonus bFlee,10;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
       if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690432
     AegisName: Wraithwalkers_Hood_S2
     Original: Wraithwalkers_Hood
@@ -101498,9 +101958,11 @@ Body:
       bonus bFlee,10;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; }
       if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; }
       if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; }
+      if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
   - Id: 690441
     AegisName: Wraithwalkers_Coat_S1
     Original: Wraithwalkers_Coat
@@ -101524,7 +101986,8 @@ Body:
       bonus bAgi,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690442
     AegisName: Wraithwalkers_Coat_S2
     Original: Wraithwalkers_Coat
@@ -101548,7 +102011,8 @@ Body:
       bonus bAgi,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690443
     AegisName: Wraithwalkers_Coat_S3
     Original: Wraithwalkers_Coat
@@ -101572,7 +102036,8 @@ Body:
       bonus bAgi,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690451
     AegisName: Wraithwalkers_Boots_S1
     Original: Wraithwalkers_Boots
@@ -101596,7 +102061,8 @@ Body:
       bonus bFlee2,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690452
     AegisName: Wraithwalkers_Boots_S2
     Original: Wraithwalkers_Boots
@@ -101620,7 +102086,8 @@ Body:
       bonus bFlee2,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690461
     AegisName: Wraithwalkers_Brooch_S1
     Original: Wraithwalkers_Brooch
@@ -101642,7 +102109,8 @@ Body:
       bonus bAgi,2; bonus bLuk,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690462
     AegisName: Wraithwalkers_Brooch_S2
     Original: Wraithwalkers_Brooch
@@ -101664,7 +102132,8 @@ Body:
       bonus bAgi,2; bonus bLuk,3;
       norefinescale;
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
-      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } }
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 2) { bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 740001
     AegisName: MW_Ironstride_Boots_S1
     Original: MW_Ironstride_Boots
@@ -129863,6 +130332,104 @@ Body:
       bonus bStruckRate,20;
       bonus bCritAtkRate,18;
       bonus bAtkRate,6;
+  - Id: 73563
+    AegisName: Foil_Firedog_Card
+    Name: Foil Firedog Card
+    Original: Firedog_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,24;
+      bonus bAgi,9;
+      bonus bAspdRate,6;
+  - Id: 73564
+    AegisName: Foil_Filings_Card
+    Name: Foil Filings Card
+    Original: Filings_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bDef,72;
+      bonus bVit,9;
+  - Id: 73565
+    AegisName: Foil_Tongs_Card
+    Name: Foil Tongs Card
+    Original: Tongs_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bShortAtkRate,9;
+      bonus bAtkRate,5;
+  - Id: 73566
+    AegisName: Foil_Pilot_Light_Card
+    Name: Foil Pilot Light Card
+    Original: Pilot_Light_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,14;
+      bonus bMatkRate,5;
+      bonus bInt,9;
+  - Id: 73567
+    AegisName: Foil_Drop_Forge_Card
+    Name: Foil Drop Forge Card
+    Original: Drop_Forge_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,14;
+      bonus bMaxHPrate,6;
+      bonus bVit,9;
+  - Id: 73568
+    AegisName: Foil_Odds_and_Ends_Card
+    Name: Foil Odds and Ends Card
+    Original: Odds_and_Ends_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,12;
+      bonus bAtkRate,7;
+      bonus bMatkRate,7;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -154545,6 +155112,87 @@ Body:
       bonus2 bAddMonsterDropItem,60829,4200;
       bonus bAgi,11;
       bonus bFlee,35;
+  - Id: 83563
+    AegisName: Elite_Firedog_Card
+    Name: Elite Firedog Card
+    Original: Firedog_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,28;
+      bonus bAgi,11;
+      bonus bAspdRate,7;
+  - Id: 83564
+    AegisName: Elite_Filings_Card
+    Name: Elite Filings Card
+    Original: Filings_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bDef,84;
+      bonus bVit,11;
+  - Id: 83565
+    AegisName: Elite_Tongs_Card
+    Name: Elite Tongs Card
+    Original: Tongs_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bShortAtkRate,11;
+      bonus bAtkRate,6;
+  - Id: 83566
+    AegisName: Elite_Pilot_Light_Card
+    Name: Elite Pilot Light Card
+    Original: Pilot_Light_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,16;
+      bonus bMatkRate,6;
+      bonus bInt,11;
+  - Id: 83567
+    AegisName: Elite_Drop_Forge_Card
+    Name: Elite Drop Forge Card
+    Original: Drop_Forge_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,16;
+      bonus bMaxHPrate,7;
+      bonus bVit,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -164262,6 +164910,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 141;
+  - Id: 62192
+    AegisName: Album_TheSmithy
+    Name: The Smithy Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 142;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -217873,6 +218531,33 @@ Body:
       bonus bAtkRate,3;
       bonus bMatkRate,3;
     EquipLevelMin: 263
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+  - Id: 859862
+    AegisName: Kettle_Hat_S2
+    Original: Kettle_Hat
+    Name: Kettle Hat
+    Type: Armor
+    Buy: 20
+    Weight: 50
+    Defense: 5
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 267
+    Refineable: true
+    View: 318
+    Script: |
+      bonus bVit,10;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,10;
     Trade:
       NoDrop: false
       NoTrade: false

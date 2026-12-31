@@ -1872,4 +1872,5 @@ a6_rift1_05.rsw#Memory Rift: Niflheim Dungeon F2#
 a6_even.rsw#Evenfall#
 a6_mill.rsw#The Hammermill#
 a6_small.rsw#The Small Country#
+a6_smith.rsw#The Smithy#
 // --- End of custom maps ---

@@ -11431,6 +11431,19 @@
      ]
     },
     {
+     "id": 90627,
+     "title": "The Last Blow: Unfinished",
+     "kind": "main",
+     "daily": null,
+     "giver": "Harbard",
+     "place": "The Smithy",
+     "area": "The Smithy",
+     "description": "Harbard makes a drawing before he starts on anything, of what it's for. Five of the things he never finished got tired of waiting and left as they were, and you've fought all five. The chimney has blown their drawings all over the Smithy, across the yard from the Small Country. Find them, and hang each one over the shelf that holds what's left of the one it shows. Your map marks the drawings and the shelves, and this log keeps what's on each drawing. A wrong one comes back to you. Once all five hang, go back to Harbard in the yard, at the chimney's foot.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11752,6 +11765,26 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99021,
+     "title": "A Proper Apprentice",
+     "kind": "side",
+     "daily": null,
+     "giver": "That'll Do",
+     "place": "The Smithy",
+     "area": "The Smithy",
+     "description": "That'll Do has been apprenticed at the Smithy for nine hundred years, and he has never seen anything finished. Make him a nail. Step into a burning hearth, so that the iron glows, and you with it, and hammer a point before it's cold, on one of the anvils that your map marks. Do it again for the head. Then stay out of the water until it has cooled by itself. If it goes in hot, heat it again. You take half again as much damage while you glow. He's in the yard, at the chimney's foot.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Nail",
+       "count": 3,
+       "label": "nail",
+       "bits": true
+      }
+     ]
     }
    ],
    "respawns": [
@@ -11969,6 +12002,16 @@
      "map": "a6_small",
      "place": "The Small Country",
      "mob": 31983,
+     "amount": 1,
+     "minutes": [
+      60,
+      70
+     ]
+    },
+    {
+     "map": "a6_smith",
+     "place": "The Smithy",
+     "mob": 31989,
      "amount": 1,
      "minutes": [
       60,

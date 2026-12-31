@@ -405,6 +405,13 @@ def unique_tier_bonus(u, base):
     return tier_bonus({**base, **u.stats, 'Id': u.id}, u.level, '\n'.join(own_lines(u)), u.rolls)
 
 
+# What the Crazy Quilt does, which every set piece's script has in it, the hand-written ones' (62001 to 62021), too: it
+# counts as another piece of the set, or two from +15, and each full set adds to its wearer's damage.
+QUILT_COUNTS = '.@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);'
+QUILT_ADDS = ('if (.@n >= %d && isequipped(61799)) { bonus2 bAddClass,Class_All,5; '
+              'bonus2 bMagicAddClass,Class_All,5; }')
+
+
 def set_script_lines(s, i):
     """The script of the set's piece i: its own bonuses, then the set's, which only the lowest worn piece adds and which
     its rank doesn't raise."""
@@ -412,9 +419,10 @@ def set_script_lines(s, i):
     lines = [script for _, script in piece.effects]
     ids = [p.id for p in s.pieces]
     lines.append('norefinescale;')
-    lines.append('.@n = %s;' % ' + '.join('isequipped(%d)' % n for n in ids))
+    lines += ['.@n = %s;' % ' + '.join('isequipped(%d)' % n for n in ids), QUILT_COUNTS]
     tiers = ['if (.@n >= %d) { %s }' % (n, ' '.join(script for _, script in bonuses if script))
              for n, bonuses in sorted(s.bonuses.items())]
+    tiers.append(QUILT_ADDS % len(ids))
     tiers = [with_events(tier, ids[0]) for tier in tiers]
     if i == 0:
         lines += tiers

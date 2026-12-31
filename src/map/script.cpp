@@ -72,6 +72,7 @@
 #include "storage.hpp"
 #include "scenery.hpp"
 #include "struck.hpp"
+#include "temper.hpp"
 #include "thread.hpp"
 
 using namespace rathena;
@@ -278,6 +279,7 @@ struct Script_Config script_config = {
 	"OnPCInkRingEvent", //ink_ring_event_name (Custom)
 	"OnPCPinEvent", //pin_event_name (Custom)
 	"OnPCBlowEvent", //blow_event_name (Custom)
+	"OnPCTemperEvent", //temper_event_name (Custom)
 	"OnPCLoginEvent", //login_event_name
 	"OnPCLogoutEvent", //logout_event_name
 	"OnPCLoadMapEvent", //loadmap_event_name
@@ -20936,6 +20938,52 @@ BUILDIN_FUNC(carriedpiece)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Makes an NPC a hearth, which burns and heats what passes it (temper.hpp).
+///
+/// sethearth <GID>;
+BUILDIN_FUNC(sethearth)
+{
+	npc_data *nd = map_id2nd(script_getnum(st, 2));
+
+	if (nd == nullptr) {
+		ShowError("buildin_sethearth: there's no NPC %d.\n", script_getnum(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	hearth_set(*nd);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Whether a hearth burns (temper.hpp).
+///
+/// hearthlit(<GID>)
+BUILDIN_FUNC(hearthlit)
+{
+	script_pushint(st, hearth_lit(script_getnum(st, 2)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Whether a player or monster is hot, hard or brittle: one of TEMPER_* (temper.hpp).
+///
+/// gettemper(<GID>)
+BUILDIN_FUNC(gettemper)
+{
+	const block_list *bl = map_id2bl(script_getnum(st, 2));
+
+	script_pushint(st, bl != nullptr ? temper_of(*bl) : TEMPER_NONE);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// How many hits have broken a piece out of a monster since it spawned.
+///
+/// gettemperbreaks(<GID>)
+BUILDIN_FUNC(gettemperbreaks)
+{
+	const mob_data *md = map_id2md(script_getnum(st, 2));
+
+	script_pushint(st, md != nullptr ? md->smith.breaks : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Shows a thread on the floor for a player, from each of these cells to the next (thread.hpp), instead of the one they
 /// laid before. Without any cells it only takes that one away.
 ///
@@ -29758,6 +29806,10 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(liftpiece,"ii"),
 	BUILDIN_DEF(throwpiece,"iii"),
 	BUILDIN_DEF(carriedpiece,"i"),
+	BUILDIN_DEF(sethearth,"i"),
+	BUILDIN_DEF(hearthlit,"i"),
+	BUILDIN_DEF(gettemper,"i"),
+	BUILDIN_DEF(gettemperbreaks,"i"),
 	BUILDIN_DEF(drawthread,"i*"),
 	BUILDIN_DEF(laythread,"i*"),
 	BUILDIN_DEF(mobhole,"sii"),

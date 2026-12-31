@@ -171,6 +171,7 @@ PLACES = {
     'evenfall-can': ('evenfall', 'Oil Can#ev'), 'evenfall-bettany': ('evenfall', 'Bettany#ev'),
     'hammermill-onemore': ('hammermill', 'One More#ml'), 'hammermill-hob': ('hammermill', 'Hob Groat#ml'),
     'small-country-feet': ('small_country', 'Mind Your Feet#sc'),
+    'smithy-harbard': ('smithy', 'Harbard#sm'),
     'house-fairplay': ('house_rules', 'Fair Play#hr'),
     'thor-dozer': ('thor_base', 'Private Dozer#tb'), 'thor-valve': ('thor_base', 'Valve 2#tbvalve1'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),
@@ -218,6 +219,7 @@ def pictures():
     all_of['evenfall-weathercock'] = wild('a6_even', 182, 200, '1931')
     all_of['hammermill-menja'] = wild('a6_mill', 176, 157, '3630')
     all_of['small-country-mouser'] = wild('a6_small', 200, 196, '1261')
+    all_of['smithy-odds'] = wild('a6_smith', 242, 62, '3200')
     all_of['house-house'] = wild('a6_house', 70, 70, '1244')
     all_of['thor-general'] = wild('1@tcamp', 42, 96, '2555')
     all_of['places-latecomer'] = wild('a6_street', 58, 53, '2921')
