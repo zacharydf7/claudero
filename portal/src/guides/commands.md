@@ -54,6 +54,9 @@ Every command the server adds for players, in one place. Type them in the chat b
   as your Kafra storage, but not refined, carded, broken or random-option copies in a locker. The Album tab on this site
   takes cards from every locker, but the Album Keeper takes them only from your bag. Lockers won't open during the War
   of Emperium, on PvP and GvG maps, or while your storage or a shop is open.
+  The [Storage page](/storage) on this site lists everything your account owns in Kafra storage, your lockers, and each
+  character's bag and cart, with where each item is and what a shop would pay for it. You can search by name, effect,
+  rolled bonus or card, filter and sort the list, and save the searches you use often.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
   equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
   one that already holds the same item, if it has room, or else the first with room. The locker you started with is

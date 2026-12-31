@@ -4,7 +4,7 @@ import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
   Listing, Locker, LootFilter, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale,
-  ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
@@ -82,6 +82,7 @@ export class MemoryStore implements Store {
   bestiaryEvents = new Map<number, BestiaryEvent[]>();
   rankEvents = new Map<number, RankEvent[]>();
   pins = new Map<number, number[]>();
+  searches = new Map<number, SavedSearch[]>();
   favorites = new Map<number, string[]>();
   private clock = Date.UTC(2026, 11, 1);
 
@@ -218,6 +219,19 @@ export class MemoryStore implements Store {
     if (pinned !== pins.includes(monster)) {
       this.pins.set(accountId, pinned ? [...pins, monster] : pins.filter((id) => id !== monster));
     }
+  }
+
+  async savedSearches(accountId: number) {
+    return (this.searches.get(accountId) ?? []).toSorted((a, b) => a.name.localeCompare(b.name));
+  }
+
+  async saveSearch(accountId: number, name: string, address: string) {
+    await this.deleteSearch(accountId, name);
+    this.searches.set(accountId, [...await this.savedSearches(accountId), { name, address }]);
+  }
+
+  async deleteSearch(accountId: number, name: string) {
+    this.searches.set(accountId, (await this.savedSearches(accountId)).filter((saved) => saved.name !== name));
   }
 
   async riftFavorites(accountId: number) {

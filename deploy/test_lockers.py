@@ -32,6 +32,14 @@ class LockerTests(unittest.TestCase):
         self.assertEqual(lockers, [(id, 'locker%d' % (id - first) if id > first else 'gear_locker', 100 * (steps + 1))
                                    for id in range(first, last + 1)])
 
+    def test_slots_should_match_the_servers_when_given_storage_ts(self):
+        """The Storage page shows how full Kafra storage and a cart are (#341)."""
+        page, server = ((ROOT / path).read_text(encoding='utf-8')
+                        for path in ('portal/src/storage.ts', 'src/common/mmo.hpp'))
+        for here, there in (('KAFRA_SLOTS', 'MAX_STORAGE'), ('CART_SLOTS', 'MAX_CART')):
+            self.assertEqual(re.search(r'export const %s = (\d+);' % here, page)[1],
+                             re.search(r'#define %s (\d+)' % there, server)[1])
+
     def test_first_locker_should_start_with_what_the_site_shows_when_given_the_script_and_lockers_ts(self):
         id = self.setting('LockerFirst')
         kinds = re.search(r'if \(!#LockerSlots%d\) \{\n\t\t#LockerSlots%d = \$@LockerMost;\n\t\t#LockerTakes%d = ([^;]+);'

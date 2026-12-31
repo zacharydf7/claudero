@@ -6,7 +6,8 @@ import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack, Listing,
   Locker, LootFilter, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RankEvent, RespawnTimer,
-  RestockEntry, Sale, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
+  WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
@@ -62,6 +63,13 @@ const SCHEMA = [
     mob_id INT UNSIGNED NOT NULL,
     pinned_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     PRIMARY KEY (account_id, mob_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // The searches each account saved on its Storage page (#341).
+  `CREATE TABLE IF NOT EXISTS portal_saved_search (
+    account_id INT UNSIGNED NOT NULL,
+    name VARCHAR(40) COLLATE utf8mb4_bin NOT NULL,
+    address VARCHAR(500) NOT NULL,
+    PRIMARY KEY (account_id, name)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
@@ -430,6 +438,22 @@ export class MariaDbStore implements Store {
       : "DELETE FROM portal_bestiary_pin WHERE account_id = ? AND mob_id = ?", [accountId, monster]);
   }
 
+  async savedSearches(accountId: number): Promise<SavedSearch[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT name, address FROM portal_saved_search WHERE account_id = ? ORDER BY name COLLATE utf8mb4_unicode_ci",
+      [accountId]);
+    return rows.map(({ name, address }) => ({ name, address }));
+  }
+
+  async saveSearch(accountId: number, name: string, address: string): Promise<void> {
+    await this.pool.query("REPLACE INTO portal_saved_search (account_id, name, address) VALUES (?, ?, ?)",
+      [accountId, name, address]);
+  }
+
+  async deleteSearch(accountId: number, name: string): Promise<void> {
+    await this.pool.query("DELETE FROM portal_saved_search WHERE account_id = ? AND name = ?", [accountId, name]);
+  }
+
   // npc/custom/rift_search.txt creates rift_favorite and changes it as well.
   async riftFavorites(accountId: number): Promise<string[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
@@ -511,7 +535,8 @@ export class MariaDbStore implements Store {
       traits: [row.pow, row.sta, row.wis, row.spl, row.con, row.crt], maxHp: row.max_hp, maxSp: row.max_sp,
       statusPoints: row.status_point, traitPoints: row.trait_point, skillPoints: row.skill_point,
       changeLevel: Number(row.change_level ?? 0), strokes: Number(row.strokes ?? 0),
-      playMinutes: Number(row.play_minutes ?? 0), baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
+      bagSlots: row.inventory_slots, playMinutes: Number(row.play_minutes ?? 0),
+      baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
         riding: (row.option & MOUNTED_OPTIONS) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
     }));

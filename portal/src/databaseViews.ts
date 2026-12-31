@@ -169,7 +169,7 @@ const searchBar = (kind: DatabaseKind, pick?: DatabasePick) => html`<nav class="
 const entrySearch = (kind: DatabaseKind) => html`<div class="card">${searchBar(kind)}</div>`;
 
 /** A line with each match of `pattern` marked. */
-function marked(line: string, pattern: RegExp) {
+export function marked(line: string, pattern: RegExp) {
   const parts: (string | ReturnType<typeof html>)[] = [];
   let last = 0;
   for (const match of line.matchAll(new RegExp(pattern.source, "giu"))) {
@@ -183,13 +183,13 @@ function marked(line: string, pattern: RegExp) {
 /** The slots a card goes into or gear is worn on, as "Shield, Garment". */
 const slotNames = (item: DbItem) => [...new Set(item.locations?.map((l) => LOCATIONS[l] ?? l))].join(", ");
 
-/** Links to the pages before and after the pick's, when there are more `pages` than one. */
-function pager(pick: DatabasePick, pages: number) {
+/** Links to the pages before and after `page`, each at its `address`, when there are more `pages` than one. */
+export function pager(page: number, pages: number, address: (page: number) => string) {
   if (pages < 2) return "";
   return html`<nav class="row" aria-label="Result pages">
-    ${pick.page > 1 ? html`<a href="${pickAddress(pick, pick.page - 1)}">Previous</a>` : ""}
-    <span class="muted">Page ${pick.page} of ${pages}</span>
-    ${pick.page < pages ? html`<a href="${pickAddress(pick, pick.page + 1)}">Next</a>` : ""}</nav>`;
+    ${page > 1 ? html`<a href="${address(page - 1)}">Previous</a>` : ""}
+    <span class="muted">Page ${page} of ${pages}</span>
+    ${page < pages ? html`<a href="${address(page + 1)}">Next</a>` : ""}</nav>`;
 }
 
 /** The search page: a box, the kinds to search, their filters and what matched, a page at a time. Items found by their
@@ -200,6 +200,7 @@ export function databasePage(db: Database, asked: DatabasePick, found: DatabaseF
   const matches = (found.items ?? found.monsters ?? found.maps ?? []).length;
   const pages = Math.max(1, Math.ceil(matches / DATABASE_RESULTS));
   const pick = { ...asked, page: Math.min(asked.page, pages) };
+  const links = pager(pick.page, pages, (page) => pickAddress(pick, page));
   const label = DATABASE_KINDS.find((k) => k.kind === kind)!.label.toLowerCase();
   const pattern = found.lines && effectPattern(search);
   const shown = <T>(entries: T[] | undefined) =>
@@ -223,7 +224,7 @@ export function databasePage(db: Database, asked: DatabasePick, found: DatabaseF
         <td>${itemLink(item)}${eventPill(seen("items", item.id))}${pattern && found.lines!.get(item.id)!.map((line) =>
           html`<div class="muted">${marked(line, pattern)}</div>`)}</td>
         <td>${itemType(item)}${slotNames(item) ? html`<div class="muted">${slotNames(item)}</div>` : ""}</td>
-        <td>${item.level ?? ""}</td><td>${item.id}</td></tr>`)}</tbody></table>${pager(pick, pages)}</div>` : ""}
+        <td>${item.level ?? ""}</td><td>${item.id}</td></tr>`)}</tbody></table>${links}</div>` : ""}
   ${monsters.length ? html`<div class="card"><table class="data">
       <thead><tr><th></th><th>Name</th><th>Level</th><th>Element</th><th>Race</th><th>Size</th><th></th></tr></thead>
       <tbody>${monsters.map((monster) => html`<tr>
@@ -231,7 +232,7 @@ export function databasePage(db: Database, asked: DatabasePick, found: DatabaseF
         <td>${monsterLink(monster)}${eventPill(seen("monsters", monster.id))}</td>
         <td>${monster.level}</td>
         <td>${element(monster)}</td><td>${raceName(monster.race)}</td><td>${monster.size}</td>
-        <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table>${pager(pick, pages)}</div>` : ""}
+        <td>${KINDS[monster.kind]}</td></tr>`)}</tbody></table>${links}</div>` : ""}
   ${maps.length ? html`<div class="card"><table class="data">
       <thead><tr><th>Map</th><th>Act</th><th>Power</th><th>Monsters</th></tr></thead>
       <tbody>${maps.map((place) => html`<tr>
@@ -239,7 +240,7 @@ export function databasePage(db: Database, asked: DatabasePick, found: DatabaseF
         <td>${place.act ?? ""}</td>
         <td>${place.power ?? ""}</td><td>${place.monsters.some(([, n]) => n)
           ? count(place.monsters.reduce((sum, [, n]) => sum + n, 0)) : "Instance"}</td></tr>`)}
-      </tbody></table>${pager(pick, pages)}</div>` : ""}`;
+      </tbody></table>${links}</div>` : ""}`;
 }
 
 /** Where the account keeps an item, as "You have 5: 3 in Kafra storage, 2 on Suyin (1 equipped)". */

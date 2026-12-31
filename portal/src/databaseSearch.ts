@@ -15,8 +15,10 @@ interface Filter<T> { name: string; label: string; any: string; choices: Choice<
 
 const isType = (item: DbItem, ...types: string[]) => types.includes(item.type.toLowerCase());
 const isCostume = (item: DbItem) => !!item.locations?.[0]?.startsWith("Costume_");
+/** Whether an item is a weapon, armor or shadow gear, and not a costume. */
+export const isGear = (item: DbItem) => isType(item, "weapon", "armor", "shadowgear") && !isCostume(item);
 /** The first line of an item's description, which names a unique's or a set piece's tier. */
-const headline = (item: DbItem) => plainLine(item.description[0] ?? "");
+export const headline = (item: DbItem | undefined) => plainLine(item?.description[0] ?? "");
 /** Whether an item goes into or on one of `places`, a costume's and shadow gear's counting as the ones they stand for. */
 const goesOn = (item: DbItem, places: string[]) =>
   !!item.locations?.some((place) => places.includes(place.replace(/^(Costume|Shadow)_/, "")));
@@ -38,25 +40,27 @@ export const SLOTS: Choice<DbItem>[] = [
   slot("accessory", "Accessory", "Both_Accessory", "Right_Accessory", "Left_Accessory"),
 ];
 
+/** The kinds of item. */
+export const ITEM_TYPES: Choice<DbItem>[] = [
+  { value: "card", label: "Cards", keeps: (item) => isType(item, "card") && item.sub !== "Enchant" },
+  { value: "gear", label: "All gear", keeps: isGear },
+  { value: "weapon", label: "Weapons", keeps: (item) => isType(item, "weapon") },
+  { value: "armor", label: "Armor and accessories", keeps: (item) => isType(item, "armor") && !isCostume(item) },
+  { value: "unique", label: "Uniques and mythics", keeps: (item) =>
+    /^(Tier \d+ \S+ Unique|Mythic)$/.test(headline(item)) },
+  { value: "set", label: "Set pieces", keeps: (item) => /^Tier \d+ \S+ Set: /.test(headline(item)) },
+  { value: "shadow", label: "Shadow gear", keeps: (item) => isType(item, "shadowgear") },
+  { value: "costume", label: "Costumes", keeps: isCostume },
+  { value: "consumable", label: "Potions and other consumables", keeps: (item) =>
+    isType(item, "healing", "usable", "delayconsume", "cash") },
+  { value: "ammo", label: "Ammunition", keeps: (item) => isType(item, "ammo") },
+  { value: "pet", label: "Pet eggs and pet armor", keeps: (item) => isType(item, "petegg", "petarmor") },
+  { value: "enchantment", label: "Enchantments", keeps: (item) => item.sub === "Enchant" },
+  { value: "etc", label: "Materials and other items", keeps: (item) => isType(item, "etc") },
+];
+
 const ITEM_FILTERS: Filter<DbItem>[] = [
-  { name: "type", label: "Type", any: "Every type", choices: [
-    { value: "card", label: "Cards", keeps: (item) => isType(item, "card") && item.sub !== "Enchant" },
-    { value: "gear", label: "All gear", keeps: (item) => isType(item, "weapon", "armor", "shadowgear")
-      && !isCostume(item) },
-    { value: "weapon", label: "Weapons", keeps: (item) => isType(item, "weapon") },
-    { value: "armor", label: "Armor and accessories", keeps: (item) => isType(item, "armor") && !isCostume(item) },
-    { value: "unique", label: "Uniques and mythics", keeps: (item) =>
-      /^(Tier \d+ \S+ Unique|Mythic)$/.test(headline(item)) },
-    { value: "set", label: "Set pieces", keeps: (item) => /^Tier \d+ \S+ Set: /.test(headline(item)) },
-    { value: "shadow", label: "Shadow gear", keeps: (item) => isType(item, "shadowgear") },
-    { value: "costume", label: "Costumes", keeps: isCostume },
-    { value: "consumable", label: "Potions and other consumables", keeps: (item) =>
-      isType(item, "healing", "usable", "delayconsume", "cash") },
-    { value: "ammo", label: "Ammunition", keeps: (item) => isType(item, "ammo") },
-    { value: "pet", label: "Pet eggs and pet armor", keeps: (item) => isType(item, "petegg", "petarmor") },
-    { value: "enchantment", label: "Enchantments", keeps: (item) => item.sub === "Enchant" },
-    { value: "etc", label: "Materials and other items", keeps: (item) => isType(item, "etc") },
-  ] },
+  { name: "type", label: "Type", any: "Every type", choices: ITEM_TYPES },
   { name: "slot", label: "Slot", any: "Any slot", choices: SLOTS },
 ];
 

@@ -10,12 +10,13 @@ import { meter } from "./journalViews.ts";
 import { lookPieces, type LooksData } from "./looks.ts";
 import { expNeeded, jobBonus, openTrees, type PlanStep, type SkillData, skillPlan, type SkillTree, skillTrees, statCost,
   TREE_COLUMNS } from "./skills.ts";
-import { fillOrder, FIRST_LOCKER, GARDEN_CHEST, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_HOLDS, LOCKER_KINDS,
+import { fillOrder, FIRST_LOCKER, growCost, LOCKER_COUNT, LOCKER_GROW, LOCKER_HOLDS, LOCKER_KINDS,
   LOCKER_MARKS, LOCKER_MOST, lockerDefaultName, nextLocker } from "./lockers.ts";
 import { MAX_RESTOCK_AMOUNT, restockChoices, type RestockPurchase, restockShown } from "./restock.ts";
 import type {
   AccountCharacter, ActProgress, ItemStack, Locker, RestockEntry, VentureRecord, WaystoneProgress, WebRequest,
 } from "./store.ts";
+import type { StorageView } from "./storageViews.ts";
 import { classIcon, count, earnedStars, huntPlace, requestLog, waystoneText } from "./views.ts";
 
 /** What the account has done, for the Characters page: each part shows once there's something in it. */
@@ -102,7 +103,7 @@ export function optionText(database: Database, id: number, value: number | strin
 }
 
 /** The stacks the game shows: it keeps a hatched pet's egg, marked broken, out of sight. */
-function shown(stacks: ItemStack[]) {
+export function shown(stacks: ItemStack[]) {
   return stacks.filter((stack) => !(stack.broken && stack.cards[0] === PET_EGG));
 }
 
@@ -589,26 +590,8 @@ export function restockCopyPage(character: AccountCharacter, database: Database,
   </div>`;
 }
 
-/** What the Storage page shows. */
-export interface StorageView {
-  /** The tab: a storage id (0 for Kafra storage, 4 to 9 for the lockers and 10 for the Garden Chest), or null for buying
-   * a locker. */
-  tab: number | null;
-  /** The tab's items, and the search that filters them. */
-  stored: ItemStack[];
-  search: string;
-  lockers: Locker[];
-  marks: number;
-  characters: AccountCharacter[];
-  /** The locker changes sent to the game, and whether it's applying each one now. */
-  requests: WebRequest[];
-  applying: (request: WebRequest) => boolean;
-  /** Why the change just sent was refused. */
-  error: string | null;
-}
-
 /** A locker change sent to the game, as "Add 100 slots to Potions for 1,000,000 zeny from Suyin". */
-function lockerRequestText(view: StorageView, request: WebRequest) {
+export function lockerRequestText(view: StorageView, request: WebRequest) {
   const [first, ...rest] = request.arg.split(",");
   const id = Number(first);
   const name = view.lockers.find((locker) => locker.id === id)?.name ?? lockerDefaultName(id);
@@ -622,21 +605,13 @@ function lockerRequestText(view: StorageView, request: WebRequest) {
   return `Have Quick Stash put ${kinds.length ? kinds.join(", ") : "nothing"} in ${name}`;
 }
 
-/** A locker's fill, as "120 of 200 slots used" with a meter. */
-function lockerFill(used: number, slots: number) {
-  const label = `${count(used)} of ${count(slots)} slots used`;
-  return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(used, slots, label)}</div>`;
-}
-
 /** A locker's settings: its name, the kinds of item Quick Stash puts in it and its slots, each with a form that
  * sends the change to the game. */
-function lockerCard(view: StorageView, locker: Locker) {
+export function lockerCard(view: StorageView, locker: Locker) {
   const fields = (what: string) => html`<input type="hidden" name="locker" value="${locker.id}">
     <input type="hidden" name="do" value="${what}">`;
   const cost = growCost(locker.slots);
-  return html`<div class="card" id="locker">
-    <h2>${locker.name}</h2>
-    ${lockerFill(view.stored.length, locker.slots)}
+  return html`<details class="card" id="locker"><summary>Settings for ${locker.name}: its name, rules and slots</summary>
     <form method="post" action="/storage/locker" class="row">${fields("name")}
       <input name="name" value="${locker.name}" maxlength="20" required aria-label="Locker name" style="flex: 1; width: auto;">
       <button type="submit">Rename</button>
@@ -674,11 +649,11 @@ function lockerCard(view: StorageView, locker: Locker) {
         </form>
         <p class="muted">${count(locker.slots)} to ${count(locker.slots + 100)} slots, paid by the character you pick.
           </p>`}
-  </div>`;
+  </details>`;
 }
 
 /** The tab that buys the account's next locker for Marks. */
-function buyCard(view: StorageView) {
+export function buyCard(view: StorageView) {
   const next = nextLocker(view.lockers);
   if (next === null) {
     return html`<div class="card" id="buy"><p class="muted">You have all ${LOCKER_COUNT} lockers.</p></div>`;
@@ -694,52 +669,4 @@ function buyCard(view: StorageView) {
       : html`<form method="post" action="/storage/buy"><input type="hidden" name="locker" value="${next}">
           <button type="submit">Buy ${lockerDefaultName(next)}</button></form>`}
   </div>`;
-}
-
-/** The account's storages, each a tab: Kafra storage, the lockers and the Garden Chest,
- * showing what in the tab matches `view.search`, plus a tab that buys another locker. */
-export function storagePage(view: StorageView, database: Database) {
-  const { tab, search, lockers } = view;
-  const locker = lockers.find((one) => one.id === tab);
-  const tabLink = (to: number | null, label: string) => {
-    const query = new URLSearchParams({ ...(to !== 0 ? { tab: to === null ? "new" : String(to) } : {}),
-      ...(search && to !== null ? { q: search } : {}) });
-    return html`<a href="/storage${query.size ? `?${query}` : ""}"${to === tab ? html` class="here" aria-current="page"`
-      : ""}>${label}</a>`;
-  };
-  const stacks = shown(view.stored);
-  const wanted = search.trim().toLowerCase();
-  const matching = wanted
-    ? stacks.filter((stack) => database.item.get(stack.itemId)?.name.toLowerCase().includes(wanted)) : stacks;
-  const stackCount = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
-  const place = !tab ? "your Kafra storage" : locker?.name ?? "this tab";
-  const waiting = (request: WebRequest) => (request.charId
-    ? `Waiting for ${view.characters.find((ch) => ch.charId === request.charId)?.name ?? "that character"} to log in.`
-    : "Waiting for one of your characters to log in.");
-  return html`<div class="card">
-    <h1>Storage</h1>
-    ${accountTabs("storage")}
-    <nav class="tabs" aria-label="Storage">${tabLink(0, "Kafra storage")}${
-      lockers.map((one) => tabLink(one.id, one.name))}${nextLocker(lockers) === null ? ""
-      : tabLink(null, "Buy a locker")}</nav>
-    ${tab === null ? "" : html`<form method="get" action="/storage" class="row">
-      ${tab ? html`<input type="hidden" name="tab" value="${tab}">` : ""}
-      <input name="q" value="${search}" placeholder="Part of a name" aria-label="Name" style="flex: 1; width: auto;">
-      <button type="submit">Search</button>
-    </form>`}
-  </div>
-  ${view.error || view.requests.length ? html`<div class="card" id="requests">${view.error
-    ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Locker changes", view.requests,
-      (request) => lockerRequestText(view, request), view.applying, waiting, "/storage/cancel")}</div>` : ""}
-  ${tab === null ? buyCard(view) : html`${locker && tab !== GARDEN_CHEST ? lockerCard(view, locker) : ""}<div class="card">
-    ${tab === GARDEN_CHEST ? html`<p class="muted">Your <a href="/journal?tab=almanac&view=garden">garden's</a> harvests
-      go here. Take them out in the greenhouse, from Fennel in the Market Square or with @locker. Quests, recipes, trades
-      and Restock count them where they are.</p>
-      ${lockerFill(view.stored.length, locker!.slots)}` : ""}
-    ${!stacks.length ? html`<p class="muted">${place[0].toUpperCase()}${place.slice(1)} is empty.</p>`
-      : !matching.length ? html`<p class="muted">Nothing in ${place} has "${search}" in its name.</p>`
-      : html`<p class="muted">${wanted
-        ? `${count(matching.length)} of ${stackCount(stacks.length)} ${matching.length === 1 ? "matches" : "match"}.`
-        : `${stackCount(stacks.length)}.`}</p>${stackTable(database, matching)}`}
-  </div>`}`;
 }

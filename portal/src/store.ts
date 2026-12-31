@@ -176,6 +176,8 @@ export interface AccountCharacter {
   /** What it answered at each of Reforged's three strokes (A5Strokes, npc/custom/forges_heart.txt), a digit from 1 to
    * 3 each, or 0. */
   strokes: number;
+  /** How many stacks fit in its bag. */
+  bagSlots: number;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
   /** The EXP earned toward the next base and job level. */
@@ -296,6 +298,9 @@ export interface Locker {
   kinds: number;
 }
 
+/** A search saved on the Storage page: its name and the page's address with it (pickAddress in storage.ts). */
+export interface SavedSearch { name: string; address: string }
+
 /** A quest in a character's quest log: 1 while under way, 2 once handed in, and the kills each target has counted. */
 export interface CharacterQuest {
   questId: number;
@@ -374,6 +379,11 @@ export interface Store {
   bestiaryPins(accountId: number): Promise<number[]>;
   /** Pins a monster to the account's Bestiary, or unpins it; pinning a pinned monster changes nothing. */
   setBestiaryPin(accountId: number, monster: number, pinned: boolean): Promise<void>;
+  /** The searches an account saved on its Storage page, by name. */
+  savedSearches(accountId: number): Promise<SavedSearch[]>;
+  /** Saves a search's address under a name, in place of the one with that name. */
+  saveSearch(accountId: number, name: string, address: string): Promise<void>;
+  deleteSearch(accountId: number, name: string): Promise<void>;
   /** The rift maps the account marked as favorites, on the site or in the game, in the order it marked them. */
   riftFavorites(accountId: number): Promise<string[]>;
   /** Marks a rift map as the account's favorite, or takes the mark off; marking a marked one changes nothing. */

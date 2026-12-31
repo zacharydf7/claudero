@@ -281,6 +281,21 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .meter { height: 7px; border-radius: 4px; background: var(--raised); overflow: hidden; margin: .3rem 0; }
   .meter span { display: block; height: 100%; background: linear-gradient(90deg, #2c62bd, #4f8ee6); }
   .meter.full span { background: linear-gradient(90deg, #b07812, #f0c060); }
+  .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .5rem;
+    margin-top: .75rem; }
+  .places a { padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 6px; color: inherit; font-weight: 600;
+    text-decoration: none; overflow-wrap: anywhere; }
+  .places a:hover, .places a.here { border-color: var(--accent); }
+  .places a.here { background: var(--soft); }
+  .places .muted { display: block; font-weight: 400; }
+  .places .meter { display: block; }
+  .places .meter.near span { background: linear-gradient(90deg, #b07812, #f0a030); }
+  .places .meter.out span { background: var(--down); }
+  .items { display: flex; flex-wrap: wrap; gap: .35rem; margin: .75rem 0; }
+  .items a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px;
+    border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .items a:hover { border-color: var(--accent); }
+  .items a > span:not(.db-icon) { position: absolute; right: 2px; bottom: 0; font-size: .7rem; font-weight: 600; }
   mark { background: var(--soft); color: inherit; border-radius: 2px; }
   .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
   .error { color: var(--down); font-weight: 600; } .notice { color: var(--up); font-weight: 600; }

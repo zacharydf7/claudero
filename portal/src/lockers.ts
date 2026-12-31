@@ -33,11 +33,11 @@ const VALUABLES = new Set([60744, 60745, 60746, 60747, 60748, 60749, 60750, 6075
 const TOKENS = new Set([60022, 60023, 60024, 60036, 60353, 60381, 60270, 60534, 60594, 60016, 60021, 60669, 60692,
   60693, 60709, 968, 6000, 6004, 6091, 6499, 6517, 6524, 6607, 6608, 6518, 6423, 60544, 6684, 6960, 25212, 25781,
   1000405, 60742, 60764, 60801, 60803, 60804, 60840, 60841, 60852, 60868, 60874]);
-const CONSUMABLE_TYPES = new Set(["Healing", "Usable", "Delayconsume", "Cash"]);
+const CONSUMABLE_TYPES = new Set(["healing", "usable", "delayconsume", "cash"]);
 
 /** Which of LOCKER_KINDS an item that stacks is, by index, as F_LockerKind (npc/custom/lockers.txt) says. */
 export function stackKind(id: number, type: string | undefined) {
-  if (CONSUMABLE_TYPES.has(type ?? "")) return 0;
+  if (CONSUMABLE_TYPES.has(type?.toLowerCase() ?? "")) return 0;
   if (type === "Ammo") return 1;
   if (type === "Card") return 2;
   return CRAFT.has(id) ? 3 : VALUABLES.has(id) ? 5 : TOKENS.has(id) ? 6 : 4;

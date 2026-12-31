@@ -323,7 +323,7 @@ export function bonusQuality(review: GearReview) {
 }
 
 /** A worn item's name with its refine and the band it was re-forged to. */
-const wornName = (db: Database, stack: ItemStack) =>
+export const wornName = (db: Database, stack: ItemStack) =>
   `${stack.refine ? `+${stack.refine} ` : ""}${itemName(db, stack.itemId)}${stack.step
     ? ` (${gearStepName(stack.step)})` : ""}`;
 

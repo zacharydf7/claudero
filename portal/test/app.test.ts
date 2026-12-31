@@ -31,6 +31,7 @@ import { ancientOf } from "../src/mariadb.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
+import { PER_PAGE, SAVED_MOST } from "../src/storage.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
 import type { ParagonData } from "../src/paragon.ts";
@@ -2666,7 +2667,7 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5],
   traits: [0, 0, 0, 0, 0, 0], maxHp: 5000, maxSp: 1200, statusPoints: 3, traitPoints: 0, skillPoints: 0,
-  changeLevel: 0, strokes: 0, playMinutes: 3192, baseExp: 0, jobExp: 0,
+  changeLevel: 0, strokes: 0, bagSlots: 100, playMinutes: 3192, baseExp: 0, jobExp: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
@@ -2968,9 +2969,11 @@ test("character_ShouldOfferToRepairAllOfIt_WhenGivenBrokenGear", async () => {
 });
 
 test("stackKind_ShouldGiveTheLockersKind_WhenGivenEachKindOfItemThatStacks", () => {
-  // A Red Potion, an Arrow, a Poring Card, an Awakening Shard, Stolen Silverware, a Bronze Key and a Jellopy.
-  for (const [id, type, kind] of [[501, "Healing", "Consumables"], [1750, "Ammo", "Ammo"], [4001, "Card", "Cards"],
-    [60001, "Etc", "Crafting materials"], [60744, "Etc", "Valuables"], [60022, "Etc", "Keys, tokens and relics"],
+  // A Red Potion, a Fly Wing, an Arrow, a Poring Card, an Awakening Shard, Stolen Silverware, a Bronze Key and a
+  // Jellopy.
+  for (const [id, type, kind] of [[501, "Healing", "Consumables"], [601, "DelayConsume", "Consumables"],
+    [1750, "Ammo", "Ammo"], [4001, "Card", "Cards"], [60001, "Etc", "Crafting materials"],
+    [60744, "Etc", "Valuables"], [60022, "Etc", "Keys, tokens and relics"],
     [909, "Etc", "Monster loot"]] as const) {
     assert.equal(LOCKER_KINDS[stackKind(id, type)], kind);
   }
@@ -3143,6 +3146,24 @@ test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async (
   assert.equal((await get("/characters/150000", await signIn())).status, 404);
 });
 
+test("storage_ShouldListEverythingWithItsPlace_WhenGivenNoTab", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.storages.set(2000000, [{ ...STACK, amount: 12 }]);
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 1201, refine: 7 }]]);
+  store.inventories.set(150000, [{ ...STACK, amount: 3, favorite: true }, { ...STACK, itemId: 4001, equip: 2 }]);
+  const body = await (await get("/storage", await signIn())).text();
+  assert.match(body, /aria-current="page">Everything<span class="muted">4 stacks<br>/);
+  assert.match(body, /href="\/storage\?tab=0">Kafra storage<[^]*1 \/ 600</);
+  assert.match(body, /href="\/storage\?tab=4">Gear Locker<[^]*1 \/ 600</);
+  assert.match(body, /href="\/storage\?tab=bag-150000">Suyin&#39;s bag<[^]*2 \/ 100</);
+  assert.doesNotMatch(body, /Suyin&#39;s cart/);
+  assert.match(body, /<td>[^]*Jellopy<\/a><\/td>\s*<td><a href="\/storage\?tab=0">Kafra storage<\/a><\/td>\s*<td>12</);
+  assert.match(body,
+    /Jellopy<\/a> <span class="muted">\(favorite\)<\/span><\/td>\s*<td><a href="\/storage\?tab=bag-150000">/);
+  assert.match(body, /Poring Card<\/a> <span class="muted">\(worn\)/);
+});
+
 test("storage_ShouldListOnlyMatchingItems_WhenGivenASearch", async () => {
   const { get, signIn, store } = setup();
   store.storages.set(2000000, [{ ...STACK, amount: 12 }, { ...STACK, itemId: 4001 }]);
@@ -3160,14 +3181,83 @@ test("storage_ShouldSearchWithinTheTab_WhenGivenATabAndASearch", async () => {
   assert.match(body, /1 of 2 stacks matches\./);
   assert.doesNotMatch(body, /Jellopy/);
   assert.match(body, /name="tab" value="4"/);
-  assert.match(body, /href="\/storage\?q=poring">Kafra storage</);
+  assert.match(body, /href="\/storage\?tab=0&(amp;)?q=poring">Kafra storage</);
 });
 
-test("storage_ShouldShowKafraStorageAndTheLockers_WhenGivenABoughtLocker", async () => {
+test("storage_ShouldShowIconsWithATooltip_WhenAskedForThem", async (t) => {
+  const jellopy = DATABASE.item.get(909)!;
+  t.after(() => delete jellopy.sell);
+  jellopy.sell = 3;
   const { get, signIn, store } = setup();
-  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 100, kinds: 0 }]);
-  const body = await (await get("/storage", await signIn())).text();
-  assert.match(body, /aria-current="page">Kafra storage<\/a><a href="\/storage\?tab=4">Gear Locker<\/a><a href="\/storage\?tab=5">Potions<\/a><a href="\/storage\?tab=new">Buy a locker<\/a><\/nav>/);
+  store.storages.set(2000000, [{ ...STACK, amount: 12 },
+    { ...STACK, itemId: 1201, refine: 7, broken: true, cards: [4001, 0, 0, 0] }]);
+  const cookie = await signIn();
+  const body = await (await get("/storage?view=grid", cookie)).text();
+  assert.match(body, /<a href="\/database\/items\/909" aria-label="Jellopy ×12, Kafra storage"\s+title="Jellopy ×12, /);
+  assert.match(body, /Kafra storage\nSells for 3 each, 36 in all">[^]*<span>12<\/span><\/a>/);
+  // What the list shows is in the tooltip, so stacks of one item can be told apart.
+  assert.match(body,
+    /title="\+7 Knife, Kafra storage\nWith Poring Card\nBroken\nSells for [^"]*">[^]*<span>\+7<\/span>/);
+});
+
+test("storage_ShouldKeepThePlaceAndLayout_WhenTheSearchIsCleared", async () => {
+  const { get, signIn } = setup();
+  const cookie = await signIn();
+  const asked = "/storage?tab=4&q=a&in=effects&kind=card&tier=3&from=10&sort=worth&view=grid";
+  assert.match(await (await get(asked, cookie)).text(),
+    /<a href="\/storage\?tab=4&(amp;)?sort=worth&(amp;)?view=grid">Clear<\/a>/);
+  assert.doesNotMatch(await (await get("/storage?tab=4&sort=worth", cookie)).text(), />Clear</);
+});
+
+test("storage_ShouldShowAnEmptyCart_WhenItsTheOneAskedFor", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  // A saved search can also name a character that's gone.
+  const body = await (await get("/storage?tab=cart-150000&wearer=999", await signIn())).text();
+  assert.match(body, /Suyin&#39;s cart is empty\./);
+  assert.doesNotMatch(body, />Clear</);
+});
+
+test("storage_ShouldCountAHatchedPetsEgg_WhenItSaysHowFullABagIs", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [STACK, { ...STACK, itemId: 9001, broken: true, cards: [0x0100, 0, 0, 0] }]);
+  const body = await (await get("/storage?tab=bag-150000", await signIn())).text();
+  assert.match(body, /Suyin&#39;s bag<[^]*2 \/ 100</);
+  assert.match(body, /1 stack\. A shop/);
+});
+
+test("storage_ShouldSplitTheListIntoPages_WhenItFindsMoreThanOneHolds", async () => {
+  const { get, signIn, store } = setup();
+  store.storages.set(2000000, Array(PER_PAGE + 1).fill(STACK));
+  const cookie = await signIn();
+  assert.match(await (await get("/storage", cookie)).text(),
+    /Page 1 of 2<\/span>\s*<a href="\/storage\?page=2">Next</);
+  const last = await (await get("/storage?page=9", cookie)).text();
+  assert.match(last, /<a href="\/storage">Previous<\/a>\s*<span class="muted">Page 2/);
+  assert.equal(last.match(/database\/items\/909/g)?.length, 1);
+});
+
+test("storage_ShouldKeepASearchUnderItsName_WhenTheAccountSavesIt", async () => {
+  const { get, post, signIn, store } = setup();
+  const cookie = await signIn();
+  store.storages.set(2000000, [STACK]);
+  assert.match(await (await get("/storage?kind=card&sort=worth", cookie)).text(),
+    /name="address"\s+value="\/storage\?kind=card&(amp;)?sort=worth"/);
+  const saved = await post("/storage/saved",
+    { name: " Cards ", address: "/storage?kind=card&sort=worth&junk=1" }, cookie);
+  assert.equal(saved.headers.get("location"), "/storage?kind=card&sort=worth");
+  assert.match(await (await get("/storage", cookie)).text(),
+    /<a href="\/storage\?kind=card&(amp;)?sort=worth">Cards<\/a>/);
+  // An address from elsewhere keeps only what the page knows.
+  await post("/storage/saved", { name: "Cards", address: "https://example.com/?tab=4" }, cookie);
+  assert.deepEqual(await store.savedSearches(2000000), [{ name: "Cards", address: "/storage?tab=4" }]);
+  assert.equal((await post("/storage/saved", { name: " ", address: "/storage?q=a" }, cookie)).status, 400);
+  await post("/storage/saved/delete", { name: "Cards" }, cookie);
+  assert.deepEqual(await store.savedSearches(2000000), []);
+  for (let n = 0; n < SAVED_MOST; n++) await store.saveSearch(2000000, `Search ${n}`, "/storage?q=a");
+  assert.equal((await post("/storage/saved", { name: "One more", address: "/storage?q=a" }, cookie)).status, 400);
+  assert.equal((await post("/storage/saved", { name: "Search 3", address: "/storage?q=b" }, cookie)).status, 302);
 });
 
 test("storage_ShouldShowTheExtraBonus_WhenAUniqueIsAncient", async () => {
@@ -3193,7 +3283,7 @@ test("storage_ShouldReturnNotFound_WhenGivenALockerTheAccountHasNotBought", asyn
   store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 1201 }]]);
   const gear = await get("/storage?tab=4", cookie);
   assert.equal(gear.status, 200);
-  assert.match(await gear.text(), /<h2>Gear Locker<\/h2>[^]*1 of 600 slots used/);
+  assert.match(await gear.text(), /<summary>Settings for Gear Locker: /);
   assert.equal((await get("/storage?tab=5", cookie)).status, 404);
   assert.equal((await get("/storage?tab=gear", cookie)).status, 404);
 });
@@ -3206,7 +3296,8 @@ test("storage_ShouldShowALockersSettings_WhenGivenItsTab", async () => {
     { id: 6, name: "Cards", slots: 200, kinds: 1 << LOCKER_HOLDS | 0b101 }]);
   store.storageTabs.set(2000000, [[], [], [], [], [], [STACK, { ...STACK, itemId: 4001 }]]);
   const body = await (await get("/storage?tab=6", await signIn())).text();
-  assert.match(body, /<h2>Cards<\/h2>[^]*2 of 200 slots used/);
+  assert.match(body, /<summary>Settings for Cards: /);
+  assert.match(body, /aria-current="page">Cards<[^]*2 \/ 200</);
   assert.match(body, /name="kind-2" value="1" checked> Cards\s*<\/label>/);
   assert.match(body, /name="kind-0" value="1" checked> Consumables <span class="muted">\(Potions gets them first, except what this locker already holds\)<\/span>/);
   assert.match(body, /name="kind-3" value="1"> Crafting materials/);

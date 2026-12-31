@@ -6,7 +6,7 @@ import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
   characterPage, charactersPage, currentCrate, learnConfirmPage, resetConfirmPage, resetPrice,
-  restockCopyPage, STAT_NAMES, STAT_STEPS, storagePage,
+  restockCopyPage, shown as visibleStacks, STAT_NAMES, STAT_STEPS,
 } from "./accountViews.ts";
 import { albumCardId, albumCards, albumCopies, albumRequest, cardRank, setCards, sparesTaken } from "./album.ts";
 import type { BonusData } from "./bonuses.ts";
@@ -70,6 +70,10 @@ import {
   journalFrame, journalPage, PIN_LIMIT, type AlbumView, type FeatureTab, type JournalTab,
 } from "./journalViews.ts";
 import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
+import {
+  CART_SLOTS, findStacks, heldStacks, KAFRA_SLOTS, pickAddress, type Place, SAVED_MOST, storagePick,
+} from "./storage.ts";
+import { storagePage } from "./storageViews.ts";
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
@@ -99,7 +103,7 @@ import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
 import { RESTOCK_KINDS, restockChange, restockPurchases, restockShown, restockSources } from "./restock.ts";
 import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
-import type { Account, AccountCharacter, Store, WebRequest } from "./store.ts";
+import type { Account, AccountCharacter, ItemStack, Locker, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage,
@@ -535,6 +539,22 @@ export function createApp(options: AppOptions): Hono<Env> {
     return { ranks: numbers.get("#UniqueRank") ?? [], given: numbers.get("#RankCopies") ?? [] };
   };
 
+  /** Kafra storage, the account's `lockers` and Garden Chest, and each character's bag and cart, with what's in them. */
+  const accountPlaces = (accountId: number, characters: AccountCharacter[], lockers: Locker[]): Promise<Place[]> => {
+    const place = async (id: string, kind: Place["kind"], name: string, slots: number, charId: number | null,
+      stacks: Promise<ItemStack[]>): Promise<Place> => {
+      const all = await stacks;
+      return { id, kind, name, slots, used: all.length, charId, items: visibleStacks(all) };
+    };
+    return Promise.all([{ id: 0, name: "Kafra storage", slots: KAFRA_SLOTS }, ...lockers].map(({ id, name, slots }) =>
+      place(String(id), "storage", name, slots, null, store.storageItems(accountId, id)))
+      .concat(characters.flatMap((ch) => [
+        place(`bag-${ch.charId}`, "bag", `${ch.name}'s bag`, ch.bagSlots, ch.charId,
+          store.characterItems(accountId, ch.charId, "inventory")),
+        place(`cart-${ch.charId}`, "cart", `${ch.name}'s cart`, CART_SLOTS, ch.charId,
+          store.characterItems(accountId, ch.charId, "cart"))])));
+  };
+
   /** The account's own character with an ID or, with none asked for, the one chosenCharacter picks, with the uniques and
    * set pieces the account has, wherever they are. */
   const loadCopies = async (c: Context<Env>, accountId: number, charId?: number | null) => {
@@ -543,14 +563,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const character = charId === undefined ? chosenCharacter(c, characters)
       : characters.find((ch) => ch.charId === charId) ?? null;
     // In the order F_FindCopies searches: what the character carries, storage, then the other characters.
-    const carried = (ch: AccountCharacter, places: ("inventory" | "cart")[]) => places.map(async (place) =>
-      ({ where: `${ch.name}'s ${place === "cart" ? "cart" : "bag"}`,
-        items: await store.characterItems(accountId, ch.charId, place) }));
-    const stored = async (where: string, id: number) => ({ where, items: await store.storageItems(accountId, id) });
-    const others = characters.filter((ch) => ch !== character);
-    const places = !character ? [] : await Promise.all([...carried(character, ["inventory", "cart"]),
-      stored("Kafra storage", 0), ...lockers.filter(({ id }) => id !== GARDEN_CHEST).map(({ id, name }) => stored(name, id)),
-      ...others.flatMap((ch) => carried(ch, ["inventory"])), ...others.flatMap((ch) => carried(ch, ["cart"]))]);
+    const all = character ? await accountPlaces(accountId, characters, lockers) : [];
+    const carried = (kind: Place["kind"], own: boolean) => all.filter((place) => place.kind === kind
+      && (place.charId === character?.charId) === own);
+    const places = [...carried("bag", true), ...carried("cart", true), ...all.filter(({ id, charId: carrier }) =>
+      carrier === null && id !== String(GARDEN_CHEST)), ...carried("bag", false), ...carried("cart", false)]
+      .map(({ name, items }) => ({ where: name, items }));
     const [knot] = crafting.rankKnots;
     const knots = character ? haveIn(await store.itemHoldings(accountId, [knot]), character)(knot) : 0;
     return { characters, character, knots, copies: ownedCopies(crafting, database, uniques, places, ranks, given),
@@ -1356,24 +1374,53 @@ export function createApp(options: AppOptions): Hono<Env> {
   const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
-  // The Storage page's tab `tab`: Kafra storage when it's undefined, else the storage id of one of the account's lockers
-  // or its Garden Chest, or "new" to buy a locker. After a refused locker change it shows the game's `error`; while a
-  // change is settling, the page reloads until the game has saved it.
-  const showStorage = async (c: Context<Env>, tab: string | undefined, search = "", error: string | null = null) => {
+  // The Storage page as its address asks (storagePick), or at the tab `tab`. After a refused locker change it shows the
+  // game's `error`; while a change is settling, the page reloads until the game has saved it.
+  const showStorage = async (c: Context<Env>, tab?: string, error: string | null = null) => {
     const { accountId } = me(c);
-    const [lockers, all, characters, marks] = await Promise.all([
+    const [lockers, all, characters, marks, saved, { ranks }] = await Promise.all([
       store.accountLockers(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId),
-      store.accountMarks(accountId)]);
-    const id = tab === undefined ? 0 : tab === "new" ? null : wholeNumber(tab) ?? -1;
-    if (id !== null && id !== 0 && !lockers.some((one) => one.id === id)) return notFound(c);
+      store.accountMarks(accountId), store.savedSearches(accountId), uniqueRanks(accountId)]);
+    const asked = storagePick((name) => c.req.query(name));
+    // A saved search can name a character that's gone.
+    const pick = { ...asked, tab: tab ?? asked.tab,
+      wearer: characters.some((ch) => ch.charId === asked.wearer) ? asked.wearer : 0 };
+    // An empty cart is only in the way, unless it's the one asked for: most characters don't have one.
+    const places = (await accountPlaces(accountId, characters, lockers)).filter(({ id, kind, used }) =>
+      kind !== "cart" || used || id === pick.tab);
+    if (pick.tab && pick.tab !== "new" && !places.some(({ id }) => id === pick.tab)) return notFound(c);
+    const held = heldStacks(crafting, database, places);
     const requests = all.filter((r) => LOCKER_REQUESTS.includes(r.kind));
     const applying = applyingFor(characters);
     const reload = !error && requests.some((r) => applying(r) && settling(r)) ? PENDING_REFRESH_SECONDS : 0;
-    return page(c, "Storage", storagePage({ tab: id, stored: id === null ? [] : await store.storageItems(accountId, id),
-      search, lockers, marks, characters, requests, applying, error }, database), error ? 400 : 200, reload);
+    return page(c, "Storage", storagePage({ pick, places, held, found: findStacks(database, held, pick, characters),
+      saved, lockers, marks, characters, chosen: chosenCharacter(c, characters),
+      rank: (id) => uniqueRank(crafting, ranks, id), requests, applying, error }, database), error ? 400 : 200, reload);
   };
 
-  app.get("/storage", (c) => showStorage(c, c.req.query("tab"), c.req.query("q") ?? ""));
+  app.get("/storage", (c) => showStorage(c));
+
+  // Saves a search on the Storage page under a name, in place of the one that had it.
+  app.post("/storage/saved", async (c) => {
+    const { accountId } = me(c);
+    const { name, address } = await c.req.parseBody();
+    const label = String(name ?? "").trim();
+    if (!label || label.length > 40) return showStorage(c, "", "Give the search a name of up to 40 letters.");
+    const asked = new URLSearchParams(String(address ?? "").split("?")[1]);
+    const to = pickAddress(storagePick((key) => asked.get(key) ?? undefined));
+    if (to.length > 500) return showStorage(c, "", "That search is too long to save.");
+    const saved = await store.savedSearches(accountId);
+    if (saved.length >= SAVED_MOST && !saved.some((one) => one.name === label)) {
+      return showStorage(c, "", `You can save up to ${SAVED_MOST} searches. Delete one to save another.`);
+    }
+    await store.saveSearch(accountId, label, to);
+    return c.redirect(to);
+  });
+
+  app.post("/storage/saved/delete", async (c) => {
+    await store.deleteSearch(me(c).accountId, String((await c.req.parseBody()).name ?? ""));
+    return c.redirect("/storage");
+  });
 
   // The Buy button: the game takes the Marks and unlocks the account's next locker.
   app.post("/storage/buy", async (c) => {
@@ -1382,13 +1429,13 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [lockers, requests, marks] = await Promise.all([store.accountLockers(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId)]);
     if (id === null || id !== nextLocker(lockers)) {
-      return showStorage(c, "new", "", "You have that locker already. Reload the page to see your lockers.");
+      return showStorage(c, "new", "You have that locker already. Reload the page to see your lockers.");
     }
     if (requests.some((r) => r.kind === "LockerBuy" && r.state === "pending")) {
-      return showStorage(c, "new", "", "Your new locker is already waiting for the game.");
+      return showStorage(c, "new", "Your new locker is already waiting for the game.");
     }
     if (marks < LOCKER_MARKS) {
-      return showStorage(c, "new", "", `A locker costs ${LOCKER_MARKS} Marks, and you have ${marks.toLocaleString("en-US")}.`);
+      return showStorage(c, "new", `A locker costs ${LOCKER_MARKS} Marks, and you have ${marks.toLocaleString("en-US")}.`);
     }
     await store.addWebRequest(accountId, 0, "LockerBuy", String(id));
     return c.redirect("/storage?tab=new#requests");
@@ -1401,14 +1448,14 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [lockers, all, characters] = await Promise.all([store.accountLockers(accountId),
       store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId)]);
     const locker = lockers.find((one) => one.id === wholeNumber(form.locker) && one.id !== GARDEN_CHEST);
-    if (!locker) return showStorage(c, undefined, "", "You haven't bought that locker. Reload the page and try again.");
+    if (!locker) return showStorage(c, "", "You haven't bought that locker. Reload the page and try again.");
     const pending = all.filter((r) => LOCKER_REQUESTS.includes(r.kind) && r.state === "pending");
     if (pending.length >= MAX_PENDING) {
-      return showStorage(c, String(locker.id), "", `You have ${pending.length} locker changes waiting for the game. `
+      return showStorage(c, String(locker.id), `You have ${pending.length} locker changes waiting for the game. `
         + "Take some back, or try again once they're applied.");
     }
     const request = lockerRequest(locker, form, characters, pending);
-    if (typeof request === "string") return showStorage(c, String(locker.id), "", request);
+    if (typeof request === "string") return showStorage(c, String(locker.id), request);
     await store.addWebRequest(accountId, request.charId, request.kind, request.arg);
     return c.redirect(`/storage?tab=${locker.id}#requests`);
   });
@@ -1421,10 +1468,10 @@ export function createApp(options: AppOptions): Hono<Env> {
       store.accountCharacters(accountId)]);
     const request = all.find((r) => r.id === id && LOCKER_REQUESTS.includes(r.kind) && r.state === "pending");
     if (request && applyingFor(characters)(request)) {
-      return showStorage(c, undefined, "", "The game is already applying that change, so it can't be taken back.");
+      return showStorage(c, "", "The game is already applying that change, so it can't be taken back.");
     }
     if (!request || !await store.cancelWebRequests(accountId, request.charId, request.id, LOCKER_REQUESTS)) {
-      return showStorage(c, undefined, "", "That change isn't waiting anymore. Reload the page to see where it stands.");
+      return showStorage(c, "", "That change isn't waiting anymore. Reload the page to see where it stands.");
     }
     return c.redirect("/storage#requests");
   });
