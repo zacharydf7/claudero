@@ -125,11 +125,13 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
 });
 
 test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
-  const { slots, stats, milestones, high, highMilestones } = loadBonuses().legacy;
+  const { slots, stats, milestones, high, highMilestones, classes } = loadBonuses().legacy;
   const text = readFileSync(new URL("../src/guides/legacy.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const xp = (level: number) => legacyNeed(level).toLocaleString("en-US");
-  assert.ok(text.includes(`${xp(1)} for level 1, ${xp(10)} for level 10, ${xp(50)} for level 50 and ${xp(100)} for `
-    + `level 100 and every level after it.`));
+  assert.ok(text.includes(`${xp(1)} for level 1, ${xp(10)} for level 10, ${xp(50)} for level 50, ${xp(100)} for level `
+    + `100, ${xp(200)} for level 200 and ${xp(LEGACY_LAST)} for level ${LEGACY_LAST}.`));
+  const [first, ...later] = classes.map((c) => `${c.xp.toLocaleString("en-US")} at ${c.at}`);
+  assert.ok(text.includes(`${first}, ${later[0]}, ${later[1]} and ${later[2]}.`), first);
   for (const slot of [1, 3, 4, 5, 6, 9]) assert.ok(text.includes(`**${slot}:** ${slots[slot]}.`), slots[slot]);
   assert.ok(text.includes(`in the order ${stats.join(", ")} and around again`));
   milestones.forEach((milestone, i) => assert.ok(text.includes(`**Level ${i * 10 + 10}:** ${milestone}.`), milestone));

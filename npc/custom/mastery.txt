@@ -137,6 +137,7 @@ S_Check:
 		.@rank = .@line < 14 || JobLevel >= 50;
 	if (.@line == 5 && BaseJob == Job_Dancer)
 		.@line = 17;
+	callfunc "F_LegacyClass", .@line, .Name$[.@line], .@rank;
 	if (.@rank <= #Mastery[.@line])
 		return;
 	for (.@r = #Mastery[.@line] + 1; .@r <= .@rank; .@r++)

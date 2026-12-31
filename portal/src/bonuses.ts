@@ -8,7 +8,9 @@ export interface BonusData {
   /** Legacy (legacy.txt): the cycle's bonus at each level's last digit from 1 ("%s" is the stat levels 2 and 8
    * raise, in `stats`' order), the milestone at every tenth level up to 100, the second cycle's bonus at each last
    * digit from 0 for levels 101 to 300 ("%s" for levels 2 and 6), and its milestones at 150, 200, 250 and 300. */
-  legacy: { slots: string[]; stats: string[]; milestones: string[]; high: string[]; highMilestones: string[] };
+  legacy: { slots: string[]; stats: string[]; milestones: string[]; high: string[]; highMilestones: string[];
+    /** What each job line pays once: when, and how much Legacy XP. */
+    classes: { at: string; xp: number }[] };
   /** Class Mastery (mastery.txt), by #Mastery index: each line's name, what each of its first three ranks gives (%d
    * is the amount, `per` a rank) and its fourth rank's perk; `order` is the Keeper's order of the indexes. */
   mastery: { names: string[]; order: number[]; bonuses: string[]; per: number[]; perks: string[] };
@@ -120,11 +122,19 @@ export function bonusTotals(sources: BonusSource[]): BonusTotal[] {
 /** The Legacy level past which no level gives a bonus (F_LegacyReward). */
 export const LEGACY_LAST = 300;
 
-/** The Legacy XP from the level before to `level`: 500 * level^1.5 up to 100, and 500,000 after (F_LegacyNeed). */
+/** The Legacy XP from the level before to `level`: 500 * level^1.5, times level / 100 past 100 (F_LegacyNeed). */
 export function legacyNeed(level: number) {
-  const lv = Math.min(level, 100);
-  return 5 * lv * Math.floor(Math.sqrt(lv * 10000));
+  return Math.floor(5 * level * Math.floor(Math.sqrt(level * 10000)) * Math.max(level, 100) / 100);
 }
+
+/** Each job line in the Mastery Keeper's order, with which of `legacy.classes` it has paid, from the account's
+ * #LegacyClass. */
+export const legacyClasses = (data: BonusData, paid: number[]) => data.mastery.order.map((i) =>
+  ({ name: data.mastery.names[i], paid: data.legacy.classes.map((_, k) => ((paid[i] ?? 0) >> k & 1) === 1) }));
+
+/** The title that Legacy level `level` has earned, or "" for none (F_LegacyTitle). */
+export const legacyTitle = (level: number) => level >= 300 ? "Undying" : level >= 200 ? "Eternal" : level >= 100
+  ? "Legend" : "";
 
 /** The bonus Legacy level `level` gives, or "" for none (F_LegacyReward). */
 export function legacyReward(data: BonusData, level: number) {
@@ -187,7 +197,7 @@ export function legacyBonuses(data: BonusData, level: number) {
   const milestones = data.legacy.milestones.slice(0, Math.floor(lv / 10)).filter((_, i) => [1, 3, 6, 7].includes(i))
     .flatMap((text) => text.split(" and ")).filter((text) => !text.startsWith("MATK"));
   const titles = [100, 200, 300].filter((at) => top >= at)
-    .map((at) => `the title ${["Legend", "Eternal", "Undying"][at / 100 - 1]}`);
+    .map((at) => `the title ${legacyTitle(at)}`);
   return [...texts.filter((text) => parseBonus(text)?.amount !== 0), ...milestones, ...titles];
 }
 

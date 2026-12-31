@@ -2,20 +2,24 @@
 //= An account-wide level that every character feeds (DESIGN.md, "Alts and account progression"). Each level gives
 //= every character on the account a small permanent bonus from a 10-level cycle, which repeats up to level 100 with a
 //= milestone at every tenth level. From 101 to 300 a second cycle with bigger bonuses repeats, with a milestone at
-//= every fiftieth level (#184).
+//= every fiftieth level (#184). Each level takes more XP than the one before, all the way up, so 300 takes about a dozen
+//= characters (#339).
 //=
 //= Legacy XP comes from:
 //= - Kills: 0.1% of the monster's base EXP, plus 0.01% for each base level, or from base level 99 on twice the
 //=   monster's level. When two or more party members on the map share it, each gets 105% of that, as with EXP. The
 //=   Bestiary's kill hook (bestiary.txt) calls F_LegacyKill.
 //= - Class mastery: 5,000 for each job line's rank 2 and 3,000 for each of its ranks 3 and 4 (mastery.txt).
+//= - Classes: each job line pays once for base level 99, 150 and 275 and for job level 60 in its fourth class
+//=   (F_LegacyClass, #339).
 //= - The first kill of each MVP: 1,000 (bestiary.txt).
 //= - Each waypoint discovered: 50 (acts.txt).
 //= - Each card album set tier: 250 at half, 1,000 at full and 2,000 with its boss cards (album.txt).
 //= Progress made before Legacy existed is paid once, at the account's first login after it was added (S_Backfill).
 //=
 //= The account keeps its level in #LegacyLv, the XP toward the next one in #LegacyXP, kill XP short of a whole point
-//= in #LegacyFrac (in ten-thousandths) and the highest tier paid for each album set in #LegacyAlb[<set>].
+//= in #LegacyFrac (in ten-thousandths), the highest tier paid for each album set in #LegacyAlb[<set>] and a bit for each
+//= $@LegacyClass that a job line has paid in #LegacyClass[<line>], by #Mastery's index.
 //= OnPCStatCalcEvent runs without an NPC, so it reads only these. loot.txt adds the Item Find (F_LegacyFind). The
 //= titles at levels 100, 200 and 300 show only in the Legacy Keeper and the announcement, like the album's titles.
 //============================================================
@@ -44,6 +48,9 @@ OnInit:
 	// Legacy XP for each mastery rank and album set tier, by rank or tier.
 	setarray $@LegacyRank, 0, 0, 5000, 3000, 3000;
 	setarray $@LegacyAlbum, 0, 250, 1000, 2000;
+	// What each job line pays once, in the order of #LegacyClass's bits.
+	setarray $@LegacyClassAt$, "base level 99", "base level 150", "job level 60 in its fourth class", "base level 275";
+	setarray $@LegacyClass, 100000, 300000, 1000000, 2000000;
 	$@LegacyMvp = 1000;
 	$@LegacyWaypoint = 50;
 	// The cycle's bonus at each level's last digit, 1 to 9; "%s" is the stat that level 2 or 8 raises.
@@ -169,7 +176,8 @@ function	script	F_Legacy	{
 	while (true) {
 		mes "[Legacy Keeper]";
 		.@title$ = callfunc("F_LegacyTitle", .@lv);
-		mes "Legacy level: ^0000FF" + .@lv + "^000000" + (.@title$ != "" ? " (" + .@title$ + ")" : "");
+		mes "Legacy level: ^0000FF" + .@lv + "^000000" + (.@lv < 300 ? " of 300" : "")
+			+ (.@title$ != "" ? " (" + .@title$ + ")" : "");
 		mes "XP: " + callfunc("F_InsertComma", #LegacyXP) + " of "
 			+ callfunc("F_InsertComma", callfunc("F_LegacyNeed", .@lv + 1));
 		for (.@next = .@lv + 1; .@next <= .@lv + 10; .@next++)
@@ -179,7 +187,7 @@ function	script	F_Legacy	{
 			mes "Next bonus: " + callfunc("F_LegacyReward", .@next) + " at level " + .@next + ".";
 		else
 			mes "Every bonus is earned.";
-		switch (select("Your bonuses:Milestones:Earning Legacy XP:Leave")) {
+		switch (select("Your bonuses:Milestones:Earning Legacy XP:What your classes have added:Leave")) {
 		case 1:
 			next;
 			mes "[Legacy Keeper]";
@@ -235,6 +243,10 @@ function	script	F_Legacy	{
 			mes "- Kills: 0.1% of the monster's base EXP, plus 0.01% for each of your base levels. From base "
 				+ "level 99 on, twice the monster's level instead. In a party, each member on the map gets "
 				+ (.@rate > 0 ? .@rate : 100) + "% of that.";
+			mes "- Every class, once: " + callfunc("F_InsertComma", $@LegacyClass[0]) + " at " + $@LegacyClassAt$[0]
+				+ ", " + callfunc("F_InsertComma", $@LegacyClass[1]) + " at " + $@LegacyClassAt$[1] + ", "
+				+ callfunc("F_InsertComma", $@LegacyClass[2]) + " at " + $@LegacyClassAt$[2] + " and "
+				+ callfunc("F_InsertComma", $@LegacyClass[3]) + " at " + $@LegacyClassAt$[3] + ".";
 			mes "- Class mastery: " + callfunc("F_InsertComma", $@LegacyRank[2]) + " at rank 2, "
 				+ callfunc("F_InsertComma", $@LegacyRank[3]) + " at rank 3 and "
 				+ callfunc("F_InsertComma", $@LegacyRank[4]) + " at rank 4.";
@@ -243,19 +255,56 @@ function	script	F_Legacy	{
 			mes "- Each waypoint discovered: " + $@LegacyWaypoint + ".";
 			mes "- Each album set: " + $@LegacyAlbum[1] + " at half, " + callfunc("F_InsertComma", $@LegacyAlbum[2])
 				+ " at full and " + callfunc("F_InsertComma", $@LegacyAlbum[3]) + " with its boss or rare cards.";
-			mes "Past level 100, a second cycle of bigger bonuses runs up to level 300.";
+			mes "Each level takes more than the last. Past level 100, a second cycle of bigger bonuses runs up to "
+				+ "level 300.";
+			next;
+			break;
+		case 4:
+			next;
+			callsub S_Classes;
 			next;
 			break;
 		default:
 			close;
 		}
 	}
+
+S_Classes:
+	copyarray .@order, getvariableofnpc(.Order, "Mastery"), 32;
+	copyarray .@name$, getvariableofnpc(.Name$, "Mastery"), 32;
+	setarray .@short$, "99", "150", "job 60", "275";
+	mes "[Legacy Keeper]";
+	mes "What's green has been added already. The rest is still to come, from any character of that class (job 60 "
+		+ "counts in its fourth class):";
+	for (.@i = 0; .@i < getarraysize(.@order); .@i++) {
+		.@line$ = .@name$[.@order[.@i]] + ":";
+		for (.@k = 0; .@k < getarraysize($@LegacyClass); .@k++)
+			.@line$ += (#LegacyClass[.@order[.@i]] & (1 << .@k) ? " ^008800" : " ^777777") + .@short$[.@k];
+		mes .@line$ + "^000000";
+	}
+	return;
 }
 
-// F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5 up to 100, and 500,000 after.
+// F_LegacyClass <line>, <name>, <rank>: pays what the attached player's job line, by #Mastery's index, has reached for
+// the first time on the account. <rank> is the mastery rank the character has reached (mastery.txt).
+function	script	F_LegacyClass	{
+	// F_LegacyAddXP pays nothing before then, and mastery.txt asks again at the next login or level.
+	if (!#LegacyInit)
+		return;
+	setarray .@reached, getarg(2) >= 2, getarg(2) >= 3, getarg(2) >= 4, BaseLevel >= 275;
+	for (.@k = 0; .@k < getarraysize($@LegacyClass); .@k++) {
+		if (!.@reached[.@k] || #LegacyClass[getarg(0)] & (1 << .@k))
+			continue;
+		#LegacyClass[getarg(0)] = #LegacyClass[getarg(0)] | 1 << .@k;
+		callfunc "F_LegacyAddXP", $@LegacyClass[.@k], "your first " + getarg(1) + " at " + $@LegacyClassAt$[.@k];
+	}
+	return;
+}
+
+// F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5, and past 100 that times level / 100.
 function	script	F_LegacyNeed	{
-	.@lv = min(getarg(0) + 0, 100);
-	return 5 * .@lv * sqrt(.@lv * 10000);
+	.@lv = getarg(0);
+	return 5 * .@lv * sqrt(.@lv * 10000) * max(.@lv, 100) / 100;
 }
 
 // F_LegacySlot <slot>: how many times the account's level has given the cycle's bonus for <slot> (1 to 9).

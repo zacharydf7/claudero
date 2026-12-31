@@ -2389,6 +2389,13 @@ in depth; a few starting points:
   or regen, healing received), with a milestone every tenth level. Levels 101 to 300 follow a second cycle with
   bigger bonuses and a milestone every 50 levels, with the titles Eternal at 200 and Undying at 300 (#184). The Legacy
   Keeper in each camp and @legacy show it.
+- Legacy is the journey over many characters (#339). A level costs 500 * level^1.5, and past 100 that times level / 100:
+  20 million XP to 100 and 677 million to 300. By the EXP tables, one character's kills from base level 99 to 275 bring
+  in 85 million on the median monsters near its level, and with the EXP bonuses people really have, 35 to 60 million
+  (the first account at 216 had needed 0.73 of that table's). Each job line adds 3.4 million more, once: 100,000 at base
+  level 99, 300,000 at 150, 1 million for job level 60 in its fourth class and 2 million at 275. So one character ends at
+  about level 125 to 150, and 300 takes about a dozen. Kills and Ascendancy levels pay the same for every character, but a
+  second Knight adds none of the class XP.
 - Paragon, shown to players as Ascendancy since #184 (npc/custom/paragon.txt, ENDGAME.md section 4): from base level
   99 on a third or fourth class, or a Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a
   Paragon level (#171), up to 50 at base 199, or 88 at base 275 on a fourth class (#184). Each level is a point on a

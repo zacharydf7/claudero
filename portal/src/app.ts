@@ -627,7 +627,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const [characters, atParagon, numbers, bestiary, streaks] = await Promise.all([
       store.accountCharacters(accountId), store.accountParagon(accountId),
-      store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#Mastery", "#Honor", "#CollUN", "#CollSN",
+      store.accountNumbers(accountId, ["#LegacyLv", "#LegacyXP", "#LegacyClass", "#Mastery", "#Honor", "#CollUN", "#CollSN",
         "#CollCN", "#CollSets", "#MarkXP", "#AlbC", "#AlbSpare"]),
       store.accountJournal(accountId), store.accountStreaks(accountId)]);
     const character = chosenCharacter(c, characters);
@@ -638,7 +638,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     const first = (key: string) => numbers.get(key)?.[0] ?? 0;
     return page(c, "Bonuses", bonusesPage(bonuses, paragon, journal, { characters, character,
       paragon: atParagon.find((ch) => ch.charId === character?.charId) ?? null,
-      legacy: { level: first("#LegacyLv"), xp: first("#LegacyXP") }, mastery: numbers.get("#Mastery") ?? [],
+      legacy: { level: first("#LegacyLv"), xp: first("#LegacyXP"), classes: numbers.get("#LegacyClass") ?? [] },
+      mastery: numbers.get("#Mastery") ?? [],
       honors: numbers.get("#Honor") ?? [], journal: bestiary, streaks, now: now(),
       collections: { uniques: first("#CollUN"), setItems: first("#CollSN"), cards: first("#CollCN"),
         sets: first("#CollSets") },

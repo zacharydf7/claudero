@@ -4535,7 +4535,7 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   // The first character is at Paragon with a point in STR +1, and the account has Dread's Bane.
   store.paragon = [atParagon({ accountId: you, charId: 150000, name: "Suyin", classId: 4010, level: 3,
     power: null, ranks: [1] })];
-  store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#Mastery", [2]],
+  store.accountNumberVars.set(you, new Map([["#LegacyLv", [12]], ["#LegacyXP", [100]], ["#LegacyClass", [1]], ["#Mastery", [2]],
     ["#Honor", [0, 1]], ["#CollUN", [10]], ["#CollCN", [25]], ["#CollSets", [1]], ["#MarkXP", [8000]],
     // The album holds card 63801 (bit 1799: word 58, bit 1), a Water monster's card giving Max HP +1%.
     ["#AlbC", [...Array(58).fill(0), 1 << 1]]]));
@@ -4553,7 +4553,8 @@ test("bonuses_ShouldTotalEachSourceAndAddThePickedCharactersOwn_WhenSignedIn", a
   assert.match(mine, /Ranged damage \+2%<\/strong><\/td>\s*<td>Marksman \(ranged weapons\) \+2%</);
   assert.match(mine, /<strong>Rank 3, Sharpshooter<\/strong>/);
   assert.match(mine, /Suyin left Swordman fully trained: STR \+7/);
-  assert.match(mine, /<strong>Level 12<\/strong>/);
+  assert.match(mine, /<strong>Level 12 of 300<\/strong>/);
+  assert.match(mine, /<td>Knight<\/td><td>Yes<\/td><td><\/td><td><\/td><td><\/td>/);
   const bo = await (await get("/bonuses?char=150001", cookie)).text();
   assert.match(bo, /Damage against bosses \+1%<\/strong><\/td>\s*<td>Legacy \+1%</);
   assert.match(bo, /Bo isn&#39;t at Ascendancy yet/);

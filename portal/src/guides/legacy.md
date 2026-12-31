@@ -1,17 +1,22 @@
 # Legacy
 
-Your account's own level. Kills, mastery, map stars and more on any of your characters add Legacy XP, and every
-Legacy level makes all of them a little stronger.
+Your account's own level, up to 300. Every class you raise, every kill, map stars and more add Legacy XP, and every
+Legacy level makes all of your characters a little stronger. It's a journey over many characters: the first one raised
+all the way to base level 275 brings it well past 100, and 300 takes about a dozen like it.
 
 ## Checking it
 
 Talk to the Legacy Keeper in any act's camp, or type `@legacy` from anywhere. Both show your level, the XP toward the
-next one, the next bonus, and three lists: **Your bonuses**, **Milestones** and **Earning Legacy XP**. Once you're
-signed in, the site's [Bonuses](/bonuses) page shows the same, along with everything else that adds to your
-characters.
+next one, the next bonus, and four lists: **Your bonuses**, **Milestones**, **Earning Legacy XP** and **What your
+classes have added**. Once you're signed in, the site's [Bonuses](/bonuses) page shows the same, along with everything
+else that adds to your characters.
 
 ## Earning Legacy XP
 
+- **Every class, once:** 100,000 at base level 99, 300,000 at base level 150, 1,000,000 at job level 60 in its fourth
+  class and 2,000,000 at base level 275. These are the same 18 classes as in [Class mastery](/guide/mastery), and it
+  doesn't matter which of your characters gets there first. A second Knight can't earn the same ones again, but your
+  first Priest earns all four.
 - **Kills:** 0.1% of the monster's base EXP, plus 0.01% for each of the character's base levels. From base level 99
   on, twice the monster's level instead. In a party, every member alive on the same map gets Legacy XP for the kill
   too, each 105% of that amount.
@@ -29,8 +34,8 @@ characters.
 - **Ascendancy levels:** 1,000 for each (see the [Ascendancy guide](/guide/ascendancy)).
 - **Marksman ranks:** 500 for each new rank at the Armory (see the [Armory guide](/guide/armory)).
 
-Up to level 100, each level takes more XP than the one before: 500 for level 1, 15,800 for level 10, 176,750 for level
-50 and 500,000 for level 100 and every level after it.
+Each level takes more XP than the one before: 500 for level 1, 15,800 for level 10, 176,750 for level 50, 500,000 for
+level 100, 2,828,000 for level 200 and 7,794,000 for level 300.
 
 ## The bonuses
 

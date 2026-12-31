@@ -1,8 +1,8 @@
 import { html, raw } from "hono/html";
 import { albumBonuses, bossKind, setCount, SIZES } from "./album.ts";
 import {
-  bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, LEGACY_LAST, legacyBonuses, legacyNeed,
-  legacyNext, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
+  bestiaryBonus, bonusText, bonusTotals, boonRewards, collectionBonuses, LEGACY_LAST, legacyBonuses, legacyClasses, legacyNeed,
+  legacyNext, legacyTitle, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, paragonBonuses, signed,
   trainingBonuses, type BonusData, type BonusSource, type CollectionCounts,
 } from "./bonuses.ts";
 import {
@@ -28,7 +28,7 @@ export interface BonusesView {
   character: AccountCharacter | null;
   /** The picked character's Paragon board, or null when it isn't at Paragon. */
   paragon: OwnParagonCharacter | null;
-  legacy: { level: number; xp: number };
+  legacy: { level: number; xp: number; classes: number[] };
   /** #Mastery: each class line's rank, by index. */
   mastery: number[];
   /** #Honor: each Honor earned, by ID. */
@@ -90,13 +90,15 @@ function totalsCard(data: BonusData, paragon: ParagonData, view: BonusesView) {
   </section>`;
 }
 
-/** Legacy: the level, the XP to the next, the next bonus, the bonuses so far and the milestones. */
-function legacyCard(data: BonusData, { level, xp }: BonusesView["legacy"]) {
+/** Legacy: the level, the XP to the next, the next bonus, the bonuses so far, the milestones and what each class has
+ * added. */
+function legacyCard(data: BonusData, { level, xp, classes }: BonusesView["legacy"]) {
   const need = legacyNeed(level + 1);
   const next = legacyNext(data, level);
   const bonuses = legacyBonuses(data, level);
   return html`<section class="card"><h3>Legacy</h3>
-    <div><strong>Level ${level}</strong>${level >= 100 ? " (Legend)" : ""}, for the whole account</div>
+    <div><strong>Level ${level}${level < LEGACY_LAST ? ` of ${LEGACY_LAST}` : ""}</strong>${level >= 100
+      ? ` (${legacyTitle(level)})` : ""}, for the whole account</div>
     ${meter(xp, need, `${count(xp)} of ${count(need)} Legacy XP`)}
     <div class="muted">${count(xp)} / ${count(need)} XP to level ${level + 1}</div>
     <p>${next ? `Next: ${next.reward} at level ${next.level}. The last bonus comes at level ${LEGACY_LAST}, `
@@ -106,7 +108,15 @@ function legacyCard(data: BonusData, { level, xp }: BonusesView["legacy"]) {
       : ""}
     <div class="muted">Milestones:</div>
     <ul>${data.legacy.milestones.map((text, i) => html`<li${level >= (i + 1) * 10 ? "" : raw(' class="left"')}>Level
-      ${(i + 1) * 10}: ${text}</li>`)}</ul>
+      ${(i + 1) * 10}: ${text}</li>`)}
+      ${data.legacy.highMilestones.map((text, i) => html`<li${level >= 150 + i * 50 ? "" : raw(' class="left"')}>Level
+      ${150 + i * 50}: ${text}</li>`)}</ul>
+    <details><summary>What your classes have added</summary>
+      <p class="muted">Each class adds these once, whichever of your characters gets there first.</p>
+      <table class="data"><thead><tr><th>Class</th>${data.legacy.classes.map(({ at, xp }) => html`<th>
+        ${at[0].toUpperCase() + at.slice(1)}<br>
+        ${count(xp)} XP</th>`)}</tr></thead><tbody>${legacyClasses(data, classes).map(({ name, paid }) => html`<tr>
+        <td>${name}</td>${paid.map((done) => html`<td>${done ? "Yes" : ""}</td>`)}</tr>`)}</tbody></table></details>
   </section>`;
 }
 

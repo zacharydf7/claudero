@@ -18,6 +18,7 @@ class BonusesTests(unittest.TestCase):
         self.assertEqual(legacy['slots'][:3], ['', 'EXP +1%', '%s +1'])
         self.assertEqual(legacy['stats'], ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK'])
         self.assertEqual(len(legacy['milestones']), 10)
+        self.assertEqual(legacy['classes'][2], {'at': 'job level 60 in its fourth class', 'xp': 1000000})
 
     def test_render_should_read_each_class_line_when_given_mastery_txt(self):
         mastery = self.DATA['mastery']

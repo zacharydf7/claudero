@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  bonusTotals, boonRewards, collectionBonuses, legacyBonuses, legacyNeed, legacyNext, legacyReward,
+  bonusTotals, boonRewards, collectionBonuses, legacyBonuses, legacyClasses, legacyNeed, legacyNext, legacyReward,
   loadBonuses, marksmanBonuses, marksmanRank, masteryBonuses, masteryLines, parseBonus, trainingBonuses,
 } from "../src/bonuses.ts";
 
@@ -57,8 +57,15 @@ test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenFourthRanks", () => {
   assert.deepEqual(masteryBonuses(DATA, ranks), ["Max HP +9%", "movement speed +10%", "ASPD +9%", "All stats +15"]);
 });
 
-test("legacyNeed_ShouldGrowWithTheLevelUntil100_WhenGivenALevel", () => {
-  assert.deepEqual([1, 4, 100, 150].map(legacyNeed), [500, 4000, 500000, 500000]);
+test("legacyNeed_ShouldGrowWithEveryLevel_WhenGivenALevel", () => {
+  assert.deepEqual([1, 4, 100, 101, 225, 300].map(legacyNeed), [500, 4000, 500000, 512090, 3796875, 7794000]);
+});
+
+test("legacyClasses_ShouldTellWhatEachClassHasPaid_WhenGivenTheAccountsBits", () => {
+  // Priest is seventh in #LegacyClass and eighth in the Keeper's order, after Dancer.
+  const paid = new Map(legacyClasses(DATA, [0b1011, 0, 0, 0, 0, 0, 1]).map((line) => [line.name, line.paid]));
+  assert.deepEqual(paid.get("Knight"), [true, true, false, true]);
+  assert.deepEqual([paid.get("Dancer")![0], paid.get("Priest")![0]], [false, true]);
 });
 
 test("legacyReward_ShouldFollowTheCycleAndTheMilestones_WhenGivenALevel", () => {
