@@ -1625,6 +1625,14 @@ Body:
       bonus bDelayrate,-4;
   - Combos:
       - Combo:
+          - Cliffhanger_Card
+          - To_Be_Continued_Card
+          - Big_Finish_Card
+    Script: |
+      bonus2 bAddClass,Class_All,8;
+      bonus2 bMagicAddClass,Class_All,8;
+  - Combos:
+      - Combo:
           - Firedog_Card
           - Tongs_Card
           - Drop_Forge_Card

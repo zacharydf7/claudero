@@ -4266,6 +4266,196 @@ a6_smith,236,29,4,4	monster	Drop Forge	31988,2,5000,3000
 a6_smith,236,29,4,4	monster	Filings	31985,1,5000,3000
 a6_smith,242,62,0,0	boss_monster	Odds and Ends	31989,1,3600000,600000
 
+//===== The Last Anvil, the hilltop ==========================
+// Packs that share a cell, one of them Hallmarked, as on the other maps of the region: a few that take a while to put
+// an end to, with a crowd of Big Finishes around them, which go off when they fall (ending.hpp). A dozen Happy Endings
+// run about as well, and give a lot to whoever catches one. The End has the anvil's own face (a6_end).
+a6_anvil,87,213,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,87,213,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,102,224,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,102,224,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,123,220,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,123,220,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,123,220,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,140,225,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,140,225,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,154,213,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,154,213,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,43,182,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,43,182,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,65,205,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,65,205,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,81,196,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,81,196,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,81,196,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,110,208,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,110,208,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,114,191,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,114,191,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,140,203,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,140,203,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,151,184,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,151,184,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,165,199,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,165,199,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,193,195,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,193,195,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,25,157,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,25,157,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,25,157,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,44,164,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,44,164,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,59,174,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,59,174,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,73,154,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,73,154,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,73,154,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,81,176,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,81,176,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,99,180,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,99,180,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,101,156,4,4	monster	Dead End	31990,2,5000,3000
+a6_anvil,101,156,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,123,161,4,4	monster	Bitter End	31992,2,5000,3000
+a6_anvil,123,161,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,133,176,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,133,176,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,153,161,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,153,161,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,153,161,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,169,172,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,169,172,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,173,155,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,173,155,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,192,172,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,192,172,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,211,167,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,211,167,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,19,136,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,19,136,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,19,136,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,34,123,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,34,123,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,37,142,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,37,142,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,56,138,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,56,138,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,86,132,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,86,132,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,86,132,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,117,134,4,4	monster	Dead End	31990,2,5000,3000
+a6_anvil,117,134,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,146,143,4,4	monster	Bitter End	31992,2,5000,3000
+a6_anvil,146,143,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,147,121,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,147,121,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,147,121,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,165,132,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,165,132,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,165,132,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,182,127,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,182,127,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,195,150,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,195,150,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,199,130,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,199,130,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,211,143,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,211,143,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,211,143,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,18,112,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,18,112,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,46,105,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,46,105,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,58,120,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,58,120,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,63,96,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,63,96,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,63,96,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,83,115,4,4	monster	Dead End	31990,2,5000,3000
+a6_anvil,83,115,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,94,97,4,4	monster	Bitter End	31992,2,5000,3000
+a6_anvil,94,97,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,79,92,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,79,92,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,101,114,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,101,114,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,101,114,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,111,95,4,4	monster	Dead End	31990,2,5000,3000
+a6_anvil,111,95,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,135,106,4,4	monster	Bitter End	31992,2,5000,3000
+a6_anvil,135,106,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,155,91,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,155,91,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,166,106,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,166,106,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,181,91,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,181,91,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,183,109,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,183,109,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,183,109,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,200,97,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,200,97,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,218,118,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,218,118,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,218,100,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,218,100,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,34,68,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,34,68,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,34,68,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,35,88,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,35,88,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,54,75,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,54,75,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,74,74,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,74,74,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,87,63,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,87,63,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,90,80,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,90,80,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,105,68,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,105,68,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,105,68,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,135,62,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,135,62,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,140,80,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,140,80,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,168,76,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,168,76,4,4	monster	To Be Continued	31993,2,5000,3000
+a6_anvil,195,67,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,195,67,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,208,80,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,208,80,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,45,55,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,45,55,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,45,55,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,61,48,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,61,48,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,80,43,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,80,43,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,98,47,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,98,47,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,118,53,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,118,53,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,118,53,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,139,36,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,139,36,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,152,53,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,152,53,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,152,53,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,158,32,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,158,32,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,169,59,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,169,59,4,4	monster	Dead End	31990,1,5000,3000
+a6_anvil,179,43,4,4	monster	Cliffhanger	31991,2,5000,3000
+a6_anvil,179,43,4,4	monster	Big Finish	31994,2,5000,3000
+a6_anvil,86,27,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,86,27,4,4	monster	Big Finish	31994,3,5000,3000
+a6_anvil,103,26,4,4	monster	Cliffhanger	31991,1,5000,3000
+a6_anvil,103,26,4,4	monster	Bitter End	31992,1,5000,3000
+a6_anvil,103,26,4,4	monster	To Be Continued	31993,1,5000,3000
+a6_anvil,0,0	monster	Happy Ending	31995,12,60000,30000
+a6_end,74,50,0,0	boss_monster	The End	31996,1,7200000,600000
+
 //===== Areas ================================================
 // The Unmade's areas and waypoints, for the area banners and waypoints in acts.txt, where it's act 6.
 -	script	The Unmade	-1,{
@@ -4275,33 +4465,34 @@ OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
 		"The Inkwell", "Evenfall", "The Hammermill", "The Small Country",
-		"The Smithy";
+		"The Smithy", "The Last Anvil", "The Anvil's Face";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251, 255, 259, 263, 267;
+		251, 255, 259, 263, 267, 271, 273;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255, 259, 263, 267, 271;
+		255, 259, 263, 267, 271, 275, 275;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
 	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt), the
 	// Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
 	// Anvil opens with Mind the Blow (anvil.txt), the Hammermill with No Such Address, and the Small Country with Hired
-	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt).
+	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt), and
+	// the way up its chimney with Word of Mouth (last_anvil.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619, 90623, 90624, 90625, 90626;
+		90616, 90618, 90619, 90623, 90624, 90625, 90626, 90628, 90628;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103, 214, 190, 46, 44;
+		103, 214, 190, 46, 44, 129, 106;
 	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172, 258,
-		204, 54;
+		204, 54, 31, 25;
 	end;
 }
 
@@ -4328,6 +4519,8 @@ a6_even,214,176,4	duplicate(Waypoint)	Waypoint#517	1_JOURNEY_STONE_D,3,3
 a6_mill,190,262,4	duplicate(Waypoint)	Waypoint#518	1_JOURNEY_STONE_D,3,3
 a6_small,46,208,4	duplicate(Waypoint)	Waypoint#519	1_JOURNEY_STONE_D,3,3
 a6_smith,44,58,4	duplicate(Waypoint)	Waypoint#520	1_JOURNEY_STONE_D,3,3
+a6_anvil,129,31,4	duplicate(Waypoint)	Waypoint#521	1_JOURNEY_STONE_D,3,3
+a6_end,106,25,4	duplicate(Waypoint)	Waypoint#522	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -4340,8 +4533,8 @@ a6_smith,44,58,4	duplicate(Waypoint)	Waypoint#520	1_JOURNEY_STONE_D,3,3
 // Folio's bottom shelf to Underfoot. In Underfoot's northeast a cord goes up into the Bottom Drawer (underfoot.txt),
 // and in the east of that the ink has come through from the Inkwell (drawer.txt). Down the lane in the southwest of
 // Selvage it's Evenfall, at the end of its road south the Hammermill, and over the bridge in that one's east the Small
-// Country, in the barn. The barn's back door, in the east, leads across the yard to the Smithy. The way up its chimney
-// isn't open yet.
+// Country, in the barn. The barn's back door, in the east, leads across the yard to the Smithy. Up its
+// chimney it's the Last Anvil itself, and up the side of that the anvil's face.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -4375,6 +4568,9 @@ a6_mill,342,104,0	warp	a6_mill_small	1,2,a6_small,22,200
 a6_small,12,200,0	warp	a6_small_mill	1,2,a6_mill,334,104
 a6_small,388,196,0	warp	a6_small_smith	1,2,a6_smith,24,48
 a6_smith,12,48,0	warp	a6_smith_small	1,2,a6_small,378,196
+a6_anvil,120,22,0	warp	a6_anvil_smith	1,1,a6_smith,118,54
+a6_anvil,120,114,0	warp	a6_anvil_end	2,1,a6_end,112,25
+a6_end,112,30,0	warp	a6_end_anvil	3,3,a6_anvil,120,109
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine

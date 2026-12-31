@@ -1,0 +1,853 @@
+//===== EvermoreRO Script ====================================
+//= The Last Anvil (a6_anvil and a6_end, act6.txt, #313), the last maps of the region it's named after, levels 271 to
+//= 275: a hill under the stars with an anvil on it as big as a house, and the anvil's own face, where The End is.
+//= - The great hammer (GreatHammer): every 30 seconds it falls where the hardest hit of the last 10 seconds landed.
+//=   src/map/ending.hpp has how a map remembers its hits, and what the monsters here do. strikeground does the rest.
+//= - Word of Mouth (90628), part six of The Last Blow, from Harbard in the Smithy: he's giving a supper, and has the
+//=   player ask one person from each act (F_WordGuest, in the acts' quest scripts). A6Word has a bit for each who has
+//=   been asked (1 to 16), and one for each whose words he has heard all of (32 to 512).
+//= - One Last Thing (99022), from the small god of it: three bent nails that only the great hammer can straighten.
+//=   A6Nails counts them.
+//= - The End, the boss (EndFight): four endings, one at a time.
+//============================================================
+a6_anvil	mapflag	loadevent
+a6_anvil	mapflag	hallmark
+a6_end	mapflag	loadevent
+a6_end	mapflag	noteleport
+a6_end	mapflag	nobranch
+
+//===== The great hammer =====================================
+-	script	GreatHammer	-1,{
+	end;
+
+OnInit:
+	if (strnpcinfo(4) == "") {
+		setarray .Map$[0], "a6_anvil", "a6_end";
+		.Every = 60;	// in half seconds, from one fall to the next
+		.Warns = 6;		// and how long its mark shows
+		.Stays = 5;		// and it stays where it fell
+		.Within = 10000;	// milliseconds: how old the hit can be that calls it down
+		.Cells = 4;		// around the middle of the mark
+		.Takes = 40;	// percent of Max HP, an eighth of that from a boss (struck.hpp)
+		.Lasts = 10000;	// milliseconds of Struck
+		.Hangs = 31694;	// its looks, in the air and on the ground (deploy/sprites)
+		.Lies = 31695;
+		end;
+	}
+	cloakonnpc;
+	hardesthit(.Map$[atoi(strnpcinfo(2))], .Within, .@x, .@y);	// from now on the map remembers
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	.@k = atoi(strnpcinfo(2));
+	.Wait[.@k]++;
+	if (.Wait[.@k] < .Every - .Warns)
+		end;
+	if (!.Down[.@k]) {
+		.@by = hardesthit(.Map$[.@k], .Within, .@x, .@y);
+		if (!.@by)
+			end;	// it waits up there for the next hit
+		.Down[.@k] = 1;
+		.Wait[.@k] = .Every - .Warns;
+		.X[.@k] = .@x;
+		.Y[.@k] = .@y;
+		.By[.@k] = .@by;
+		movenpc strnpcinfo(0), .@x, .@y;
+		setnpcdisplay strnpcinfo(3), .Hangs;
+		cloakoffnpc;
+		strikeground getnpcid(0), .@x, .@y, .Cells, .Warns * 500, .Takes, .Takes, .Lasts, .@by;
+		end;
+	}
+	if (.Wait[.@k] == .Every) {
+		setnpcdisplay strnpcinfo(3), .Lies;
+		specialeffect EF_CRASHEARTH;
+		soundeffectall "black_hammerfall.wav", 0, .Map$[.@k], .X[.@k] - 20, .Y[.@k] - 20, .X[.@k] + 20, .Y[.@k] + 20;
+		if (.@k == 0)
+			callfunc "F_NailHit", .X[0], .Y[0], .By[0];
+	} else if (.Wait[.@k] == .Every + .Stays) {
+		cloakonnpc;
+		.Down[.@k] = 0;
+		.Wait[.@k] = .Stays;
+	}
+	end;
+}
+a6_anvil,120,124,4	duplicate(GreatHammer)	Great Hammer#0	HIDDEN_NPC
+a6_end,74,50,4	duplicate(GreatHammer)	Great Hammer#1	HIDDEN_NPC
+
+a6_anvil,114,33,5	script	Chalkboard#an	2_BOARD1,{
+	mes "^777777Chalk, on a board. It's nailed to the top of the chimney, and whoever wrote it was holding on to " +
+		"something with the other hand.^000000";
+	mes "\"^0000FFEVERY 30 SECONDS THE GREAT HAMMER FALLS.^000000\"";
+	mes "\"IT FALLS WHERE THE ^0000FFHARDEST HIT^000000 OF THE LAST 10 SECONDS LANDED. ANYBODY'S.\"";
+	mes "\"IT SHOWS YOU WHERE. ^0000FFTHEN YOU HAVE 3 SECONDS.^000000 IT DOESN'T CARE WHO'S UNDER IT.\"";
+	mes "\"IF NOBODY HITS ANYTHING, IT WAITS.\"";
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 2_BOARD1, 1;
+	end;
+}
+
+//===== Word of Mouth ========================================
+// F_WordHarbard: Harbard's part of it, at the Smithy (Harbard#sm, smithy.txt), whose name is up already. Comes back
+// only once it's over.
+function	script	F_WordHarbard	{
+	switch (checkquest(90628)) {
+	case -1:
+		mes "^777777There's a sheet of paper on the big anvil, under the hammer. It has five names on it, and " +
+			"they've all been crossed out, and written in again.^000000 I've thought about it. It took ^0000FFtwo " +
+			"days^000000. That's not long, for me.";
+		next;
+		mes "[Harbard]";
+		mes "I'm having people over. For ^0000FFsupper^000000. One from each place that one of mine got out into. " +
+			"They'll have things to say to me. ^777777He moves the hammer a little to the left.^000000 I'd like them " +
+			"to have a chair to say it from.";
+		next;
+		mes "[Harbard]";
+		mes "I can't ask them. I tried. I got as far as a gate, once, and somebody said good evening, and I said I'd " +
+			"come about the ^0000FFdrains^000000. ^777777He's looking at your boots.^000000 They know you. You could " +
+			"just say it.";
+		next;
+		if (select("I'll ask them:Not now") == 2)
+			close;
+		setquest 90628;
+		A6Word = 0;
+		questinfo_refresh;
+		mes "[Harbard]";
+		mes "The five who stand at the ^0000FFtop of the camp^000000 and give out the work. They'll do. " +
+			"^777777He gives you five cards. He has drawn a chair on each of them, and they're good chairs.^000000 " +
+			"And if they say something, ^0000FFtell me^000000. Or tell me some of it.";
+		close;
+	case 1:
+		.@asked = callfunc("F_BitCount", A6Word);
+		if (.@asked == 5)
+			callsub S_Told;
+		mes "That's " + .@asked + " of 5. ^777777He has made one of the chairs. It has three legs so far.^000000 " +
+			"They're at the top of the five camps, by the bounty boards. The ^0000FFElder^000000, the " +
+			"^0000FFSheriff^000000, the ^0000FFShaman^000000, the ^0000FFLantern Warden^000000 and the " +
+			"^0000FFSeer^000000.";
+		close;
+	}
+	return;
+
+S_Told:
+	mes "All five. ^777777He puts down a chair leg. There are five chairs behind him, and no two of them " +
+		"match.^000000 What did they say?";
+	for (.@k = 0; .@k < 5; .@k++) {
+		next;
+		mes "[Harbard]";
+		mes $@WordFrom$[.@k];
+		.@say = select("Tell him all of it:Tell him " + $@WordShort$[.@k] + ":Say that " + $@WordWho$[.@k] + " coming");
+		mes "[Harbard]";
+		if (.@say == 1) {
+			.@all |= 32 << .@k;
+			mes $@WordAll$[.@k];
+		} else if (.@say == 2)
+			mes $@WordSome$[.@k];
+		else
+			mes "^777777He waits.^000000 And that's all? ^777777You say that's all.^000000 Hm. ^0000FFI'll put a " +
+				"good chair there.^000000";
+	}
+	next;
+	mes "[Harbard]";
+	.@n = callfunc("F_BitCount", .@all);
+	if (.@n == 5)
+		mes "You didn't leave anything out. ^777777He's holding on to the back of a chair.^000000 I would have. " +
+			"^0000FFThank you.^000000";
+	else if (.@n)
+		mes "You left some of it out. I could see where. ^777777He isn't angry.^000000 That's all right. ^0000FFThey " +
+			"can tell me themselves.^000000 That's what the chairs are for.";
+	else
+		mes "So nobody had anything to say to me. ^777777He looks at you for some time.^000000 You're a kind liar. " +
+			"I've made a few of those. ^0000FFI'll ask them myself.^000000";
+	next;
+	mes "^777777He puts planks across the big anvil, and that's the table. The Elder has brought bread. The Sheriff " +
+		"hangs his hat on the tongs. The Shaman has a fish with him, and he says which roof it's from. The Warden " +
+		"doesn't eat, so he passes things. The Seer sits down in the right chair before anybody has told her which " +
+		"it is.^000000";
+	next;
+	mes "^777777For a while there are only spoons. Then the Sheriff asks him what they were for. And Harbard tells " +
+		"them. He tells them about a lamp, and a clock, and a wall, and a list, and a knock at a door. It takes " +
+		"until the soup's cold.^000000";
+	mes "^0000FFNobody gets up.^000000";
+	next;
+	.@say = select("Did they forgive you?:How was the soup?:What did the Warden want?");
+	mes "[Harbard]";
+	if (.@say == 1)
+		mes "I didn't ask them to. ^777777He's stacking the bowls. He does it as if they were done.^000000 The Elder " +
+			"asked if I'd be doing it again. ^0000FFI said Thursday.^000000";
+	else if (.@say == 2)
+		mes "It was terrible. ^777777He's very pleased.^000000 It was only soup! I made it, and it was finished, and " +
+			"it was terrible, and ^0000FFthey ate it^000000.";
+	else
+		mes "The list. The one I'd drawn him with, the Pale King. I never gave it to him. ^777777He pulls out a " +
+			"drawer, and it's empty.^000000 It was in here the whole time. ^0000FFThe Warden's reading it out to " +
+			"them tonight.^000000";
+	next;
+	if (!callfunc("F_ChairReward", "Harbard", 60850))
+		close;
+	if (checkquest(90628) != 1)
+		close;
+	A6Word |= .@all;
+	completequest 90628;
+	callfunc "F_AreaLegacy", "#AnvilLegacy", 512, 300, "Word of Mouth";
+	callfunc "F_SelvageGrows";
+	questinfo_refresh;
+	mes "[Harbard]";
+	mes "^777777He takes a key off a nail. The nail stays in.^000000 There's something at the top I've had on the " +
+		"anvil since before there was any of this. ^0000FFI couldn't do it on my own.^000000 ^777777He unlocks the " +
+		"iron door in the chimney.^000000 Not yet. But go on up, and look around. Mind the edge.";
+	close;
+}
+
+// F_WordGuest <number>: one of the five is asked to supper: 0 the Camp Elder, 1 the Sheriff, 2 the Shaman, 3 the
+// Lantern Warden, 4 the Skyward Seer. Their name is up already. Does nothing unless they still have to be asked.
+function	script	F_WordGuest	{
+	.@k = getarg(0);
+	if (checkquest(90628) != 1 || A6Word & 1 << .@k)
+		return;
+	mes $@WordReads$[.@k];
+	next;
+	mes "[" + $@WordName$[.@k] + "]";
+	mes $@WordSays$[.@k];
+	next;
+	select "I'll tell him";
+	mes "[" + $@WordName$[.@k] + "]";
+	mes $@WordComes$[.@k];
+	A6Word |= 1 << .@k;
+	callfunc "F_ClueNotes", 97133 + .@k, true;
+	questinfo_refresh;
+	.@n = callfunc("F_BitCount", A6Word);
+	close2;
+	dispbottom "Word of Mouth: " + (.@n == 5 ? "that's all five. Harbard's in the yard of the Smithy." : .@n +
+		" of 5 asked. What they said is in your quest log."), .@n == 5 ? 0xFFE070 : 0x99CCFF;
+	end;
+}
+
+-	script	LastAnvil	-1,{
+OnInit:
+	// The five guests of Word of Mouth, in the order of their acts: their names, what they do with the card, what they
+	// have to say to Harbard (their quest log entries are 97133 on), and how they say yes. Then what Harbard asks, what
+	// the short version of it is in the menu, and what he says to all of it, and to the short version.
+	setarray $@WordName$[0], "Camp Elder", "Sheriff", "Shaman", "Lantern Warden", "Skyward Seer";
+	setarray $@WordReads$[0],
+		"^777777You give him the card. He holds it a long way off, and then he fetches his other glasses.^000000 " +
+			"Supper. With whoever made ^0000FFher^000000.",
+		"^777777You give him the card. He turns it over, to see if there's a warrant on the back.^000000 I've shot " +
+			"at things this man made.",
+		"^777777You give him the card. He smells it.^000000 The spirits said there'd be a letter. They didn't say it " +
+			"would be a ^0000FFchair^000000.",
+		"^777777You give him the card. He reads it out loud, to somebody next to him that you can't see.^000000 We " +
+			"don't eat. But we do sit.",
+		"I know. I've packed a shawl. ^777777She takes the card anyway, and looks at the chair on it.^000000 That's " +
+			"mine. ^0000FFThe left arm's loose.^000000";
+	setarray $@WordSays$[0],
+		"Everybody who went out of that gate after her light left their walking stick here. They're behind my hut. I " +
+			"can't burn them, and I can't give them away. Tell him ^0000FFI still put a lamp out^000000, every " +
+			"night, on the path. Somebody has to walk behind them.",
+		"My deputy walked into that valley at noon, and it was still noon when we found him. He was twenty-two. I " +
+			"don't want anything for it. I want the man who made it to ^0000FFknow the name^000000. It was Cole.",
+		"The sea took our lower village. The children fish from the roofs. They think it was always like that, and " +
+			"they tell me the fishing's good. ^777777He's smiling, and it isn't a kind smile.^000000 Tell him " +
+			"^0000FFboth halves^000000 of that.",
+		"There are nine hundred of us here with a lantern and no name. They ask me every night, and every night I " +
+			"say that I'll look it up. Ask him something for me. Ask him ^0000FFwhether there was ever a list^000000.",
+		"The Queen took my sister's three boys. None of them was ill, and there wasn't any war. Tell him that somebody " +
+			"^0000FFshould have knocked^000000. I've seen you tell him. I didn't see how he took it. I'd stopped " +
+			"looking.";
+	setarray $@WordComes$[0],
+		"And tell him I'll bring bread. ^777777He's still holding the card.^000000 You can't sit down at somebody's " +
+			"table with nothing in your hands.",
+		"I'll be there. I'll leave the gun at the door. ^777777He thinks about it.^000000 ^0000FFNear^000000 the door.",
+		"I'll come. I'll bring him a fish. ^777777The smile's a little better.^000000 He should know what it tastes " +
+		"like.",
+		"I'll come, and I'll bring my lamp. It's a long way back in the dark. ^777777He bows to the one that you " +
+			"can't see.^000000 ^0000FFHe says to ask about the drawer.^000000",
+		"I'm coming. I've had the soup. ^777777She pulls a face.^000000 ^0000FFEat something first.^000000";
+	setarray $@WordFrom$[0],
+		"^0000FFThe Elder^000000, from the first camp. He'll have been the one who counted who came back.",
+		"^0000FFThe Sheriff.^000000 Mine was a clock. ^777777He looks at the door.^000000 Is he bringing the gun?",
+		"^0000FFThe Shaman^000000, from the coast. Go on.",
+		"^0000FFThe Warden.^000000 I've never had the dead over. ^777777He has put a cushion on that chair, and he " +
+			"takes it off, and then he puts it back.^000000",
+		"And ^0000FFthe Seer^000000. ^777777He has picked up the chair leg again.^000000 She'll know how this goes.";
+	setarray $@WordShort$[0], "about the lamp", "about the name", "about the fish", "about the list", "about the door";
+	setarray $@WordWho$[0], "he's", "he's", "he's", "he's", "she's";
+	setarray $@WordAll$[0],
+		"Every night. ^777777He writes it on the back of his hand, with a nail.^000000 That's all she was. A lamp " +
+			"that goes ^0000FFbehind^000000 people. He's been doing her job for her, and nobody even drew it for him.",
+		"^777777He says nothing. He goes to the small anvil, and he writes it into the dust on the cloth with one " +
+			"finger.^000000 Cole. ^0000FFWith a C?^000000 ^777777He doesn't wipe it off.^000000",
+		"From the roofs. ^777777He sits down on the chair, and it holds.^000000 Are they good roofs? I could... no. " +
+			"^0000FFNo.^000000 I could make them a ^0000FFladder^000000. A ladder's only a ladder.",
+		"^777777He pulls out a drawer. He pushes it in, and he pulls it out again.^000000 It's in here. It's got " +
+			"everybody. I drew him holding it, and I ^0000FFnever gave it to him^000000.",
+		"^777777He nods, and he keeps nodding.^000000 That was the last bit. The knocking. I had the hand " +
+			"^0000FFhalf done^000000. Three of them?";
+	setarray $@WordSome$[0],
+		"A lamp. ^777777He's looking at you, and not at your boots.^000000 And what's it ^0000FFfor^000000? " +
+			"^777777You say you'd have to ask him.^000000 I will.",
+		"A name. ^777777He gives you time.^000000 You've left out whose. ^0000FFI'll ask him, before the soup.^000000",
+		"The fishing's good. ^777777He knows there's another half. You can see him not asking.^000000 That's nice " +
+			"for them.",
+		"A list. ^777777He's looking at a drawer.^000000 Why would he want... ^0000FFoh^000000.",
+		"She wants a door? ^777777You say it's more about the knocking.^000000 He stops with the chair leg in the " +
+			"air. ^0000FFYes. It would be.^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_anvil")
+		callfunc "F_NailMarks";
+	end;
+}
+
+//===== One Last Thing =======================================
+// F_NailMarks: the bent nail that's next in One Last Thing, on the attached player's minimap.
+function	script	F_NailMarks	{
+	if (strcharinfo(3) != "a6_anvil")
+		return;
+	for (.@k = 0; .@k < 3; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Bent Nail#" + .@k;
+		viewpoint checkquest(99022) == 1 && A6Nails == .@k ? 1 : 2, .@x, .@y, 171 + .@k, 0xFFCC44;
+	}
+	return;
+}
+
+// F_NailHit <x>, <y>, <account ID>: the great hammer has come down there, for that player. If the nail they're after is
+// under it, or near enough, that one's straight.
+function	script	F_NailHit	{
+	if (!attachrid(getarg(2)))
+		return;
+	if (checkquest(99022) == 1 && A6Nails < 3) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Bent Nail#" + A6Nails;
+		if (strcharinfo(3) == .@m$ && distance(getarg(0), getarg(1), .@x, .@y) <= getvariableofnpc(.Near, "BentNail")) {
+			A6Nails++;
+			callfunc "F_NailMarks";
+			questinfo_refresh;
+			specialeffect EF_GUARD, SELF, "Bent Nail#" + (A6Nails - 1);
+			if (A6Nails == 3)
+				dispbottom "One Last Thing: that's the third one, and it's straight. He's waiting for you at the " +
+					"chimney, with his coat on.", 0xFFE070;
+			else
+				dispbottom "[One Last Thing] (from a long way off) That's straight! Lovely! Right, I'm off. ...One " +
+					"last thing! There's another one! It's on your map!", 0x99CCFF;
+		}
+	}
+	detachrid;
+	return;
+}
+
+-	script	BentNail	-1,{
+	.@k = atoi(strnpcinfo(2));
+	mes "^777777A nail, as tall as a tree, and " + (checkquest(99022) == 2 || (checkquest(99022) == 1 &&
+		A6Nails > .@k) ?
+		"it's straight. There's a dent in the ground around it the size of a barn floor." :
+		"it's bent. Nothing you could swing would move it. ^0000FFThe great hammer could^777777, if the hardest hit " +
+		"around here landed within " + .Near + " cells of it.") + "^000000";
+	close;
+
+OnInit:
+	if (strnpcinfo(4) == "")
+		.Near = 5;
+	end;
+}
+a6_anvil,38,120,4	duplicate(BentNail)	Bent Nail#0	CLEAR_NPC
+a6_anvil,78,98,4	duplicate(BentNail)	Bent Nail#1	CLEAR_NPC
+a6_anvil,41,153,4	duplicate(BentNail)	Bent Nail#2	CLEAR_NPC
+
+a6_anvil,126,34,3	script	One Last Thing#an	4_M_FAIRYKID6,{
+	mes "[One Last Thing]";
+	switch (checkquest(99022)) {
+	case -1:
+		callsub S_Start;
+	case 1:
+		if (A6Nails == 3)
+			callsub S_Done;
+		mes "I'm going! I'm as good as gone. ^777777He has sat down on his bag.^000000 Only there's still that nail. " +
+			"^0000FF" + (3 - A6Nails) + (A6Nails == 2 ? " nail" : " nails") + "^000000. It's on your map. Hit " +
+			"something ^0000FFhard^000000, within 5 cells of it, and make it the hardest hit anybody has landed for " +
+			"ten seconds.";
+		mes "^777777(The great hammer falls every 30 seconds. The mark shows you where, 3 seconds ahead.)^000000";
+		close;
+	}
+	mes "^777777He's still here. He has his coat on.^000000 I could go. There's nothing keeping me. ^777777He looks " +
+		"at the stars, underneath.^000000 It's just that it's ^0000FFrather nice up here^000000, once everything's " +
+		"straight.";
+	callsub S_Trade;
+	close;
+
+S_Start:
+	mes "Oh, good, you've caught me. ^777777He has his coat on, and a bag in each hand, and there's moss on the " +
+		"bags.^000000 I'm just off. There's only ^0000FFone last thing^000000.";
+	next;
+	mes "[One Last Thing]";
+	mes "That's what I'm small god of. I've been leaving for six hundred years. I get as far as the chimney, and I " +
+		"pat my pockets, and I turn around.";
+	next;
+	mes "[One Last Thing]";
+	mes "There's a ^0000FFnail^000000. He hit it crooked, once, with the big hammer, and he never went back to it. " +
+		"And I see it every time I'm on my way out. ^0000FFI can't leave with that behind me.^000000 Could you?";
+	next;
+	mes "[One Last Thing]";
+	mes "It's no use hitting it yourself. But the ^0000FFgreat hammer^000000 comes down wherever somebody has hit " +
+		"something hardest. So go and hit something, next to the nail. As hard as you like. And then don't stand " +
+		"there.";
+	next;
+	if (select("I'll see to the nail:Not now") == 2)
+		close;
+	setquest 99022;
+	A6Nails = 0;
+	callfunc "F_NailMarks";
+	questinfo_refresh;
+	mes "[One Last Thing]";
+	mes "It's on your map. And then I'm gone! You won't know I was here. ^777777He puts down one of the bags.^000000";
+	close;
+
+S_Done:
+	mes "Three! I heard them! ^777777He's looking around at the nails, one after the other. He pats his " +
+		"pockets.^000000 That's... ^0000FFhm^000000.";
+	next;
+	select "One last thing?";
+	mes "[One Last Thing]";
+	mes "^777777He opens his mouth. He looks at the nails again, and at the chimney, and at the stars, and at " +
+		"you.^000000 No. ^0000FFNo, there isn't one.^000000";
+	next;
+	callfunc "F_SideDone", 99022, "#AnvilLegacy", 1024, 250, "One Last Thing";
+	getexp NextBaseExp / 25, NextJobExp / 25;
+	Zeny += 500000;
+	getitem 60850, 5;	// Anvil Tempering Stone
+	questinfo_refresh;
+	mes "[One Last Thing]";
+	mes "I could go. ^777777He walks to the chimney, and he puts a foot on the first rung. And then he takes his " +
+		"coat off, and he hangs it on the nearest nail. It's a very big nail, and it's a very small coat.^000000 " +
+		"^0000FFThere's no hurry, is there?^000000";
+	close;
+
+// What The End leaves behind
+S_Trade:
+	.@pages = callfunc("F_Have", 60866);
+	if (!.@pages)
+		return;
+	next;
+	mes "[One Last Thing]";
+	mes "Is that an ^0000FFEpilogue^000000? Oh, I love those. It's when it's over, and there's ^0000FFone last " +
+		"thing^000000! I'll give you " + .Stones + " " + getitemname(60850) + "s for each.";
+	next;
+	if (select(.@pages > 1 ? "Give him all " + .@pages : "Give it to him", "Keep it") == 2)
+		close;
+	callfunc "F_Take", 60866, .@pages;
+	callfunc "F_GiveOrDrop", 60850, .@pages * .Stones;
+	mes "[One Last Thing]";
+	mes "^777777He reads it to himself, and his lips move, and at the bottom he turns it over.^000000 There's more " +
+		"on the back!";
+	return;
+
+OnInit:
+	.Stones = 3;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90628) == 2 && checkquest(99022) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99022) == 1 && A6Nails == 3";
+	end;
+}
+
+//===== The End ==============================================
+// It ends in four ways, one after the other, in another order each round: in fire, in water, in the cold and in
+// nothing.
+// Each of them can be cut short, and that leaves it Struck:
+// - Fire (0): it burns, and so does the ground it has walked on. Hits hardly hurt it. In the rain in the big hole it
+//   goes out.
+// - Flood (1): twice, a wall of water crosses the anvil from the west, with one gap in it. Whoever it catches is
+//   carried to the edge, and so is The End.
+// - Cold (2): ice comes down on everybody. The sun gets low, so it throws a shadow, and nothing falls on the one who
+//   stands on that. Stood on for long enough, it thaws.
+// - Nothing (3): it's out of sight, but it's there. Hits still find it, and so do blows it shows itself for.
+// The last of its HP is only the great hammer's to take.
+-	script	EndFight	-1,{
+OnInit:
+	.Map$ = "a6_end";
+	.Mob = 31996;
+	.X = 74;
+	.Y = 50;
+	.Range = 62;	// the whole face of the anvil
+	setarray .Says$[0], "And then it all burned.", "And then the water came.", "And then it got cold, and it stayed " +
+		"cold.",
+		"And then there was nothing.";
+	setarray .Hints$[0], "It's on fire, and hits hardly hurt it. The big hole's full of rain.", "A wall of water is " +
+		"coming from the west. There's a gap in it.", "The sun's low, and The End throws a shadow to the east. " +
+		"That's the only warm place left. Stand on it.", "You can't see it. It's still here.";
+	setarray .Ends$[0], "It has gone out!", "The water has thrown it off the edge, and it has to climb back up!",
+		"It's thawing!", "There it is! And now it's done hiding, for a while!";
+	setarray .Lasts[0], 40, 60, 40, 40;	// in half seconds, unless it's cut short
+	.Rests = 8;			// and between two of them
+	.Struck = 20;		// and after one that was cut short
+	.Holds = 5;			// percent of its HP that only the great hammer takes
+	.Hard = 1500;		// RES and MRES while it burns
+	.Scorch = 15;		// percent of Max HP: the fire where it has walked,
+	.Wave = 3;			// each half second in the water,
+	.Edge = 40;			// the edge at the end of that,
+	.Ice = 25;			// the ice,
+	.Blow = 30;			// and what it does when it shows itself
+	.Gap = 5;			// cells on each side of the middle of the gap
+	setarray .Gaps[0], 28, 50, 72;
+	setarray .Where$[0], "south", "middle", "north";
+	.Rolls = 5;			// how many cells the water comes on in half a second
+	.East = 122;		// where it stops
+	.Thaws = 6;			// half seconds somebody has to stand on its shadow
+	.Finds = 4;			// how many times it has to be found
+	setarray .Pool[0], 98, 56, 113, 71;
+	.IdleFor = 60;
+	.Pieces = 21;
+	for (.@k = 0; .@k < .Pieces; .@k++) {	// where each piece of the wall starts: the horn is narrower than the rest
+		.@y = 19 + .@k * 3;
+		.@x = 16;
+		while (.@x < 60 && !checkcell(.Map$, .@x, .@y, cell_chkpass))
+			.@x++;
+		.From[.@k] = .@x;
+		npcspeed 500 / .Rolls, "Surf#" + .@k;
+	}
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	callsub S_Fight;
+	end;
+
+S_Fight:
+	freeloop(1);
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, .Mob, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0)
+		.Boss = 0;
+	if (.Boss != .@last)
+		callsub S_Rested;
+	if (!.Boss)
+		return;
+	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);
+	if (!.Fighting) {
+		if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+			return;
+		.Fighting = true;
+		.Rest = .Rests;
+		.Last = -1;
+		setunitdata .Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Holds;
+		mapannounce .Map$, "It looks up. It's all the endings that were ever put off, and it has been on this anvil " +
+			"since before there was any of the rest.", bc_map, 0xFFB366;
+	}
+	if (!.@near) {
+		if (++.Idle >= .IdleFor * 2) {
+			setunitdata .Boss, UMOB_HP, .@mob[UMOB_MAXHP];
+			unitwarp .Boss, .Map$, .X, .Y;
+			callsub S_Rested;
+		}
+		return;
+	}
+	.Idle = 0;
+	if (.Over)
+		return;
+	if (.@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Holds) {
+		callsub S_Stop;
+		.Over = true;
+		mapannounce .Map$, "That was all of it, and it still won't stop. There's only one thing up here that was " +
+			"made for this. Hold it still, and hit it, and get out of the way.", bc_map, 0xFFE070;
+		unittalk .Boss, "The End : And then...";
+		return;
+	}
+	if (.Rest) {
+		if (!--.Rest)
+			callsub S_Next;
+		return;
+	}
+	.Beat++;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	switch (.Ending) {
+	case 0:
+		if (.@x >= .Pool[0] && .@y >= .Pool[1] && .@x <= .Pool[2] && .@y <= .Pool[3]) {
+			callsub S_Cut, .@x, .@y, .@near;
+			return;
+		}
+		if (.Beat % 2)
+			strikeground .Boss, .@x, .@y, 1, 1200, .Scorch, 0, 0, 0;
+		break;
+	case 1:
+		if (callsub(S_Roll, .@x, .@y)) {
+			getunitdata .Boss, .@mob;
+			callsub S_Cut, .@mob[UMOB_X], .@mob[UMOB_Y], .@near;
+			return;
+		}
+		break;
+	case 2:
+		if (.Beat % 6 == 2) {
+			.@n = getareaunits(BL_PC, .Map$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				if (isdead(.@aids[.@i]))
+					continue;
+				getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@i];
+				if (.@py == .@y && .@px > .@x && .@px <= .@x + 4)
+					continue;	// in its shadow
+				strikeground .Boss, .@px, .@py, 1, 1400, .Ice, 0, 0, 0;
+			}
+		}
+		.@n = getareaunits(BL_PC, .Map$, .@x + 1, .@y, .@x + 4, .@y, .@aids);
+		for (.@i = 0; .@i < .@n && !.@warm; .@i++)
+			.@warm = !isdead(.@aids[.@i]);
+		if (!.@warm)
+			break;
+		if (++.Warm == .Thaws) {
+			callsub S_Cut, .@x, .@y, .@near;
+			return;
+		}
+		specialeffect EF_HEAL, AREA, .Boss;
+		break;
+	case 3:
+		callsub S_Search, .@x, .@y, .@mob[UMOB_HP];
+		if (.Found >= .Finds) {
+			callsub S_Cut, .@x, .@y, .@near;
+			return;
+		}
+		break;
+	}
+	if (.Beat >= .Lasts[.Ending]) {
+		callsub S_Stop;
+		.Rest = .Rests;
+	}
+	return;
+
+// S_Next: the next of its endings starts.
+S_Next:
+	if (.Left == 0)
+		.Left = 15;
+	do {
+		.@k = rand(4);
+	} while (!(.Left & 1 << .@k) || (.@k == .Last && .Left != 1 << .@k));
+	.Left &= ~(1 << .@k);
+	.Ending = .Last = .@k;
+	.Beat = .Warm = .Found = .Shown = .Hit = .Carried = 0;
+	unittalk .Boss, "The End : " + .Says$[.@k];
+	mapannounce .Map$, .Hints$[.@k], bc_map, 0x99CCFF;
+	if (.@k == 0) {
+		setunitdata .Boss, UMOB_RES, .Hard;
+		setunitdata .Boss, UMOB_MRES, .Hard;
+		specialeffect EF_FIREPILLARBOMB, AREA, .Boss;
+	} else if (.@k == 1)
+		callsub S_Wave;
+	else if (.@k == 2)
+		setmapflag .Map$, MF_SHADOWS, 3;
+	else {
+		getunitdata .Boss, .@mob;
+		.Before = .@mob[UMOB_HP];
+		callsub S_Sight, OPTION_CLOAK;
+	}
+	return;
+
+// S_Cut <x>, <y>, <account ID>: this ending was cut short there, and it's Struck.
+S_Cut:
+	.@k = .Ending;
+	callsub S_Stop;
+	.Rest = .Struck;
+	.Broken |= 1 << .@k;
+	specialeffect EF_CRASHEARTH, AREA, .Boss;
+	mapannounce .Map$, .Ends$[.@k] + (.Broken == 15 ? " That's all four of them." : ""), bc_map, 0xFFE070;
+	if (.@k == 1)	// the edge takes some of its HP as well
+		strikeground .Boss, getarg(0), getarg(1), 1, 1, 0, 40, .Struck * 500, getarg(2);
+	else
+		sc_start SC_STRUCK, .Struck * 500, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .Boss;
+	return;
+
+// S_Stop: whatever this ending has changed is as it was.
+S_Stop:
+	.Ending = -1;
+	for (.@k = 0; .@k < .Pieces; .@k++) {
+		if (.Rolling[.@k])
+			cloakonnpc "Surf#" + .@k;
+		.Rolling[.@k] = false;
+	}
+	removemapflag .Map$, MF_SHADOWS;
+	// The hole opens again, and it would take whoever stands on it: they step off first.
+	.@n = getareaunits(BL_PC, .Map$, 109, 27, 115, 33, .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@k];
+		unitslide .@aids[.@k], .@x, 25;
+	}
+	enablenpc "a6_end_anvil";
+	if (!.Boss)
+		return;
+	callsub S_Sight, 0;
+	setunitdata .Boss, UMOB_RES, getmonsterinfo(.Mob, MOB_RES);
+	setunitdata .Boss, UMOB_MRES, getmonsterinfo(.Mob, MOB_MRES);
+	return;
+
+// S_Wave: a wall of water gets up in the west, with a gap.
+S_Wave:
+	.@g = rand(3);
+	.At = .Gaps[.@g];
+	.Front = 11 - .Rolls * 6;	// three seconds before it's over the horn
+	.Carried = false;
+	.Waves++;
+	disablenpc "a6_end_anvil";	// or it would wash people down the hole they came up
+	mapannounce .Map$, "The gap's in the " + .Where$[.@g] + ".", bc_map, 0x99CCFF;
+	soundeffectall "wander_man_attack.wav", 0, .Map$;
+	return;
+
+// S_Roll <x>, <y>: the water comes on, and takes those it reaches along. Returns whether it has thrown The End off.
+S_Roll:
+	.Front += .Rolls;
+	for (.@k = 0; .@k < .Pieces; .@k++) {
+		.@y = 19 + .@k * 3;
+		.@name$ = "Surf#" + .@k;
+		if ((.@y >= .At - .Gap && .@y <= .At + .Gap) || .Front < .From[.@k] || .Front > .East ||
+			!checkcell(.Map$, .Front, .@y, cell_chkpass) || !checkcell(.Map$, .Front + .Rolls, .@y, cell_chkpass)) {
+			if (.Rolling[.@k])
+				cloakonnpc .@name$;
+			.Rolling[.@k] = false;
+			continue;
+		}
+		if (!.Rolling[.@k]) {
+			movenpc .@name$, .Front, .@y;
+			cloakoffnpc .@name$;
+			.Rolling[.@k] = true;
+		}
+		npcwalkto .Front + .Rolls, .@y, .@name$;
+	}
+	if (.Front > .East) {
+		.@thrown = .Carried;
+		if (.Beat == .Lasts[1] / 2 && !.@thrown)
+			callsub S_Wave;	// the second one
+		return .@thrown;
+	}
+	.@to = min(.Front + 8, .East + 3);
+	if (.Carried || (getarg(0) > .Front - 4 && getarg(0) <= .Front + 6 &&
+		(getarg(1) < .At - .Gap || getarg(1) > .At + .Gap))) {
+		if (!.Carried) {
+			.Carried = true;
+			callfunc "F_BossHold", .Boss;
+		}
+		callsub S_Take, .Boss, .@to, getarg(1);
+	}
+	.@n = getareaunits(BL_PC, .Map$, .Front - 3, 0, .Front + 6, 99, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (.@y >= .At - .Gap && .@y <= .At + .Gap)
+			continue;
+		callsub S_Take, .@aids[.@i], .@to, .@y;
+		attachrid .@aids[.@i];
+		if (.Front + .Rolls > .East) {	// it goes no further
+			percentheal -callfunc("F_Marked", .Edge), 0;
+			sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOTICKDEF;
+			dispbottom "The water throws you against the edge.", 0xFFAA66;
+		} else {
+			percentheal -callfunc("F_Marked", .Wave), 0;
+			if (@EndWave != .Waves) {
+				@EndWave = .Waves;
+				dispbottom "The water has you. Get across it, to the gap.", 0xFFAA66;
+			}
+		}
+		detachrid;
+	}
+	return false;
+
+// S_Take <unit>, <x>, <y>: the water takes it along to there, or to the nearest cell in that column it can stand on.
+S_Take:
+	for (.@d = 0; .@d < 6; .@d++) {
+		if (unitslide(getarg(0), getarg(1), getarg(2) - .@d) || unitslide(getarg(0), getarg(1), getarg(2) + .@d))
+			return;
+	}
+	return;
+
+// S_Search <x>, <y>, <HP>: whether a hit has found it, out of sight or while it showed itself, and its next blow.
+S_Search:
+	if (.Shown) {
+		if (!--.Shown) {
+			callsub S_Sight, OPTION_CLOAK;
+			.Hit = false;
+		}
+	}
+	if (getarg(2) < .Before && !.Hit) {
+		.Hit = true;	// once for each time it's in sight
+		.Found++;
+		if (!.Shown)
+			callsub S_Show;
+		specialeffect EF_LOCKON, AREA, .Boss;
+		unittalk .Boss, "The End : (" + .Found + " of " + .Finds + ".)";
+	} else if (.Beat % 8 == 4) {
+		if (!.Shown)
+			callsub S_Show;
+		strikeground .Boss, getarg(0), getarg(1), 3, 1400, .Blow, 0, 0, 0;
+	}
+	.Before = getarg(2);
+	return;
+
+S_Show:
+	callsub S_Sight, 0;
+	.Shown = 4;
+	return;
+
+// S_Sight <option>: puts it out of sight, or back. Setting its mode is what tells the players nearby.
+S_Sight:
+	setunitdata .Boss, UMOB_SCOPTION, getarg(0);
+	setunitdata .Boss, UMOB_MODE, getmonsterinfo(.Mob, MOB_MODE);
+	return;
+
+// S_Rested: the fight is over, or a new one is still to come.
+S_Rested:
+	callsub S_Stop;
+	.Fighting = .Idle = .Rest = .Left = .Broken = .Over = 0;
+	if (.Boss) {
+		setunitdata .Boss, UMOB_HPMARK, 0;
+		sc_end SC_STRUCK, .Boss;
+	}
+	return;
+}
+
+// F_EndPay <account ids>, <count>: one more Epilogue for everybody who helped to beat The End, if all four of its
+// endings were cut short.
+function	script	F_EndPay	{
+	if (getvariableofnpc(.Broken, "EndFight") != 15)
+		return;
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		callfunc "F_GiveOrDrop", 60866, 1;
+		dispbottom "All four of its endings were cut short. That's 1 more " + getitemname(60866) + " for you.",
+			0xFFE070;
+	}
+	return;
+}
+
+// The wall of water, in pieces three cells apart
+-	script	EndSurf	-1,{
+	end;
+
+OnInit:
+	if (strnpcinfo(4) == "")
+		end;
+	setnpcdisplay strnpcinfo(3), "Water", 31696, 0;
+	cloakonnpc;
+	end;
+}
+a6_end,74,19,4	duplicate(EndSurf)	Surf#0	HIDDEN_NPC
+a6_end,74,22,4	duplicate(EndSurf)	Surf#1	HIDDEN_NPC
+a6_end,74,25,4	duplicate(EndSurf)	Surf#2	HIDDEN_NPC
+a6_end,74,28,4	duplicate(EndSurf)	Surf#3	HIDDEN_NPC
+a6_end,74,31,4	duplicate(EndSurf)	Surf#4	HIDDEN_NPC
+a6_end,74,34,4	duplicate(EndSurf)	Surf#5	HIDDEN_NPC
+a6_end,74,37,4	duplicate(EndSurf)	Surf#6	HIDDEN_NPC
+a6_end,74,40,4	duplicate(EndSurf)	Surf#7	HIDDEN_NPC
+a6_end,74,43,4	duplicate(EndSurf)	Surf#8	HIDDEN_NPC
+a6_end,74,46,4	duplicate(EndSurf)	Surf#9	HIDDEN_NPC
+a6_end,74,49,4	duplicate(EndSurf)	Surf#10	HIDDEN_NPC
+a6_end,74,52,4	duplicate(EndSurf)	Surf#11	HIDDEN_NPC
+a6_end,74,55,4	duplicate(EndSurf)	Surf#12	HIDDEN_NPC
+a6_end,74,58,4	duplicate(EndSurf)	Surf#13	HIDDEN_NPC
+a6_end,74,61,4	duplicate(EndSurf)	Surf#14	HIDDEN_NPC
+a6_end,74,64,4	duplicate(EndSurf)	Surf#15	HIDDEN_NPC
+a6_end,74,67,4	duplicate(EndSurf)	Surf#16	HIDDEN_NPC
+a6_end,74,70,4	duplicate(EndSurf)	Surf#17	HIDDEN_NPC
+a6_end,74,73,4	duplicate(EndSurf)	Surf#18	HIDDEN_NPC
+a6_end,74,76,4	duplicate(EndSurf)	Surf#19	HIDDEN_NPC
+a6_end,74,79,4	duplicate(EndSurf)	Surf#20	HIDDEN_NPC

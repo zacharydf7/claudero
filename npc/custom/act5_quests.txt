@@ -9,6 +9,7 @@ a5_camp,80,98,4	script	Skyward Seer#a5	4_F_HUGRANMA,{
 	setarray .@quests, 90401, 90402, 90403, 90404;
 	setarray .@names$, "Stormwing", "Rimefang", "The Elder Wyrm", "The Valkyrie Queen";
 	mes "[Skyward Seer]";
+	callfunc "F_WordGuest", 4;	// Word of Mouth (last_anvil.txt)
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
@@ -201,6 +202,7 @@ S_Reward:
 // A "?" over the Seer when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
 // up, as over the Lantern Warden.
 OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && !(A6Word & 16)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90401) == 1 && checkquest(90401, HUNTING) == 2) || " +
 		"(checkquest(90402) == 1 && checkquest(90402, HUNTING) == 2) || " +

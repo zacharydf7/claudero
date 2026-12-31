@@ -8970,14 +8970,26 @@ Returns whether that cell lies in a building's shade (shadeground).
 
 ---------------------------------------
 
-*strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>}}};
+*strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>{,<takes>,<lasts>,<by>}}}};
 
 Marks the ground around a cell and brings a blow down there, which leaves the monsters and players it
 hits Struck (SC_STRUCK: no RES and no MRES) and takes <hurts> percent of a player's Max HP (default
 35; 0 leaves players alone). The mark reaches <cells> cells from its middle (default 2) and shows for <warns> milliseconds first
 (default 1500). <GID> is any unit on that map, and the mark goes when it does (src/map/struck.hpp).
-Somebody a script struck has a val2 of 0 in SC_STRUCK, and after a Hallmarked monster's blow it's the
-player that blow was meant for.
+<takes> is the percent it takes of a monster's Max HP (an eighth of that from a boss, even below a
+UMOB_HPMARK), for the player with the account ID <by>, and <lasts> how long what it hits is Struck, in
+milliseconds, or 0 if it isn't. Without them it takes nothing from monsters and lasts 6 seconds.
+Somebody a script struck has a val2 of <by> or 0 in SC_STRUCK, and after a Hallmarked monster's blow it's
+the player that blow was meant for.
+
+---------------------------------------
+
+*hardesthit("<map>",<time>,<x>,<y>)
+
+Returns the account ID of the player whose hit on one of the map's monsters was the hardest within the
+last <time> milliseconds (60 seconds at most), and puts where that monster stood into the variables <x>
+and <y>. Returns 0 if there was none. A map starts to remember its hits the first time this is used on
+it, so call it once in OnInit (src/map/ending.hpp).
 
 ---------------------------------------
 

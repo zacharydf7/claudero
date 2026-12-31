@@ -7408,6 +7408,18 @@ for (.@i = 0; .@i < .@n; .@i++)
 	sc_start SC_STRUCK, 6000, 1, 10000, SCSTART_NOAVOID, .@gid[.@i];
 specialeffect2 EF_CONCENTRATION;
 showscript "Pounce!", getcharid(3), SELF;''', jobs='all', exclusive=True),
+    # The hilltop's, from The End (npc/custom/last_anvil.txt)
+    Unique(61800, 'Happily Ever After', 2305, 255, [], "It doesn't say what happened next. That's the good part.", [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('When you kill the last monster within 9 cells of you, you do 40% more damage and move 25% faster for 10 seconds', None),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='for 15 seconds', kill='''getmapxy(.@here$, .@ownx, .@owny);
+if (callfunc("F_UniqueFoes", .@ownx, .@owny, 9, 1, 0, .@left, killedgid) == 0) {
+	bonus_script "{ bonus2 bAddClass,Class_All,40; bonus2 bMagicAddClass,Class_All,40; bonus bSpeedRate,25; }",
+		10 + 5 * callfunc("F_UniqueStep", 61800), 1|8|1024, 1;
+	specialeffect2 EF_ANGELUS;
+	showscript "The end.", getcharid(3), SELF;
+}''', jobs='all', exclusive=True, look=2338),
     # The Smithy's, from Odds and Ends (npc/custom/smithy.txt). The sets' own scripts count it (QUILT_COUNTS in build.py).
     Unique(61799, 'Crazy Quilt', 2505, 255, [], "There's a piece of everything in it. Some of them are still looking for the "
            "rest.", [

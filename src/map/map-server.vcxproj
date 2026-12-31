@@ -232,6 +232,7 @@
     <ClInclude Include="scenery.hpp" />
     <ClInclude Include="struck.hpp" />
     <ClInclude Include="temper.hpp" />
+    <ClInclude Include="ending.hpp" />
     <ClInclude Include="toys.hpp" />
     <ClInclude Include="thread.hpp" />
     <ClInclude Include="ink.hpp" />
@@ -1545,6 +1546,7 @@
     <ClCompile Include="scenery.cpp" />
     <ClCompile Include="struck.cpp" />
     <ClCompile Include="temper.cpp" />
+    <ClCompile Include="ending.cpp" />
     <ClCompile Include="toys.cpp" />
     <ClCompile Include="thread.cpp" />
     <ClCompile Include="ink.cpp" />

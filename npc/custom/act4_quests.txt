@@ -10,6 +10,7 @@ a4_camp,80,98,4	script	Lantern Warden#a4	4_M_NFDEADSWDMAN,{
 	setarray .@quests, 90301, 90302, 90303, 90304;
 	setarray .@names$, "The Headless Rider", "The Ash Bishop", "The Emberlord", "The Pale King";
 	mes "[Lantern Warden]";
+	callfunc "F_WordGuest", 3;	// Word of Mouth (last_anvil.txt)
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
@@ -154,6 +155,7 @@ S_Reward:
 // A "?" over the Warden when a finished quest waits to be handed in, else a "!" when the next quest waits to be picked
 // up, as over the Shaman.
 OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && !(A6Word & 8)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90301) == 1 && checkquest(90301, HUNTING) == 2) || " +
 		"(checkquest(90302) == 1 && checkquest(90302, HUNTING) == 2) || " +

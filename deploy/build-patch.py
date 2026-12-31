@@ -57,7 +57,8 @@ ARCHIVES = {
     # six classic Waystones, the Reckoning Ring, the Gathering Garden, the Training Grounds and the Lady's guest room.
     # Every other minimap is here too, to keep patch.grf under its size limit: this is the smallest archive.
     "still.grf": re.compile(
-        r"data/((a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house|even|mill|small|smith)"
+        r"data/((a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house"
+        r"|even|mill|small|smith|anvil|end)"
         r"|a1_feast|a4_mines|dra_hoard|tou_ring|a2_caravan|a3_temple|a5_abbey|a4_ring|garden|drill_yard|a1_guest"
         r"|ws_(church|payon|clock|pyramid|ship|geffen))\.(gat|gnd|rsw)"
         r"|texture/유저인터페이스/map/.+\.bmp|(texture|model)/(still|vacant|anvil|blank|venture|star|side)/.+)"),

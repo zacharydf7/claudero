@@ -14,6 +14,7 @@
 #include "battle.hpp"
 #include "clif.hpp"
 #include "current.hpp"
+#include "ending.hpp"
 #include "map.hpp"
 #include "mob.hpp"
 #include "npc.hpp"
@@ -121,11 +122,14 @@ static int32 struck_under(block_list *bl, va_list ap)
 		return 0;
 
 	const map_session_data *eater = BL_CAST(BL_MOB, bl) != nullptr ? BL_CAST(BL_PC, by) : nullptr;
+	map_session_data *sd = BL_CAST(BL_PC, bl);
+	const bool eased = sd != nullptr && blow.takes > 0 && sd->sc.hasSCE(SC_CAMP_LEFTOVERS); // only the great hammer takes HP from both
 
-	sc_start2(bl, bl, SC_STRUCK, 100, 1, blow.by, STRUCK_LASTS + (eater != nullptr && eater->sc.hasSCE(SC_CAMP_BREAKFAST) ? STRUCK_BREAKFAST : 0));
-	if (map_session_data *sd = BL_CAST(BL_PC, bl); sd != nullptr) {
+	if (!eased && blow.lasts > 0)
+		sc_start2(bl, bl, SC_STRUCK, 100, 1, blow.by, blow.lasts + (eater != nullptr && eater->sc.hasSCE(SC_CAMP_BREAKFAST) ? STRUCK_BREAKFAST : 0));
+	if (sd != nullptr) {
 		const status_change_entry *roll = sd->sc.getSCE(SC_CAMP_ROLL); // Rice-paper wrap, as with every marked attack
-		const int64 damage = static_cast<int64>(sd->battle_status.max_hp) * blow.hurts / 100
+		const int64 damage = static_cast<int64>(sd->battle_status.max_hp) * blow.hurts / (eased ? 200 : 100)
 			* (100 - (roll != nullptr ? roll->val1 : 0)) / 100;
 
 		if (damage > 0) {
@@ -134,8 +138,18 @@ static int32 struck_under(block_list *bl, va_list ap)
 		}
 		return 0;
 	}
-	current_flatten(*BL_CAST(BL_MOB, bl));
-	toy_struck(*BL_CAST(BL_MOB, bl));
+
+	mob_data &md = *BL_CAST(BL_MOB, bl);
+
+	current_flatten(md);
+	toy_struck(md);
+	if (blow.takes > 0 && !md.ud.immune_attack) {
+		const EndingBlow lands;
+		const int64 damage = static_cast<int64>(md.status.max_hp) * blow.takes / 100 / (md.db->get_bosstype() == BOSSTYPE_NONE ? 1 : STRUCK_BOSS_PART);
+
+		clif_damage(md, md, gettick(), 0, 0, damage, 1, DMG_ENDURE, 0, false);
+		status_fix_damage(by, &md, damage, 0, 0);
+	}
 	return 1;
 }
 

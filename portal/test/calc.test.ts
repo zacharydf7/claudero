@@ -710,7 +710,8 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   // seconds, without the threads there that pass half of each hit on, in the Bottom Drawer 8.1, without the coats that
   // stop hits there, and in the Inkwell 6.7, without the motions there that have everybody hit harder or attack faster.
   // In the Hammermill it's 8.9, and 7.1 for an Arch Mage, without the hammers, which take MRES off what's under them,
-  // and in the Smithy 7.2 and 6.1, without the fire, which has what glows take more damage.
+  // and in the Smithy 7.2 and 6.1, without the fire, which has what glows take more damage. On the Last Anvil it's 8.3,
+  // without the great hammer.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
     "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
@@ -718,7 +719,7 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
     "a6_draft Soul_Ascetic", "a6_gnawed Arch_Mage", "a6_gnawed Soul_Ascetic", "a6_sea Soul_Ascetic",
     "a6_splash Soul_Ascetic", "a6_under Soul_Ascetic", "a6_drawer Soul_Ascetic",
     "a6_ink Soul_Ascetic", "a6_mill Arch_Mage", "a6_mill Soul_Ascetic", "a6_smith Arch_Mage",
-    "a6_smith Soul_Ascetic"]);
+    "a6_smith Soul_Ascetic", "a6_anvil Soul_Ascetic"]);
 });
 
 test("secondsToDie_ShouldStayAboveFifteenOrBarelyDrop_WhenFieldMonstersHaveGuidedAttack", () => {

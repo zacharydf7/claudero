@@ -470,6 +470,11 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  - Status: Camp_Leftovers
+    Icon: EFST_STEAMPACK
+    Flags:
+      NoRemoveOnDead: true
+      NoDispell: true
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

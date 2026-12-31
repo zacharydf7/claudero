@@ -1873,4 +1873,6 @@ a6_even.rsw#Evenfall#
 a6_mill.rsw#The Hammermill#
 a6_small.rsw#The Small Country#
 a6_smith.rsw#The Smithy#
+a6_anvil.rsw#The Last Anvil#
+a6_end.rsw#The Anvil's Face#
 // --- End of custom maps ---

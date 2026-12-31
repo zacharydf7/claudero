@@ -1402,6 +1402,13 @@ OnInit:
 	callsub S_Card, 63566, 95, 2, 3, 4, 5, 6, 16, 1, 2, 3, 4, 4, 3, 1, 2, 3, 4, 5;	// Pilot Light Card
 	callsub S_Card, 63567, 117, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Drop Forge Card
 	callsub S_Card, 63568, 6, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Odds and Ends Card
+	callsub S_Card, 63569, 117, 1, 2, 3, 4, 5, 118, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Dead End Card
+	callsub S_Card, 63570, 30, 3, 6, 9, 12, 15, 31, 1, 2, 3, 4, 5, 1, 1, 2, 3, 4, 5;	// Cliffhanger Card
+	callsub S_Card, 63571, 99, 2, 3, 4, 5, 6, 16, 1, 2, 3, 4, 4, 3, 1, 2, 3, 4, 5;	// Bitter End Card
+	callsub S_Card, 63572, 8, 1, 2, 3, 4, 5, 11, 6, 12, 18, 24, 30, 2, 1, 2, 3, 4, 5;	// To Be Continued Card
+	callsub S_Card, 63573, 20, 1, 2, 3, 4, 5, 14, 1, 2, 3, 4, 4, 5, 1, 2, 3, 4, 5;	// Big Finish Card
+	callsub S_Card, 63574, 6, 1, 2, 3, 4, 4;	// Happy Ending Card
+	callsub S_Card, 63575, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 121, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The End Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

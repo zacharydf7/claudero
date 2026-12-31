@@ -149,6 +149,8 @@ Every hat also carries bonuses of its own; the site's Database shows them.
   from Mouser, and the Hatter offers it once you've finished **The World at Knee Height**.
 - **Kettle Hat:** 120 Unfinished Nail and 5 Odd Bit, plus 1,250,000 zeny. Both drop in the Smithy, the second one from Odds and
   Ends, and the Hatter offers it once you've finished **Unfinished**.
+- **Star Hat:** 120 Last Straw and 5 Epilogue, plus 1,300,000 zeny. Both drop on the Last Anvil, the second one from The End, and
+  the Hatter offers it once you've finished **Word of Mouth**.
 
 ## Costumes
 

@@ -150,6 +150,11 @@ And once you've finished **Unfinished**, in the Smithy, one more:
 - **Nut brittle:** what's after you when it passes a hearth in the Smithy glows for 12 seconds instead of 8. Takes 5 Unfinished
   Nail and 5 Biscuit Crumb.
 
+And once you've finished **Word of Mouth**, one more:
+
+- **Supper leftovers:** the great hammer on the Last Anvil takes 20% of your Max HP instead of 40%, and doesn't leave you Struck.
+  Takes 5 Last Straw and 5 Bolted Flour.
+
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
 serve a dish while something stronger is already giving you the same boost.
@@ -223,10 +228,11 @@ leaves those to you.
   Silted Well's extra 3% Max HP for Act 2. A character that hasn't reached its second class yet gets the skill point when
   it does.
 - **What you don't get:** the experience, zeny, items and titles that the quests pay.
-- **Your choices:** he makes the ones this character hasn't made yet:
-  - **Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the fen and
-    Wick's ghost keeps the ring.
-  - **Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex Calloway out, you
-    take the Sun King's crown (but don't get the Whispering Crown itself) and Brakk gets his toolbox back.
+- **Your choices:** he makes the ones this character hasn't made yet, listed below.
+- **His choices in Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the
+  fen and Wick's ghost keeps the ring.
+- **His choices in Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex
+  Calloway out, you take the Sun King's crown (but don't get the Whispering Crown itself) and Brakk gets his toolbox
+  back.
 
 It can't be taken back. He says what it costs first, and starts when you type SKIP.

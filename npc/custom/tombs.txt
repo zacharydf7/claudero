@@ -191,6 +191,8 @@ OnInit:
 	setarray .Cost31983, 60857, 40;	// Mouser
 	// The Smithy (a6_smith): Unfinished Nails
 	setarray .Cost31989, 60862, 40;	// Odds and Ends
+	// The Last Anvil (a6_anvil): Last Straws
+	setarray .Cost31996, 60865, 40;	// The End
 	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
 	setarray .Cost31030, 60136, 15;	// Headless Rider
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud

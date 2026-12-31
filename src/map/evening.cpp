@@ -75,8 +75,8 @@ static void evening_hide(mob_data &md, bool hide)
 void evening_spawn(mob_data &md)
 {
 	md.evening = {};
-	if (md.db->evening == EVENING_DROPS)
-		evening_hide(md, map_getmapflag(md.m, MF_SHADOWS) > 0);
+	if (md.db->evening == EVENING_CLIMBS || md.db->evening == EVENING_DROPS)
+		evening_hide(md, md.db->evening == EVENING_CLIMBS || map_getmapflag(md.m, MF_SHADOWS) > 0);
 }
 
 /// Whether a monster does nothing yet, because it's still out of sight.
@@ -117,19 +117,20 @@ static TIMER_FUNC(evening_lands)
 	return 0;
 }
 
-/// Sends the nearest monster that's still out of sight down onto a player's shadow.
+/// Sends the nearest monster that's still out of sight down onto a player's shadow, or up behind them.
 static void evening_drop(map_session_data &sd, t_tick tick)
 {
 	mob_data *nearest = nullptr;
+	const bool shadow = map_getmapflag(sd.m, MF_SHADOWS) > 0 && !shadow_shade(sd.m, sd.x, sd.y)
+		&& map_getcell(sd.m, sd.x + 1, sd.y, CELL_CHKPASS);
 
-	if (DIFF_TICK(sd.trodden.dropped, tick) > 0 || shadow_shade(sd.m, sd.x, sd.y)
-		|| !map_getcell(sd.m, sd.x + 1, sd.y, CELL_CHKPASS))
+	if (DIFF_TICK(sd.trodden.dropped, tick) > 0)
 		return;
 	for (const int32 id : aloft) {
 		mob_data *md = map_id2md(id);
 
 		if (md == nullptr || md->m != sd.m || md->prev == nullptr || DIFF_TICK(md->evening.next, tick) > 0
-			|| !check_distance_bl(md, &sd, EVENING_DROP_REACH))
+			|| (md->db->evening == EVENING_DROPS && !shadow) || !check_distance_bl(md, &sd, EVENING_DROP_REACH))
 			continue;
 		if (nearest == nullptr || distance_bl(md, &sd) < distance_bl(nearest, &sd))
 			nearest = md;
@@ -139,6 +140,16 @@ static void evening_drop(map_session_data &sd, t_tick tick)
 
 	s_drop drop = { sd.id, 0, sd.m, static_cast<int16>(sd.x + 1), sd.y };
 
+	if (nearest->db->evening == EVENING_CLIMBS) {
+		const uint8 facing = unit_getdir(&sd);
+
+		drop.x = sd.x - dirx[facing];
+		drop.y = sd.y - diry[facing];
+		if (!map_getcell(sd.m, drop.x, drop.y, CELL_CHKPASS)) {
+			drop.x = sd.x;
+			drop.y = sd.y;
+		}
+	}
 	if (std::shared_ptr<s_skill_unit_group> group = skill_initpicture(sd, 1, UNT_MANHOLE); group != nullptr) {
 		drop.picture = group->group_id;
 		skill_initunit(group, 0, drop.x, drop.y, 0, 0, false, 1, -1);
@@ -241,12 +252,18 @@ static TIMER_FUNC(evening_timer)
 	map_foreachpc([](map_session_data *sd, va_list ap) -> int32 {
 		const t_tick now = va_arg(ap, t_tick);
 
-		if (sd->prev == nullptr || (sd->trodden.by == 0 && map_getmapflag(sd->m, MF_SHADOWS) <= 0))
+		const bool sun = map_getmapflag(sd->m, MF_SHADOWS) > 0;
+
+		if (sd->prev == nullptr)
 			return 0;
-		evening_tread(*sd, now);
-		if (pc_isdead(sd) || map_getmapflag(sd->m, MF_SHADOWS) <= 0)
+		if (sun || sd->trodden.by != 0)
+			evening_tread(*sd, now);
+		if (pc_isdead(sd))
 			return 0;
-		evening_drop(*sd, now);
+		if (!aloft.empty())
+			evening_drop(*sd, now);
+		if (!sun)
+			return 0;
 		map_foreachinallrange([](block_list *bl, va_list args) -> int32 {
 			mob_data *md = reinterpret_cast<mob_data *>(bl);
 

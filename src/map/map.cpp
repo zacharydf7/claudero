@@ -69,6 +69,7 @@
 #include "storage.hpp"
 #include "struck.hpp"
 #include "temper.hpp"
+#include "ending.hpp"
 #include "toys.hpp"
 #include "thread.hpp"
 #include "trade.hpp"
@@ -5525,6 +5526,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_scenery();
 	do_init_toys();
 	do_init_temper();
+	do_init_ending();
 	do_init_quest();
 	do_init_achievement();
 	do_init_battleground();

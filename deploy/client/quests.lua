@@ -2575,6 +2575,13 @@ QuestInfoList[90624] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[90628] = {
+	Title = "The Last Blow: Word of Mouth",
+	Description = {
+		"Harbard is giving a supper, for one person from each place that something of his got out into. He got as far as a gate once, and said he'd come about the drains, so you're asking them. They stand at the top of the five camps, where the work is given out: the ^0000FFCamp Elder^000000, the ^0000FFSheriff^000000, the ^0000FFShaman^000000, the ^0000FFLantern Warden^000000 and the ^0000FFSkyward Seer^000000. What each of them has to say to him is in your quest log. How much of it he hears from you is up to you. Then go back to ^0000FFHarbard^000000, in the yard of the Smithy."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[90627] = {
 	Title = "The Last Blow: Unfinished",
 	Description = {
@@ -2714,6 +2721,13 @@ QuestInfoList[99018] = {
 		"Supper's ready, and three children haven't come in: Wick's in the barley, Tansy's by the sunflowers, and Osk's at the pond. Your map marks where each of them plays. They run when you come close, and stop when they're out of breath. Stand on a child's shadow, which falls to the east, and you've caught them. Then go back to Bettany, behind the supper table in the middle of Evenfall."
 	},
 	Summary = "Evenfall"
+}
+QuestInfoList[99022] = {
+	Title = "One Last Thing",
+	Description = {
+		"A small god has been leaving the Last Anvil for six hundred years. What keeps him are three bent nails, as tall as trees. Only the great hammer could straighten one. It falls every 30 seconds, where the hardest hit of the last 10 seconds landed, so land that hit within 5 cells of the nail that's marked on your map, and then get out from under the hammer. Do that three times, and go back to ^0000FFOne Last Thing^000000, by the chimney."
+	},
+	Summary = "The Last Anvil"
 }
 QuestInfoList[99021] = {
 	Title = "A Proper Apprentice",
@@ -3393,6 +3407,13 @@ QuestInfoList[96081] = {
 	},
 	Summary = "The Last Anvil"
 }
+QuestInfoList[96085] = {
+	Title = "Hat: Star Hat",
+	Description = {
+		"The Hatter in Selvage will make you a Star Hat for 120 Last Straw, 5 Epilogue and 1,300,000 zeny. Type @hats to see how much of each you have."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[96084] = {
 	Title = "Hat: Kettle Hat",
 	Description = {
@@ -4020,6 +4041,41 @@ QuestInfoList[97132] = {
 		"A woman at a door, with her helmet under her arm and her spear against the wall, about to knock. He wrote: SHE ASKS FIRST."
 	},
 	Summary = "The Smithy"
+}
+QuestInfoList[97133] = {
+	Title = "Word of Mouth: The Elder",
+	Description = {
+		"Everybody who went out of the gate after the Moonlit Lady's light left their walking stick with him. He can't burn them, and he can't give them away. He still puts a lamp out on the path every night, because somebody has to walk behind them."
+	},
+	Summary = "The Last Anvil"
+}
+QuestInfoList[97134] = {
+	Title = "Word of Mouth: The Sheriff",
+	Description = {
+		"His deputy walked into the valley at noon, and it was still noon when they found him. He was twenty-two. The Sheriff wants the man who made it to know the name. It was Cole."
+	},
+	Summary = "The Last Anvil"
+}
+QuestInfoList[97135] = {
+	Title = "Word of Mouth: The Shaman",
+	Description = {
+		"The sea took his lower village. The children fish from the roofs. They think it was always like that, and they say the fishing's good. He wants both halves of that told."
+	},
+	Summary = "The Last Anvil"
+}
+QuestInfoList[97136] = {
+	Title = "Word of Mouth: The Warden",
+	Description = {
+		"There are nine hundred souls with a lantern and no name, and they ask him every night. He says he'll look it up. He wants to know whether there was ever a list."
+	},
+	Summary = "The Last Anvil"
+}
+QuestInfoList[97137] = {
+	Title = "Word of Mouth: The Seer",
+	Description = {
+		"The Valkyrie Queen took the Seer's sister's three boys. None of them was ill, and there wasn't any war. Somebody should have knocked, she says."
+	},
+	Summary = "The Last Anvil"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

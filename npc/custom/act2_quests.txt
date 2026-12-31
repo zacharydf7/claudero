@@ -9,6 +9,7 @@ a2_camp,80,98,4	script	Sheriff	4_M_COWRAIDERS1,{
 	setarray .@quests, 90101, 90102, 90103, 90104;
 	setarray .@names$, "The Embalmer", "The Hive Regent", "Old Sawtooth", "The Sun King";
 	mes "[Sheriff]";
+	callfunc "F_WordGuest", 1;	// Word of Mouth (last_anvil.txt)
 	// A finished quest is handed in first.
 	for (.@q = 0; .@q < getarraysize(.@quests); .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
@@ -173,6 +174,7 @@ S_Reward:
 // A "?" over the Sheriff when a finished quest waits to be handed in, else a "!" when the next quest waits to be
 // picked up, as over the Camp Elder.
 OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && !(A6Word & 2)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90101) == 1 && checkquest(90101, HUNTING) == 2) || " +
 		"(checkquest(90102) == 1 && checkquest(90102, HUNTING) == 2) || " +

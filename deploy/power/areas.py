@@ -44,6 +44,8 @@ SKILL_MOST = 2
 TOP_SHARE = 0.1
 # Past every level a player, a map or a Waystone can have (F_WayScale): one not in the tables reads 0.
 CURVE_LEVELS = 500
+# Rooms with nothing but an MVP in them, and the map each is reached from, whose power goes for them, too
+BOSS_ROOMS = {'a6_end': 'a6_anvil'}
 REF_LEVELS = CURVE_LEVELS
 NEAR = 3
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
@@ -200,6 +202,8 @@ def main():
     acts = [(math.log(level), math.log(max(needed[name])), 1) for name, (level, _, _) in maps.items()
             if ACT_MAP.match(name)]
     log_c, p = fit_line(acts)
+    for room, before in BOSS_ROOMS.items():
+        maps[room], needed[room] = maps[before], needed[before]
     curve = [0] + [round(math.exp(log_c) * level ** p) for level in range(1, CURVE_LEVELS + 1)]
 
     def shown(raw):

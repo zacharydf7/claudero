@@ -244,7 +244,7 @@ Evening: What the monster makes of the low sun, on maps with the mapflag 'shadow
 it looks at the sun, so it only sees what's west of it. 'Mends': it goes and stands on the shadow of the monster near it
 that's hurt worst, and gives it 6% of its HP a second from there, or a boss 1%. 'Drops': it waits out of sight until a
 player is close, drops onto their shadow and stands on it. 'Treads': a player can't walk while it stands on their shadow,
-for 2.5 seconds at most.
+for 2.5 seconds at most. 'Climbs': it waits out of sight on any map until a player is close, and comes up right behind them.
 
 ---------------------------------------
 
@@ -260,6 +260,12 @@ Smithy: What the monster has to do with the Smithy's fires (custom, src/map/temp
 what it runs past. 'Clings': when one is hit, the others near it are drawn to it. 'Feeds': it winds up and throws whoever
 stands next to it toward the nearest hearth. 'Lights': it lights a cold hearth near it. 'Hard': it's hard until something
 heats it, and again once it has cooled.
+
+---------------------------------------
+
+Ending: What the monster does on the hilltop of the Last Anvil (custom, src/map/ending.hpp). 'Blocks': when the player it's
+after walks off, it comes down where they're going, with a marked blow, every 7 seconds. 'Bursts': it goes off a moment
+after it falls, and everything within 2 cells loses 30% of its Max HP (players 8%, bosses none).
 
 ---------------------------------------
 

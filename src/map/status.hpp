@@ -1575,6 +1575,7 @@ enum sc_type : int16 {
 	SC_CAMP_DUMPLINGS,	// another: monsters can't pin, grip or reel in whoever had it (evening.hpp, current.hpp)
 	SC_CAMP_SKEWERS,	// another: whoever had it throws the Small Country's scenery farther, and it stays longer (scenery.hpp)
 	SC_CAMP_BRITTLE,	// another: what whoever had it leads past a hearth glows longer (temper.hpp)
+	SC_CAMP_LEFTOVERS,	// another: the great hammer takes half as much from whoever had it (struck.hpp)
 	SC_GLOWING,	// temper.hpp
 	SC_HARDENED,
 	SC_BRITTLE,

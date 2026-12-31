@@ -1611,6 +1611,7 @@ int32 mob_spawn (mob_data *md)
 	toy_spawn(*md);
 	status_calc_mob(md, SCO_FIRST);
 	temper_spawn(*md);
+	ending_spawn(*md);
 	followed_spawn(*md);
 	hats_spawn(*md);
 	family_spawn(*md);
@@ -3468,6 +3469,7 @@ void mob_damage(mob_data *md, block_list *src, int32 damage)
 	current_rise(*md);
 	toy_hurt(*md, src);
 	temper_hurt(*md, src);
+	ending_hit(*md, src, damage);
 
 	if (battle_config.show_mob_info&3)
 		clif_name_area(md);
@@ -3706,6 +3708,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	FreeBlockLock freeLock;
 
 	toy_fell(*md);
+	ending_fell(*md, src);
 
 	memset(pt,0,sizeof(pt));
 
@@ -5907,6 +5910,7 @@ s_mob_db::s_mob_db()
 	this->drift = DRIFT_USUAL;
 	this->toy = TOY_NONE;
 	this->smith = SMITH_NONE;
+	this->ending = ENDING_NONE;
 	this->votes = VOTES_NEVER;
 	this->ink = INK_NOTHING;
 	this->group_id = {};
@@ -6498,7 +6502,8 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 
 	if (this->nodeExists(node, "Evening")) {
 		static const std::unordered_map<std::string, e_evening> kinds = { { "Faces", EVENING_FACES },
-			{ "Mends", EVENING_MENDS }, { "Drops", EVENING_DROPS }, { "Treads", EVENING_TREADS } };
+			{ "Mends", EVENING_MENDS }, { "Drops", EVENING_DROPS }, { "Treads", EVENING_TREADS },
+			{ "Climbs", EVENING_CLIMBS } };
 		std::string what;
 
 		if (!this->asString(node, "Evening", what))
@@ -6552,6 +6557,20 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			mob->smith = found->second;
 		else {
 			this->invalidWarning(node["Smithy"], "Unknown kind of smithy monster %s.\n", what.c_str());
+			return 0;
+		}
+	}
+
+	if (this->nodeExists(node, "Ending")) {
+		static const std::unordered_map<std::string, e_ending> kinds = { { "Blocks", ENDING_BLOCKS }, { "Bursts", ENDING_BURSTS } };
+		std::string what;
+
+		if (!this->asString(node, "Ending", what))
+			return 0;
+		if (const auto found = kinds.find(what); found != kinds.end())
+			mob->ending = found->second;
+		else {
+			this->invalidWarning(node["Ending"], "Unknown kind of ending %s.\n", what.c_str());
 			return 0;
 		}
 	}

@@ -2296,6 +2296,42 @@ tbl_custom = {
 		costume = true
 	},
 
+	[60865] = {
+		unidentifiedDisplayName = "Last Straw",
+		unidentifiedResourceName = "부드러운풀잎",
+		unidentifiedDescriptionName = { "There's always one more after it.", "From everything on the Last Anvil.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Last Straw",
+		identifiedResourceName = "부드러운풀잎",
+		identifiedDescriptionName = { "There's always one more after it.", "From everything on the Last Anvil.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60866] = {
+		unidentifiedDisplayName = "Epilogue",
+		unidentifiedResourceName = "원고용지",
+		unidentifiedDescriptionName = { "What happened afterward, on one page. There's more on the back.", "The End, on the Last Anvil, always drops one.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Epilogue",
+		identifiedResourceName = "원고용지",
+		identifiedDescriptionName = { "What happened afterward, on one page. There's more on the back.", "The End, on the Last Anvil, always drops one.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[60867] = {
+		unidentifiedDisplayName = "Costume Star Hat",
+		unidentifiedResourceName = "애니버서리별모자",
+		unidentifiedDescriptionName = { "A costume the Hatter made from a Star Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		identifiedDisplayName = "Costume Star Hat",
+		identifiedResourceName = "애니버서리별모자",
+		identifiedDescriptionName = { "A costume the Hatter made from a Star Hat.", "Shows over your headgear without taking its place.", "Class:^6666CC Costume^000000", "Position:^6666CC Upper^000000", "Weight:^009900 0^000000" },
+		slotCount = 0,
+		ClassNum = 599,
+		costume = true
+	},
+
 	[60862] = {
 		unidentifiedDisplayName = "Unfinished Nail",
 		unidentifiedResourceName = "나사",
@@ -11398,6 +11434,17 @@ tbl_custom = {
 		identifiedResourceName = "슬리퍼",
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "You can't hear them. That's what they're for.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00A skill that you use 10 or more cells from where you used the last one is a pounce: monsters within 3 cells of where it lands are Struck for 6 seconds, with no RES or MRES, and you do 30% more damage for 4 seconds. Once every 5 seconds^000000", "^C47A00Max HP +3500, movement speed +10%^000000", "^2E8B57At +15: 40% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "LUK +3", "MDEF +3", "Class:^6666CC Footgear^000000", "Defense:^0000FF 54^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[61800] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Happily Ever After",
+		identifiedResourceName = "웨딩드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't say what happened next. That's the good part.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you kill the last monster within 9 cells of you, you do 40% more damage and move 25% faster for 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: for 15 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
@@ -38921,6 +38968,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[688001] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Happily Ever After",
+		identifiedResourceName = "웨딩드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't say what happened next. That's the good part.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you kill the last monster within 9 cells of you, you do 40% more damage and move 25% faster for 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: for 15 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688002] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Happily Ever After",
+		identifiedResourceName = "웨딩드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't say what happened next. That's the good part.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you kill the last monster within 9 cells of you, you do 40% more damage and move 25% faster for 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: for 15 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[688003] = {
+		unidentifiedDisplayName = "Unique Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Happily Ever After",
+		identifiedResourceName = "웨딩드레스",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "It doesn't say what happened next. That's the good part.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00When you kill the last monster within 9 cells of you, you do 40% more damage and move 25% faster for 10 seconds^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: for 15 seconds^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 187^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
 	[687991] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -64662,6 +64742,83 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[73569] = {
+		unidentifiedDisplayName = "Foil Dead End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -12%", "Damage taken from Medium monsters -7%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Dead End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -12%", "Damage taken from Medium monsters -7%", "Max HP +6%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73570] = {
+		unidentifiedDisplayName = "Foil Cliffhanger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +36", "Perfect Dodge +6", "AGI +9", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Cliffhanger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +36", "Perfect Dodge +6", "AGI +9", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73571] = {
+		unidentifiedDisplayName = "Foil Bitter End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Poison magic damage +14%", "MATK +5%", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Bitter End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Poison magic damage +14%", "MATK +5%", "INT +9", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73572] = {
+		unidentifiedDisplayName = "Foil To Be Continued Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +9%", "HP recovery +72%", "VIT +9", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil To Be Continued Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +9%", "HP recovery +72%", "VIT +9", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73573] = {
+		unidentifiedDisplayName = "Foil Big Finish Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical damage +12%", "ATK +5%", "LUK +9", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Big Finish Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical damage +12%", "ATK +5%", "LUK +9", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73574] = {
+		unidentifiedDisplayName = "Foil Happy Ending Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "EXP from monsters +8%", "All stats +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Happy Ending Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "EXP from monsters +8%", "All stats +5", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[73575] = {
+		unidentifiedDisplayName = "Foil The End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +9%", "MATK +9%", "Physical and magic damage to bosses +12%", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil The End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +9%", "MATK +9%", "Physical and magic damage to bosses +12%", "Max HP +9%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -86976,6 +87133,72 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[83569] = {
+		unidentifiedDisplayName = "Elite Dead End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -14%", "Damage taken from Medium monsters -8%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Dead End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -14%", "Damage taken from Medium monsters -8%", "Max HP +7%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83570] = {
+		unidentifiedDisplayName = "Elite Cliffhanger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +42", "Perfect Dodge +7", "AGI +11", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Cliffhanger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +42", "Perfect Dodge +7", "AGI +11", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83571] = {
+		unidentifiedDisplayName = "Elite Bitter End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Poison magic damage +16%", "MATK +6%", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Bitter End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Poison magic damage +16%", "MATK +6%", "INT +11", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83572] = {
+		unidentifiedDisplayName = "Elite To Be Continued Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +11%", "HP recovery +84%", "VIT +11", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite To Be Continued Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +11%", "HP recovery +84%", "VIT +11", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83573] = {
+		unidentifiedDisplayName = "Elite Big Finish Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical damage +14%", "ATK +6%", "LUK +11", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Big Finish Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical damage +14%", "ATK +6%", "LUK +11", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[83574] = {
+		unidentifiedDisplayName = "Elite Happy Ending Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "EXP from monsters +8%", "All stats +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Elite Happy Ending Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "EXP from monsters +8%", "All stats +6", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[83786] = {
 		unidentifiedDisplayName = "Elite Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -94981,6 +95204,17 @@ tbl_custom = {
 		identifiedDisplayName = "The Smithy Album",
 		identifiedResourceName = "낡은카드첩",
 		identifiedDescriptionName = { "A card album from The Smithy with one card still tucked inside.", "Opens into a random regular card from the Smithy set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62193] = {
+		unidentifiedDisplayName = "The Last Anvil Album",
+		unidentifiedResourceName = "낡은카드첩",
+		unidentifiedDescriptionName = { "A card album from The Last Anvil with one card still tucked inside.", "Opens into a random regular card from the Last Anvil set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
+		identifiedDisplayName = "The Last Anvil Album",
+		identifiedResourceName = "낡은카드첩",
+		identifiedDescriptionName = { "A card album from The Last Anvil with one card still tucked inside.", "Opens into a random regular card from the Last Anvil set. If your album already holds the card, a second one is rolled and you keep the one you pick.", "Weight:^009900 2^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -148877,6 +149111,17 @@ tbl_custom = {
 		ClassNum = 318,
 		costume = false
 	},
+	[859872] = {
+		unidentifiedDisplayName = "Star Hat",
+		unidentifiedResourceName = "애니버서리별모자",
+		unidentifiedDescriptionName = { "It came loose from under the hill, and it had to land somewhere.", "All stats +4", "Max HP +4%", "EXP from monsters +5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 271^000000" },
+		identifiedDisplayName = "Star Hat",
+		identifiedResourceName = "애니버서리별모자",
+		identifiedDescriptionName = { "It came loose from under the hill, and it had to land somewhere.", "All stats +4", "Max HP +4%", "EXP from monsters +5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 271^000000" },
+		slotCount = 2,
+		ClassNum = 599,
+		costume = false
+	},
 	-- End of socketed gear.
 	-- The kinds' cards, written by deploy/cards/kinds.py.
 	[64201] = {
@@ -152471,6 +152716,18 @@ tbl_override = {
 		ClassNum = 524,
 		costume = false
 	},
+	[5670] = {
+		unidentifiedDisplayName = "Star Hat",
+		unidentifiedResourceName = "애니버서리별모자",
+		unidentifiedDescriptionName = { "It came loose from under the hill, and it had to land somewhere.", "All stats +4", "Max HP +4%", "EXP from monsters +5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 271^000000" },
+		identifiedDisplayName = "Star Hat",
+		identifiedResourceName = "애니버서리별모자",
+		identifiedDescriptionName = { "It came loose from under the hill, and it had to land somewhere.", "All stats +4", "Max HP +4%", "EXP from monsters +5%", "Class:^6666CC Headgear^000000", "Position:^6666CC Upper^000000", "Defense:^009900 5^000000", "Weight:^009900 5^000000", "Required level:^009900 271^000000" },
+		slotCount = 1,
+		ClassNum = 599,
+		costume = false
+	},
+
 	[5667] = {
 		unidentifiedDisplayName = "Hat",
 		unidentifiedResourceName = "해골후드",
@@ -157279,6 +157536,90 @@ tbl_override = {
 		identifiedDisplayName = "Menja Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "After-cast delay -8%", "Attack speed +8%", "Movement speed +10%", "^2E8B57Once More Around set, with the Fenja Card: Damage to Struck monsters +10%, After-cast delay -4%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63569] = {
+		unidentifiedDisplayName = "Dead End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Damage taken from Large monsters -10%", "Damage taken from Medium monsters -6%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Dead End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Damage taken from Large monsters -10%", "Damage taken from Medium monsters -6%", "Max HP +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63570] = {
+		unidentifiedDisplayName = "Cliffhanger Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "FLEE +30", "Perfect Dodge +5", "AGI +8", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cliffhanger Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "FLEE +30", "Perfect Dodge +5", "AGI +8", "^2E8B57Famous Last Words set, with the To Be Continued and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63571] = {
+		unidentifiedDisplayName = "Bitter End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Poison magic damage +12%", "MATK +4%", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bitter End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Poison magic damage +12%", "MATK +4%", "INT +8", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63572] = {
+		unidentifiedDisplayName = "To Be Continued Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Max HP +8%", "HP recovery +60%", "VIT +8", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "To Be Continued Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Max HP +8%", "HP recovery +60%", "VIT +8", "^2E8B57Famous Last Words set, with the Cliffhanger and Big Finish Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Armor^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63573] = {
+		unidentifiedDisplayName = "Big Finish Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "Critical damage +10%", "ATK +4%", "LUK +8", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Big Finish Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "Critical damage +10%", "ATK +4%", "LUK +8", "^2E8B57Famous Last Words set, with the Cliffhanger and To Be Continued Cards: physical and magic damage +8%^000000", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63574] = {
+		unidentifiedDisplayName = "Happy Ending Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "EXP from monsters +8%", "All stats +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Happy Ending Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "EXP from monsters +8%", "All stats +4", "Class:^6666CC Card^000000", "Compound on:^6666CC Accessory^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+
+	[63575] = {
+		unidentifiedDisplayName = "The End Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "ATK +8%", "MATK +8%", "Physical and magic damage to bosses +10%", "Max HP +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "The End Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "ATK +8%", "MATK +8%", "Physical and magic damage to bosses +10%", "Max HP +8%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shoes^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false

@@ -111,7 +111,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
                     'last_second.txt', 'vacancy.txt', 'long_desk.txt', 'folio.txt', 'underfoot.txt', 'drawer.txt',
                     'inkwell.txt', 'your_page.txt', 'anvil.txt', 'evenfall.txt', 'hammermill.txt',
-                    'small_country.txt', 'smithy.txt',
+                    'small_country.txt', 'smithy.txt', 'last_anvil.txt',
                     'forges_heart.txt')}
 
 

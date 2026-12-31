@@ -50,8 +50,15 @@ OnInit:
 	end;
 }
 a6_smith,118,57,4	script	Iron Door#sm	CLEAR_NPC,{
-	mes "^777777An iron door in the foot of the chimney, with rungs behind it, going up. It's warm. ^0000FFIt's shut " +
-		"from the other side.^000000";
+	if (checkquest(90628) != 2) {
+		mes "^777777An iron door in the foot of the chimney, with rungs behind it, going up. It's warm. ^0000FFIt's " +
+			"locked, and there's a key on a nail next to it, just out of reach.^000000";
+		close;
+	}
+	mes "^777777An iron door in the foot of the chimney, with rungs behind it, going up. It's open. A long way up " +
+		"there's a small square of stars.^000000";
+	if (select("Climb up:Stay here") == 1)
+		warp "a6_anvil", 120, 29;
 	close;
 }
 a6_smith,150,44,4	script	Under the Cloth#sm	CLEAR_NPC,{
@@ -157,18 +164,23 @@ a6_smith,121,47,5	script	Harbard#sm	1_M_SMITH,{
 		mes "What I wrote on them is in your quest log. It isn't much. ^0000FFI thought I'd remember.^000000";
 		close;
 	}
-	switch (rand(3)) {
+	callfunc "F_WordHarbard";	// Word of Mouth (last_anvil.txt)
+	switch (rand(4)) {
 	case 0:
+		mes "They're coming again. ^0000FFThursday.^000000 The Sheriff asked if he should bring his own chair. " +
+			"^777777He's trying not to look pleased.^000000 I said I'd manage.";
+		break;
+	case 1:
 		mes "I hung a sheet over the Queen's. Then I took it off again. ^777777He's looking at the hammer.^000000 " +
 			"She'd have wanted to be asked.";
 		break;
-	case 1:
+	case 2:
 		mes "There's one at the far end that I never drew. It's only what was left over from ^0000FFfive " +
 			"others^000000. It got up by itself. They all did, but that one's the only one I've ever been ashamed of.";
 		break;
 	default:
-		mes "^777777He nods at the iron door.^000000 I haven't been up there in a while. It's a long way, and at the " +
-			"top of it there's only the one thing to do.";
+		mes "^777777He nods at the iron door.^000000 It's a long way, and at the top of it there's only the one thing " +
+			"to do. Mind the big hammer. It doesn't know you.";
 	}
 	if (#Heartsparks > 0) {
 		next;
@@ -257,6 +269,8 @@ S_Done:
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90626) == 2 && checkquest(90627) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90627) == 1 && A6Shelf >> 5 == 31";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90627) == 2 && checkquest(90628) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && A6Word == 31";
 	end;
 }
 

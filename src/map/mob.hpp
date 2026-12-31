@@ -18,6 +18,7 @@
 #include "hats.hpp" // struct s_hats
 #include "status.hpp" // struct status data, struct status_change
 #include "current.hpp" // struct s_risen
+#include "ending.hpp" // e_ending
 #include "evening.hpp" // struct s_evening
 #include "shadow.hpp" // struct s_shadow
 #include "struck.hpp" // struct s_hallmark
@@ -349,6 +350,7 @@ struct s_mob_db {
 	e_drift drift; // Custom: what running water does with it (current.hpp)
 	e_toy toy; // Custom: what kind of toy it is (toys.hpp)
 	e_smith smith; // Custom: what it does in the Smithy (temper.hpp)
+	e_ending ending; // Custom: what it does on the hilltop of the Last Anvil (ending.hpp)
 	bool goes_back; // Custom: it goes back to where it was first hurt, on maps with MF_GOBACK (goback.hpp)
 	uint8 votes; // Custom: how it votes on a motion (e_votes in motions.hpp)
 	int32 group_id;
@@ -522,6 +524,7 @@ struct mob_data : public block_list {
 	s_risen risen; // Custom: how far it has risen (current.hpp)
 	s_toy toy; // Custom: its color, and what it did last as a toy (toys.hpp)
 	s_smith smith; // Custom: what it did last in the Smithy (temper.hpp)
+	t_tick blocks_next; // Custom: when it can cut a player off again (ending.hpp)
 	s_fight fight; // Custom: how long it has been fought (UMOB_FOUGHT)
 	int32 family; // Custom: the number of the family a script has put it in (UMOB_FAMILY), or 0
 	s_vote vote; // Custom: its vote on the motion that has been called (motions.hpp)

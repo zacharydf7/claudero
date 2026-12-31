@@ -1937,3 +1937,18 @@ Body:
     Sprite: SMITH_FORGE
   - Mob: A6_ODDS_AND_ENDS
     Sprite: MM_M_CHIMERA
+  # The Last Anvil's hilltop (#313)
+  - Mob: A6_DEAD_END
+    Sprite: EP14_MORS_EVENT
+  - Mob: A6_CLIFFHANGER
+    Sprite: FACEWORM_QUEEN
+  - Mob: A6_BITTER_END
+    Sprite: MM_M_MUTANT_DRAGON
+  - Mob: A6_TO_BE_CONTINUED
+    Sprite: G_MUMMY
+  - Mob: A6_BIG_FINISH
+    Sprite: BOMBPORING
+  - Mob: A6_HAPPY_ENDING
+    Sprite: GOLDPORING
+  - Mob: A6_THE_END
+    Sprite: G_P_AMDARAIS

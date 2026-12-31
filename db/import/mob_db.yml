@@ -34358,6 +34358,319 @@ Body:
     AegisName: SMITH_FORGE
     Name: Drop Forge
     Level: 270
+  # The Last Anvil (a6_anvil and a6_end, npc/custom/last_anvil.txt, #313). ending.hpp is what Ending does, and
+  # evening.hpp what Evening does.
+  - Id: 31990
+    AegisName: A6_DEAD_END
+    Name: Dead End
+    Level: 273
+    Hp: 19500000
+    BaseExp: 2150000
+    JobExp: 2773500
+    Attack: 8300
+    Attack2: 830
+    Defense: 1240
+    MagicDefense: 34
+    Resistance: 440
+    MagicResistance: 130
+    Str: 272
+    Agi: 272
+    Vit: 168
+    Int: 182
+    Dex: 316
+    Luk: 128
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1500
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Ending: Blocks
+    Drops:
+      - Item: Last_Straw
+        Rate: 4500
+      - Item: Dead_End_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31991
+    AegisName: A6_CLIFFHANGER
+    Name: Cliffhanger
+    Level: 271
+    Hp: 9800000
+    BaseExp: 1090000
+    JobExp: 1406100
+    Attack: 7100
+    Attack2: 710
+    Defense: 600
+    MagicDefense: 30
+    Resistance: 140
+    MagicResistance: 130
+    Str: 270
+    Agi: 270
+    Vit: 166
+    Int: 180
+    Dex: 314
+    Luk: 126
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 130
+    AttackDelay: 1072
+    AttackMotion: 540
+    ClientAttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Evening: Climbs
+    Drops:
+      - Item: Last_Straw
+        Rate: 3000
+      - Item: Cliffhanger_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31992
+    AegisName: A6_BITTER_END
+    Name: Bitter End
+    Level: 272
+    Hp: 12400000
+    BaseExp: 1370000
+    JobExp: 1767300
+    Attack: 6500
+    Attack2: 650
+    Defense: 680
+    MagicDefense: 56
+    Resistance: 120
+    MagicResistance: 300
+    Str: 271
+    Agi: 271
+    Vit: 167
+    Int: 181
+    Dex: 315
+    Luk: 127
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Dragon
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1120
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 360
+    Ai: 05
+    Drops:
+      - Item: Last_Straw
+        Rate: 3500
+      - Item: Bitter_End_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31993
+    AegisName: A6_TO_BE_CONTINUED
+    Name: To Be Continued
+    Level: 273
+    Hp: 10400000
+    BaseExp: 1500000
+    JobExp: 1935000
+    Attack: 7300
+    Attack2: 730
+    Defense: 760
+    MagicDefense: 40
+    Resistance: 200
+    MagicResistance: 200
+    Str: 272
+    Agi: 272
+    Vit: 168
+    Int: 182
+    Dex: 316
+    Luk: 128
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1240
+    AttackMotion: 576
+    ClientAttackMotion: 432
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Last_Straw
+        Rate: 3500
+      - Item: To_Be_Continued_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31994
+    AegisName: A6_BIG_FINISH
+    Name: Big Finish
+    Level: 271
+    Hp: 6300000
+    BaseExp: 580000
+    JobExp: 748200
+    Attack: 6600
+    Attack2: 660
+    Defense: 540
+    MagicDefense: 24
+    Resistance: 90
+    MagicResistance: 90
+    Str: 270
+    Agi: 270
+    Vit: 166
+    Int: 180
+    Dex: 314
+    Luk: 126
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 1152
+    AttackMotion: 576
+    ClientAttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Ending: Bursts
+    Drops:
+      - Item: Last_Straw
+        Rate: 1800
+      - Item: Big_Finish_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31995
+    AegisName: A6_HAPPY_ENDING
+    Name: Happy Ending
+    Level: 275
+    Hp: 16000000
+    BaseExp: 3400000
+    JobExp: 4386000
+    Attack: 6000
+    Attack2: 600
+    Defense: 700
+    MagicDefense: 40
+    Resistance: 160
+    MagicResistance: 160
+    Str: 274
+    Agi: 274
+    Vit: 170
+    Int: 184
+    Dex: 318
+    Luk: 130
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Holy
+    ElementLevel: 2
+    WalkSpeed: 130
+    AttackDelay: 1200
+    AttackMotion: 576
+    ClientAttackMotion: 576
+    DamageMotion: 300
+    Ai: 01
+    Bolts: Away
+    Modes:
+      CanAttack: false
+    Drops:
+      - Item: Last_Straw
+        Rate: 10000
+      - Item: Last_Straw
+        Rate: 10000
+      - Item: Last_Straw
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 300
+      - Item: Happy_Ending_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31996
+    AegisName: A6_THE_END
+    Name: The End
+    Level: 275
+    Hp: 2900000000
+    BaseExp: 19000000
+    JobExp: 24510000
+    MvpExp: 6800000
+    Attack: 10400
+    Attack2: 4600
+    Defense: 1180
+    MagicDefense: 72
+    Resistance: 280
+    MagicResistance: 280
+    Str: 288
+    Agi: 288
+    Vit: 196
+    Int: 278
+    Dex: 340
+    Luk: 182
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 170
+    AttackDelay: 1100
+    AttackMotion: 772
+    ClientAttackMotion: 576
+    DamageMotion: 360
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Anvil_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Epilogue
+        Rate: 10000
+      - Item: Anvil_Tempering_Stone
+        Rate: 6000
+      - Item: Gold_Chest_Key
+        Rate: 4000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Happily_Ever_After
+        Rate: 150
+      - Item: The_End_Card
+        Rate: 1
+        StealProtected: true
+  # What the Last Anvil's great hammer looks like, in the air and on the ground (deploy/sprites)
+  - Id: 31694
+    AegisName: GREAT_HAMMER
+    Name: Great Hammer
+    Level: 275
+  - Id: 31695
+    AegisName: GREAT_HAMMER_DOWN
+    Name: Great Hammer
+    Level: 275
+  # The water on the anvil's face, when it all ends in a flood
+  - Id: 31696
+    AegisName: SURF
+    Name: Water
+    Level: 275
   # What the Small Country's scenery looks like where it stands, and over somebody's head (deploy/sprites, scenery.hpp)
   - Id: 31676
     AegisName: SMALL_MOUNTAIN

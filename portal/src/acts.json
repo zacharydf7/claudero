@@ -11459,6 +11459,26 @@
      "counters": []
     },
     {
+     "id": 90628,
+     "title": "The Last Blow: Word of Mouth",
+     "kind": "main",
+     "daily": null,
+     "giver": "Harbard",
+     "place": "The Smithy",
+     "area": "The Last Anvil",
+     "description": "Harbard is giving a supper, for one person from each place that something of his got out into. He got as far as a gate once, and said he'd come about the drains, so you're asking them. They stand at the top of the five camps, where the work is given out: the ^0000FFCamp Elder^000000, the ^0000FFSheriff^000000, the ^0000FFShaman^000000, the ^0000FFLantern Warden^000000 and the ^0000FFSkyward Seer^000000. What each of them has to say to him is in your quest log. How much of it he hears from you is up to you. Then go back to ^0000FFHarbard^000000, in the yard of the Smithy.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Word",
+       "count": 5,
+       "label": "word",
+       "bits": true
+      }
+     ]
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",
@@ -11800,6 +11820,26 @@
        "bits": true
       }
      ]
+    },
+    {
+     "id": 99022,
+     "title": "One Last Thing",
+     "kind": "side",
+     "daily": null,
+     "giver": "One Last Thing",
+     "place": "The Last Anvil",
+     "area": "The Last Anvil",
+     "description": "A small god has been leaving the Last Anvil for six hundred years. What keeps him are three bent nails, as tall as trees. Only the great hammer could straighten one. It falls every 30 seconds, where the hardest hit of the last 10 seconds landed, so land that hit within 5 cells of the nail that's marked on your map, and then get out from under the hammer. Do that three times, and go back to ^0000FFOne Last Thing^000000, by the chimney.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A6Nails",
+       "count": 3,
+       "label": "nails",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -12031,6 +12071,16 @@
      "minutes": [
       60,
       70
+     ]
+    },
+    {
+     "map": "a6_end",
+     "place": "The Anvil's Face",
+     "mob": 31996,
+     "amount": 1,
+     "minutes": [
+      120,
+      130
      ]
     }
    ]

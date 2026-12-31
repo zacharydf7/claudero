@@ -1209,6 +1209,13 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Pilot Light | The Smithy | Headgear | Fire magic damage +12%; MATK +4%; INT +8 |
 | Drop Forge | The Smithy | Shield | Damage taken from Large monsters -12%; Max HP +5%; VIT +8 |
 | Odds and Ends | The Smithy | Accessory | All stats +10; ATK +6%; MATK +6%; Max HP +6% |
+| Dead End | The Last Anvil | Shield | Damage taken from Large monsters -10%, from Medium ones -6%; Max HP +5% |
+| Cliffhanger | The Last Anvil | Garment | FLEE +30; Perfect Dodge +5; AGI +8 |
+| Bitter End | The Last Anvil | Headgear | Poison magic damage +12%; MATK +4%; INT +8 |
+| To Be Continued | The Last Anvil | Armor | Max HP +8%; HP recovery +60%; VIT +8 |
+| Big Finish | The Last Anvil | Weapon | Critical damage +10%; ATK +4%; LUK +8 |
+| Happy Ending | The Last Anvil | Accessory | EXP from monsters +8%; All stats +4 |
+| The End | The Anvil's Face | Shoes | ATK +8%; MATK +8%; Damage to bosses +10%; Max HP +8% |
 
 Each map also has a card set in [db/import/item_combos.yml](db/import/item_combos.yml): three of its regular cards, in
 three different slots, that give a bonus when worn together. Each card's description names the set, the other two
@@ -1297,6 +1304,7 @@ cards and the bonus.
 | Once More Around | The Hammermill | Fenja, Menja | Damage to Struck monsters +10%; After-cast delay -4% |
 | Toy Box | The Small Country | Stuffing, Kickball, Tin Soldier | All stats +6; Max HP +5% |
 | Strike While It's Hot | The Smithy | Firedog, Tongs, Drop Forge | The first hit on a monster each time it's Struck is critical; Critical damage +15% |
+| Famous Last Words | The Last Anvil | Cliffhanger, To Be Continued, Big Finish | Physical and magic damage +8% |
 
 ## Ringleaders' cards (#329)
 

@@ -20,6 +20,8 @@ constexpr t_tick STRUCK_LASTS = 6000;
 /// How much longer it lasts on monsters if whoever brought the blow down has had a Smith's Breakfast (SC_CAMP_BREAKFAST)
 constexpr t_tick STRUCK_BREAKFAST = 3000;
 constexpr int32 STRUCK_EXP = 20;
+/// What part of a blow's share of a monster's HP it takes from a boss: one in this many
+constexpr int32 STRUCK_BOSS_PART = 8;
 
 /// How many ordinary monsters a Hallmarked one is worth: in HP, EXP and drops
 constexpr int32 HALLMARK_WORTH = 2;
@@ -40,6 +42,8 @@ struct s_hammer {
 	int32 cells = HALLMARK_CELLS;
 	t_tick warns = HALLMARK_WARNS;
 	int32 hurts = HALLMARK_HURTS; ///< The percent of a player's Max HP it takes. 0 leaves players alone.
+	int32 takes = 0; ///< The percent of a monster's Max HP it takes, for the player it's by. Of a boss's, an eighth of that.
+	t_tick lasts = STRUCK_LASTS; ///< How long what it hits is Struck. 0 if it isn't.
 	int32 by = 0; ///< The player a Hallmarked monster meant it for, or who threw it (scenery.hpp). 0 for a script's.
 };
 

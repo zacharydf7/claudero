@@ -2095,6 +2095,7 @@
 	export_constant(SC_CAMP_DUMPLINGS);
 	export_constant(SC_CAMP_SKEWERS);
 	export_constant(SC_CAMP_BRITTLE);
+	export_constant(SC_CAMP_LEFTOVERS);
 	export_constant(SC_GLOWING);
 	export_constant(SC_HARDENED);
 	export_constant(SC_BRITTLE);

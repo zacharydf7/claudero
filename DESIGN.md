@@ -1237,6 +1237,11 @@ to the next, so a new player always knows where to go and never has to look up a
   four times a second to see whether it has cooled or stands in water. OnPCTemperEvent tells scripts when it's a player.
 - The Smithy (#313, smithy.txt): OddsFight compares the boss's HP every half second to know when a part comes off. Any
   water on the map is a tub, so a new pond on it would be one, too.
+- Endings (#313, ending.cpp): a map that a script has asked about (hardesthit) keeps its hits for a minute, each only until a
+  harder one lands. GreatHammer (last_anvil.txt) asks for the hardest every 30 seconds and strikes there. A blow goes below
+  UMOB_HPMARK and a hit doesn't, which is how The End's last 5% is only the hammer's.
+- The End (#313, last_anvil.txt): EndFight runs one of its four endings at a time, and S_Stop puts back everything that one
+  changed. Its wall of water is 21 NPCs that walk five cells every half second, and whoever they reach is slid along.
 - At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
 - Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
   highest level it had. UMOB_FOUGHT is how long the fight took.

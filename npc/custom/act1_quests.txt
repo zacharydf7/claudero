@@ -12,6 +12,7 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 	setarray .@quests, 90001, 90002, 90003, 90004;
 	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Missing Pilgrims";
 	mes "[Camp Elder]";
+	callfunc "F_WordGuest", 0;	// Word of Mouth (last_anvil.txt)
 	// A finished quest is handed in first. Missing Pilgrims ends with Sister Avel, so only the first three come back.
 	for (.@q = 0; .@q < 3; .@q++) {
 		if (checkquest(.@quests[.@q]) == 1 && checkquest(.@quests[.@q], HUNTING) == 2) {
@@ -229,6 +230,7 @@ S_Reward:
 // Each player sees a "?" over the Elder when a finished quest waits to be handed in, else a "!" when the next quest
 // waits to be picked up, with a yellow dot on the minimap. The first condition that holds is shown.
 OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && !(A6Word & 1)";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW,
 		"(checkquest(90001) == 1 && checkquest(90001, HUNTING) == 2) || " +
 		"(checkquest(90002) == 1 && checkquest(90002, HUNTING) == 2) || " +

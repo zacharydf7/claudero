@@ -73,6 +73,7 @@
 #include "scenery.hpp"
 #include "struck.hpp"
 #include "temper.hpp"
+#include "ending.hpp"
 #include "thread.hpp"
 
 using namespace rathena;
@@ -20785,7 +20786,7 @@ BUILDIN_FUNC(drawthread)
 /// any unit on that map: the mark goes when it does. The mark reaches <cells> from its middle and shows for <warns>
 /// milliseconds. The blow takes <hurts> percent of a player's Max HP.
 ///
-/// strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>}}};
+/// strikeground <GID>,<x>,<y>{,<cells>{,<warns>{,<hurts>{,<takes>,<lasts>,<by>}}}};
 BUILDIN_FUNC(strikeground)
 {
 	block_list *owner = map_id2bl(script_getnum(st, 2));
@@ -20806,7 +20807,40 @@ BUILDIN_FUNC(strikeground)
 		blow.warns = script_getnum(st, 6);
 	if (script_hasdata(st, 7))
 		blow.hurts = script_getnum(st, 7);
+	if (script_hasdata(st, 10)) {
+		blow.takes = script_getnum(st, 8);
+		blow.lasts = script_getnum(st, 9);
+		blow.by = script_getnum(st, 10);
+	}
 	return struck_blow(*owner, blow) ? SCRIPT_CMD_SUCCESS : SCRIPT_CMD_FAILURE;
+}
+
+/// The hardest hit on a map's monsters within the last <time> milliseconds: puts where that monster stood into <x> and
+/// <y>, and returns the player it came from, or 0. A map remembers its hits from the first time this asks (ending.hpp).
+///
+/// hardesthit("<map>",<time>,<x>,<y>)
+BUILDIN_FUNC(hardesthit)
+{
+	const int16 m = map_mapname2mapid(script_getstr(st, 2));
+	s_hit hit;
+
+	if (m < 0) {
+		ShowError("buildin_hardesthit: Unknown map %s.\n", script_getstr(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+	if (ending_hardest(m, script_getnum(st, 3), hit)) {
+		map_session_data *sd = nullptr;
+
+		for (const auto &[arg, cell] : { std::pair{ 4, hit.x }, std::pair{ 5, hit.y } }) {
+			const char *name = reference_getname(script_getdata(st, arg));
+
+			if (not_server_variable(*name) && !script_rid2sd(sd))
+				return SCRIPT_CMD_FAILURE;
+			set_reg_num(st, sd, reference_getuid(script_getdata(st, arg)), name, cell, reference_getref(script_getdata(st, arg)));
+		}
+	}
+	script_pushint(st, hit.by);
+	return SCRIPT_CMD_SUCCESS;
 }
 
 /// The shade of a building on a map with MF_SHADOWS, in which nothing has a shadow of its own (shadow.hpp).
@@ -29825,7 +29859,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(inkboots,"ii?"),
 	BUILDIN_DEF(looseend,"ii?"),
 	BUILDIN_DEF(tiethread,"iii*"),
-	BUILDIN_DEF(strikeground,"iii???"),
+	BUILDIN_DEF(strikeground,"iii??????"),
+	BUILDIN_DEF(hardesthit,"sirr"),
 	BUILDIN_DEF(shadeground,"siiii"),
 	BUILDIN_DEF(inshade,"sii"),
 	BUILDIN_DEF(setcurrent,"siiiiiiii"),

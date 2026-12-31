@@ -1414,8 +1414,12 @@ int32 status_set_hp(block_list *bl, uint32 hp, int32 flag)
 		hp = status->max_hp;
 	if (hp == status->hp)
 		return 0;
-	if (hp > status->hp)
+	if (hp > status->hp) {
+		// Custom: one heal gives INT32_MAX at most, and the biggest bosses can have more than that to get back.
+		if (hp - status->hp > INT32_MAX)
+			status_heal(bl, INT32_MAX, 0, 1|flag);
 		return status_heal(bl, hp - status->hp, 0, 1|flag);
+	}
 	return status_zap(bl, status->hp - hp, 0);
 }
 
@@ -1647,11 +1651,11 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		// armies' monsters stop at half of each other's.
 		mob_data* md = reinterpret_cast<mob_data*>(target);
 
-		mark = max(md->hp_mark, goback_floor(*md));
+		mark = EndingBlow::lands() ? 0 : umax(md->hp_mark, goback_floor(*md));
 		if (md->army() != 0 && src != nullptr && src->type == BL_MOB && reinterpret_cast<mob_data*>(src)->army() != 0)
-			mark = max(mark, status->max_hp / 2);
+			mark = umax(mark, status->max_hp / 2);
 		if (mark > 0)
-			hp = min(static_cast<uint32>(hp), status->hp > mark ? status->hp - mark : 0);
+			hp = umin(hp, status->hp > mark ? status->hp - mark : 0);
 	}
 
 	// Custom: a training dummy counts the hits on it, which is whole again after each, and its own, which leave 1 HP.

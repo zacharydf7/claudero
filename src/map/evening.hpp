@@ -19,6 +19,7 @@ enum e_evening : uint8 {
 	EVENING_MENDS,	///< It goes and stands on another monster's shadow, which heals that one
 	EVENING_DROPS,	///< It waits out of sight and drops onto a player's shadow, and then treads on it
 	EVENING_TREADS,	///< A player can't walk while it stands on their shadow
+	EVENING_CLIMBS,	///< It hangs over an edge, out of sight, and comes up behind a player. No sun needed.
 };
 
 /// The percent of its HP that a monster gets back each second somebody mends it, and a boss

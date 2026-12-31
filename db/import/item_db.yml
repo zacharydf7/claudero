@@ -13810,6 +13810,151 @@ Body:
       NoConsume: true
     Script: |
       callfunc "F_PocketMountain";
+  # The Hatter's Star Hat and its costume (#313)
+  - Id: 5670
+    Name: Star Hat
+    Slots: 1
+    Defense: 5
+    Weight: 50
+    EquipLevelMin: 271
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAllStats,4;
+      bonus bMaxHPrate,4;
+      bonus2 bExpAddClass,Class_All,5;
+  - Id: 60867
+    AegisName: C_Star_Hat_Sewn
+    Name: Costume Star Hat
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 599
+  # The Last Anvil's hilltop (npc/custom/last_anvil.txt, #313)
+  - Id: 60865
+    AegisName: Last_Straw
+    Name: Last Straw
+    Type: Etc
+    Buy: 5000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60866
+    AegisName: Epilogue
+    Name: Epilogue
+    Type: Etc
+    Buy: 16000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # The hilltop's cards (mob_db.yml, last_anvil.txt)
+  - Id: 63569
+    AegisName: Dead_End_Card
+    Name: Dead End Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubSize,Size_Large,10;
+      bonus2 bSubSize,Size_Medium,6;
+      bonus bMaxHPrate,5;
+  - Id: 63570
+    AegisName: Cliffhanger_Card
+    Name: Cliffhanger Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bFlee,30;
+      bonus bFlee2,5;
+      bonus bAgi,8;
+  - Id: 63571
+    AegisName: Bitter_End_Card
+    Name: Bitter End Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Poison,12;
+      bonus bMatkRate,4;
+      bonus bInt,8;
+  - Id: 63572
+    AegisName: To_Be_Continued_Card
+    Name: To Be Continued Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,8;
+      bonus bHPrecovRate,60;
+      bonus bVit,8;
+  - Id: 63573
+    AegisName: Big_Finish_Card
+    Name: Big Finish Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bCritAtkRate,10;
+      bonus bAtkRate,4;
+      bonus bLuk,8;
+  - Id: 63574
+    AegisName: Happy_Ending_Card
+    Name: Happy Ending Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bExpAddClass,Class_All,8;
+      bonus bAllStats,4;
+  - Id: 63575
+    AegisName: The_End_Card
+    Name: The End Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,8;
+      bonus bMatkRate,8;
+      bonus2 bAddClass,Class_Boss,10;
+      bonus2 bMagicAddClass,Class_Boss,10;
+      bonus bMaxHPrate,8;
   # The Smithy (npc/custom/smithy.txt, #313)
   - Id: 60862
     AegisName: Unfinished_Nail
@@ -41648,6 +41793,23 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
       bonus bMaxHP,3500; bonus bSpeedRate,10;
+  - Id: 61800
+    AegisName: Happily_Ever_After
+    Name: Happily Ever After
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
   - Id: 61799
     AegisName: Crazy_Quilt
     Name: Crazy Quilt
@@ -95382,6 +95544,63 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       autobonus3 "{}",1000,1,0,"{ callfunc \"F_UniqueEvent\",61798; }";
       bonus bMaxHP,3500; bonus bSpeedRate,10;
+  - Id: 688001
+    AegisName: Happily_Ever_After_S1
+    Original: Happily_Ever_After
+    Name: Happily Ever After
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
+  - Id: 688002
+    AegisName: Happily_Ever_After_S2
+    Original: Happily_Ever_After
+    Name: Happily Ever After
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
+  - Id: 688003
+    AegisName: Happily_Ever_After_S3
+    Original: Happily_Ever_After
+    Name: Happily Ever After
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 187
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bMaxHP,3500;
   - Id: 687991
     AegisName: Crazy_Quilt_S1
     Original: Crazy_Quilt
@@ -130430,6 +130649,119 @@ Body:
       bonus bAtkRate,7;
       bonus bMatkRate,7;
       bonus bMaxHPrate,7;
+  - Id: 73569
+    AegisName: Foil_Dead_End_Card
+    Name: Foil Dead End Card
+    Original: Dead_End_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,12;
+      bonus2 bSubSize,Size_Medium,7;
+      bonus bMaxHPrate,6;
+  - Id: 73570
+    AegisName: Foil_Cliffhanger_Card
+    Name: Foil Cliffhanger Card
+    Original: Cliffhanger_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,36;
+      bonus bFlee2,6;
+      bonus bAgi,9;
+  - Id: 73571
+    AegisName: Foil_Bitter_End_Card
+    Name: Foil Bitter End Card
+    Original: Bitter_End_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Poison,14;
+      bonus bMatkRate,5;
+      bonus bInt,9;
+  - Id: 73572
+    AegisName: Foil_To_Be_Continued_Card
+    Name: Foil To Be Continued Card
+    Original: To_Be_Continued_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,9;
+      bonus bHPrecovRate,72;
+      bonus bVit,9;
+  - Id: 73573
+    AegisName: Foil_Big_Finish_Card
+    Name: Foil Big Finish Card
+    Original: Big_Finish_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritAtkRate,12;
+      bonus bAtkRate,5;
+      bonus bLuk,9;
+  - Id: 73574
+    AegisName: Foil_Happy_Ending_Card
+    Name: Foil Happy Ending Card
+    Original: Happy_Ending_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bExpAddClass,Class_All,8;
+      bonus bAllStats,5;
+  - Id: 73575
+    AegisName: Foil_The_End_Card
+    Name: Foil The End Card
+    Original: The_End_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,9;
+      bonus bMatkRate,9;
+      bonus2 bAddClass,Class_Boss,12;
+      bonus2 bMagicAddClass,Class_Boss,12;
+      bonus bMaxHPrate,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -155193,6 +155525,101 @@ Body:
       bonus2 bSubSize,Size_Large,16;
       bonus bMaxHPrate,7;
       bonus bVit,11;
+  - Id: 83569
+    AegisName: Elite_Dead_End_Card
+    Name: Elite Dead End Card
+    Original: Dead_End_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubSize,Size_Large,14;
+      bonus2 bSubSize,Size_Medium,8;
+      bonus bMaxHPrate,7;
+  - Id: 83570
+    AegisName: Elite_Cliffhanger_Card
+    Name: Elite Cliffhanger Card
+    Original: Cliffhanger_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bFlee,42;
+      bonus bFlee2,7;
+      bonus bAgi,11;
+  - Id: 83571
+    AegisName: Elite_Bitter_End_Card
+    Name: Elite Bitter End Card
+    Original: Bitter_End_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Poison,16;
+      bonus bMatkRate,6;
+      bonus bInt,11;
+  - Id: 83572
+    AegisName: Elite_To_Be_Continued_Card
+    Name: Elite To Be Continued Card
+    Original: To_Be_Continued_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,11;
+      bonus bHPrecovRate,84;
+      bonus bVit,11;
+  - Id: 83573
+    AegisName: Elite_Big_Finish_Card
+    Name: Elite Big Finish Card
+    Original: Big_Finish_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritAtkRate,14;
+      bonus bAtkRate,6;
+      bonus bLuk,11;
+  - Id: 83574
+    AegisName: Elite_Happy_Ending_Card
+    Name: Elite Happy Ending Card
+    Original: Happy_Ending_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bExpAddClass,Class_All,8;
+      bonus bAllStats,6;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -164920,6 +165347,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 142;
+  - Id: 62193
+    AegisName: Album_TheLastAnvil
+    Name: The Last Anvil Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 143;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).
@@ -218566,6 +219003,33 @@ Body:
       NoGuildStorage: false
       NoMail: false
       NoAuction: false
+  - Id: 859872
+    AegisName: Aniv_Star_Hat_S2
+    Original: Aniv_Star_Hat
+    Name: Star Hat
+    Type: Armor
+    Buy: 20
+    Weight: 50
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 271
+    Refineable: true
+    View: 599
+    Defense: 5
+    Trade:
+      NoDrop: false
+      NoTrade: false
+      NoSell: false
+      NoCart: false
+      NoGuildStorage: false
+      NoMail: false
+      NoAuction: false
+    Script: |
+      bonus bAllStats,4;
+      bonus bMaxHPrate,4;
+      bonus2 bExpAddClass,Class_All,5;
   # End of socketed gear.
 
 

@@ -2,7 +2,7 @@
 
 At the end of the lane out of Selvage there's a village where it's always the last hour of the day, and in its smithy
 somebody makes things that he never quite finishes. This is where fourth classes hunt from level 255. Evenfall takes you to
-level 259, the Hammermill to 263, the Small Country to 267 and the Smithy to 271, and more of the road opens later.
+level 259, the Hammermill to 263, the Small Country to 267, the Smithy to 271 and the Last Anvil itself to 275.
 
 You get in from [Selvage](/guide/unmade), down the lane in the southwest. Nearly There, small god of the last bit of the
 road, is sitting on it. Start with his quest, **Mind the Blow**, once you're level 250 and have finished The Pen. It teaches
@@ -128,6 +128,29 @@ beaten.
 It always drops an Odd Bit, and everybody who helped gets one more if all five parts came off first. Once you've
 finished A Proper Apprentice, That'll Do, in the yard, gives you 3 Anvil Tempering Stones for each, and a Kettle Hat takes five.
 
+## The hilltop
+
+Levels 271 to 275, up the chimney in the Smithy's yard, once you've finished Word of Mouth. The waypoint is at 129, 31, by the
+chimney's top.
+
+- **Every 30 seconds the great hammer falls where the hardest hit of the last 10 seconds landed,** anybody's. A mark shows where,
+  3 seconds ahead, and it reaches 4 cells in every direction.
+- **It takes 40% of the Max HP** of everything under it, 5% from a boss and 40% from you, and leaves it Struck for 10 seconds.
+- **Big Finishes** go off when they fall, and take each other with them.
+- **Dead Ends** land where you were going when you walk away from them.
+- **To Be Continueds** get up once more.
+- **Happy Endings** don't fight. They run, and they're worth catching.
+
+### The End
+
+It stands on top of the anvil. The way up is on the anvil's south side, at 120, 114. It ends in fire, in water, in the cold and in nothing, one after the
+other, and each of those can be cut short: that leaves it Struck for 10 seconds. The last 5% of its HP is only the great
+hammer's to take. It comes back about two hours after it's been beaten.
+
+It always drops an Epilogue, and everybody who helped gets one more if all four endings were cut short. Once you've
+finished One Last Thing, the small god of it, by the chimney, gives you 3 Anvil Tempering Stones for each, and a Star Hat
+takes five.
+
 ## Ancient uniques
 
 **One in 20 uniques that monsters of level 255 and up drop is Ancient.** That goes for uniques of every tier.
@@ -143,9 +166,9 @@ finished A Proper Apprentice, That'll Do, in the yard, gives you 3 Anvil Temperi
 - **Anvil Tempering Stones** from any of its creatures, for refining past +10 and for [re-forging gear into the last
   step](/guide/crafting).
 - **Ancient uniques.**
-- **Twenty-five cards,** with five sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and
-  Mill Ox), Once More Around (Fenja and Menja), Toy Box (Stuffing, Kickball and Tin Soldier) and Strike While It's Hot (Firedog,
-  Tongs and Drop Forge).
+- **Thirty-two cards,** with six sets: Long Shadows (Turnsole, Nightjar and Drayman), Daily Bread (Grist, Rising Dough and
+  Mill Ox), Once More Around (Fenja and Menja), Toy Box (Stuffing, Kickball and Tin Soldier), Strike While It's Hot (Firedog,
+  Tongs and Drop Forge) and Famous Last Words (Cliffhanger, To Be Continued and Big Finish).
 - **Fair-Weather Friend,** from the Weathercock, for any class: 25% more damage to anything that isn't facing you.
 - **Work Song,** from Fenja and Menja, for any class: use three different skills in a row, and a hammer comes down where the
   third one lands.
@@ -153,9 +176,11 @@ finished A Proper Apprentice, That'll Do, in the yard, gives you 3 Anvil Temperi
   It Strikes the monsters around where it lands, and you do 30% more damage for 4 seconds.
 - **Crazy Quilt,** from Odds and Ends, a garment for any class: it counts as one more piece of every set that you wear a piece
   of, and you do 5% more damage for every full set.
-- **The Straw Hat,** **the Kerchief,** **the Mini Tree** and **the Kettle Hat,** from [the Hatter](/guide/hatter) in Selvage, and
-  **a smith's breakfast,** **buttered dumplings,** **dumplings on a stick** and **nut brittle,** from the [cook](/guide/camp)
-  there.
+- **Happily Ever After,** from The End, an armor for any class: when you beat the last monster within 9 cells of you, you do 40%
+  more damage and move 25% faster for 10 seconds.
+- **The Straw Hat,** **the Kerchief,** **the Mini Tree,** **the Kettle Hat** and **the Star Hat,** from
+  [the Hatter](/guide/hatter) in Selvage, and **a smith's breakfast,** **buttered dumplings,** **dumplings on a stick,** **nut
+  brittle** and **supper leftovers,** from the [cook](/guide/camp) there.
 
 ## Quests
 
@@ -168,6 +193,9 @@ finished A Proper Apprentice, That'll Do, in the yard, gives you 3 Anvil Temperi
 7. **Lost in the Post** (Lettie, in Evenfall, after Hired Hand): a letter for somebody two inches tall.
 8. **Unfinished** (Harbard, in the Smithy, after The World at Knee Height): five drawings, and what became of them.
 9. **A Proper Apprentice** (That'll Do, in the Smithy, after The World at Knee Height): one nail, finished.
+10. **Word of Mouth** (Harbard, in the Smithy, after Unfinished): five guests for supper, and what they have to say to him.
+11. **One Last Thing** (One Last Thing, on the hilltop, after Word of Mouth): three bent nails, and only one hammer that's big
+    enough.
 
-The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill), [the Small Country](/wiki/small-country) and
-[the Smithy](/wiki/smithy) take you through all of them.
+The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill), [the Small Country](/wiki/small-country),
+[the Smithy](/wiki/smithy) and [the hilltop](/wiki/last-anvil) take you through all of them.

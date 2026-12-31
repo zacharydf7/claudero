@@ -525,3 +525,5 @@ a6_even
 a6_mill
 a6_small
 a6_smith
+a6_anvil
+a6_end
