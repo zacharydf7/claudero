@@ -11479,6 +11479,24 @@
      ]
     },
     {
+     "id": 90629,
+     "title": "The Last Blow",
+     "kind": "main",
+     "daily": null,
+     "giver": "Harbard",
+     "place": "The Smithy",
+     "area": "The Last Anvil",
+     "description": "The End is sitting on the anvil that ^0000FFHarbard^000000 needs for one more blow. Beat it, on the anvil's face, up the side of the Last Anvil's hill. If somebody has been there before you, its gravestone brings it back. Then Harbard comes up himself, with the door handle. After that there's supper in ^0000FFEvenfall^000000, on the green, and then there's ^0000FFthe door^000000 at the east end of the road.",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31996
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
      "id": 99001,
      "title": "Something in Here",
      "kind": "side",

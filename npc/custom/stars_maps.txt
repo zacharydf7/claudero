@@ -852,8 +852,8 @@ function	script	F_StarData	{
 	$@StarBosses$[110] = " 31964 ";
 	$@StarQuests$[110] = "90623 90624 99018"; $@StarQuestCount[110] = 3;
 	$@StarChests[110] = 2;
-	setarray $@StarSpotX[880], 94, 305, 28, 279; setarray $@StarSpotY[880], 316, 65, 105, 265; $@StarSpots[220] = 4;
-	setarray $@StarSpotX[884], 49, 241, 38; setarray $@StarSpotY[884], 195, 338, 281; $@StarSpots[221] = 3;
+	setarray $@StarSpotX[880], 35, 319, 190, 121; setarray $@StarSpotY[880], 177, 98, 317, 71; $@StarSpots[220] = 4;
+	setarray $@StarSpotX[884], 56, 34, 118; setarray $@StarSpotY[884], 303, 92, 315; $@StarSpots[221] = 3;
 	$@StarMaps$[111] = "a6_mill"; $@StarNames$[111] = "The Hammermill";
 	$@StarRegion[111] = 13; $@StarHunt[111] = 500; $@StarTier[111] = 3;
 	$@StarMobs$[111] = " 31968 31969 31972 31971 31970 ";
@@ -881,7 +881,7 @@ function	script	F_StarData	{
 	$@StarMaps$[114] = "a6_anvil"; $@StarNames$[114] = "The Last Anvil";
 	$@StarRegion[114] = 13; $@StarHunt[114] = 500; $@StarTier[114] = 3;
 	$@StarMobs$[114] = " 31991 31994 31993 31992 31990 31995 ";
-	$@StarQuests$[114] = "90628 99022"; $@StarQuestCount[114] = 2;
+	$@StarQuests$[114] = "90628 90629 99022"; $@StarQuestCount[114] = 3;
 	$@StarChests[114] = 2;
 	setarray $@StarSpotX[912], 119, 68, 216, 32; setarray $@StarSpotY[912], 208, 41, 102, 156; $@StarSpots[228] = 4;
 	setarray $@StarSpotX[916], 198, 53, 162; setarray $@StarSpotY[916], 183, 199, 198; $@StarSpots[229] = 3;
@@ -890,8 +890,8 @@ function	script	F_StarData	{
 	$@StarMobs$[115] = "  ";
 	$@StarBosses$[115] = " 31996 ";
 	$@StarChests[115] = 2;
-	setarray $@StarSpotX[920], 17, 125, 62, 68; setarray $@StarSpotY[920], 51, 78, 21, 77; $@StarSpots[230] = 4;
-	setarray $@StarSpotX[924], 34, 32, 34; setarray $@StarSpotY[924], 72, 28, 47; $@StarSpots[231] = 3;
+	setarray $@StarSpotX[920], 22, 123, 64, 58; setarray $@StarSpotY[920], 51, 68, 80, 26; $@StarSpots[230] = 4;
+	setarray $@StarSpotX[924], 34, 34, 34; setarray $@StarSpotY[924], 72, 33, 56; $@StarSpots[231] = 3;
 	$@StarMaps$[116] = "a1_rift133"; $@StarNames$[116] = "Oz Gorge (ra_fild07)";
 	$@StarRegion[116] = 14; $@StarHunt[116] = 500; $@StarTier[116] = 3;
 	$@StarMobs$[116] = " 1782 1784 ";
@@ -2095,6 +2095,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[90626] = "The Last Blow: The World at Knee Height";
 	$@StarQuestName$[90627] = "The Last Blow: Unfinished";
 	$@StarQuestName$[90628] = "The Last Blow: Word of Mouth";
+	$@StarQuestName$[90629] = "The Last Blow";
 	$@StarQuestName$[91001] = "Spoiled Rations";
 	$@StarQuestName$[91002] = "The Herbalist's Satchel";
 	$@StarQuestName$[91003] = "The Lost Caravan";
@@ -2596,8 +2597,8 @@ a6_drawer,282,36,0	duplicate(StarChest)	Treasure Chest#a6_drawer_0	1324,8,8
 a6_drawer,276,278,0	duplicate(StarChest)	Treasure Chest#a6_drawer_1	1324,8,8
 a6_ink,124,205,0	duplicate(StarChest)	Treasure Chest#a6_ink_0	1324,8,8
 a6_ink,52,191,0	duplicate(StarChest)	Treasure Chest#a6_ink_1	1324,8,8
-a6_even,94,316,0	duplicate(StarChest)	Treasure Chest#a6_even_0	1324,8,8
-a6_even,49,195,0	duplicate(StarChest)	Treasure Chest#a6_even_1	1324,8,8
+a6_even,35,177,0	duplicate(StarChest)	Treasure Chest#a6_even_0	1324,8,8
+a6_even,56,303,0	duplicate(StarChest)	Treasure Chest#a6_even_1	1324,8,8
 a6_mill,34,30,0	duplicate(StarChest)	Treasure Chest#a6_mill_0	1324,8,8
 a6_mill,240,28,0	duplicate(StarChest)	Treasure Chest#a6_mill_1	1324,8,8
 a6_small,368,274,0	duplicate(StarChest)	Treasure Chest#a6_small_0	1324,8,8
@@ -2606,5 +2607,5 @@ a6_smith,241,27,0	duplicate(StarChest)	Treasure Chest#a6_smith_0	1324,8,8
 a6_smith,270,106,0	duplicate(StarChest)	Treasure Chest#a6_smith_1	1324,8,8
 a6_anvil,119,208,0	duplicate(StarChest)	Treasure Chest#a6_anvil_0	1324,8,8
 a6_anvil,198,183,0	duplicate(StarChest)	Treasure Chest#a6_anvil_1	1324,8,8
-a6_end,17,51,0	duplicate(StarChest)	Treasure Chest#a6_end_0	1324,8,8
+a6_end,22,51,0	duplicate(StarChest)	Treasure Chest#a6_end_0	1324,8,8
 a6_end,34,72,0	duplicate(StarChest)	Treasure Chest#a6_end_1	1324,8,8

@@ -119,9 +119,10 @@ def walk_steps(name, start, walls=()):
 
 
 def act_areas():
-    """[(map, name, region, waypoint)] for every act area but the camps, in the acts' order (the region is the act's),
-    then Lutie's (region 6), then the third-class areas a quest unlocks (UNLOCKED_REGIONS). They come last so that
-    adding one doesn't move the chests' saved spots ($StarSpot, by map index) on the maps after it."""
+    """[(map, name, region, waypoint)] for every act area but the camps and the towns without monsters (level 0), in the
+    acts' order (the region is the act's), then Lutie's (region 6), then the third-class areas a quest unlocks
+    (UNLOCKED_REGIONS). They come last so that adding one doesn't move the chests' saved spots ($StarSpot, by map index)
+    on the maps after it."""
     areas, unlocked = [], []
     for act in range(1, acts_build.ACTS + 1):
         text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
@@ -135,7 +136,7 @@ def act_areas():
             locked |= {int(start or 0) + i for i, q in enumerate(quests.split(',')) if int(q)}
         levels = list(map(int, array('MinLevel')))
         for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
-            if i:
+            if i and levels[i]:
                 if i in locked and levels[i] >= THIRD_CLASS:
                     unlocked.append((m, n, 12 if act == 5 and levels[i] >= FORGE else UNLOCKED_REGIONS[act], waypoints[m]))
                 else:

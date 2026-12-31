@@ -89,6 +89,7 @@ import { ITEM_DO, loadLootItems, lootFilterName, lootSettingsChange, lootSetting
 import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, lootKeepGroups,
   type LootSearch } from "./lootFilterViews.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
+import { morningsGiven, MORROW_NUMBERS } from "./morrow.ts";
 import type { ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -427,10 +428,10 @@ export function createApp(options: AppOptions): Hono<Env> {
   app.get("/guide/:slug", async (c) => {
     const guide = (await openGuides(c)).find((g) => g.slug === c.req.param("slug"));
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
-    const troves = guide.slug === "troves" &&
-      (await store.accountNumbers(c.get("account")!.accountId, ["#Troves"])).get("#Troves");
-    return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug),
-      troves ? trovesOpened(troves) : ""));
+    const numbers = (keys: string[]) => store.accountNumbers(c.get("account")!.accountId, keys);
+    const troves = guide.slug === "troves" && (await numbers(["#Troves"])).get("#Troves");
+    const record = troves ? trovesOpened(troves) : guide.slug === "morrow" ? morningsGiven(await numbers(MORROW_NUMBERS)) : "";
+    return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug), record));
   });
 
   const wikiIndex = indexWiki(wiki, guides, database, acts, journal.bestiary);

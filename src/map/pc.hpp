@@ -41,6 +41,10 @@ enum sc_type : int16;
 
 class MapGuild;
 
+/// What an account's characters have to earn at the highest level for one Morning, the days that things get done in
+/// Morrow (npc/custom/morrow.txt, #313).
+constexpr int64 MORNING_EXP = 10000000000;
+
 #define MAX_PC_BONUS 150 /// Max bonus, usually used by item bonus. A full card album boosts over 70 skills (#331)
 #define MAX_PC_FEELHATE 3 /// Max feel hate info
 #define MAX_SPIRITBALL 15 /// Max spirit balls

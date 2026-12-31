@@ -165,6 +165,7 @@ a6_smith,121,47,5	script	Harbard#sm	1_M_SMITH,{
 		close;
 	}
 	callfunc "F_WordHarbard";	// Word of Mouth (last_anvil.txt)
+	callfunc "F_BlowHarbard";	// The Last Blow (last_blow.txt)
 	switch (rand(4)) {
 	case 0:
 		mes "They're coming again. ^0000FFThursday.^000000 The Sheriff asked if he should bring his own chair. " +
@@ -271,6 +272,7 @@ OnInit:
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90627) == 1 && A6Shelf >> 5 == 31";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90627) == 2 && checkquest(90628) == -1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90628) == 1 && A6Word == 31";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90628) == 2 && checkquest(90629) == -1";
 	end;
 }
 

@@ -1582,6 +1582,12 @@ a6_camp,27,104,4	script	The Page#gr	4_BOARD3,{
 			if (.@i % .Lines == .Lines - 1 && .@i < .@n - 1)
 				next;
 		}
+		if (#Morrow) {
+			next;
+			mes "^777777There's one more at the bottom, with nobody's name after it. It's written on the other side of " +
+				"the page, and it has come through.^000000";
+			mes "\"^0000FFWHO LEFT THAT DOOR OPEN?^000000\"";
+		}
 		close;
 	case 2:
 		mes "^777777One line, up to " + .Long + " letters. It'll be here and on the server's site for everybody to " +

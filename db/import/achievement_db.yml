@@ -125,3 +125,19 @@ Body:
     Rewards:
       TitleId: 1112
     Score: 20
+  # The end of The Last Blow (npc/custom/last_blow.txt), one for each choice, and all sixty Mornings (morrow.txt)
+  - Id: 290014
+    Name: The Last Blow
+    Rewards:
+      TitleId: 1113
+    Score: 20
+  - Id: 290015
+    Name: Slept Till Ten
+    Rewards:
+      TitleId: 1114
+    Score: 20
+  - Id: 290016
+    Name: Early Riser
+    Rewards:
+      TitleId: 1115
+    Score: 20

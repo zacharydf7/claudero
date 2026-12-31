@@ -1133,6 +1133,11 @@ Body:
     Title: "The Last Blow: No Such Address"
   - Id: 90625
     Title: "The Last Blow: Hired Hand"
+  - Id: 90629
+    Title: The Last Blow
+    Targets:
+      - Mob: A6_THE_END
+        Count: 1
   - Id: 90628
     Title: "The Last Blow: Word of Mouth"
   - Id: 90627

@@ -77,7 +77,8 @@ item on the board.
   the Smithy: hearths and tubs that make whoever passes them soft, hard or brittle, five monsters that each use the fire
   in their own way, a boss that comes apart, the story's fifth part, a quest, a hat and a dish. And the hilltop with
   the anvil on it: a great hammer that falls where the hardest hit landed, six monsters that each put an end to a plan,
-  a boss with four endings on a map of its own, the story's sixth part, a quest, a hat and a dish.
+  a boss with four endings on a map of its own, the story's sixth part, a quest, a hat and a dish. And the story's
+  last part and Morrow: a town that the EXP of characters at level 275 puts together.
 - Waystone Tiers 36 to 40 (#312), on the Vacancy's five maps with everything that happens there, where one monster of
   each three is Acting, and whoever's first takes its place when it falls, and a guardian who forgets the ground the
   players stand on.

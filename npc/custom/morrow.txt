@@ -1,0 +1,613 @@
+//===== EvermoreRO Script ====================================
+//= Morrow (a6_morrow, act6.txt, #313): Evenfall the next morning, through the door at the end of its road, for accounts
+//= past the end of The Last Blow (F_IsMorning, last_blow.txt). Nobody's an enemy here, and it isn't a camp yet.
+//= - Mornings: what an account's characters learn once they're at the highest level (#ExpAtCap, pc.cpp) fills one after
+//=   another, MORNING_EXP each. Every one of them is a day's work that somebody here does: twelve jobs of five days, in
+//=   the order the player likes. Each day leaves something standing (Day), and the fifth brings somebody who lives in a
+//=   camp otherwise. They never give stats. After all sixty, each is a present (Today).
+//= - #MwJob[0 to 11] are the days each job has had, #MwGifts how many presents there have been, and #MwHome is whether
+//=   the account's characters come back here rather than to Selvage (F_ActHome, acts.txt).
+//= - What's left open on purpose, for stories that don't exist yet: a road with an empty signpost, a thirteenth plate,
+//=   six houses, and a small anvil under a cloth. Nothing here explains them.
+//============================================================
+a6_morrow	mapflag	town
+a6_morrow	mapflag	autotrade
+a6_morrow	mapflag	nobranch
+a6_morrow	mapflag	loadevent
+
+//===== What there is to look at =============================
+a6_morrow,188,214,4	script	Table#mw	CLEAR_NPC,{
+	mes "^777777Twelve people sat down here last night. You count the plates, because somebody has to wash them. " +
+		"There are ^0000FFthirteen^777777. They've all been used.^000000";
+	close;
+}
+a6_morrow,206,202,4	script	Well#mw	CLEAR_NPC,{
+	mes "^777777A long way down there's a bit of sky, and it's blue, all of it. There's nobody looking over the edge " +
+		"but you.^000000";
+	close;
+}
+a6_morrow,347,210,4	script	Signpost#mw	CLEAR_NPC,{
+	mes "^777777Three arms, and they point down three roads. There's nothing on them. ^0000FFThe paint's still " +
+		"wet.^000000";
+	close;
+}
+// Both roads out lead back into Evenfall (act6.txt).
+a6_morrow,24,193,4	script	Road Sign#mw	2_BOARD2,{
+	mes "^777777An arrow, and under it: \"^0000FFTO YESTERDAY.^777777\"^000000";
+	close;
+}
+a6_morrow,193,24,4	duplicate(Road Sign#mw)	Road Sign#mw1	2_BOARD2
+
+a6_morrow,268,236,4	script	Small Anvil#mw	CLEAR_NPC,{
+	mes "^777777A small anvil, at the back of the smithy, with a cloth over it. There's something underneath that " +
+		"isn't quite the shape of an anvil.^000000";
+	if (#Heartsparks) {
+		next;
+		mes "[Harbard]";
+		mes "^777777He's looking at your pockets.^000000 Are those ^0000FFHeartsparks^000000? No, don't take them " +
+			"out. ^777777He pulls the cloth straight.^000000 Have you had breakfast?";
+	}
+	close;
+}
+-	script	EmptyHouse	-1,{
+	switch (atoi(replacestr(strnpcinfo(2), "mw", ""))) {
+	case 0:
+		mes "^777777You knock. It's the kind of knock that only an empty house has.^000000";
+		break;
+	case 1:
+		mes "^777777Somebody has swept in here, and they've aired the beds. All it needs now is somebody.^000000";
+		break;
+	case 2:
+		mes "^777777There's a nail by the door, for a lamp. There isn't a lamp.^000000";
+		break;
+	case 3:
+		mes "^777777There's a coat hook at a height for somebody very tall, and one for somebody who isn't.^000000";
+		break;
+	case 4:
+		mes "^777777The key's in the door, on the outside. There's a label on it: ^0000FF\"FOR WHOEVER.\"^000000";
+		break;
+	default:
+		mes "^777777There's a light on. You knock, and somebody in there stops doing whatever it was. You wait. They " +
+			"wait. ^0000FFNobody comes to the door.^000000";
+	}
+	close;
+}
+a6_morrow,150,229,4	duplicate(EmptyHouse)	Front Door#mw0	CLEAR_NPC
+a6_morrow,204,235,4	duplicate(EmptyHouse)	Front Door#mw1	CLEAR_NPC
+a6_morrow,236,217,4	duplicate(EmptyHouse)	Front Door#mw2	CLEAR_NPC
+a6_morrow,152,141,4	duplicate(EmptyHouse)	Front Door#mw3	CLEAR_NPC
+a6_morrow,222,149,4	duplicate(EmptyHouse)	Front Door#mw4	CLEAR_NPC
+a6_morrow,266,151,4	duplicate(EmptyHouse)	Front Door#mw5	CLEAR_NPC
+
+a6_morrow,256,236,4	script	Smithy Sign#mw	2_BOARD2,{
+	if (#A6Handle == 1)
+		mes "^777777A new sign, and he's painted it himself. ^0000FF\"" + #A6Smith$ + " & HARBARD.\"^777777 The " +
+			"first name's twice as big as the second one.^000000";
+	else
+		mes "^777777A new sign, and he's painted it himself. ^0000FF\"HARBARD. GATES, HINGES, HANDLES. NOT BEFORE " +
+			"TEN.\"^777777 Under that, smaller: \"" + #A6Smith$ + " has the hammer.\"^000000";
+	close;
+
+OnInit:
+	setnpcdisplay strnpcinfo(3), strnpcinfo(1), 2_BOARD2, 1;
+	end;
+}
+a6_morrow,212,214,3	script	Weathercock#mw	4_HEN,{
+	mes "[Weathercock]";
+	mes "^777777He's down off the steeple, and he's about as big as a hen is. He looks at you with one eye, and then " +
+		"with the other one, and then he goes back to what he was doing. It was ^0000FFmorning^777777.^000000";
+	close;
+}
+
+//===== Mornings =============================================
+-	script	Mornings	-1,{
+OnInit:
+	// The twelve jobs: whose idea each of them is, what it is, what they say before it's finished and after, and who
+	// moves in for it. Harbard's two are with him (Worker).
+	setarray $@MwWho$[0], "Rufus Tine", "Bettany", "Mossop", "Harbard", "Grandad Poole", "Lull", "Lettie", "One More",
+		"Hob Groat", "Wick", "Tansy", "That'll Do";
+	setarray $@MwJob$[0], "a storehouse", "a kitchen", "a bell", "a workbench", "a fish stall", "somewhere to sleep",
+		"a notice board", "a library", "a stable", "a wardrobe", "a school", "a band";
+	setarray $@MwAsks$[0],
+		"Four loads, and the last one, and then I was done. ^777777He can't get over it.^000000 I went to bed. " +
+			"And then I got up, and there was ^0000FFanother day^000000 there. A whole one. What do you do with " +
+			"them?",
+		"They came in when it got dark. By themselves! And they went to ^0000FFbed^000000. ^777777She's holding " +
+			"on to a spoon.^000000 And now they're up, and they want something that isn't supper. What do people " +
+			"have in the morning?",
+		"I rang it at six. And then it was seven, and I didn't know ^0000FFhow many that was^000000. ^777777He " +
+			"shows you his fingers.^000000 I got it right. But I had to go back up and sit down.",
+		"",
+		"I've put a hook on. ^777777He shows you. It's quite a small hook.^000000 I sat here a whole evening " +
+			"with something looking up at me, and I never put a hook on. ^0000FFThat was no way to treat " +
+			"it.^000000",
+		"They ^0000FFate^000000 it. ^777777She's sitting on the grass with her shoes off.^000000 It was all on " +
+			"the table, and they sat down, and they ate it. So that's me done, until tonight. I've never had a " +
+			"morning off. ^0000FFShh.^000000",
+		"I took the whole sack back up the road, and there he was in his doorway, and I said, ^0000FFis any of " +
+			"this yours^000000? And he went all red. ^777777She holds up a hand, with ink on it.^000000 And then " +
+			"he sat down and answered them. All of them!",
+		"They stopped the wheels. For the ^0000FFnight^000000. ^777777He's holding his hammer hand with his " +
+			"other hand.^000000 So I read a page, to get off to sleep. And then I thought, just one more.",
+		"I came up for the bread. ^777777He looks around, and then he says it into his collar.^000000 And I had " +
+			"a look at that horse. Eleven hundred years, and nobody's ^0000FFmucked him out^000000.",
+		"We have to ^0000FFwash^000000. In the ^0000FFmorning^000000. ^777777He's never heard anything like " +
+			"it.^000000 And our clothes! There's a whole evening's worth of barley in them. A thousand years of " +
+			"barley!",
+		"I want to know ^0000FFeverything^000000. ^777777She has a piece of chalk, and nothing to write " +
+			"on.^000000 I've been seven for ages. Grandad says that if there's a tomorrow, then I'll be " +
+			"^0000FFeight^000000.",
+		"He ^0000FFfinished^000000 it. ^777777He's still not used to it.^000000 He held it up, and I said, " +
+			"that'll do, and he said, ^0000FFyes, it will^000000. So now I haven't got anything to do. I thought " +
+			"I might learn the piano.";
+	setarray $@MwDone$[0],
+		"The horse doesn't know what to make of it. He's lying down. He's never had the ^0000FFtime^000000.",
+		"Breakfast, and then something at noon, and then supper, and then you do it all ^0000FFagain^000000. " +
+			"^777777She's never been so happy.^000000",
+		"Ten. That's the most I've done. ^0000FFThere are two more^000000 after that, they tell me. ^777777He " +
+			"has oiled the hinges on everything in the village, and he's looking at your boots.^000000",
+		"",
+		"It was this big. ^777777He shows you. He's had to put the rod down for it.^000000 I threw it back. " +
+			"^0000FFI'll get it tomorrow.^000000",
+		"You go to sleep, and the morning's still there when you wake up. ^777777She yawns.^000000 Not the same " +
+			"one. ^0000FFThey send a new one.^000000",
+		"Everybody's writing to somebody. ^0000FFThere's one for you^000000, I think. ^777777She looks for " +
+			"it.^000000 No. It says \"To whoever comes next.\" I'll hang on to that.",
+		"Shh. ^777777He turns the page. He looks at you. He looks at the page.^000000 Just to the end of the " +
+			"^0000FFchapter^000000.",
+		"They pay by the head. ^777777He has a look at how many heads you've got.^000000 And I don't keep a cup " +
+			"of it. ^0000FFNobody does.^000000 I looked.",
+		"I've got a ^0000FFday^000000 shirt. ^777777He turns around, so that you can see the back.^000000 And a " +
+			"night shirt. It's the same shirt.",
+		"Osk got ^0000FFone right^000000. ^777777She says it very quietly, and Osk hears it anyway.^000000 I'm " +
+			"eight now. I've got a tooth out.",
+		"We only know ^0000FFone tune^000000, but we know all of it now. The rest we do by ear. ^777777He " +
+			"winces.^000000 That'll do.";
+	setarray $@MwOpens$[0],
+		"A Kafra employee and a Tool Dealer have moved in.",
+		"A Camp Cook has come to ask for a recipe, and stayed.",
+		"There's a Shrine of Plenty at the foot of the steeple.",
+		"An Artisan has asked if the workbench was free.",
+		"A Gambler takes bets on what's in the pond.",
+		"There's a bed for you, and a Healer looks in.",
+		"There's a Bounty Board and an Adventure Board by the well.",
+		"An Album Keeper, a Bestiary Keeper, a Legacy Keeper and a Collector have come for the books.",
+		"A Hire Master and a Caravan Master have put their animals up here.",
+		"A Hatter and an Armory have moved in with the wardrobe.",
+		"A Mastery Keeper, a Job Master and a Drill Master teach here now.",
+		"Ask That'll Do, and the band plays whatever you'd like to hear.";
+	// Each job's five days: what stands there afterward, and what happened.
+	setarray $@MwThing$[0], "Sacks", "Barrel", "Crate", "Apples", "Cupboard", "Fire Pit", "Pot", "Fruit Stall",
+		"Kitchen Table", "Bakery", "Ladder", "Bell Rope", "Old Bell", "Flowerpot", "Bucket", "Anvil", "Coal Cart",
+		"Scales", "Armor Stand", "Workbench", "Net", "Box of Fish", "Drying Fish", "Parasol", "Fish Stall", "Cot",
+		"Kettle", "Bed", "Clock", "Night Lamp", "Sorting Desk", "Pigeons", "Mailbox", "Notices", "Bench", "Bookcase",
+		"Reading Bench", "Second Bookcase", "Desk", "Reading Lamp", "Hay", "Firewood", "Spade", "Cart", "Bucket",
+		"Washing", "More Washing", "Mirror", "Hat Stand", "Wardrobe", "Blackboard", "School Desk", "School Bench",
+		"Practice Dummy", "Spare Chair", "Piano", "Drum", "Harp", "Band Bench", "Stage Light";
+	setarray $@MwDay$[0],
+		"One sack, all the way from the barley. Rufus Tine looks at it from both sides. \"That's the day's work, " +
+			"that is,\" he says. \"I've done it.\"",
+		"He has brought a barrel. There's nothing in it. What goes in it is tomorrow's.",
+		"A crate, with a lid. He nailed the lid on, and then he had to take it off again, because he hadn't put " +
+			"anything in.",
+		"Apples! The horse has had the top layer. He's moved the rest around, so it doesn't show.",
+		"It has shelves, and it stands up by itself. A Kafra employee came up the road at noon and asked if it " +
+			"was for rent.",
+		"Bettany has had a fire going since it got light. \"Since it got LIGHT,\" she says, to everybody who " +
+			"walks past.",
+		"It's breakfast. She's never made one before. It's soup.",
+		"Somebody has come up the road with melons. She's never seen a melon. She has bought all of them.",
+		"Wick, Tansy and Osk carried it out of the house. There's jam on it in three sizes of fingers.",
+		"She has let a loaf get cold, to see what that's like. A cook who was passing by asked her for the " +
+			"recipe. He's still here.",
+		"He has been up to oil the weathercock, and it was facing the other way. He came down and told " +
+			"everybody, house by house.",
+		"A new rope for the bell. The old one had only ever done six o'clock.",
+		"He has taken the bell down to look at it. It says MORNING on the inside. He's never had a reason to " +
+			"look.",
+		"He has swept a spot with nothing on it, and he's put a flowerpot next to it, in case there's something " +
+			"after all.",
+		"The new bell rang ten, and everybody stopped to count. And there was a shrine behind the flowerpot. He " +
+			"must have been sweeping around it all along.",
+		"An anvil, out on the grass, in the sun. Harbard is standing next to it with his sleeves rolled up. He " +
+			"hasn't got a coat on. He has freckles.",
+		"A cart full of coal. It's Rufus Tine's. Harbard went over there and asked him for it.",
+		"He has made a pair of scales, all of it, and he's weighed a hinge on them. The whole hinge.",
+		"It's a stand, for hanging armor on. That's all it does. He's shown it to everybody.",
+		"A workbench. He's scratched PUT IT BACK into it. Somebody who knows about gear saw it from the road, " +
+			"and asked if that was meant for them.",
+		"Grandad Poole has mended a net. There's one hole in it that he's left. That's for the one that's " +
+			"supposed to get away.",
+		"Nine. He's told everybody it was eleven.",
+		"They're hanging up to dry. So are his trousers. He leaned out too far.",
+		"It's for the sun. He's never needed one before. It always came in from the side.",
+		"People have come to buy fish, and to hear about the one that isn't for sale. Somebody's taking bets on " +
+			"it.",
+		"Lull has put a bed outside. She lay down on it, to see, and that was the day's work.",
+		"A kettle, for people who've just woken up. She's put a cloth over it, so it doesn't wake " +
+			"anybody else.",
+		"A second bed, a good one. Osk has been told that it isn't for jumping. That was the first he'd thought " +
+			"of it.",
+		"It says ten to seven. She's stopped it there, and she says nobody has to look at it.",
+		"A lamp for the middle, for when it's dark. It gets dark every day now. A healer who came by says it's " +
+			"very good for people.",
+		"Lettie has put up a desk, with two piles on it. One says YES, and the other one says NO SUCH ADDRESS. " +
+			"The second one's getting smaller.",
+		"Pigeons. The first one came back with a letter for Harbard, and he read it outside, standing up, where " +
+			"people could see.",
+		"It was full by noon. Most of it's from Wick, Tansy and Osk, to each other. They live in the same house.",
+		"A board for notices. There's one on it. It says THIS IS A NOTICE.",
+		"Now there are real ones, about who's wanted, and for how much, and where somebody could do with a hand. " +
+			"She's put a bench in front of them.",
+		"One More has built a bookcase for his book. It looks lonely, so he's gone to see if anybody has another " +
+			"one.",
+		"A bench to read on. He sat down at eight, and he looked up when it was getting dark.",
+		"Just one more bookcase.",
+		"A desk, for people who like to write in the margins. The first one was Lettie. She's corrected an " +
+			"address.",
+		"So he can finish the chapter. Four people with books of their own came to see the light, and they've " +
+			"brought them.",
+		"Hob Groat has brought a bundle of hay. He's counted it.",
+		"Wood, for when it gets cold. Nobody here knows if it does. They're all looking forward to it.",
+		"He has explained to the horse what the spade is for. The horse stood on it.",
+		"A cart, for whoever comes without one. He's rubbed out the price, and written a smaller one.",
+		"It's for water, and there isn't a hole in it. He checked it twice. The first caravan stopped before " +
+			"he'd put it down.",
+		"It's dry by noon. It's never been dry before. Those aren't Wick's trousers, and nobody's saying whose " +
+			"they are.",
+		"Now everybody's at it. There's an apron on the line with a hammer on it, and a very old letter in the " +
+			"pocket.",
+		"Wick has been looking in it for some time. He's asked if that's what he looked like yesterday, too.",
+		"It's for hats. Harbard has hung his up. He's gone home without it, twice.",
+		"It's big enough to play in. It's three hats and somebody's armor deep already, and there's a hatter in " +
+			"it, looking around.",
+		"There's writing on it already, about soup. Tansy has written the date under it. It's the first one " +
+			"they've had.",
+		"One desk. She's sitting on one side of it, and on the other side is Osk, and he's holding on to the " +
+			"grass.",
+		"Mossop comes to the lessons as well now. He wants to know what comes after ten.",
+		"Osk's idea of a lesson. He's gotten better grades for this than for everything else put " +
+			"together.",
+		"It's for the teacher. They've had three of them turn up at once, and they're being very polite about " +
+			"the chair.",
+		"It's nearly in tune. \"That'll do,\" says That'll Do, and he's closed the lid before anybody can try " +
+			"the high ones.",
+		"A drum. It used to be a barrel, and it still sounds a bit like beer.",
+		"Skyward harps have forty-six strings. This one has eleven, and he says that's plenty to start " +
+			"with.",
+		"It's for the audience. Rufus Tine's horse has been standing in front of it since eight, and he won't be " +
+			"moved.",
+		"They played the one everybody knows, the one that always stops before the end. They played it to the " +
+			"end. Nobody clapped for quite a while.";
+	// Who moves in, and for which job
+	setarray $@MwKeeper$[0], "Kafra Employee#a6m", "Tool Dealer#a6m", "Camp Cook#a6m", "Shrine of Plenty#a6m",
+		"Artisan#a6m", "Gambler#a6m", "Healer#a6m", "Your Bed#a6m", "Bounty Board#a6m", "Adventure Board#a6m",
+		"Album Keeper#a6m", "Bestiary Keeper#a6m", "Legacy Keeper#a6m", "Collector#a6m", "Hire Master#a6m",
+		"Caravan Master#a6m", "Hatter#a6m", "Armory#a6m", "Mastery Keeper#a6m", "Job Master#a6m", "Drill Master#a6m";
+	setarray $@MwKeeps[0], 0, 0, 1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 9, 9, 10, 10, 10;
+	for (.@k = 0; .@k < 60; .@k++)
+		cloakonnpc $@MwThing$[.@k] + "#mw" + .@k;
+	for (.@k = 0; .@k < getarraysize($@MwKeeper$); .@k++)
+		cloakonnpc $@MwKeeper$[.@k];
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_morrow")
+		callfunc "F_MorrowStands";
+	end;
+}
+
+// F_Mornings: how many Mornings the attached player's account has that nobody has had yet.
+function	script	F_Mornings	{
+	.@had = #MwGifts;
+	for (.@k = 0; .@k < 12; .@k++)
+		.@had += #MwJob[.@k];
+	return #ExpAtCap / MORNING_EXP - .@had;
+}
+
+// F_MorrowStands: what the attached player's account has had done here so far, and who has moved in for it.
+function	script	F_MorrowStands	{
+	for (.@k = 0; .@k < 60; .@k++) {
+		if (#MwJob[.@k / 5] > .@k % 5)
+			cloakoffnpcself $@MwThing$[.@k] + "#mw" + .@k;
+	}
+	for (.@k = 0; .@k < getarraysize($@MwKeeper$); .@k++) {
+		if (#MwJob[$@MwKeeps[.@k]] >= 5)
+			cloakoffnpcself $@MwKeeper$[.@k];
+	}
+	return;
+}
+
+// F_MorningGive <job>: a Morning goes to that job, if there's one to give and it isn't done yet.
+function	script	F_MorningGive	{
+	.@job = getarg(0);
+	.@day = #MwJob[.@job];
+	if (.@day >= 5 || callfunc("F_Mornings") < 1)
+		return;
+	#MwJob[.@job]++;
+	for (.@k = 0; .@k < 12; .@k++)
+		.@all += #MwJob[.@k];
+	if (.@all == 60)
+		achievementcomplete 290016;	// the title Early Riser, now: whoever leaves during the dialog doesn't come back to it
+	mes "^777777You leave them to it. It gets dark, and everybody goes to bed. And then ^0000FFthe sun comes " +
+		"up^777777.^000000";
+	setnight true;
+	next;
+	setnight false;
+	mes "^0000FF" + $@MwThing$[.@job * 5 + .@day] + "^000000";
+	mes "^777777" + $@MwDay$[.@job * 5 + .@day] + "^000000";
+	if (.@day == 4)
+		mes "^0000FF" + $@MwOpens$[.@job] + "^000000";
+	else
+		mes "^777777(" + (.@day + 1) + " of 5 days on " + $@MwJob$[.@job] + ".)^000000";
+	callfunc "F_MorrowStands";
+	if (.@all == 60) {
+		next;
+		mes "^777777You look around. There's nothing left to do here. It's still morning. ^0000FFThat's all right, " +
+			"apparently.^000000";
+	}
+	close;
+}
+
+a6_morrow,204,199,4	script	Today#mw	4_BOARD3,{
+	.@n = callfunc("F_Mornings");
+	mes "^777777A slate, by the well. Somebody has written ^0000FFTODAY^777777 on it, and underlined it twice.^000000";
+	mes "Mornings to give: ^0000FF" + .@n + "^000000";
+	mes "The next one: ^0000FF" + (#ExpAtCap % MORNING_EXP * 100 / MORNING_EXP) + "%^000000";
+	mes "^777777(EXP that your characters earn at level 275 fills Mornings. Each one's a day's work for somebody " +
+		"here.)^000000";
+	next;
+	for (.@k = 0; .@k < 12; .@k++) {
+		if (#MwJob[.@k] >= 5)
+			continue;
+		.@menu$ += $@MwWho$[.@k] + ", " + $@MwJob$[.@k] + " (" + #MwJob[.@k] + " of 5):";
+		.@job[getarraysize(.@job)] = .@k + 1;
+	}
+	.@jobs = getarraysize(.@job);
+	if (!.@jobs)
+		callsub S_Gift, .@n;
+	if (!.@n) {
+		mes "^777777Under that, a list of who's got something in mind:^000000";
+		for (.@k = 0; .@k < .@jobs; .@k++)
+			mes "- " + $@MwWho$[.@job[.@k] - 1] + ": " + $@MwJob$[.@job[.@k] - 1] + " (" + #MwJob[.@job[.@k] - 1] +
+				" of 5)";
+		close;
+	}
+	.@pick = select(.@menu$ + "Nobody just yet") - 1;
+	if (.@pick >= .@jobs)
+		close;
+	callfunc "F_MorningGive", .@job[.@pick] - 1;
+	close;
+
+// S_Gift <Mornings>: everything's done, and each Morning is a present now.
+S_Gift:
+	if (getarg(0) < 1) {
+		mes "^777777Everything on it has been crossed out. Under that, in six different hands: ^0000FF\"COME BACK " +
+			"TOMORROW.\"^000000";
+		close;
+	}
+	mes "^777777Everything on it has been crossed out. There's a parcel underneath, with your name on it, and it's " +
+		"warm.^000000";
+	next;
+	if (select("Open it:Leave it for now") == 2)
+		close;
+	setarray .@item[0], 60850, 60024, 60056;	// Anvil Tempering Stone, Gold Key, Warding Seal
+	setarray .@count[0], 3, 1, 1;
+	.@pick = rand(3);
+	if (!checkweight(60006, 20, .@item[.@pick], .@count[.@pick])) {
+		mes "^777777You've no room for it. Put something down first.^000000";
+		close;
+	}
+	#MwGifts++;
+	getitem 60006, 20;	// Shard Dust
+	getitem .@item[.@pick], .@count[.@pick];
+	mes "^777777It's from all of them. They've each signed it, and Osk has signed it twice.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_YELLOW, "callfunc(\"F_Mornings\") > 0";
+	end;
+}
+
+// What stands here once a day's work is done
+-	script	Day	-1,{
+	.@k = atoi(replacestr(strnpcinfo(2), "mw", ""));
+	mes "^777777" + $@MwDay$[.@k] + "^000000";
+	close;
+}
+a6_morrow,232,200,4	duplicate(Day)	Sacks#mw0	30901
+a6_morrow,234,202,4	duplicate(Day)	Barrel#mw1	30902
+a6_morrow,232,203,4	duplicate(Day)	Crate#mw2	30900
+a6_morrow,240,204,4	duplicate(Day)	Apples#mw3	30903
+a6_morrow,234,205,4	duplicate(Day)	Cupboard#mw4	30904
+a6_morrow,193,229,4	duplicate(Day)	Fire Pit#mw5	30905
+a6_morrow,197,230,4	duplicate(Day)	Pot#mw6	30906
+a6_morrow,203,230,4	duplicate(Day)	Fruit Stall#mw7	30908
+a6_morrow,190,227,4	duplicate(Day)	Kitchen Table#mw8	30915
+a6_morrow,187,231,4	duplicate(Day)	Bakery#mw9	30907
+a6_morrow,146,209,4	duplicate(Day)	Ladder#mw10	30909
+a6_morrow,152,203,4	duplicate(Day)	Bell Rope#mw11	30911
+a6_morrow,145,204,4	duplicate(Day)	Old Bell#mw12	30912
+a6_morrow,160,210,4	duplicate(Day)	Flowerpot#mw13	30913
+a6_morrow,153,212,4	duplicate(Day)	Bucket#mw14	30910
+a6_morrow,262,230,4	duplicate(Day)	Anvil#mw15	30914
+a6_morrow,267,229,4	duplicate(Day)	Coal Cart#mw16	30916
+a6_morrow,259,232,4	duplicate(Day)	Scales#mw17	30917
+a6_morrow,252,226,4	duplicate(Day)	Armor Stand#mw18	30918
+a6_morrow,257,234,4	duplicate(Day)	Workbench#mw19	30915
+a6_morrow,246,110,4	duplicate(Day)	Net#mw20	30919
+a6_morrow,252,110,4	duplicate(Day)	Box of Fish#mw21	30920
+a6_morrow,249,112,4	duplicate(Day)	Drying Fish#mw22	30921
+a6_morrow,243,105,4	duplicate(Day)	Parasol#mw23	30922
+a6_morrow,242,113,4	duplicate(Day)	Fish Stall#mw24	30923
+a6_morrow,165,203,4	duplicate(Day)	Cot#mw25	30925
+a6_morrow,169,206,4	duplicate(Day)	Kettle#mw26	30927
+a6_morrow,171,199,4	duplicate(Day)	Bed#mw27	30924
+a6_morrow,166,206,4	duplicate(Day)	Clock#mw28	30926
+a6_morrow,173,201,4	duplicate(Day)	Night Lamp#mw29	30950
+a6_morrow,216,201,4	duplicate(Day)	Sorting Desk#mw30	30929
+a6_morrow,219,203,4	duplicate(Day)	Pigeons#mw31	30930
+a6_morrow,211,200,4	duplicate(Day)	Mailbox#mw32	2_POSTBOX
+a6_morrow,215,206,4	duplicate(Day)	Notices#mw33	30928
+a6_morrow,221,206,4	duplicate(Day)	Bench#mw34	30933
+a6_morrow,220,170,4	duplicate(Day)	Bookcase#mw35	30931
+a6_morrow,224,169,4	duplicate(Day)	Reading Bench#mw36	30933
+a6_morrow,229,170,4	duplicate(Day)	Second Bookcase#mw37	30932
+a6_morrow,233,171,4	duplicate(Day)	Desk#mw38	30944
+a6_morrow,227,168,4	duplicate(Day)	Reading Lamp#mw39	30950
+a6_morrow,170,171,4	duplicate(Day)	Hay#mw40	30935
+a6_morrow,173,165,4	duplicate(Day)	Firewood#mw41	30936
+a6_morrow,178,170,4	duplicate(Day)	Spade#mw42	30937
+a6_morrow,183,171,4	duplicate(Day)	Cart#mw43	30934
+a6_morrow,175,166,4	duplicate(Day)	Bucket#mw44	30910
+a6_morrow,250,203,4	duplicate(Day)	Washing#mw45	30938
+a6_morrow,249,200,4	duplicate(Day)	More Washing#mw46	30939
+a6_morrow,243,209,4	duplicate(Day)	Mirror#mw47	30940
+a6_morrow,247,212,4	duplicate(Day)	Hat Stand#mw48	30942
+a6_morrow,253,208,4	duplicate(Day)	Wardrobe#mw49	30941
+a6_morrow,158,170,4	duplicate(Day)	Blackboard#mw50	30943
+a6_morrow,162,168,4	duplicate(Day)	School Desk#mw51	30944
+a6_morrow,166,169,4	duplicate(Day)	School Bench#mw52	30949
+a6_morrow,156,173,4	duplicate(Day)	Practice Dummy#mw53	30946
+a6_morrow,168,172,4	duplicate(Day)	Spare Chair#mw54	30945
+a6_morrow,196,168,4	duplicate(Day)	Piano#mw55	30948
+a6_morrow,199,166,4	duplicate(Day)	Drum#mw56	30902
+a6_morrow,203,167,4	duplicate(Day)	Harp#mw57	30947
+a6_morrow,206,170,4	duplicate(Day)	Band Bench#mw58	30949
+a6_morrow,201,164,4	duplicate(Day)	Stage Light#mw59	30950
+
+// Whoever does the work
+-	script	Worker	-1,{
+	.@job = atoi(replacestr(strnpcinfo(2), "mw", ""));
+	mes "[" + strnpcinfo(1) + "]";
+	mes .@job == 3 ? callsub(S_Harbard) : #MwJob[.@job] < 5 ? $@MwAsks$[.@job] : $@MwDone$[.@job];
+	if (#MwJob[.@job] >= 5) {
+		if (.@job == 11)
+			callsub S_Band;
+		close;
+	}
+	next;
+	mes "^777777(" + #MwJob[.@job] + " of 5 days on " + $@MwJob$[.@job] + ". It takes Mornings, and you have " +
+		callfunc("F_Mornings") + ".)^000000";
+	if (callfunc("F_Mornings") < 1)
+		close;
+	next;
+	if (select("Give " + (.@job == 1 || .@job == 5 || .@job == 6 || .@job == 10 ? "her" : "him") + " a Morning:Not " +
+		"now") == 1)
+		callfunc "F_MorningGive", .@job;
+	close;
+
+// S_Band: the music of any area of the acts, for whoever asks ($@BandTune, band_tunes.txt).
+S_Band:
+	next;
+	mes "[That'll Do]";
+	mes "What would you like to hear? ^777777There's a horse in the front row.^000000";
+	next;
+	for (.@act = 1; .@act <= $@Acts; .@act++)
+		.@menu$ += callfunc("F_ActName", .@act) + ":";
+	.@act = select(.@menu$ + "Nothing, thank you");
+	if (.@act > $@Acts)
+		close;
+	.@tunes = getarraysize(getd("$@BandTune" + .@act + "$"));
+	.@menu$ = "";
+	for (.@k = 0; .@k < .@tunes; .@k++)
+		.@menu$ += getd("$@A" + .@act + "Names$[" + .@k + "]") + ":";
+	mes "[That'll Do]";
+	mes "Hum it for me. Where's it from?";
+	next;
+	.@k = select(.@menu$ + "I can't remember") - 1;
+	if (.@k >= .@tunes)
+		close;
+	playbgm getd("$@BandTune" + .@act + "$[" + .@k + "]");
+	mes "^777777He counts them in, and they all start, more or less together.^000000";
+	close;
+
+// S_Harbard: what he says, which depends on who struck the last blow (#A6Handle, last_blow.txt).
+S_Harbard:
+	if (#A6Handle == 1)
+		return #MwJob[3] < 5 ? "There's a name in front of mine. ^777777He nods at the sign.^000000 I only work " +
+			"here. ^777777He has clearly been waiting to say that.^000000 I had an idea for something. It's got " +
+			"^0000FFfour legs^000000. It's a table." : "I start one in the morning, and I'm done with it by night. " +
+			"^777777He's looking for the catch, and he can't find it.^000000 And ^0000FFthen I do another one^000000.";
+	return #MwJob[3] < 5 ? "What time is it? ^777777His hair's flat on one side.^000000 I got up at " +
+		"^0000FFten^000000. I lay there, and I thought, somebody ought to get up. And then I didn't. ^777777He's " +
+		"still amazed.^000000 I fixed a gate." : "Three gates today. ^777777He opens and shuts one, to show " +
+		"you.^000000 And then I had a ^0000FFnap^000000. Have you ever had one?";
+}
+a6_morrow,238,199,4	duplicate(Worker)	Rufus Tine#mw0	4_M_HUMAN_01
+a6_morrow,196,226,4	duplicate(Worker)	Bettany#mw1	4_F_HUWOMAN
+a6_morrow,150,206,5	duplicate(Worker)	Mossop#mw2	4_M_HUGRANFA
+a6_morrow,258,224,4	duplicate(Worker)	Harbard#mw3	1_M_SMITH
+a6_morrow,252,103,2	duplicate(Worker)	Grandad Poole#mw4	4_M_HUOLDARMY
+a6_morrow,174,204,5	duplicate(Worker)	Lull#mw5	4_F_FAIRYKID
+a6_morrow,213,203,3	duplicate(Worker)	Lettie#mw6	4_F_HUGIRL
+a6_morrow,226,172,5	duplicate(Worker)	One More#mw7	4_M_DWARF
+a6_morrow,176,172,3	duplicate(Worker)	Hob Groat#mw8	1_M_INNKEEPER
+a6_morrow,246,206,3	duplicate(Worker)	Wick#mw9	4_M_KID1
+a6_morrow,162,172,5	duplicate(Worker)	Tansy#mw10	4_F_KID2
+a6_morrow,200,170,4	duplicate(Worker)	That'll Do#mw11	4_M_FAIRYKID4
+
+//===== Who moves in =========================================
+a6_morrow,242,203,4	duplicate(Tool Dealer#camp)	Tool Dealer#a6m	53
+a6_morrow,200,226,4	duplicate(CampCook)	Camp Cook#a6m	1_F_MERCHANT_01
+a6_morrow,155,210,4	duplicate(ShrineAltar)	Shrine of Plenty#a6m	4_F_08_STATUE
+a6_morrow,255,229,4	duplicate(Artisan)	Artisan#a6m	4_M_JOB_BLACKSMITH
+a6_morrow,244,108,4	duplicate(Gambler#camp)	Gambler#a6m	4_M_ROGUE
+a6_morrow,171,208,5	duplicate(Healer)	Healer#a6m	909
+a6_morrow,209,208,4	duplicate(BountyBoard)	Bounty Board#a6m	2_BULLETIN_BOARD
+a6_morrow,217,208,4	duplicate(AdventureBoard)	Adventure Board#a6m	4_BULLETIN_BOARD2
+a6_morrow,222,176,4	duplicate(Album Keeper)	Album Keeper#a6m	1_F_LIBRARYGIRL
+a6_morrow,226,177,4	duplicate(Bestiary Keeper)	Bestiary Keeper#a6m	4_M_SAGE_C
+a6_morrow,230,176,4	duplicate(Legacy Keeper)	Legacy Keeper#a6m	4_M_OLDFRIAR
+a6_morrow,234,175,4	duplicate(Collector)	Collector#a6m	4_M_EINOLD
+a6_morrow,172,168,4	duplicate(Hire Master#camp)	Hire Master#a6m	105
+a6_morrow,180,168,4	duplicate(Caravan Master)	Caravan Master#a6m	4_M_DESERT
+a6_morrow,250,211,4	duplicate(Hatter)	Hatter#a6m	2_M_DYEINGER
+a6_morrow,244,212,4	duplicate(ArmoryDoor)	Armory#a6m	4_M_JOB_HUNTER
+a6_morrow,158,176,4	duplicate(Mastery Keeper)	Mastery Keeper#a6m	4_M_SAGE_A
+a6_morrow,162,177,4	duplicate(Job Master)	Job Master#a6m	123
+a6_morrow,166,175,4	duplicate(Drill Master)	Drill Master#a6m	8W_SOLDIER
+a6_morrow,236,203,4	script	Kafra Employee#a6m	112,{
+	cutin "kafra_06", 2;
+	callfunc "F_KafSet";
+	mes "[Kafra Employee]";
+	mes "Good morning! ^777777She has clearly been looking forward to saying it.^000000 I asked for this one myself.";
+	mes "The Kafra Services are always here to support you. How can I help?";
+	callfunc "F_Kafra", 5, 11, 0, 40, 800;
+	if (checkquest(90629) != 2) {	// F_ActHome would take them to Selvage
+		mes "[Kafra Employee]";
+		mes "I'd love to! But this is only home for somebody who has finished ^0000FFThe Last Blow^000000 themselves. " +
+			"^777777She has checked. She has checked twice.^000000";
+		close3;
+	}
+	#MwHome = true;
+	callfunc "F_ActHome", 6;
+	callfunc "F_KafEnd", 0, 1, "at Morrow";
+}
+a6_morrow,168,201,4	script	Your Bed#a6m	30924,{
+	mes "^777777It's been made. There's a card on the pillow, with your name on it.^000000";
+	.@mine = checkquest(90629) == 2;	// F_ActHome takes everybody else to Selvage
+	if (.@mine)
+		mes "^777777(From anywhere in the Unmade, you come back to ^0000FF" + (#MwHome ? "this bed" : "Selvage") +
+			"^777777 when you die or use a Butterfly Wing.)^000000";
+	else
+		mes "^777777(A character who has finished ^0000FFThe Last Blow^777777 can come back here after dying.)^000000";
+	next;
+	switch (select("Lie down for a bit:" + (.@mine ? (#MwHome ? "Come back to Selvage" : "Come back here") +
+		" from now on" : "") + ":Not now")) {
+	case 1:
+		mes "^777777You close your eyes. Somebody turns the lamp down.^000000";
+		setnight true;
+		next;
+		setnight false;
+		percentheal 100, 100;
+		mes "^777777You wake up, and the morning's still there. ^0000FFIt's another one.^000000";
+		close;
+	case 2:
+		#MwHome = !#MwHome;
+		callfunc "F_ActHome", 6;
+		mes #MwHome ? "^777777You put your things under it.^000000 (You come back to Morrow now.)" :
+			"^777777You take your things out from under it.^000000 (You come back to Selvage now.)";
+	}
+	close;
+}

@@ -1,0 +1,392 @@
+//===== EvermoreRO Script ====================================
+//= The Last Blow (90629, #313), the last part of the story it gives its name to. Harbard asks for The End to be beaten
+//= (last_anvil.txt), since it sits on the anvil he wants to finish the door handle on (Hired Hand, evenfall.txt), the
+//= one for the door at the end of Evenfall's road. The player strikes the last blow or hands him the hammer. Then
+//= there's supper on the green, the sun goes down, for them alone (setnight), and they put the handle on.
+//= - A6Handle: 1 or 2 for the choice, plus 4 once they've had supper. #A6Handle and #A6Smith$ keep the account's first
+//=   choice and the name of whoever made it, for the sign over the smithy in Morrow (morrow.txt).
+//= - A6Word's bits 32 to 512 (last_anvil.txt) are what Harbard heard from each of the five guests. It decides what
+//=   they have to tell at supper.
+//= - F_IsMorning is the one place that asks whether an account is past the end of the story.
+//============================================================
+
+// F_IsMorning: whether the attached player's account can go to Morrow: one of its characters has put the handle on
+// (#AnvilLegacy's 2048), and one that has reached the last level has come to the door.
+function	script	F_IsMorning	{
+	if (!#Morrow && #AnvilLegacy & 2048 && BaseLevel >= 275)
+		#Morrow = true;
+	return #Morrow;
+}
+
+// F_BlowHarbard: Harbard's part of it at the Smithy (Harbard#sm, smithy.txt), whose name is up already. Comes back only
+// once it's over, and mostly without a word.
+function	script	F_BlowHarbard	{
+	switch (checkquest(90629)) {
+	case -1:
+		mes "^777777There's something in a cloth on the table in front of him, and his hand's on it.^000000 You know " +
+			"who's up there? On my anvil? ^777777He doesn't wait for you to say.^000000";
+		next;
+		mes "[Harbard]";
+		mes "I needed something to ^0000FFstop^000000 things with. So I made that one, and I made it properly, all " +
+			"the way to the end. It's the only one of them I ever finished. ^777777He's rubbing his thumb.^000000 It " +
+			"got up, and it had a look at what was next, and it sat down on the anvil. I haven't been able to ask it " +
+			"to move.";
+		next;
+		mes "[Harbard]";
+		mes "^0000FFBeat The End.^000000 On the anvil's face, up the side of the hill. Take people, if you've got " +
+			"any. If somebody's been there before you, there'll be a ^0000FFgravestone^000000. It gets up again for " +
+			"a handful of straw. It always does.";
+		while (true) {
+			next;
+			.@say = select("Couldn't you do it down here?:I'll do it:Not now");
+			if (.@say == 3)
+				close;
+			if (.@say == 2)
+				break;
+			mes "[Harbard]";
+			mes "I could. ^777777He moves the cloth a little further from the edge of the table.^000000 It wants one " +
+				"more blow. I'd like to be ^0000FFup there^000000 for it, where there isn't anything it could knock " +
+				"over.";
+		}
+		setquest 90629;
+		A6Handle = 0;
+		questinfo_refresh;
+		mes "[Harbard]";
+		mes "I'll bring it up behind you. ^777777He puts his hat on, and he takes it off again.^000000 " +
+			"^0000FFOnce it's quiet.^000000";
+		close;
+	case 1:
+		if (A6Handle) {
+			mes "^777777He has his coat on, and a lantern in his hand.^000000 I'm just coming. ^0000FFEvenfall^000000. " +
+				"They'll all be there.";
+			close;
+		}
+		if (checkquest(90629, HUNTING) == 2) {
+			mes "^777777He has his hat on, and something in a cloth under his arm.^000000 It's ^0000FFstopped^000000. " +
+				"I'll see you up there, on the anvil's face.";
+			close;
+		}
+		mes "^777777He has his coat on, and he's standing by the iron door with his head on one side.^000000 " +
+			"^0000FFIt's still talking^000000 up there. I can hear it from here. \"And then,\" it says. And then! It " +
+			"never gets any further than that. I made it that way.";
+		close;
+	case 2:
+		if (rand(3))
+			return;
+	}
+	switch (rand(2)) {
+	case 0:
+		mes "I'm only here for ^0000FFthe kettle^000000. ^777777He has the kettle. He's looking at the " +
+			"shelves.^000000 They're all right like that, aren't they? Most of a hinge is quite a lot of hinge.";
+		break;
+	default:
+		mes "Listen to that. ^777777You don't hear anything.^000000 No. Nor do I. ^0000FFIsn't it good?^000000";
+	}
+	close;
+}
+
+// F_BlowStands: what the attached player sees of it: Harbard on the anvil's face once The End is down, everybody at the
+// table on the green, in the night they've made, and the marks on the minimap.
+function	script	F_BlowStands	{
+	.@map$ = strcharinfo(3);
+	.@on = checkquest(90629) == 1;
+	if (.@map$ == "a6_end") {
+		.@up = .@on && !A6Handle && checkquest(90629, HUNTING) == 2;
+		if (.@up)
+			cloakoffnpcself "Harbard#lb";
+		else
+			cloakonnpcself "Harbard#lb";
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Harbard#lb";
+		viewpoint .@up ? 1 : 2, .@x, .@y, 171, 0xFFE070;
+	} else if (.@map$ == "a6_even") {
+		.@on = .@on && A6Handle;
+		// Who sits there, and who of them is somewhere else in Evenfall the rest of the time
+		setarray .@guest$[0], "Camp Elder#lb", "Sheriff#lb", "Shaman#lb", "Lantern Warden#lb", "Skyward Seer#lb",
+			"Harbard#sup", "Bettany#lb", "Mossop#lb", "Rufus Tine#lb", "Lettie#lb", "Grandad Poole#lb";
+		setarray .@lives$[0], "Bettany#ev", "Mossop#ev", "Rufus Tine#ev", "Lettie#ev", "Grandad Poole#ev";
+		for (.@k = 0; .@k < 11; .@k++) {
+			if (.@on)
+				cloakoffnpcself .@guest$[.@k];
+			else
+				cloakonnpcself .@guest$[.@k];
+		}
+		for (.@k = 0; .@k < 5; .@k++) {
+			if (.@on)
+				cloakonnpcself .@lives$[.@k];
+			else
+				cloakoffnpcself .@lives$[.@k];
+		}
+		if (.@on && A6Handle & 4)
+			setnight true;
+		else
+			setnight false;
+		viewpoint .@on && !(A6Handle & 4) ? 1 : 2, 188, 214, 179, 0xFFE070;
+		viewpoint .@on && A6Handle & 4 ? 1 : 2, 305, 186, 180, 0xFFE070;
+	}
+	return;
+}
+
+// F_BlowQuiet: The End is gone (EndFight, last_anvil.txt), so everybody on the anvil's face sees what that leaves.
+function	script	F_BlowQuiet	{
+	.@n = getmapunits(BL_PC, "a6_end", .@aids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		if (attachrid(.@aids[.@k]))
+			callfunc "F_BlowStands";
+	}
+	detachrid;
+	return;
+}
+
+-	script	LastBlow	-1,{
+OnInit:
+	// What the five guests have to say at supper, in the order of their acts: if Harbard has heard all of what they'd
+	// said before (A6Word), and if they had to tell him themselves.
+	setarray $@BlowKnew$[0],
+		"He's given me something. ^777777It's a lamp, and it's a small one.^000000 \"It doesn't do anything,\" he " +
+			"says. \"It's for walking behind people with.\" ^777777He puts it down next to the bread, where he can " +
+			"see it.^000000 ^0000FFGood.^000000",
+		"He said the name to me before I'd sat down. ^0000FFCole. With a C.^000000 ^777777He's turning his hat " +
+			"around in his hands.^000000 Somebody's told him, then. I'd had a whole speech.",
+		"There's a ^0000FFladder^000000 in my village now. It goes from the roofs down. The children want to know " +
+			"what's at the bottom of it. ^777777He cuts up his fish.^000000 So I've had to tell them. They took it " +
+			"better than I did.",
+		"We've gotten as far as ^0000FFfour hundred^000000. I read out a name, and somebody says \"here.\" ^777777He " +
+			"passes the salt to somebody that you can't see.^000000 They've started answering back.",
+		"He went to my sister's. He walked all the way, and ^0000FFhe knocked^000000, and he waited. ^777777She " +
+			"moves her cup to the left, just before Rufus Tine's elbow gets there.^000000 She let him stand there " +
+			"for a bit. Then she let him in.";
+	setarray $@BlowTold$[0],
+		"I told him what the lamp's for. He asked me how many sticks there are behind my hut. ^777777He breaks the " +
+			"bread, and it takes him a while.^000000 ^0000FFI'd never counted.^000000 We're going to count them " +
+			"together.",
+		"I told him. Took me until the soup was gone. ^777777His hat's on the bench next to him, and nobody has " +
+			"tried to sit there.^000000 He asked me to spell it. ^0000FFSo I did.^000000",
+		"I told him who's under the good fishing. ^0000FFHe put down his fork.^000000 And then he picked it up, and " +
+			"he ate all of it, the head too. ^777777He nods, slowly.^000000 That's how you do it. You eat it.",
+		"There ^0000FFwas^000000 a list. He'd had it in a drawer. ^777777He passes the salt to somebody that you " +
+			"can't see.^000000 They've all got names now. They're being ^0000FFinsufferable^000000 about it.",
+		"He asked me how many. I said three. ^777777She moves her cup to the left, just before Rufus Tine's elbow " +
+			"gets there.^000000 I'd seen that he'd ask. ^0000FFI hadn't seen that I'd want to say it.^000000";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a6_end" || strcharinfo(3) == "a6_even")
+		callfunc "F_BlowStands";
+	end;
+}
+
+//===== On the anvil's face ==================================
+a6_end,77,52,3	script	Harbard#lb	1_M_SMITH,{
+	if (checkquest(90629) != 1 || A6Handle || checkquest(90629, HUNTING) != 2)
+		end;
+	mes "^777777He has come up through the hole in the anvil's face, with his hat on, and he walks once around the " +
+		"place where it sat.^000000";
+	mes "[Harbard]";
+	mes "Quiet, isn't it? ^777777He puts the cloth down on the anvil, and he unwraps it.^000000";
+	next;
+	mes "^777777It's a piece of iron, about as long as your hand, with a bend in it. You made some of it. On an " +
+		"anvil this size you have to know where to look.^000000";
+	next;
+	.@say = select("That's all it is?:What are you afraid of?:Is it really the last thing?");
+	mes "[Harbard]";
+	if (.@say == 1)
+		mes "That's all it is. ^777777He's watching your face.^000000 You aren't laughing.";
+	else if (.@say == 2)
+		mes "The ^0000FFlast blow^000000. ^777777He turns the handle over with one finger.^000000 Every time I got " +
+			"to the end of something, it stood up, and it went out, and it ended something for somebody.";
+	else
+		mes "I wrote that on a page, once. ^0000FFThe last thing.^000000 And somebody read it over my " +
+			"shoulder, and by supper everybody knew that there was going to be a last thing. ^777777He shakes his " +
+			"head.^000000 It was a ^0000FFlist^000000. It was at the bottom of it.";
+	next;
+	mes "[Harbard]";
+	mes "It's for the ^0000FFdoor^000000, at the end of the road. There's a morning behind that. I had the door " +
+		"done, and I had the hinges done, and I thought, what if it's like the others? So I left it. And it's been " +
+		"evening.";
+	next;
+	mes "[Harbard]";
+	mes "So. One more blow. ^777777He holds out the hammer. It isn't clear who he's holding it out to.^000000";
+	mes "^777777(Either way, it's for good, and the reward's the same.)^000000";
+	next;
+	.@say = select("Strike it yourself:Hand him the hammer:Let me think");
+	if (.@say == 3) {
+		mes "[Harbard]";
+		mes "I would, too. ^777777He sits down next to it.^000000 ^0000FFI did.^000000";
+		close;
+	}
+	if (A6Handle)
+		close;
+	A6Handle = .@say;
+	if (!#A6Handle) {
+		#A6Handle = .@say;
+		#A6Smith$ = strcharinfo(0);
+	}
+	if (.@say == 1)
+		mes "^777777You take the hammer. It weighs what a hammer weighs. You hit the handle once, on the bend.^000000";
+	else
+		mes "^777777You take the hammer out of his hand, and you turn it around, and you give it back to him. He " +
+			"looks at it. He looks at you. He hits the handle once, on the bend, with his eyes shut.^000000";
+	specialeffect EF_REPAIRWEAPON, SELF, playerattached();
+	soundeffect "effect\\metalic.wav", 0;
+	mes "^0000FFTing.^000000";
+	next;
+	mes "^777777It doesn't get up. It doesn't go out. It lies there and gets cold. It's a door handle.^000000";
+	next;
+	mes "[Harbard]";
+	if (.@say == 1)
+		mes "^777777He tries it in the air, down and up.^000000 It goes ^0000FFdown^000000. And it comes back " +
+			"^0000FFup^000000! ^777777He does it again.^000000 You've got a hand for it. I'd put your name over a " +
+			"door. I'd put it over ^0000FFmine^000000.";
+	else
+		mes "^777777He opens one eye. He tries it in the air, down and up, and he does it again. He doesn't say " +
+			"anything for a while.^000000 ^0000FFI'd like to go to bed now.^000000 ^777777He thinks about it.^000000 " +
+			"I'd like to get up late. I've never tried it.";
+	next;
+	mes "[Harbard]";
+	mes "You carry it. I'd drop it. They'll have set the table again, in ^0000FFEvenfall^000000, on the green. " +
+		"^0000FFSit down with us^000000, and then we'll go and see if it fits.";
+	callfunc "F_BlowStands";
+	questinfo_refresh;
+	close2;
+	dispbottom "The Last Blow: there's supper on Evenfall's green.", 0xFFE070;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90629) == 1 && !A6Handle && checkquest(90629, HUNTING) == 2";
+	end;
+}
+
+//===== Supper ===============================================
+// F_BlowSupper: the table on Evenfall's green (Supper#ev, evenfall.txt) while there's supper on it. Does nothing unless
+// there is.
+function	script	F_BlowSupper	{
+	if (checkquest(90629) != 1 || !A6Handle)
+		return;
+	if (A6Handle & 4) {
+		mes "^777777The lamps are lit. Everybody's looking at you, and at the end of the road.^000000";
+		mes "[Bettany]";
+		mes "We'll keep your plate warm. ^777777She has put another plate on top of it.^000000 ^0000FFGo on.^000000";
+		close;
+	}
+	mes "^777777There are eleven people at the table, and one place left. There's a card at it, and it has your name " +
+		"on it. It's been spelled right.^000000";
+	next;
+	if (select("Sit down:Not yet") == 2)
+		close;
+	setarray .@who$[0], "Camp Elder", "Sheriff", "Shaman", "Lantern Warden", "Skyward Seer";
+	for (.@k = 0; .@k < 5; .@k++) {
+		mes "[" + .@who$[.@k] + "]";
+		mes A6Word & 32 << .@k ? $@BlowKnew$[.@k] : $@BlowTold$[.@k];
+		next;
+	}
+	mes "^777777There's soup. It's Bettany's, and it's better than Harbard's. Rufus Tine tells everybody about a " +
+		"horse. Grandad Poole has caught something, and he's put it back, and he won't say what it was. The handle's " +
+		"next to your plate, and Harbard reaches over and moves it whenever somebody passes the bread.^000000";
+	next;
+	mes "^777777Then it's quiet, all at once. Mossop has stopped chewing. He's looking at his steeple. The shadow of " +
+		"it has gotten as far as the wall. ^0000FFIt has never done that.^000000";
+	next;
+	setnight true;
+	mes "^777777The sun goes down behind the hill, the way they do. The sky's orange, and then it's blue, and then " +
+		"there are stars.^000000";
+	mes "[Bettany]";
+	mes "It's ^0000FFdark^000000.";
+	next;
+	mes "^777777The barley moves. Three children come out of it, on their own, and they sit down, and nobody has " +
+		"called them. ^0000FFThat's the rule.^777777 Bettany has to go and see about the soup.^000000";
+	next;
+	mes "[Harbard]";
+	mes "It's finished. ^777777He says it very quietly, in case it hears him.^000000 That's a whole day, that is. " +
+		"From one end to the other. ^777777He waits. Nothing gets up.^000000 ^0000FFIt was only a day.^000000";
+	next;
+	mes "^777777Somebody passes you the butter, from the side where nobody's sitting.^000000";
+	next;
+	mes "[Lettie]";
+	mes "Does it come back?";
+	next;
+	mes "[Harbard]";
+	mes "It's behind a ^0000FFdoor^000000. ^777777He wipes the handle on his sleeve, and he gives it to you.^000000 " +
+		"I've got the screws. I've had them in my waistcoat the whole time.";
+	A6Handle |= 4;
+	callfunc "F_BlowStands";
+	questinfo_refresh;
+	close2;
+	dispbottom "The Last Blow: put the handle on the door, at the east end of the road.", 0xFFE070;
+	end;
+}
+
+// The guests. They sit where they are until the handle's on, for whoever has it, and what they've got to say they say
+// at the table.
+-	script	BlowGuest	-1,{
+	callfunc "F_BlowSupper";
+	end;
+}
+a6_even,183,220,4	duplicate(BlowGuest)	Bettany#lb	4_F_HUWOMAN
+a6_even,185,220,4	duplicate(BlowGuest)	Camp Elder#lb	1_M_PAY_ELDER
+a6_even,187,220,4	duplicate(BlowGuest)	Harbard#sup	1_M_SMITH
+a6_even,189,220,4	duplicate(BlowGuest)	Lantern Warden#lb	4_M_NFDEADSWDMAN
+a6_even,191,220,4	duplicate(BlowGuest)	Skyward Seer#lb	4_F_HUGRANMA
+a6_even,193,220,4	duplicate(BlowGuest)	Rufus Tine#lb	4_M_HUMAN_01
+a6_even,183,215,0	duplicate(BlowGuest)	Mossop#lb	4_M_HUGRANFA
+a6_even,185,215,0	duplicate(BlowGuest)	Sheriff#lb	4_M_COWRAIDERS1
+a6_even,190,215,0	duplicate(BlowGuest)	Shaman#lb	4_M_UMOLDMAN
+a6_even,192,215,0	duplicate(BlowGuest)	Lettie#lb	4_F_HUGIRL
+a6_even,194,215,0	duplicate(BlowGuest)	Grandad Poole#lb	4_M_HUOLDARMY
+
+//===== The door =============================================
+// F_BlowDoor: the door at the end of Evenfall's road (The Door#ev, evenfall.txt), for whoever has the handle or whose
+// account has put it on. Does nothing for anybody else.
+function	script	F_BlowDoor	{
+	if (checkquest(90629) == 1 && A6Handle & 4) {
+		mes "^777777You hold the handle against the plate. Four holes. Somebody coughs behind you, and holds out a " +
+			"hand with four screws in it.^000000";
+		mes "^777777It takes a while. There are eleven people with lanterns around you, and not one of them can keep " +
+			"still. ^000000";
+		next;
+		mes "^777777Then it's on. It's a door with a handle. It looks as if it had never been anything else.^000000";
+		next;
+		select "Try it";
+		if (checkquest(90629) != 1)
+			close;
+		mes "^777777It goes down. It comes back up. The hinges don't make a sound, because Mossop has oiled them " +
+			"every evening, and ^0000FFit was always evening^777777.^000000";
+		next;
+		if (!callfunc("F_ChairReward", "Harbard", 60850))
+			close;
+		if (checkquest(90629) != 1)
+			close;
+		completequest 90629;
+		callfunc "F_AreaLegacy", "#AnvilLegacy", 2048, 300, "The Last Blow";
+		achievementcomplete A6Handle & 1 ? 290014 : 290015;
+		callfunc "F_BlowStands";
+		questinfo_refresh;
+		if (callfunc("F_IsMorning"))
+			mes "^777777There's light in the gap, and it isn't orange. There's a rooster, a long way off, and he's " +
+				"furious. He has a lot to catch up on.^000000";
+		else
+			mes "^777777It's dark on the other side as well. There's grass, and it's wet, and a long way off there's " +
+				"a rooster, asleep.^000000";
+		mes "[Harbard]";
+		if (#Morrow)
+			mes "That's it. That's the one. ^777777He has taken his hat off.^000000 ^0000FFAfter you.^000000";
+		else
+			mes "It's early. ^777777He shuts it again, very carefully, and it shuts. He's delighted.^000000 It'll " +
+				"come. ^0000FFThey do, if you let them.^000000";
+		next;
+	}
+	if (!(#AnvilLegacy & 2048))
+		return;
+	if (!callfunc("F_IsMorning")) {
+		mes "^777777There's a handle on it, and it works. You open it a little. It's still night on the other side, " +
+			"and it smells of wet grass. You shut it again, so as not to wake anybody.^000000";
+		mes "^777777(It'll be morning once you open this with a character who has reached ^0000FFlevel " +
+			"275^777777.)^000000";
+		close;
+	}
+	mes "^777777A door, with a handle on it. There's light under it.^000000";
+	next;
+	if (select("Go through to Morrow:Stay a little longer") == 2)
+		close;
+	warp "a6_morrow", 298, 178;
+	end;
+}

@@ -10739,6 +10739,13 @@ and runs OnPCQuestDoneEvent once, for all of them (custom).
 
 ---------------------------------------
 
+*setnight <0 or 1>{,<char_id>};
+
+Makes it night (1) or day (0) on the attached player's screen, or that character's, and nobody else's. It lasts until they
+load a map, which shows its own again, or until '*night' or '*day' changes it for everybody (custom).
+
+---------------------------------------
+
 *erasequest <ID>{,<char_id>};
 
 Remove the quest of the given <ID> from the user's quest log.

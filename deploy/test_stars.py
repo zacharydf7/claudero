@@ -40,6 +40,9 @@ class StarTests(unittest.TestCase):
         self.assertEqual(none, {"Allfather's Temple", 'Einherjar Forge', "The Anvil's Face", 'Lutie Snowfield',
                                 'Toy Factory'})
 
+    def test_towns_without_monsters_should_have_no_star_when_an_act_lists_them(self):
+        self.assertNotIn('a6_morrow', {row['map'] for row in self.ACTS})
+
     def test_star_names_should_agree_in_the_script_and_the_portal_when_given_their_bits(self):
         def names(text, pattern):
             return re.findall(r'"([^"]*)"', re.search(pattern, text)[1])

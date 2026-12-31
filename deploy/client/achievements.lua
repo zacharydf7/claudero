@@ -200,3 +200,45 @@ achievement_tbl[290013] = {
 	reward = { title = 1112 },
 	score = 20
 }
+achievement_tbl[290014] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "The Last Blow",
+	content = {
+		summary = "Strike the last blow.",
+		details = "Finish the door handle on the anvil's face yourself."
+	},
+	resource = { [1] = { text = "Strike the last blow yourself" } },
+	reward = { title = 1113 },
+	score = 20
+}
+achievement_tbl[290015] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Slept Till Ten",
+	content = {
+		summary = "Hand Harbard the hammer.",
+		details = "Let Harbard finish the door handle on the anvil's face."
+	},
+	resource = { [1] = { text = "Hand Harbard the hammer" } },
+	reward = { title = 1114 },
+	score = 20
+}
+achievement_tbl[290016] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Early Riser",
+	content = {
+		summary = "Give all sixty Mornings.",
+		details = "Finish all twelve jobs in Morrow, five Mornings each."
+	},
+	resource = { [1] = { text = "Give all sixty Mornings" } },
+	reward = { title = 1115 },
+	score = 20
+}

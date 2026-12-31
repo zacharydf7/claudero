@@ -135,6 +135,6 @@ He always drops a Gilt Feather. Everybody who helped gets one more if nobody was
 There are two chests. Each moves between its spots at midnight, and fills again. They take a Gold Key.
 
 :::spoiler Evenfall's chests
-- **The first:** At 94, 316, at 305, 65, at 28, 105 or at 279, 265.
-- **The second:** At 49, 195, at 241, 338 or at 38, 281.
+- **The first:** At 35, 177, at 319, 98, at 190, 317 or at 121, 71.
+- **The second:** At 56, 303, at 34, 92 or at 118, 315.
 :::

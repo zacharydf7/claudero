@@ -34666,6 +34666,211 @@ Body:
     AegisName: GREAT_HAMMER_DOWN
     Name: Great Hammer
     Level: 275
+  # What gets done in Morrow, a day at a time (npc/custom/morrow.txt, deploy/sprites)
+  - Id: 30900
+    AegisName: MORROW_CRATE
+    Name: Crate
+    Level: 275
+  - Id: 30901
+    AegisName: MORROW_SACKS
+    Name: Sacks
+    Level: 275
+  - Id: 30902
+    AegisName: MORROW_BARREL
+    Name: Barrel
+    Level: 275
+  - Id: 30903
+    AegisName: MORROW_APPLES
+    Name: Apples
+    Level: 275
+  - Id: 30904
+    AegisName: MORROW_CUPBOARD
+    Name: Cupboard
+    Level: 275
+  - Id: 30905
+    AegisName: MORROW_GRILL
+    Name: Fire Pit
+    Level: 275
+  - Id: 30906
+    AegisName: MORROW_POT
+    Name: Pot
+    Level: 275
+  - Id: 30907
+    AegisName: MORROW_LOAVES
+    Name: Bakery
+    Level: 275
+  - Id: 30908
+    AegisName: MORROW_BASKETS
+    Name: Fruit Stall
+    Level: 275
+  - Id: 30909
+    AegisName: MORROW_LADDER
+    Name: Ladder
+    Level: 275
+  - Id: 30910
+    AegisName: MORROW_BUCKET
+    Name: Bucket
+    Level: 275
+  - Id: 30911
+    AegisName: MORROW_ROPES
+    Name: Ropes
+    Level: 275
+  - Id: 30912
+    AegisName: MORROW_BELL
+    Name: Bell
+    Level: 275
+  - Id: 30913
+    AegisName: MORROW_FLOWERS
+    Name: Flowers
+    Level: 275
+  - Id: 30914
+    AegisName: MORROW_ANVIL
+    Name: Anvil
+    Level: 275
+  - Id: 30915
+    AegisName: MORROW_WORKTABLE
+    Name: Worktable
+    Level: 275
+  - Id: 30916
+    AegisName: MORROW_COAL
+    Name: Coal
+    Level: 275
+  - Id: 30917
+    AegisName: MORROW_SCALES
+    Name: Scales
+    Level: 275
+  - Id: 30918
+    AegisName: MORROW_ARMOR
+    Name: Armor
+    Level: 275
+  - Id: 30919
+    AegisName: MORROW_NET
+    Name: Net
+    Level: 275
+  - Id: 30920
+    AegisName: MORROW_FISHBOX
+    Name: Box of Fish
+    Level: 275
+  - Id: 30921
+    AegisName: MORROW_FISH
+    Name: Fish
+    Level: 275
+  - Id: 30922
+    AegisName: MORROW_PARASOL
+    Name: Parasol
+    Level: 275
+  - Id: 30923
+    AegisName: MORROW_FISHSTALL
+    Name: Fish Stall
+    Level: 275
+  - Id: 30924
+    AegisName: MORROW_BED
+    Name: Bed
+    Level: 275
+  - Id: 30925
+    AegisName: MORROW_COT
+    Name: Cot
+    Level: 275
+  - Id: 30926
+    AegisName: MORROW_CLOCK
+    Name: Clock
+    Level: 275
+  - Id: 30927
+    AegisName: MORROW_KETTLE
+    Name: Kettle
+    Level: 275
+  - Id: 30928
+    AegisName: MORROW_BOARD
+    Name: Notices
+    Level: 275
+  - Id: 30929
+    AegisName: MORROW_DESK
+    Name: Desk
+    Level: 275
+  - Id: 30930
+    AegisName: MORROW_BIRDCAGE
+    Name: Pigeons
+    Level: 275
+  - Id: 30931
+    AegisName: MORROW_BOOKS
+    Name: Bookcase
+    Level: 275
+  - Id: 30932
+    AegisName: MORROW_MOREBOOKS
+    Name: Bookcase
+    Level: 275
+  - Id: 30933
+    AegisName: MORROW_BENCH
+    Name: Bench
+    Level: 275
+  - Id: 30934
+    AegisName: MORROW_CART
+    Name: Cart
+    Level: 275
+  - Id: 30935
+    AegisName: MORROW_HAY
+    Name: Hay
+    Level: 275
+  - Id: 30936
+    AegisName: MORROW_LOGS
+    Name: Firewood
+    Level: 275
+  - Id: 30937
+    AegisName: MORROW_SPADE
+    Name: Spade
+    Level: 275
+  - Id: 30938
+    AegisName: MORROW_WASHING
+    Name: Washing
+    Level: 275
+  - Id: 30939
+    AegisName: MORROW_MOREWASHING
+    Name: Washing
+    Level: 275
+  - Id: 30940
+    AegisName: MORROW_MIRROR
+    Name: Mirror
+    Level: 275
+  - Id: 30941
+    AegisName: MORROW_WARDROBE
+    Name: Wardrobe
+    Level: 275
+  - Id: 30942
+    AegisName: MORROW_HANGER
+    Name: Hat Stand
+    Level: 275
+  - Id: 30943
+    AegisName: MORROW_BLACKBOARD
+    Name: Blackboard
+    Level: 275
+  - Id: 30944
+    AegisName: MORROW_SCHOOLDESK
+    Name: Desk
+    Level: 275
+  - Id: 30945
+    AegisName: MORROW_STOOL
+    Name: Stool
+    Level: 275
+  - Id: 30946
+    AegisName: MORROW_DUMMY
+    Name: Dummy
+    Level: 275
+  - Id: 30947
+    AegisName: MORROW_HARP
+    Name: Harp
+    Level: 275
+  - Id: 30948
+    AegisName: MORROW_PIANO
+    Name: Piano
+    Level: 275
+  - Id: 30949
+    AegisName: MORROW_CHAIRS
+    Name: Bench
+    Level: 275
+  - Id: 30950
+    AegisName: MORROW_LAMP
+    Name: Lamp
+    Level: 275
   # The water on the anvil's face, when it all ends in a flood
   - Id: 31696
     AegisName: SURF

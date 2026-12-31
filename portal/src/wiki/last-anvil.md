@@ -1,10 +1,10 @@
 # The Last Anvil
 Updated: 2026-12-31
 Maps: a6_anvil, a6_end
-Also: The Anvil's Face, Word of Mouth, One Last Thing, The End, Happy Ending, Harbard, Last Straw, Epilogue, Happily Ever After, Star Hat, Supper leftovers
+Also: The Anvil's Face, Word of Mouth, One Last Thing, The Last Blow, The End, Happy Ending, Harbard, Last Straw, Epilogue, Happily Ever After, Star Hat, Supper leftovers
 
-The fifth area of the Last Anvil, for levels 271 to 275: a round hill under the stars, with an anvil on it as big as a house. Here's how to get in, how to make the great hammer work for you, how to finish the two quests, and how to
-put an end to The End. The places of the chests stay hidden until you click.
+The fifth area of the Last Anvil, for levels 271 to 275: a round hill under the stars, with an anvil on it as big as a house. Here's how to get in, how to make the great hammer work for you, how to finish the three quests, and
+how to put an end to The End. The places of the chests stay hidden until you click.
 
 :::fold The short version
 - Finish **Unfinished** in the Smithy, and then Harbard's next errand, **Word of Mouth**. After that the iron door in the chimney is open.
@@ -121,6 +121,36 @@ for any class: when you beat the last monster within 9 cells, you do 40% more da
 
 ![The End, on the anvil's face.](/img/wiki/anvil-the-end.webp)
 
+## The Last Blow
+
+This is the last part, and the story takes its name from it. Something's sitting on Harbard's anvil.
+
+1. Talk to **Harbard** in the yard of the Smithy, at 121, 47, once you've finished Word of Mouth.
+2. **Beat The End.** If it's down already, its gravestone brings it back for 40 Last Straws. It counts for everybody in your party
+   who's up there.
+3. When it's quiet, Harbard comes up himself. He's in the middle of the anvil's face, at 77, 52, and he's marked on your
+   minimap. He asks you a question, and you can only answer it once.
+4. Go to **Evenfall**. There's supper on the green, at 188, 214. Sit down.
+5. When you get up again, go to the door at the east end of the road, at 305, 186.
+
+:::spoiler What he asks you
+Whether you'd like to strike the last blow yourself, or hand him the hammer. The reward's the same. It decides your title, **The
+Last Blow** or **Slept Till Ten,** and what Harbard does with himself from then on. The first of your characters to do this
+gets their name on a sign.
+:::
+
+:::spoiler What's behind the door
+**Morrow.** It's Evenfall, the next morning. If you aren't level 275 yet it's still dark on the other side, and you can come back
+later. From the first time you go through, the guide has a page about it.
+:::
+
+You get a title, 10 Shard Dust, 5% of a level and your pick of 2 Anvil Tempering Stones, a Gold Key or a Warding Seal, and 300
+Legacy XP the first time on your account.
+
+![Harbard, on the anvil's face, at 77, 52.](/img/wiki/anvil-harbard.webp)
+
+![The door at the end of the road, at 305, 186.](/img/wiki/anvil-door.webp)
+
 ## What's hidden here
 
 There are two chests on the hill, and two more on the anvil. Each moves between its spots at midnight, and fills again.
@@ -132,6 +162,6 @@ They take a Gold Key.
 :::
 
 :::spoiler The anvil's chests
-- **The first:** At 17, 51, at 125, 78, at 62, 21 or at 68, 77.
-- **The second:** At 34, 72, at 32, 28 or at 34, 47.
+- **The first:** At 22, 51, at 123, 68, at 64, 80 or at 58, 26.
+- **The second:** At 34, 72, at 34, 33 or at 34, 56.
 :::

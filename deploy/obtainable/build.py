@@ -3,7 +3,8 @@ which search leaves out, and the ones only a calendar event brings, which show w
 
 A monster can be met when it spawns somewhere (database.json's maps, which include the instances' bosses), a Memory
 Instance's script spawns it, or it's one of this server's own (IDs from CUSTOM_MONSTERS), which scripts spawn in
-Ventures, side quests and events, except those still waiting for their dungeon (UNOPENED). An item can be had when:
+Ventures, side quests and events, except those still waiting for their dungeon (UNOPENED) and those that are only how an
+NPC or a thing looks (looks). An item can be had when:
 - a monster that can be met drops it, or drops it to players on a quest (database.json);
 - items.json names a source for it: quests, shops, crafting, the Hatter, the extra loot every kill rolls and so on;
 - a script npc/scripts_custom.conf loads gives it by number (getitem, makeitem and the like), or names one of this
@@ -105,6 +106,11 @@ def memory_monsters():
     return found
 
 
+def looks():
+    """The IDs of the monsters that are only how an NPC or a thing looks: their entries have no element and no HP."""
+    return {mob['Id'] for mob in hunt.load('db/import/mob_db.yml') if 'Element' not in mob and 'Hp' not in mob}
+
+
 def render():
     """obtainable.json's text."""
     db, sources = load('database.json'), load('items.json')['sources']
@@ -114,10 +120,11 @@ def render():
 
     # {monster ID: the events it belongs to, or NORMAL} for every monster players can meet.
     met = {}
-    memories = memory_monsters()
+    memories, only_looks = memory_monsters(), looks()
     for monster in db['monsters']:
         maps = {name for name, _ in monster['maps']}
-        if maps or monster['id'] in memories or monster['id'] >= CUSTOM_MONSTERS and monster['id'] not in UNOPENED:
+        if maps or monster['id'] in memories or (monster['id'] >= CUSTOM_MONSTERS
+                and monster['id'] not in only_looks and monster['id'] not in UNOPENED):
             met[monster['id']] = {key for key, prefix in prefixes.items()
                                   if maps and all(name.startswith(prefix) for name in maps)} or {NORMAL}
 

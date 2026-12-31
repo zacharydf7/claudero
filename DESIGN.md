@@ -1243,6 +1243,14 @@ to the next, so a new player always knows where to go and never has to look up a
 - The End (#313, last_anvil.txt): EndFight runs one of its four endings at a time, and S_Stop puts back everything that one
   changed. Its wall of water is 21 NPCs that walk five cells every half second, and whoever they reach is slid along.
 - At the highest level, the EXP a character would have earned adds up in #ExpAtCap (pc_gainexp), for Morrow's Mornings.
+  Every MORNING_EXP of it (pc.hpp) is one, #MwJob counts the ones given for each job, and #MwGifts the parcels after that.
+- The Last Blow (#313, last_blow.txt): The End goes on until the driven boss is gone, and F_BlowQuiet then calls Harbard up for
+  whoever's quest is on. #AnvilLegacy's 2048 says that somebody on the account has done it, which is what F_IsMorning asks.
+- Morrow (#313, morrow.txt) is a town without monsters. Everybody and everything in it that isn't there from the start is
+  cloaked and shown to each player by F_MorrowStands: a job's five props one by one ($@MwThing$, #MwJob), and the camp's people
+  who come with it ($@MwKeeper$, $@MwKeeps). Its night is for one player at a time (setnight), and lasts for a page of dialog.
+  #MwHome sends a death or a Butterfly Wing in the region there instead of to Selvage (F_ActHome). The band's list of tunes
+  (band_tunes.txt) is written by deploy/morrow/band.py.
 - Boss records (#313, bestiary.txt): F_BossRecord keeps an account's best time against each MVP, with its class, and the
   highest level it had. UMOB_FOUGHT is how long the fight took.
 - Sunday Best's bonuses depend on the day (F_DaysBlessing), so SundayBest recalculates whoever wears it at midnight.

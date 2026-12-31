@@ -1875,4 +1875,5 @@ a6_small.rsw#The Small Country#
 a6_smith.rsw#The Smithy#
 a6_anvil.rsw#The Last Anvil#
 a6_end.rsw#The Anvil's Face#
+a6_morrow.rsw#Morrow#
 // --- End of custom maps ---

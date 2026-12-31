@@ -9258,9 +9258,18 @@ void pc_gainexp(map_session_data *sd, block_list *src, t_exp base_exp, t_exp job
 
 	// Custom: what an account's characters earn at the highest level there is, for what comes after it (#313)
 	if (sd->status.base_level >= MAX_LEVEL && base_exp > 0 && !(exp_flag&2)) {
-		static const int32 earned = add_str("#ExpAtCap");
+		static const int32 earned = add_str("#ExpAtCap"), morrow = add_str("#Morrow");
+		const int64 before = pc_readaccountreg(sd, earned);
+		const int64 after = util::safe_addition_cap<int64>(before, base_exp, INT64_MAX);
 
-		pc_setaccountreg(sd, earned, util::safe_addition_cap<int64>(pc_readaccountreg(sd, earned), base_exp, INT64_MAX));
+		pc_setaccountreg(sd, earned, after);
+		// It fills Mornings, once the account has been to Morrow (morrow.txt), and says so every tenth of the way.
+		if (pc_readaccountreg(sd, morrow) && after / (MORNING_EXP / 10) > before / (MORNING_EXP / 10)) {
+			const std::string text = after / MORNING_EXP > before / MORNING_EXP ? "It's a new Morning. It's waiting for you in Morrow." :
+				"The next Morning is " + std::to_string(after % MORNING_EXP * 100 / MORNING_EXP) + "% full.";
+
+			clif_messagecolor(sd, color_table[COLOR_LIGHT_YELLOW], text.c_str(), false, SELF);
+		}
 	}
 
 	nextb = pc_nextbaseexp(sd);

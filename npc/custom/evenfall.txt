@@ -54,9 +54,14 @@ OnInit:
 
 //===== What there is to look at =============================
 a6_even,188,214,4	script	Supper#ev	CLEAR_NPC,{
+	callfunc "F_BlowSupper";	// The Last Blow (last_blow.txt)
 	mes "^777777A long table, with a white cloth on it, set for twelve. The bread's still warm. There's a card at " +
 		"every place, and they're all blank.^000000";
 	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90629) == 1 && A6Handle && !(A6Handle & 4)";
+	end;
 }
 a6_even,206,202,4	script	Well#ev	CLEAR_NPC,{
 	mes "^777777A long way down there's a bit of sky, the color of a peach, and somebody looking over the edge. " +
@@ -64,10 +69,15 @@ a6_even,206,202,4	script	Well#ev	CLEAR_NPC,{
 	close;
 }
 a6_even,305,186,4	script	The Door#ev	CLEAR_NPC,{
+	callfunc "F_BlowDoor";	// The Last Blow (last_blow.txt)
 	mes "^777777A wall, as far as you can see both ways, and a door in it. There's a brass plate where the handle " +
 		"goes, and ^0000FFfour holes for four screws^777777. There isn't a handle.^000000";
 	mes "^777777Somebody oils the hinges.^000000";
 	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90629) == 1 && A6Handle & 4";
+	end;
 }
 a6_even,193,30,4	script	Mill Road#ev	2_BOARD1,{
 	mes "\"^0000FFTO THE MILL.^000000\"";

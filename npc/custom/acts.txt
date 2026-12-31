@@ -30,15 +30,26 @@ OnPCLoadMapEvent:
 		.@i = callfunc("F_ActArea", .@act, .@map$);
 		if (.@i >= 0) {
 			setd "#A" + .@act + "Reached", getd("#A" + .@act + "Reached") | 1 << .@i;
-			// Dying or a Butterfly Wing anywhere in an act returns to its camp, by its waypoint (waypoint 0).
+			callfunc "F_ActHome", .@act;
 			.@p$ = "$@A" + .@act;
-			savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
 			announce getd("$@A" + .@act + "Names$[" + .@i + "]"), bc_self, 0xFFE070;
 			callfunc "F_AreaPower", getd(.@p$ + "MinLevel[" + .@i + "]"), getd(.@p$ + "MaxLevel[" + .@i + "]");
 			end;
 		}
 	}
 	end;
+}
+
+// F_ActHome <act>: where dying or a Butterfly Wing anywhere in an act takes the attached character: its camp, by its
+// waypoint (waypoint 0), or, for the Unmade, Morrow, if they've chosen that there (#MwHome, morrow.txt).
+function	script	F_ActHome	{
+	if (getarg(0) == 6 && #MwHome && checkquest(90629) == 2) {
+		savepoint "a6_morrow", 206, 196;
+		return;
+	}
+	.@p$ = "$@A" + getarg(0);
+	savepoint getd(.@p$ + "WaypointMaps$[0]"), getd(.@p$ + "WaypointX[0]"), getd(.@p$ + "WaypointY[0]");
+	return;
 }
 
 // F_AreaPower <min level>, <max level>: the area banner's power line for the current map, a hint when it takes much
@@ -579,7 +590,7 @@ OnInit:
 	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
 	// against db/import/quest_db.yml.
-	setarray .Main[1], 12, 4, 4, 4, 4, 28;
+	setarray .Main[1], 12, 4, 4, 4, 4, 29;
 	setarray .Side[1], 120, 70, 75, 16, 30, 22;
 	end;
 

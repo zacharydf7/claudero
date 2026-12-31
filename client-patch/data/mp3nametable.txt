@@ -2019,4 +2019,5 @@ a6_small.rsw#bgm\\evermore_a1_hunters_rest.mp3#
 a6_smith.rsw#bgm\\106.mp3#
 a6_anvil.rsw#bgm\\106.mp3#
 a6_end.rsw#bgm\\124.mp3#
+a6_morrow.rsw#bgm\\114.mp3#
 // --- End of custom maps ---

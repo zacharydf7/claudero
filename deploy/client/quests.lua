@@ -2575,6 +2575,13 @@ QuestInfoList[90624] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[90629] = {
+	Title = "The Last Blow",
+	Description = {
+		"The End is sitting on the anvil that ^0000FFHarbard^000000 needs for one more blow. Beat it, on the anvil's face, up the side of the Last Anvil's hill. If somebody has been there before you, its gravestone brings it back. Then Harbard comes up himself, with the door handle. After that there's supper in ^0000FFEvenfall^000000, on the green, and then there's ^0000FFthe door^000000 at the east end of the road."
+	},
+	Summary = "The Last Anvil"
+}
 QuestInfoList[90628] = {
 	Title = "The Last Blow: Word of Mouth",
 	Description = {

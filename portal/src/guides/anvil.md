@@ -196,6 +196,8 @@ takes five.
 10. **Word of Mouth** (Harbard, in the Smithy, after Unfinished): five guests for supper, and what they have to say to him.
 11. **One Last Thing** (One Last Thing, on the hilltop, after Word of Mouth): three bent nails, and only one hammer that's big
     enough.
+12. **The Last Blow** (Harbard, in the Smithy, after Word of Mouth): The End, a door handle that wants one more blow, and
+    supper.
 
 The walkthroughs of [Evenfall](/wiki/evenfall), [the Hammermill](/wiki/hammermill), [the Small Country](/wiki/small-country),
 [the Smithy](/wiki/smithy) and [the hilltop](/wiki/last-anvil) take you through all of them.

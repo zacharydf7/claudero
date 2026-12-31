@@ -17,12 +17,12 @@ Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vaul
 (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
 World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
 a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil
-(a6_even, a6_mill, a6_small, a6_smith, a6_anvil and a6_end), the Proving Hall (a6_prove), the Long Game (ws_board),
-the Blank Page (ws_blank), the acts' instances (a1_deep to a5_deep), the Ventures (a1_feast, a4_mines, dra_hoard,
-tou_ring, a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to ws_geffen), the Reckoning Ring (a4_ring),
-the Gathering Garden (garden), the Training Grounds (drill_yard) and the Lady's guest room (a1_guest) are maps of our
-own, built from official tiles and models. Their textures and changed models are in the hubs, market, manor, fields,
-act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep,
+(a6_even, a6_mill, a6_small, a6_smith, a6_anvil and a6_end), Morrow (a6_morrow), the Proving Hall (a6_prove), the Long
+Game (ws_board), the Blank Page (ws_blank), the acts' instances (a1_deep to a5_deep), the Ventures (a1_feast, a4_mines,
+dra_hoard, tou_ring, a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to ws_geffen), the Reckoning Ring
+(a4_ring), the Gathering Garden (garden), the Training Grounds (drill_yard) and the Lady's guest room (a1_guest) are
+maps of our own, built from official tiles and models. Their textures and changed models are in the hubs, market, manor,
+fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still, vacant, anvil, blank, deep,
 venture, star and side folders of texture/ and model/. All but the manor take only their music, unless they have a
 track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of. The minimaps of the
 official 1@gl_prq, 1@spa2, 1@tcamp and 1@thts to 8@thts, which the client has none for, are drawn from their grounds'
@@ -539,6 +539,8 @@ CLONES += rift_clones(9)[4:]
 CLONES += [("a6_even", "hu_fild01", "Evenfall", 99), ("a6_mill", "ein_fild06", "The Hammermill", 86),
            ("a6_small", "pay_arche", "The Small Country", "evermore_a1_hunters_rest"), ("a6_smith", "thor_v03", "The Smithy", 106),
            ("a6_anvil", "thor_v03", "The Last Anvil", 106), ("a6_end", "tha_t12", "The Anvil's Face", 124)]
+# Morrow is Evenfall the next morning (#313), so it has Evenfall's own original, and Moscovia's music.
+CLONES += [("a6_morrow", "hu_fild01", "Morrow", 114)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

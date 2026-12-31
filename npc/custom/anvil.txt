@@ -323,7 +323,7 @@ a6_camp,42,43,4	script	Signpost#a6	CLEAR_NPC,{
 
 // What the story brings to the lane (F_SelvageGrows, loose_roots.txt, by #AnvilLegacy): Harbard has mended the lamp,
 // after the shift at the mill One More sends a loaf up, after The World at Knee Height there's a hill, after
-// Unfinished a list, of whom he'd ask, and after Word of Mouth a basket.
+// Unfinished a list, of whom he'd ask, after Word of Mouth a basket, and after The Last Blow a jar.
 a6_camp,33,46,4	script	Lamp#gr	4_ENERGY_YELLOW,{
 	mes "^777777A lamp by the bench. It used to be broken. There's a label on the handle: \"Nearly done. H.\" It's " +
 		"lit.^000000";
@@ -366,6 +366,15 @@ OnInit:
 a6_camp,37,43,4	script	Basket#gr	4_EP17_BASKET,{
 	mes "^777777A basket, with five napkins in it, all of them used, half a loaf, and a fish bone. There's a card on the " +
 		"handle, with a chair drawn on it, and under that: \"^0000FFSAME TIME THURSDAY.^777777\"^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a6_camp,38,41,4	script	Jar#gr	4_ENERGY_WHITE,{
+	mes "^777777A jam jar. There's light in it, and it isn't orange. There's a label on it: \"^0000FFTHIS MORNING'S. " +
+		"KEEP THE LID ON.^777777\" And under that: \"H.\"^000000";
 	close;
 
 OnInit:

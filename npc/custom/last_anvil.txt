@@ -522,8 +522,11 @@ S_Fight:
 		getunitdata .Boss, .@mob;
 	if (.@mob[UMOB_HP] <= 0)
 		.Boss = 0;
-	if (.Boss != .@last)
+	if (.Boss != .@last) {
 		callsub S_Rested;
+		if (.@last)
+			callfunc "F_BlowQuiet";	// Harbard comes up for whoever has the last part of his story (last_blow.txt)
+	}
 	if (!.Boss)
 		return;
 	.@near = callfunc("F_Living", .Map$, .X, .Y, .Range);

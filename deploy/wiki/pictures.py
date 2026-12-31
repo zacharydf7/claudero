@@ -173,6 +173,7 @@ PLACES = {
     'small-country-feet': ('small_country', 'Mind Your Feet#sc'),
     'smithy-harbard': ('smithy', 'Harbard#sm'),
     'anvil-one-last-thing': ('last_anvil', 'One Last Thing#an'), 'anvil-nail': ('last_anvil', 'Bent Nail#1'),
+    'anvil-harbard': ('last_blow', 'Harbard#lb'), 'anvil-door': ('evenfall', 'The Door#ev'),
     'house-fairplay': ('house_rules', 'Fair Play#hr'),
     'thor-dozer': ('thor_base', 'Private Dozer#tb'), 'thor-valve': ('thor_base', 'Valve 2#tbvalve1'),
     'places-liv': ('lantern_rise', 'Liv#pl'), 'places-crane': ('lantern_rise', 'Crane Hand#pl3'),

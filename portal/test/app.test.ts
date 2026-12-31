@@ -269,7 +269,7 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
       parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood."),
-      parseGuide("troves", "# Troves\n\nPots.")],
+      parseGuide("troves", "# Troves\n\nPots."), parseGuide("morrow", "# Morrow\n\nIt's morning.")],
     wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
     builds: loadBuildGuides(),
@@ -408,6 +408,16 @@ test("guide_ShouldCountTheTrovesOfEachKind_WhenTheAccountHasOpenedSome", async (
   store.accountNumberVars.set(2000000, new Map([["#Troves", [6, 4, 0, 2]]]));
   const body = await (await get("/guide/troves", cookie)).text();
   assert.match(body, /opened 6: Coin Pot 4, Shard Geode 0, Smith&#39;s Stash 2, Stray Parcel 0, Trophy Post 0, King&#39;s Hoard 0\./);
+});
+
+test("guide_ShouldCountTheMornings_WhenTheAccountHasBeenToMorrow", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#ExpAtCap", [75_000_000_000]]]));
+  assert.equal((await get("/guide/morrow", cookie)).status, 404);
+  store.accountNumberVars.set(2000000, new Map([["#Morrow", [1]], ["#ExpAtCap", [75_000_000_000]], ["#MwJob", [3, 0, 1]], ["#MwGifts", [1]]]));
+  const body = await (await get("/guide/morrow", cookie)).text();
+  assert.match(body, /You have 2 Mornings to give, and the next one is 50% full\. You(?:&#39;|')ve given 4 of 60: a storehouse \(3 of 5\), a kitchen \(0 of 5\), a bell \(1 of 5\)/);
 });
 
 test("guide_ShouldOpenOnlyForItsOwnBit_WhenTheFeatureIsOneOfABitmask", async () => {

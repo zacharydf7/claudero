@@ -4465,34 +4465,34 @@ OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
 		"The Inkwell", "Evenfall", "The Hammermill", "The Small Country",
-		"The Smithy", "The Last Anvil", "The Anvil's Face";
+		"The Smithy", "The Last Anvil", "The Anvil's Face", "Morrow";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251, 255, 259, 263, 267, 271, 273;
+		251, 255, 259, 263, 267, 271, 273, 0;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255, 259, 263, 267, 271, 275, 275;
+		255, 259, 263, 267, 271, 275, 275, 0;
 	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
 	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
 	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
 	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt), the
 	// Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
 	// Anvil opens with Mind the Blow (anvil.txt), the Hammermill with No Such Address, and the Small Country with Hired
-	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt), and
-	// the way up its chimney with Word of Mouth (last_anvil.txt).
+	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt), the way up its chimney
+	// with Word of Mouth (last_anvil.txt), and the way to Morrow with The Last Blow (last_blow.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619, 90623, 90624, 90625, 90626, 90628, 90628;
+		90616, 90618, 90619, 90623, 90624, 90625, 90626, 90628, 90628, 90629;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103, 214, 190, 46, 44, 129, 106;
+		103, 214, 190, 46, 44, 129, 106, 214;
 	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172, 258,
-		204, 54, 31, 25;
+		204, 54, 31, 25, 172;
 	end;
 }
 
@@ -4521,6 +4521,7 @@ a6_small,46,208,4	duplicate(Waypoint)	Waypoint#519	1_JOURNEY_STONE_D,3,3
 a6_smith,44,58,4	duplicate(Waypoint)	Waypoint#520	1_JOURNEY_STONE_D,3,3
 a6_anvil,129,31,4	duplicate(Waypoint)	Waypoint#521	1_JOURNEY_STONE_D,3,3
 a6_end,106,25,4	duplicate(Waypoint)	Waypoint#522	1_JOURNEY_STONE_D,3,3
+a6_morrow,214,176,4	duplicate(Waypoint)	Waypoint#523	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from
@@ -4534,7 +4535,8 @@ a6_end,106,25,4	duplicate(Waypoint)	Waypoint#522	1_JOURNEY_STONE_D,3,3
 // and in the east of that the ink has come through from the Inkwell (drawer.txt). Down the lane in the southwest of
 // Selvage it's Evenfall, at the end of its road south the Hammermill, and over the bridge in that one's east the Small
 // Country, in the barn. The barn's back door, in the east, leads across the yard to the Smithy. Up its
-// chimney it's the Last Anvil itself, and up the side of that the anvil's face.
+// chimney it's the Last Anvil itself, and up the side of that the anvil's face. Behind the door at the end of Evenfall's
+// road it's Morrow (last_blow.txt), and both of Morrow's roads lead back to yesterday, which is Evenfall.
 a6_camp,80,27,0	warp	a6_camp_heart	3,1,a5_heart,168,21
 a6_camp,80,137,0	warp	a6_camp_roots	3,1,a6_roots,60,286
 a6_roots,60,293,0	warp	a6_roots_camp	2,1,a6_camp,80,131
@@ -4571,6 +4573,8 @@ a6_smith,12,48,0	warp	a6_smith_small	1,2,a6_small,378,196
 a6_anvil,120,22,0	warp	a6_anvil_smith	1,1,a6_smith,118,54
 a6_anvil,120,114,0	warp	a6_anvil_end	2,1,a6_end,112,25
 a6_end,112,30,0	warp	a6_end_anvil	3,3,a6_anvil,120,109
+a6_morrow,18,190,0	warp	a6_morrow_even	1,1,a6_even,298,184
+a6_morrow,190,18,0	warp	a6_morrow_mill	2,1,a6_even,190,27
 
 //===== Selvage ==============================================
 // A camp on the edge of the world. Everyone stands where they do in every hub: the Kafra, Healer, waypoint and shrine
@@ -4583,6 +4587,7 @@ a6_camp,75,81,4	script	Kafra Employee::kaf_a6_camp	112,{
 	mes "Welcome to Selvage! They told me it was a transfer to the coast.";
 	mes "The Kafra Services are always here to support you. Even here. How can I help?";
 	callfunc "F_Kafra", 5, 11, 0, 40, 800;
+	#MwHome = false;	// rather than Morrow (morrow.txt)
 	savepoint "a6_camp", 80, 74, 1, 1;
 	callfunc "F_KafEnd", 0, 1, "at Selvage";
 }

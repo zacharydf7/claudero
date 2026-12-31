@@ -22206,6 +22206,25 @@ BUILDIN_FUNC(completequest)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Makes it night or day for one player, until they load a map or it changes for everybody (pc_daynight_timer_sub).
+///
+/// setnight <0 or 1>{,<char_id>}
+BUILDIN_FUNC(setnight)
+{
+	map_session_data *sd;
+
+	if (!script_charid2sd(3, sd))
+		return SCRIPT_CMD_FAILURE;
+
+	const bool dark = script_getnum(st, 2) != 0;
+
+	if (sd->state.night != dark) {
+		sd->state.night = dark;
+		clif_status_load(sd, EFST_SKE, dark);
+	}
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Completes every quest in an array, those the player never took included (quest_finish).
 ///
 /// finishquests <array>
@@ -30019,6 +30038,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(erasequest, "i?"),
 	BUILDIN_DEF(completequest, "i?"),
 	BUILDIN_DEF(finishquests, "r"),
+	BUILDIN_DEF(setnight, "i?"),
 	BUILDIN_DEF(checkquest, "i??"),
 	BUILDIN_DEF(isbegin_quest,"i?"),
 	BUILDIN_DEF(changequest, "ii?"),
