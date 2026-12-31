@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'deploy'))
-from maps import BLANK, BOARD, LIMBO, OBLIVION, WAYSTONES, read_cache  # noqa: E402
+from maps import BLANK, BOARD, FIELD, LIMBO, OBLIVION, RAGNAROK, WAYSTONES, read_cache  # noqa: E402
 from stars.build import walk_steps  # noqa: E402
 from waystones import (  # noqa: E402
     BOSS_ROOM, CATALYST_LEAST, CATALYSTS, NAME_TABLE, OPTION_DB, REACH, THRONES, WARD_ROOM, WARD_SIDES, WARD_WALK,
@@ -16,10 +16,11 @@ from waystones import (  # noqa: E402
 SCRIPT = (ROOT / 'npc/custom/waystone_maps.txt').read_text(encoding='utf-8')
 INSTANCES = (ROOT / 'db/import/instance_db.yml').read_text(encoding='utf-8')
 CACHE = read_cache(ROOT / 'db/import/map_cache.dat')
-MAPS = [*WAYSTONES, *LIMBO, *OBLIVION]
-ARENAS = {BOARD[0], BLANK[0]}    # only their guardians are ever faced there
+MAPS = [*WAYSTONES, *LIMBO, *OBLIVION, *RAGNAROK]
+ARENAS = {BOARD[0], BLANK[0], FIELD[0]}    # only their guardians are ever faced there
 # Each map's number in the script: the arenas come after their own band's maps.
-NUMBERS = {name: number for number, (name, *_) in enumerate([*WAYSTONES, *LIMBO, BOARD, *OBLIVION, BLANK], 1)}
+NUMBERS = {name: number for number, (name, *_) in enumerate(
+    [*WAYSTONES, *LIMBO, BOARD, *OBLIVION, BLANK, *RAGNAROK, FIELD], 1)}
 
 
 def walkable_cells(name):
@@ -87,6 +88,35 @@ class WaystoneMapsTest(unittest.TestCase):
                              for name in ('BlankX', 'BlankY', 'FieldSize'))
         self.assertEqual({(x, y) for x in range(west, west + 3 * size) for y in range(south, south + 3 * size)}
                          - walkable_cells(BLANK[0]), set())
+
+    def test_last_field_should_be_open_ground_when_given_its_lanes(self):
+        # The riders go from one end to the other, and nobody can stand where none of them comes by.
+        script = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        west, south, lanes, wide, long, rides = (int(re.search(r'\$@Way%s = (\d+);' % name, script)[1]) for name in (
+            'PitchX', 'PitchY', 'Lanes', 'LaneWide', 'LaneLong', 'Rides'))
+        self.assertEqual(long % rides, 0)
+        ground = walkable_cells(FIELD[0])
+        self.assertEqual({(x, y) for x in range(west, west + long) for y in range(south, south + lanes * wide)} - ground,
+                         set())
+        self.assertEqual({at for at in ground if not west <= at[0] < west + long
+                          or not south - wide <= at[1] < south + (lanes + 1) * wide}, set())
+
+    def test_ragnarok_maps_should_have_what_their_areas_have_when_a_run_opens(self):
+        for source, area, pattern in (
+                ('small_country', 'small', r'^{}_small,(\d+,\d+),4\tduplicate\(SmallPiece\)\t(\w+#\d-\d+)w?\t(\d+)$'),
+                ('smithy', 'smith', r'^{}_smith,(\d+,\d+),4\tduplicate\(SmithHearth\)\t(Hearth#\d)w?\tCLEAR_NPC$')):
+            with self.subTest(area=area):
+                script = (ROOT / f'npc/custom/{source}.txt').read_text(encoding='utf-8')
+                real, copy = (re.findall(pattern.format(act), script, re.M) for act in ('a6', 'ws'))
+                self.assertGreaterEqual(len(real), 8)
+                self.assertEqual(real, copy)
+        for source, name in (('evenfall', 'EvenShade'), ('hammermill', 'MillRace'), ('small_country', 'SmallPiece'),
+                             ('smithy', 'SmithHearth'), ('last_anvil', 'GreatHammer')):
+            with self.subTest(script=name):
+                script = (ROOT / f'npc/custom/{source}.txt').read_text(encoding='utf-8')
+                self.assertRegex(script, rf'\nws_\w+,\d+,\d+,\d\tduplicate\({name}\)\t')
+                body = script[script.index(f'\tscript\t{name}\t'):]
+                self.assertIn('\nOnInstanceInit:\n', body[:body.index('\n}\n')])
 
     def test_oblivion_maps_should_have_what_their_areas_have_when_a_player_uses_it(self):
         for source, pattern in (('long_desk', r'^{}_desk,(\d+,\d+),0\tduplicate\(InkPuddle\)[^\n]*(HIDDEN_NPC,2,2)$'),
@@ -212,7 +242,7 @@ class WaystoneTiersTest(unittest.TestCase):
         items = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
         info = (ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('latin-1')
         ids = [int(i) for i in re.search(r'setarray \$@WayItem\[1\], ([\d,\s]+);', stones).group(1).split(',')]
-        self.assertEqual(len(ids), 40)
+        self.assertEqual(len(ids), 45)
         for tier, item in enumerate(ids, 1):
             with self.subTest(tier=tier):
                 self.assertRegex(items, r'- Id: %d\s+AegisName: Waystone_%d\s+Name: Waystone \(Tier %d\)'
@@ -227,7 +257,8 @@ class WaystoneTiersTest(unittest.TestCase):
                 self.assertEqual('Strife Waystone' in entry, 20 < tier <= 25)
                 self.assertEqual('Revision Waystone' in entry, 25 < tier <= 30)
                 self.assertEqual('Limbo Waystone' in entry, 30 < tier <= 35)
-                self.assertEqual('Oblivion Waystone' in entry, tier > 35)
+                self.assertEqual('Oblivion Waystone' in entry, 35 < tier <= 40)
+                self.assertEqual('Ragnarok Waystone' in entry, tier > 40)
 
     def test_bag_waystones_should_check_the_hell_gate_when_they_open_a_run(self):
         for name in ('waystones.txt', 'ventures.txt'):
@@ -265,7 +296,7 @@ class WaystoneTiersTest(unittest.TestCase):
         exp = [int(n) for n in re.search(r'setarray \$@WayExp\[1\], ([\d,\s]+);', stones)[1].split(',')]
         self.assertEqual(len(exp), tiers)
         self.assertEqual(exp, sorted(exp))
-        paid = re.search(r'setarray \$@WayStones\[11\], ([\d, ]+);', stones)[1].split(',')
+        paid = re.search(r'setarray \$@WayStones\[11\], ([\d,\s]+);', stones)[1].split(',')
         self.assertEqual(10 + len(paid), tiers)
 
     def test_guardians_should_outlast_every_map_boss_of_their_band_when_called(self):
@@ -282,6 +313,35 @@ class WaystoneTiersTest(unittest.TestCase):
                 level, hp = re.search(r'- Id: %s\n.*?Level: (\d+)\n\s+Hp: (\d+)' % mob, mobs, re.S).groups()
                 self.assertEqual(int(level), 99)  # the level F_WayBoss raises $@WayBossHigh from
                 self.assertGreaterEqual(int(hp), most * raised[band] // 100)
+
+    def test_guardians_hp_should_fit_in_32_bits_when_a_corrupted_waystone_adds_the_most(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        power = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')
+        curve = [0, *map(int, re.search(r'setarray \$@PowerCurve\[1\], ([\d,\s]+);', power)[1].split(','))]
+        adds = int(re.search(r'setarray \$@WayModHigh, \d+, +(\d+)', stones)[1]) * 3 // 2
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        for band, mob in enumerate(re.search(r'setarray \$@WayGuardian\[1\], ([\d, ]+);', stones)[1].split(', '), 1):
+            with self.subTest(guardian=mob):
+                hp = int(re.search(r'- Id: %s\n.*?Hp: (\d+)' % mob, mobs, re.S)[1])
+                level = 98 + 4 * 5 * band  # F_WayLevel, at the band's last tier
+                self.assertLess(hp * curve[level] // curve[99] * (100 + adds) // 100, 2 ** 32)  # setunitdata's UMOB_MAXHP
+
+    def test_scaled_hp_should_stay_within_64_bits_when_a_corrupted_waystone_brings_out_the_end(self):
+        class Int64(int):  # a product past 64 bits ends the script (op_2num, script.cpp)
+            def __mul__(self, other):
+                product = Int64(int(self) * int(other))
+                assert product < 2 ** 63, f'{self} * {other}'
+                return product
+            def __floordiv__(self, other):
+                return Int64(int(self) // int(other))
+
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        clamp, share = re.search(r'\.@hp = min\((\d+), \.@hp\);.*?UMOB_HP, max\(1, (.*?)\);\n', stones, re.S).groups()
+        end = int(re.search(r'- Id: \d+\n    AegisName: A6_THE_END\n.*?Hp: (\d+)', mobs, re.S)[1])
+        for name, value in (('.@hp', 'hp'), ('.@u[UMOB_HP]', 'end'), ('.@u[UMOB_MAXHP]', 'end'), ('/', '//')):
+            share = share.replace(name, value)
+        self.assertEqual(eval(share, {'hp': Int64(clamp), 'end': Int64(end)}), int(clamp))
 
     def test_afflictions_should_leave_healing_and_script_damage_working_when_called(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
@@ -408,6 +468,48 @@ class WaystoneTiersTest(unittest.TestCase):
             with self.subTest(map=shown):
                 said = guide.split(f'**{shown.split(": ")[1]}:** ')[1]
                 self.assertTrue(said.lower().startswith(line.lower()), said[:len(line)])
+
+    def test_ragnarok_guide_should_give_the_scripts_numbers_when_read(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        struck = {name: int(value) for name, value in re.findall(
+            r'constexpr \w+ (\w+) = (\d+);', (ROOT / 'src/map/struck.hpp').read_text(encoding='utf-8'))}
+        self.assertIn(f"Every {struck['HALLMARK_EVERY'] // 1000} seconds it marks the ground", guide)
+        self.assertEqual(struck['HALLMARK_WARNS'], 1500)
+        self.assertIn(f"takes {struck['HALLMARK_HURTS']}% of your Max HP", guide)
+        self.assertIn(f"no MRES for {struck['STRUCK_LASTS'] // 1000} seconds", guide)
+        self.assertEqual((struck['RIVAL_LOSES'], struck['RIVAL_WORTH'], struck['HALLMARK_WORTH']), (50, 2, 2))
+        self.assertIn("It loses half its HP, and gives four times the EXP and drops of an ordinary one", guide)
+        self.assertIn("if ('Packed++ % 3 == 0)\n\t\t\tcallfunc \"F_WayRival\", getarg(0);", stones)
+        lines = re.search(r'setarray \$@WayRagnarokMap\$, (.*?);', stones, re.S)[1]
+        lines = re.findall(r'"([^"]*)"', re.sub(r'"\s*\+\s*"', '', lines))
+        self.assertEqual(len(lines), len(RAGNAROK))
+        for line, (_name, _source, shown, _start) in zip(lines, RAGNAROK):
+            with self.subTest(map=shown):
+                said = guide.split(f'**{shown.split(": ")[1]}:** ')[1]
+                self.assertTrue(said.lower().startswith(line.lower()), said[:len(line)])
+
+    def test_ragnarok_guardian_guide_should_give_the_scripts_numbers_when_read(self):
+        stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
+        guide = ' '.join((ROOT / 'portal/src/guides/waystones.md').read_text(encoding='utf-8').split())
+        pitch = stones[stones.index('function\tscript\tF_WayPitch\t'):stones.index("// Ironmaul's hammer, where it lies")]
+        back, there = (int(ticks) // 4 for ticks in re.search(r"'PitchTick >= \('Back \? (\d+) : (\d+)\)", pitch).groups())
+        fast, slow = (int(ticks) // 4 for ticks in re.search(r"'PitchTick >= \('Phase == 3 \? (\d+) : (\d+)\)", pitch).groups())
+        own, others = re.search(r"== 'Boss \? (\d+) : (\d+)\)", pitch).groups()
+        hurt = re.search(r'"F_Struck", \.@who\[\.@i\], (\d+),', pitch)[1]
+        struck = int(re.search(r'SC_STRUCK, (\d+),', pitch)[1]) // 1000
+        brief = stones[stones.index('"It has riders.'):stones.index('setarray $@WayGuardShout75$')]
+        brief = re.sub(r'"\s*\+\s*"', '', brief)
+        self.assertEqual(hurt, others)
+        self.assertIn(f'{there} seconds later the riders come down them, and whoever they pass loses {hurt}% of their HP. {slow} '
+                      'seconds after that', guide)
+        self.assertIn(f'it loses {own}% of its HP and is Struck for {struck} seconds. Other monsters lose {others}%', guide)
+        self.assertIn(f'come back {back} seconds later through the other four', guide)
+        self.assertIn(f'it calls the next ones after {fast} seconds', guide)
+        self.assertIn(f"{there} seconds later the riders come down them: whoever's in one loses {hurt}% of their HP", brief)
+        self.assertIn(f'it loses {own}% of its HP and is Struck for {struck} seconds', brief)
+        self.assertIn(f'come down " +\n\t\t\t"the marked lanes in {there} seconds!)', pitch)
+        self.assertIn(f'through the other four lanes in {back} " +\n\t\t\t"seconds!)', pitch)
 
     def test_oblivion_guardian_guide_should_give_the_scripts_numbers_when_read(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')

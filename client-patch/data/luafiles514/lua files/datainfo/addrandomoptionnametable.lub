@@ -1004,6 +1004,11 @@ NameTable_VAR = {
 	[EnumVAR.VAR_WAYMAP_UNDER[1]] = "Map: Underfoot",
 	[EnumVAR.VAR_WAYMAP_DRAWER[1]] = "Map: The Bottom Drawer",
 	[EnumVAR.VAR_WAYMAP_INK[1]] = "Map: The Inkwell",
+	[EnumVAR.VAR_WAYMAP_EVEN[1]] = "Map: Evenfall",
+	[EnumVAR.VAR_WAYMAP_MILL[1]] = "Map: The Hammermill",
+	[EnumVAR.VAR_WAYMAP_SMALL[1]] = "Map: The Small Country",
+	[EnumVAR.VAR_WAYMAP_SMITH[1]] = "Map: The Smithy",
+	[EnumVAR.VAR_WAYMAP_ANVIL[1]] = "Map: The Last Anvil",
 
 	-- End of the generated skill bonuses
 	[EnumVAR.EnumVAR_LAST[1]] = "END"

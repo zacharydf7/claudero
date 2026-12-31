@@ -53,14 +53,14 @@ ARCHIVES = {
         r"data/((texture/유저인터페이스/map/)?(market|a1_ember\d+|a2_(glass\d+|sealed)|a3_(tide\d+|shrine)"
         r"|a4_(soul|crypt)\d+|a5_(isles|coil|rime|vault\d+|works|beds|heart)|a6_(roots|vale\d|ground|draft|gnawed)|root_(wood|sand|sea|still|end))\.(gat|gnd|rsw|bmp)"
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
-    # The Standstill, the Vacancy, the Last Anvil, Selvage, which leads to all three, the Blank Page, the Ventures, the
-    # six classic Waystones, the Reckoning Ring, the Gathering Garden, the Training Grounds and the Lady's guest room.
-    # Every other minimap is here too, to keep patch.grf under its size limit: this is the smallest archive.
+    # The Standstill, the Vacancy, the Last Anvil, Selvage, which leads to all three, the Blank Page, the Last Field, the
+    # Ventures, the six classic Waystones, the Reckoning Ring, the Gathering Garden, the Training Grounds and the Lady's
+    # guest room. Every other minimap is here too, to keep patch.grf under its size limit: this is the smallest archive.
     "still.grf": re.compile(
         r"data/((a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house"
         r"|even|mill|small|smith|anvil|end|morrow|table)"
         r"|a1_feast|a4_mines|dra_hoard|tou_ring|a2_caravan|a3_temple|a5_abbey|a4_ring|garden|drill_yard|a1_guest"
-        r"|ws_(church|payon|clock|pyramid|ship|geffen))\.(gat|gnd|rsw)"
+        r"|ws_(church|payon|clock|pyramid|ship|geffen|field))\.(gat|gnd|rsw)"
         r"|texture/유저인터페이스/map/.+\.bmp|(texture|model)/(still|vacant|anvil|blank|venture|star|side)/.+)"),
 }
 GENERATED = {"patch.grf", *ARCHIVES, "iro.grf", "data.ini", "data/clientinfo.xml", "data/sclientinfo.xml",

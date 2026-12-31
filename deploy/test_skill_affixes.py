@@ -68,7 +68,7 @@ class SkillAffixTests(unittest.TestCase):
             self.assertEqual(ledger[option], name)
             self.assertEqual(enum[name], option)
             self.assertIn(name, names)
-        # The Limbo and Oblivion Waystones' maps aren't rolled (waystones.txt).
+        # The Limbo, Oblivion and Ragnarok Waystones' maps aren't rolled (waystones.txt).
         rolled = {option for option, name in options.items() if not name.startswith('VAR_WAYMAP_')}
         # Every rolled option appears in an S_ClassSkill call, so it rolls only for its class line, or in the S_Trait
         # call, so it rolls only for fourth classes.

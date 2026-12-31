@@ -396,7 +396,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
     .split("function\tscript\tF_WayKill")[1];
   const guide = readFileSync(new URL("../src/guides/waystones.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const chances = script.match(/\.@chance = \.@mvp \? (\d+) : \(\.@boss \? (\d+) : \(.*? \? (\d+) : (\d+)\)\);/)!;
-  const TIERS = 40;
+  const TIERS = 45;
   const [mvp, boss, elite, ordinary] = chances.slice(1).map((n) => (1000 / Number(n)).toLocaleString("en-US"));
   assert.ok(guide.includes(`an ordinary monster 1 time in ${ordinary}, an elite 1 time in ${elite}, a mini-boss 1 time `
     + `in ${boss} and an MVP 1 time in ${mvp}.`));
@@ -406,7 +406,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   const areas = [
     /^a1_ember/, /^a2_(glass|sealed)/, /^a3_(tide|shrine)/, /^a4_(soul|crypt)/, /^a5_(isles|coil|rime|vault)/,
     /^a5_(works|beds|heart)/, /^a6_(roots|vale|ground|draft|gnawed)/, /^a6_(sea|tarry|splash|back|last)/,
-    /^a6_(desk|folio|under|drawer|ink)/,
+    /^a6_(desk|folio|under|drawer|ink)/, /^a6_(even|mill|small|smith|anvil|end)/,
   ].map((maps) => {
     const found = monsters.filter((mob) => mob.maps.some(([map]) => maps.test(map)));
     assert.ok(found.some((mob) => mob.kind === "boss"), `a boss on ${maps}`);
@@ -417,7 +417,7 @@ test("waystonesGuide_ShouldGiveTheGamesDropsAndTiers_WhenGivenTheKillHookAndEach
   });
   assert.ok(guide.includes(`That's Tier ${areas[0]} in Emberfall, ${areas[1]} in the Glassfall, ${areas[2]} in the `
     + `Tidefall, ${areas[3]} in Soulfall, ${areas[4]} in Skyfall, ${areas[5]} at the Forge's Heart, ${areas[6]} in the `
-    + `Unmade, ${areas[7]} in the Standstill and ${areas[8]} in the Vacancy.`), areas.join("; "));
+    + `Unmade, ${areas[7]} in the Standstill, ${areas[8]} in the Vacancy and ${areas[9]} in the Last Anvil.`), areas.join("; "));
 });
 
 test("ascendancyGuide_ShouldMatchTheGamesBoard_WhenGivenItsParagonData", () => {

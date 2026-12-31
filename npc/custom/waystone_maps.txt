@@ -7,16 +7,18 @@
 	end;
 
 OnInit:
-	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen", "ws_sea", "ws_tarry", "ws_splash", "ws_back", "ws_last", "ws_board", "ws_desk", "ws_folio", "ws_under", "ws_drawer", "ws_ink", "ws_blank";
-	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon", "The Standing Sea", "Tarry", "The Splash", "The Backwater", "The Last Second", "The Long Game", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer", "The Inkwell", "The Blank Page";
+	setarray $@WayMap$[1], "ws_heath", "ws_abbey", "ws_damned", "ws_cloud", "ws_rime", "ws_temple", "ws_church", "ws_payon", "ws_clock", "ws_pyramid", "ws_ship", "ws_geffen", "ws_sea", "ws_tarry", "ws_splash", "ws_back", "ws_last", "ws_board", "ws_desk", "ws_folio", "ws_under", "ws_drawer", "ws_ink", "ws_blank", "ws_even", "ws_mill", "ws_small", "ws_smith", "ws_anvil", "ws_field";
+	setarray $@WayName$[1], "Gallows Heath", "Ashen Cathedral", "Damned City", "Cloudbreak Ridge", "Rimeholt", "Allfather's Temple", "Glast Heim Churchyard", "Payon Cave", "Clock Tower", "Pyramid", "Sunken Ship", "Geffen Dungeon", "The Standing Sea", "Tarry", "The Splash", "The Backwater", "The Last Second", "The Long Game", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer", "The Inkwell", "The Blank Page", "Evenfall", "The Hammermill", "The Small Country", "The Smithy", "The Last Anvil", "The Last Field";
 	// No Waystone leads to a guardian's map, so those have no option and no boss of their own.
-	setarray $@WayMapOpt[1], 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 991, 992, 993, 994, 995, 0, 996, 997, 998, 999, 1000, 0;
+	setarray $@WayMapOpt[1], 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 991, 992, 993, 994, 995, 0, 996, 997, 998, 999, 1000, 0, 1001, 1002, 1003, 1004, 1005, 0;
 	$@WayLimbo = 13;	// the first of the maps for Tiers 31 to 35
 	$@WayBoard = 18;	// the board their guardian is faced on
 	$@WayOblivion = 19;	// the first of the maps for Tiers 36 to 40
 	$@WayBlank = 24;	// the sheet of paper their guardian is faced on
-	setarray $@WayBoss[1], 31030, 31031, 31408, 31052, 31416, 31421, 1272, 1150, 1205, 1038, 1112, 1389, 31871, 31877, 31883, 31896, 31902, 0, 31921, 31927, 31933, 31939, 31946, 0;
-	setarray $@WayHellBoss[1], 1373, 1039, 1630, 1059, 1252, 1251, 1272, 1150, 1046, 1038, 1112, 1389, 31871, 31877, 31883, 31896, 31902, 0, 31921, 31927, 31933, 31939, 31946, 0;
+	$@WayRagnarok = 25;	// the first of the maps for Tiers 41 to 45
+	$@WayPitch = 30;	// the pitch their guardian is faced on
+	setarray $@WayBoss[1], 31030, 31031, 31408, 31052, 31416, 31421, 1272, 1150, 1205, 1038, 1112, 1389, 31871, 31877, 31883, 31896, 31902, 0, 31921, 31927, 31933, 31939, 31946, 0, 31964, 31974, 31983, 31989, 31996, 0;
+	setarray $@WayHellBoss[1], 1373, 1039, 1630, 1059, 1252, 1251, 1272, 1150, 1046, 1038, 1112, 1389, 31871, 31877, 31883, 31896, 31902, 0, 31921, 31927, 31933, 31939, 31946, 0, 31964, 31974, 31983, 31989, 31996, 0;
 	setarray $@WayCatOpt[1], 147, 151, 153, 154, 155, 156, 175, 239, 240, 241, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85;
 	setarray $@WayCatMob1, 31547, 2024, 1774, 31524, 1365, 1978, 2016, 1633, 1693, 1694;
 	setarray $@WayCatMob2, 1290, 31534, 31530, 1864, 1865, 1291, 1682, 31522, 31521, 1298;
@@ -286,7 +288,7 @@ function	script	F_WayMap	{
 		break;
 	case 21:	// Waystone: Underfoot
 		'Map$ = "ws_under";
-		setarray 'Mobs, 31929, 31931, 31930, 31928, 31932;
+		setarray 'Mobs, 31929, 31931, 31930, 31928;
 		setarray 'WaveMob, 31929, 31931, 31930, 31928, 31931, 31930, 31929, 31930;
 		'BossId = 31933;	// The Loose End
 		'HellBossId = 31933;	// The Loose End
@@ -331,6 +333,78 @@ function	script	F_WayMap	{
 		setarray 'WellX, 50, 50, 50, 50;
 		setarray 'WellY, 50, 50, 50, 50;
 		setarray 'Roam, 32, 32, 67, 67;
+		break;
+	case 25:	// Waystone: Evenfall
+		'Map$ = "ws_even";
+		setarray 'Mobs, 31960, 31959, 31962, 31961, 31963;
+		setarray 'WaveMob, 31960, 31959, 31962, 31961, 31959, 31962, 31960, 31961;
+		'BossId = 31964;	// The Weathercock
+		'HellBossId = 31964;	// The Weathercock
+		'BossX = 120;
+		'BossY = 148;
+		setarray 'WellX, 107, 133, 133, 107;
+		setarray 'WellY, 161, 161, 139, 141;
+		setarray 'Roam, 120, 136, 260, 276;
+		break;
+	case 26:	// Waystone: The Hammermill
+		'Map$ = "ws_mill";
+		setarray 'Mobs, 31968, 31969, 31971, 31970, 31972;
+		setarray 'WaveMob, 31968, 31969, 31971, 31970, 31969, 31971, 31968, 31972;
+		'BossId = 31974;	// Menja
+		'HellBossId = 31974;	// Menja
+		'BossX = 144;
+		'BossY = 79;
+		setarray 'WellX, 131, 157, 131, 157;
+		setarray 'WellY, 92, 92, 71, 73;
+		setarray 'Roam, 144, 72, 282, 212;
+		break;
+	case 27:	// Waystone: The Small Country
+		'Map$ = "ws_small";
+		setarray 'Mobs, 31978, 31979, 31980, 31981;
+		setarray 'WaveMob, 31978, 31979, 31980, 31981, 31979, 31980, 31978, 31981;
+		'BossId = 31983;	// Mouser
+		'HellBossId = 31983;	// Mouser
+		'BossX = 168;
+		'BossY = 228;
+		setarray 'WellX, 155, 181, 181, 156;
+		setarray 'WellY, 215, 215, 241, 241;
+		setarray 'Roam, 168, 216, 308, 356;
+		break;
+	case 28:	// Waystone: The Smithy
+		'Map$ = "ws_smith";
+		setarray 'Mobs, 31985, 31984, 31988, 31986, 31987;
+		setarray 'WaveMob, 31985, 31984, 31988, 31986, 31984, 31988, 31985, 31988;
+		'BossId = 31989;	// Odds and Ends
+		'HellBossId = 31989;	// Odds and Ends
+		'BossX = 48;
+		'BossY = 176;
+		setarray 'WellX, 61, 35, 35, 61;
+		setarray 'WellY, 189, 164, 185, 168;
+		setarray 'Roam, 48, 168, 188, 274;
+		break;
+	case 29:	// Waystone: The Last Anvil
+		'Map$ = "ws_anvil";
+		setarray 'Mobs, 31994, 31993, 31991, 31990, 31992;
+		setarray 'WaveMob, 31994, 31993, 31991, 31990, 31993, 31991, 31994, 31993;
+		'BossId = 31996;	// The End
+		'HellBossId = 31996;	// The End
+		'BossX = 84;
+		'BossY = 33;
+		setarray 'WellX, 71, 97, 97, 71;
+		setarray 'WellY, 46, 46, 24, 30;
+		setarray 'Roam, 17, 16, 154, 156;
+		break;
+	case 30:	// Waystone: The Last Field
+		'Map$ = "ws_field";
+		setarray 'Mobs, 31978, 31979, 31980, 31981;
+		setarray 'WaveMob, 31978, 31979, 31980, 31981, 31979, 31980, 31978, 31981;
+		'BossId = 30978;	// The Other Side
+		'HellBossId = 30978;	// The Other Side
+		'BossX = 66;
+		'BossY = 56;
+		setarray 'WellX, 66, 66, 66, 66;
+		setarray 'WellY, 56, 56, 56, 56;
+		setarray 'Roam, 36, 32, 95, 79;
 		break;
 	}
 	return;
@@ -911,3 +985,147 @@ ws_blank,50,29,4	duplicate(AtlasChest)	Couriers' Chest#1241	4_TREASURE_BOX
 ws_blank,50,29,4	duplicate(AtlasVein)	Starmetal Vein#1240	4_RUNESTONE
 ws_blank,50,29,4	duplicate(AtlasVein)	Starmetal Vein#1241	4_RUNESTONE
 ws_blank,50,29,4	duplicate(AtlasVein)	Starmetal Vein#1242	4_RUNESTONE
+
+// Waystone: Evenfall (a6_even)
+ws_even,192,206,4	duplicate(DeepGuide)	Waykeeper#125	4_M_SAGE_A
+ws_even,259,276,4	duplicate(DeepWard)	Waystone Ward#125	4_ENERGY_BLUE
+ws_even,203,262,4	duplicate(DeepRelic)	Star Shard#1250	4_ENERGY_YELLOW
+ws_even,138,197,4	duplicate(DeepRelic)	Star Shard#1251	4_ENERGY_YELLOW
+ws_even,225,174,4	duplicate(DeepRelic)	Star Shard#1252	4_ENERGY_YELLOW
+ws_even,165,241,4	duplicate(DeepRelic)	Star Shard#1253	4_ENERGY_YELLOW
+ws_even,238,241,4	duplicate(DeepRelic)	Star Shard#1254	4_ENERGY_YELLOW
+ws_even,169,172,4	duplicate(DeepRelic)	Star Shard#1255	4_ENERGY_YELLOW
+ws_even,260,171,4	duplicate(DeepRelic)	Star Shard#1256	4_ENERGY_YELLOW
+ws_even,225,209,4	duplicate(DeepRelic)	Star Shard#1257	4_ENERGY_YELLOW
+ws_even,152,137,4	duplicate(DeepRelic)	Star Shard#1258	4_ENERGY_YELLOW
+ws_even,219,141,4	duplicate(DeepRelic)	Star Shard#1259	4_ENERGY_YELLOW
+ws_even,253,136,4	duplicate(DeepBrazier)	Beacon#1250	4_ENERGY_WHITE
+ws_even,122,248,4	duplicate(DeepBrazier)	Beacon#1251	4_ENERGY_WHITE
+ws_even,260,206,4	duplicate(DeepBrazier)	Beacon#1252	4_ENERGY_WHITE
+ws_even,186,136,4	duplicate(DeepBrazier)	Beacon#1253	4_ENERGY_WHITE
+ws_even,190,206,4	duplicate(DeepChest)	Waystone Chest#125	4_TREASURE_BOX
+ws_even,190,206,4	duplicate(AtlasChest)	Buried Chest#1250	4_TREASURE_BOX
+ws_even,190,206,4	duplicate(AtlasChest)	Couriers' Chest#1251	4_TREASURE_BOX
+ws_even,190,206,4	duplicate(AtlasVein)	Starmetal Vein#1250	4_RUNESTONE
+ws_even,190,206,4	duplicate(AtlasVein)	Starmetal Vein#1251	4_RUNESTONE
+ws_even,190,206,4	duplicate(AtlasVein)	Starmetal Vein#1252	4_RUNESTONE
+
+// Waystone: The Hammermill (a6_mill)
+ws_mill,216,142,4	duplicate(DeepGuide)	Waykeeper#126	4_M_SAGE_A
+ws_mill,145,212,4	duplicate(DeepWard)	Waystone Ward#126	4_ENERGY_BLUE
+ws_mill,148,145,4	duplicate(DeepRelic)	Star Shard#1260	4_ENERGY_YELLOW
+ws_mill,270,139,4	duplicate(DeepRelic)	Star Shard#1261	4_ENERGY_YELLOW
+ws_mill,180,180,4	duplicate(DeepRelic)	Star Shard#1262	4_ENERGY_YELLOW
+ws_mill,181,108,4	duplicate(DeepRelic)	Star Shard#1263	4_ENERGY_YELLOW
+ws_mill,241,106,4	duplicate(DeepRelic)	Star Shard#1264	4_ENERGY_YELLOW
+ws_mill,237,177,4	duplicate(DeepRelic)	Star Shard#1265	4_ENERGY_YELLOW
+ws_mill,251,211,4	duplicate(DeepRelic)	Star Shard#1266	4_ENERGY_YELLOW
+ws_mill,249,72,4	duplicate(DeepRelic)	Star Shard#1267	4_ENERGY_YELLOW
+ws_mill,178,74,4	duplicate(DeepRelic)	Star Shard#1268	4_ENERGY_YELLOW
+ws_mill,144,178,4	duplicate(DeepRelic)	Star Shard#1269	4_ENERGY_YELLOW
+ws_mill,282,85,4	duplicate(DeepBrazier)	Beacon#1260	4_ENERGY_WHITE
+ws_mill,282,193,4	duplicate(DeepBrazier)	Beacon#1261	4_ENERGY_WHITE
+ws_mill,215,212,4	duplicate(DeepBrazier)	Beacon#1262	4_ENERGY_WHITE
+ws_mill,213,72,4	duplicate(DeepBrazier)	Beacon#1263	4_ENERGY_WHITE
+ws_mill,214,142,4	duplicate(DeepChest)	Waystone Chest#126	4_TREASURE_BOX
+ws_mill,214,142,4	duplicate(AtlasChest)	Buried Chest#1260	4_TREASURE_BOX
+ws_mill,214,142,4	duplicate(AtlasChest)	Couriers' Chest#1261	4_TREASURE_BOX
+ws_mill,214,142,4	duplicate(AtlasVein)	Starmetal Vein#1260	4_RUNESTONE
+ws_mill,214,142,4	duplicate(AtlasVein)	Starmetal Vein#1261	4_RUNESTONE
+ws_mill,214,142,4	duplicate(AtlasVein)	Starmetal Vein#1262	4_RUNESTONE
+
+// Waystone: The Small Country (a6_small)
+ws_small,240,286,4	duplicate(DeepGuide)	Waykeeper#127	4_M_SAGE_A
+ws_small,168,356,4	duplicate(DeepWard)	Waystone Ward#127	4_ENERGY_BLUE
+ws_small,308,286,4	duplicate(DeepRelic)	Star Shard#1270	4_ENERGY_YELLOW
+ws_small,174,292,4	duplicate(DeepRelic)	Star Shard#1271	4_ENERGY_YELLOW
+ws_small,273,321,4	duplicate(DeepRelic)	Star Shard#1272	4_ENERGY_YELLOW
+ws_small,272,251,4	duplicate(DeepRelic)	Star Shard#1273	4_ENERGY_YELLOW
+ws_small,207,252,4	duplicate(DeepRelic)	Star Shard#1274	4_ENERGY_YELLOW
+ws_small,209,321,4	duplicate(DeepRelic)	Star Shard#1275	4_ENERGY_YELLOW
+ws_small,273,286,4	duplicate(DeepRelic)	Star Shard#1276	4_ENERGY_YELLOW
+ws_small,203,356,4	duplicate(DeepRelic)	Star Shard#1277	4_ENERGY_YELLOW
+ws_small,307,251,4	duplicate(DeepRelic)	Star Shard#1278	4_ENERGY_YELLOW
+ws_small,308,321,4	duplicate(DeepRelic)	Star Shard#1279	4_ENERGY_YELLOW
+ws_small,308,356,4	duplicate(DeepBrazier)	Beacon#1270	4_ENERGY_WHITE
+ws_small,307,216,4	duplicate(DeepBrazier)	Beacon#1271	4_ENERGY_WHITE
+ws_small,237,216,4	duplicate(DeepBrazier)	Beacon#1272	4_ENERGY_WHITE
+ws_small,238,356,4	duplicate(DeepBrazier)	Beacon#1273	4_ENERGY_WHITE
+ws_small,238,286,4	duplicate(DeepChest)	Waystone Chest#127	4_TREASURE_BOX
+ws_small,238,286,4	duplicate(AtlasChest)	Buried Chest#1270	4_TREASURE_BOX
+ws_small,238,286,4	duplicate(AtlasChest)	Couriers' Chest#1271	4_TREASURE_BOX
+ws_small,238,286,4	duplicate(AtlasVein)	Starmetal Vein#1270	4_RUNESTONE
+ws_small,238,286,4	duplicate(AtlasVein)	Starmetal Vein#1271	4_RUNESTONE
+ws_small,238,286,4	duplicate(AtlasVein)	Starmetal Vein#1272	4_RUNESTONE
+
+// Waystone: The Smithy (a6_smith)
+ws_smith,120,222,4	duplicate(DeepGuide)	Waykeeper#128	4_M_SAGE_A
+ws_smith,188,250,4	duplicate(DeepWard)	Waystone Ward#128	4_ENERGY_BLUE
+ws_smith,165,217,4	duplicate(DeepRelic)	Star Shard#1280	4_ENERGY_YELLOW
+ws_smith,154,249,4	duplicate(DeepRelic)	Star Shard#1281	4_ENERGY_YELLOW
+ws_smith,66,203,4	duplicate(DeepRelic)	Star Shard#1282	4_ENERGY_YELLOW
+ws_smith,88,223,4	duplicate(DeepRelic)	Star Shard#1283	4_ENERGY_YELLOW
+ws_smith,169,274,4	duplicate(DeepRelic)	Star Shard#1284	4_ENERGY_YELLOW
+ws_smith,119,250,4	duplicate(DeepRelic)	Star Shard#1285	4_ENERGY_YELLOW
+ws_smith,73,168,4	duplicate(DeepRelic)	Star Shard#1286	4_ENERGY_YELLOW
+ws_smith,142,227,4	duplicate(DeepRelic)	Star Shard#1287	4_ENERGY_YELLOW
+ws_smith,188,225,4	duplicate(DeepRelic)	Star Shard#1288	4_ENERGY_YELLOW
+ws_smith,102,205,4	duplicate(DeepRelic)	Star Shard#1289	4_ENERGY_YELLOW
+ws_smith,60,234,4	duplicate(DeepBrazier)	Beacon#1280	4_ENERGY_WHITE
+ws_smith,132,274,4	duplicate(DeepBrazier)	Beacon#1281	4_ENERGY_WHITE
+ws_smith,92,185,4	duplicate(DeepBrazier)	Beacon#1282	4_ENERGY_WHITE
+ws_smith,93,260,4	duplicate(DeepBrazier)	Beacon#1283	4_ENERGY_WHITE
+ws_smith,118,222,4	duplicate(DeepChest)	Waystone Chest#128	4_TREASURE_BOX
+ws_smith,118,222,4	duplicate(AtlasChest)	Buried Chest#1280	4_TREASURE_BOX
+ws_smith,118,222,4	duplicate(AtlasChest)	Couriers' Chest#1281	4_TREASURE_BOX
+ws_smith,118,222,4	duplicate(AtlasVein)	Starmetal Vein#1280	4_RUNESTONE
+ws_smith,118,222,4	duplicate(AtlasVein)	Starmetal Vein#1281	4_RUNESTONE
+ws_smith,118,222,4	duplicate(AtlasVein)	Starmetal Vein#1282	4_RUNESTONE
+
+// Waystone: The Last Anvil (a6_anvil)
+ws_anvil,88,86,4	duplicate(DeepGuide)	Waykeeper#129	4_M_SAGE_A
+ws_anvil,152,140,4	duplicate(DeepWard)	Waystone Ward#129	4_ENERGY_BLUE
+ws_anvil,132,97,4	duplicate(DeepRelic)	Star Shard#1290	4_ENERGY_YELLOW
+ws_anvil,128,16,4	duplicate(DeepRelic)	Star Shard#1291	4_ENERGY_YELLOW
+ws_anvil,58,120,4	duplicate(DeepRelic)	Star Shard#1292	4_ENERGY_YELLOW
+ws_anvil,115,59,4	duplicate(DeepRelic)	Star Shard#1293	4_ENERGY_YELLOW
+ws_anvil,102,122,4	duplicate(DeepRelic)	Star Shard#1294	4_ENERGY_YELLOW
+ws_anvil,120,156,4	duplicate(DeepRelic)	Star Shard#1295	4_ENERGY_YELLOW
+ws_anvil,60,62,4	duplicate(DeepRelic)	Star Shard#1296	4_ENERGY_YELLOW
+ws_anvil,29,105,4	duplicate(DeepRelic)	Star Shard#1297	4_ENERGY_YELLOW
+ws_anvil,53,151,4	duplicate(DeepRelic)	Star Shard#1298	4_ENERGY_YELLOW
+ws_anvil,56,91,4	duplicate(DeepRelic)	Star Shard#1299	4_ENERGY_YELLOW
+ws_anvil,17,135,4	duplicate(DeepBrazier)	Beacon#1290	4_ENERGY_WHITE
+ws_anvil,154,54,4	duplicate(DeepBrazier)	Beacon#1291	4_ENERGY_WHITE
+ws_anvil,84,156,4	duplicate(DeepBrazier)	Beacon#1292	4_ENERGY_WHITE
+ws_anvil,27,73,4	duplicate(DeepBrazier)	Beacon#1293	4_ENERGY_WHITE
+ws_anvil,86,86,4	duplicate(DeepChest)	Waystone Chest#129	4_TREASURE_BOX
+ws_anvil,86,86,4	duplicate(AtlasChest)	Buried Chest#1290	4_TREASURE_BOX
+ws_anvil,86,86,4	duplicate(AtlasChest)	Couriers' Chest#1291	4_TREASURE_BOX
+ws_anvil,86,86,4	duplicate(AtlasVein)	Starmetal Vein#1290	4_RUNESTONE
+ws_anvil,86,86,4	duplicate(AtlasVein)	Starmetal Vein#1291	4_RUNESTONE
+ws_anvil,86,86,4	duplicate(AtlasVein)	Starmetal Vein#1292	4_RUNESTONE
+
+// Waystone: The Last Field (ein_fild06)
+ws_field,70,31,4	duplicate(DeepGuide)	Waykeeper#130	4_M_SAGE_A
+ws_field,10,10,4	duplicate(DeepWard)	Waystone Ward#130	4_ENERGY_BLUE
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1300	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1301	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1302	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1303	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1304	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1305	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1306	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1307	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1308	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepRelic)	Star Shard#1309	4_ENERGY_YELLOW
+ws_field,10,10,4	duplicate(DeepBrazier)	Beacon#1300	4_ENERGY_WHITE
+ws_field,10,10,4	duplicate(DeepBrazier)	Beacon#1301	4_ENERGY_WHITE
+ws_field,10,10,4	duplicate(DeepBrazier)	Beacon#1302	4_ENERGY_WHITE
+ws_field,10,10,4	duplicate(DeepBrazier)	Beacon#1303	4_ENERGY_WHITE
+ws_field,66,29,4	duplicate(DeepChest)	Waystone Chest#130	4_TREASURE_BOX
+ws_field,66,29,4	duplicate(AtlasChest)	Buried Chest#1300	4_TREASURE_BOX
+ws_field,66,29,4	duplicate(AtlasChest)	Couriers' Chest#1301	4_TREASURE_BOX
+ws_field,66,29,4	duplicate(AtlasVein)	Starmetal Vein#1300	4_RUNESTONE
+ws_field,66,29,4	duplicate(AtlasVein)	Starmetal Vein#1301	4_RUNESTONE
+ws_field,66,29,4	duplicate(AtlasVein)	Starmetal Vein#1302	4_RUNESTONE

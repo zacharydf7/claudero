@@ -266,6 +266,20 @@ int32 piece_drops(const mob_data &md)
 	return 1;
 }
 
+/// Forgets the pieces on a map that's going away, while its cells are still there for a pyramid's walls to come down.
+void piece_forget(int16 m)
+{
+	for (auto it = pieces.begin(); it != pieces.end();) {
+		if (it->second.m != m) {
+			++it;
+			continue;
+		}
+		piece_unwall(it->first, it->second);
+		carriers.erase(it->second.carrier);
+		it = pieces.erase(it);
+	}
+}
+
 static TIMER_FUNC(piece_timer)
 {
 	for (auto it = pieces.begin(); it != pieces.end();) {

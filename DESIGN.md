@@ -2445,8 +2445,8 @@ in depth; a few starting points:
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
 - Waystones (npc/custom/waystones.txt, ENDGAME.md section 7): the Star Atlas in the Market Square opens a Waystone as a
   run of the act instances' kind on one of twelve maps (Act 4's and Act 5's fields and dungeons, and six classic
-  dungeons redrawn as maps of our own), of the Standstill's five from Tier 31 up or of the Vacancy's from Tier 36 up,
-  for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 40, each band of five opened
+  dungeons redrawn as maps of our own), of the Standstill's five from Tier 31 up, of the Vacancy's from Tier 36 up or of
+  the Last Anvil's from Tier 41 up, for a character with Paragon who has beaten Act 5. A Waystone is one item per tier (1 to 45, each band of five opened
   by the guardian of the one before) whose random options hold its map and up to four modifiers (more monsters, or
   monsters with more HP, attack, speed, FLEE, DEF or HIT, or a clock that pays for a fast clear). Monsters are raised to
   level 98 plus 4 per tier. A fifth objective, the Rift, fills a kill bar that calls the map's boss. The chest is Act
@@ -2517,6 +2517,15 @@ in depth; a few starting points:
   cell takes it instead. Its guardian, Nobody in Particular, forgets the fields of the sheet it's fought on
   (F_WayBlank), and earns the eleventh Honor, Oblivion's Waiver. A guardian whose HP would pass 2.1 billion with a party
   keeps 2.1 billion and takes less damage instead (F_DeepBossUp).
+- The Ragnarok band (npc/custom/waystones.txt, #313): Waystone Tiers 41 to 45 (items 60869-60873, monsters at level 262
+  to 278), opened by killing the Oblivion guardian, on copies of the Last Anvil's five maps. EvenShade, MillRace,
+  SmallPiece, SmithHearth and GreatHammer each go by the map they're on, so their duplicates on the ws_ maps work for
+  every run, and the engine forgets a run's current, shade, hits and thrown pieces when its map goes. One of every three
+  pack monsters is Hallmarked by setunitdata's UMOB_HALLMARK (F_WayRival), which also makes it a rival (struck.hpp): the
+  first of another rival's blows to hit it costs it half its HP and doubles its EXP and drops. What waits out of sight in
+  Evenfall and on the anvil's hill comes from as far as a player sees, so that no pack is left with one that nobody
+  finds. Its guardian, The Other Side, has riders on a pitch of eight lanes (F_WayPitch), who also ride down the guardian
+  itself, and earns the twelfth Honor, Ragnarok's Aftermath.
 - Your Page (npc/custom/your_page.txt, src/map/page.cpp, #312): from level 240, Your Name Here (90622) gives a
   fourth-class character a page with one of two keystones made for its class (PageKey, bPage) and two runes (PageRunes'
   bits, bPageRune). The rules are engine code with its own state for each character (s_page_state), called from where

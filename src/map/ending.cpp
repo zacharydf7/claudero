@@ -68,6 +68,12 @@ bool ending_hardest(int16 m, t_tick within, s_hit &found)
 	return true;
 }
 
+/// Forgets the hits on a map that's going away.
+void ending_forget(int16 m)
+{
+	hits.erase(m);
+}
+
 void ending_spawn(mob_data &md)
 {
 	md.blocks_next = gettick();

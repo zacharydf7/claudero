@@ -22,6 +22,7 @@ constexpr t_tick TOY_SPREADS = 180;
 struct s_mending {
 	int32 mob_id;
 	uint8 color;
+	uint16 exprate, droprate;
 	int16 m, x, y;
 };
 static std::unordered_map<int32, s_mending> mending;
@@ -178,6 +179,8 @@ static TIMER_FUNC(toy_mends)
 	md->toy.mended = true;
 	md->toy.color = job.color;
 	mob_spawn(md);
+	md->exprate = job.exprate;
+	md->droprate = job.droprate;
 	md->deletetimer = add_timer(gettick() + TOY_BORROWED, mob_timer_delete, md->id, 0);
 	status_set_hp(md, static_cast<uint32>(static_cast<uint64>(md->status.max_hp) * TOY_MENDED / 100), 0);
 	clif_specialeffect(md, EF_RESURRECTION, AREA);
@@ -208,7 +211,7 @@ void toy_fell(mob_data &md)
 	if (mender == nullptr)
 		return;
 	mender->toy.next = tick + TOY_MENDING + TOY_RESTS;
-	mending[mender->id] = { md.mob_id, md.toy.color, md.m, md.x, md.y };
+	mending[mender->id] = { md.mob_id, md.toy.color, md.exprate, md.droprate, md.m, md.x, md.y };
 	unit_setdir(mender, map_calc_dir(mender, md.x, md.y));
 	clif_emotion(*mender, ET_HELP);
 	clif_specialeffect(mender, EF_HEAL, AREA);

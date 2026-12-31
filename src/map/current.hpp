@@ -62,6 +62,7 @@ struct s_risen {
 };
 
 void current_add(int16 m, const s_current &band);
+void current_forget(int16 m);
 void current_pour(map_session_data &sd);
 void current_spawn(mob_data &md);
 void current_rise(mob_data &md);

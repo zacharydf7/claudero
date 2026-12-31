@@ -32,6 +32,12 @@ void current_add(int16 m, const s_current &band)
 	currents[m].push_back(band);
 }
 
+/// Forgets the water on a map that's going away.
+void current_forget(int16 m)
+{
+	currents.erase(m);
+}
+
 /// Pours water out in front of a player, which brings the monsters in it to them.
 void current_pour(map_session_data &sd)
 {

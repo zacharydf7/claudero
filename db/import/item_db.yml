@@ -2205,9 +2205,10 @@ Body:
       bonus bAddMaxWeight,3000;
   # Waystones (npc/custom/waystones.txt), one for each tier (Tier 6 to 10, the Hell band, from 60474, Tier 11 to 15,
   # the Inferno band, from 60546, Tier 16 to 20, the Havoc band, from 60551, Tier 21 to 25, the Strife band, from 60676,
-  # Tier 26 to 30, the Revision band, from 60765, Tier 31 to 35, the Limbo band, from 60805, and Tier 36 to 40, the
-  # Oblivion band, from 60842): the Star Atlas opens a run from one, on the map and with the modifiers its random options
-  # hold. They're armor only so the client shows those options: no job can wear them.
+  # Tier 26 to 30, the Revision band, from 60765, Tier 31 to 35, the Limbo band, from 60805, Tier 36 to 40, the Oblivion
+  # band, from 60842, and Tier 41 to 45, the Ragnarok band, from 60869): the Star Atlas opens a run from one, on the map
+  # and with the modifiers its random options hold. They're armor only so the client shows those options: no job can wear
+  # them.
   - Id: 60209
     AegisName: Waystone_1
     Name: Waystone (Tier 1)
@@ -3583,6 +3584,72 @@ Body:
   - Id: 60846
     AegisName: Waystone_40
     Name: Waystone (Tier 40)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  # The Ragnarok band's Waystones, Tier 41 to 45 (#313).
+  - Id: 60869
+    AegisName: Waystone_41
+    Name: Waystone (Tier 41)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60870
+    AegisName: Waystone_42
+    Name: Waystone (Tier 42)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60871
+    AegisName: Waystone_43
+    Name: Waystone (Tier 43)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60872
+    AegisName: Waystone_44
+    Name: Waystone (Tier 44)
+    Type: Armor
+    Buy: 2
+    Weight: 10
+    Jobs:
+      All: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    Flags:
+      DropEffect: PURPLE_PILLAR
+  - Id: 60873
+    AegisName: Waystone_45
+    Name: Waystone (Tier 45)
     Type: Armor
     Buy: 2
     Weight: 10
@@ -13955,6 +14022,20 @@ Body:
       bonus2 bAddClass,Class_Boss,10;
       bonus2 bMagicAddClass,Class_Boss,10;
       bonus bMaxHPrate,8;
+  # The Ragnarok guardian's card (mob_db.yml, waystones.txt).
+  - Id: 63576
+    AegisName: Other_Side_Card
+    Name: The Other Side Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStruckRate,12+getrefine()/2;
+      bonus bMaxHPrate,6;
   # A Table for Twelve (npc/custom/supper.txt, #313)
   - Id: 60852
     AegisName: Place_Card
@@ -130902,6 +130983,21 @@ Body:
       bonus2 bAddClass,Class_Boss,12;
       bonus2 bMagicAddClass,Class_Boss,12;
       bonus bMaxHPrate,9;
+  - Id: 73576
+    AegisName: Foil_Other_Side_Card
+    Name: Foil The Other Side Card
+    Original: Other_Side_Card
+    Type: Card
+    Buy: 50000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStruckRate,12+getrefine()/2;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card

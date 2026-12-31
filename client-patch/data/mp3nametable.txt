@@ -2021,4 +2021,10 @@ a6_anvil.rsw#bgm\\106.mp3#
 a6_end.rsw#bgm\\124.mp3#
 a6_morrow.rsw#bgm\\114.mp3#
 a6_table.rsw#bgm\\99.mp3#
+ws_even.rsw#bgm\\99.mp3#
+ws_mill.rsw#bgm\\86.mp3#
+ws_small.rsw#bgm\\evermore_a1_hunters_rest.mp3#
+ws_smith.rsw#bgm\\106.mp3#
+ws_anvil.rsw#bgm\\106.mp3#
+ws_field.rsw#bgm\\87.mp3#
 // --- End of custom maps ---

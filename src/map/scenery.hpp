@@ -51,6 +51,7 @@ bool piece_put_down(map_session_data &sd);
 int32 piece_carried(int32 who);
 void piece_walk(block_list &who);
 void piece_drop(const block_list &who);
+void piece_forget(int16 m);
 int32 piece_drops(const mob_data &md);
 
 void do_init_scenery();

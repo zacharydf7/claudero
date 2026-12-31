@@ -15,40 +15,42 @@ a6_mill	mapflag	loadevent
 a6_mill	mapflag	hallmark
 
 //===== The race =============================================
-// On the map, unseen, because a blow falls on the map of whatever strikes it.
+// On the map, unseen, because a blow falls on the map of whatever strikes it, and once more on its Waystone map
+// (waystones.txt), for each run.
 a6_mill,132,231,0	script	MillRace	-1,{
 OnInit:
+OnInstanceInit:
 	// The race from the sluice to the pond (mill.py's bands): a box, the way the water runs, how far it carries
 	// something, and every how many quarters of a second. Where two overlap, the first one has it. In a hammer's bed
 	// it stands still, so whatever has drifted in waits there for the blow.
-	setcurrent "a6_mill", 28, 228, 45, 234, 1, 0, 1, 1;
-	setcurrent "a6_mill", 46, 228, 47, 234, 1, 0, 12, 1;
-	setcurrent "a6_mill", 56, 228, 98, 234, 1, 0, 1, 1;
-	setcurrent "a6_mill", 99, 228, 122, 234, 1, 0, 2, 1;
-	setcurrent "a6_mill", 123, 228, 128, 234, 1, 0, 1, 1;
-	setcurrent "a6_mill", 137, 228, 169, 234, 1, 0, 1, 2;
-	setcurrent "a6_mill", 170, 228, 171, 234, 1, 0, 12, 1;
-	setcurrent "a6_mill", 181, 228, 277, 234, 1, 0, 1, 1;
-	setcurrent "a6_mill", 290, 219, 290, 228, 0, -1, 1, 1;
-	setcurrent "a6_mill", 278, 219, 289, 228, 1, -1, 1, 1;
-	setcurrent "a6_mill", 278, 229, 284, 235, 1, -1, 1, 1;
-	setcurrent "a6_mill", 284, 181, 290, 218, 0, -1, 1, 1;
-	setcurrent "a6_mill", 284, 156, 290, 180, 0, -1, 2, 1;
-	setcurrent "a6_mill", 284, 150, 290, 155, 0, -1, 1, 1;
-	setcurrent "a6_mill", 284, 110, 290, 141, 0, -1, 1, 2;
-	setcurrent "a6_mill", 284, 108, 290, 109, 0, -1, 12, 1;
-	setcurrent "a6_mill", 284, 80, 290, 98, 0, -1, 1, 1;
-	setcurrent "a6_mill", 278, 71, 278, 79, 0, -1, 1, 1;
-	setcurrent "a6_mill", 279, 70, 290, 79, -1, -1, 1, 1;
-	setcurrent "a6_mill", 278, 65, 285, 69, -1, -1, 1, 1;
-	setcurrent "a6_mill", 238, 64, 277, 70, -1, 0, 1, 1;
-	setcurrent "a6_mill", 236, 64, 237, 70, -1, 0, 12, 1;
-	setcurrent "a6_mill", 191, 64, 227, 70, -1, 0, 1, 1;
-	setcurrent "a6_mill", 166, 64, 190, 70, -1, 0, 2, 1;
-	setcurrent "a6_mill", 160, 64, 165, 70, -1, 0, 1, 1;
-	setcurrent "a6_mill", 118, 64, 151, 70, -1, 0, 1, 2;
-	setcurrent "a6_mill", 78, 64, 117, 70, -1, 0, 1, 1;
-	setcurrent "a6_mill", 62, 52, 77, 71, -1, -1, 1, 1;
+	setcurrent strnpcinfo(4), 28, 228, 45, 234, 1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 46, 228, 47, 234, 1, 0, 12, 1;
+	setcurrent strnpcinfo(4), 56, 228, 98, 234, 1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 99, 228, 122, 234, 1, 0, 2, 1;
+	setcurrent strnpcinfo(4), 123, 228, 128, 234, 1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 137, 228, 169, 234, 1, 0, 1, 2;
+	setcurrent strnpcinfo(4), 170, 228, 171, 234, 1, 0, 12, 1;
+	setcurrent strnpcinfo(4), 181, 228, 277, 234, 1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 290, 219, 290, 228, 0, -1, 1, 1;
+	setcurrent strnpcinfo(4), 278, 219, 289, 228, 1, -1, 1, 1;
+	setcurrent strnpcinfo(4), 278, 229, 284, 235, 1, -1, 1, 1;
+	setcurrent strnpcinfo(4), 284, 181, 290, 218, 0, -1, 1, 1;
+	setcurrent strnpcinfo(4), 284, 156, 290, 180, 0, -1, 2, 1;
+	setcurrent strnpcinfo(4), 284, 150, 290, 155, 0, -1, 1, 1;
+	setcurrent strnpcinfo(4), 284, 110, 290, 141, 0, -1, 1, 2;
+	setcurrent strnpcinfo(4), 284, 108, 290, 109, 0, -1, 12, 1;
+	setcurrent strnpcinfo(4), 284, 80, 290, 98, 0, -1, 1, 1;
+	setcurrent strnpcinfo(4), 278, 71, 278, 79, 0, -1, 1, 1;
+	setcurrent strnpcinfo(4), 279, 70, 290, 79, -1, -1, 1, 1;
+	setcurrent strnpcinfo(4), 278, 65, 285, 69, -1, -1, 1, 1;
+	setcurrent strnpcinfo(4), 238, 64, 277, 70, -1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 236, 64, 237, 70, -1, 0, 12, 1;
+	setcurrent strnpcinfo(4), 191, 64, 227, 70, -1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 166, 64, 190, 70, -1, 0, 2, 1;
+	setcurrent strnpcinfo(4), 160, 64, 165, 70, -1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 118, 64, 151, 70, -1, 0, 1, 2;
+	setcurrent strnpcinfo(4), 78, 64, 117, 70, -1, 0, 1, 1;
+	setcurrent strnpcinfo(4), 62, 52, 77, 71, -1, -1, 1, 1;
 
 	// The three hammers in the order the water gets to them: the middle of each one's bed, where the bed washes out to,
 	// and the way the water runs
@@ -69,13 +71,20 @@ OnInit:
 	end;
 
 // One, two, three, and round again every five seconds, like the song. Nobody has ever told them to stop.
-OnTimer1650:
+OnTimer4950:
 	setnpctimer 0;
-	if (!getmapusers("a6_mill"))
-		end;
-	callsub S_Falls, (.Beat + 2) % 3;
-	callsub S_Lifts, .Beat;
-	.Beat = (.Beat + 1) % 3;
+	callsub S_Falls, 1;
+	callsub S_Lifts, 2;
+	end;
+
+OnTimer1650:
+	callsub S_Falls, 2;
+	callsub S_Lifts, 0;
+	end;
+
+OnTimer3300:
+	callsub S_Falls, 0;
+	callsub S_Lifts, 1;
 	end;
 
 OnPCLoadMapEvent:
@@ -86,19 +95,22 @@ OnPCLoadMapEvent:
 // S_Lifts <hammer>: it's on its way down. Whoever is in there can see it coming.
 S_Lifts:
 	.@h = getarg(0);
-	if (getareaunits(BL_PC, "a6_mill", .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears, .Y[.@h] + .Hears))
+	if (getareaunits(BL_PC, strnpcinfo(4), .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears, .Y[.@h] + .Hears))
 		strikeground getnpcid(0), .X[.@h], .Y[.@h], .Cells, .Warns;
 	return;
 
 // S_Falls <hammer>: it has landed, and the water takes what was under it over the sill.
 S_Falls:
+	if (!getmapusers(strnpcinfo(4)))
+		return;
 	.@h = getarg(0);
-	soundeffectall "black_hammerfall.wav", 0, "a6_mill", .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears, .Y[.@h] +
-		.Hears;
-	washunits "a6_mill", .X[.@h] - .Cells, .Y[.@h] - .Cells, .X[.@h] + .Cells, .Y[.@h] + .Cells, .DX[.@h] * .Out,
+	soundeffectall "black_hammerfall.wav", 0, strnpcinfo(4), .X[.@h] - .Hears, .Y[.@h] - .Hears, .X[.@h] + .Hears,
+		.Y[.@h] + .Hears;
+	washunits strnpcinfo(4), .X[.@h] - .Cells, .Y[.@h] - .Cells, .X[.@h] + .Cells, .Y[.@h] + .Cells, .DX[.@h] * .Out,
 		.DY[.@h] * .Out;
 	return;
 }
+ws_mill,132,231,0	duplicate(MillRace)	MillRace#w	-1
 
 //===== Hired Hand ===========================================
 // F_Irons <hammer>, <what for>: the iron of Hired Hand. <what for> 0: the bits of the pieces that this hammer (0 flat,

@@ -60,6 +60,12 @@ void shadow_shade_add(int16 m, const s_shade_area &area)
 	shaded[m].push_back(area);
 }
 
+/// Forgets the shade on a map that's going away.
+void shadow_forget(int16 m)
+{
+	shaded.erase(m);
+}
+
 /// Whether a cell lies in a building's shade.
 bool shadow_shade(int16 m, int16 x, int16 y)
 {

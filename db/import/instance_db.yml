@@ -277,6 +277,54 @@ Body:
       Map: ws_blank
       X: 50
       Y: 29
+  - Id: 162
+    Name: "Waystone: Evenfall"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_even
+      X: 190
+      Y: 206
+  - Id: 163
+    Name: "Waystone: The Hammermill"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_mill
+      X: 214
+      Y: 142
+  - Id: 164
+    Name: "Waystone: The Small Country"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_small
+      X: 238
+      Y: 286
+  - Id: 165
+    Name: "Waystone: The Smithy"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_smith
+      X: 118
+      Y: 222
+  - Id: 166
+    Name: "Waystone: The Last Anvil"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_anvil
+      X: 86
+      Y: 86
+  - Id: 167
+    Name: "Waystone: The Last Field"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: ws_field
+      X: 66
+      Y: 29
   # --- End of Waystone maps ---
   # The Ventures (npc/custom/ventures.txt), like the acts' instances: no time limit, emptied after five minutes with
   # nobody inside.

@@ -25412,6 +25412,80 @@ Body:
       - Item: Nobody_Card
         Rate: 1
         StealProtected: true
+  # The Ragnarok guardian (npc/custom/waystones.txt, F_WayGuardian and F_WayPitch): the boss at the end of the Waystones'
+  # Ragnarok band, faced on the Last Field with a Tier 45 Waystone. The run raises it to the tier's level (F_WayScale), and
+  # its script sends riders across the field, who are only looks.
+  - Id: 30978
+    AegisName: WAY_OTHER_SIDE
+    Name: The Other Side
+    Level: 99
+    Hp: 110000000
+    BaseExp: 16000000
+    JobExp: 11200000
+    MvpExp: 8000000
+    Attack: 2800
+    Attack2: 1200
+    Defense: 180
+    MagicDefense: 120
+    Str: 180
+    Agi: 120
+    Vit: 160
+    Int: 130
+    Dex: 190
+    Luk: 100
+    AttackRange: 3
+    SkillRange: 12
+    ChaseRange: 14
+    Size: Large
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 960
+    ClientAttackMotion: 960
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Anvil_Tempering_Stone
+        Rate: 6000
+      - Item: Yggdrasilberry
+        Rate: 5000
+    Drops:
+      - Item: Elunium
+        Rate: 5000
+      - Item: Oridecon
+        Rate: 5000
+      - Item: Anvil_Tempering_Stone
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 300
+      - Item: Other_Side_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30979
+    AegisName: WAY_RIDER
+    Name: Rider
+    Level: 1
+    WalkSpeed: 45
+  - Id: 30980
+    AegisName: WAY_DARK_RIDER
+    Name: Rider
+    Level: 1
+    WalkSpeed: 45
+  # What they and their guardian look like: official sprites, whose own monsters are empty in db/re.
+  - Id: 22438
+    AegisName: PESKA
+    Name: Peska
+  - Id: 21650
+    AegisName: CWHITEKNIGHT
+    Name: White Knight
+  - Id: 21651
+    AegisName: KNIGHT_OF_ABYSS2
+    Name: Abyss Knight
   # The World Root's guardian on every 25th floor (world_root.txt), raised to the floor's level
   - Id: 31856
     AegisName: ROOT_OTHER_END

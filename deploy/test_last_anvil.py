@@ -119,13 +119,6 @@ class LastAnvilTests(unittest.TestCase):
         self.assertEqual(number('.Takes', HAMMER) // BOSS_PART, number('.Holds', FIGHT))
         self.assertIn('setunitdata .Boss, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .Holds;', FIGHT)
 
-    def test_great_hammer_should_keep_its_number_when_its_look_changes(self):
-        # It's in its name, and setnpcdisplay with a name in between would take that one instead.
-        self.assertIn(".@k = atoi(strnpcinfo(2));", HAMMER)
-        falls = HAMMER[HAMMER.index('OnTimer500:'):HAMMER.index('Great Hammer#0')]
-        self.assertEqual(set(re.findall(r'setnpcdisplay (.+);', falls)),
-                         {'strnpcinfo(3), .Hangs', 'strnpcinfo(3), .Lies'})
-
     def test_an_ending_should_leave_nothing_behind_when_it_stops(self):
         stop = FIGHT[FIGHT.index('\nS_Stop:'):FIGHT.index('\n// S_Wave:')]
         for changed in ('S_Sight, 0', 'enablenpc "a6_end_anvil"', 'UMOB_RES, getmonsterinfo',

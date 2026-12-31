@@ -444,7 +444,7 @@ export class MemoryStore implements Store {
 
   async accountWaystones(accountId: number) {
     return this.ownWaystones.get(accountId) ?? { bestTier: 0, guardianKills: 0, hellKills: 0, infernoKills: 0,
-      havocKills: 0, strifeKills: 0, revisionKills: 0, limboKills: 0, oblivionKills: 0,
+      havocKills: 0, strifeKills: 0, revisionKills: 0, limboKills: 0, oblivionKills: 0, ragnarokKills: 0,
       fortune: { charges: 0, day: 0, saved: false } };
   }
 
@@ -455,7 +455,7 @@ export class MemoryStore implements Store {
   }
 
   async waystoneRecords(limit: number) {
-    return [...this.waystones].sort((a, b) => b.bestTier - a.bestTier || b.oblivionKills - a.oblivionKills
+    return [...this.waystones].sort((a, b) => b.bestTier - a.bestTier || b.ragnarokKills - a.ragnarokKills || b.oblivionKills - a.oblivionKills
       || b.limboKills - a.limboKills
       || b.revisionKills - a.revisionKills || b.strifeKills - a.strifeKills
       || b.havocKills - a.havocKills || b.infernoKills - a.infernoKills || b.hellKills - a.hellKills

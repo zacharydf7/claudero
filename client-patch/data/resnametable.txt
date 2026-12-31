@@ -3907,4 +3907,24 @@ a6_rift1_05.rsw#nif_dun02.rsw#
 a6_rift1_05.gat#nif_dun02.gat#
 a6_rift1_05.gnd#nif_dun02.gnd#
 유저인터페이스\map\a6_rift1_05.bmp#유저인터페이스\map\nif_dun02.bmp#
+ws_even.rsw#a6_even.rsw#
+ws_even.gat#a6_even.gat#
+ws_even.gnd#a6_even.gnd#
+유저인터페이스\map\ws_even.bmp#유저인터페이스\map\a6_even.bmp#
+ws_mill.rsw#a6_mill.rsw#
+ws_mill.gat#a6_mill.gat#
+ws_mill.gnd#a6_mill.gnd#
+유저인터페이스\map\ws_mill.bmp#유저인터페이스\map\a6_mill.bmp#
+ws_small.rsw#a6_small.rsw#
+ws_small.gat#a6_small.gat#
+ws_small.gnd#a6_small.gnd#
+유저인터페이스\map\ws_small.bmp#유저인터페이스\map\a6_small.bmp#
+ws_smith.rsw#a6_smith.rsw#
+ws_smith.gat#a6_smith.gat#
+ws_smith.gnd#a6_smith.gnd#
+유저인터페이스\map\ws_smith.bmp#유저인터페이스\map\a6_smith.bmp#
+ws_anvil.rsw#a6_anvil.rsw#
+ws_anvil.gat#a6_anvil.gat#
+ws_anvil.gnd#a6_anvil.gnd#
+유저인터페이스\map\ws_anvil.bmp#유저인터페이스\map\a6_anvil.bmp#
 // --- End of custom maps ---

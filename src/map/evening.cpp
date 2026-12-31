@@ -123,6 +123,8 @@ static void evening_drop(map_session_data &sd, t_tick tick)
 	mob_data *nearest = nullptr;
 	const bool shadow = map_getmapflag(sd.m, MF_SHADOWS) > 0 && !shadow_shade(sd.m, sd.x, sd.y)
 		&& map_getcell(sd.m, sd.x + 1, sd.y, CELL_CHKPASS);
+	// A run waits for the last one of a pack, so that one has to come even when nobody walks right past it.
+	const int32 reach = map_getmapdata(sd.m)->instance_id > 0 ? AREA_SIZE : EVENING_DROP_REACH;
 
 	if (DIFF_TICK(sd.trodden.dropped, tick) > 0)
 		return;
@@ -130,7 +132,7 @@ static void evening_drop(map_session_data &sd, t_tick tick)
 		mob_data *md = map_id2md(id);
 
 		if (md == nullptr || md->m != sd.m || md->prev == nullptr || DIFF_TICK(md->evening.next, tick) > 0
-			|| (md->db->evening == EVENING_DROPS && !shadow) || !check_distance_bl(md, &sd, EVENING_DROP_REACH))
+			|| (md->db->evening == EVENING_DROPS && !shadow) || !check_distance_bl(md, &sd, reach))
 			continue;
 		if (nearest == nullptr || distance_bl(md, &sd) < distance_bl(nearest, &sd))
 			nearest = md;

@@ -5,9 +5,9 @@
 //============================================================
 -	script	Honor Data	-1,{
 OnInit:
-	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward", "Inferno's Heart", "Havoc's Stride", "Strife's Rhythm", "Revision's Eye", "Root's Comfort", "Lantern's Company", "Limbo's Tempo", "Goll's Good Word", "Oblivion's Waiver";
-	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%", "Max HP and Max SP +5%", "Movement speed +5%, on top of your gear's", "After-cast delay -4%", "P.ATK and S.MATK +3", "HP recovered from skills and healing items +10%", "Damage taken from normal monsters -5%", "ASPD +3% and Variable Cast Time -3%", "Damage and magic damage against normal monsters +4%", "SP cost of skills -4%";
-	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)", "Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star Atlas offers the fight once you've cleared Tier 15)", "Kill the Havoc guardian, Skyrender, in a Tier 20 Waystone run (the Star Atlas offers the fight once you've cleared Tier 20)", "Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run (the Star Atlas offers the fight once you've cleared Tier 25)", "Kill the Revision guardian, Redline, in a Tier 30 Waystone run (the Star Atlas offers the fight once you've cleared Tier 30)", "Finish floor 25 of the World Root (Dagny in Selvage shows you the way down)", "Finish floor 50 of the World Root (Dagny in Selvage shows you the way down)", "Kill the Limbo guardian, Stalemate, in a Tier 35 Waystone run (the Star Atlas offers the fight once you've cleared Tier 35)", "Win ten trials in one run of the Proving Hall (Goll in Selvage lets you in)", "Kill the Oblivion guardian, Nobody in Particular, in a Tier 40 Waystone run (the Star Atlas offers the fight once you've cleared Tier 40)";
+	setarray $@HonorName$[1], "Dread's Bane", "Hell's Ward", "Inferno's Heart", "Havoc's Stride", "Strife's Rhythm", "Revision's Eye", "Root's Comfort", "Lantern's Company", "Limbo's Tempo", "Goll's Good Word", "Oblivion's Waiver", "Ragnarok's Aftermath";
+	setarray $@HonorText$[1], "Damage and magic damage against Boss monsters +5%", "Damage taken from Boss monsters -5%", "Max HP and Max SP +5%", "Movement speed +5%, on top of your gear's", "After-cast delay -4%", "P.ATK and S.MATK +3", "HP recovered from skills and healing items +10%", "Damage taken from normal monsters -5%", "ASPD +3% and Variable Cast Time -3%", "Damage and magic damage against normal monsters +4%", "SP cost of skills -4%", "Damage to Struck monsters +5%";
+	setarray $@HonorHow$[1], "Kill the Dread guardian, Dreadmare, in a Tier 5 Waystone run (the Star Atlas offers the fight once you've cleared Tier 5)", "Kill the Hell guardian, Hellmaw, in a Tier 10 Waystone run (the Star Atlas offers the fight once you've cleared Tier 10)", "Kill the Inferno guardian, Pyrehowl, in a Tier 15 Waystone run (the Star Atlas offers the fight once you've cleared Tier 15)", "Kill the Havoc guardian, Skyrender, in a Tier 20 Waystone run (the Star Atlas offers the fight once you've cleared Tier 20)", "Kill the Strife guardian, Ironmaul, in a Tier 25 Waystone run (the Star Atlas offers the fight once you've cleared Tier 25)", "Kill the Revision guardian, Redline, in a Tier 30 Waystone run (the Star Atlas offers the fight once you've cleared Tier 30)", "Finish floor 25 of the World Root (Dagny in Selvage shows you the way down)", "Finish floor 50 of the World Root (Dagny in Selvage shows you the way down)", "Kill the Limbo guardian, Stalemate, in a Tier 35 Waystone run (the Star Atlas offers the fight once you've cleared Tier 35)", "Win ten trials in one run of the Proving Hall (Goll in Selvage lets you in)", "Kill the Oblivion guardian, Nobody in Particular, in a Tier 40 Waystone run (the Star Atlas offers the fight once you've cleared Tier 40)", "Kill the Ragnarok guardian, The Other Side, in a Tier 45 Waystone run (the Star Atlas offers the fight once you've cleared Tier 45)";
 	end;
 }
 
@@ -53,6 +53,9 @@ function	script	F_HonorBonus	{
 	case 11:	// Oblivion's Waiver
 		bonus bUseSPrate,-4;
 		break;
+	case 12:	// Ragnarok's Aftermath
+		bonus bStruckRate,5;
+		break;
 	}
 	return;
 }
@@ -71,6 +74,7 @@ function	script	F_HonorFeat	{
 	case 9: return #WayLimboGuardian > 0;
 	case 10: return #HallCourses > 0;
 	case 11: return #WayOblivionGuardian > 0;
+	case 12: return #WayRagnarokGuardian > 0;
 	}
 	return false;
 }

@@ -2982,6 +2982,7 @@ int32 map_delinstancemap(int32 m)
 
 	// Kick everyone out
 	map_foreachinmap(map_instancemap_leave, m, BL_PC);
+	piece_forget(m);
 
 	// Do the unit cleanup
 	map_foreachinmap(map_instancemap_clean, m, BL_ALL);
@@ -3003,6 +3004,9 @@ int32 map_delinstancemap(int32 m)
 
 	map_free_questinfo(mapdata);
 	bolt_forget(m);
+	current_forget(m);
+	ending_forget(m);
+	shadow_forget(m);
 	mapdata->damage_adjust = {};
 	mapdata->initMapFlags();
 	mapdata->skill_damage.clear();

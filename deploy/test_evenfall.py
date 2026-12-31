@@ -28,7 +28,7 @@ VILLAGERS = ('Bettany#ev', 'Mossop#ev', 'Rufus Tine#ev', 'Lettie#ev', 'Grandad P
 SPAWNS = [(int(x), int(y), int(mob), int(n)) for x, y, mob, n in
           re.findall(rf'^{MAP},(\d+),(\d+),\d+,\d+\tmonster\t[^\t]+\t(\d+),(\d+)', ACT, re.M)]
 SHADE = [tuple(map(int, area)) for area in
-         re.findall(rf'shadeground "{MAP}", (\d+), (\d+), (\d+), (\d+);', EVEN)]
+         re.findall(r'shadeground strnpcinfo\(4\), (\d+), (\d+), (\d+), (\d+);', EVEN)]
 FIGHT = EVEN[EVEN.index('//===== The Weathercock ='):]
 KIDS = [*zip(numbers('$@KidX', EVEN), numbers('$@KidY', EVEN))]
 WALK = 150    # an unhurried player's milliseconds for a cell

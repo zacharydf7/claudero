@@ -284,10 +284,10 @@ The act maps, rifts and fields stay at their own levels forever. Coming back to 
 it at a run is a reward in itself, and the brief asks to keep it. Difficulty is something a player chooses to enter.
 It's never a setting that follows them around.
 
-### Eight bands, numbered tiers
+### Nine bands, numbered tiers
 
 Five named difficulties (Normal, Dread, Hell, Inferno, Ascendant) would mean five versions of everything to balance.
-Instead, difficulty is a Waystone tier from 1 to 40, grouped in eight named bands, with the World Root's depths and the
+Instead, difficulty is a Waystone tier from 1 to 45, grouped in nine named bands, with the World Root's depths and the
 pinnacle bosses' Torment levels as open-ended difficulty above them:
 
 | Band | Tiers | Unlocked by | What changes beyond bigger numbers |
@@ -300,6 +300,7 @@ pinnacle bosses' Torment levels as open-ended difficulty above them:
 | Revision | 26-30 | Killing the Strife guardian | Packs that are drafts: clear one and those nobody has touched come back tougher and worth more, up to a fair copy (#276) |
 | Limbo | 31-35 | Killing the Revision guardian | The Standstill's five areas, each with its own trick; one of each three monsters is Early, and those around it stop when it dies, take their pile of hits at once and pay twice (#308) |
 | Oblivion | 36-40 | Killing the Limbo guardian | The Vacancy's five areas, each with its own trick; one of each three monsters is Acting, and when it dies those around it run for its place: the first one there has it, and pays more, unless a player takes it (#312) |
+| Ragnarok | 41-45 | Killing the Oblivion guardian | The Last Anvil's five areas, each with its own trick; one of each three monsters is Hallmarked, and they're rivals: one whose blow is led onto another takes half its HP, and that one pays twice as much again (#313) |
 
 The unlocks are account-wide, so an alt with Paragon can start at the account's highest band. Each band raises
 monster level, HP, attack and defense by fixed steps per tier (written to each spawned monster with setunitdata, as
@@ -523,7 +524,7 @@ level 215 or higher. Drillmaster Goll lets them in from Selvage.
 ### How much variety this gives
 
 There are about 60 act maps and 344 rift maps, ten objectives so far, a dozen modifier families, catalyst and Lure
-steering, eight bands and forty tiers. That's thousands of different runs from one framework, and no new map file or
+steering, nine bands and forty-five tiers. That's thousands of different runs from one framework, and no new map file or
 sprite. Variety comes from mixing parts, not from building each mode by hand.
 
 ## 8. Bosses: the pinnacle ladder
@@ -609,6 +610,14 @@ seconds brings the field back, and the guardian takes 50% more damage for 6 seco
 where it hurts, and a second player can do that while the first one fights. From half its HP it forgets two fields at a
 time, though never the last one, and below a quarter it does it every 12 seconds. Kills are counted in
 #WayOblivionGuardian and earn the eleventh Honor, Oblivion's Waiver. It drops its own card.
+
+**Built (#313): the Ragnarok guardian.** The Other Side (on PESKA's sprite) answers a Tier 45 Waystone, on a map of its
+own, the Last Field. It's the only one who turned up for the last battle, and it's glad of the company. The field has
+eight lanes, by twos. Its riders come down three of them, or one of each two from half its HP, 4 seconds after the lanes
+are marked (F_WayPitch), and whoever's in the way loses 35% of their HP. They don't look whose side anybody's on, so the
+fight is about leaving the guardian in a lane and being out of it yourself: it loses 3% of its HP and is Struck for 8
+seconds. From half its HP the riders come back through the lanes they left out. Kills are counted in
+#WayRagnarokGuardian and earn the twelfth Honor, Ragnarok's Aftermath. It drops its own card.
 
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.

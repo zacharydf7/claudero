@@ -57,6 +57,7 @@ private:
 
 void ending_hit(const mob_data &md, const block_list *src, int32 damage);
 bool ending_hardest(int16 m, t_tick within, s_hit &found);
+void ending_forget(int16 m);
 
 void ending_spawn(mob_data &md);
 void ending_fell(mob_data &md, block_list *src);

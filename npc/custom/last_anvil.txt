@@ -22,7 +22,6 @@ a6_end	mapflag	nobranch
 
 OnInit:
 	if (strnpcinfo(4) == "") {
-		setarray .Map$[0], "a6_anvil", "a6_end";
 		.Every = 60;	// in half seconds, from one fall to the next
 		.Warns = 6;		// and how long its mark shows
 		.Stays = 5;		// and it stays where it fell
@@ -34,19 +33,20 @@ OnInit:
 		.Lies = 31695;
 		end;
 	}
+OnInstanceInit:
 	cloakonnpc;
-	hardesthit(.Map$[atoi(strnpcinfo(2))], .Within, .@x, .@y);	// from now on the map remembers
+	hardesthit(strnpcinfo(4), .Within, .@x, .@y);	// from now on the map remembers
 	initnpctimer;
 	end;
 
 OnTimer500:
 	initnpctimer;
-	.@k = atoi(strnpcinfo(2));
+	.@k = getnpcid(0);	// each hammer's own: the maps have one each, and so does every run on ws_anvil
 	.Wait[.@k]++;
 	if (.Wait[.@k] < .Every - .Warns)
 		end;
 	if (!.Down[.@k]) {
-		.@by = hardesthit(.Map$[.@k], .Within, .@x, .@y);
+		.@by = hardesthit(strnpcinfo(4), .Within, .@x, .@y);
 		if (!.@by)
 			end;	// it waits up there for the next hit
 		.Down[.@k] = 1;
@@ -54,18 +54,18 @@ OnTimer500:
 		.X[.@k] = .@x;
 		.Y[.@k] = .@y;
 		.By[.@k] = .@by;
-		movenpc strnpcinfo(0), .@x, .@y;
+		movenpc strnpcinfo(3), .@x, .@y;
 		setnpcdisplay strnpcinfo(3), .Hangs;
 		cloakoffnpc;
-		strikeground getnpcid(0), .@x, .@y, .Cells, .Warns * 500, .Takes, .Takes, .Lasts, .@by;
+		strikeground .@k, .@x, .@y, .Cells, .Warns * 500, .Takes, .Takes, .Lasts, .@by;
 		end;
 	}
 	if (.Wait[.@k] == .Every) {
 		setnpcdisplay strnpcinfo(3), .Lies;
 		specialeffect EF_CRASHEARTH;
-		soundeffectall "black_hammerfall.wav", 0, .Map$[.@k], .X[.@k] - 20, .Y[.@k] - 20, .X[.@k] + 20, .Y[.@k] + 20;
-		if (.@k == 0)
-			callfunc "F_NailHit", .X[0], .Y[0], .By[0];
+		soundeffectall "black_hammerfall.wav", 0, strnpcinfo(4), .X[.@k] - 20, .Y[.@k] - 20, .X[.@k] + 20, .Y[.@k] + 20;
+		if (strnpcinfo(4) == "a6_anvil")
+			callfunc "F_NailHit", .X[.@k], .Y[.@k], .By[.@k];
 	} else if (.Wait[.@k] == .Every + .Stays) {
 		cloakonnpc;
 		.Down[.@k] = 0;
@@ -75,6 +75,7 @@ OnTimer500:
 }
 a6_anvil,120,124,4	duplicate(GreatHammer)	Great Hammer#0	HIDDEN_NPC
 a6_end,74,50,4	duplicate(GreatHammer)	Great Hammer#1	HIDDEN_NPC
+ws_anvil,120,124,4	duplicate(GreatHammer)	Great Hammer#w	HIDDEN_NPC
 
 a6_anvil,114,33,5	script	Chalkboard#an	2_BOARD1,{
 	mes "^777777Chalk, on a board. It's nailed to the top of the chimney, and whoever wrote it was holding on to " +

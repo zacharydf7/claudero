@@ -82,6 +82,8 @@ item on the board.
 - Waystone Tiers 36 to 40 (#312), on the Vacancy's five maps with everything that happens there, where one monster of
   each three is Acting, and whoever's first takes its place when it falls, and a guardian who forgets the ground the
   players stand on.
+- Waystone Tiers 41 to 45 (#313), on the Last Anvil's five maps with everything that happens there, where the Hallmarked
+  monsters are each other's rivals, and a guardian whose riders don't look whose side anybody's on.
 - Under the Standstill (#308): the World Root's fourth ground, where the second somebody stands in sticks and stops the
   monsters around them, and blue candles for its hundredth floor. And a fourth map for the Unmade's Memory Rift, Amicitia
   General Lab, for levels 227 to 230.

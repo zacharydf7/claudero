@@ -1125,6 +1125,7 @@ The endgame's guardians (ENDGAME.md) drop cards of their own, a step above the a
 | Redline | The Revision guardian (Waystone Tier 30) | Headgear | ATK +4%; MATK +4%; ATK +1% and MATK +1% more for every 3 refine levels of the headgear; Max HP +6% |
 | Stalemate | The Limbo guardian (Waystone Tier 35) | Shield | Damage taken from all monsters -4%; Damage taken from all monsters -1% more for every 4 refine levels of the shield; Max HP +6% |
 | Nobody in Particular | The Oblivion guardian (Waystone Tier 40) | Footgear | Monsters farther than 3 cells away don't notice you until you attack, and again 6 seconds after you last hit one (bosses always do); Max HP +8%; Max HP +1% more for every 4 refine levels of the footgear |
+| The Other Side | The Ragnarok guardian (Waystone Tier 45) | Armor | Damage to Struck monsters +12%, and 1% more for every 2 refine levels of the armor; Max HP +6% |
 | The Other End | The World Root, every 25th floor | Garment | Damage taken -5%; Damage taken -1% more for every 3 refine levels of the garment; Max HP +8% |
 | Whitecap | The Standing Sea | Armor | Max HP +8%; Damage taken from Water attacks -15%; VIT +5 |
 | Flotsam | The Standing Sea | Shield | Damage taken from Large monsters -10%; Max HP +5% |

@@ -39,6 +39,7 @@ struct s_shade_area {
 };
 
 void shadow_shade_add(int16 m, const s_shade_area &area);
+void shadow_forget(int16 m);
 bool shadow_shade(int16 m, int16 x, int16 y);
 int32 shadow_length(const mob_data &md);
 bool shadow_under(const mob_data &md, const block_list &bl);

@@ -1880,4 +1880,10 @@ a6_anvil.rsw#The Last Anvil#
 a6_end.rsw#The Anvil's Face#
 a6_morrow.rsw#Morrow#
 a6_table.rsw#A Table for Twelve#
+ws_even.rsw#Waystone: Evenfall#
+ws_mill.rsw#Waystone: The Hammermill#
+ws_small.rsw#Waystone: The Small Country#
+ws_smith.rsw#Waystone: The Smithy#
+ws_anvil.rsw#Waystone: The Last Anvil#
+ws_field.rsw#Waystone: The Last Field#
 // --- End of custom maps ---

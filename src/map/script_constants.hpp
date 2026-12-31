@@ -4168,6 +4168,7 @@
 	export_constant(UMOB_RESISTRATE);
 	export_constant(UMOB_HITELEMENT);
 	export_constant(UMOB_HPMARK);
+	export_constant(UMOB_HALLMARK);
 	export_constant(UMOB_DUELIST);
 	export_constant(UMOB_SIDE);
 	export_constant(UMOB_DUMMY);

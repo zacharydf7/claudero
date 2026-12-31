@@ -36,9 +36,12 @@ OnInit:
 			"everything twice as often.";
 		end;
 	}
+OnInstanceInit:
 	// #<kind>-<number>: PIECE_MOUNTAIN is 1, and a piece's look while it's carried comes right after its own
 	.@kind = atoi(charat(strnpcinfo(2), 0));
 	setpiece getnpcid(0), .@kind, 31675 + .@kind * 2;
+	if (strnpcinfo(4) != "a6_small")
+		end;
 	.Piece[.Pieces] = getnpcid(0);
 	.Kind[.Pieces] = .@kind;
 	.Pieces++;
@@ -78,6 +81,41 @@ a6_small,310,330,4	duplicate(SmallPiece)	Graveyard#5-30	31684
 a6_small,346,262,4	duplicate(SmallPiece)	Graveyard#5-31	31684
 a6_small,292,268,4	duplicate(SmallPiece)	Graveyard#5-32	31684
 a6_small,330,348,4	duplicate(SmallPiece)	Graveyard#5-33	31684
+// The same on its Waystone map (waystones.txt), for each run
+ws_small,226,116,4	duplicate(SmallPiece)	Mountain#1-0w	31676
+ws_small,274,100,4	duplicate(SmallPiece)	Mountain#1-1w	31676
+ws_small,322,90,4	duplicate(SmallPiece)	Mountain#1-2w	31676
+ws_small,304,62,4	duplicate(SmallPiece)	Mountain#1-3w	31676
+ws_small,246,80,4	duplicate(SmallPiece)	Mountain#1-4w	31676
+ws_small,356,96,4	duplicate(SmallPiece)	Mountain#1-5w	31676
+ws_small,150,72,4	duplicate(SmallPiece)	Mountain#1-6w	31676
+ws_small,60,128,4	duplicate(SmallPiece)	Mountain#1-7w	31676
+ws_small,78,92,4	duplicate(SmallPiece)	Wood#2-8w	31678
+ws_small,124,108,4	duplicate(SmallPiece)	Wood#2-9w	31678
+ws_small,100,66,4	duplicate(SmallPiece)	Wood#2-10w	31678
+ws_small,66,60,4	duplicate(SmallPiece)	Wood#2-11w	31678
+ws_small,118,134,4	duplicate(SmallPiece)	Wood#2-12w	31678
+ws_small,44,90,4	duplicate(SmallPiece)	Wood#2-13w	31678
+ws_small,252,330,4	duplicate(SmallPiece)	Wood#2-14w	31678
+ws_small,206,296,4	duplicate(SmallPiece)	Wood#2-15w	31678
+ws_small,84,326,4	duplicate(SmallPiece)	Pyramid#3-16w	31680
+ws_small,120,316,4	duplicate(SmallPiece)	Pyramid#3-17w	31680
+ws_small,58,302,4	duplicate(SmallPiece)	Pyramid#3-18w	31680
+ws_small,128,280,4	duplicate(SmallPiece)	Pyramid#3-19w	31680
+ws_small,96,256,4	duplicate(SmallPiece)	Pyramid#3-20w	31680
+ws_small,54,336,4	duplicate(SmallPiece)	Pyramid#3-21w	31680
+ws_small,184,322,4	duplicate(SmallPiece)	Lighthouse#4-22w	31682
+ws_small,232,334,4	duplicate(SmallPiece)	Lighthouse#4-23w	31682
+ws_small,250,292,4	duplicate(SmallPiece)	Lighthouse#4-24w	31682
+ws_small,176,350,4	duplicate(SmallPiece)	Lighthouse#4-25w	31682
+ws_small,212,348,4	duplicate(SmallPiece)	Lighthouse#4-26w	31682
+ws_small,188,276,4	duplicate(SmallPiece)	Lighthouse#4-27w	31682
+ws_small,304,294,4	duplicate(SmallPiece)	Graveyard#5-28w	31684
+ws_small,340,302,4	duplicate(SmallPiece)	Graveyard#5-29w	31684
+ws_small,310,330,4	duplicate(SmallPiece)	Graveyard#5-30w	31684
+ws_small,346,262,4	duplicate(SmallPiece)	Graveyard#5-31w	31684
+ws_small,292,268,4	duplicate(SmallPiece)	Graveyard#5-32w	31684
+ws_small,330,348,4	duplicate(SmallPiece)	Graveyard#5-33w	31684
 
 //===== The lamps ============================================
 // One in each act's camp here, lit while somebody is in the camp it stands for.

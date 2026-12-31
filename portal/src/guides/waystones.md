@@ -1,7 +1,7 @@
 # Waystones
 
-The first endgame mode: runs through memories of twenty-two maps at forty tiers, all stronger than anything in the
-acts, with modifiers that make a run harder and pay more.
+The first endgame mode: runs through memories of twenty-seven maps at forty-five tiers, all stronger than anything in
+the acts, with modifiers that make a run harder and pay more.
 
 ## Opening Waystones
 
@@ -13,8 +13,9 @@ The Atlas always opens a plain Tier 1 Waystone for free. It also sells plain Way
 tier past your account's best clear. Beating each band's guardian opens the next band for your account: the Dread
 guardian opens Tiers 6 to 10 (Hell), the Hell guardian Tiers 11 to 15 (Inferno), the Inferno guardian Tiers 16 to 20
 (Havoc), the Havoc guardian Tiers 21 to 25 (Strife), the Strife guardian Tiers 26 to 30 (Revision), the Revision
-guardian Tiers 31 to 35 (Limbo), and the Limbo guardian Tiers 36 to 40 (Oblivion). A Waystone is used up when its run
-opens. The run belongs to your party: the others go in by talking to the Atlas and choosing **Go back in**.
+guardian Tiers 31 to 35 (Limbo), the Limbo guardian Tiers 36 to 40 (Oblivion), and the Oblivion guardian Tiers 41 to
+45 (Ragnarok). A Waystone is used up when its run opens. The run belongs to your party: the others go in by talking to
+the Atlas and choosing **Go back in**.
 
 Monsters sometimes drop a Waystone when the player who kills them has reached Ascendancy: an ordinary monster 1 time in
 1,000, an elite 1 time in 40, a mini-boss 1 time in 10 and an MVP 1 time in 4. It's for a random map, with up to one
@@ -22,8 +23,8 @@ modifier (the [Loot guide](/guide/loot) says which monsters count as mini-bosses
 
 - **Level 105 and up, anywhere outside an instance:** the tier follows the monster's level, up to the highest your
   account can open. That's Tier 1 to 5 in Emberfall, 3 to 8 in the Glassfall, 6 to 12 in the Tidefall, 10 to 17 in
-  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart, 25 to 30 in the Unmade, 28 to 35 in the Standstill
-  and 33 to 40 in the Vacancy. High-level monsters in the Memory Rifts count too.
+  Soulfall, 15 to 23 in Skyfall, 21 to 27 at the Forge's Heart, 25 to 30 in the Unmade, 28 to 35 in the
+  Standstill, 33 to 40 in the Vacancy and 38 to 45 in the Last Anvil. High-level monsters in the Memory Rifts count too.
 - **Below level 105, on Act 5's maps and in Act 4's, Act 5's and Soulfall's Memory Rifts:** Tier 1, 2 or 3.
 
 The Reckoning Ring is an instance, so bosses you call back there don't drop Waystones.
@@ -31,18 +32,18 @@ The Reckoning Ring is an instance, so bosses you call back there don't drop Ways
 ## Tiers and maps
 
 A run's monsters are raised to level 102 at Tier 1, and 4 levels more for each tier after it, up to 118 at Tier 5, 138
-at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25, 218 at Tier 30, 238 at Tier 35 and 258 at Tier 40. Their
-attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. From Tier 11 up, ordinary monsters
-get even more HP and attack, to keep up with third-class gear, and from Tier 26 up far more HP, for fourth classes. The
-Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power it recommends next to
-yours. That's advice only: nothing stops you from going in under it.
+at Tier 10, 158 at Tier 15, 178 at Tier 20, 198 at Tier 25, 218 at Tier 30, 238 at Tier 35, 258 at Tier 40 and 278 at
+Tier 45. Their attack, HIT, FLEE and HP rise in proportion, toward a typical monster of that level. From Tier 11 up,
+ordinary monsters get even more HP and attack, to keep up with third-class gear, and from Tier 26 up far more HP, for
+fourth classes. The Atlas shows each tier's power, and with a Waystone in hand it shows the attack and defense power it
+recommends next to yours. That's advice only: nothing stops you from going in under it.
 
 From Tier 1 to 30, the twelve maps are Gallows Heath, Ashen Cathedral, Damned City, Cloudbreak Ridge, Rimeholt,
 Allfather's Temple, Glast Heim Churchyard, Payon Cave, Clock Tower, Pyramid, Sunken Ship and Geffen Dungeon. Tiers 31
 to 35 have five maps of their own: the Standing Sea, Tarry, the Splash, the Backwater and the Last Second. So do Tiers
-36 to 40: the Long Desk, Folio, Underfoot, the Bottom Drawer and the Inkwell. If corruption moves a Waystone between
-Tiers 30 and 31, or between Tiers 35 and 36, it leads to a random map from its new tier's list. Each run picks one of
-five objectives:
+36 to 40 (the Long Desk, Folio, Underfoot, the Bottom Drawer and the Inkwell) and Tiers 41 to 45 (Evenfall, the
+Hammermill, the Small Country, the Smithy and the Last Anvil). If corruption moves a Waystone between Tiers 30 and 31,
+35 and 36, or 40 and 41, it leads to a random map from its new tier's list. Each run picks one of five objectives:
 
 - **Hold the ward** against waves of monsters.
 - **Bring back five star shards** scattered across the map.
@@ -413,6 +414,59 @@ forgets things, and it's friendly about it.
 Below 25% of its HP it does that every 12 seconds. At 75% and 25% it calls monsters from Folio, with Acting ones among
 them. If there are two of you, one can remember while the other fights. The first time your account beats it each day,
 its chest gives twice the EXP. The chest always gives a Tier 40 Waystone back. Beating Nobody in Particular earns your
-account an Honor.
+account an Honor and opens the Ragnarok band.
+
+## The Ragnarok band
+
+Tiers 41 to 45 are for fourth classes in gear from the Last Anvil, and lead through memories of its five areas. A run
+keeps the other Hell traits, but each map's boss is the area's own. There are no Acting monsters. In Ragnarok the
+monsters fight each other, as long as you're standing in the right place:
+
+- **One in every three monsters in a pack is Hallmarked.** It has twice the HP, and gives twice the EXP and drops. Every
+  6 seconds it marks the ground around whoever it's fighting, and a second and a half later its blow lands there. That
+  takes 35% of your Max HP, and any monster it hits is Struck: no RES and no MRES for 6 seconds.
+- **They're all rivals.** When one Hallmarked monster's blow lands on another, that one is Outdone. It loses half its
+  HP, and gives four times the EXP and drops of an ordinary one.
+- **So bring two of them together.** Stand close to one while the other one's mark is under you, and then walk out. An
+  Outdone monster still winds up itself, so it can return the favor.
+
+Each can only be Outdone once. Three of them in a crowd can settle it among themselves, if you keep them close.
+
+Each map also does what it does in the Last Anvil:
+
+- **Evenfall:** the sun's low. Stand on a monster's shadow, and it can't walk for up to 5 seconds. In a building's shade
+  there are none.
+- **The Hammermill:** the race carries whatever's in it under three great hammers, and what they hit is Struck.
+- **The Small Country:** pick up a piece of the scenery, and attack a monster to throw it there. Each kind does something
+  else.
+- **The Smithy:** what you lead past a hearth glows, and everything hits it half again as hard. In water it goes brittle,
+  and the next hit breaks a piece out of it.
+- **The Last Anvil:** every 30 seconds a great hammer falls where the hardest hit of the last 10 seconds landed. It takes
+  40% of a monster's HP, and 40% of yours.
+
+The [Last Anvil guide](/guide/anvil) has the details. Monsters that are already above the tier's level stay at their
+own, so those on the Last Anvil itself are the toughest at first. EXP from kills is topped up to about what a monster in
+the Last Anvil gives, and the chest's EXP is worth about ten minutes of hunting there. A full run also gives 5 Anvil
+Tempering Stones at Tier 41, up to 7 at Tier 45, and the map's own uniques drop five times as often. Empowered Ventures
+and the Labyrinth run at these tiers too, with rivals in their packs.
+
+## The Ragnarok guardian
+
+Once your account has cleared Tier 45, you can use a Tier 45 Waystone to face The Other Side, the Ragnarok guardian:
+choose **Face the Ragnarok guardian with it** when the Atlas opens it. It came for the last battle, and nobody else did.
+So it's delighted to see you. The fight is on a field with eight lanes, whatever map the Waystone leads to.
+
+- **It has riders.** Three lanes are marked, always including one with a player in it, and a rider waits at one end of
+  each. 4 seconds later the riders come down them, and whoever they pass loses 35% of their HP. 9 seconds after that it
+  calls the next ones.
+- **They don't care whose side anybody's on.** Leave the guardian standing in a marked lane, and it loses 3% of its HP
+  and is Struck for 8 seconds. Other monsters lose 35%, as you do.
+- **From half its HP on,** they ride down four lanes, turn around, and come back 3 seconds later through the other four.
+  The lanes are paired: each rider takes one lane of its pair on the way there and the other on the way back, so the
+  safe one is always right next to you.
+
+Below 25% of its HP it calls the next ones after 5 seconds. At 75% and 25% it calls monsters from the Small Country, with
+rivals among them. The first time your account beats it each day, its chest gives twice the EXP. The chest always gives a
+Tier 45 Waystone back. Beating The Other Side earns your account an Honor.
 
 Once you're signed in, the [Ranking](/records) page lists the best Waystone clears.

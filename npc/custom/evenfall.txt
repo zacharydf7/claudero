@@ -15,42 +15,48 @@
 a6_even	mapflag	loadevent
 a6_even	mapflag	shadows	3
 a6_even	mapflag	hallmark
+ws_even	mapflag	shadows	3
 
--	script	EvenShade	-1,{
+// On the map, and once more on its Waystone map (waystones.txt), for each run.
+a6_even,1,1,0	script	EvenShade	HIDDEN_NPC,{
+	end;
+
 OnInit:
+OnInstanceInit:
 	// The shade of the chapel, the smithy and the six houses, from the map's baked light
-	shadeground "a6_even", 137, 208, 145, 219;
-	shadeground "a6_even", 117, 221, 135, 221;
-	shadeground "a6_even", 135, 217, 147, 219;
-	shadeground "a6_even", 270, 242, 278, 247;
-	shadeground "a6_even", 279, 244, 286, 245;
-	shadeground "a6_even", 157, 232, 168, 244;
-	shadeground "a6_even", 169, 237, 175, 246;
-	shadeground "a6_even", 176, 241, 180, 243;
-	shadeground "a6_even", 169, 233, 175, 234;
-	shadeground "a6_even", 209, 241, 223, 249;
-	shadeground "a6_even", 209, 237, 213, 250;
-	shadeground "a6_even", 191, 250, 194, 254;
-	shadeground "a6_even", 214, 240, 219, 251;
-	shadeground "a6_even", 188, 254, 203, 254;
-	shadeground "a6_even", 254, 224, 259, 233;
-	shadeground "a6_even", 249, 223, 253, 229;
-	shadeground "a6_even", 236, 223, 241, 226;
-	shadeground "a6_even", 246, 228, 248, 233;
-	shadeground "a6_even", 253, 230, 264, 232;
-	shadeground "a6_even", 157, 147, 168, 156;
-	shadeground "a6_even", 157, 144, 161, 146;
-	shadeground "a6_even", 228, 153, 244, 163;
-	shadeground "a6_even", 236, 164, 243, 165;
-	shadeground "a6_even", 231, 152, 234, 165;
-	shadeground "a6_even", 245, 161, 250, 162;
-	shadeground "a6_even", 276, 158, 289, 166;
-	shadeground "a6_even", 266, 157, 273, 160;
-	shadeground "a6_even", 290, 164, 295, 166;
-	shadeground "a6_even", 279, 167, 291, 167;
-	shadeground "a6_even", 146, 213, 171, 216;
+	shadeground strnpcinfo(4), 137, 208, 145, 219;
+	shadeground strnpcinfo(4), 117, 221, 135, 221;
+	shadeground strnpcinfo(4), 135, 217, 147, 219;
+	shadeground strnpcinfo(4), 270, 242, 278, 247;
+	shadeground strnpcinfo(4), 279, 244, 286, 245;
+	shadeground strnpcinfo(4), 157, 232, 168, 244;
+	shadeground strnpcinfo(4), 169, 237, 175, 246;
+	shadeground strnpcinfo(4), 176, 241, 180, 243;
+	shadeground strnpcinfo(4), 169, 233, 175, 234;
+	shadeground strnpcinfo(4), 209, 241, 223, 249;
+	shadeground strnpcinfo(4), 209, 237, 213, 250;
+	shadeground strnpcinfo(4), 191, 250, 194, 254;
+	shadeground strnpcinfo(4), 214, 240, 219, 251;
+	shadeground strnpcinfo(4), 188, 254, 203, 254;
+	shadeground strnpcinfo(4), 254, 224, 259, 233;
+	shadeground strnpcinfo(4), 249, 223, 253, 229;
+	shadeground strnpcinfo(4), 236, 223, 241, 226;
+	shadeground strnpcinfo(4), 246, 228, 248, 233;
+	shadeground strnpcinfo(4), 253, 230, 264, 232;
+	shadeground strnpcinfo(4), 157, 147, 168, 156;
+	shadeground strnpcinfo(4), 157, 144, 161, 146;
+	shadeground strnpcinfo(4), 228, 153, 244, 163;
+	shadeground strnpcinfo(4), 236, 164, 243, 165;
+	shadeground strnpcinfo(4), 231, 152, 234, 165;
+	shadeground strnpcinfo(4), 245, 161, 250, 162;
+	shadeground strnpcinfo(4), 276, 158, 289, 166;
+	shadeground strnpcinfo(4), 266, 157, 273, 160;
+	shadeground strnpcinfo(4), 290, 164, 295, 166;
+	shadeground strnpcinfo(4), 279, 167, 291, 167;
+	shadeground strnpcinfo(4), 146, 213, 171, 216;
 	end;
 }
+ws_even,1,1,0	duplicate(EvenShade)	EvenShade#w	HIDDEN_NPC
 
 //===== What there is to look at =============================
 a6_even,188,214,4	script	Supper#ev	CLEAR_NPC,{

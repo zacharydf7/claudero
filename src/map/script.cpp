@@ -19570,6 +19570,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_FAMILY, md->family);
 			getunitdata_sub(UMOB_FOUGHT, DIFF_TICK(md->fight.hurt, md->fight.began));
 			getunitdata_sub(UMOB_STRUCK, md->sc.hasSCE(SC_STRUCK));
+			getunitdata_sub(UMOB_HALLMARK, md->hallmark.on);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -19968,6 +19969,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_ELITE: mob_make_elite(*md, value); break;
 			case UMOB_RESISTELE: md->resist_ele = (uint8)cap_value(value, ELE_NEUTRAL, ELE_MAX - 1); break;
 			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
+			case UMOB_HALLMARK: hallmark_rival(*md); break;
 			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;
@@ -25765,7 +25767,7 @@ BUILDIN_FUNC(minmax){
 
 		// Is the current parameter a single integer?
 		if( data_isint( data ) ){
-			value = func( value, script_getnum( st, i ) );
+			value = func( value, script_getnum64( st, i ) );	// a monster's HP can need more than 32 bits
 		// Is the current parameter an array variable?
 		}else if( data_isreference( data ) ){
 			const char *name;

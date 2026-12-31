@@ -24,6 +24,7 @@ a6_smith	mapflag	hallmark
 	close;
 
 OnInit:
+OnInstanceInit:
 	if (strnpcinfo(4) != "")
 		sethearth getnpcid(0);
 	end;
@@ -36,6 +37,15 @@ a6_smith,188,249,4	duplicate(SmithHearth)	Hearth#5	CLEAR_NPC
 a6_smith,241,199,4	duplicate(SmithHearth)	Hearth#6	CLEAR_NPC
 a6_smith,251,130,4	duplicate(SmithHearth)	Hearth#7	CLEAR_NPC
 a6_smith,251,68,4	duplicate(SmithHearth)	Hearth#8	CLEAR_NPC
+// The same on its Waystone map (waystones.txt), for each run
+ws_smith,49,68,4	duplicate(SmithHearth)	Hearth#1w	CLEAR_NPC
+ws_smith,49,130,4	duplicate(SmithHearth)	Hearth#2w	CLEAR_NPC
+ws_smith,58,199,4	duplicate(SmithHearth)	Hearth#3w	CLEAR_NPC
+ws_smith,111,249,4	duplicate(SmithHearth)	Hearth#4w	CLEAR_NPC
+ws_smith,188,249,4	duplicate(SmithHearth)	Hearth#5w	CLEAR_NPC
+ws_smith,241,199,4	duplicate(SmithHearth)	Hearth#6w	CLEAR_NPC
+ws_smith,251,130,4	duplicate(SmithHearth)	Hearth#7w	CLEAR_NPC
+ws_smith,251,68,4	duplicate(SmithHearth)	Hearth#8w	CLEAR_NPC
 
 a6_smith,30,54,5	script	Chalkboard#sm	2_BOARD1,{
 	mes "^777777Chalk, on a board. Somebody has gone over it every morning for a very long time.^000000";

@@ -12,7 +12,8 @@
   "#WayStrifeGuardian",
   "#WayRevisionGuardian",
   "#WayLimboGuardian",
-  "#WayOblivionGuardian"
+  "#WayOblivionGuardian",
+  "#WayRagnarokGuardian"
  ],
  "branches": [
   "Monsters",

@@ -27,7 +27,7 @@ CLUES = ('Scales#ml', 'Tally#ml', 'Footprints#ml', 'Chewed Hole#ml', 'Empty Sack
 IRONS = [f'{thing}#{side}' for thing in ('Feeding Stone', 'The Pool') for side in 'nes']
 SPAWNS = [(int(x), int(y), int(mob), int(n)) for x, y, mob, n in
           re.findall(rf'^{MAP},(\d+),(\d+),\d+,\d+\tmonster\t[^\t]+\t(\d+),(\d+)', ACT, re.M)]
-RACE = [tuple(map(int, band.split(','))) for band in re.findall(rf'setcurrent "{MAP}", ([\d, -]+);', MILL)]
+RACE = [tuple(map(int, band.split(','))) for band in re.findall(r'setcurrent strnpcinfo\(4\), ([\d, -]+);', MILL)]
 FIGHT = MILL[MILL.index('//===== Fenja and Menja ='):]
 HAMMERS = [*zip(*(numbers(name, MILL) for name in ('.X', '.Y')), ((1, 0), (0, -1), (-1, 0)))]
 GROUND = reachable(MAP, ARRIVAL)

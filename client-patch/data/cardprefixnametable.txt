@@ -1770,6 +1770,7 @@
 63573#Grand#
 63574#Happy#
 63575#Final#
+63576#Opposing#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -3977,6 +3978,7 @@
 73573#Grand#
 73574#Happy#
 73575#Final#
+73576#Opposing#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#

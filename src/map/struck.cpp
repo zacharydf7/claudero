@@ -56,6 +56,13 @@ void hallmark_spawn(mob_data &md)
 	hallmarked.insert(md.id);
 }
 
+/// A script Hallmarks a monster (UMOB_HALLMARK), as a rival of the others it does that to. It gets no more HP from this.
+void hallmark_rival(mob_data &md)
+{
+	md.hallmark = { true, gettick() + HALLMARK_EVERY / 4, true };
+	hallmarked.insert(md.id);
+}
+
 /// Draws one part of a mark: its edge, or what's inside.
 static int32 struck_draw(block_list &owner, const s_hammer &blow, bool edge)
 {
@@ -112,6 +119,23 @@ bool struck_crits(const block_list &src, const block_list &bl)
 	return true;
 }
 
+/// Another one's blow hits a rival, and that settles it: it loses a good part of its HP, though it doesn't die of that, and
+/// it's worth more from then on.
+static void rival_outdone(mob_data &md, block_list *by)
+{
+	const EndingBlow lands;
+	const int64 damage = std::min<int64>(static_cast<int64>(md.status.max_hp) * RIVAL_LOSES / 100, md.status.hp - 1);
+
+	md.hallmark.outdone = true;
+	md.exprate *= RIVAL_WORTH;
+	md.droprate *= RIVAL_WORTH;
+	clif_showscript(&md, "Outdone!", AREA);
+	if (damage > 0) {
+		clif_damage(md, md, gettick(), 0, 0, damage, 1, DMG_ENDURE, 0, false);
+		status_fix_damage(by, &md, damage, 0, 0);
+	}
+}
+
 /// What a blow does to one of those under it. Returns 1 for a monster.
 static int32 struck_under(block_list *bl, va_list ap)
 {
@@ -143,6 +167,8 @@ static int32 struck_under(block_list *bl, va_list ap)
 
 	current_flatten(md);
 	toy_struck(md);
+	if (blow.rival != 0 && blow.rival != md.id && md.hallmark.rival && !md.hallmark.outdone && !md.ud.immune_attack)
+		rival_outdone(md, by);
 	if (blow.takes > 0 && !md.ud.immune_attack) {
 		const EndingBlow lands;
 		const int64 damage = static_cast<int64>(md.status.max_hp) * blow.takes / 100 / (md.db->get_bosstype() == BOSSTYPE_NONE ? 1 : STRUCK_BOSS_PART);
@@ -226,6 +252,7 @@ static TIMER_FUNC(hallmark_timer)
 		blow.x = target->x;
 		blow.y = target->y;
 		blow.by = target->id;	// they led it there
+		blow.rival = md->hallmark.rival ? md->id : 0;
 		md->hallmark.next = tick + HALLMARK_EVERY;
 		clif_emotion(*md, ET_FRET);
 		struck_blow(*md, blow);

@@ -1052,6 +1052,13 @@ Body:
   # The Oblivion guardian, until its own sprites are done: pale, and you can see through it.
   - Mob: WAY_NOBODY
     Sprite: T_W_O
+  # The Ragnarok guardian, until its own sprites are done, and those who ride for it.
+  - Mob: WAY_OTHER_SIDE
+    Sprite: PESKA
+  - Mob: WAY_RIDER
+    Sprite: CWHITEKNIGHT
+  - Mob: WAY_DARK_RIDER
+    Sprite: KNIGHT_OF_ABYSS2
   # The World Root's guardian, until its own sprite is done
   - Mob: ROOT_OTHER_END
     Sprite: MD_BETA_SCISSORE_NG

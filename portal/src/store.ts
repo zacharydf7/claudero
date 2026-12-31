@@ -129,6 +129,7 @@ export interface WaystoneRecord {
   revisionKills: number;
   limboKills: number;
   oblivionKills: number;
+  ragnarokKills: number;
 }
 
 /** An account's records in a Venture, from its account variables (npc/custom/ventures.txt). */
@@ -324,6 +325,7 @@ export interface WaystoneProgress {
   revisionKills: number;
   limboKills: number;
   oblivionKills: number;
+  ragnarokKills: number;
   /** Fortune charges left as the game last counted them, the day it did (days since 1970, UTC; 0 before the account's
    * first chest) and whether the account saves them for later (npc/custom/fortune.txt). */
   fortune: { charges: number; day: number; saved: boolean };

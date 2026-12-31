@@ -56,7 +56,7 @@ class WorldRootTests(unittest.TestCase):
         top = int(re.search(r"\$@WayStones\[min\('WayTier, (\d+)\)\]", SCRIPT)[1])
         least = int(re.search(r"'WayTier = max\((\d+),", SCRIPT)[1])
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
-        given = re.search(r'setarray \$@WayStones\[11\], ([\d, ]+);', stones)[1].split(', ')
+        given = re.search(r'setarray \$@WayStones\[11\], ([\d,\s]+);', stones)[1].split(',')
         chest = [int(given[tier - 11]) for tier in range(least, top + 1)]
         self.assertEqual(chest, sorted(chest))
 

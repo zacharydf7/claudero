@@ -1775,6 +1775,7 @@
 63573#Firm_Explosion_Card#
 63574#산타포링카드#
 63575#C_Amdarais_Card#
+63576#Peska_Card#
 63563#Firm_Muspell_Card#
 63564#헤비메탈링카드#
 63565#En_Re_Rover_Card#
@@ -3982,6 +3983,7 @@
 73573#Firm_Explosion_Card#
 73574#산타포링카드#
 73575#C_Amdarais_Card#
+73576#Peska_Card#
 73786#윌로우카드#
 73787#좀비카드#
 73788#포스포아카드#

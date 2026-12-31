@@ -4025,5 +4025,25 @@ Body:
     Option: VAR_WAYMAP_INK
     Script: |
       end;
+  - Id: 1001
+    Option: VAR_WAYMAP_EVEN
+    Script: |
+      end;
+  - Id: 1002
+    Option: VAR_WAYMAP_MILL
+    Script: |
+      end;
+  - Id: 1003
+    Option: VAR_WAYMAP_SMALL
+    Script: |
+      end;
+  - Id: 1004
+    Option: VAR_WAYMAP_SMITH
+    Script: |
+      end;
+  - Id: 1005
+    Option: VAR_WAYMAP_ANVIL
+    Script: |
+      end;
 
   # End of the generated skill bonuses
