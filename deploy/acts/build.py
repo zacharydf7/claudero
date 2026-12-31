@@ -276,13 +276,16 @@ def board_jobs(names):
 
 @cache
 def written_later():
-    """The parts the Ghostwriter writes after the acts, and the part of each quest that opens after the Valkyrie Queen: 0
-    for one he leaves to the player, as he does the daily ones, which have it too."""
+    """The parts the Ghostwriter writes after the acts, each with the quest that has to come first if there is one, and the
+    part of each quest that opens after the Valkyrie Queen: 0 for one he leaves to the player, as he does the daily ones,
+    which have it too."""
     text = (ROOT / 'npc/custom/ghostwriter.txt').read_text(encoding='utf-8')
     numbers = lambda name: [int(n) for n in re.search(rf'setarray \.{name}, ([\d,\s]+);', text)[1].split(',')]
-    camps, names = numbers(r'Camp\[1\]'), re.search(r'setarray \.Area\$\[6\], ([^;]+);', text)[1]
-    parts = [{'part': part, 'act': camps[part - 1], 'name': name[0].upper() + name[1:]}
-             for part, name in enumerate(re.findall(r'"([^"]+)"', names), 6)]
+    strings = lambda name: re.findall(r'"([^"]*)"', re.search(rf'setarray \.{name}, ([^;]+);', text)[1])
+    camps, after = numbers(r'Camp\[1\]'), dict(enumerate(strings(r'After\$\[11\]'), 11))
+    parts = [{'part': part, 'act': camps[part - 1], 'name': name[0].upper() + name[1:],
+              **({'after': after[part]} if after.get(part) else {})}
+             for part, name in enumerate(strings(r'Area\$\[6\]'), 6)]
     return parts, {**dict.fromkeys(numbers('Leaves'), 0),
                    **{qid: part['part'] for part in parts for qid in numbers(f'Quests{part["part"]}')}}
 

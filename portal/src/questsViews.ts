@@ -66,18 +66,21 @@ function zoneQuests(quests: ActQuest[], view: QuestsView, database: Database) {
 function ghostwriter(data: ActsData, view: QuestsView, database: Database) {
   const act = data.acts.find((a) => a.act === view.act);
   if (!act) return "";
-  const own = act.act < 6 ? [{ part: act.act, name: actName(act.act) }] : [];
-  const offers = [...own, ...data.later.filter((l) => l.act === act.act)].flatMap(({ part, name }) => {
+  const own: ActsData["later"] = act.act < 6 ? [{ part: act.act, act: act.act, name: actName(act.act) }] : [];
+  const offers = [...own, ...data.later.filter((l) => l.act === act.act)].flatMap(({ part, name, after }) => {
     const quests = act.quests.filter((q) => !q.daily && !q.feature && q.later === (part > 5 ? part : undefined));
     const left = quests.length - inState(quests, "done", view).length;
-    return view.written & 1 << part - 1 && left ? [{ part, name, left, all: quests.length }] : [];
+    return view.written & 1 << part - 1 && left ? [{ part, name, after, left, all: quests.length }] : [];
   });
   if (!offers.length) return "";
+  const first = ({ part, after }: { part: number; after?: string }) => {
+    const needs = [part > 5 && part < 12 ? "beating the Valkyrie Queen" : "", after ? `finishing ${after}` : ""];
+    return needs.some(Boolean) ? ` (only after ${needs.filter(Boolean).join(" and ")})` : "";
+  };
   return html`<p>The <a href="/guide/camp">Ghostwriter</a> in ${database.acts.find((a) => a.act === act.act)?.areas[0][1]}
       can finish what ${view.character!.name} has left here:</p>
-    <ul>${offers.map(({ part, name, left, all }) => html`<li>${name}: ${left} of ${all} quests left, for
-      ${count(Math.floor(1_000_000 * part * left / all))} zeny${part < 6 ? "" : ` (only after beating the Valkyrie Queen${
-        part === 11 ? " and finishing Under Whose Rules" : ""})`}</li>`)}</ul>
+    <ul>${offers.map(({ part, name, after, left, all }) => html`<li>${name}: ${left} of ${all} quests left, for
+      ${count(Math.floor(1_000_000 * part * left / all))} zeny${first({ part, after })}</li>`)}</ul>
     <p>You don't get their experience, zeny, items or titles. Daily quests don't count.</p>`;
 }
 

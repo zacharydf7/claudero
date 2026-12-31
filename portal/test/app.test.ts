@@ -2396,24 +2396,27 @@ test("quests_ShouldShowWhereTheCharacterStandsOnEachQuest_WhenGivenItsQuestLog",
 test("quests_ShouldSayWhatTheGhostwriterAsks_WhenAnotherCharacterHasFinishedTheAct", async () => {
   const [first, ...others] = ACTS.acts;
   const { get, signIn, store } = setup(undefined, undefined, undefined, { acts: {
-    acts: [{ ...first, quests: [...first.quests, { ...QUEST, id: 95020, later: 11 }, { ...QUEST, id: 95030, later: 0 }] },
-      ...others], later: [...ACTS.later, { part: 11, act: 1, name: "The Forge's Heart" }] } });
+    acts: [{ ...first, quests: [...first.quests, { ...QUEST, id: 95020, later: 11 }, { ...QUEST, id: 95030, later: 0 },
+      { ...QUEST, id: 90601, later: 12 }] }, ...others], later: [...ACTS.later,
+      { part: 11, act: 1, name: "The Forge's Heart", after: "Under Whose Rules" },
+      { part: 12, act: 1, name: "The Unmade", after: "The Last Order" }] } });
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
   store.quests.set(150000, [{ questId: 90001, state: 2, counts: [20, 0, 0] }]);
   const cookie = await signIn();
   assert.doesNotMatch(await (await get("/quests?act=1", cookie)).text(), /Ghostwriter/);
   store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [1]]]));
-  // Two main quests and five side quests, without the daily bounty and the three that open after the Valkyrie Queen: one
-  // of the other five is done.
+  // Two main quests and five side quests, without the daily bounty and the four that open after the Valkyrie Queen: one of
+  // the other five is done.
   const act = await (await get("/quests?act=1", cookie)).text();
   assert.match(act, /Ghostwriter<\/a> in Hunter&#39;s Rest[^]*?<li>Act 1: 4 of 5 quests left, for\s+800,000 zeny<\/li>/);
   assert.doesNotMatch(act, /<li>Emberfall:/);
   assert.doesNotMatch(await (await get("/quests?act=2", cookie)).text(), /Ghostwriter/);
-  store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [32 | 1024]]]));
+  store.accountNumberVars.set(2000000, new Map([["#ActsWritten", [32 | 1024 | 2048]]]));
   assert.match(await (await get("/quests?act=1", cookie)).text(),
     new RegExp("<ul><li>Emberfall: 1 of 1 quests left, for\\s+6,000,000 zeny \\(only after beating the Valkyrie Queen\\)</li>"
       + "<li>The Forge&#39;s Heart: 1 of 1 quests left, for\\s+11,000,000 zeny \\(only after beating the Valkyrie Queen and "
-      + "finishing Under Whose Rules\\)</li></ul>"));
+      + "finishing Under Whose Rules\\)</li><li>The Unmade: 1 of 1 quests left, for\\s+12,000,000 zeny "
+      + "\\(only after finishing The Last Order\\)</li></ul>"));
 });
 
 test("acts_ShouldCountTheActsProgress_WhenGivenAQuestLog", async () => {

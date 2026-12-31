@@ -2430,8 +2430,11 @@ in depth; a few starting points:
   and side quests, he finishes what another character has left of them, at any level, for up to 1,000,000 zeny for each
   act up to that one. The daily quests don't count. The areas that only open once the Valkyrie Queen is beaten are parts
   of their own, 6 to 11 (Emberfall to the Forge's Heart), for whoever has beaten her, so an act doesn't cost a new
-  character what they pay. Finishing Act 5 counts as beating her, as one of the account's characters has already. The
-  change to a fourth class (95030) isn't part of any. The price falls with the quests that are done already.
+  character what they pay. Finishing Act 5 counts as beating her, as one of the account's characters has already. In
+  Selvage he writes 12 to 15: the Unmade with the World Root's one quest and the Proving Hall's, the Standstill, the
+  Vacancy and the Last Anvil. A part waits for the quest of the part before that its own story needs first. The
+  change to a fourth class (95030), Your Name Here (90622) and As Meant (99023) aren't part of any. The price falls with
+  the quests that are done already.
   The character gets what those quests open and the permanent boons they give, but not what they pay, and choices are
   settled the first way they can go. Act 3's seals (the Open Ledger, `A3Seals`) stay as they are, so a character that
   still misses one of the first six loses the title Paper Trail.

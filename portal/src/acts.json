@@ -11099,7 +11099,8 @@
      "description": "Nib in the Forge's Heart found a hole that leads out of the world. Talk to Embla in Selvage, the camp on the other side. Then go north over the bridge to the Loose Roots, and defeat 8 creatures that you touched first and 8 that something else did: a root snare, a handful of gravel, or a Halfhatch that bursts beside them. The count shows on your screen after each. Then go back to Embla.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 90602,
@@ -11119,7 +11120,8 @@
        "label": "ties",
        "bits": true
       }
-     ]
+     ],
+     "later": 12
     },
     {
      "id": 90603,
@@ -11132,7 +11134,8 @@
      "description": "Embla drew a valley twice, once by day and once in the evening, an hour apart. Go through the southeast of the Loose Roots and talk to Half, just inside the Day Vale. Then look at the four things in his valley that he never put there. They're marked on your map once he has asked. Go back and tell him what they mean.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 90604,
@@ -11145,7 +11148,8 @@
      "description": "Step through any seam from the Day Vale, and somebody is standing in the Dusk Vale right where Half stands. Talk to him. Then read the three milestones in both vales: each has the first half of a sentence by day and the second at dusk. They're marked on your map in both. Then tell Dan who made the road.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 90605,
@@ -11165,7 +11169,8 @@
        "label": "plan",
        "bits": false
       }
-     ]
+     ],
+     "later": 12
     },
     {
      "id": 90606,
@@ -11185,7 +11190,8 @@
        "label": "notes",
        "bits": true
       }
-     ]
+     ],
+     "later": 12
     },
     {
      "id": 90607,
@@ -11198,7 +11204,8 @@
      "description": "The two vales are coming apart. Ask Half in the Day Vale and Dan in the Dusk Vale what Embla should draw, one man or two, and tell her in Selvage. Then go through the door in the north of First Drafts, down to the Gnawed Heart, and beat the Gnawer in its hall in the far north. You can do that alone or in a party. Then talk to what is left of it, and go back to Embla. The last two notes in First Drafts were: \"I've finished! It's all done, and it's good. I've nothing left to throw away. I'd better tell it.\" and \"I didn't tell it.\"",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 90608,
@@ -11211,7 +11218,8 @@
      "description": "There's a sea past Selvage's pier that has stopped. Whoever stands still on it stops what's around them too, and all that hits a stopped creature lands at once when it goes on. Walk out from the end of the pier, stand still until 3 of them are stopped around you at the same time, and let 5 of them fall to what has piled up on them. Your party's kills count too. Then go back to Quaymaster Halvard on the quay.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90609,
@@ -11231,7 +11239,8 @@
        "label": "sea",
        "bits": true
       }
-     ]
+     ],
+     "later": 13
     },
     {
      "id": 90610,
@@ -11244,7 +11253,8 @@
      "description": "Somebody has opened the Barrel from the inside. Go through it to Tarry, the town behind the great wave, and find Liv on the quay. Six people there are stopped halfway through something, and she can't tell what they're about to do. Look at each of them, and work it out. They're marked on your map, and a wrong guess costs nothing. Then make 4 of the townspeople go in a row. Minutemoths drop Spare Seconds, and somebody who's given one can set off the next. Tell Liv when you're done.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90611,
@@ -11257,7 +11267,8 @@
      "description": "The big light came down behind the hill, in the Splash. Go up the Painter's ladder, at the end of Tarry's road, and look at six things that hang there in the middle of something. They're marked on your map, and what each one tells you goes into your quest log. And everything lands twice up there, 4 seconds apart: let 10 creatures fall to the second hit. When you have it all, Liv meets you at the top of the ladder, and you put the six in order.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90612,
@@ -11270,7 +11281,8 @@
      "description": "Somebody in the cistern under Tarry was there when the second stopped, and has forgotten it. Go down the steps in the Splash, past the crater, and find First Rain in the first room. Walk with it to the silver pool in the southeast, and after that to the one in the northwest. It follows you, and it gets younger there and remembers more. Keep it out of the gold. The pools are marked on your map, and what it tells you goes into your quest log. Then tell Liv in Tarry.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90613,
@@ -11283,7 +11295,8 @@
      "description": "When the second is over, the wave comes up the quay as far as Liv's mother. Four people and a dog are still in its way. Give them one second at a time, from 22 in all, until they're all past the lamps, behind her. They walk the way they're looking. A crate or the string of lamps turns them around, and somebody who gets a push turns to go the same way. The dog runs until something stops him. You can take back the last one or start over as often as you like. Liv in Tarry takes you there.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90614,
@@ -11296,7 +11309,8 @@
      "description": "The quay's clear, but the second hasn't gone on. Something's holding it. Go through the last door in the Backwater, in the west, and look around the dial inside: at twelve, at one, and at the wheel underneath six. They're marked on your map, and what you find goes into your quest log. Then make the Escapement in the middle let go. The dial's hands are the only way in, from twelve. Liv's waiting for you in Tarry.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 90615,
@@ -11316,7 +11330,8 @@
        "label": "vacant",
        "bits": true
       }
-     ]
+     ],
+     "later": 14
     },
     {
      "id": 90616,
@@ -11336,7 +11351,8 @@
        "label": "signed",
        "bits": true
       }
-     ]
+     ],
+     "later": 14
     },
     {
      "id": 90617,
@@ -11349,7 +11365,8 @@
      "description": "The Registrar's office in Folio wants proof that anybody ever believed in Toggle. Her favorite button had four keepers, and she was there each time somebody came looking for it. Get it in writing from all four, starting with Hem, the tailor, in the west of the top shelf. Your map always marks the next one. Most of them need somebody in a certain hat first: wear it yourself, or use Toggle's Job Offer on a monster and bring it along. Second Hand, in the square, knows about hats. What the keepers tell you is in your quest log. Then have all four stamped at window 1, on the bottom shelf, and take them back to Toggle in the square.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 90618,
@@ -11362,7 +11379,8 @@
      "description": "Hem, in Folio, cut two buttons out of the same piece of horn. Toggle's was the small one. The Allfather lost his, off his coat, and came back eleven times to ask for it. Whatever falls off up there ends up Underfoot. Finders, at the Landing, knows of fourteen things in the dust that she hasn't figured out yet. Your map marks them, and shows in gray which ones you've looked at. Pick one up and take it to Finders. You can carry one at a time. A wrong one costs you nothing. Brown, horn, four holes. And think about how big he was. Once you've found it, go back to Toggle, in the square in Folio.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 90619,
@@ -11375,7 +11393,8 @@
      "description": "There are five wills in the Bottom Drawer, all of them in the Allfather's name, and at least four of them aren't his. Read all five: your map marks them, and your quest log keeps how each one ends. He blotted what he wrote, and the blotter, in the middle of the drawer, still has the ends of his last lines on it, the wrong way around. Lay a last page against it to see if it fits. A wrong one costs you nothing. Once you've found the one that fits, tell Mothballs, at the Front, in the west.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 90620,
@@ -11388,7 +11407,8 @@
      "description": "Toggle gets the pen if four of the seven sisters in the Inkwell put up their hands for her. Each of them has a box at the back of the room, and your map marks them. Listen to each one: she wants something, and there may be something that she can't stand. Promise four of them what they want, and do it. Some of them want opposite things, so you can't promise both of them, but you can always take a promise back. What they've told you is in your quest log, and what you still have to do is on your map. Then tell After You, in the cloakroom.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 90621,
@@ -11401,7 +11421,8 @@
      "description": "The seven sisters have to sit, and somebody has to get past all seven of them, one at a time. Ring the Bell by the pen, in the middle of the Inkwell. If they've just gone home, After You, in the cloakroom, can hold the door for you. When they're beaten, talk to Toggle at the pen. What you tell her there is for good, but the reward's the same either way.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 90622,
@@ -11434,7 +11455,8 @@
        "label": "blow",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 90624,
@@ -11447,7 +11469,8 @@
      "description": "Nearly There would like to know whether the Allfather ever got to Evenfall. Ask around: your map marks everybody you can ask, and what you've heard is in your quest log. They're honest people, and nobody knows him by that name. Have a look at their shadows, too. If somebody won't show you his, find out what would bring him out into the sun.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 15
     },
     {
      "id": 90625,
@@ -11460,7 +11483,8 @@
      "description": "Harbard, at the smithy in Evenfall, will answer one question for a shift at the mill. Go down the south road to the Hammermill and find One More, by the hammer in the north. He has three pieces of iron for you. The north hammer makes a thing flat, the east one long and the south one round, and the sheet says which piece needs which, in which order: a plate, flat, for behind a hand; a pin, long and then round; and a bar, flat, then long, then round. Put a piece on a hammer's feeding stone, and get it out of the pool below. Your map marks both. When all six blows are done, look at the order book with One More, and work out what it's all for. Then go back to Harbard.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 15
     },
     {
      "id": 90626,
@@ -11480,7 +11504,8 @@
        "label": "knee",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 90627,
@@ -11493,7 +11518,8 @@
      "description": "Harbard makes a drawing before he starts on anything, of what it's for. Five of the things he never finished got tired of waiting and left as they were, and you've fought all five. The chimney has blown their drawings all over the Smithy, across the yard from the Small Country. Find them, and hang each one over the shelf that holds what's left of the one it shows. Your map marks the drawings and the shelves, and this log keeps what's on each drawing. A wrong one comes back to you. Once all five hang, go back to Harbard in the yard, at the chimney's foot.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 15
     },
     {
      "id": 90628,
@@ -11513,7 +11539,8 @@
        "label": "word",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 90629,
@@ -11531,7 +11558,8 @@
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 15
     },
     {
      "id": 99001,
@@ -11544,7 +11572,8 @@
      "description": "The egg by the way into the Loose Roots is waiting for something to touch it, and it doesn't want that to be a sword. Bring it 10 Lengths of Fur, pick it up, and carry it to the place you like best of four: warm, humming, windy or cold. They're marked on your map while you carry it. After 10 knocks it rolls back to where it was. It does the same if you teleport, die or leave the map.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 99002,
@@ -11564,7 +11593,8 @@
        "label": "odd",
        "bits": true
       }
-     ]
+     ],
+     "later": 12
     },
     {
      "id": 99003,
@@ -11577,7 +11607,8 @@
      "description": "Tell the crew what to put on the blank half of the plan. The crane, the cart of stone and the signpost each have a question, and want 10 Cut Stones and 5 Loose Nails to go with the answer. They're marked on your map. Hodmen always carry a Cut Stone. There's no wrong answer. Then go back to Tally.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 99004,
@@ -11597,7 +11628,8 @@
        "label": "scratch",
        "bits": false
       }
-     ]
+     ],
+     "later": 12
     },
     {
      "id": 99005,
@@ -11630,7 +11662,8 @@
      "description": "In the room at the far northwest of the Gnawed Heart there is a very thin Nibbler that does not eat floor. It wants one thing that ordinary creatures in the Unmade leave behind. Hold them out to it, one at a time. How it chews tells you whether its food is hard or soft, and what it does next tells you whether it is long, small or flat. It keeps what you give it.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 99007,
@@ -11643,7 +11676,8 @@
      "description": "The tip of a root came up through the floor in Selvage and went back down. Follow it down for three floors, for Wellsinker Dagny. Whatever dies within 7 cells of the tip feeds it, and once it has had enough it grows on, so go with it. Your party has three lanterns, and a death puts one out. If all three go out, start again. After the third floor, go back to Dagny.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 99008,
@@ -11663,7 +11697,8 @@
        "label": "bottles",
        "bits": false
       }
-     ]
+     ],
+     "later": 13
     },
     {
      "id": 99009,
@@ -11676,7 +11711,8 @@
      "description": "Liv's record is 7 townspeople in a row, and she wants 10. One person given a Spare Second can set off the next, and a chain also goes on if somebody else is given one within 8 seconds. There are two ways into the square, from two sides of town. Liv keeps a list of who sets off who, once you've seen it happen. She's on Tarry's quay.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 99010,
@@ -11696,7 +11732,8 @@
        "label": "cow",
        "bits": true
       }
-     ]
+     ],
+     "later": 13
     },
     {
      "id": 99011,
@@ -11709,7 +11746,8 @@
      "description": "Liv has left a flowerpot in the Backwater's nursery, in the south. What's planted in it has to be exactly 47 days old, and she can't wait that long. Take a seed from the bag and carry it into the two waters. The gold makes it older, and the silver makes it younger, each by its own number of days a second. When it's 47 days old, plant it in the pot. The pot's marked on your map.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 13
     },
     {
      "id": 99012,
@@ -11722,7 +11760,8 @@
      "description": "Drillmaster Goll, in the west of Selvage, has kept the Einherjar's practice hall ready since the last battle was put off. Everything in there weighs what you weigh, whatever you're wearing. Have her let you in, stand on the scales, and win one trial. Then tell Goll.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 12
     },
     {
      "id": 99013,
@@ -11735,7 +11774,8 @@
      "description": "Manners, in the camp in front of the blank page, wants somebody to eat the last piece of biscuit. It's next to the big cup in the northwest, right where the bite is. Take it to the two at the game board in the northeast, on foot. Everything that sees it comes along, and whatever gets next to you has a bite. It won't hurt you unless you hurt it first. If it's gone, there's another piece where you found it.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 99014,
@@ -11748,7 +11788,8 @@
      "description": "Shush, the librarian on the middle shelf, says you've had a book out for six hundred years. You can pay the fine of 219,000 zeny. Or you can argue with the help of Fine Print, in the square: he'll need three answers, and they're on the notices there. Or you can put the book on the pile of returns in the far east, when no Filing Clerk is near enough to see it, unless that one works for you. It's the same thanks for all three.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 99015,
@@ -11761,7 +11802,8 @@
      "description": "Fidget, by the pincushion in the east of Underfoot, has nine pins and one piece of thread. Click a pin to start, then the next, until the thread has been around all nine, and then go back to the first. It can't cross itself, it can't go through a pin on the way to another one, and there's only just enough of it. Click the pin you're at to take a step back. If you've lost the end, ask Fidget for it again.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 14
     },
     {
      "id": 99016,
@@ -11781,7 +11823,8 @@
        "label": "sock",
        "bits": true
       }
-     ]
+     ],
+     "later": 14
     },
     {
      "id": 99017,
@@ -11801,7 +11844,8 @@
        "label": "backs",
        "bits": true
       }
-     ]
+     ],
+     "later": 14
     },
     {
      "id": 99018,
@@ -11821,7 +11865,8 @@
        "label": "home",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 99019,
@@ -11841,7 +11886,8 @@
        "label": "measure",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 99020,
@@ -11854,7 +11900,8 @@
      "description": "Lettie, by the well in Evenfall, has a letter as big as a sesame seed, for somebody two inches tall: Tuppence, the Lighthouse, the Sea. That's in Harbard's barn, in the Small Country. Your map marks where to go next. If nobody's home, read the note on the door.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": 15
     },
     {
      "id": 99021,
@@ -11874,7 +11921,8 @@
        "label": "nail",
        "bits": true
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 99022,
@@ -11894,7 +11942,8 @@
        "label": "nails",
        "bits": false
       }
-     ]
+     ],
+     "later": 15
     },
     {
      "id": 99023,
@@ -12183,7 +12232,32 @@
   {
    "part": 11,
    "act": 5,
-   "name": "The Forge's Heart"
+   "name": "The Forge's Heart",
+   "after": "Under Whose Rules"
+  },
+  {
+   "part": 12,
+   "act": 6,
+   "name": "The Unmade",
+   "after": "The Last Order"
+  },
+  {
+   "part": 13,
+   "act": 6,
+   "name": "The Standstill",
+   "after": "The Gnawed Heart"
+  },
+  {
+   "part": 14,
+   "act": 6,
+   "name": "The Vacancy",
+   "after": "Slack Water"
+  },
+  {
+   "part": 15,
+   "act": 6,
+   "name": "The Last Anvil",
+   "after": "The Pen"
   }
  ]
 }

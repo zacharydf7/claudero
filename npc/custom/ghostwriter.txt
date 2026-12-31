@@ -1,8 +1,9 @@
 //===== EvermoreRO Script ====================================
 //= The Ghostwriter (#338): finishes the rest of a part of the story for a character, once another one of its account has
 //= finished all of it. Parts 1 to 5 are the acts. 6 to 11 are the areas that open in their camps once the Valkyrie Queen
-//= is beaten: Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart. He stands with the keepers
-//= of each camp that he can write a part for (.Camp).
+//= is beaten: Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart. 12 to 15 are what lies
+//= beyond Selvage: the Unmade as far as the World Root, the Standstill, the Vacancy and the Last Anvil. He stands with the
+//= keepers of each camp that he can write a part for (.Camp).
 //= - #ActsWritten has a bit for each part (1 << part - 1) whose main and side quests a character of the account has all
 //=   finished. It stays when that character is deleted. The daily ones don't count, and an act's own don't include the
 //=   later areas' (.Leaves).
@@ -11,6 +12,8 @@
 //= - The quests' rewards are lost, their titles too, but not the act quest's skill point and the side quest's boon
 //=   (boons.txt).
 //= - What a quest leaves up to the player, he settles the first way it can go, unless they've settled it already.
+//= - Some quests stay the player's own (.Yours$): the change to a fourth class, the page with their name on it, and the
+//=   drawings of the five bosses.
 //============================================================
 
 // F_PartName <part>: "Act 1", or the later area's name.
@@ -50,7 +53,7 @@ function	script	F_PartRest	{
 
 a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	.@act = atoi(charat(strnpcinfo(4), 1));
-	if (checkquest(90404) == 2) {
+	if (.@act == 6 || checkquest(90404) == 2) {
 		for (.@i = 1; .@i < getarraysize(.Camp); .@i++) {
 			if (.Camp[.@i] != .@act)
 				continue;
@@ -62,8 +65,8 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 			.@n++;
 		}
 		mes "[Ghostwriter]";
-		mes "You've seen the end of it. ^777777He counts his pages.^000000 There's more, though. There always is. Which " +
-			"part?";
+		mes (checkquest(90404) == 2 ? "You've seen the end of it. ^777777He counts his pages.^000000 There's more, " +
+			"though. There always is. " : "") + "Which part?";
 		next;
 		.@pick = select(.@menu$ + "None of them") - 1;
 		if (.@pick == .@n)
@@ -85,14 +88,19 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 		mes "I write down what people have done. They don't have to have done it. ^777777He has ink on both cuffs, " +
 			"and on one ear.^000000";
 		mes "But I have to know how it goes, and none of yours can tell me yet. ^0000FFFinish every quest of " +
-			.@act$ + " on one character^000000, main and side." + (.@act > 5 ? "" : " Never mind the daily ones, or " +
-			.Later$[.@act] + "'s.") + " Then I'll write it for any of your others, for a price.";
+			.@act$ + " on one character^000000, main and side." + (.@act > 5 ? .Not$[.@act] : " Never mind the daily " +
+			"ones, or " + .Later$[.@act] + "'s.") + " Then I'll write " + .@act$ + " for any of your " +
+			"others, for a price.";
 		mes "You've finished " + (.@all - .@left) + " of " + .@all + ".";
 		close;
 	}
-	if (.@act == 11 && checkquest(95014) != 2) {
-		mes "The Forge's Heart comes after Skyfall. ^777777He holds up two pages, and then one behind the other.^000000 I " +
-			"don't write out of order. Finish ^0000FFUnder Whose Rules^000000 in Skyfall first, or let me write Skyfall.";
+	if (.After[.@act] && checkquest(.After[.@act]) != 2) {
+		.@before$ = callfunc("F_PartName", .@act - 1);
+		.@at = .Camp[.@act - 1];
+		mes "First comes " + .@before$ + ", and then " + .@act$ + ". ^777777He holds up two pages, and then one behind " +
+			"the other.^000000 I don't write out of order. Finish ^0000FF" + .After$[.@act] + "^000000 in " + .@before$ +
+			" first" + (#ActsWritten & 1 << .@act - 2 ? ", or let me write " + .@before$ + (.@at != .Camp[.@act] ?
+			" in " + getd("$@A" + .@at + "Names$[0]") : "") : "") + ".";
 		close;
 	}
 	.@price = 1000000 * .@act * .@left / .@all;
@@ -102,8 +110,8 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	if (.@act < 6)
 		mes "The daily ones stay yours, and I write " + .Later$[.@act] + "'s separately, for whoever's beaten the " +
 			"Valkyrie Queen.";
-	else if (.@act == 11)
-		mes "^0000FFReforged^000000 stays yours. Nobody else can become a fourth class for you.";
+	else if (.Yours$[.@act] != "")
+		mes .Yours$[.@act];
 	next;
 	if (select("What do I get, and what don't I?:Write me in:I'll do it myself") == 3)
 		close;
@@ -156,10 +164,13 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	}
 	if (.@act == 10 && A5Side == 1)
 		#ReforgeBest[7] = 1;	// what the giants give for good, as the quest itself does (vault_orders.txt)
+	if (inarray(.@rest, 90614) >= 0)
+		A6Since = $TarrySeconds;	// Liv counts the seconds from here on (last_second.txt)
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
 	recalculatestat;	// for a boon that raises a stat (boons.txt)
 	callfunc "F_CampsOpen";
+	callfunc "F_SelvageGrows";	// Liv comes, and Toggle goes (loose_roots.txt)
 	callfunc "F_WhereNext";
 	questinfo_refresh;
 	specialeffect2 EF_HEAL;
@@ -178,14 +189,28 @@ S_Undecided:
 OnInit:
 	setarray .Later$[1], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall's and the Forge's Heart";
 	// The parts after the acts: the area's name and its quests
-	setarray .Area$[6], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall", "the Forge's Heart";
+	setarray .Area$[6], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall", "the Forge's Heart",
+		"the Unmade", "the Standstill", "the Vacancy", "the Last Anvil";
 	setarray .Quests6, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113;
 	setarray .Quests7, 92009, 92010, 92011, 92012, 92013, 92014, 92015;
 	setarray .Quests8, 93009, 93010, 93011, 93012, 93013, 93014, 93015;
 	setarray .Quests9, 94009, 94010, 94011, 94012, 94013, 94014, 94015, 94016;
 	setarray .Quests10, 95009, 95010, 95011, 95012, 95013, 95014, 95015, 95016, 95017, 95018, 95019;
 	setarray .Quests11, 95020, 95021, 95022, 95023, 95024, 95025, 95026, 95027, 95028, 95029;
-	setarray .Camp[1], 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5;	// whose camp he writes each part in
+	setarray .Quests12, 90601, 90602, 90603, 90604, 90605, 90606, 90607, 99001, 99002, 99003, 99004, 99006, 99007, 99012;
+	setarray .Quests13, 90608, 90609, 90610, 90611, 90612, 90613, 90614, 99008, 99009, 99010, 99011;
+	setarray .Quests14, 90615, 90616, 90617, 90618, 90619, 90620, 90621, 99013, 99014, 99015, 99016, 99017;
+	setarray .Quests15, 90623, 90624, 90625, 90626, 90627, 90628, 90629, 99018, 99019, 99020, 99021, 99022;
+	setarray .Camp[1], 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5, 6, 6, 6, 6;	// whose camp he writes each part in
+	// The quest of the part before that this part's own story needs first, and its name
+	setarray .After[11], 95014, 95028, 90607, 90608, 90621;
+	setarray .After$[11], "Under Whose Rules", "The Last Order", "The Gnawed Heart", "Slack Water", "The Pen";
+	// What doesn't count toward finishing the part
+	setarray .Not$[11], " Never mind ^0000FFReforged^000000.", " Never mind the daily one.", "",
+		" Never mind ^0000FFYour Name Here^000000.", " Never mind ^0000FFAs Meant^000000.";
+	setarray .Yours$[11], "^0000FFReforged^000000 stays yours. Nobody else can become a fourth class for you.", "", "",
+		"^0000FFYour Name Here^000000 stays yours. It's got your name on it.",
+		"^0000FFAs Meant^000000 stays yours. I've seen those drawings. ^777777He puts his pen down for a moment.^000000";
 	// What isn't part of an act: the daily quests, Reforged (95030), which is the change to a fourth class itself and part
 	// of nothing, and the later areas' quests
 	deletearray .Leaves;	// each of the other camps' duplicates runs this again
@@ -229,6 +254,12 @@ OnInit:
 	setarray .To11, 54321, 1;
 	setarray .Says11$, "the first five names on Brokka's list got the empty places at the Feast",
 		"you told the Valkyrie Queen whose orders she was following";
+	setarray .Settles13$, "A6Liv";
+	setarray .To13, 1;
+	setarray .Says13$, "Liv came to Selvage, to do the lamps";
+	setarray .Settles15$, "A6Harbard";
+	setarray .To15, 1;
+	setarray .Says15$, "you called Harbard the Allfather, to his face";
 	// The quest log's notes on clues (F_ClueNotes), which only their own quests would take away
 	setarray .Notes1, 97001, 97006;
 	setarray .Notes2, 97026, 97027, 97028, 97029, 97030, 97031, 97032, 97033, 97034, 97035, 97037, 97038;
@@ -241,6 +272,13 @@ OnInit:
 	setarray .Notes9, 97011;
 	setarray .Notes10, 97013, 97014, 97015;
 	setarray .Notes11, 97016, 97019, 97020, 97021, 97022, 97023, 97024;
+	setarray .Notes12, 97067, 97068, 97069, 97070, 97071, 97072;
+	setarray .Notes13, 97073, 97074, 97075, 97076, 97077, 97078, 97079, 97080, 97081, 97082, 97083, 97084, 97085,
+		97086, 97087, 97088;
+	setarray .Notes14, 97089, 97090, 97091, 97092, 97093, 97094, 97095, 97096, 97097, 97098, 97099, 97100, 97101,
+		97102, 97103, 97104, 97105, 97106, 97107, 97108, 97109, 97110, 97111, 97112, 97113, 97114,
+		97115, 97116, 97117, 97118, 97119, 97120;
+	setarray .Notes15, 97121, 97122, 97123, 97124, 97125, 97126, 97127, 97128, 97129, 97130, 97131, 97132;
 	// The bound items that its quests ask for, which nobody else would take. Only Acts 1 and 2 have any.
 	setarray .Items1, 60044, 60334, 60335, 60366, 60367, 60368, 60369, 60370, 60382, 60383, 60487;
 	setarray .Items2, 60618;
@@ -250,6 +288,7 @@ a2_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a2	1_M_LIBRARYMASTER
 a3_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a3	1_M_LIBRARYMASTER
 a4_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a4	1_M_LIBRARYMASTER
 a5_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a5	1_M_LIBRARYMASTER
+a6_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a6	1_M_LIBRARYMASTER
 
 // Notices when a character finishes the last of a part's quests, or has already when they log in.
 -	script	ActsWritten	-1,{

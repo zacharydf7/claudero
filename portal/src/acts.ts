@@ -50,8 +50,9 @@ export interface ActRespawn {
 
 export interface ActsData {
   acts: { act: number; quests: ActQuest[]; respawns: ActRespawn[] }[];
-  /** What the Ghostwriter writes after the acts (npc/custom/ghostwriter.txt), by its number, and the act it's in. */
-  later: { part: number; act: number; name: string }[];
+  /** What the Ghostwriter writes after the acts (npc/custom/ghostwriter.txt), by its number, the act it's in, and the
+   * quest that has to be finished first. */
+  later: { part: number; act: number; name: string; after?: string }[];
 }
 
 /** What an act is called: the one after the five is the Unmade (F_ActName in npc/custom/acts.txt). */

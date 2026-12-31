@@ -1,8 +1,8 @@
 # Camp services
 
 Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
-Master who hires out mercenaries. Each camp of Acts 1 to 5 also has a Ghostwriter, who finishes its act for your other
-characters.
+Master who hires out mercenaries. Each camp also has a Ghostwriter, who finishes its act for your other characters.
+In Selvage he finishes the Unmade and the areas after it.
 
 ## The Camp Cook
 
@@ -226,12 +226,20 @@ a part of its own. One of your characters must have finished all of its quests, 
 beaten the Valkyrie Queen. For the Forge's Heart, that one also needs to have finished **Under Whose Rules** in
 [Skyfall](/guide/sky).
 
+In Selvage he writes four parts: the Unmade (with **Which Way Is Down** and **Roll Call**), the Standstill, the Vacancy
+and the Last Anvil. Here too, one of your characters must have finished all of a part's quests. He writes them in order,
+so the character he writes for needs one quest from the part before: **The Last Order** in the Forge's Heart for the
+Unmade, **The Gnawed Heart** for the Standstill, **Slack Water** for the Vacancy and **The Pen** for the Last Anvil. The
+way into Selvage itself only opens at level 200, for a fourth class.
+
 - **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each part after it: 5,000,000 for Act 5, then
-  6,000,000 for Emberfall, up to 11,000,000 for the Forge's Heart. That's for a character that hasn't finished any of
-  it, and it's less for one that has. You only pay for the quests that are left.
+  6,000,000 for Emberfall up to 11,000,000 for the Forge's Heart, and 12,000,000 for the Unmade up to 15,000,000 for the
+  Last Anvil. That's for a character that hasn't finished any of it, and it's less for one that has. You only pay for
+  the quests that are left.
 - **What you get:** the quests are done, with everything they open, such as the road to the next act or an area's last
-  maps. Finishing Act 5 counts as beating the Valkyrie Queen, so it also opens the six areas named above. They're for
-  level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let you in before level 185.
+  maps. Finishing Act 5 counts as beating the Valkyrie Queen, so it also opens the six areas from Emberfall to
+  the Forge's Heart. They're for level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let
+  you in before level 185.
 - **What lasts:** the act's skill point and its permanent reward come with the quests. That's The Herbalist's Satchel's 2 stat
   points for Act 1, The Silted Well's extra 3% Max HP for Act 2, The Drowned Hymns' 5 stat points for Act 3, The Lantern
   Road's extra 3% Max SP for Act 4, or The Allfather's Questions' extra point in every stat for Act 5. A character that
@@ -239,8 +247,9 @@ beaten the Valkyrie Queen. For the Forge's Heart, that one also needs to have fi
 - **What you don't get:** the experience, zeny, items and titles that the quests pay. Act 3's title
   Paper Trail is lost too if you're still missing one of the Open Ledger's six seals from before the Tyrant's Throne,
   because you can't find those anymore.
-- **Your choices:** he makes the ones this character hasn't made yet, listed below. The parts that aren't listed don't
-  have any.
+- **Your choices:** he makes the ones this character hasn't made yet, listed below. Three aren't his to make, and
+  stay the way your account left them: who moves to Selvage in the Unmade, what becomes of the pen in the Vacancy, and
+  who strikes the last blow in the Last Anvil. The other parts that aren't listed don't have any.
 - **His choices in Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the
   fen and Wick's ghost keeps the ring.
 - **His choices in Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex
@@ -248,8 +257,12 @@ beaten the Valkyrie Queen. For the Forge's Heart, that one also needs to have fi
   back.
 - **His choices in the later areas:** in Emberfall, Brandr stays in the crater. In Soulfall, Nib keeps the last list. In
   Skyfall, you take the giants' side on the Cloudbreak Coil. In the Forge's Heart, the first five names on Brokka's list
-  get the empty places at the Feast, and you tell the Valkyrie Queen whose orders she was following.
-- **What stays yours:** **Reforged**, the quest that makes a character a fourth class. Once one of your characters has
-  done it, the Job Master can change your others.
+  get the empty places at the Feast, and you tell the Valkyrie Queen whose orders she was following. In the Standstill,
+  Liv comes to Selvage to do the lamps. In the Last Anvil, you call Harbard the Allfather, to his face.
+- **What stays yours:** three quests that he doesn't write. **Reforged** makes a character a fourth class. Once one of
+  your characters has done it, the Job Master can change your others. **Your Name Here** gives a fourth class
+  [a page of its own](/guide/vacancy), for a keystone and two runes. **As Meant** starts with Harbard in Morrow, and
+  opens the fights behind his drawings. None of the three counts toward finishing a part, so your first character
+  doesn't need them either.
 
 It can't be taken back. He says what it costs first, and starts when you type SKIP.

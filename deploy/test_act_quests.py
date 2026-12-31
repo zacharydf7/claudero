@@ -32,9 +32,9 @@ class ActQuestTests(unittest.TestCase):
         # which she hands out in Selvage, to the gods and things on the Long Desk. She also starts and ends What Did He
         # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
         # address in Selvage is looked for in Evenfall (A6Address), and Harbard's order there is made at the mill (A6Hired and
-        # A6Iron).
+        # A6Iron). Liv counts Tarry's seconds from A6Since, which the Ghostwriter sets when he finishes her quest.
         shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took',
-                  'A6Button', 'A6Address', 'A6Hired', 'A6Iron'}
+                  'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
