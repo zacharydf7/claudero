@@ -70,8 +70,8 @@ function ghostwriter(act: ActsData["acts"][number], view: QuestsView, database: 
   return html`<p>The <a href="/guide/camp">Ghostwriter</a> in
     ${database.acts.find((a) => a.act === act.act)?.areas[0][1]} can finish the ${left} of ${quests.length} quests that
     ${view.character!.name} has left here, for ${count(Math.floor(1_000_000 * act.act * left / quests.length))} zeny.
-    You don't get their experience, zeny or items. Daily quests don't count, and neither do those that only open after a
-    later act.</p>`;
+    You don't get their experience, zeny, items or titles. Daily quests don't count, and neither do those that only open
+    after a later act.</p>`;
 }
 
 /** Every act's quests, by act and zone, with where the chosen character stands on each. */

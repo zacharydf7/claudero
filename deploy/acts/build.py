@@ -273,7 +273,7 @@ def board_jobs(names):
 def left_to_the_player():
     """The quests the Ghostwriter doesn't finish: the daily ones, and those that only open after a later act."""
     text = (ROOT / 'npc/custom/ghostwriter.txt').read_text(encoding='utf-8')
-    return {int(qid) for qid in re.search(r'setarray \.Leaves, ([\d, ]+);', text)[1].split(',')}
+    return {int(qid) for qid in re.search(r'setarray \.Leaves, ([\d,\s]+);', text)[1].split(',')}
 
 
 def quest(data, scripts, act, qid, kind):

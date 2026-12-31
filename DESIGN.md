@@ -2402,10 +2402,10 @@ in depth; a few starting points:
   second Knight adds none of the class XP.
 - The Ghostwriter (#338, npc/custom/ghostwriter.txt): once a character of the account has finished all of an act's main
   and side quests, he finishes what another character has left of them, at any level, for up to 1,000,000 zeny for each
-  act up to that one (Act 1 so far). The daily quests don't count, and neither do those that only open after a later act,
-  such as Emberfall's: he'd open a way around the Valkyrie Queen, and a new character would lose what they pay. The price
-  falls with the quests that are done already. The character gets what those quests open and the permanent points they
-  give, but not what they pay, and choices are settled the first way they can go.
+  act up to that one (Acts 1 and 2 so far). The daily quests don't count, and neither do those that only open after a
+  later act, such as Emberfall's: he'd open a way around the Valkyrie Queen, and a new character would lose what they
+  pay. The price falls with the quests that are done already. The character gets what those quests open and the
+  permanent boons they give, but not what they pay, and choices are settled the first way they can go.
 - Paragon, shown to players as Ascendancy since #184 (npc/custom/paragon.txt, ENDGAME.md section 4): from base level
   99 on a third or fourth class, or a Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a
   Paragon level (#171), up to 50 at base 199, or 88 at base 275 on a fourth class (#184). Each level is a point on a

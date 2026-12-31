@@ -36,6 +36,9 @@ class JarTests(unittest.TestCase):
         ways = re.findall(r'distance\(\S+ \S+ (\d+), (\d+)\)', SCRIPT[SCRIPT.index('\nOnJar:'):SCRIPT.index('\nOnFill:')])
         self.assertEqual([','.join(way) for way in ways], [into, out, there, here])
 
+    def test_the_jar_should_stop_waiting_when_its_quest_is_finished_without_it(self):
+        self.assertIn('checkquest(92053) == 2', SCRIPT[SCRIPT.index('\nOnJar:'):SCRIPT.index('\tend;', SCRIPT.index('\nOnJar:'))])
+
     def test_the_refill_mark_should_come_before_the_ready_one_when_both_fit(self):
         self.assertLess(SCRIPT.index('questinfo QTYPE_QUEST2'), SCRIPT.index('questinfo QTYPE_CLICKME'))
 

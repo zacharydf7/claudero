@@ -200,7 +200,7 @@ OnWash:
 OnJar:
 	.@map$ = strcharinfo(3);
 	.@oasis = .@map$ == "a2_fild04";
-	if (!A2Jar || !.@oasis && .@map$ != .Map$) {
+	if (!A2Jar || checkquest(92053) == 2 || !.@oasis && .@map$ != .Map$) {	// the Ghostwriter leaves A2Jar as it is
 		@jar = 0;
 		end;
 	}

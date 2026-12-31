@@ -5014,7 +5014,8 @@
        5
       ]
      ],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 92010,
@@ -5034,7 +5035,8 @@
        "label": "spires",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 92011,
@@ -5054,7 +5056,8 @@
        "label": "seals",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 92012,
@@ -5074,7 +5077,8 @@
        "label": "panes",
        "bits": true
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 92013,
@@ -5094,7 +5098,8 @@
        "label": "bolts",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 92014,
@@ -5114,7 +5119,8 @@
        "label": "heard",
        "bits": false
       }
-     ]
+     ],
+     "later": true
     },
     {
      "id": 92015,
@@ -5127,7 +5133,8 @@
      "description": "The Sealed King follows whoever is nearest. Lead him over all three slabs of black glass in the Sealed Tomb before he goes back to his chamber, and be close by at the last. The minimap marks the slabs he hasn't crossed yet. Then return to Ruya by the Sealed Door.",
      "targets": [],
      "items": [],
-     "counters": []
+     "counters": [],
+     "later": true
     },
     {
      "id": 92016,

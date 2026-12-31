@@ -1,7 +1,8 @@
 # Camp services
 
 Every act's camp has a cook who sells hour-long meals, a Shrine of Plenty that blesses the whole server, and a Hire
-Master who hires out mercenaries. Hunter's Rest also has a Ghostwriter, who finishes Act 1 for your other characters.
+Master who hires out mercenaries. Hunter's Rest and Dunewatch also have a Ghostwriter, who finishes their act for your
+other characters.
 
 ## The Camp Cook
 
@@ -210,17 +211,22 @@ The Cleric's perks:
 
 ## The Ghostwriter
 
-Once one of your characters has finished every quest of Act 1, main and side, the Ghostwriter in Hunter's Rest can
-finish the act for your other characters, at any level. The daily bounty doesn't count, and neither do Emberfall's
-quests, which only open after the Valkyrie Queen. He leaves those to you.
+Once one of your characters has finished every quest of an act, main and side, the Ghostwriter in its camp can finish
+the act for your other characters, at any level. He writes Act 1 in Hunter's Rest and Act 2 in Dunewatch. Daily quests
+don't count, and neither do Emberfall's and the Glassfall's, which only open once you've beaten the Valkyrie Queen. He
+leaves those to you.
 
-- **The price:** 1,000,000 zeny for a character that hasn't finished any of the act, and less for one that has. You only
-  pay for the quests that are left.
-- **What you get:** the quests are done, with everything they open, such as the road to Act 2. The Rotwood Den's skill
-  point and The Herbalist's Satchel's 2 stat points come with them. A character that hasn't reached its second class yet
-  gets the skill point when it does.
-- **What you don't get:** the experience, zeny and items the quests pay.
-- **Your choices:** he makes the ones this character hasn't made yet. The Wounded Matriarch goes free, Magistrate Thale
-  gets the rope, the Reedcutters stay in the fen and Wick's ghost keeps the ring.
+- **The price:** 1,000,000 zeny for Act 1 and 2,000,000 for Act 2, for a character that hasn't finished any of the act,
+  and less for one that has. You only pay for the quests that are left.
+- **What you get:** the quests are done, with everything they open, such as the road to the next act. The act's
+  skill point comes with them, and so does its lasting reward: The Herbalist's Satchel's 2 stat points for Act 1, or The
+  Silted Well's extra 3% Max HP for Act 2. A character that hasn't reached its second class yet gets the skill point when
+  it does.
+- **What you don't get:** the experience, zeny, items and titles that the quests pay.
+- **Your choices:** he makes the ones this character hasn't made yet:
+  - **Act 1:** the Wounded Matriarch goes free, Magistrate Thale gets the rope, the Reedcutters stay in the fen and
+    Wick's ghost keeps the ring.
+  - **Act 2:** the Burrow's young are left alone, Inspector Farrow gets the tomb robber, you dig Vex Calloway out, you
+    take the Sun King's crown (but don't get the Whispering Crown itself) and Brakk gets his toolbox back.
 
 It can't be taken back. He says what it costs first, and starts when you type SKIP.

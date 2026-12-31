@@ -3,11 +3,11 @@
 //= finished all of them. He stands with the keepers of each camp whose act he can write.
 //= - #ActsWritten has a bit for each act (1 << act - 1) whose main and side quests a character of the account has all
 //=   finished. It stays when that character is deleted. The daily ones don't count, and neither do those that only open
-//=   after a later act (.Leaves), such as Emberfall's in Act 1, after the Valkyrie Queen: he leaves both to the player.
+//=   after a later act (.Leaves), Emberfall's in Act 1 and the Glassfall's in Act 2: he leaves both to the player.
 //= - He costs 1,000,000 zeny for each act up to and including this one (Act 2 costs 2,000,000), less the share of the
 //=   quests that the character has finished already.
-//= - The quests' rewards are lost, but not what can't be had anywhere else: the act quest's skill point and the side
-//=   quest's stat points (boons.txt).
+//= - The quests' rewards are lost, their titles too, but not the act quest's skill point and the side quest's boon
+//=   (boons.txt).
 //= - What a quest leaves up to the player, he settles the first way it can go, unless they've settled it already.
 //============================================================
 
@@ -63,9 +63,9 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	if (@menu == 1) {
 		mes "[Ghostwriter]";
 		mes "You get what those quests open. The roads, the areas, and the people who only talk to somebody who's " +
-			"helped them. And your skill point and your stat points, because you can't get those anywhere else. The " +
-			"skill point waits for your second class, if you haven't reached it yet.";
-		mes "^FF0000You don't get what they pay.^000000 No experience, no zeny, no items. You weren't there.";
+			"helped them. And your skill point and " + .Boon$[.@act] + ", because you can't get those anywhere else. " +
+			"The skill point waits for your second class, if you haven't reached it yet.";
+		mes "^FF0000You don't get what they pay.^000000 No experience, no zeny, no items, no titles. You weren't there.";
 		mes "You don't pay for the ones you've finished.";
 		next;
 	}
@@ -74,7 +74,7 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 		strcharinfo(0) + ", without the quests' rewards, for " + callfunc("F_InsertComma", .@price) + " zeny.";
 	for (.@i = 0; .@i < getarraysize(getd(".Settles" + .@act + "$")); .@i++) {
 		.@says$ = getd(".Says" + .@act + "$[" + .@i + "]");
-		if (.@says$ == "" || getd(getd(".Settles" + .@act + "$[" + .@i + "]")))
+		if (.@says$ == "" || getd(getd(".Settles" + .@act + "$[" + .@i + "]")) >= getd(".To" + .@act + "[" + .@i + "]"))
 			continue;
 		if (!.@said++)
 			mes "Some of it was up to you, and you haven't decided. I'll put down that:";
@@ -110,6 +110,7 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	}
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
+	recalculatestat;	// for a boon that raises a stat (boons.txt)
 	callfunc "F_CampsOpen";
 	callfunc "F_WhereNext";
 	questinfo_refresh;
@@ -121,21 +122,32 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 OnInit:
 	// The quests he leaves to the player: each act's daily ones, and those that only open after a later act, with the
 	// name of their area
-	setarray .Leaves, 91005, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113;
-	setarray .Later$[1], "Emberfall";
-	setarray .SkillQuest[1], 90002;
+	setarray .Leaves, 91005, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113, 92005, 92009, 92010, 92011, 92012,
+		92013, 92014, 92015, 92016, 92024, 92034;
+	setarray .Later$[1], "Emberfall", "the Glassfall";
+	setarray .SkillQuest[1], 90002, 90101;
+	// What the act's side quest gives for good (boons.txt)
+	setarray .Boon$[1], "your stat points", "your extra 3% Max HP";
 	// What an act's quests leave up to the player: the variable that keeps it, what it is for the first way it can go,
 	// and what he says that is. One that's kept without a choice says nothing.
 	setarray .Settles1$, "WolfChoice", "A1Verdict", "A1Village", "A1Ring", "A1Pilgrim", "A1Lamps";
 	setarray .To1, 1, 1, 1, 1, 1, 31;
 	setarray .Says1$, "you let the Wounded Matriarch go", "Magistrate Thale got the rope",
 		"the Reedcutters stayed in the fen", "Wick's ghost kept the ring", "", "";
+	setarray .Settles2$, "A2Brood", "A2Robber", "A2Dug", "A2Crown", "A2Brakk", "A2Vex", "A2Regent", "A2Locks";
+	setarray .To2, 1, 1, 1, 1, 2, 1, 1, 127;
+	setarray .Says2$, "you left the Burrow's young be", "Inspector Farrow got the tomb robber",
+		"you dug Vex Calloway out", "you took the Sun King's crown (I can't give you that, it's ink)",
+		"Brakk got his toolbox back", "", "", "";
 	// The quest log's notes on clues (F_ClueNotes), which only their own quests would take away
 	setarray .Notes1, 97001, 97006;
+	setarray .Notes2, 97026, 97027, 97028, 97029, 97030, 97031, 97032, 97033, 97034, 97035, 97037, 97038;
 	// The bound items that its quests ask for, which nobody else would take
 	setarray .Items1, 60044, 60334, 60335, 60366, 60367, 60368, 60369, 60370, 60382, 60383, 60487;
+	setarray .Items2, 60618;
 	end;
 }
+a2_camp,69,97,4	duplicate(Ghostwriter#a1)	Ghostwriter#a2	1_M_LIBRARYMASTER
 
 // Notices when a character finishes the last of an act's quests, or has already when they log in.
 -	script	ActsWritten	-1,{
@@ -162,6 +174,6 @@ OnPCQuestDoneEvent:
 	end;
 
 OnInit:
-	.Acts = 1;	// those he stands in the camp of
+	.Acts = 2;	// those he stands in the camp of
 	end;
 }
