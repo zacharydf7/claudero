@@ -404,6 +404,9 @@ OnFallen:
 		if (.@kept == 3)
 			callfunc "F_AreaLegacy", "#ReckonLegacy", 1 << inarray(getvariableofnpc(.Mob, "Reckoning"), 'Mob), 100,
 				getmonsterinfo('Mob, MOB_NAME) + ", with three vows kept";
+		// As Meant (as_meant.txt)
+		if (.@kept && inarray(getvariableofnpc(.Mob, "Reckoning"), 'Mob) / getvariableofnpc(.PerBand, "Reckoning") == 6)
+			callfunc "F_PinFor", 1, callfunc("F_TheName", getmonsterinfo('Mob, MOB_NAME));
 		detachrid;
 	}
 	end;

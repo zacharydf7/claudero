@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 export type Guide = { slug: string; title: string; summary: string; html: string };
 
 /** The guides in the order the Guide page lists them, by file name without .md. */
-export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "vacancy", "anvil", "morrow", "hall", "reckoning", "commands", "camp",
+export const GUIDE_ORDER = ["getting-started", "greenwood", "farm", "hollow", "moss", "den", "hills", "gulch", "fen", "woods", "grove", "hollows", "flats", "spires", "crypt", "canyon", "burrow", "wastes", "oasis", "wells", "valley", "road", "descent", "sun-coins", "strangler", "briarwood", "webwood", "grotto", "rootdeep", "jungle", "sinkmire", "ruins", "archive", "coast", "shipgraveyard", "cove", "isle", "temple", "throne", "ember", "glass", "tide", "soul", "sky", "forge", "fourth", "unmade", "root", "standstill", "vacancy", "anvil", "morrow", "as-meant", "hall", "reckoning", "commands", "camp",
   "loot", "troves", "garden", "gathering", "shadow-gear", "training", "masterworks", "stars", "crafting", "hatter", "marks", "album", "legacy", "mastery", "lasting", "armory",
   "ascendancy", "ventures", "waystones", "rifts", "relics", "christmas"];
 
@@ -19,6 +19,7 @@ export const GUIDE_OPENS: Record<string, { key: string } & ({ from: number } | {
   "vacancy": { key: "#VacancyLegacy", bit: 1 },  // Position Vacant, npc/custom/vacancy.txt
   "anvil": { key: "#AnvilLegacy", bit: 1 },  // Mind the Blow, npc/custom/anvil.txt
   "morrow": { key: "#Morrow", from: 1 },  // the door in Evenfall, npc/custom/last_blow.txt
+  "as-meant": { key: "#Features", bit: 1024 },  // the first drawing beaten, npc/custom/as_meant.txt
   "hall": { key: "#UnmadeLegacy", bit: 16777216 },  // Roll Call, npc/custom/proving_hall.txt
   "troves": { key: "#Troves", from: 1 },  // the first one opened, npc/custom/troves.txt
   "gathering": { key: "#GatherHats", from: 1 },  // Fennel, npc/custom/gathering.txt

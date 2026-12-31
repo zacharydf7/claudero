@@ -52,6 +52,7 @@
 #include "intif.hpp"
 #include "log.hpp"
 #include "mapreg.hpp"
+#include "meant.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
 #include "motions.hpp"
@@ -5524,6 +5525,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_motions();
 	do_init_ink();
 	do_init_struck();
+	do_init_meant();
 	do_init_shadow();
 	do_init_evening();
 	do_init_current();

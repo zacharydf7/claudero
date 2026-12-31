@@ -2306,6 +2306,17 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60874] = {
+		unidentifiedDisplayName = "Drawing Pin",
+		unidentifiedResourceName = "키엘단추",
+		unidentifiedDescriptionName = { "Three of them hold one drawing on Harbard's board in Morrow. He used to put one down, and there it'd be in the next thing he made. The others are in the bosses of the Last Anvil's lands, and in whatever else he made around then.", "Weight:^009900 0.1^000000" },
+		identifiedDisplayName = "Drawing Pin",
+		identifiedResourceName = "키엘단추",
+		identifiedDescriptionName = { "Three of them hold one drawing on Harbard's board in Morrow. He used to put one down, and there it'd be in the next thing he made. The others are in the bosses of the Last Anvil's lands, and in whatever else he made around then.", "Weight:^009900 0.1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60868] = {
 		unidentifiedDisplayName = "Jar Label",
 		unidentifiedResourceName = "쿠폰",
@@ -11556,6 +11567,28 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Whatever it was, it's worth looking at again. From farther away.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the tenth one's target and everything next to it^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 250% of its damage^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 0,
 		ClassNum = 1,
+		costume = false
+	},
+	[61803] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hall Light",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Somebody left it on for you.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Every 5 steps you leave a light behind you, three of them at most. Monsters that stand in one take 40% more damage from you^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: monsters in a light take 50% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61804] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Fair Share",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Twelve points, and all of them are the same height. He measured.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Whenever you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 75% of it^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 0,
+		ClassNum = 45,
 		costume = false
 	},
 	[61192] = {
@@ -39164,6 +39197,50 @@ tbl_custom = {
 		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Whatever it was, it's worth looking at again. From farther away.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Of every ten hits that you land on monsters, the hardest one lands once more for 200% of its damage, on the tenth one's target and everything next to it^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: 250% of its damage^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper, Middle^000000", "Weight:^009900 30^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
 		slotCount = 2,
 		ClassNum = 1,
+		costume = false
+	},
+	[688031] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hall Light",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Somebody left it on for you.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Every 5 steps you leave a light behind you, three of them at most. Monsters that stand in one take 40% more damage from you^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: monsters in a light take 50% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688032] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Hall Light",
+		identifiedResourceName = "이상한랜턴",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Somebody left it on for you.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Every 5 steps you leave a light behind you, three of them at most. Monsters that stand in one take 40% more damage from you^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: monsters in a light take 50% more^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[688041] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Fair Share",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Twelve points, and all of them are the same height. He measured.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Whenever you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 75% of it^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 1,
+		ClassNum = 45,
+		costume = false
+	},
+	[688042] = {
+		unidentifiedDisplayName = "Unique Helmet",
+		unidentifiedResourceName = "헬름",
+		unidentifiedDescriptionName = { "An unidentified ^A67C00Tier 7 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Fair Share",
+		identifiedResourceName = "크라운",
+		identifiedDescriptionName = { "^A67C00Tier 7 Unwritten Unique^000000", "Twelve points, and all of them are the same height. He measured.", "^C47A00All stats +15, ATK +15%, MATK +15%^000000", "^C47A00Whenever you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well^000000", "^C47A00Max HP +3500^000000", "^2E8B57At +15: they take 75% of it^000000", "^777777Holds 1 fused bonus, and a second at +20^000000", "INT +2", "Class:^6666CC Headgear^000000", "Defense:^0000FF 30^000000", "Position:^6666CC Upper^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 255^000000", "Jobs:^6666CC All^000000" },
+		slotCount = 2,
+		ClassNum = 45,
 		costume = false
 	},
 	[681921] = {

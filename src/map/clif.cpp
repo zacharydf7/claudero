@@ -11044,7 +11044,7 @@ void clif_parse_LoadEndAck(int32 fd,map_session_data *sd)
 		if(hom_is_active(sd->hd))
 			hom_init_timers(sd->hd);
 
-		if (map_isdark(sd->m)) {
+		if (sky_isdark(*sd)) {
 			sd->state.night = 1;
 			clif_status_load(sd, EFST_SKE, 1);
 		}
@@ -11156,7 +11156,7 @@ void clif_parse_LoadEndAck(int32 fd,map_session_data *sd)
 				status_calc_bl(sd, { SCB_FLEE }); //Refresh flee penalty
 		}
 
-		if( map_isdark(sd->m) )
+		if( sky_isdark(*sd) )
 		{	//Display night.
 			if( !sd->state.night )
 			{

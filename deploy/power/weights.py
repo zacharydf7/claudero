@@ -61,6 +61,11 @@ BONUS = {
     'bStruckCrits': 20,
     # The hardest of every ten hits lands again: twice as hard, that's about a fifth more damage
     'bSecondLook': .5,
+    # The percent more damage to whatever stands in one of the lights its wearer leaves behind: about half of the time
+    'bLanterns': 2.5,
+    # The percent of the hardest hit that everything nearby takes that wasn't hit. It's worth nothing to somebody who hits
+    # all of it anyway, and a lot to somebody who hits one at a time.
+    'bEvenShare': 1.5,
     # No combat value: unbreakable or unstrippable gear, weight, healing items, stealing, job changes and respawning.
     'bUnbreakableWeapon': 0, 'bUnbreakableArmor': 0, 'bUnbreakableHelm': 0, 'bUnbreakableGarment': 0,
     'bUnbreakableShield': 0, 'bUnbreakableShoes': 0, 'bUnstripable': 0, 'bUnstripableWeapon': 0,

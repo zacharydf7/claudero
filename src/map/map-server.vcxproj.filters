@@ -215,6 +215,12 @@
     <ClInclude Include="scenery.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="light.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="meant.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="struck.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -413,6 +419,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="scenery.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="light.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="meant.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="struck.cpp">

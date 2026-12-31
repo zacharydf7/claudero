@@ -8956,6 +8956,18 @@ the one they laid before. Without any cells it only takes that one away.
 
 ---------------------------------------
 
+*lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>}};
+*litground(<GID>,<x>,<y>)
+
+Lights up the ground around a cell, for a unit that stands for the light: every cell within <cells> of it that can be
+walked on, or only those from one direction up to another, in degrees clockwise from north (330,360 is the
+slice just west of north). A unit has one patch of light, and lighting another one puts the last one out, but
+only the cells that change are drawn again. With nothing but the unit the light goes out. It goes out with
+the unit, too. A patch has at most 150 cells.
+The light only shows. litground returns whether a cell is in it (src/map/light.hpp).
+
+---------------------------------------
+
 *shadeground "<map>",<x1>,<y1>,<x2>,<y2>;
 
 The cells from <x1>,<y1> to <x2>,<y2> lie in a building's shade, on a map with the mapflag 'shadows'.
@@ -9402,6 +9414,7 @@ Parameters (indexes) for monsters are:
 	UMOB_ECHOED (read only: 1 while an echo lands on the monster, on a map with MF_ECHO, also when that kills it)
 	UMOB_GOBACK (read only: 1 while a monster with GoesBack has an image to go back to, on a map with MF_GOBACK, 2 when it's
 		about to, 3 once it has or can't anymore)
+	UMOB_FROMAFAR (the percent of the damage from more than 7 cells away that it takes, 100 unless a script sets it)
 	UMOB_STRUCK (read only: whether the monster is Struck, SC_STRUCK, also in its kill's events)
 	UMOB_FOUGHT (read only: the milliseconds between the first and the last hit of the fight it's in. 30 seconds without
 		one end a fight)

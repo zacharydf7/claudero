@@ -504,6 +504,23 @@ Body:
       Map: a6_table
       X: 26
       Y: 65
+  - Id: 168
+    # The rooms behind Harbard's drawings (npc/custom/as_meant.txt, #313)
+    Name: "As Meant: The Lady"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_lady
+      X: 70
+      Y: 14
+  - Id: 169
+    Name: "As Meant: The Sun King"
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a6_sunk
+      X: 66
+      Y: 22
   - Id: 68
     # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
     TimeLimit: 0

@@ -1,9 +1,9 @@
 # The Last Anvil
 Updated: 2026-12-31
 Maps: a6_anvil, a6_end
-Also: The Anvil's Face, Word of Mouth, One Last Thing, The Last Blow, The End, Happy Ending, Harbard, Last Straw, Epilogue, Happily Ever After, Star Hat, Supper leftovers
+Also: The Anvil's Face, Word of Mouth, One Last Thing, The Last Blow, As Meant, The End, Happy Ending, Harbard, Last Straw, Epilogue, Happily Ever After, Star Hat, Supper leftovers
 
-The fifth area of the Last Anvil, for levels 271 to 275: a round hill under the stars, with an anvil on it as big as a house. Here's how to get in, how to make the great hammer work for you, how to finish the three quests, and
+The fifth area of the Last Anvil, for levels 271 to 275: a round hill under the stars, with an anvil on it as big as a house. Here's how to get in, how to make the great hammer work for you, how to finish the four quests, and
 how to put an end to The End. The places of the chests stay hidden until you click.
 
 :::fold The short version
@@ -150,6 +150,29 @@ Legacy XP the first time on your account.
 ![Harbard, on the anvil's face, at 77, 52.](/img/wiki/anvil-harbard.webp)
 
 ![The door at the end of the road, at 305, 186.](/img/wiki/anvil-door.webp)
+
+## As Meant
+
+This one starts in Morrow, on the other side of that door, once you've finished The Last Blow. Harbard has finished his five
+villains, and two of them are ready for you.
+
+1. Talk to **Harbard** by the smithy in Morrow, at 258, 224. He gives you three Drawing Pins.
+2. Go to the board by the smithy's door, at 250, 239, and hang up a drawing. It takes the three pins.
+3. Go in, and talk to whoever's there. The first time it's at **heat 1**, without any extra rules.
+4. **Win once,** against either of them. If you lose, the drawing stays up, so go straight back in.
+
+You get whatever the fight pays, and 400 Legacy XP the first time on your account, with 300 more for the first win against each
+of them. After that the guide has a page about the fights, their rules and where to find more pins.
+
+:::spoiler How to beat the Lady
+Stay in the light behind her lantern, and walk with her. Every 30 seconds she stops and turns around. If everybody's in the
+light, she takes half again as much damage for 8 seconds. Step aside when foxfire comes down where you stand.
+:::
+
+:::spoiler How to beat the Sun King
+Only what stands in the lit hour can be hurt, him and you. He walks up to whoever's closest, so lead him into it. Rest outside
+it for a moment if you need to, but after 12 seconds he sends it to you. Don't step off his dial.
+:::
 
 ## What's hidden here
 

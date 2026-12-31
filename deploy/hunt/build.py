@@ -75,6 +75,8 @@ INSTANCE_MOBS.update({1984: ('2@orcs', "Orc's Memory"), 1956: ('6@tower', 'the E
                       31908: ('a6_wind', 'Five of You'), 20785: ('8@thts', 'Thanatos Tower'),
                       31947: ('a6_house', 'House Rules'), 31955: ('1@tcamp', 'Thor Military Base'),
                       30955: ('a6_table', 'A Table for Twelve'), 30965: ('1@jorlab', 'Bagot Laboratory')})
+# The villains in Harbard's drawings (npc/custom/as_meant.txt)
+INSTANCE_MOBS.update({30982: ('a6_lady', 'As Meant'), 30983: ('a6_sunk', 'As Meant')})
 # The Tournament of Champions' final champions, each of which drops its own unique.
 INSTANCE_MOBS.update({mob_id: ('tou_ring', 'the Tournament of Champions') for mob_id in range(31454, 31462)})
 CRAFTED = {item_id: ("Made by the Woods Hermit in the Haunted Woods from the Hollow King's shards and the woods'"
@@ -98,6 +100,10 @@ CRAFTED.update({
             " Tier 5", 'a3_temple'),
     61500: ("The Spirit of the Abbey leaves it only in an Empowered run of the Fallen Monastery: 1% of the time at"
             " Tier 1, up to 3% at Tier 5", 'a5_abbey')})
+# The villains' own, for everybody who's there when one of Harbard's drawings is beaten (F_MeantPays, as_meant.txt)
+CRAFTED.update({item_id: (f"{name} leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and"
+                          " for sure after 40 wins, or fewer at a higher heat", at)
+                for item_id, name, at in ((61803, 'The Lady', 'a6_lady'), (61804, 'The Sun King', 'a6_sunk'))})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an"
               " elite, 1.5% from a boss and 4% from an MVP")

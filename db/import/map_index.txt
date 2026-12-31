@@ -537,3 +537,5 @@ ws_anvil
 ws_field
 a6_rift1_06
 a6_rift1_07
+a6_lady
+a6_sunk

@@ -90,6 +90,7 @@ import { lootFilterCard, lootFilterDeletePage, lootFilterPage, lootFiltersPage, 
   type LootSearch } from "./lootFilterViews.ts";
 import { marketCard, marketPage, SALES_SHOWN } from "./marketViews.ts";
 import { morningsGiven, MORROW_NUMBERS } from "./morrow.ts";
+import { DRAWING_NUMBERS, drawingsBeaten } from "./asMeant.ts";
 import type { ParagonData } from "./paragon.ts";
 import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
@@ -430,7 +431,8 @@ export function createApp(options: AppOptions): Hono<Env> {
     if (!guide) return page(c, "Not found", messagePage("Not found", "There's no guide by that name."), 404);
     const numbers = (keys: string[]) => store.accountNumbers(c.get("account")!.accountId, keys);
     const troves = guide.slug === "troves" && (await numbers(["#Troves"])).get("#Troves");
-    const record = troves ? trovesOpened(troves) : guide.slug === "morrow" ? morningsGiven(await numbers(MORROW_NUMBERS)) : "";
+    const record = troves ? trovesOpened(troves) : guide.slug === "morrow" ? morningsGiven(await numbers(MORROW_NUMBERS))
+      : guide.slug === "as-meant" ? drawingsBeaten(await numbers(DRAWING_NUMBERS)) : "";
     return page(c, guide.title, guidePage(guide, wiki.some(({ slug }) => slug === guide.slug), record));
   });
 

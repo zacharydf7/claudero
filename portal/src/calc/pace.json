@@ -6358,6 +6358,22 @@
    "sure": 14.5
   },
   {
+   "item": 61803,
+   "name": "Hall Light",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61804,
+   "name": "Fair Share",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",

@@ -4417,6 +4417,14 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.second_look += val;
 			break;
+		case SP_LANTERNS: // bonus bLanterns,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.lanterns += val;
+			break;
+		case SP_EVEN_SHARE: // bonus bEvenShare,n;
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.even_share += val;
+			break;
 		case SP_LEARNS: // bonus bLearns,n;
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.learns += val;
@@ -7257,6 +7265,9 @@ int32 pc_useitem(map_session_data *sd,int32 n)
 	if (item.card[0]==CARD0_CREATE && pc_famerank(MakeDWord(item.card[2],item.card[3]), MAPID_ALCHEMIST))
 	    potion_flag = 2; // Famous player's potions have 50% more efficiency
 
+	// Custom: for the rule of Thirst (as_meant.txt)
+	pc_setreg(sd, add_str("@ItemsUsed"), pc_readreg(sd, add_str("@ItemsUsed")) + 1);
+
 	//Update item use time.
 	sd->canuseitem_tick = tick + battle_config.item_use_interval;
 	if( itemdb_group.item_exists(IG_CASH_FOOD, nameid) )
@@ -7837,6 +7848,7 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 
 	int16 old_m = sd->prev != nullptr ? sd->m : -1;
 	if(sd->prev != nullptr){
+		leave_off(*sd, m);
 		unit_remove_map_pc(sd,clrtype);
 		clif_changemap( *sd, m, x, y );
 	} else if(sd->state.active) //Tag player for rewarping after map-loading is done. [Skotlex]
@@ -13894,7 +13906,7 @@ static TIMER_FUNC(pc_autosave){
 
 int32 pc_daynight_timer_sub(map_session_data *sd,va_list ap)
 {
-	bool dark = map_isdark(sd->m);
+	bool dark = sky_isdark(*sd);
 
 	if (sd->state.night != dark)
 	{	//Night/day state does not match.

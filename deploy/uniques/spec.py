@@ -7458,6 +7458,19 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
          'tenth one\'s target and everything next to it', 'bonus bSecondLook,getrefine() >= 15 ? 250 : 200;'),
         ('Max HP +3500', 'bonus bMaxHP,3500;'),
     ], step='250% of its damage', jobs='all', exclusive=True, look=2224),
+    # The villains', from their drawings (npc/custom/as_meant.txt). What they do is in src/map/meant.cpp.
+    Unique(61803, 'Hall Light', 2611, 255, [], 'Somebody left it on for you.', [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Every 5 steps you leave a light behind you, three of them at most. Monsters that stand in one take 40% more damage '
+         'from you', 'bonus bLanterns,getrefine() >= 15 ? 50 : 40;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='monsters in a light take 50% more', jobs='all', exclusive=True, look=2976),
+    Unique(61804, 'Fair Share', 2235, 255, [], 'Twelve points, and all of them are the same height. He measured.', [
+        ('All stats +15, ATK +15%, MATK +15%', 'bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;'),
+        ('Whenever you hit a monster, the ones within 4 cells of it that were left out take 60% of that damage as well',
+         'bonus bEvenShare,getrefine() >= 15 ? 75 : 60;'),
+        ('Max HP +3500', 'bonus bMaxHP,3500;'),
+    ], step='they take 75% of it', jobs='all', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

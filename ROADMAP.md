@@ -98,6 +98,9 @@ item on the board.
 - Bagot Laboratory, the Last Anvil's second instance (#313): the players mix what they fight, out of seven things that do
   something to them and give them something to use, and what they leave on the shelf is the last boss. With goggles that
   land the hardest of every ten hits once more.
+- As Meant (#313), the endgame at 275: the acts' five villains the way Harbard drew them, one behind each of his
+  drawings, at ten heats, each with a rule the players pick. The Lady and the Sun King are ready. They move into Morrow
+  once they've been beaten. The Tyrant, the Pale King and the Valkyrie Queen follow.
 - The Forgotten Time Zones (#313): two more maps in the Unmade's Memory Rift, for levels 262 to 264, with a card for
   each of their eight kinds of spirit. Half of them look like one element and are another.
 - Your Page (#312): a page in Folio for each fourth-class character, with one of two keystones made for its class's skills

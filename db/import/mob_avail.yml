@@ -1969,6 +1969,10 @@ Body:
     Sprite: DEVIRUCHI
   - Mob: A6_THE_ENTERTAINMENT
     Sprite: GRAND_PERE
+  - Mob: A6_MEANT_LADY
+    Sprite: MOONLIGHT
+  - Mob: A6_MEANT_SUN
+    Sprite: OSIRIS
   - Mob: LAB_SMALL_BATCH
     Sprite: CHIMERA_VANILAQUS
   - Mob: LAB_THE_REMAINDER

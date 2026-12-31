@@ -2729,6 +2729,13 @@ QuestInfoList[99018] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[99023] = {
+	Title = "As Meant",
+	Description = {
+		"^0000FFHarbard^000000 has finished his five villains, the way he meant them, and they'd like to know if they'd have been any good at it. Hang one of his drawings up on the board by the smithy's door in Morrow, with three ^0000FFDrawing Pins^000000, go in, and beat whoever's behind it. The first three pins are from him. There are more in the bosses of the Last Anvil's lands, in the guardians of Waystones of Tier 35, 40 and 45, in bosses from the Unmade that the Reckoner calls back, if you keep a vow, and in the Memory Instances from the Standstill on, once a day each."
+	},
+	Summary = "Morrow"
+}
 QuestInfoList[99022] = {
 	Title = "One Last Thing",
 	Description = {

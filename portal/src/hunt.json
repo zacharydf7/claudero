@@ -52820,6 +52820,36 @@
    ]
   },
   {
+   "id": 61803,
+   "name": "Hall Light",
+   "kind": "unique",
+   "tier": 7,
+   "crafted": {
+    "text": "The Lady leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and for sure after 40 wins, or fewer at a higher heat",
+    "place": {
+     "map": "a6_lady",
+     "name": "As Meant",
+     "act": 6,
+     "power": null
+    }
+   }
+  },
+  {
+   "id": 61804,
+   "name": "Fair Share",
+   "kind": "unique",
+   "tier": 7,
+   "crafted": {
+    "text": "The Sun King leaves it when you beat the drawing from Harbard's wall in Morrow: 2% of the time, and for sure after 40 wins, or fewer at a higher heat",
+    "place": {
+     "map": "a6_sunk",
+     "name": "As Meant",
+     "act": 6,
+     "power": null
+    }
+   }
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

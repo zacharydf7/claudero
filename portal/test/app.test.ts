@@ -270,7 +270,8 @@ function setup(updatesDirectory = join(tmpdir(), "no-such-updates-folder"), para
     runs: { logged: { Mem4: [600, 600, 600], Mem1: [600] }, before: {} },
     guides: [parseGuide("first-steps", "# First steps\n\nWhere it all **begins**.\n\n## Camp\n\n- The fire."),
       parseGuide("sun-coins", "# Sun Coins\n\nOld money."), parseGuide("training", "# Training\n\nWood."),
-      parseGuide("troves", "# Troves\n\nPots."), parseGuide("morrow", "# Morrow\n\nIt's morning.")],
+      parseGuide("troves", "# Troves\n\nPots."), parseGuide("morrow", "# Morrow\n\nIt's morning."),
+      parseGuide("as-meant", "# As Meant\n\nThey asked.")],
     wiki: [parseWiki("camp", "# The camp\nUpdated: 2026-12-24\nKind: gear\n\nWhere we meet.\n\n## The fire\n\nIt's >!warm!<.",
       {})],
     builds: loadBuildGuides(),
@@ -419,6 +420,18 @@ test("guide_ShouldCountTheMornings_WhenTheAccountHasBeenToMorrow", async () => {
   store.accountNumberVars.set(2000000, new Map([["#Morrow", [1]], ["#ExpAtCap", [75_000_000_000]], ["#MwJob", [3, 0, 1]], ["#MwGifts", [1]]]));
   const body = await (await get("/guide/morrow", cookie)).text();
   assert.match(body, /You have 2 Mornings to give, and the next one is 50% full\. You(?:&#39;|')ve given 4 of 60: a storehouse \(3 of 5\), a kitchen \(0 of 5\), a bell \(1 of 5\)/);
+});
+
+test("guide_ShouldCountTheWins_WhenTheAccountHasBeatenADrawing", async () => {
+  const { get, signIn, store } = setup();
+  const cookie = await signIn();
+  store.accountNumberVars.set(2000000, new Map([["#Features", [512]], ["#MeantHeat", [3]]]));
+  assert.equal((await get("/guide/as-meant", cookie)).status, 404);
+  store.accountNumberVars.set(2000000, new Map([["#Features", [1024]], ["#MeantHeat", [3]], ["#MeantWins", [4]], ["#MeantBest", [3]],
+    ["#MeantFill", [90]]]));
+  const body = await (await get("/guide/as-meant", cookie)).text();
+  assert.match(body, /beaten the Lady 4 times \(best heat: 3\), and Hall Light is 25% of the way to certain\./);
+  assert.match(body, /beaten the Sun King yet\. Heat 4 is the hottest you can pick\./);
 });
 
 test("guide_ShouldOpenOnlyForItsOwnBit_WhenTheFeatureIsOneOfABitmask", async () => {

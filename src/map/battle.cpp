@@ -32,6 +32,7 @@
 #include "homunculus.hpp"
 #include "log.hpp"
 #include "map.hpp"
+#include "meant.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
 #include "motions.hpp"
@@ -332,7 +333,8 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (isspdamage)
 		return status_zap(target, 0, damage, 0);
 
-	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK)
+	// What Fair Share passes on goes no further (meant.hpp).
+	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK && !share_is_landing())
 		echo_blow(*src, *target, damage, skill_id);
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
@@ -342,7 +344,10 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (src != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK) {
 		mob_data &hit = *reinterpret_cast<mob_data *>(target);
 
-		thread_hit(*src, hit, damage, skill_id);
+		if (!share_is_landing()) {
+			thread_hit(*src, hit, damage, skill_id);
+			share_hit(*src, hit, damage, skill_id);
+		}
 		if (hit.db->pricks > 0 && src->type == BL_PC && (attack_type & (BF_WEAPON | BF_SHORT)) == (BF_WEAPON | BF_SHORT))
 			mob_prick(hit, *reinterpret_cast<map_session_data *>(src), tick);
 	}
@@ -2293,6 +2298,8 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 
 		if (md && md->damagetaken != 100)
 			damage = i64max(damage * md->damagetaken / 100, 1);
+		if (md != nullptr && md->from_afar != 100 && !check_distance_bl(src, bl, AFAR_CELLS))
+			damage = i64max(damage * md->from_afar / 100, 1);
 		// Custom: fun mode (npc/custom/fun_mode.txt). As a script bonus, this would stop at the account bonuses' cap.
 		if (tsd != nullptr && pc_readaccountreg(tsd, add_str("#FunMode")) != 0)
 			damage *= 3;
@@ -2311,6 +2318,7 @@ int64 battle_calc_damage(block_list *src,block_list *bl,struct Damage *d,int64 d
 	damage = motion_damage(*src, *bl, damage);
 	damage = evening_damage(*src, *bl, damage);
 	damage = struck_damage(*src, *bl, damage);
+	damage = lantern_damage(*src, *bl, damage);
 	damage = temper_damage(*bl, damage);
 
 	if (tsc != nullptr && !tsc->empty()) {

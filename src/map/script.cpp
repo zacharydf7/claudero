@@ -55,6 +55,7 @@
 #include "instance.hpp"
 #include "intif.hpp"
 #include "itemdb.hpp"
+#include "light.hpp"
 #include "log.hpp"
 #include "mail.hpp"
 #include "map.hpp"
@@ -19571,6 +19572,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_FOUGHT, DIFF_TICK(md->fight.hurt, md->fight.began));
 			getunitdata_sub(UMOB_STRUCK, md->sc.hasSCE(SC_STRUCK));
 			getunitdata_sub(UMOB_HALLMARK, md->hallmark.on);
+			getunitdata_sub(UMOB_FROMAFAR, md->from_afar);
 			getunitdata_sub(UMOB_GOD, md->faith.believes ? md->master_id : 0);
 			getunitdata_sub(UMOB_TRAILS, md->faith.trails);
 			getunitdata_sub(UMOB_CUT_OFF, md->sc.hasSCE(SC_CUT_OFF) ? md->sc.getSCE(SC_CUT_OFF)->val1 : 0);
@@ -19970,6 +19972,7 @@ BUILDIN_FUNC(setunitdata)
 			case UMOB_RESISTELE: md->resist_ele = (uint8)cap_value(value, ELE_NEUTRAL, ELE_MAX - 1); break;
 			case UMOB_RESISTRATE: md->resist_rate = (uint8)cap_value(value, 0, 50); break;
 			case UMOB_HALLMARK: hallmark_rival(*md); break;
+			case UMOB_FROMAFAR: md->from_afar = (uint16)value; break;
 			case UMOB_HPMARK: md->hp_mark = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_DUELIST: md->duelist = value > 0 ? static_cast<uint32>(value) : 0; break;
 			case UMOB_SIDE: md->side = static_cast<uint8>(cap_value(value, 0, UINT8_MAX)); break;
@@ -20858,6 +20861,42 @@ BUILDIN_FUNC(shadeground)
 	}
 	shadow_shade_add(m, { static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
 		static_cast<int16>(script_getnum(st, 5)), static_cast<int16>(script_getnum(st, 6)) });
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Lights up the ground around a cell, for a unit that stands for the light (light.hpp): the cells within <cells> of it, or
+/// only those from one direction up to another, in degrees clockwise from north. The light it had before goes out, and with
+/// nothing but the unit that's all this does.
+///
+/// lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>}}
+BUILDIN_FUNC(lightground)
+{
+	block_list *owner = map_id2bl(script_getnum(st, 2));
+
+	if (owner == nullptr) {
+		ShowError("buildin_lightground: Unit %d doesn't exist.\n", script_getnum(st, 2));
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	std::vector<std::pair<int16, int16>> cells;
+
+	if (script_hasdata(st, 5)) {
+		cells = light_round(owner->m, static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
+			script_getnum(st, 5), script_hasdata(st, 7) ? script_getnum(st, 6) : 0, script_hasdata(st, 7) ? script_getnum(st, 7) : 360);
+	}
+	if (!light_ground(*owner, cells)) {
+		ShowError("buildin_lightground: %d cells are too many.\n", static_cast<int32>(cells.size()));
+		return SCRIPT_CMD_FAILURE;
+	}
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/// Whether a cell is in a unit's light (lightground).
+///
+/// litground(<GID>,<x>,<y>)
+BUILDIN_FUNC(litground)
+{
+	script_pushint(st, light_on(script_getnum(st, 2), static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4))));
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29882,6 +29921,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(tiethread,"iii*"),
 	BUILDIN_DEF(strikeground,"iii??????"),
 	BUILDIN_DEF(hardesthit,"sirr"),
+	BUILDIN_DEF(lightground,"i?????"),
+	BUILDIN_DEF(litground,"iii"),
 	BUILDIN_DEF(shadeground,"siiii"),
 	BUILDIN_DEF(inshade,"sii"),
 	BUILDIN_DEF(setcurrent,"siiiiiiii"),

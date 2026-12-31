@@ -41,6 +41,8 @@ HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M
 # Side quests that every act's copy of one script gives, by their number within the act's side quests: that script,
 # whose copy for act <N> has a name ending in #a<N>.
 SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
+# Givers who share one script with other NPCs, so that its marker can't tell which of them it is
+GIVERS = {99023: ('Harbard', 'a6_morrow')}
 DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
@@ -111,7 +113,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
                     'last_second.txt', 'vacancy.txt', 'long_desk.txt', 'folio.txt', 'underfoot.txt', 'drawer.txt',
                     'inkwell.txt', 'your_page.txt', 'anvil.txt', 'evenfall.txt', 'hammermill.txt',
-                    'small_country.txt', 'smithy.txt', 'last_anvil.txt', 'last_blow.txt',
+                    'small_country.txt', 'smithy.txt', 'last_anvil.txt', 'last_blow.txt', 'as_meant.txt',
                     'forges_heart.txt')}
 
 
@@ -142,9 +144,12 @@ def statements(body, kind):
 
 def giver(scripts, act, qid):
     """
-    The (name, map) of the NPC that gives quest <qid>: the act's copy of its SHARED script, else the one whose "!"
-    waits for it, else the one that starts it, as each part of a story does the next. An event's quests have no act.
+    The (name, map) of the NPC that gives quest <qid>: the one GIVERS names, else the act's copy of its SHARED script,
+    else the one whose "!" waits for it, else the one that starts it, as each part of a story does the next. An event's
+    quests have no act.
     """
+    if qid in GIVERS:
+        return GIVERS[qid]
     shared = act and SHARED.get(qid - side_base(act))
     tests = (lambda name, copied, body: shared and copied == shared and name.endswith(f'#a{act}'),
              lambda name, copied, body: any(f'checkquest({qid}) == -1' in s for s in statements(body, 'QTYPE_QUEST')),

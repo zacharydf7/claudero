@@ -35263,6 +35263,95 @@ Body:
         Rate: 2000
       - Item: Second_Look
         Rate: 200
+  # The villains as Harbard meant them (npc/custom/as_meant.txt, #313). They don't attack: all they do is in the script.
+  - Id: 30982
+    AegisName: A6_MEANT_LADY
+    Name: The Lady
+    Level: 275
+    Hp: 1600000000
+    BaseExp: 14000000
+    JobExp: 18000000
+    MvpExp: 6000000
+    Attack: 9800
+    Attack2: 4500
+    Defense: 1100
+    MagicDefense: 70
+    Resistance: 260
+    MagicResistance: 260
+    Str: 284
+    Agi: 284
+    Vit: 190
+    Int: 274
+    Dex: 336
+    Luk: 176
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demon
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 576
+    ClientAttackMotion: 120
+    DamageMotion: 288
+    Class: Boss
+    Modes:
+      Mvp: true
+      CanMove: true
+      NoRandomWalk: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
+  - Id: 30983
+    AegisName: A6_MEANT_SUN
+    Name: The Sun King
+    Level: 275
+    Hp: 1200000000
+    BaseExp: 14000000
+    JobExp: 18000000
+    MvpExp: 6000000
+    Attack: 9800
+    Attack2: 4500
+    Defense: 1100
+    MagicDefense: 70
+    Resistance: 260
+    MagicResistance: 260
+    Str: 284
+    Agi: 284
+    Vit: 190
+    Int: 274
+    Dex: 336
+    Luk: 176
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Undead
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1100
+    AttackMotion: 672
+    ClientAttackMotion: 192
+    DamageMotion: 384
+    Class: Boss
+    Modes:
+      Mvp: true
+      CanMove: true
+      NoRandomWalk: true
+    Drops:
+      - Item: Gold_Chest_Key
+        Rate: 5000
+      - Item: Elunium
+        Rate: 3000
+      - Item: Oridecon
+        Rate: 2000
   - Id: 30966
     AegisName: LAB_WRONG_FROG
     Name: Wrong Frog

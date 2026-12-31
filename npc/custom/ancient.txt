@@ -36,10 +36,11 @@ function	script	F_AncientParam	{
 	return .@number > 32767 ? .@number - 65536 : .@number;
 }
 
-// F_MakeAncient <unique>, <monster level>, <ids>, <values>, <params>: makes one in 20 of the uniques that drop at these
-// levels Ancient: raises its rolled bonuses, in <ids> and <values> (F_RollUnique), and puts its extra one in <params>.
+// F_MakeAncient <unique>, <monster level>, <ids>, <values>, <params>{, <odds>}: makes one in 20 of the uniques that drop
+// at these levels, or one in <odds>, Ancient: raises its rolled bonuses, in <ids> and <values> (F_RollUnique), and puts its
+// extra one in <params>.
 function	script	F_MakeAncient	{
-	if (getarg(1) < $@AncientLevel || rand($@AncientOdds))
+	if (getarg(1) < $@AncientLevel || rand(getarg(5, $@AncientOdds)))
 		return;
 	explode(.@range$, getelementofarray(getvariableofnpc(.Rolls$, "Uniques"), getarg(0)), " ");
 	.@count = getarraysize(getarg(2));

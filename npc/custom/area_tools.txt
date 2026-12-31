@@ -348,7 +348,8 @@ function	script	F_Struck	{
 	if (Hp) {
 		specialeffect2 EF_BASH;
 		percentheal -F_Marked(getarg(1)), 0;
-		dispbottom getarg(2), 0xFFAA66;
+		if (getarg(2) != "")
+			dispbottom getarg(2), 0xFFAA66;
 	}
 	detachrid;
 	return;

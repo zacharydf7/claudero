@@ -299,6 +299,7 @@ function	script	F_MemClear	{
 		callfunc "F_GiveOrDrop", $@MemRelic[.@i], callfunc("F_MemPays", .@run, $@MemRelicN[.@i]);
 		if ($@MemTrade[.@i])
 			callfunc "F_MemTradePay", $@MemTrade[.@i];
+		callfunc "F_PinMem", .@i;	// as_meant.txt
 		if (#MemCleared & (1 << .@i))
 			continue;
 		#MemCleared |= 1 << .@i;

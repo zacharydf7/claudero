@@ -619,6 +619,19 @@ fight is about leaving the guardian in a lane and being out of it yourself: it l
 seconds. From half its HP the riders come back through the lanes they left out. Kills are counted in
 #WayRagnarokGuardian and earn the twelfth Honor, Ragnarok's Aftermath. It drops its own card.
 
+**Built in part (#313): As Meant, the pinnacles.** Harbard finishes the acts' five villains the way he meant them, and
+each waits behind a drawing in Morrow (npc/custom/as_meant.txt). The key is three Drawing Pins, from everything around:
+the Last Anvil's bosses, the last guardians, the Reckoning Ring with a vow kept, and Memory Instances once a day each. A
+drawing stays up until it's beaten, so losing costs time and nothing else. Torment became ten **heats**: 8% HP and 5%
+damage each, and one of fourteen rules that the players pick from three, so what makes the tenth heat hard is their own
+doing. They're the one place where the odds of an Ancient rise with the difficulty, from one in 20 to one in four. Each
+villain leaves a unique of its own, 2% of the time and for sure after 40 wins, or 20 at the tenth heat. They have no
+attacks of their own: each fight is one idea.
+
+- **The Lady** walks a round through her garden, and only the light behind her is safe.
+- **The Sun King** can only be hurt in the hour that's lit, and so can the players. Off his dial they lose HP.
+- The Tyrant, the Pale King and the Valkyrie Queen come second, with titles for beating all five.
+
 **What to avoid,** as the brief says: unavoidable instant kills, long invulnerable phases, permanent crowd control,
 and anything only a party can do. A fight should be doable solo with the right build and the recommended power.
 

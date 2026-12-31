@@ -63,10 +63,12 @@ a6_morrow,268,236,4	script	Small Anvil#mw	CLEAR_NPC,{
 		mes "^777777You knock. It's the kind of knock that only an empty house has.^000000";
 		break;
 	case 1:
-		mes "^777777Somebody has swept in here, and they've aired the beds. All it needs now is somebody.^000000";
+		mes #MeantWins[1] ? "^777777Twelve beds, and they've all been slept in for exactly as long.^000000" :
+			"^777777Somebody has swept in here, and they've aired the beds. All it needs now is somebody.^000000";
 		break;
 	case 2:
-		mes "^777777There's a nail by the door, for a lamp. There isn't a lamp.^000000";
+		mes #MeantWins[0] ? "^777777There's a nail by the door, for a lamp. It's bent from all the times that the " +
+			"Lady has taken the lamp down.^000000" : "^777777There's a nail by the door, for a lamp. There isn't a lamp.^000000";
 		break;
 	case 3:
 		mes "^777777There's a coat hook at a height for somebody very tall, and one for somebody who isn't.^000000";
@@ -323,6 +325,7 @@ function	script	F_MorrowStands	{
 		if (#MwJob[$@MwKeeps[.@k]] >= 5)
 			cloakoffnpcself $@MwKeeper$[.@k];
 	}
+	callfunc "F_MeantStands";	// as_meant.txt
 	return;
 }
 
@@ -341,7 +344,7 @@ function	script	F_MorningGive	{
 		"up^777777.^000000";
 	setnight true;
 	next;
-	setnight false;
+	setnight MtSky == 2;	// what the Sun King gives them (as_meant.txt)
 	mes "^0000FF" + $@MwThing$[.@job * 5 + .@day] + "^000000";
 	mes "^777777" + $@MwDay$[.@job * 5 + .@day] + "^000000";
 	if (.@day == 4)
@@ -488,6 +491,8 @@ a6_morrow,201,164,4	duplicate(Day)	Stage Light#mw59	30950
 -	script	Worker	-1,{
 	.@job = atoi(replacestr(strnpcinfo(2), "mw", ""));
 	mes "[" + strnpcinfo(1) + "]";
+	if (.@job == 3)
+		callfunc "F_MeantHarbard";	// As Meant (as_meant.txt)
 	mes .@job == 3 ? callsub(S_Harbard) : #MwJob[.@job] < 5 ? $@MwAsks$[.@job] : $@MwDone$[.@job];
 	if (#MwJob[.@job] >= 5) {
 		if (.@job == 11)
@@ -529,6 +534,11 @@ S_Band:
 	playbgm getd("$@BandTune" + .@act + "$[" + .@k + "]");
 	mes "^777777He counts them in, and they all start, more or less together.^000000";
 	close;
+
+OnInit:
+	if (strnpcinfo(2) == "mw3")
+		questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90629) == 2 && checkquest(99023) == -1";
+	end;
 
 // S_Harbard: what he says, which depends on who struck the last blow (#A6Handle, last_blow.txt).
 S_Harbard:
@@ -607,7 +617,7 @@ a6_morrow,168,201,4	script	Your Bed#a6m	30924,{
 		mes "^777777You close your eyes. Somebody turns the lamp down.^000000";
 		setnight true;
 		next;
-		setnight false;
+		setnight MtSky == 2;
 		percentheal 100, 100;
 		mes "^777777You wake up, and the morning's still there. ^0000FFIt's another one.^000000";
 		close;

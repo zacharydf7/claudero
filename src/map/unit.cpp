@@ -29,6 +29,7 @@
 #include "ink.hpp"
 #include "intif.hpp"
 #include "map.hpp"
+#include "meant.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
 #include "npc.hpp"
@@ -696,6 +697,7 @@ static TIMER_FUNC(unit_walktoxy_timer)
 				sd->areanpc.clear();
 			pc_cell_basilica(sd);
 			ink_step(*sd);
+			lantern_step(*sd);
 			break;
 		case BL_MOB:
 			//Movement was successful, reset walktoxy_fail_count

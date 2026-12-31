@@ -14163,6 +14163,18 @@ Body:
       bonus2 bSubEle,Ele_Earth,18;
       bonus2 bSubEle,Ele_Wind,9;
       bonus bMaxHPrate,3;
+  # As Meant (npc/custom/as_meant.txt, #313)
+  - Id: 60874
+    AegisName: Drawing_Pin
+    Name: Drawing Pin
+    Type: Etc
+    Buy: 10
+    Weight: 1
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Trade:
+      NoSell: true
   # Bagot Laboratory (npc/custom/bagot_lab.txt, #313)
   - Id: 60868
     AegisName: Jar_Label
@@ -42081,6 +42093,43 @@ Body:
     Script: |
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bSecondLook,getrefine() >= 15 ? 250 : 200;
+      bonus bMaxHP,3500;
+  - Id: 61803
+    AegisName: Hall_Light
+    Name: Hall Light
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bLanterns,getrefine() >= 15 ? 50 : 40;
+      bonus bMaxHP,3500;
+  - Id: 61804
+    AegisName: Fair_Share
+    Name: Fair Share
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bEvenShare,getrefine() >= 15 ? 75 : 60;
       bonus bMaxHP,3500;
   - Id: 61192
     AegisName: Second_Wind_Sash
@@ -95977,6 +96026,88 @@ Body:
     Script: |
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bSecondLook,getrefine() >= 15 ? 250 : 200;
+      bonus bMaxHP,3500;
+  - Id: 688031
+    AegisName: Hall_Light_S1
+    Original: Hall_Light
+    Name: Hall Light
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bLanterns,getrefine() >= 15 ? 50 : 40;
+      bonus bMaxHP,3500;
+  - Id: 688032
+    AegisName: Hall_Light_S2
+    Original: Hall_Light
+    Name: Hall Light
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 255
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bLanterns,getrefine() >= 15 ? 50 : 40;
+      bonus bMaxHP,3500;
+  - Id: 688041
+    AegisName: Fair_Share_S1
+    Original: Fair_Share
+    Name: Fair Share
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bEvenShare,getrefine() >= 15 ? 75 : 60;
+      bonus bMaxHP,3500;
+  - Id: 688042
+    AegisName: Fair_Share_S2
+    Original: Fair_Share
+    Name: Fair Share
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 255
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
+      bonus bEvenShare,getrefine() >= 15 ? 75 : 60;
       bonus bMaxHP,3500;
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
