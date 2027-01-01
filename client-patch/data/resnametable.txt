@@ -3935,4 +3935,8 @@ a6_rift1_07.rsw#for_dun02.rsw#
 a6_rift1_07.gat#for_dun02.gat#
 a6_rift1_07.gnd#for_dun02.gnd#
 유저인터페이스\map\a6_rift1_07.bmp#유저인터페이스\map\for_dun02.bmp#
+a6_tale.rsw#iz_d05_i.rsw#
+a6_tale.gat#iz_d05_i.gat#
+a6_tale.gnd#iz_d05_i.gnd#
+유저인터페이스\map\a6_tale.bmp#유저인터페이스\map\iz_d05_i.bmp#
 // --- End of custom maps ---

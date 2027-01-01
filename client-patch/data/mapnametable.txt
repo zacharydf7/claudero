@@ -1893,4 +1893,5 @@ a6_sunk.rsw#The Sun King's Dial#
 a6_tide.rsw#The Tyrant's Harbor#
 a6_list.rsw#The Pale King's List#
 a6_knock.rsw#The Queen's Hall#
+a6_tale.rsw#Illusion of Underwater#
 // --- End of custom maps ---

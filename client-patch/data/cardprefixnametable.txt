@@ -5979,6 +5979,11 @@
 903123#Formless'#
 903124#Water Magical#
 903125#of Summoner#
+903146#Fatal Fish#
+903147#Seabed#
+903148#Deep-Sea#
+903149#of Fish Killer#
+903150#of Sword Expert#
 903213#Devil Catch#
 903214#Power Quarter#
 903215#Geothermal#

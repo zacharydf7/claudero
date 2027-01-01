@@ -1180,6 +1180,13 @@ Body:
     Title: Home Before Dark
   - Id: 99019
     Title: Short Measure
+  - Id: 99024
+    Title: The One That Got Away
+    Targets:
+      - Id: 1
+        Count: 40
+        Location: a6_tale
+        MapName: the drowned temple
   - Id: 99023
     Title: As Meant
   - Id: 99022
@@ -1653,6 +1660,12 @@ Body:
     Title: "Word of Mouth: The Warden"
   - Id: 97137
     Title: "Word of Mouth: The Seer"
+  - Id: 97138
+    Title: "The One That Got Away: Forty"
+  - Id: 97139
+    Title: "The One That Got Away: One"
+  - Id: 97140
+    Title: "The One That Got Away: Kick"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

@@ -5984,6 +5984,11 @@
 903123#Pitaya_V_Card#
 903124#Pitaya_B_Card#
 903125#Pitaya_G_Card#
+903146#ILL_Sedora_Card#
+903147#ILL_Sword_Fish_Card#
+903148#ILL_Strouf_Card#
+903149#ILL_Phen_Card#
+903150#ILL_King_Dramoh_Card#
 903213#EP18_Spark_Card#
 903214#EP18_Hot_Molar_Card#
 903215#EP18_Volcaring_Card#

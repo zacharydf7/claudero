@@ -172,6 +172,7 @@ AREAS = [
     (12, 'The Smithy', 'Strike While It\'s Hot', ['a6_smith'], ('size', 'Large', 8)),
     (12, 'The Last Anvil', 'Famous Last Words', ['a6_anvil', 'a6_end'], ('race', 'Demon', 8)),
     (13, 'Forgotten Time Zone', 'Lukewarm', None, ('race', 'Formless', 4)),
+    (12, 'Illusion of Underwater', 'Bigger Every Time', ['a6_tale'], ('race', 'Fish', 8)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

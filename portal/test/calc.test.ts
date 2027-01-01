@@ -717,18 +717,18 @@ test("power_ShouldTakeInvestedBuildsOverSixSecondsOnlyInKnownCases_WhenGivenEach
   // Vale, so an Arch Mage (6.1 seconds in the Loose Roots, 9.2 in the Day Vale, 7.8 on the Raising Ground, 8.0 in First
   // Drafts, 7.8 in the Gnawed Heart) and a Soul Ascetic (6.6, 4.7, 8.4, 7.8 and 7.7) are slower on the other maps, but
   // both hit a whole group. The Standstill's are fitted to a Boulder in the Backwater, so a Soul Ascetic is slower on the
-  // Standing Sea and on the Splash, where every hit lands twice, which this doesn't count. In Underfoot one takes 6.8
-  // seconds, without the threads there that pass half of each hit on, in the Bottom Drawer 8.1, without the coats that
-  // stop hits there, and in the Inkwell 6.7, without the motions there that have everybody hit harder or attack faster.
-  // In the Hammermill it's 8.9, and 7.1 for an Arch Mage, without the hammers, which take MRES off what's under them,
-  // and in the Smithy 7.2 and 6.1, without the fire, which has what glows take more damage. On the Last Anvil it's 8.3,
-  // without the great hammer.
+  // Standing Sea, in the Illusion of Underwater and on the Splash, where every hit lands twice, which this doesn't
+  // count. In Underfoot one takes 6.8 seconds, without the threads there that pass half of each hit on, in the Bottom
+  // Drawer 8.1, without the coats that stop hits there, and in the Inkwell 6.7, without the motions there that have
+  // everybody hit harder or attack faster. In the Hammermill it's 8.9, and 7.1 for an Arch Mage, without the hammers,
+  // which take MRES off what's under them, and in the Smithy 7.2 and 6.1, without the fire, which has what glows take
+  // more damage. On the Last Anvil it's 8.3, without the great hammer.
   assert.deepEqual(slow, ["a1_ember03 Sorcerer", "a2_sealed Sorcerer", "a3_tide01 Sorcerer", "a3_tide01 Arch_Bishop",
     "a4_soul01 Sorcerer", "a4_soul02 Sorcerer", "a4_soul02 Wanderer", "a5_coil Sorcerer", "a5_vault01 Sorcerer",
     "a5_vault02 Sorcerer", "a5_vault02 Arch_Bishop", "a6_roots Arch_Mage", "a6_roots Soul_Ascetic",
     "a6_vale1 Arch_Mage", "a6_ground Arch_Mage", "a6_ground Soul_Ascetic", "a6_draft Arch_Mage",
     "a6_draft Soul_Ascetic", "a6_gnawed Arch_Mage", "a6_gnawed Soul_Ascetic", "a6_sea Soul_Ascetic",
-    "a6_splash Soul_Ascetic", "a6_under Soul_Ascetic", "a6_drawer Soul_Ascetic",
+    "a6_splash Soul_Ascetic", "a6_tale Soul_Ascetic", "a6_under Soul_Ascetic", "a6_drawer Soul_Ascetic",
     "a6_ink Soul_Ascetic", "a6_mill Arch_Mage", "a6_mill Soul_Ascetic", "a6_smith Arch_Mage",
     "a6_smith Soul_Ascetic", "a6_anvil Soul_Ascetic"]);
 });

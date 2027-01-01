@@ -94,8 +94,8 @@ class FirstDraftsTests(unittest.TestCase):
         [listed] = re.findall(r'setarray \.Cards,(.*?);', STORY, re.S)
         ids = {item.get('AegisName'): item['Id'] for item in
                yaml.safe_load((ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8'))['Body']}
-        # The Standstill, the Vacancy and the Last Anvil have their own cards
-        later = ''.join(re.search(rf'setarray \$@{name}Maps\$, (.*?);', script, re.S)[1]
+        # The Standstill, the Vacancy and the Last Anvil have their own cards, and the Illusion of Underwater official ones
+        later = '"a6_tale"' + ''.join(re.search(rf'setarray \$@{name}Maps\$, (.*?);', script, re.S)[1]
                         for name, script in (('Still', STILL), ('Vacant', VACANCY), ('Anvil', ANVIL)))
         spawned = {int(mob) for name, mob in re.findall(
             r'^(a6_\w+),\d+,\d+,\d+,\d+\tmonster\t[^\t]+\t(\d+)', ACT, re.M) if f'"{name}"' not in later}

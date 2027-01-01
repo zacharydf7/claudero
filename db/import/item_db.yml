@@ -45205,6 +45205,70 @@ Body:
       .@n = isequipped(62056) + isequipped(62057) + isequipped(62058);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62056) && !isequipped(62057)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62056,62058,3)) / 5 * 2 - 2; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62056,62058,3)); bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62075
+    AegisName: Morriganes_Helm_Retold
+    Name: Morrigane's Helm, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 30
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    View: 257
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62076
+    AegisName: Morriganes_Manteau_Retold
+    Name: Morrigane's Manteau, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 600
+    Defense: 61
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62077
+    AegisName: Morriganes_Pendant_Retold
+    Name: Morrigane's Pendant, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075) && !isequipped(62076)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   # End of sets.
   # Common cards: twelve common cards (Poring, Fabre and the rest) that fit any equipment, with bonuses of their own.
   # Their client descriptions are in tbl_override in client-patch/SystemEN/itemInfo_C.lua.
@@ -103111,6 +103175,146 @@ Body:
       .@n = isequipped(62043) + isequipped(62044) + isequipped(62045) + isequipped(62046);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62043) && !isequipped(62044) && !isequipped(62045)) { if (.@n >= 4) { bonus bAllStats,max(5, wornrank(62043,62046,4)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62043,62046,2)); bonus bFlee,15; bonus bCritical,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62043,62046,3)); bonus bAspdRate,10; bonus bFlee2,5; } if (.@n >= 4) { refinescale 95 + max(5, wornrank(62043,62046,4)); autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",62043; }"; } if (.@n >= 4 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690751
+    AegisName: Morriganes_Helm_Retold_S1
+    Original: Morriganes_Helm_Retold
+    Name: Morrigane's Helm, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 30
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    View: 257
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690752
+    AegisName: Morriganes_Helm_Retold_S2
+    Original: Morriganes_Helm_Retold
+    Name: Morrigane's Helm, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 500
+    Defense: 30
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    View: 257
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690761
+    AegisName: Morriganes_Manteau_Retold_S1
+    Original: Morriganes_Manteau_Retold
+    Name: Morrigane's Manteau, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 600
+    Defense: 61
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690762
+    AegisName: Morriganes_Manteau_Retold_S2
+    Original: Morriganes_Manteau_Retold
+    Name: Morrigane's Manteau, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 600
+    Defense: 61
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400; bonus bFlee,48;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690771
+    AegisName: Morriganes_Pendant_Retold_S1
+    Original: Morriganes_Pendant_Retold
+    Name: Morrigane's Pendant, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075) && !isequipped(62076)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690772
+    AegisName: Morriganes_Pendant_Retold_S2
+    Original: Morriganes_Pendant_Retold
+    Name: Morrigane's Pendant, Retold
+    Type: Armor
+    Buy: 30000
+    Weight: 200
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAllStats,13; bonus bMaxHP,2400;
+      bonus bBaseAtk,95; bonus bMatk,95;
+      norefinescale;
+      .@n = isequipped(62075) + isequipped(62076) + isequipped(62077);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62075) && !isequipped(62076)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62075,62077,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62075,62077,2)); bonus bMaxHPrate,10; bonus bDelayrate,-10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62075,62077,3)); bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 740001
     AegisName: MW_Ironstride_Boots_S1
     Original: MW_Ironstride_Boots
@@ -164480,6 +164684,80 @@ Body:
       bonus bMaxHPrate,14;
       bonus2 bSkillAtk,"SU_CN_METEOR",14;
       bonus2 bSkillAtk,"SU_PICKYPECK",14;
+  - Id: 903146
+    AegisName: Elite_ILL_Sedora_Card
+    Name: Elite Abysmal Sedora Card
+    Original: ILL_Sedora_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bCriticalAddRace,RC_Fish,30;
+  - Id: 903147
+    AegisName: Elite_ILL_Sword_Fish_Card
+    Name: Elite Abysmal Swordfish Card
+    Original: ILL_Sword_Fish_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,14;
+      if (getrefine()>=9) {
+         bonus2 bMagicAddEle,Ele_Water,14;
+      }
+  - Id: 903148
+    AegisName: Elite_ILL_Strouf_Card
+    Name: Elite Abysmal Strouf Card
+    Original: ILL_Strouf_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,14;
+      bonus bMaxSPrate,7;
+      if (getrefine()>=9) {
+         bonus2 bMagicAddEle,Ele_Water,7;
+         bonus2 bAddEle,Ele_Water,7;
+      }
+  - Id: 903149
+    AegisName: Elite_ILL_Phen_Card
+    Name: Elite Abysmal Phen Card
+    Original: ILL_Phen_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Neutral,21;
+      bonus2 bMagicAtkEle,Ele_Wind,3*getrefine();
+  - Id: 903150
+    AegisName: Elite_ILL_King_Dramoh_Card
+    Name: Elite Abysmal King Dramoh Card
+    Original: ILL_King_Dramoh_Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,-5;
+      bonus bAtkRate,(getrefine()/3);
   - Id: 903213
     AegisName: Elite_EP18_Spark_Card
     Name: Elite Spark Card
@@ -166473,6 +166751,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 144;
+  - Id: 62195
+    AegisName: Album_IllusionOfUnderwater
+    Name: Illusion of Underwater Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 145;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).

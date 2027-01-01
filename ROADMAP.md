@@ -98,6 +98,10 @@ item on the board.
 - Bagot Laboratory, the Last Anvil's second instance (#313): the players mix what they fight, out of seven things that do
   something to them and give them something to use, and what they leave on the shelf is the last boss. With goggles that
   land the hardest of every ten hits once more.
+- Illusion of Underwater, a sixth area for the Standstill (#326): the official map at the bottom of the Standing Sea's
+  whirlpool, as the water remembers it. Crystals keep what falls near them and tell it again, bigger. Five monsters, a
+  Kraken that only comes out of a crystal with all five in it, a Witch whose story grows until somebody sets her right, a
+  quest, and Morrigane's set of three, which its maker tells three times more.
 - As Meant (#313), the endgame at 275: the acts' five villains the way Harbard drew them, one behind each of his
   drawings, at ten heats, each with a rule the players pick. They move into Morrow once they've been beaten, and each does
   something for the account there.

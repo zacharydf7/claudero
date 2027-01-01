@@ -470,6 +470,19 @@ def ayla(tables, names):
             tables.trade('Trademistress Ayla', where, [[coin, cost]], given, amount=amount)
 
 
+def winkle(tables, names):
+    """What Winkle takes Illusion Stones for (tale.txt)."""
+    text = (CUSTOM / 'tale.txt').read_text(encoding='utf-8')
+    where = place_name(names, 'a6_sea')
+    stone = int(re.search(r'\$@TaleStone = (\d+);', text)[1])
+    for piece in array(text, 'Piece'):
+        tables.trade('Winkle', where, [[stone, int(re.search(r'\.Price = (\d+);', text)[1])]], piece)
+        tables.sources[piece].append(row('Winkle', where, marks=int(re.search(r'\.Marks = (\d+);', text)[1])))
+    again = re.search(r'setarray \.@price, (\d+), (\d+), (\d+);', text)
+    tables.uses[stone].append(row('Winkle', where, amount=int(again[1]), note=f'then {again[2]}, then {again[3]}',
+                                  name="telling a piece of Morrigane's again, for a bonus of your choice"))
+
+
 def crypt(tables, names):
     """The canopic jars (embalmers_crypt.txt): their drops, and Brother Halim's swaps for them."""
     text = (ROOT / 'npc/custom/embalmers_crypt.txt').read_text(encoding='utf-8')
@@ -690,6 +703,7 @@ def render():
     woods_hermit(tables, names)
     soulfall_ferryman(tables, names)
     ayla(tables, names)
+    winkle(tables, names)
     crypt(tables, names)
     stars(tables)
     magnifier(tables)

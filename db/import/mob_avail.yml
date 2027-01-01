@@ -1690,6 +1690,20 @@ Body:
     Sprite: MM_L_GIGAN1
   - Mob: A6_AFTERSHOCK
     Sprite: CH1_GLUTTO
+  - Mob: A6_TALE_SEDORA
+    Sprite: ILL_SEDORA
+  - Mob: A6_TALE_SWORDFISH
+    Sprite: ILL_SWORD_FISH
+  - Mob: A6_TALE_STROUF
+    Sprite: ILL_STROUF
+  - Mob: A6_TALE_PHEN
+    Sprite: ILL_PHEN
+  - Mob: A6_TALE_DRAMOH
+    Sprite: ILL_KING_DRAMOH
+  - Mob: A6_TALE_KRAKEN
+    Sprite: ILL_KRAKEN
+  - Mob: A6_TALE_WITCH
+    Sprite: ILL_ABYSMAL_WITCH
   - Mob: A6_RILL
     Sprite: SPIRIT_I_WATER_S
   - Mob: A6_BROOK

@@ -29,8 +29,9 @@ LATER = {6: (('Emberfall', 'Forgefall'), ('emberfall',)),
          13: (('The Standing Sea', 'Tarry', 'The Splash', 'The Backwater', 'The Last Second'), ()),
          14: (('The Long Desk', 'Folio', 'Underfoot', 'The Bottom Drawer', 'The Inkwell'), ()),
          15: (('Evenfall', 'The Hammermill', 'The Small Country', 'The Smithy', 'The Last Anvil', 'Morrow'), ())}
-# What nobody can do for another: the change to a fourth class, the page with the player's name on it and Harbard's drawings
-YOURS = {95030, 90622, 99023}
+# What nobody can do for another: the change to a fourth class, the page with the player's name on it, Harbard's
+# drawings and Winkle's fish
+YOURS = {95030, 90622, 99023, 99024}
 TITLES = {int(quest): title for quest, title in re.findall(
     r'QuestInfoList\[(\d{5})\] = \{\s*Title = "([^"]*)"',
     (ROOT / 'deploy/client/quests.lua').read_text(encoding='utf-8'))}

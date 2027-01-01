@@ -567,6 +567,9 @@ CLONES += [("a6_lady", "lou_dun03", "The Lady's Garden", "evermore_a1_moonlit_la
            ("a6_tide", "tur_dun04", "The Tyrant's Harbor", "evermore_a3_throne"),
            ("a6_list", "gefenia04", "The Pale King's List", None),
            ("a6_knock", "valkyrie", "The Queen's Hall", None)]
+# The Illusion of Underwater (#326), under the Standing Sea's whirlpool: the official map, with its own music. Last for
+# the same reason.
+CLONES += [("a6_tale", "iz_d05_i", "Illusion of Underwater", None)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

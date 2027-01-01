@@ -107,6 +107,11 @@ CRAFTED.update({item_id: (f"{name} leaves it when you beat the drawing from Harb
                 for item_id, name, at in ((61803, 'The Lady', 'a6_lady'), (61804, 'The Sun King', 'a6_sunk'),
                                           (61805, 'The Tyrant', 'a6_tide'), (61806, 'The Pale King', 'a6_list'),
                                           (61807, 'The Queen', 'a6_knock'))})
+# Morrigane's set (tale.txt): the two that Whoppers have, and the one that doesn't
+TALE = "Winkle, at the edge of the whirlpool in the Standing Sea, has it for 120 Illusion Stones or 675 Marks"
+CRAFTED.update({62075: (TALE + '. 2% of Whoppers have the Helm or the Manteau in them', 'a6_tale'),
+                62076: (TALE + '. 2% of Whoppers have the Helm or the Manteau in them', 'a6_tale'),
+                62077: (TALE, 'a6_tale')})
 # How F_XmasLoot (christmas.txt) drops the event's uniques on its maps.
 EVENT_TEXT = ("Any monster on the Christmas event's maps drops one of the event's uniques 0.01% of the time, 0.5% from an"
               " elite, 1.5% from a boss and 4% from an MVP")

@@ -16,7 +16,7 @@ Each card pays 2 Marks, or 5 for a boss, MVP or rare card.
 
 Every place you hunt in the five acts and in the areas after them, from Emberfall to the Last Anvil, has a set of the
 cards its monsters drop. The Memory Rifts' cards have sets too, the [Rift Collections](#rift-collections). That makes
-144 sets in all: 90 for the areas and 54 for the rifts. A set pays Marks as you fill in its regular cards:
+145 sets in all: 91 for the areas and 54 for the rifts. A set pays Marks as you fill in its regular cards:
 
 - **A quarter:** 5 Marks.
 - **Half:** 10 Marks.
@@ -44,10 +44,11 @@ and the Sealed Tomb), the Tidefall's three (the Rotmire Mangrove, the Stormtide 
 five (the Wakeful Heath, the Burdened Fields, the Listening Shore and the Pale Crypt's two floors), Skyfall's five
 (Windscar Adrift, Cloudbreak Coil, Rimeholt Asunder and the Allfather's Vault's two floors), the Forge's Heart's three
 (the Unlit Forge, the Restless Hall and the Forge's Heart itself), the Unmade's five (the Loose Roots, the Two Vales,
-the Raising Ground, First Drafts and the Gnawed Heart), the Standstill's five (the Standing Sea, Tarry, the Splash,
-the Backwater and the Last Second), the Vacancy's five (the Long Desk, Folio, Underfoot, the Bottom Drawer and the
-Inkwell) and the Last Anvil's five (Evenfall, the Hammermill, the Small Country, the Smithy and the Last Anvil) each have a heading of their own after Act 5. They belong to no act:
-each gives its own title and bonus when full, but they don't count toward any act's title and bonus.
+the Raising Ground, First Drafts and the Gnawed Heart), the Standstill's six (the Standing Sea, Tarry, the Splash, the
+Backwater, the Last Second and the Illusion of Underwater), the Vacancy's five (the Long Desk, Folio, Underfoot, the
+Bottom Drawer and the Inkwell) and the Last Anvil's five (Evenfall, the Hammermill, the Small Country, the Smithy and
+the Last Anvil) each have a heading of their own after Act 5. They belong to no act: each gives its own title and bonus
+when full, but they don't count toward any act's title and bonus.
 
 Fill every set in all five acts for the title Master Archivist, and the Hatter will sew you the Costume Spare Card for
 free.

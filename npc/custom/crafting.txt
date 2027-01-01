@@ -1604,7 +1604,8 @@ function	script	F_IsCorrupted	{
 
 // callfunc("F_Corrupt", <equipment slot>): corrupts the item in it, writing a corruption in its fifth option slot, and
 // returns what happened. 0 (25%): nothing else. 1 (35%): a blessing, an extra bonus no shard gives. 2 (20%): every
-// bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's own within their ranges).
+// bonus half again past its range. 3 (10%): every bonus rerolled into new ones (a unique's own within their ranges), or
+// 2 again for a set item, whose player picked its bonuses.
 // 4 (10%): a curse. An item with no bonuses to grow or twist gets a blessing instead. Blessings and curses grow with
 // the item's tier: a unique's or set item's is the tier of the monster level it drops from. Like any roll, the tier is
 // capped by the player's level (F_RollTier).
@@ -1647,6 +1648,9 @@ function	script	F_Corrupt	{
 	.@outcome = .@roll < 25 ? 0 : (.@roll < 60 ? 1 : (.@roll < 80 ? 2 : (.@roll < 90 ? 3 : 4)));
 	if ((.@outcome == 2 || .@outcome == 3) && .@count == 0)
 		.@outcome = 1;
+	// A set item's bonuses are the ones Winkle told, for stones (tale.txt), so they grow rather than change.
+	if (.@outcome == 3 && .@item >= 62000 && .@item < 63000)
+		.@outcome = 2;
 	.@mark = 245;
 	.@markvalue = 0;
 	switch (.@outcome) {

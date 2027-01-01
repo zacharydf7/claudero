@@ -56,11 +56,12 @@ use.
 Open the Cash Shop from its button in the game window, wherever you are. Its tabs:
 
 - **Weapons, Armor and Accessories** (three tabs): uniques, from 100 to 675 Marks. A unique costs more the higher the
-  level of the monsters that drop it. A unique you buy comes with its bonuses rolled, like one that drops, except one
-  of Tier 5 or higher, whose bonuses are fixed. The [Uniques page](/uniques) shows every unique and its price, and sells
+  level of the monsters that drop it. A unique you buy comes with its bonuses rolled, like one that drops, except one of
+  Tier 5 or higher, whose bonuses are fixed. The [Uniques page](/uniques) shows every unique and its price, and sells
   those tiers too.
 - **Set Items:** from 100 to 425 Marks, priced the same way, except shadow gear pieces, which are 200 Marks each. The
-  Uniques page sells those too.
+  Uniques page sells those too. Morrigane's set isn't in either: [Winkle](/guide/standstill#illusion-of-underwater)
+  sells it.
 - **Shards:** the crafting shards (below).
 - **Consumables:** boosts, foods and handy items (below).
 

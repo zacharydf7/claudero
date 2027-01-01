@@ -44,7 +44,7 @@ function	script	F_StopPlayer	{
 //===== Early elites =========================================
 -	script	EarlyElites	-1,{
 OnInit:
-	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash", "a6_back", "a6_last";
+	setarray $@StillMaps$, "a6_sea", "a6_tarry", "a6_splash", "a6_back", "a6_last", "a6_tale";
 	$@EarlyReach = 9;
 	$@EarlyStop = 5000;
 	initnpctimer;
@@ -143,7 +143,7 @@ function	script	F_SlackDone	{
 //   it HP back, a Torch leaves a fire behind for .BurnFor seconds, a Gust blows everybody away from it, and a Boulder
 //   comes down on the spot it marks.
 // Each of $@StillMaps$ has .Slots slots of its own, in its order, each with three markers, #ss<slot>_0 to 2 (but for
-// the Last Second, where none of these live). .Gid is 0 for a free one.
+// the Last Second and the Illusion of Underwater, where none of these live). .Gid is 0 for a free one.
 -	script	StillWork	-1,{
 OnInit:
 	.Every = 6;

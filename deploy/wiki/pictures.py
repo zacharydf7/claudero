@@ -151,6 +151,7 @@ PLACES = {
     'sea-lantern': ('standing_sea', 'Lantern#sea0'), 'sea-overboard': ('standing_sea', 'Man Overboard#sea1'),
     'sea-lamp': ('standing_sea', 'Lamp#sea3'), 'tarry-liv': ('tarry', 'Liv#a6'),
     'tarry-painter': ('tarry', 'Painter#t12'), 'tarry-baker': ('tarry', 'Baker#t14'),
+    'underwater-winkle': ('tale', 'Winkle#tale'), 'underwater-witch': ('tale', 'Somebody#tale'),
     'splash-cow': ('splash', 'The Cow#spl4'), 'splash-rope': ('splash', 'The Last Rope#spl'),
     'backwater-rain': ('backwater', 'First Rain#bk0'), 'backwater-pot': ('backwater', 'Flowerpot#bk'),
     'backwater-wheel': ('backwater', 'The Wheel#bk'), 'backwater-quay': ('backwater', 'Crane Hand#quay2'),

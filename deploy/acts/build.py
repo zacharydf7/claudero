@@ -42,7 +42,7 @@ HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M
 # whose copy for act <N> has a name ending in #a<N>.
 SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 # Givers who share one script with other NPCs, so that its marker can't tell which of them it is
-GIVERS = {99023: ('Harbard', 'a6_morrow')}
+GIVERS = {99023: ('Harbard', 'a6_morrow'), 99024: ('Winkle', 'a6_sea')}
 DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
@@ -110,7 +110,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 # Nib, in the Forge's Heart, starts the Unmade's first quest.
                 6: ('act6.txt', 'loose_roots.txt', 'two_vales.txt', 'raising_ground.txt',
                     'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt', 'proving_hall.txt',
-                    'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'backwater.txt',
+                    'standstill.txt', 'standing_sea.txt', 'tarry.txt', 'splash.txt', 'tale.txt', 'backwater.txt',
                     'last_second.txt', 'vacancy.txt', 'long_desk.txt', 'folio.txt', 'underfoot.txt', 'drawer.txt',
                     'inkwell.txt', 'your_page.txt', 'anvil.txt', 'evenfall.txt', 'hammermill.txt',
                     'small_country.txt', 'smithy.txt', 'last_anvil.txt', 'last_blow.txt', 'as_meant.txt',

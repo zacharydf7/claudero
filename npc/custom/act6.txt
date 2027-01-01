@@ -1612,6 +1612,104 @@ a6_splash,209,347,3,3	monster	Barnstormer	31882,1,15000,8000
 a6_splash,82,355,3,3	monster	Barnstormer	31882,1,15000,8000
 a6_splash,212,186,0,0	boss_monster	Aftershock	31883,1,3600000,600000
 
+//===== Illusion of Underwater ===============================
+// Each kind has its own streets, so that a crystal there can hear twelve of one: Phens in the northwest, Stroufs around
+// the court, Swordfish in the east, Sedoras in the middle and King Dramohs in the south. By the two far gates they're
+// mixed. The Kraken and the Witch come out of the crystals (tale.txt).
+a6_tale,52,188,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,87,170,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,44,214,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,87,232,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,75,203,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,56,164,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,62,220,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,36,184,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,56,235,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,40,167,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,90,216,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,85,187,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,71,166,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,35,199,3,3	monster	Deep Sea Phen	30990,4,5000,3000
+a6_tale,211,37,3,3	monster	Deep Sea Phen	30990,3,5000,3000
+a6_tale,205,60,3,3	monster	Deep Sea Phen	30990,3,5000,3000
+a6_tale,19,95,3,3	monster	Deep Sea Phen	30990,3,5000,3000
+a6_tale,15,39,3,3	monster	Deep Sea Phen	30990,3,5000,3000
+a6_tale,43,114,3,3	monster	Deep Sea Phen	30990,3,5000,3000
+a6_tale,119,189,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,112,155,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,132,145,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,104,181,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,107,214,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,102,196,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,147,145,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,111,170,3,3	monster	Deep Sea Strouf	30989,3,5000,3000
+a6_tale,190,75,3,3	monster	Deep Sea Strouf	30989,2,5000,3000
+a6_tale,209,80,3,3	monster	Deep Sea Strouf	30989,2,5000,3000
+a6_tale,31,39,3,3	monster	Deep Sea Strouf	30989,2,5000,3000
+a6_tale,75,62,3,3	monster	Deep Sea Strouf	30989,2,5000,3000
+a6_tale,246,224,3,3	monster	Deep Sea Strouf	30989,2,5000,3000
+a6_tale,178,179,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,175,146,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,201,205,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,197,134,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,183,202,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,184,227,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,201,235,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,166,131,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,199,220,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,212,141,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,181,161,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,167,203,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,195,183,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,163,181,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,186,245,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,181,130,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,172,155,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,151,130,3,3	monster	Deep Sea Swordfish	30988,3,5000,3000
+a6_tale,223,62,3,3	monster	Deep Sea Swordfish	30988,2,5000,3000
+a6_tale,196,27,3,3	monster	Deep Sea Swordfish	30988,2,5000,3000
+a6_tale,56,36,3,3	monster	Deep Sea Swordfish	30988,2,5000,3000
+a6_tale,59,71,3,3	monster	Deep Sea Swordfish	30988,2,5000,3000
+a6_tale,102,235,3,3	monster	Deep Sea Swordfish	30988,2,5000,3000
+a6_tale,70,99,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,163,99,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,115,99,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,102,119,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,216,103,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,51,96,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,95,97,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,62,117,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,145,101,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,218,125,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,87,123,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,118,114,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,198,96,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,104,137,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,134,127,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,198,116,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,167,115,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,182,95,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,130,95,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,88,138,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,119,130,3,3	monster	Deep Sea Sedora	30987,4,5000,3000
+a6_tale,232,42,3,3	monster	Deep Sea Sedora	30987,3,5000,3000
+a6_tale,214,22,3,3	monster	Deep Sea Sedora	30987,3,5000,3000
+a6_tale,74,77,3,3	monster	Deep Sea Sedora	30987,3,5000,3000
+a6_tale,58,55,3,3	monster	Deep Sea Sedora	30987,3,5000,3000
+a6_tale,156,60,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,105,69,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,136,58,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,121,72,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,142,80,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,135,43,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,90,70,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,108,48,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,166,77,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,151,40,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,233,20,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,75,47,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+a6_tale,36,95,3,3	monster	Deep Sea King Dramoh	30991,2,5000,3000
+
 //===== The Backwater ========================================
 // The young ones in the silver and the nursery, the grown ones along the walks, and the old ones in the gold: where they
 // go from there is up to the waters. Nothing spawns in the playground but Someday (SomedayFight, backwater.txt).
@@ -4465,34 +4563,35 @@ OnInit:
 	setarray $@A6Maps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow", "a6_tale";
 	setarray $@A6Names$, "Selvage", "The Loose Roots", "The Day Vale", "The Dusk Vale", "The Raising Ground",
 		"First Drafts", "The Gnawed Heart", "The Standing Sea", "Tarry", "The Splash", "The Backwater",
 		"The Last Second", "The Long Desk", "Folio", "Underfoot", "The Bottom Drawer",
 		"The Inkwell", "Evenfall", "The Hammermill", "The Small Country",
-		"The Smithy", "The Last Anvil", "The Anvil's Face", "Morrow";
+		"The Smithy", "The Last Anvil", "The Anvil's Face", "Morrow", "Illusion of Underwater";
 	setarray $@A6MinLevel, 0, 200, 205, 206, 208, 210, 212, 215, 219, 223, 227, 231, 235, 239, 243, 247,
-		251, 255, 259, 263, 267, 271, 273, 0;
+		251, 255, 259, 263, 267, 271, 273, 0, 219;
 	setarray $@A6MaxLevel, 0, 205, 208, 210, 212, 214, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
-		255, 259, 263, 267, 271, 275, 275, 0;
-	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill with Slack Water
-	// (standstill.txt), Tarry with the first part of One More Second (standing_sea.txt), the Splash with the second
-	// (tarry.txt), the Backwater with the third (splash.txt), and the Last Second with the fifth (backwater.txt). The
-	// Vacancy opens with Position Vacant (vacancy.txt), Folio and Underfoot with Three Signatures (long_desk.txt), the
-	// Bottom Drawer with What Did He Lose? (underfoot.txt), and the Inkwell with Five Wills (drawer.txt). The Last
-	// Anvil opens with Mind the Blow (anvil.txt), the Hammermill with No Such Address, and the Small Country with Hired
-	// Hand (evenfall.txt). The Smithy opens with The World at Knee Height (small_country.txt), the way up its chimney
-	// with Word of Mouth (last_anvil.txt), and the way to Morrow with The Last Blow (last_blow.txt).
+		255, 259, 263, 267, 271, 275, 275, 0, 225;
+	// The Unmade opens for a character with Outward (forges_heart.txt), the Standstill and the Illusion of Underwater
+	// under its whirlpool with Slack Water (standstill.txt), Tarry with the first part of One More Second
+	// (standing_sea.txt), the Splash with the second (tarry.txt), the Backwater with the third (splash.txt), and the
+	// Last Second with the fifth (backwater.txt). The Vacancy opens with Position Vacant (vacancy.txt), Folio and
+	// Underfoot with Three Signatures (long_desk.txt), the Bottom Drawer with What Did He Lose? (underfoot.txt), and
+	// the Inkwell with Five Wills (drawer.txt). The Last Anvil opens with Mind the Blow (anvil.txt), the Hammermill
+	// with No Such Address, and the Small Country with Hired Hand (evenfall.txt). The Smithy opens with The World at
+	// Knee Height (small_country.txt), the way up its chimney with Word of Mouth (last_anvil.txt), and the way to
+	// Morrow with The Last Blow (last_blow.txt).
 	setarray $@A6Unlock, 0, 90601, 90601, 90601, 90601, 90601, 90601, 90608, 90609, 90610, 90611, 90613, 90615, 90616,
-		90616, 90618, 90619, 90623, 90624, 90625, 90626, 90628, 90628, 90629;
+		90616, 90618, 90619, 90623, 90624, 90625, 90626, 90628, 90628, 90629, 90608;
 	setarray $@A6WaypointMaps$, "a6_camp", "a6_roots", "a6_vale1", "a6_vale2", "a6_ground", "a6_draft",
 		"a6_gnawed", "a6_sea", "a6_tarry", "a6_splash", "a6_back",
 		"a6_last", "a6_desk", "a6_folio", "a6_under", "a6_drawer", "a6_ink", "a6_even",
-		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow";
+		"a6_mill", "a6_small", "a6_smith", "a6_anvil", "a6_end", "a6_morrow", "a6_tale";
 	setarray $@A6WaypointX, 80, 63, 155, 155, 37, 132, 150, 24, 94, 26, 272, 124, 222, 180, 95, 50,
-		103, 214, 190, 46, 44, 129, 106, 214;
+		103, 214, 190, 46, 44, 129, 106, 214, 141;
 	setarray $@A6WaypointY, 74, 284, 25, 25, 208, 65, 54, 200, 168, 194, 152, 26, 166, 160, 219, 136, 20, 172, 258,
-		204, 54, 31, 25, 172;
+		204, 54, 31, 25, 172, 24;
 	end;
 }
 
@@ -4522,6 +4621,7 @@ a6_smith,44,58,4	duplicate(Waypoint)	Waypoint#520	1_JOURNEY_STONE_D,3,3
 a6_anvil,129,31,4	duplicate(Waypoint)	Waypoint#521	1_JOURNEY_STONE_D,3,3
 a6_end,106,25,4	duplicate(Waypoint)	Waypoint#522	1_JOURNEY_STONE_D,3,3
 a6_morrow,214,176,4	duplicate(Waypoint)	Waypoint#523	1_JOURNEY_STONE_D,3,3
+a6_tale,144,24,4	duplicate(Waypoint)	Waypoint#524	1_JOURNEY_STONE_D,3,3
 
 //===== Warps ================================================
 // South of Selvage, the way back to the Forge's Heart, beside Nib; north, over the bridge, the Loose Roots, and from

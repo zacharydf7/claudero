@@ -380,7 +380,6 @@ Header:
 #      - Item: Baphomet_Card
 #        Rate: 1
 #        StealProtected: true
-
 # Custom Hollow Poring (overrrides/collides with META_ANDRE)
 #=============================================================
 #  - Id: 1237
@@ -425,7 +424,6 @@ Header:
 #      - Item: Poring_Card
 #        Rate: 10
 #        StealProtected: true
-
 # Custom Fire Poring. Warning, Colides with META_DENIRO
 #=============================================================
 #  - Id: 1239
@@ -473,7 +471,6 @@ Header:
 #      - Item: Poring_Card
 #        Rate: 20
 #        StealProtected: true
-
 # Lunar New Year 2008 Event Monster overrides
 # Uncomment if event is enabled, as these drops modifications are nessecary.
 #=============================================================
@@ -616,7 +613,6 @@ Header:
 #      - Item: Cramp_Card
 #        Rate: 1
 #        StealProtected: true
-
 # iRO St. Patricks Day 2008 Event Monster overrides
 # Uncomment if event is enabled, as these drops modifications are nessecary.
 #=============================================================
@@ -952,7 +948,6 @@ Header:
 #      - Item: Antonio_Card
 #        Rate: 1
 #        StealProtected: true
-
 # iRO Halloween 2009 Event
 # Uncomment if event is enabled. Uncomment the skills for Halloween Whisper in mob_skill_db2.
 #=============================================================
@@ -1147,7 +1142,6 @@ Header:
 #      - Item: Zombie_Master_Card
 #        Rate: 1
 #        StealProtected: true
-
 # The server's own monsters use IDs from 31001, past the official ones, and borrow official sprites (mob_avail.yml).
 Body:
   # Act 1's boss (npc/custom/act1.txt), a fox spirit who has ruled her court for a hundred years, with four Lady's
@@ -29163,6 +29157,303 @@ Body:
       - Item: The_Other_Shoe
         Rate: 150
       - Item: Aftershock_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30987
+    AegisName: A6_TALE_SEDORA
+    Name: Deep Sea Sedora
+    Level: 220
+    Hp: 4000000
+    BaseExp: 265000
+    JobExp: 341850
+    Attack: 4700
+    Attack2: 470
+    Defense: 600
+    MagicDefense: 90
+    Resistance: 120
+    MagicResistance: 160
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 120
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Wind
+    ElementLevel: 3
+    WalkSpeed: 180
+    AttackDelay: 900
+    AttackMotion: 700
+    ClientAttackMotion: 576
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Abysmal_Clam
+        Rate: 3000
+      - Item: IllusionStone
+        Rate: 300
+      - Item: ILL_Sedora_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30988
+    AegisName: A6_TALE_SWORDFISH
+    Name: Deep Sea Swordfish
+    Level: 221
+    Hp: 4800000
+    BaseExp: 320000
+    JobExp: 412800
+    Attack: 5400
+    Attack2: 540
+    Defense: 640
+    MagicDefense: 60
+    Resistance: 180
+    MagicResistance: 80
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 120
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1000
+    AttackMotion: 800
+    ClientAttackMotion: 384
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Deepsea_Fish_Tail
+        Rate: 3000
+      - Item: IllusionStone
+        Rate: 300
+      - Item: ILL_Sword_Fish_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30989
+    AegisName: A6_TALE_STROUF
+    Name: Deep Sea Strouf
+    Level: 222
+    Hp: 5400000
+    BaseExp: 360000
+    JobExp: 464400
+    Attack: 5200
+    Attack2: 520
+    Defense: 700
+    MagicDefense: 70
+    Resistance: 160
+    MagicResistance: 140
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 120
+    Dex: 268
+    Luk: 104
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Deep_Sea_Starfish
+        Rate: 3000
+      - Item: IllusionStone
+        Rate: 300
+      - Item: ILL_Strouf_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30990
+    AegisName: A6_TALE_PHEN
+    Name: Deep Sea Phen
+    Level: 219
+    Hp: 3600000
+    BaseExp: 230000
+    JobExp: 296700
+    Attack: 4300
+    Attack2: 430
+    Defense: 560
+    MagicDefense: 80
+    Resistance: 60
+    MagicResistance: 120
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 120
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Fish
+    Element: Water
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 800
+    AttackMotion: 700
+    ClientAttackMotion: 528
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Rotten_Deepseafish
+        Rate: 3000
+      - Item: IllusionStone
+        Rate: 300
+      - Item: ILL_Phen_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30991
+    AegisName: A6_TALE_DRAMOH
+    Name: Deep Sea King Dramoh
+    Level: 225
+    Hp: 6800000
+    BaseExp: 450000
+    JobExp: 580500
+    Attack: 6200
+    Attack2: 620
+    Defense: 820
+    MagicDefense: 40
+    Resistance: 300
+    MagicResistance: 60
+    Str: 228
+    Agi: 226
+    Vit: 136
+    Int: 120
+    Dex: 268
+    Luk: 104
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1300
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 13
+    Drops:
+      - Item: Deep_Sea_Crab
+        Rate: 3000
+      - Item: IllusionStone
+        Rate: 300
+      - Item: ILL_King_Dramoh_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30992
+    AegisName: A6_TALE_KRAKEN
+    Name: Deep Sea Kraken
+    Level: 226
+    Hp: 360000000
+    BaseExp: 1600000
+    JobExp: 2064000
+    Attack: 6400
+    Attack2: 2400
+    Defense: 700
+    MagicDefense: 60
+    Resistance: 180
+    MagicResistance: 180
+    Str: 276
+    Agi: 186
+    Vit: 204
+    Int: 230
+    Dex: 262
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Fish
+    Element: Water
+    ElementLevel: 4
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 870
+    ClientAttackMotion: 384
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: IL_Kraken_Leg
+        Rate: 10000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Morriganes_Helm_Retold
+        Rate: 250
+        StealProtected: true
+      - Item: Morriganes_Manteau_Retold
+        Rate: 250
+        StealProtected: true
+      - Item: ILL_Kraken_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 30993
+    AegisName: A6_TALE_WITCH
+    Name: Deep Sea Witch
+    Level: 228
+    Hp: 800000000
+    BaseExp: 3200000
+    JobExp: 4128000
+    Attack: 6600
+    Attack2: 2700
+    Defense: 760
+    MagicDefense: 90
+    Resistance: 160
+    MagicResistance: 260
+    Str: 276
+    Agi: 186
+    Vit: 204
+    Int: 230
+    Dex: 262
+    Luk: 120
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 190
+    AttackDelay: 1000
+    AttackMotion: 1250
+    ClientAttackMotion: 360
+    DamageMotion: 480
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Crown_Of_Witch
+        Rate: 10000
+      - Item: Gold_Chest_Key
+        Rate: 3000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Morriganes_Pendant_Retold
+        Rate: 1000
+        StealProtected: true
+      - Item: ILL_Abysmal_Witch_Card
         Rate: 1
         StealProtected: true
   - Id: 31884

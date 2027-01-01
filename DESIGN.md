@@ -1157,6 +1157,13 @@ to the next, so a new player always knows where to go and never has to look up a
   (echo.cpp) lands every blow again on the same spot 4 seconds later, for players and monsters; UMOB_ECHOED tells a kill
   hook that one did it. F_Again does the same for what scripts drop, with a mark 2 seconds ahead. SC_CAMP_PUDDING gives
   a player's hits a chance of an echo on any map.
+- Illusion of Underwater (#326, tale.txt): an official map (a6_tale is iz_d05_i) below the Standing Sea. Its crystals keep
+  the IDs of what falls within 7 cells ($@TaleMob), from the kill hook F_TaleKill, which only counts what the map's own
+  spawn lines made. F_TaleTold brings them back with more HP and higher EXP and drop rates, twelve of a kind as one
+  Whopper, and all five kinds with the Kraken, which has no spawn of its own. Everybody who helped gets Illusion Stones
+  for a Whopper or a boss. They pay for Morrigane's Story, a set that's only from here, and for its bonuses: F_TaleAgain
+  writes up to three that the player picks into a piece's first three random options, so a Corruption Shard can still have
+  the fifth, but never rerolls these (F_Corrupt).
 - The Backwater (#308, backwater.txt): a cistern with two waters. The aging mapflag (age.cpp) turns what wades in a gold
   cell into what it grows into (GrowsInto in mob_db.yml), and back in a silver one. A monster without a family gets
   bigger or smaller, and pays by it, so it works on any map. SC_CAMP_CHEESE does it to what a player is the first to

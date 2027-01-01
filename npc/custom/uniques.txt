@@ -1201,6 +1201,10 @@ OnNPCKillEvent:
 		if (rand(100) < 25)
 			uniquecast "SM_MAGNUM", 10, getcharid(3);
 	}
+	// Morrigane's Story
+	if (isequipped(62075, 62076, 62077)) {
+		callfunc "F_UniqueCharge", 62075, 12, 10, "Told";
+	}
 	// End of sets' kills.
 	end;
 

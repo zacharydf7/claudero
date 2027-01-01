@@ -2729,6 +2729,13 @@ QuestInfoList[99018] = {
 	},
 	Summary = "Evenfall"
 }
+QuestInfoList[99024] = {
+	Title = "The One That Got Away",
+	Description = {
+		"^0000FFWinkle^000000 had something very big on her hook once, and nobody believes her. The bottom of the whirlpool in the Standing Sea leads down to what the water remembers of the drowned temple. Whatever you beat within 7 cells of one of the crystals there stays in it, up to twelve, and from six on you can click the crystal to have it told. Twelve of one kind come back as a Whopper, and with all five kinds in it, the Deep Sea Kraken comes too. Beat 40 of what lives there, three Whoppers of different kinds and the Kraken. After three Krakens, anybody can wake the Deep Sea Witch, who stands among the crystals in front of the temple's steps. Beat her, and then talk to her. At the end of a story, a crystal says something else, in an older voice. You need to have heard three of those, and your quest log keeps them."
+	},
+	Summary = "The Standing Sea"
+}
 QuestInfoList[99023] = {
 	Title = "As Meant",
 	Description = {
@@ -4090,6 +4097,27 @@ QuestInfoList[97137] = {
 		"The Valkyrie Queen took the Seer's sister's three boys. None of them was ill, and there wasn't any war. Somebody should have knocked, she says."
 	},
 	Summary = "The Last Anvil"
+}
+QuestInfoList[97138] = {
+	Title = "The One That Got Away: Forty",
+	Description = {
+		"What a crystal said last: \"...and the Witch held forty children under, and the sea turned black...\""
+	},
+	Summary = "Illusion of Underwater"
+}
+QuestInfoList[97139] = {
+	Title = "The One That Got Away: One",
+	Description = {
+		"What a crystal said last, in an older voice: \"...she held the child under, they say, until it stopped kicking...\""
+	},
+	Summary = "Illusion of Underwater"
+}
+QuestInfoList[97140] = {
+	Title = "The One That Got Away: Kick",
+	Description = {
+		"What a crystal said last, in the oldest voice: \"...kick, she told it. Kick! I've got you. She had her hand under its chin...\""
+	},
+	Summary = "Illusion of Underwater"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

@@ -177,7 +177,8 @@ will ever change the item again. One of these happens:
 - **10%:** every bonus is rerolled into new ones (a unique's rolled bonuses within their ranges).
 - **10%:** a curse, less MaxHP or more damage from monsters.
 
-An item with no bonuses gets a blessing instead of growing or rerolling. Blessings and curses are bigger on higher
+[Morrigane's set](/guide/standstill#illusion-of-underwater) never rerolls: its bonuses grow instead, since you picked
+them. An item with no bonuses gets a blessing instead of growing or rerolling. Blessings and curses are bigger on higher
 tiers.
 
 ## The Socket Shard

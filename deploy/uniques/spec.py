@@ -8151,4 +8151,23 @@ OnWraithBlink:
             ('Damage taken from ranged physical attacks -2% for each refine level', 'bonus bLongAtkDef,2*getrefine();')]),
     ], {3: [('Healing skills +10%, Max HP +10%, Damage taken from monsters -10%',
              'bonus bHealPower,10; bonus bMaxHPrate,10; bonus2 bSubRace,RC_All,10;')]}),
+    # Morrigane's set, from the Illusion of Underwater: its Kraken, Whoppers and Witch have it, and Winkle trades
+    # Illusion Stones or Marks for it and adds three bonuses of the wearer's choice to each piece (npc/custom/tale.txt).
+    # ATK % and MATK % stop at 40 (db/layer_caps.yml), and one piece refined far enough is near that, so only the Helm
+    # has them.
+    Set("Morrigane's Story", 219, [
+        Piece(62075, "Morrigane's Helm, Retold", 5127, 'The first time it was told, it was a hat.',
+              [('All stats +13, ATK +13%, MATK +13%', 'bonus bAllStats,13; bonus bAtkRate,13; bonus bMatkRate,13;')]),
+        Piece(62076, "Morrigane's Manteau, Retold", 2519, 'It kept her warm. Then it was wings. Then it was the sea.',
+              [('All stats +13, Max HP +2400, FLEE +48', 'bonus bAllStats,13; bonus bMaxHP,2400; bonus bFlee,48;'),
+               ('ATK +95, MATK +95', 'bonus bBaseAtk,95; bonus bMatk,95;')]),
+        Piece(62077, "Morrigane's Pendant, Retold", 2651, 'For whoever swam the farthest. It was always somebody else.',
+              [('All stats +13, Max HP +2400', 'bonus bAllStats,13; bonus bMaxHP,2400;'),
+               ('ATK +95, MATK +95', 'bonus bBaseAtk,95; bonus bMatk,95;')]),
+    ], {
+        2: [('Max HP +10%, after-cast delay -10%', 'bonus bMaxHPrate,10; bonus bDelayrate,-10;')],
+        3: [('All damage +20%', 'bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20;'),
+            ('Each kill makes the story bigger for 10 seconds, stacking up to 12 times: all damage +1% each',
+             'bonus2 bAddClass,Class_All,@charge62075; bonus2 bMagicAddClass,Class_All,@charge62075;')],
+    }, jobs='all', kill='callfunc "F_UniqueCharge", 62075, 12, 10, "Told";', crafted=True),
 ]

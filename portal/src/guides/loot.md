@@ -191,9 +191,10 @@ times as high.
 
 Set items roll separately, at the same chance as their tier's uniques. Shadow gear set pieces are the exception: only
 elites, mini-bosses and MVPs drop them, on a roll of their own of 8% for an elite, 15% for a mini-boss and 30% for an
-MVP. When you find a unique or set item, a message in the tier's color tells you, and only you. Six times in ten, it's
-picked from those your job can wear. A unique drops unidentified, sometimes with an extra card slot or two. Below Tier
-5, its bonuses are rolled within its own ranges, so no two copies are quite alike.
+MVP. [Morrigane's set](/guide/standstill#illusion-of-underwater) only comes from the Illusion of Underwater. When you
+find a unique or set item, a message in the tier's color tells you, and only you. Six times in ten, it's picked from
+those your job can wear. A unique drops unidentified, sometimes with an extra card slot or two. Below Tier 5, its
+bonuses are rolled within its own ranges, so no two copies are quite alike.
 
 The Gambler trades zeny for a random item of the kind you pick: mostly plain gear, with a 1% chance of a unique or set
 item. For 40 Marks, the item is always a unique or set item. Some quests give a random unique or set item, once per

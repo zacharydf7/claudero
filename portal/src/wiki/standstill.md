@@ -25,7 +25,7 @@ where the chests are stay hidden until you click.
 
 ![Quaymaster Halvard on Selvage's quay, at 124, 89.](/img/wiki/sea-halvard.webp)
 
-The sea's in three parts. The west has the open water, the ship in the middle of it, and a whirlpool in the northwest. Then comes the great wave,
+The sea's in three parts. The west has the open water, the ship in the middle of it, and a whirlpool in the northwest, which leads down to [the Illusion of Underwater](/wiki/underwater). Then comes the great wave,
 which runs from north to south. You can climb it from the west, but its far side is too steep to get down. Behind it are two strips of water: the south one goes to the Barrel,
 and the north one is Landfall's. You walk around the wave's south end or its north end, right by the edge of the map.
 

@@ -4,6 +4,9 @@ Past the Unmade there's a second that stopped halfway through, and never went on
 level 215. It has five areas: the Standing Sea takes you to level 219, Tarry to 223, the Splash to 227, the Backwater to
 231 and the Last Second to 235.
 
+Under the whirlpool in the Standing Sea there's one more, the [Illusion of Underwater](#illusion-of-underwater), for
+levels 219 to 225.
+
 You get in from [Selvage](/guide/unmade), off the end of the pier in the east. Quaymaster Halvard is on the quay beside it,
 at 124, 89. Take **Slack Water** from him first, from level 210 and once you've finished Outward: it teaches you
 everything below.
@@ -102,6 +105,47 @@ The lantern tree in the middle of the square. It's dark, and nothing hurts it, *
 
 It comes back about an hour after it falls. It always drops a Last Spark. Liv gives you 3 Standstill Tempering Stones for
 one, and the Hatter needs three.
+
+## Illusion of Underwater
+
+Levels 219 to 225, at the bottom of the whirlpool in the Standing Sea. It looks like the drowned temple, but it's only
+what the water remembers of it, and water tells stories the way anglers do: the fish is bigger every time. You need to
+have finished Slack Water. Winkle sits at the edge of the whirlpool, at 80, 292, and the way down is where it comes to a
+point, at 107, 300. There's a waypoint at 144, 24.
+
+### Crystals that tell stories
+
+**What falls within 7 cells of a crystal stays in it,** up to twelve, and a number over the crystal says how many it
+has. From six on you can click it, and it all comes back at once. The more there were, the bigger it is, and the more it
+pays.
+
+- **A mix** comes back as it was, only bigger.
+- **Twelve of one kind** come back as one **Whopper**, with the HP of all twelve and the EXP of sixteen. Its rare drops
+  are sixteen times as likely.
+- **All five kinds** bring up the **Deep Sea Kraken** as well.
+
+A crystal that has told its story doesn't listen for 2 minutes, so go from one to the next. Each of the five kinds has
+its own streets, and they're mixed by the two far gates.
+
+### The Deep Sea Witch
+
+She stands among the crystals before the temple's steps, at 143, 171, with her back to you. After three Krakens she
+turns around, and anybody can wake her.
+
+- **Everything she does gets bigger each time,** up to half your HP. It lands on the spots that are marked, and where
+  two marks overlap, both hit you.
+- **Set her right:** every 20 seconds one of the four carved stones around the court lights up. Click it within 9
+  seconds, and she starts over. For 8 seconds she only listens, and takes 140% of what you do to her.
+- **At 66% and 33% HP** she calls up six of the creatures, as big as her story is by then.
+
+### Morrigane's set
+
+A helm, a manteau and a pendant for any class. Whoppers, the Kraken and the Witch can have them, and Winkle sells each
+of them for 120 Illusion Stones or 675 Marks. Everything down there drops those stones, and Whoppers and bosses have the
+most.
+
+**Winkle can also tell a piece again,** three times, for 60, 120 and 240 stones. Each time it gets one more bonus, and
+you pick which one.
 
 ## The Splash
 
@@ -287,6 +331,8 @@ The [Relics guide](/guide/relics) explains how it works, and [the walkthrough](/
   two for Shinkiros and Shiranuis. Each makes another of the class's skills worth building on. Hold off on Dragonic
   Breath for three seconds, say, and the next one comes out three times. Most of the Standstill's creatures carry one,
   and the [Uniques page](/uniques) lists them all.
+- **Morrigane's Story,** a set of three for any class, from the [Illusion of Underwater](#illusion-of-underwater), and
+  the official cards of its five creatures and two bosses.
 - **Plus One,** an accessory for any class, from Everyone in Their Places. Its relics buy it too.
 - **Crew of One,** a garment for any class, from Five of You. Its relics buy it too.
 - **All Those Stairs,** shoes for any class, from Thanatos Tower. Its relics buy them too.
@@ -308,6 +354,9 @@ The [Relics guide](/guide/relics) explains how it works, and [the walkthrough](/
 4. **The Long Run** (Liv in Tarry, once you've finished What Were They Doing?): a chain of ten.
 5. **The Cow** (the cow herself, once you've finished In What Order?): she's forty feet up.
 6. **Keepsake** (a flowerpot in the Backwater's nursery, at 150, 40): a seed that has to be exactly 47 days old.
+7. **The One That Got Away** (Winkle at the whirlpool, from level 219, once you've finished Slack Water): how big was
+   it, really? It gets you one piece of Morrigane's set.
 
-The walkthroughs of [the Standing Sea](/wiki/standstill), [Tarry](/wiki/tarry), [the Splash](/wiki/splash),
-[the Backwater](/wiki/backwater) and [the Last Second](/wiki/last-second) take you through all of them.
+The walkthroughs of [the Standing Sea](/wiki/standstill), [the Illusion of Underwater](/wiki/underwater),
+[Tarry](/wiki/tarry), [the Splash](/wiki/splash), [the Backwater](/wiki/backwater) and
+[the Last Second](/wiki/last-second) take you through all of them.

@@ -27,6 +27,7 @@ ITEMS = {
     60021: 'Santa Claus',  # Krampus's Horns
     60022: 'Star Atlas',  # Bronze Keys
     60023: 'Treasure Chest', 60024: 'Treasure Chest',  # Silver and Gold Keys
+    25271: 'Winkle',  # Illusion Stones: Morrigane's set
     60036: 'Woods Hermit',  # Witching Hour Tokens
     60270: 'Card Album',  # Album Pages
     60534: 'Ferryman of the Dead',  # Ferry Pennies

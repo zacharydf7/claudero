@@ -1,0 +1,825 @@
+//===== Illusion of Underwater ===============================
+//= What the Standing Sea remembers of the drowned temple, at the bottom of its whirlpool (#326), for levels 219 to 225.
+//= Water tells stories the way anglers do: the fish is bigger every time.
+//= - Crystals (Crystal#tale0 to 26) remember what falls near them, and tell it. What's in one decides what comes out.
+//= - The Deep Sea Kraken comes out of a crystal that has all five kinds in it, and the Deep Sea Witch (TaleWitch) out of
+//=   the crystals in the court, after three Krakens.
+//= - Winkle, at the edge of the whirlpool, has the quest The One That Got Away (99024). She takes Illusion Stones for
+//=   Morrigane's things, and tells them again (F_TaleAgain).
+//= The monsters' spawns are in act6.txt, and the kill hook, F_TaleKill, runs from killhook.txt.
+//============================================================
+a6_tale	mapflag	loadevent
+
+-	script	TaleMap	-1,{
+OnInit:
+	$@TaleMap$ = "a6_tale";
+	$@TaleLevel = 219;
+	setarray $@TaleKinds, 30987, 30988, 30989, 30990, 30991;	// Sedora, Swordfish, Strouf, Phen, King Dramoh
+	$@TaleKraken = 30992;
+	$@TaleWitch = 30993;
+	$@TaleStone = 25271;
+	// The crystals: how near something has to fall, how many one holds and how many it takes to tell them, how long it
+	// rests after that, and how much bigger it all gets for each one past $@TaleFrom, in percent.
+	$@TaleReach = 7;
+	$@TaleMost = 12;
+	$@TaleFrom = 6;
+	$@TaleRest = 120;
+	$@TaleGrows = 10;
+	// A Whopper, in percent of one of its kind: its HP is that of all twelve, and its EXP and its drops' chances are a
+	// third more than theirs together.
+	$@TaleWhole = 1200;
+	$@TalePays = 1600;
+	$@TaleKrakensFor = 3;
+	// The stones for everybody who helped with a Whopper, the Kraken and the Witch. The rest drop them.
+	$@TaleWhopperStones = 6;
+	$@TalePieceOdds = 2;	// the chance out of 100 that a Whopper also had Morrigane's Helm or Manteau in it
+	$@TaleKrakenStones = 12;
+	$@TaleWitchStones = 30;
+	setarray $@TaleX, 157, 48, 44, 183, 91, 91, 211, 162, 137, 100, 77, 192, 101, 115, 197, 54, 168, 47, 128,
+		132, 115, 223, 215, 106, 19, 227, 25;
+	setarray $@TaleY, 63, 181, 103, 179, 177, 235, 34, 102, 138, 126, 103, 75, 74, 102, 210, 41, 139, 211, 77,
+		51, 194, 136, 96, 154, 94, 64, 34;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != $@TaleMap$)
+		end;
+	for (.@k = 0; .@k < getarraysize($@TaleX); .@k++)
+		viewpoint 1, $@TaleX[.@k], $@TaleY[.@k], .@k + 1, $@TaleN[.@k] >= $@TaleFrom ? 0xFFD24A : 0x6FA8FF;
+	callfunc "F_TaleMarks";
+	if (checkquest(99024) == 1 && A6Tale & 64 && !(A6Tale & 1024))
+		cloakoffnpcself "Morrigane#tale";
+	end;
+}
+
+// F_TaleMarks: the Witch on the attached player's minimap, and Morrigane once she's waiting for them.
+function	script	F_TaleMarks	{
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Somebody#tale";
+	viewpoint 1, .@x, .@y, 31, $@TaleKrakens >= $@TaleKrakensFor ? 0xFF6666 : 0xC896FF;
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Morrigane#tale";
+	viewpoint checkquest(99024) == 1 && A6Tale & 64 && !(A6Tale & 1024) ? 1 : 2, .@x, .@y, 32, 0x66CCFF;
+	return;
+}
+
+//===== The crystals =========================================
+// What falls near a crystal is in it: $@TaleMob[] has $@TaleMost places for each, and $@TaleN[] how many are taken.
+// $@TaleBack[] is when it listens again. Only what lives here counts, so what a crystal tells isn't heard again.
+
+// F_TaleKill: the kill hook (killhook.txt).
+function	script	F_TaleKill	{
+	if (strcharinfo(3) != $@TaleMap$)
+		return;
+	.@kind = inarray($@TaleKinds, getarg(0));
+	if (getarg(9)) {
+		if (.@kind < 0)
+			return;
+		.@near = -1;
+		.@far = $@TaleReach + 1;
+		for (.@k = 0; .@k < getarraysize($@TaleX); .@k++) {
+			.@cells = distance(getarg(1), getarg(2), $@TaleX[.@k], $@TaleY[.@k]);
+			if (.@cells < .@far) {
+				.@far = .@cells;
+				.@near = .@k;
+			}
+		}
+		if (.@near < 0)
+			return;
+		if ($@TaleN[.@near] >= $@TaleMost || $@TaleBack[.@near] > gettimetick(2))
+			return;
+		$@TaleMob[.@near * $@TaleMost + $@TaleN[.@near]] = getarg(0);
+		$@TaleN[.@near]++;
+		donpcevent "Crystal#tale" + .@near + "::OnHeard";
+		return;
+	}
+	// What a crystal told. A Whopper is the only one of its kind that pays this much.
+	if (.@kind >= 0 && getarg(7) >= $@TalePays) {
+		.@bit = 1 << .@kind;
+		.@stones = $@TaleWhopperStones;
+	} else if (getarg(0) == $@TaleKraken) {
+		.@bit = 32;
+		.@stones = $@TaleKrakenStones;
+		$@TaleKrakens++;
+		donpcevent "Somebody#tale::OnHeard";
+		mapannounce $@TaleMap$, $@TaleKrakens < $@TaleKrakensFor ?
+			"The one in the court has heard of " + $@TaleKrakens + " of " + $@TaleKrakensFor + " Krakens." :
+			"The one in the court has heard enough. She has turned around, and she wants to tell it herself.",
+			bc_map, 0xC896FF;
+	} else if (getarg(0) == $@TaleWitch) {
+		.@bit = 64;
+		.@stones = $@TaleWitchStones;
+	} else
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		callfunc "F_GiveOrDrop", $@TaleStone, .@stones;
+		if (.@bit < 32 && rand(100) < $@TalePieceOdds) {
+			.@piece = rand(62075, 62076);
+			callfunc "F_GiveOrDrop", .@piece, 1;
+			dispbottom "Something was in that Whopper's mouth: " + getitemname(.@piece) + "!", 0xFFE070;
+		}
+		if (checkquest(99024) != 1 || A6Tale & .@bit)
+			continue;
+		A6Tale |= .@bit;
+		if (.@bit < 32)
+			dispbottom "The One That Got Away: a Whopper! That's " + min(3, callfunc("F_BitCount", A6Tale & 31)) +
+				" of 3 different kinds.", 0xFFE070;
+		else if (.@bit == 32)
+			dispbottom "The One That Got Away: that was it. That was the one! Wait until Winkle hears.", 0xFFE070;
+		else {
+			dispbottom "The One That Got Away: somebody's standing by the crystals in the court. She isn't so big anymore.",
+				0xFFE070;
+			cloakoffnpcself "Morrigane#tale";
+			callfunc "F_TaleMarks";
+		}
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_TaleOf <crystal>: how many of each of the five kinds it has, as @TaleKind[], and returns what they'd come out as: 0
+// as themselves, 1 as one Whopper, or 2 with the Kraken.
+function	script	F_TaleOf	{
+	deletearray @TaleKind;
+	for (.@i = 0; .@i < $@TaleN[getarg(0)]; .@i++) {
+		.@kind = inarray($@TaleKinds, $@TaleMob[getarg(0) * $@TaleMost + .@i]);
+		@TaleKind[.@kind]++;
+	}
+	for (.@k = 0; .@k < getarraysize($@TaleKinds); .@k++) {
+		if (@TaleKind[.@k])
+			.@kinds++;
+		if (@TaleKind[.@k] == $@TaleMost)
+			return 1;
+	}
+	return .@kinds == getarraysize($@TaleKinds) ? 2 : 0;
+}
+
+a6_tale,157,63,4	script	Crystal#tale0	4_ENERGY_BLUE,{
+	.@k = atoi(replacestr(strnpcinfo(2), "tale", ""));
+	.@wait = $@TaleBack[.@k] - gettimetick(2);
+	if (.@wait > 0) {
+		mes "^777777It has just told a story, and it's still humming. It'll listen again in ^0000FF" +
+			callfunc("F_WaitText", .@wait) + "^777777.^000000";
+		close;
+	}
+	.@n = $@TaleN[.@k];
+	if (!.@n) {
+		mes "^777777A crystal as tall as you are. You put your ear to it. There's nothing in it but the sea.^000000";
+		mes "^777777What falls within ^0000FF" + $@TaleReach + " cells^777777 of it stays in it, up to ^0000FF" +
+			$@TaleMost + "^777777. From " + $@TaleFrom + " on, it has a story.^000000";
+		close;
+	}
+	.@as = callfunc("F_TaleOf", .@k);
+	mes "^777777You put your ear to it. It's telling somebody about:^000000";
+	for (.@i = 0; .@i < getarraysize($@TaleKinds); .@i++)
+		if (@TaleKind[.@i])
+			mes "^0000FF" + @TaleKind[.@i] + "^000000 " + getmonsterinfo($@TaleKinds[.@i], MOB_NAME);
+	if (.@n < $@TaleFrom) {
+		mes "^777777That isn't a story yet. It needs ^0000FF" + ($@TaleFrom - .@n) + "^777777 more.^000000";
+		close;
+	}
+	if (.@as == 1)
+		mes "^777777All of them are the same one, it says, and ^FF6666it was THIS big.^000000";
+	else if (.@as == 2)
+		mes "^777777And then, it says, ^FF6666something came up from under them.^000000";
+	else
+		mes "^777777It says each of them was ^0000FF" + (100 + $@TaleGrows * (.@n - $@TaleFrom)) + "%^777777 of its " +
+			"real size.^000000";
+	next;
+	if (select("Go on, tell it:Not yet") == 2)
+		close;
+	close2;
+	if ($@TaleN[.@k] >= $@TaleFrom && $@TaleBack[.@k] <= gettimetick(2))	// or somebody else was faster
+		callfunc "F_TaleTold", .@k;
+	end;
+
+OnHeard:
+	.@k = atoi(replacestr(strnpcinfo(2), "tale", ""));
+	delwaitingroom;
+	if ($@TaleN[.@k])
+		waitingroom $@TaleN[.@k] + " of " + $@TaleMost, 0;
+	if (!$@TaleN[.@k] || $@TaleN[.@k] == $@TaleFrom)
+		viewpointmap $@TaleMap$, 1, $@TaleX[.@k], $@TaleY[.@k], .@k + 1, $@TaleN[.@k] ? 0xFFD24A : 0x6FA8FF;
+	if ($@TaleN[.@k] == $@TaleFrom || $@TaleN[.@k] == $@TaleMost)
+		specialeffect EF_BLUECASTING;
+	end;
+}
+a6_tale,48,181,4	duplicate(Crystal#tale0)	Crystal#tale1	4_ENERGY_BLUE
+a6_tale,44,103,4	duplicate(Crystal#tale0)	Crystal#tale2	4_ENERGY_BLUE
+a6_tale,183,179,4	duplicate(Crystal#tale0)	Crystal#tale3	4_ENERGY_BLUE
+a6_tale,91,177,4	duplicate(Crystal#tale0)	Crystal#tale4	4_ENERGY_BLUE
+a6_tale,91,235,4	duplicate(Crystal#tale0)	Crystal#tale5	4_ENERGY_BLUE
+a6_tale,211,34,4	duplicate(Crystal#tale0)	Crystal#tale6	4_ENERGY_BLUE
+a6_tale,162,102,4	duplicate(Crystal#tale0)	Crystal#tale7	4_ENERGY_BLUE
+a6_tale,137,138,4	duplicate(Crystal#tale0)	Crystal#tale8	4_ENERGY_BLUE
+a6_tale,100,126,4	duplicate(Crystal#tale0)	Crystal#tale9	4_ENERGY_BLUE
+a6_tale,77,103,4	duplicate(Crystal#tale0)	Crystal#tale10	4_ENERGY_BLUE
+a6_tale,192,75,4	duplicate(Crystal#tale0)	Crystal#tale11	4_ENERGY_BLUE
+a6_tale,101,74,4	duplicate(Crystal#tale0)	Crystal#tale12	4_ENERGY_BLUE
+a6_tale,115,102,4	duplicate(Crystal#tale0)	Crystal#tale13	4_ENERGY_BLUE
+a6_tale,197,210,4	duplicate(Crystal#tale0)	Crystal#tale14	4_ENERGY_BLUE
+a6_tale,54,41,4	duplicate(Crystal#tale0)	Crystal#tale15	4_ENERGY_BLUE
+a6_tale,168,139,4	duplicate(Crystal#tale0)	Crystal#tale16	4_ENERGY_BLUE
+a6_tale,47,211,4	duplicate(Crystal#tale0)	Crystal#tale17	4_ENERGY_BLUE
+a6_tale,128,77,4	duplicate(Crystal#tale0)	Crystal#tale18	4_ENERGY_BLUE
+a6_tale,132,51,4	duplicate(Crystal#tale0)	Crystal#tale19	4_ENERGY_BLUE
+a6_tale,115,194,4	duplicate(Crystal#tale0)	Crystal#tale20	4_ENERGY_BLUE
+a6_tale,223,136,4	duplicate(Crystal#tale0)	Crystal#tale21	4_ENERGY_BLUE
+a6_tale,215,96,4	duplicate(Crystal#tale0)	Crystal#tale22	4_ENERGY_BLUE
+a6_tale,106,154,4	duplicate(Crystal#tale0)	Crystal#tale23	4_ENERGY_BLUE
+a6_tale,19,94,4	duplicate(Crystal#tale0)	Crystal#tale24	4_ENERGY_BLUE
+a6_tale,227,64,4	duplicate(Crystal#tale0)	Crystal#tale25	4_ENERGY_BLUE
+a6_tale,25,34,4	duplicate(Crystal#tale0)	Crystal#tale26	4_ENERGY_BLUE
+
+// F_TaleTold <crystal>: what's in it comes back, bigger for each one past $@TaleFrom. The attached player told it.
+function	script	F_TaleTold	{
+	.@k = getarg(0);
+	.@n = $@TaleN[.@k];
+	.@as = callfunc("F_TaleOf", .@k);
+	.@x = $@TaleX[.@k];
+	.@y = $@TaleY[.@k];
+	copyarray .@mobs, $@TaleMob[.@k * $@TaleMost], .@n;
+	$@TaleN[.@k] = 0;
+	$@TaleBack[.@k] = gettimetick(2) + $@TaleRest;
+	donpcevent "Crystal#tale" + .@k + "::OnHeard";
+	if (.@as == 1) {
+		callfunc "F_TaleComes", .@x, .@y, .@mobs[0], $@TaleWhole, $@TalePays;
+		mapannounce $@TaleMap$, "A Whopper! " + strcharinfo(0) + "'s crystal has made one " +
+			getmonsterinfo(.@mobs[0], MOB_NAME) + " out of " + $@TaleMost + ".", bc_map, 0xC896FF;
+	} else {
+		.@size = 100 + $@TaleGrows * (.@n - $@TaleFrom);
+		for (.@i = 0; .@i < .@n; .@i++)
+			callfunc "F_TaleComes", .@x, .@y, .@mobs[.@i], .@size, .@size;
+	}
+	if (.@as == 2) {
+		areamonster $@TaleMap$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", $@TaleKraken, 1;
+		mapannounce $@TaleMap$, "And something came up from under them! The " + getmonsterinfo($@TaleKraken,
+			MOB_NAME) + " is at " + .@x + ", " + .@y + ".", bc_map, 0xC896FF;
+	}
+	// Winkle's quest: one more line of an old story for everybody who's there to hear it.
+	.@n = getareaunits(BL_PC, $@TaleMap$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		callfunc "F_TaleLine";
+	}
+	return;
+}
+
+// F_TaleComes <x>, <y>, <monster>, <percent of its HP>, <percent it pays>: one of them, out of a crystal.
+function	script	F_TaleComes	{
+	areamonster $@TaleMap$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, "--ja--", getarg(2), 1, "",
+		getarg(3) > 130 ? Size_Large : Size_Small;
+	.@mob = $@mobid[0];
+	.@hp = getmonsterinfo(getarg(2), MOB_MAXHP) * getarg(3) / 100;
+	setunitdata .@mob, UMOB_MAXHP, .@hp;
+	setunitdata .@mob, UMOB_HP, .@hp;
+	setunitdata .@mob, UMOB_EXPRATE, getarg(4);
+	setunitdata .@mob, UMOB_DROPRATE, getarg(4);
+	return;
+}
+
+//===== The Deep Sea Witch ===================================
+// Every attack she tells is bigger than the last, up to .Most ($Told in S_Tell), unless somebody sets her right at one
+// of the four stones around the court, which lights up now and then. That takes her back to the start, and for .Hush
+// seconds she only listens. At 66% and 33% of her HP she calls up what she remembers of the sea.
+a6_tale,143,171,0	script	Somebody#tale	20843,{
+	if ($@TaleKrakens < $@TaleKrakensFor) {
+		mes "^777777Somebody stands among the crystals before the temple's steps, with her back to you. She's telling " +
+			"herself a story, and it's a long one.^000000";
+		mes "^777777She has heard of ^0000FF" + $@TaleKrakens + " of " + $@TaleKrakensFor + " Krakens^777777. One " +
+			"comes out of any crystal that has all five kinds of creature in it.^000000";
+		close;
+	}
+	mes "^777777She has turned around.^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 225, 228) + " She's for a party, or for somebody very sure of " +
+		"themselves.)^000000";
+	next;
+	if (select("Ask her how it ends:Leave her be") == 2)
+		close;
+	close2;
+	if ($@TaleKrakens >= $@TaleKrakensFor && !getvariableofnpc(.Boss, "TaleWitch"))
+		donpcevent "TaleWitch::OnWake";
+	end;
+
+OnHeard:
+	delwaitingroom;
+	if (getvariableofnpc(.Boss, "TaleWitch"))
+		end;	// she's out, and this runs again when she's back
+	if ($@TaleKrakens)
+		waitingroom min($@TaleKrakens, $@TaleKrakensFor) + " of " + $@TaleKrakensFor, 0;
+	// Her back to everybody, until she has heard enough
+	movenpc strnpcinfo(0), 143, 171, $@TaleKrakens >= $@TaleKrakensFor ? DIR_SOUTH : DIR_NORTH;
+	viewpointmap $@TaleMap$, 1, 143, 171, 31, $@TaleKrakens >= $@TaleKrakensFor ? 0xFF6666 : 0xC896FF;
+	end;
+}
+
+a6_tale,122,171,4	script	Temple Stone#twright0	4_RUNESTONE,{
+	.@k = atoi(replacestr(strnpcinfo(2), "twright", ""));
+	if (getvariableofnpc(.Lit, "TaleWitch") != .@k + 1) {
+		mes "^777777Somebody carved it in here while it was still going on. It hasn't gotten any bigger since. " +
+			"Nobody's asking the stone, though.^000000";
+		close;
+	}
+	$@TaleRight$ = strcharinfo(0);
+	donpcevent "TaleWitch::OnRight";
+	end;
+}
+a6_tale,141,184,4	duplicate(Temple Stone#twright0)	Temple Stone#twright1	4_RUNESTONE
+a6_tale,160,171,4	duplicate(Temple Stone#twright0)	Temple Stone#twright2	4_RUNESTONE
+a6_tale,133,156,4	duplicate(Temple Stone#twright0)	Temple Stone#twright3	4_RUNESTONE
+
+-	script	TaleWitch	-1,{
+OnInit:
+	.X = 142;
+	.Y = 168;
+	.Range = 24;
+	.Most = 6;
+	.Every = 5;	// seconds from one attack to the next
+	.LitEvery = 20;
+	.LitFor = 9;
+	.HushFor = 8;
+	.Soft = 140;	// the damage she takes while she listens, in percent
+	.IdleFor = 120;
+	setarray .Mark, 66, 33, 0;
+	.Creatures = 6;
+	.Name$ = getmonsterinfo($@TaleWitch, MOB_NAME);
+	setarray .Wave$, "First there was a ripple.", "Then there was a wave.", "And a wave as high as the door!",
+		"And a wave as high as the temple!", "And then the whole bay stood up!", "And then ALL OF THE SEA!",
+		"AND THE SEA BEHIND THAT SEA!";
+	setarray .Pearl$, "I had a pearl.", "I had a handful of pearls.", "A bucket of them!", "A cartload of them!",
+		"They came down like HAIL!", "EVERY PEARL THERE IS!", "AND THE MOON, AND ALL HER SISTERS!";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (.Boss)
+		callsub S_Fight;
+	end;
+
+OnWake:
+	if (.Boss)
+		end;
+	monster $@TaleMap$, .X, .Y, "--ja--", $@TaleWitch, 1;
+	.Boss = $@mobid[0];
+	$@TaleKrakens = 0;
+	.Told = .Beat = .Lit = .Hush = .Chapter = .Idle = 0;
+	setunitdata .Boss, UMOB_HPMARK, getmonsterinfo($@TaleWitch, MOB_MAXHP) / 100 * .Mark[0];
+	donpcevent "Somebody#tale::OnHeard";
+	disablenpc "Somebody#tale";
+	mapannounce $@TaleMap$, "The Deep Sea Witch steps out of the crystals. \"How it ends? Oh, it doesn't end. " +
+		"It gets BIGGER.\"", bc_map, 0xFF9999;
+	end;
+
+// Somebody has clicked the stone that's lit.
+OnRight:
+	if (!.Boss || !.Lit)
+		end;
+	callsub S_Dark;
+	.Told = 0;
+	.Hush = .HushFor;
+	callfunc "F_BossHold", .Boss;
+	setunitdata .Boss, UMOB_DAMAGETAKEN, .Soft;
+	unittalk .Boss, .Name$ + " : ...No. You're right. It was only a ripple.";
+	mapannounce $@TaleMap$, $@TaleRight$ + " has set the Witch right. She has to start over, and for " + .HushFor +
+		" seconds she's listening. Now!", bc_map, 0x99CCFF;
+	end;
+
+OnCreature:
+	end;
+
+S_Fight:
+	freeloop(1);
+	if (unitexists(.Boss))
+		getunitdata .Boss, .@mob;
+	if (.@mob[UMOB_HP] <= 0) {
+		callsub S_Gone;
+		return;
+	}
+	if (!callfunc("F_Living", $@TaleMap$, .X, .Y, .Range)) {
+		if (++.Idle < .IdleFor)
+			return;
+		removemonster .Boss;	// unitkill would stop at her HP mark, or count as a kill
+		$@TaleKrakens = $@TaleKrakensFor;	// so she can be asked again
+		callsub S_Gone;
+		mapannounce $@TaleMap$, "Nobody was listening anymore, so the Witch has gone back to her crystals.", bc_map,
+			0xC896FF;
+		return;
+	}
+	.Idle = 0;
+	if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .X, .Y) > .Range)
+		unitslide .Boss, .X, .Y;
+	if (.Chapter < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .Mark[.Chapter])
+		callsub S_Chapter, .@mob[UMOB_MAXHP];
+	.Beat++;
+	if (.Lit && .Beat % .LitEvery == .LitFor) {
+		callsub S_Dark;
+		.Told = min(.Most, .Told + 1);
+		unittalk .Boss, .Name$ + " : And nobody can say it was any different!";
+	}
+	if (.Hush) {
+		if (--.Hush)
+			return;
+		setunitdata .Boss, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo($@TaleWitch, MOB_MODE);
+	}
+	if (.Beat % .LitEvery == 0) {
+		.Lit = rand(1, 4);
+		.@stone$ = "Temple Stone#twright" + (.Lit - 1);
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@stone$;
+		viewpointmap $@TaleMap$, 1, .@x, .@y, 33, 0xFFFF66;
+		specialeffect EF_BLUECASTING, AREA, .@stone$;
+		npctalk "That's not how it went! (Click me.)", .@stone$;
+	}
+	if (.Beat % .Every == 0)
+		callsub S_Tell, .@mob[UMOB_TARGETID];
+	return;
+
+// S_Tell <target>: a wave or the pearls, in turn, as big as it has gotten by now.
+S_Tell:
+	.@far = .Told / 3 + 1;	// cells around each mark
+	.@hurts = 16 + .Told * 6;
+	.@lands = 1500 + .Told * 150;
+	if (.Beat / .Every % 2) {
+		unittalk .Boss, .Name$ + " : " + .Wave$[.Told];
+		.@aid = getarg(0);
+		if (!isloggedin(.@aid))	// nobody, or somebody's homunculus or mercenary
+			.@aid = callfunc("F_Living", $@TaleMap$, .X, .Y, .Range);
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		.@across = rand(1, 2);	// whether the rows run from west to east
+		.@wide = .@far * 2 + 1;
+		for (.@r = 0; .@r <= .Told / 2; .@r++) {
+			// The first row goes through the target, the others to its sides in turn, with room to stand between them.
+			.@off = (.@r + 1) / 2 * (.@wide + 3) * (.@r % 2 ? 1 : -1);
+			for (.@i = -15; .@i <= 15; .@i += .@wide) {
+				if (.@across == 1)
+					strikeground .Boss, .@x + .@i, .@y + .@off, .@far, .@lands, .@hurts;
+				else
+					strikeground .Boss, .@x + .@off, .@y + .@i, .@far, .@lands, .@hurts;
+			}
+		}
+	} else {
+		unittalk .Boss, .Name$ + " : " + .Pearl$[.Told];
+		.@n = getareaunits(BL_PC, $@TaleMap$, .X - .Range, .Y - .Range, .X + .Range, .Y + .Range, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			strikeground .Boss, .@x, .@y, .@far, .@lands, .@hurts;
+			for (.@k = 0; .@k < .Told / 2; .@k++)
+				strikeground .Boss, .@x + rand(-7, 7), .@y + rand(-7, 7), .@far, .@lands + 400, .@hurts;
+		}
+	}
+	.Told = min(.Most, .Told + 1);
+	return;
+
+// S_Chapter <max HP>: some of what lived here, as big as her story is by now. They pay nothing.
+S_Chapter:
+	.Chapter++;
+	setunitdata .Boss, UMOB_HPMARK, getarg(0) / 100 * .Mark[.Chapter];
+	for (.@i = 0; .@i < .Creatures; .@i++) {
+		areamonster $@TaleMap$, .X - 14, .Y - 6, .X + 14, .Y + 6, "--ja--", $@TaleKinds[rand(5)], 1,
+			"TaleWitch::OnCreature", .Told > 2 ? Size_Large : Size_Small;
+		callfunc "F_Lesser", $@mobid[0], 50 + 15 * .Told;
+	}
+	mapannounce $@TaleMap$, .Chapter == 1 ? "\"And do you know who was there? EVERYBODY was there!\"" :
+		"\"And they all came back, and they were ALL like THIS!\"", bc_map, 0xFF9999;
+	return;
+
+// S_Gone: she's beaten, or has gone back.
+S_Gone:
+	.Boss = 0;
+	callsub S_Dark;
+	killmonster $@TaleMap$, "TaleWitch::OnCreature";
+	enablenpc "Somebody#tale";
+	donpcevent "Somebody#tale::OnHeard";
+	return;
+
+// S_Dark: none of the court's stones is lit.
+S_Dark:
+	if (!.Lit)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Temple Stone#twright" + (.Lit - 1);
+	viewpointmap $@TaleMap$, 2, .@x, .@y, 33, 0xFFFF66;
+	.Lit = 0;
+	return;
+}
+
+//===== The One That Got Away ================================
+// A6Tale has a bit for each kind of Whopper (0 to 4), the Kraken (5), the Witch (6) and each line of the old story heard
+// from a crystal (7 to 9), and one for having told it right (10).
+a6_sea,80,292,6	script	Winkle#tale	4_F_UMOLDWOMAN,{
+	mes "[Winkle]";
+	switch (checkquest(99024)) {
+	case -1:
+		if (BaseLevel < $@TaleLevel) {
+			mes "Shh. You'll scare it. ^777777Her line goes down the side of the whirlpool, and the whirlpool hasn't " +
+				"turned for as long as anybody can tell.^000000";
+			mes "^0000FFCome back when you're bigger.^000000 It likes them small. ^777777(She means level " +
+				$@TaleLevel + ".)^000000";
+			close;
+		}
+		mes "I had it. I had it on the hook. It was ^0000FFthis^000000 big. ^777777She holds her hands apart, and " +
+			"then a bit further.^000000";
+		mes "Nobody believes me. And then the sea stopped, and now I can't pull it up to show them.";
+		next;
+		mes "[Winkle]";
+		mes "You could walk down, though. It's a hole. There's a temple at the bottom. ^777777She drops her " +
+			"voice.^000000 Only it isn't. The temple's long gone. ^0000FFThat's what the water remembers of " +
+			"it,^000000 and water tells stories the same as we do.";
+		mes "Every time, the fish is bigger.";
+		next;
+		mes "[Winkle]";
+		mes "There are crystals all over. What falls near one stays in it, and then it ^0000FFtells^000000 you, and " +
+			"there it all is again. Put twelve of one kind in, and you get a ^0000FFWhopper^000000. Put all five " +
+			"kinds in, and mine comes up to see what the noise is.";
+		mes "Bring me proof. Three Whoppers, each a different kind. And then the big one. ^777777(" +
+			callfunc("F_PowerLine", $@TaleLevel, 225) + ")^000000";
+		next;
+		if (select("How big was it, really?:Not now") == 2)
+			close;
+		setquest 99024;
+		A6Tale = 0;
+		for (.@k = 0; .@k < 3; .@k++)
+			callfunc "F_ClueNotes", 97138 + .@k, false;
+		questinfo_refresh;
+		mes "[Winkle]";
+		mes "^777777She looks at her hands, and puts them a bit closer together.^000000 Big enough.";
+		mes "And there's somebody in the court down there, in among the crystals. ^0000FFThe Witch.^000000 " +
+			"You know about the Witch. Everybody does. After three Krakens she can't keep it in. Ask her what she did.";
+		close;
+	case 1:
+		if (A6Tale & 1024 && callfunc("F_TaleProof"))
+			callsub S_Done;
+		if (A6Tale & 1024) {
+			mes "You've talked to her? Don't tell me yet! ^0000FFI want the rest of my proof first,^000000 and then I " +
+				"want to hear all of it.";
+		} else if (!(A6Tale & 32)) {
+			mes callfunc("F_BitCount", A6Tale & 31) < 3 ? "How are my Whoppers? I'm telling everybody at the quay." :
+				"Three! I knew it. I said so. ^0000FFNow the big one. All five kinds, in one crystal.^000000";
+		} else if (!(A6Tale & 64)) {
+			mes "You saw it! You saw it. ^777777She holds her hands apart. She looks at them for a while, and puts " +
+				"them back in her lap.^000000 It was smaller than I said, wasn't it?";
+			mes "I've told it so often. I think I told it past the fish. ^0000FFGo and ask the Witch how hers " +
+				"went.^000000 I'd like to know if she made hers bigger, or if we did.";
+		} else {
+			mes "You beat her? Then she'll be quiet for a minute. ^0000FFGo and listen to her. She's by the " +
+				"crystals in the court.^000000";
+		}
+		callsub S_Left;
+		next;
+		mes "[Winkle]";
+		break;
+	case 2:
+		mes "^777777She's holding her hands apart. They're about as far apart as a good-sized pike.^000000";
+		mes "That big. ^0000FFExactly that big.^000000 And it's still the best fish I ever had on a hook.";
+		next;
+		mes "[Winkle]";
+		break;
+	}
+	mes "Those purple stones you find down there are bits of story. I'll take them off you. I never get tired of them.";
+	mes "You have ^0000FF" + callfunc("F_InsertComma", callfunc("F_Have", $@TaleStone)) + "^000000 " +
+		getitemname($@TaleStone) + "s, counting what's in storage.";
+	next;
+	switch (select("Something of Morrigane's:Tell one of them again:Goodbye")) {
+	case 1:
+		mes "[Winkle]";
+		mes "Each of them's ^0000FF" + .Price + "^000000 stones, or ^0000FF" + .Marks + "^000000 Marks if you're in a " +
+			"hurry. Which one?";
+		.@piece = callsub(S_Pick, "None");
+		if (!.@piece)
+			close;
+		.@marks = select("For " + .Price + " stones:For " + .Marks + " Marks (you have " +
+			callfunc("F_InsertComma", #CASHPOINTS) + "):Neither");
+		if (.@marks == 3)
+			close;
+		.@marks--;
+		mes "[Winkle]";
+		if (!.@marks && callfunc("F_Have", $@TaleStone) < .Price) {
+			mes "You're short of stones. A Whopper has more of them than anything else down there, except the big ones.";
+			close;
+		}
+		if (.@marks && #CASHPOINTS < .Marks) {
+			mes "You're short of Marks. I'd rather have the stones anyway. You can't read a Mark.";
+			close;
+		}
+		if (!checkweight(.@piece, 1)) {
+			mes "You don't have room for it. Put something down first.";
+			close;
+		}
+		if (.@marks)
+			#CASHPOINTS -= .Marks;
+		else
+			callfunc "F_Take", $@TaleStone, .Price;
+		getitem .@piece, 1;
+		mes "There. It's just as she left it. ^0000FFWear it, and I'll tell you about it,^000000 and then it'll be a " +
+			"bit more than that.";
+		break;
+	case 2:
+		callfunc "F_TaleAgain";
+	}
+	close;
+
+// S_Left: what the quest still needs.
+S_Left:
+	.@kills = checkquest(99024, HUNTING) == 2;
+	mes "^777777Creatures of the temple: " + (.@kills ? "done" : "not yet 40") + ". Different Whoppers: " +
+		min(3, callfunc("F_BitCount", A6Tale & 31)) + " of 3. The Kraken: " + (A6Tale & 32 ? "done" : "not yet") +
+		". The Witch: " + (A6Tale & 64 ? "done" : "not yet") + ".^000000";
+	return;
+
+// S_Pick "<none>": the piece of Morrigane's that the player picks, or 0 for none, if that's an option.
+S_Pick:
+	next;
+	return .Piece[select(getitemname(.Piece[0]), getitemname(.Piece[1]), getitemname(.Piece[2]), getarg(0)) - 1];
+
+S_Done:
+	mes "^777777You tell her how it went. She listens to all of it, and doesn't say a word about fish.^000000";
+	mes "She held them ^0000FFup^000000. Well. And we've been frightening children with her for three hundred years.";
+	next;
+	mes "[Winkle]";
+	mes "I'll tell it right from now on. It's better, anyway. ^777777She looks at her line.^000000 And mine was " +
+		"about ^0000FFthis^000000 big. ^777777Her hands are about as far apart as a good-sized pike.^000000";
+	next;
+	mes "[Winkle]";
+	mes "I've got some of her things. They came up on my line, one a year, and I never said where I got them. " +
+		"^0000FFTake one.^000000 Which one do you want?";
+	.@piece = callsub(S_Pick, "");
+	mes "[Winkle]";
+	if (!checkweight(.@piece, 1, $@TaleStone, 40)) {
+		mes "You don't have room for it. Put something down first, and I'll keep it for you.";
+		close;
+	}
+	callfunc "F_SideDone", 99024, "#UnmadeLegacy", 33554432, 250, "The One That Got Away";
+	getitem .@piece, 1;
+	getitem $@TaleStone, 40;
+	callfunc "F_SkySidePay", 60782;
+	for (.@k = 0; .@k < 3; .@k++)
+		callfunc "F_ClueNotes", 97138 + .@k, false;
+	questinfo_refresh;
+	mes "Wear it, and come and see me when you have some of those purple stones. ^0000FFI'll tell you about " +
+		"it,^000000 and then it'll be a bit more than it was.";
+	close;
+
+OnInit:
+	setarray .Piece, 62075, 62076, 62077;
+	.Price = 120;
+	.Marks = 675;	// ENDGAME_PRICES' for its tier (deploy/uniques/build.py)
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 219 && checkquest(99024) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(99024) == 1 && A6Tale & 1024 && callfunc(\"F_TaleProof\")";
+	end;
+}
+
+// F_TaleProof: whether the attached player has beaten all that Winkle's quest lists but for the Witch.
+function	script	F_TaleProof	{
+	return checkquest(99024, HUNTING) == 2 && callfunc("F_BitCount", A6Tale & 31) >= 3 && A6Tale & 32;
+}
+
+// The bottom of the whirlpool, and the temple's south gate.
+a6_sea,107,300,0	script	#talein	HIDDEN_WARP_NPC,1,1,{
+	end;
+
+OnTouch:
+	if (BaseLevel >= $@TaleLevel) {
+		warp "a6_tale", 141, 21;
+		end;
+	}
+	dispbottom "There's a way on, where the water comes to a point. Something very big goes past it. (From level " +
+		$@TaleLevel + " on.)", 0xCCCCCC;
+	end;
+}
+a6_tale,141,16,0	warp	#taleout	3,1,a6_sea,92,304
+
+// F_TaleLine: the attached player hears the next line of what the crystals say about the Witch, each one older than the
+// one before. The quest log keeps them.
+function	script	F_TaleLine	{
+	if (checkquest(99024) != 1 || (A6Tale & 896) == 896)
+		return;
+	.@k = callfunc("F_BitCount", A6Tale & 896);
+	setarray .@line$, "\"...and the Witch held forty children under, and the sea turned black...\"",
+		"\"...she held the child under, they say, until it stopped kicking...\"",
+		"\"...kick, she told it. Kick! I've got you. She had her hand under its chin...\"";
+	A6Tale |= 128 << .@k;
+	dispbottom "Before it goes quiet, the crystal says something else, in an older voice: " + .@line$[.@k], 0xC896FF;
+	callfunc "F_ClueNotes", 97138 + .@k, true;
+	return;
+}
+
+a6_tale,140,173,5	script	Morrigane#tale	4_F_FAIRY,{
+	mes "[Morrigane]";
+	if ((A6Tale & 896) != 896) {
+		mes "I've told it so many times. I can't find the front of it anymore.";
+		mes "^777777(The crystals still have older ways of telling it. Listen to ^0000FF" + (3 - callfunc("F_BitCount",
+			A6Tale & 896)) + "^777777 more of their stories, to the end.)^000000";
+		close;
+	}
+	mes "They say I drowned them. I say it too, now. It's been such a long time, and it's a much better story.";
+	mes "^0000FFBut you've been listening.^000000 How did it go, before it got so big?";
+	next;
+	.@pick = select("You held forty of them under", "You held one of them under", "You held one of them up");
+	mes "[Morrigane]";
+	if (.@pick != 3) {
+		mes .@pick == 1 ? "Forty. Yes. And next time it'll be fifty. ^777777She sounds tired.^000000" :
+			"That's nearer. But that one was already somebody else's.";
+		mes "^777777(Every telling is bigger than the one before, so the oldest one is the smallest. Your quest log " +
+			"has all three.)^000000";
+		close;
+	}
+	mes "...^0000FFKick.^000000 I told her to kick. She was five, and so cross. ^777777She's holding out one hand, " +
+		"palm up, as if there were a chin in it.^000000";
+	mes "I was the one who taught them to swim. All of them. The temple had water on every side, and nobody else had " +
+		"thought of it.";
+	next;
+	mes "[Morrigane]";
+	mes "Would you tell somebody? ^0000FFOnly as big as it was.^000000";
+	A6Tale |= 1024;
+	questinfo_refresh;
+	close2;
+	cloakonnpcself "Morrigane#tale";
+	callfunc "F_TaleMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== Telling it again =====================================
+// F_TaleAgain: one more telling for a piece of Morrigane's the attached player wears, for stones: a bonus they pick from
+// .@Id, which goes in the item's next option slot. Up to three for a piece, each bonus once. Corruption has the fifth
+// slot, and an Ancient's bonuses are in the slots' params, which stay as they are.
+function	script	F_TaleAgain	{
+	setarray .@id, 17, 19, 237, 9, 16, 171, 170;
+	setarray .@value, 180, 180, 10, 15, 12, 12, 15;
+	setarray .@text$, "ATK +180", "MATK +180", "All stats +10", "Max HP +15%", "ASPD +12%", "After-cast delay -12%",
+		"Cast time -15%";
+	setarray .@price, 60, 120, 240;
+	setarray .@where, EQI_HEAD_TOP, EQI_GARMENT, EQI_ACC_R, EQI_ACC_L;
+	mes "[Winkle]";
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!getequipisequiped(.@where[.@i]))
+			continue;
+		.@item = originalitem(getequipid(.@where[.@i]));
+		if (.@item < 62075 || .@item > 62077)
+			continue;
+		.@n = callfunc("F_TaleTimes", .@where[.@i]);
+		.@slot[.@found] = .@where[.@i];
+		.@menu$[.@found++] = getitemname(.@item) + " (told " + .@n + " of 3)";
+	}
+	if (!.@found) {
+		mes "Put it on first. I can't tell a story about a hat I can't see on somebody.";
+		return;
+	}
+	mes "Which one? Each time I tell it, there's a bit more to it, and ^0000FFyou say what^000000. Three times, and " +
+		"then nobody would believe it anymore.";
+	next;
+	.@menu$[.@found] = "None";
+	.@pick = select(implode(.@menu$, ":")) - 1;
+	if (.@pick == .@found)
+		return;
+	.@slot = .@slot[.@pick];
+	.@item$ = callfunc("F_BonusSig", .@slot);
+	.@n = callfunc("F_TaleTimes", .@slot);
+	mes "[Winkle]";
+	if (callfunc("F_IsCorrupted", getequiprandomoption(.@slot, 4, ROA_ID))) {
+		mes "Somebody's been at that one. It tells its own story now, and it won't listen to mine.";
+		mes "^777777(It's corrupted, so she can't tell it again.)^000000";
+		return;
+	}
+	if (.@n >= 3) {
+		mes "That one's as big as it gets. If I told it again, they'd laugh at us.";
+		return;
+	}
+	mes "That'll be ^0000FF" + .@price[.@n] + "^000000 stones. You have " + callfunc("F_InsertComma",
+		callfunc("F_Have", $@TaleStone)) + ".";
+	if (callfunc("F_Have", $@TaleStone) < .@price[.@n])
+		return;
+	mes "And what was it like? ^777777(It can have each of these once. They stay on it for good.)^000000";
+	next;
+	for (.@k = 0; .@k < getarraysize(.@id); .@k++) {
+		for (.@i = 0; .@i < .@n; .@i++)
+			if (getequiprandomoption(.@slot, .@i, ROA_ID) == .@id[.@k])
+				.@text$[.@k] = "";
+	}
+	.@k = select(implode(.@text$, ":") + ":Never mind") - 1;
+	if (.@k == getarraysize(.@id))
+		return;
+	mes "[Winkle]";
+	if (callfunc("F_BonusSig", .@slot) != .@item$ || callfunc("F_Have", $@TaleStone) < .@price[.@n]) {
+		mes "Hold still. That isn't what you had on a moment ago.";
+		return;
+	}
+	callfunc "F_Take", $@TaleStone, .@price[.@n];
+	setrandomoption .@slot, .@n, .@id[.@k], .@value[.@k], getequiprandomoption(.@slot, .@n, ROA_PARAM);
+	specialeffect2 EF_BLUECASTING;
+	mes "...and ^0000FFthat's^000000 how she had it! ^777777You look at it again, and it's true: " + .@text$[.@k] +
+		".^000000";
+	return;
+}
+
+// F_TaleTimes <slot>: how often the piece worn at <slot> (an EQI_ constant) has been told.
+function	script	F_TaleTimes	{
+	for (.@i = 0; .@i < 3; .@i++)
+		if (!getequiprandomoption(getarg(0), .@i, ROA_ID))
+			return .@i;
+	return 3;
+}

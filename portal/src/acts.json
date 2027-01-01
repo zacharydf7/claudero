@@ -11957,6 +11957,24 @@
      "targets": [],
      "items": [],
      "counters": []
+    },
+    {
+     "id": 99024,
+     "title": "The One That Got Away",
+     "kind": "side",
+     "daily": null,
+     "giver": "Winkle",
+     "place": "The Standing Sea",
+     "area": "The Standing Sea",
+     "description": "^0000FFWinkle^000000 had something very big on her hook once, and nobody believes her. The bottom of the whirlpool in the Standing Sea leads down to what the water remembers of the drowned temple. Whatever you beat within 7 cells of one of the crystals there stays in it, up to twelve, and from six on you can click the crystal to have it told. Twelve of one kind come back as a Whopper, and with all five kinds in it, the Deep Sea Kraken comes too. Beat 40 of what lives there, three Whoppers of different kinds and the Kraken. After three Krakens, anybody can wake the Deep Sea Witch, who stands among the crystals in front of the temple's steps. Beat her, and then talk to her. At the end of a story, a crystal says something else, in an older voice. You need to have heard three of those, and your quest log keeps them.",
+     "targets": [
+      {
+       "count": 40,
+       "map": "Illusion of Underwater"
+      }
+     ],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
