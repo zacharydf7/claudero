@@ -1100,9 +1100,9 @@ Body:
       bonus2 bAddEle,Ele_Fire,10;
   - Combos:
       - Combo:
-          - Wailing_Matron_Card
+          - Keening_Dowager_Card
           - Throne_Guard_Card
-          - Grief_Shade_Card
+          - Pallid_Shade_Card
     Script: |
       bonus2 bSubRace,RC_Undead,10;
       bonus bMaxHPrate,5;

@@ -933,11 +933,11 @@ Body:
   - Mob: A4_ASHBOUND_RONIN
     Sprite: INCANTATION_SAMURAI
   # The monsters of the Pale Throne (mob_db.yml).
-  - Mob: A4_WAILING_MATRON
+  - Mob: A4_KEENING_DOWAGER
     Sprite: BANSHEE_MASTER
   - Mob: A4_THRONE_GUARD
     Sprite: TRISTAN_3RD
-  - Mob: A4_GRIEF_SHADE
+  - Mob: A4_PALLID_SHADE
     Sprite: THA_MAERO
   - Mob: A4_DESPAIR
     Sprite: THA_DESPERO
@@ -1023,7 +1023,12 @@ Body:
     Sprite: BOITATA
   # The Pale Throne's rare monster (mob_db.yml).
   - Mob: A4_PALE_CHAMBERLAIN
-    Sprite: DRACULA
+    Sprite: OWL_MARQUEES
+  - Mob: A4_PALE_KNIGHT
+    Sprite: BLOODY_KNIGHT
+  # The Black Broker of the Pale Crypt looks like him, and he is.
+  - Mob: A4_CROWNED_USURPER
+    Sprite: ILL_DRACULA
   # The rare monsters of Windscar Heights and Cloudbreak Ridge (mob_db.yml).
   - Mob: A5_THUNDERHEAD_OWL
     Sprite: OWL_DUKE

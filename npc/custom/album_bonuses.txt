@@ -967,9 +967,9 @@ OnInit:
 	callsub S_Card, 63107, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Magma Sprite Card
 	callsub S_Card, 63108, 8, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3, 28, 1, 1, 1, 1, 1;	// Kiln Knight Card
 	callsub S_Card, 63109, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 50, 1, 2, 3, 4, 5;	// Ashbound Ronin Card
-	callsub S_Card, 63110, 3, 1, 2, 2, 2, 2, 102, 2, 3, 5, 6, 8, 137, 300, 600, 900, 1200, 1500, 29, 1, 2, 2, 2, 2;	// Wailing Matron Card
+	callsub S_Card, 63110, 3, 1, 2, 2, 2, 2, 102, 2, 3, 5, 6, 8, 137, 300, 600, 900, 1200, 1500, 29, 1, 2, 2, 2, 2;	// Keening Dowager Card
 	callsub S_Card, 63111, 28, 1, 2, 2, 2, 2, 83, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Throne Guard Card
-	callsub S_Card, 63112, 105, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Grief Shade Card
+	callsub S_Card, 63112, 105, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 3, 3, 3;	// Pallid Shade Card
 	callsub S_Card, 63113, 59, 2, 3, 5, 6, 8, 87, 2, 3, 5, 6, 8, 0, 1, 2, 2, 2, 2, 13, 2, 3, 5, 6, 8;	// Despair Card
 	callsub S_Card, 63114, 111, 2, 3, 5, 6, 8, 30, 1, 2, 3, 4, 5, 1, 1, 2, 2, 2, 2, 8, 1, 2, 3, 3, 3;	// Storm Harpy Card
 	callsub S_Card, 63115, 8, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 111, 1, 2, 3, 4, 5;	// Thundergoat Card
@@ -1430,6 +1430,8 @@ OnInit:
 	callsub S_Card, 63594, 13, 2, 4, 6, 8, 10, 114, 2, 3, 5, 6, 8, 141, 50, 100, 150, 200, 250;	// Chained Beast Card
 	callsub S_Card, 63595, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 3, 3, 104, 2, 3, 4, 5, 6;	// Molten Mass Card
 	callsub S_Card, 63596, 13, 2, 4, 6, 8, 10, 15, 2, 4, 6, 8, 10, 86, 2, 4, 6, 8, 10;	// Emberlord Card
+	callsub S_Card, 63597, 0, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 4, 102, 2, 3, 4, 5, 6;	// Knight of the Pale Card
+	callsub S_Card, 63598, 0, 1, 2, 3, 3, 3, 3, 1, 2, 3, 3, 3, 59, 1, 2, 3, 4, 5, 71, 1, 2, 3, 4, 5, 140, 300, 600, 900, 1200, 1500;	// Pale King Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

@@ -197,3 +197,14 @@ Body:
     Rewards:
       TitleId: 1125
     Score: 20
+  # The titles for The Pale Crown and No Bended Knee (npc/custom/pale_court.txt)
+  - Id: 290027
+    Name: Kingbreaker
+    Rewards:
+      TitleId: 1126
+    Score: 20
+  - Id: 290028
+    Name: Unbowed
+    Rewards:
+      TitleId: 1127
+    Score: 20

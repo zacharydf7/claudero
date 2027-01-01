@@ -1896,4 +1896,5 @@ a6_knock.rsw#The Queen's Hall#
 a6_tale.rsw#Illusion of Underwater#
 a4_moor.rsw#Cauldron Moor#
 a4_ford.rsw#Drowner's Ford#
+a4_heir.rsw#Pale Throne: The Bearer#
 // --- End of custom maps ---

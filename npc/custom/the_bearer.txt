@@ -1,0 +1,458 @@
+//===== The Bearer ===========================================
+//= The end of The King and the Bearer (94073, pale_court.txt, #284): B. behind the throne, in a hall of the player's
+//= own (a4_heir, a copy of a4_dun04). He puts on the crown he had made, and with it he inherits everything: what the
+//= court had, and what it owes. He fights with what he has bought up from four who fell before him, a quarter of his HP
+//= each:
+//= - Chief Ironhide's spear: along a line, and he goes with it.
+//= - Captain Saltbones' powder: kegs under up to three players. One that goes off beside him costs him 3% of his HP.
+//= - The Rotheart's beat: only the light of Ilse's candle is safe from it, and she doesn't stay where she is.
+//= - The Ash Bishop's congregation: whoever lies there gets up as Pallid Shades, unless they've had their last rites.
+//= After each quarter somebody hands him a bill, and he takes .BillMore percent more damage from then on.
+//= 'State is 0 before the fight, 1 in it and 2 after it, as F_DeepOpen reads it (instances.txt). A fight that's lost
+//= starts over from 0 in the same hall.
+//============================================================
+
+a4_heir	mapflag	loadevent
+a4_heir	mapflag	noteleport
+a4_heir	mapflag	nomemo
+a4_heir	mapflag	nosave	SavePoint
+a4_heir	mapflag	nobranch
+a4_heir	mapflag	nopenalty
+
+a4_heir,1,1,0	script	Bearer#hr	-1,{
+	end;
+
+OnInit:
+	.StandX = 192;	// where B. waits
+	.StandY = 94;
+	.InX = 192;	// and where everybody comes in
+	.InY = 60;
+	.BillMore = 10;
+	// All in half seconds, from one to the next
+	.SpearEvery = 14;
+	.KegEvery = 16;
+	.BeatEvery = 18;
+	.BeatWarn = 8;
+	.RiseEvery = 30;
+	.RiseWarn = 18;
+	.SpearHurt = 24;	// percent of Max HP
+	.KegHurt = 30;
+	.BeatHurt = 35;
+	.KegTakes = 24;	// percent of a monster's Max HP, an eighth of that from a boss (strikeground)
+	.Shades = 8;	// so many at once at most
+	// where Ilse stands with her candle
+	setarray .LightX, 192, 180, 204, 192, 177, 207;
+	setarray .LightY, 84, 76, 76, 64, 82, 82;
+	end;
+
+OnInstanceInit:
+	'Map$ = "a4_heir";
+	'Room$ = instance_mapname('Map$);
+	'Npc$ = strnpcinfo(3);
+	'State = 0;
+	for (.@i = 0; .@i < 3; .@i++)
+		cloakonnpc instance_npcname("Creditor#hr" + .@i);
+	for (.@i = 0; .@i < 4; .@i++)
+		cloakonnpc instance_npcname("Body#hr" + .@i);
+	end;
+
+// OnBegin: he has the crown on.
+OnBegin:
+	if ('State)
+		end;
+	disablenpc instance_npcname("B.#hr");
+	monster 'Room$, .StandX, .StandY, "--ja--", 31093, 1, 'Npc$ + "::OnWon";
+	'Boss = $@mobid[0];
+	// Each player after the first brings half as much HP again.
+	.@hp = getmonsterinfo(31093, MOB_MAXHP) / 2 * (1 + max(1, getmapusers('Room$)));
+	setunitdata 'Boss, UMOB_MAXHP, .@hp;
+	setunitdata 'Boss, UMOB_HP, .@hp;
+	setunitdata 'Boss, UMOB_KILLEVENT, 1;
+	'State = 1;
+	'Part = 0;
+	'Next = 10;
+	'Strikes = 0;
+	'Light = 0;
+	'Lying = 0;
+	instance_announce 0, "The Crowned Usurper: \"One moment. Let's not be hasty. I have assets.\"", bc_map, 0xE8D090;
+	initnpctimer;
+	end;
+
+OnTimer500:
+	if ('State != 1)
+		end;
+	initnpctimer;
+	if (!callsub(S_Up)) {
+		callsub S_Lost;
+		end;
+	}
+	getunitdata 'Boss, 'B;
+	if ('B[UMOB_HP] <= 0)
+		end;
+	.@part = 3 - min(3, 'B[UMOB_HP] * 100 / 'B[UMOB_MAXHP] / 25);
+	if (.@part > 'Part)
+		callsub S_Bill, 'Part + 1;
+	if ('Strikes)
+		callsub S_Lands;
+	if (--'Next > 0)
+		end;
+	switch ('Part) {
+	case 0:
+		'Next = .SpearEvery;
+		callsub S_Spear;
+		break;
+	case 1:
+		'Next = .KegEvery;
+		callsub S_Kegs;
+		break;
+	case 2:
+		'Next = .BeatEvery;
+		'Strikes = .BeatWarn;
+		instance_announce 0, "The Rotheart's about to beat. Get into the candlelight!", bc_map, 0xFF9966;
+		specialeffect EF_DARKCASTING, AREA, 'Boss;
+		break;
+	case 3:
+		'Next = .RiseEvery;
+		'Strikes = .RiseWarn;
+		callsub S_Lay;
+		break;
+	}
+	end;
+
+// S_Up: everybody who's on their feet: 'Aid[], and where, 'AidX[] and 'AidY[]. Returns how many.
+S_Up:
+	deletearray 'Aid;
+	getmapunits BL_PC, 'Room$, .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (isdead(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, 'AidX[.@n], 'AidY[.@n], BL_PC, .@aids[.@i];
+		'Aid[.@n] = .@aids[.@i];
+		.@n++;
+	}
+	return .@n;
+
+// S_Lands: what he has sent for comes down, in the parts where it takes a while.
+S_Lands:
+	if (--'Strikes)
+		return;
+	switch ('Part) {
+	case 0:
+		unitslide 'Boss, 'EndX, 'EndY;
+		break;
+	case 2:
+		callsub S_Beat;
+		break;
+	case 3:
+		callsub S_Rise;
+		break;
+	}
+	return;
+
+// S_Spear: the chief's spear, at whoever is farthest away, and 4 cells on through them, but 20 at most.
+S_Spear:
+	getmapxy .@m$, .@x, .@y, BL_PC, callfunc("F_Farthest", 'Room$, 'B[UMOB_X], 'B[UMOB_Y], 300);
+	.@far = distance(.@x, .@y, 'B[UMOB_X], 'B[UMOB_Y]);
+	.@dx = .@x - 'B[UMOB_X];
+	.@dy = .@y - 'B[UMOB_Y];
+	if (!.@far) {	// right where he stands
+		.@dy = -1;
+		.@far = 1;
+	}
+	'EndX = 'B[UMOB_X];
+	'EndY = 'B[UMOB_Y];
+	for (.@k = 1; .@k <= min(.@far + 4, 20); .@k++) {
+		.@x = 'B[UMOB_X] + .@dx * .@k / .@far;
+		.@y = 'B[UMOB_Y] + .@dy * .@k / .@far;
+		if (!checkcell('Room$, .@x, .@y, cell_chkpass))
+			break;
+		'EndX = .@x;
+		'EndY = .@y;
+		if (.@k % 3 == 1)	// three cells each, so that nobody is under two of them
+			strikeground 'Boss, .@x, .@y, 1, 1500, .SpearHurt, 0, 0, 'Boss;
+	}
+	'Strikes = 3;
+	unittalk 'Boss, "Crowned Usurper : Chief Ironhide's spear. A very good price.";
+	return;
+
+// S_Kegs: the captain's powder, under up to three of them. Beside him it costs him something as well.
+S_Kegs:
+	.@n = getarraysize('Aid);
+	.@first = rand(.@n);
+	.@most = min(3, .@n + 0);
+	for (.@i = 0; .@i < .@most; .@i++) {
+		.@who = (.@first + .@i) % .@n;
+		strikeground 'Boss, 'AidX[.@who], 'AidY[.@who], 3, 2500, .KegHurt, .KegTakes, 0, 'Aid[.@who];
+	}
+	unittalk 'Boss, "Crowned Usurper : A keg of the captain's. Don't get up.";
+	return;
+
+// S_Shine: Ilse goes to another spot with her candle.
+S_Shine:
+	do {
+		.@k = rand(getarraysize(.LightX));
+	} while (.@k == 'Light);
+	'Light = .@k;
+	.@x = .LightX[.@k];
+	.@y = .LightY[.@k];
+	npcwalkto .@x, .@y, instance_npcname("Sister Ilse#hr");
+	lightground 'Boss, .@x, .@y, 3;
+	return;
+
+// S_Beat: the Rotheart beats, and whoever isn't in the light feels it.
+S_Beat:
+	specialeffect EF_DEVIL, AREA, 'Boss;
+	for (.@i = 0; .@i < getarraysize('Aid); .@i++) {
+		if (!litground('Boss, 'AidX[.@i], 'AidY[.@i]))
+			callfunc "F_Struck", 'Aid[.@i], .BeatHurt, "It beats, and yours stops for " +
+				"a moment. Stand in the light of Ilse's candle.";
+	}
+	callsub S_Shine;
+	return;
+
+// S_Lay: four of the congregation, not far from him.
+S_Lay:
+	for (.@i = 0; .@i < 4; .@i++) {
+		do {
+			.@x = rand(180, 204);
+			.@y = rand(60, 90);
+		} while (!checkcell('Room$, .@x, .@y, cell_chkpass));
+		.@npc$ = instance_npcname("Body#hr" + .@i);
+		movenpc .@npc$, .@x, .@y;
+		cloakoffnpc .@npc$;
+		viewpointmap 'Room$, 1, .@x, .@y, .@i, 0xFFE0A0;
+	}
+	'Lying = 15;
+	instance_announce 0, "The Crowned Usurper: \"Everybody up, please. You've been paid for.\" Give them their last " +
+		"rites!",
+		bc_map, 0xFF9966;
+	return;
+
+// S_Rise: whoever still lies there gets up.
+S_Rise:
+	for (.@i = 0; .@i < 4; .@i++) {
+		if (!('Lying & 1 << .@i))
+			continue;
+		.@npc$ = instance_npcname("Body#hr" + .@i);
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@npc$;
+		callsub S_Gone, .@i;
+		if (mobcount('Room$, 'Npc$ + "::OnShade") >= .Shades)
+			continue;
+		monster 'Room$, .@x, .@y, "--ja--", 31380, 2, 'Npc$ + "::OnShade";
+		for (.@k = 0; .@k < 2; .@k++)
+			callfunc "F_Lesser", $@mobid[.@k], 50;
+	}
+	return;
+
+// S_Gone: a body isn't there anymore.
+S_Gone:
+	'Lying &= ~(1 << getarg(0));
+	.@npc$ = instance_npcname("Body#hr" + getarg(0));
+	getmapxy .@m$, .@x, .@y, BL_NPC, .@npc$;
+	viewpointmap 'Room$, 2, .@x, .@y, getarg(0), 0xFFE0A0;
+	cloakonnpc .@npc$;
+	return;
+
+// OnRites: somebody has given the body 'Rites its last rites.
+OnRites:
+	callsub S_Gone, 'Rites;
+OnShade:
+	end;
+
+// S_Bill: another quarter of his HP is gone. Somebody hands him a bill, and he sells the next thing he has.
+S_Bill:
+	if (!'Part)
+		'Strikes = 0;
+	'Part = getarg(0);
+	'Next = 8;
+	setunitdata 'Boss, UMOB_DAMAGETAKEN, 100 + .BillMore * 'Part;
+	for (.@i = 0; .@i < 'Part; .@i++)
+		cloakoffnpc instance_npcname("Creditor#hr" + .@i);
+	setarray .@say$, "", "The Headsman: \"Forty years. Fourpence a neck.\"",
+		"The Swan Keeper: \"Two hundred swans, for a wedding. You ate them.\"",
+		"Everybody: \"We've all got numbers.\"";
+	instance_announce 0, .@say$['Part] + " The crown gets heavier. He takes " +
+		.BillMore * 'Part + "% more damage.", bc_map, 0xFFE080;
+	specialeffect EF_STONECURSE, AREA, 'Boss;
+	if ('Part == 2)
+		callsub S_Shine;
+	else
+		lightground 'Boss;
+	return;
+
+// S_Lost: nobody's on their feet. They wake up by the way in, and he has the crown in his hands again.
+S_Lost:
+	callsub S_Over;
+	'State = 0;
+	enablenpc instance_npcname("B.#hr");
+	for (.@i = 0; .@i < 3; .@i++)
+		cloakonnpc instance_npcname("Creditor#hr" + .@i);
+	movenpc instance_npcname("Sister Ilse#hr"), 195, 62;
+	getmapunits BL_PC, 'Room$, .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		attachrid .@aids[.@i];
+		if (!Hp)
+			recovery 0, getcharid(0);
+		dispbottom "You wake up with a handkerchief under your head. B. has taken the crown off again, and he's " +
+			"counting.", 0xCCCCCC;
+		warp 'Room$, .InX, .InY;
+		detachrid;
+	}
+	return;
+
+// S_Over: whatever he sent for goes.
+S_Over:
+	stopnpctimer;
+	for (.@i = 0; .@i < 4; .@i++)
+		callsub S_Gone, .@i;
+	killmonster 'Room$, "All";
+	return;
+
+OnWon:
+	if ('State != 1)
+		end;
+	'State = 2;
+	callsub S_Over;
+	instance_announce 0, "The crown cracks, all the way around.", bc_map, 0xFFE080;
+	enablenpc instance_npcname("B.#hr");
+	setunitdata getnpcid(0, instance_npcname("B.#hr")), UNPC_DEADSIT, 2;
+	getmapunits BL_PC, 'Room$, .@aids;
+	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(94073) == 1 && checkquest(94073, HUNTING) == 2) {
+			A4Heir = true;
+			dispbottom "The King and the Bearer: talk to B. Or don't, and tell Sister Ilse.", 0xFFE0A0;
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	end;
+}
+
+a4_heir,192,94,4	script	B.#hr	3757,{
+	mes "[B.]";
+	if ('State == 2) {
+		mes "Ah. I was just going. ^777777He has the crown in both hands. It's cracked right through, and he looks " +
+			"at it as if it were an ^0000FFegg^777777.^000000";
+		next;
+		switch (select("What did it say on the bill?", "Who are you?", "Get out")) {
+		case 1:
+			mes "[B.]";
+			mes "Names. I thought it'd be a ^0000FFsum^000000, you know, with a line under it. He said, \"Read it to " +
+				"me.\" So I read the first one. And then there was another one.";
+			mes "I called them all at once, to get it over with. That was a mistake. They ^0000FFcame^000000.";
+			break;
+		case 2:
+			mes "[B.]";
+			mes "It was on the first paper I ever bought. \"Payable to ^0000FFbearer.^000000\" And I thought: that's " +
+				"me. I'm whoever's holding it.";
+			mes "^777777He looks at his hands.^000000 One doesn't think to ask what it ^0000FFis^000000.";
+			break;
+		case 3:
+			mes "[B.]";
+			mes "I've been asked to leave by far worse people. Never by nicer ones.";
+		}
+		next;
+		mes "[B.]";
+		mes "The book's on the chair. Every page of it is somebody else's now. I've never owed a soul a penny in my " +
+			"life, and for about a quarter of an hour I owed it to ^0000FFeverybody^000000. I don't recommend it.";
+		mes "A pleasure. Truly. ^777777He puts the crown down on the throne, and the box under his arm. There's " +
+			"nothing in it. You can hear how light it is.^000000";
+		close;
+	}
+	if ('State) {
+		mes "One moment.";
+		close;
+	}
+	if (!A4Bearer) {
+		mes "Bravo. No, really. He has sat there since before they built the stairs, and nobody has ever gotten him to " +
+			"^0000FFcome down^000000.";
+		mes "I'd have done it myself. I have his bill here. I gave it to him this morning, all eleven pages of it, " +
+			"and do you know what he said? \"Read it to me.\"";
+		next;
+		mes "[B.]";
+		mes "^777777He pats his pocket, and doesn't take it out.^000000 Well. One doesn't like to go ^0000FFon^000000.";
+		next;
+		select "And the crown?";
+		mes "[B.]";
+		mes "Ah! You've seen the inside. HEIR TO ALL OF IT. I had that put in myself. The smith said it fits no " +
+			"head. I said, madam, it doesn't have to ^0000FFfit^000000. It only has to be mine.";
+		next;
+		A4Bearer = true;
+	} else {
+		mes "Back again? I was only just getting used to the ^0000FFweight^000000.";
+		next;
+	}
+	if (select("Put it down:Go on, then. Put it on:Not now") == 3)
+		close;
+	if ('State)
+		close;
+	mes "[B.]";
+	mes "^777777He puts it on. Nothing happens, for about as long as it takes to breathe in.^000000";
+	mes "There. All of it. The chair, the hall, the ^0000FFlot^000000.";
+	next;
+	mes "[Sister Ilse]";
+	mes "That's him, dears. It's all his now. What they had, and what they ^0000FFowe^000000. It says so on the " +
+		"inside.";
+	mes "Form a ^0000FFline^000000.";
+	close2;
+	donpcevent instance_npcname("Bearer#hr") + "::OnBegin";
+	end;
+}
+
+// She's in the hall with the player, and carries the candle in the third quarter of the fight.
+a4_heir,195,62,4	script	Sister Ilse#hr	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if ('State == 1) {
+		mes "Not ^0000FFnow^000000, dear! Behind you!";
+		close;
+	}
+	if ('State == 2) {
+		mes "He can go. What would I do with him? He's not ^0000FFworth^000000 anything.";
+		mes "I'm going to sit down for a minute. Somebody should be here when they come in.";
+		next;
+		if (select("I'll see you out there:Not yet") == 2)
+			close;
+		warp "a4_dun04", 192, 90;
+		end;
+	}
+	mes "I said I had things to say to him, and now I've forgotten them ^0000FFall^000000. I brought a candle. " +
+		"That's something.";
+	mes "^777777(He has four things he bought from people who fell before him. Every mark on the floor is where one " +
+		"of them comes down. When he talks about a heart, come and stand with me.)^000000";
+	next;
+	if (select("I'm ready:Take me out of here") == 2) {
+		warp "a4_dun04", 192, 90;
+		end;
+	}
+	close;
+
+OnInstanceInit:
+	npcspeed 110, strnpcinfo(3);
+	end;
+}
+
+// Whoever has handed him a bill stays and watches: the Headsman, the Swan Keeper, and everybody else
+a4_heir,184,94,6	script	Creditor#hr0	1504,{
+	end;
+}
+a4_heir,200,94,2	duplicate(Creditor#hr0)	Creditor#hr1	4_GHOST_STAND
+a4_heir,184,86,6	duplicate(Creditor#hr0)	Creditor#hr2	4_M_NFDEADMAN
+
+// The Ash Bishop's congregation
+a4_heir,186,84,4	script	Body#hr0	4_M_DIEMAN,{
+	.@bit = 1 << atoi(replacestr(strnpcinfo(2), "hr", ""));
+	if ('State != 1 || !('Lying & .@bit))
+		end;
+	progressbar "FFFFCC", 1;
+	if ('State != 1 || !('Lying & .@bit))
+		end;
+	'Rites = atoi(replacestr(strnpcinfo(2), "hr", ""));
+	specialeffect EF_HOLYHIT;
+	donpcevent instance_npcname("Bearer#hr") + "::OnRites";
+	end;
+}
+a4_heir,188,84,4	duplicate(Body#hr0)	Body#hr1	4_M_DIEMAN
+a4_heir,190,84,4	duplicate(Body#hr0)	Body#hr2	4_M_DIEMAN
+a4_heir,194,84,4	duplicate(Body#hr0)	Body#hr3	4_M_DIEMAN

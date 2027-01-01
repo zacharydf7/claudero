@@ -1,0 +1,616 @@
+//===== The Pale Throne ======================================
+//= What happens in the Pale King's court (a4_dun04, act4.txt, #284), the last of Act 4's maps:
+//= - Kneel: while the Pale Chamberlain is up he has the court kneel every 2 minutes. Whoever sits down while it bows is
+//=   safe, and whoever doesn't is lashed and gets Defiance for it.
+//= - The Pale Chamberlain, and the Pale King, who receives nobody his Chamberlain hasn't let through.
+//= - Sister Ilse: The Pale Crown (94070 to 94074) and No Bended Knee (94077). Its fourth part ends in a throne room of
+//=   the player's own (the_bearer.txt).
+//= - Prince Florian: A Prince's Due (94075) and Silence the Keening (94076).
+//= - Two boxes, and the King's strongbox.
+//= The monsters' big blows are in act4_blows.txt.
+//============================================================
+
+//===== The court ============================================
+-	script	PaleThrone	-1,{
+OnInit:
+	.Map$ = "a4_dun04";
+	// The calls: every $@CallEvery seconds, and the court bows .CallWarn seconds after one, for .CallFor
+	$@CallEvery = 120;
+	.CallWarn = 5;
+	.CallFor = 4;
+	$@CallRest = 20;	// seconds between two that a player asks for
+	$@LashHurt = 20;
+	$@DefianceMore = 6;
+	$@DefianceMost = 5;
+	$@DefianceFor = 150;
+	// A Keening Dowager keens $@KeenIn seconds after she has noticed somebody, and brings them so many Pallid Shades at
+	// most from .KeenRange cells around her.
+	$@KeenIn = 6;
+	.KeenRange = 12;
+	.KeenBrings = 3;
+	// The Pale Chamberlain: his antechamber, and the calls he makes in a fight there
+	.DoorX = 270;
+	.DoorY = 95;
+	.DoorRange = 20;
+	.FightFirst = 10;
+	.FightEvery = 30;
+	.Knights = 2;
+	// The Pale King: his throne, his hall, and the percent of his HP each of his four parts starts below
+	.SeatX = 192;
+	.SeatY = 97;
+	.HallRange = 36;
+	.NearSeat = 12;
+	setarray .PartAt, 101, 70, 40, 15;
+	.CircleEvery = 10;
+	.CircleHurt = 16;
+	.DespairEvery = 20;
+	.KingFirst = 8;
+	.KingEvery = 30;
+	.CourtEvery = 20;
+	.CourtMost = 6;
+	.PallorEvery = 8;
+	$@PallorTakes = 5;
+	.PallorFor = 90;
+	.PallorBack = 40;	// percent of his HP he's back at when nobody has finished him by then
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty == 5) {	// a Fly Wing takes whoever uses it off the map for a moment
+			.BowAt = .LashAt = 0;
+			.CallAt = .Now + $@CallEvery;
+		}
+		end;
+	}
+	.Empty = 0;
+	freeloop(1);
+	.Tick++;
+	callsub S_Voice;
+	callsub S_King;
+	callsub S_Calls;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	callsub S_Keen;
+	end;
+
+// S_Player: a second for the attached player: the blows of what's near them, a boss's first. Nobody starts one just
+// before a bow, or in it.
+S_Player:
+	if (.LashAt)
+		return;
+	if (.BowAt) {
+		if (.Now >= .BowAt - 2)
+			return;
+	}
+	if (.Voice)
+		callfunc "F_Blow", .Voice;
+	if (.Part > 1)
+		callfunc "F_Blow", .King;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == .King || .@gids[.@i] == .Voice)
+			continue;
+		callfunc "F_Blow", .@gids[.@i];
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31378 || !.@mob[UMOB_TARGETID] || inarray(.KeenGid, .@gids[.@i]) >= 0)
+			continue;
+		.@k = getarraysize(.KeenGid);
+		.KeenGid[.@k] = .@gids[.@i];
+		.KeenAt[.@k] = .Now + $@KeenIn;
+		.Keened[.@k] = false;
+		unittalk .@gids[.@i], "Keening Dowager : *breathes in*";
+	}
+	return;
+
+// S_Keen: a second of the Dowagers who have noticed somebody: .KeenGid[], with when each keens (.KeenAt[]) and whether
+// she has (.Keened[], F_HasKeened). She's off the list once she's dead or has lost them.
+S_Keen:
+	for (.@i = getarraysize(.KeenGid) - 1; .@i >= 0; .@i--) {
+		deletearray .@mob;
+		if (unitexists(.KeenGid[.@i]))
+			getunitdata .KeenGid[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID]) {
+			deletearray .KeenGid[.@i], 1;
+			deletearray .KeenAt[.@i], 1;
+			deletearray .Keened[.@i], 1;
+			continue;
+		}
+		if (.Keened[.@i] || .Now < .KeenAt[.@i] || .LashAt)
+			continue;
+		.Keened[.@i] = true;
+		specialeffect EF_TALK_SCREAM, AREA, .KeenGid[.@i];
+		callfunc "F_CallHelp", .KeenGid[.@i], .@mob[UMOB_TARGETID], 31380, .KeenRange, "Oh, my boy, my boy!",
+			.KeenBrings;
+	}
+	return;
+
+//===== Kneel ================================================
+// S_Calls: a second of them. .CallAt is when the next one is made, .BowAt when the court bows and .LashAt when the lash
+// falls. A boss's own call is for who's within .CallRange of .CallX and .CallY, and only the Chamberlain's has the
+// court bow (.CallBow).
+S_Calls:
+	if (.LashAt) {
+		callsub S_Knelt;
+		if (.Now >= .LashAt)
+			callsub S_Lash;
+		return;
+	}
+	if (.BowAt) {
+		if (.Now >= .BowAt)
+			callsub S_Bow;
+		return;
+	}
+	if (!.Voice || .Busy || .Part) {	// nobody to make it, or a boss who makes his own
+		.CallAt = .Now + $@CallEvery;
+		return;
+	}
+	if (.Now >= .CallAt)
+		callsub S_Call, 0, 0, 0, true;
+	return;
+
+// S_Call <x>, <y>, <range>, <bow>: one is made, for the whole court without a range.
+S_Call:
+	.CallX = getarg(0);
+	.CallY = getarg(1);
+	.CallRange = getarg(2);
+	.CallBow = getarg(3);
+	.BowAt = .Now + .CallWarn;
+	.CallAt = .Now + $@CallEvery;
+	if (getarg(2))
+		areaannounce .Map$, .CallX - .CallRange, .CallY - .CallRange, .CallX + .CallRange, .CallY + .CallRange,
+			"\"Kneel before your king!\" In " + .CallWarn + " seconds, sit down for a moment, or take the lash.",
+			bc_map, 0xE0E8FF;
+	else
+		mapannounce .Map$, "\"Kneel before your king!\" The court bows in " + .CallWarn + " seconds. Sit down with " +
+			"it, or take the lash.", bc_map, 0xE0E8FF;
+	return;
+
+// S_Bow: everything in the court bows, and can't do anything else for as long as it lasts.
+S_Bow:
+	.BowAt = 0;
+	.LashAt = .Now + .CallFor;
+	deletearray .Knelt;
+	if (!.CallBow)
+		return;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == .Voice || .@gids[.@i] == .King)
+			continue;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.CallRange) {
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .CallX, .CallY) > .CallRange)
+				continue;
+		}
+		sc_start SC_STUN, .CallFor * 1000, 0, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF,
+			.@gids[.@i];
+	}
+	return;
+
+// S_Knelt: whoever sits at any moment of the bow has knelt, since a hit makes them stand up again.
+S_Knelt:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (inarray(.Knelt, .@aids[.@i]) >= 0)
+			continue;
+		if (.CallRange) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (distance(.@x, .@y, .CallX, .CallY) > .CallRange)
+				continue;
+		}
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (readparam(Sitting)) {
+			.Knelt[getarraysize(.Knelt)] = .@aids[.@i];
+			specialeffect2 EF_BLESSING;
+			dispbottom "You've knelt. The lash passes over you.", 0xC0E0FF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Lash: the bow's over, and whoever hasn't knelt has refused.
+S_Lash:
+	.LashAt = 0;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.CallRange) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (distance(.@x, .@y, .CallX, .CallY) > .CallRange)
+				continue;
+		}
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Answer, inarray(.Knelt, .@aids[.@i]) >= 0;
+		detachrid;
+	}
+	return;
+
+// S_Answer <knelt>: what the attached player gets for it. Into the Court (94070) wants each once and a third of either
+// (A4Calls), A Prince's Due (94075) two more with all the Defiance there is (A4Defied), and for No Bended Knee (94077)
+// @kneltto is the last fight with the Chamberlain they've knelt in, and @stoodto the last one they've stood up in.
+S_Answer:
+	.@full = callfunc("F_DefianceNow") == $@DefianceMost;
+	if (getarg(0)) {
+		if (.Busy && .CallRange) {
+			@kneltto = .Fight;
+			if (checkquest(94077) == 1)
+				dispbottom "No Bended Knee: you've knelt to him. Not this time, then.", 0xFFB060;
+		}
+	} else {
+		specialeffect2 EF_BASH;
+		percentheal -callfunc("F_Marked", $@LashHurt), 0;
+		dispbottom "The King's lash. " + .CallWarn + " seconds after a call, sit down for a moment, or stand it.",
+			0xFFAA66;
+		if (Hp <= 0)
+			return;
+		callfunc "F_Defiance";
+		if (.Busy && .CallRange)
+			@stoodto = .Fight;
+	}
+	if (checkquest(94070) == 1 && A4Calls != 7) {
+		.@bit = getarg(0) ? 1 : 2;
+		if (A4Calls & .@bit)
+			.@bit = 4;
+		if (!(A4Calls & .@bit)) {
+			A4Calls |= .@bit;
+			dispbottom "Into the Court: you've " + (getarg(0) ? "knelt" : "stayed on your feet") + ". " +
+				callfunc("F_BitCount", A4Calls) + " of 3 calls." + (A4Calls == 7 ? " Tell Sister Ilse (44, 274)." :
+				A4Calls == 3 ? " The next one's up to you." : ""), 0xFFE0A0;
+			callfunc "F_ThroneMarks";
+			questinfo_refresh;
+		}
+	}
+	if (checkquest(94075) == 1 && A4Defied < 2 && .@full && !getarg(0)) {
+		A4Defied++;
+		dispbottom "A Prince's Due: " + A4Defied + " of 2 with all your Defiance." + (A4Defied == 2 ?
+			" Tell Prince Florian (14, 236)." : ""), 0xFFE0A0;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+	}
+	return;
+
+// OnBell: a player has asked for a call (the Crier's Bell). It's made without a Chamberlain, too: nobody waits for him.
+OnBell:
+	.Now = gettimetick(2);
+	if (!.BowAt && !.LashAt)
+		callsub S_Call, 0, 0, 0, true;
+	end;
+
+//===== The Pale Chamberlain =================================
+// S_Voice: a second of him. In a fight (.Busy, and .Fight is its number) he calls only those around him, and he calls
+// more often. At half his HP two Knights of the Pale come to him.
+S_Voice:
+	.@last = .Voice;
+	.Voice = callfunc("F_Boss", .Map$, 31412, .@last);
+	if (.Voice)
+		getunitdata .Voice, .@him;
+	if (.@him[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.Voice = .Busy = .Came = 0;
+		return;
+	}
+	if (.Voice != .@last)
+		.Busy = .Came = 0;
+	if (!.@him[UMOB_TARGETID]) {
+		if (.Busy && !callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], .DoorRange)) {
+			callfunc "F_BroodLeft", .Voice, true;
+			.Busy = .Came = 0;
+		}
+		if (.Tick % 4 == 0 && distance(.@him[UMOB_X], .@him[UMOB_Y], .DoorX, .DoorY) > 5)
+			callfunc "F_WalkTo", .Voice, .DoorX, .DoorY;
+		return;
+	}
+	if (!.Busy) {
+		.Busy = true;
+		.Fight++;
+		.OwnCall = .Now + .FightFirst;
+		unittalk .Voice, "Pale Chamberlain : You are not expected.";
+	}
+	if (!.Came && .@him[UMOB_HP] * 2 <= .@him[UMOB_MAXHP]) {
+		.Came = true;
+		callfunc "F_BroodCall", .Voice, .Map$, 31092, .Knights;
+		mapannounce .Map$, "The Chamberlain strikes the floor twice, and two Knights of the Pale come in from the " +
+			"galleries.", bc_map, 0xE0E8FF;
+	}
+	if (.Now >= .OwnCall && !.BowAt && !.LashAt) {
+		.OwnCall = .Now + .FightEvery;
+		callsub S_Call, .@him[UMOB_X], .@him[UMOB_Y], .DoorRange, true;
+	}
+	return;
+
+//===== The Pale King ========================================
+// S_King: a second of him. .Part is 0 while he receives nobody, and then his four parts: he judges from his throne (1),
+// he comes down and has them kneel (2), the court comes to him (3), and the color goes out of the hall (4).
+S_King:
+	.@last = .King;
+	.King = callfunc("F_Boss", .Map$, 31033, .@last);
+	if (.King)
+		getunitdata .King, .@him;
+	if (.@him[UMOB_HP] <= 0) {
+		if (.Part) {
+			callsub S_Dismiss, .@last;
+			.Part = 0;
+		}
+		.King = 0;
+		return;
+	}
+	if (.King != .@last) {
+		callsub S_Sit;
+		return;
+	}
+	if (!.Part) {
+		callsub S_Audience, .@him[UMOB_HP] < .@him[UMOB_MAXHP];
+		return;
+	}
+	if (callfunc("F_Living", .Map$, .SeatX, .SeatY - 20, .HallRange))
+		.SeenAt = .Now;
+	else if (.Now >= .SeenAt + 10) {
+		mapannounce .Map$, "There's nobody left in the hall. The Pale King goes back to his throne.", bc_map, 0xE0E8FF;
+		callsub S_Sit;
+		return;
+	}
+	if (distance(.@him[UMOB_X], .@him[UMOB_Y], .SeatX, .SeatY - 20) > .HallRange) {
+		unitstopattack .King;
+		unitwarp .King, .Map$, .SeatX, .SeatY;
+	}
+	.@percent = .@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP];
+	while (.Part < 4) {
+		if (.@percent > .PartAt[.Part])
+			break;
+		.Part++;
+		callsub S_Part;
+	}
+	switch (.Part) {
+	case 1:
+		callsub S_Circles;
+		if (.Now >= .DespairAt) {
+			.DespairAt = .Now + .DespairEvery;
+			if (callfunc("F_BroodLeft", .King) < 3)
+				callfunc "F_BroodCall", .King, .Map$, 31381, 1, callfunc("F_Living", .Map$, .SeatX, .SeatY, .HallRange);
+		}
+		break;
+	case 2:
+		if (.Now >= .KingCall && !.BowAt && !.LashAt) {
+			.KingCall = .Now + .KingEvery;
+			unittalk .King, "Pale King : Kneel.";
+			callsub S_Call, .SeatX, .SeatY - 20, .HallRange, false;
+		}
+		break;
+	case 3:
+		if (.Now >= .CourtAt) {
+			.CourtAt = .Now + .CourtEvery;
+			if (callfunc("F_BroodLeft", .King) + 3 <= .CourtMost) {
+				callfunc "F_BroodCall", .King, .Map$, 31379, 1;
+				callfunc "F_BroodCall", .King, .Map$, 31378, 1;
+				callfunc "F_BroodCall", .King, .Map$, 31092, 1;
+				unittalk .King, "Pale King : *lifts one hand, and the court comes to it*";
+			}
+		}
+		break;
+	case 4:
+		callsub S_Pallor, .@him[UMOB_MAXHP];
+		break;
+	}
+	return;
+
+// S_Audience <hurt>: he sits on his throne, and receives nobody while his Chamberlain lives.
+S_Audience:
+	if (.Voice) {
+		if (.Received)
+			callsub S_Sit;
+		if (.Tick % 20)
+			return;
+		.@n = getareaunits(BL_PC, .Map$, .SeatX - .NearSeat, .SeatY - .NearSeat, .SeatX + .NearSeat, .SeatY + .NearSeat,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			dispbottom "The Pale King doesn't look up. Nobody gets an audience while his Chamberlain lives (270, 95).",
+				0xE0E8FF;
+			detachrid;
+		}
+		return;
+	}
+	if (!.Received) {
+		.Received = true;
+		setunitdata .King, UMOB_DMGIMMUNE, 0;
+	}
+	if (!getarg(0)) {
+		if (!callfunc("F_Living", .Map$, .SeatX, .SeatY, .NearSeat))
+			return;
+	}
+	.Part = 1;
+	.SeenAt = .Now;
+	callsub S_Part;
+	return;
+
+// S_Part: part .Part of the fight begins.
+S_Part:
+	switch (.Part) {
+	case 1:
+		.CircleAt = .Now + 3;
+		.LandAt = 0;
+		.DespairAt = .Now + 8;
+		mapannounce .Map$, "The Pale King looks up. \"Well? State your case.\"", bc_map, 0xE0E8FF;
+		break;
+	case 2:
+		setunitdata .King, UMOB_MODE, getmonsterinfo(31033, MOB_MODE);
+		.KingCall = .Now + .KingFirst;
+		mapannounce .Map$, "The Pale King comes down from his throne. It has been a long time, and something cracks.",
+			bc_map, 0xE0E8FF;
+		.@aid = callfunc("F_Living", .Map$, .SeatX, .SeatY, .HallRange);
+		if (.@aid)
+			unitattack .King, .@aid;
+		break;
+	case 3:
+		.CourtAt = .Now;
+		mapannounce .Map$, "The Pale King calls his court.", bc_map, 0xE0E8FF;
+		break;
+	case 4:
+		.PallorAt = .Now;
+		.PallorTill = .Now + .PallorFor;
+		mapannounce .Map$, "The color goes out of the hall. Finish him within " + .PallorFor + " seconds.", bc_map,
+			0xFFFFFF;
+	}
+	return;
+
+// S_Circles: a pale circle under up to three players, and the lash on it 2 seconds later.
+S_Circles:
+	if (.LandAt) {
+		if (.Now < .LandAt)
+			return;
+		.LandAt = 0;
+		for (.@i = 0; .@i < .Circles; .@i++) {
+			specialeffect EF_HOLYHIT, AREA, "#ptlash" + .@i;
+			callfunc "F_Burst", .Map$, .CircleX[.@i], .CircleY[.@i], 1, .CircleHurt, "Judged. When the circle's " +
+				"under you, walk 2 cells from where you stand.";
+		}
+		return;
+	}
+	if (.Now < .CircleAt)
+		return;
+	.CircleAt = .Now + .CircleEvery;
+	.LandAt = .Now + 2;
+	deletearray .CircleX;
+	deletearray .CircleY;
+	.Circles = callfunc("F_MarkPlayers", .Map$, .SeatX, .SeatY - 20, .HallRange, "#ptlash", .CircleX, .CircleY);
+	return;
+
+// S_Pallor <Max HP>: every .PallorEvery seconds everybody in the hall gets paler, and if he's still there after
+// .PallorFor he has his color back.
+S_Pallor:
+	if (.Now >= .PallorTill) {
+		setunitdata .King, UMOB_HP, getarg(0) / 100 * .PallorBack;
+		.Part = 3;
+		.CourtAt = .Now;
+		callsub S_Color;
+		mapannounce .Map$, "The Pale King has the color you lost. He's back at " + .PallorBack + "% of his HP.", bc_map,
+			0xE0E8FF;
+		return;
+	}
+	if (.Now < .PallorAt)
+		return;
+	.PallorAt = .Now + .PallorEvery;
+	$@Pallor = true;
+	.@n = getareaunits(BL_PC, .Map$, .SeatX - .HallRange, .SeatY - 20 - .HallRange, .SeatX + .HallRange, .SeatY - 20 +
+		.HallRange, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			if (@pallortill != .PallorTill) {	// from a fight they left
+				@pallortill = .PallorTill;
+				@pallor = 0;
+			}
+			@pallor++;
+			specialeffect2 EF_CURSEATTACK;
+			bonus_script "{ if ($@Pallor) bonus bMaxHPrate,-$@PallorTakes*@pallor; }", .PallorFor, 1|8|1024, 1,
+				EFST_CRITICALWOUND;
+			recalculatestat;
+			if (@pallor == 1)
+				dispbottom "You're getting paler. Your Max HP drops by another " + $@PallorTakes + "% every " +
+					.PallorEvery + " seconds, until he falls.", 0xFFFFFF;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Color: everybody has their color back.
+S_Color:
+	$@Pallor = false;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (@pallor) {
+			@pallor = 0;
+			recalculatestat;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Dismiss <boss>: the fight's over, one way or the other.
+S_Dismiss:
+	callfunc "F_BroodLeft", getarg(0), true;
+	callsub S_Color;
+	.LandAt = 0;
+	if (.CallRange)	// the one he made
+		.BowAt = .LashAt = 0;
+	return;
+
+// S_Sit: he's on his throne, with all his HP, and nobody has been announced.
+S_Sit:
+	callsub S_Dismiss, .King;
+	.Part = .Received = 0;
+	getunitdata .King, .@him;
+	callfunc "F_BossHold", .King;
+	setunitdata .King, UMOB_HP, .@him[UMOB_MAXHP];
+	setunitdata .King, UMOB_DMGIMMUNE, 1;
+	unitwarp .King, .Map$, .SeatX, .SeatY;
+	return;
+}
+
+//===== Defiance =============================================
+// F_Defiance: the attached player has stood up to the lash once more. @defiance is how often, until @defiancetill, and
+// a death takes it all.
+function	script	F_Defiance	{
+	@defiance = min($@DefianceMost, callfunc("F_DefianceNow") + 1);
+	@defiancetill = gettimetick(2) + $@DefianceFor;
+	bonus_script "{ .@n = @defiance * $@DefianceMore; bonus2 bAddClass,Class_All,.@n; bonus2 " +
+		"bMagicAddClass,Class_All,.@n; }", $@DefianceFor, 1|8|1024, 1, EFST_PROVOKE;
+	recalculatestat;	// the same script again doesn't
+	dispbottom "Defiance " + @defiance + " of " + $@DefianceMost + ": " + @defiance * $@DefianceMore + "% more " +
+		"damage for " + $@DefianceFor + " seconds.", 0xE0E8FF;
+	return;
+}
+
+// F_DefianceNow: how much of it the attached player has.
+function	script	F_DefianceNow	{
+	return @defiancetill > gettimetick(2) ? @defiance : 0;
+}
+
+// F_HasKeened <monster>: whether that Dowager has keened since she noticed whoever she's after.
+function	script	F_HasKeened	{
+	.@k = inarray(getvariableofnpc(.KeenGid, "PaleThrone"), getarg(0));
+	if (.@k < 0)
+		return false;
+	return getelementofarray(getvariableofnpc(.Keened, "PaleThrone"), .@k);
+}
+
+-	script	PaleThroneDoor	-1,{
+OnPCDieEvent:
+	@defiance = 0;
+	end;
+}
+
+// The marks of the King's circles, and of the court's blows (act4_blows.txt)
+a4_dun04,1,1,0	script	#ptlash0	HIDDEN_NPC,{
+	end;
+}
+a4_dun04,1,1,0	duplicate(#ptlash0)	#ptlash1	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#ptlash2	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04line0	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04line1	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04line2	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot0	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot1	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot2	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot3	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot4	HIDDEN_NPC
+a4_dun04,1,1,0	duplicate(#ptlash0)	#a4_dun04spot5	HIDDEN_NPC

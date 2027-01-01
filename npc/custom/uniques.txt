@@ -1135,6 +1135,20 @@ OnNPCKillEvent:
 			specialeffect2 EF_FIREHIT2;
 		}
 	}
+	// Prince's Signet
+	if (isequipped(61837)) {
+		if (rand(100) < 15) {
+			bonus_script "{ " + callfunc("F_Grows", 61837) + "bonus2 bAddClass,Class_All,10; bonus2 bMagicAddClass,Class_All,10; bonus2 bResEff,Eff_Stun,10000; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_BLESSING;
+		}
+	}
+	// Dowager's Mourning Veil
+	if (isequipped(61838)) {
+		if (rand(100) < 15) {
+			bonus_script "{ " + callfunc("F_Grows", 61838) + "bonus bMatkRate,8; bonus bUseSPrate,-50; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_SPHERE;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2560,6 +2574,11 @@ OnInit:
 	.Rolls$[61834] = "3 12 24 5 12 24 1 900 1800";
 	.Rolls$[61835] = "4 12 24 1 900 1800 22 30 60";
 	.Rolls$[61836] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61837] = "5 12 24 6 12 24 1 900 1800";
+	.Rolls$[61838] = "6 12 24 2 160 320 21 10 16";
+	.Rolls$[61839] = "6 12 24 18 60 120 2 160 320";
+	.Rolls$[61840] = "3 12 24 5 12 24 17 60 120";
+	.Rolls$[61841] = "3 12 24 6 12 24 1 900 1800";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

@@ -545,6 +545,15 @@ Body:
       Map: a6_knock
       X: 66
       Y: 15
+  - Id: 173
+    # The Pale Throne once B. has the crown on (npc/custom/the_bearer.txt, #284)
+    Name: The Bearer
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a4_heir
+      X: 192
+      Y: 60
   - Id: 68
     # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
     TimeLimit: 0

@@ -877,11 +877,13 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Slag Wyrm | Burning Deep | Footgear | Max HP +8%; Max SP +8%; Damage taken from Fire attacks -15%; AGI +3; FLEE +10 |
 | Molten Mass | Burning Deep | Shield | VIT +3; Max HP +3%; Damage taken from Fire attacks -12% |
 | Emberlord | Burning Deep | Weapon | ATK +20; MATK +20; Damage against Fire monsters +20% |
-| Wailing Matron | Pale Throne | Headgear | INT +2; Damage taken from Shadow attacks -15%; Resistance to Silence +30%; MDEF +2 |
+| Keening Dowager | Pale Throne | Headgear | INT +2; Damage taken from Shadow attacks -15%; Resistance to Silence +30%; MDEF +2 |
 | Throne Guard | Pale Throne | Shield | DEF +2; Damage taken from Undead monsters -15%; Max HP +5% |
-| Grief Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |
+| Pallid Shade | Pale Throne | Garment | Damage taken from Ghost attacks -15%; Flee +10; AGI +3 |
 | Despair (chase) | Pale Throne | Weapon | Damage against Undead monsters +15%; Damage against Ghost monsters +15%; STR +2; ATK +15 |
 | Pale Chamberlain | Pale Throne | Armor | Max HP +8%; Damage taken from Demon monsters -15%; Damage taken from Shadow attacks -10%; VIT +3; MDEF +5 |
+| Knight of the Pale | Pale Throne | Garment | STR +2; Max HP +4%; Damage taken from Dark attacks -12% |
+| Pale King | Pale Throne | Headgear | STR +3; INT +3; Damage against Undead monsters +10%; Resistance to Stun +30% |
 | Storm Harpy | Windscar Heights | Garment | Damage taken from Wind attacks -15%; Flee +10; AGI +2; Max HP +3% |
 | Thundergoat | Windscar Heights and Cloudbreak Ridge | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
 | Gale Spirit | Windscar Heights, Cloudbreak Ridge and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |
@@ -1270,7 +1272,7 @@ cards and the bonus.
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
-| Pale Court | Pale Throne | Wailing Matron, Throne Guard, Grief Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
+| Pale Court | Pale Throne | Keening Dowager, Throne Guard, Pallid Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
 | Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 | Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |

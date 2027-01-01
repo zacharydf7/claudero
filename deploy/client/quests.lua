@@ -2593,6 +2593,64 @@ QuestInfoList[94069] = {
 	Summary = "Burning Deep"
 }
 
+-- The Pale Throne (npc/custom/pale_court.txt)
+QuestInfoList[94070] = {
+	Title = "The Pale Crown: Into the Court",
+	Description = {
+		"When the court of the Pale Throne bows, sit down with it to be safe, or stay on your feet for the lash, which takes 20% of your Max HP and gives you Defiance. Do each once, and then either one a third time. Ring the Crier's Bell (50, 274) for a call at once. Then return to Sister Ilse (44, 274)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94071] = {
+	Title = "The Pale Crown: The Dowagers' Grief",
+	Description = {
+		"Defeat 10 Keening Dowagers in the cloister of the Pale Throne. One keens 6 seconds after she notices you, and then up to three Pallid Shades come for you. Then look at the Fallen Veil (83, 230), and return to Sister Ilse (44, 274)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94072] = {
+	Title = "The Pale Crown: An Audience",
+	Description = {
+		"Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), in the east. If he isn't there, sign the Visitors' Book (262, 101). When he lifts his staff, get 4 cells away. Then talk to Sister Ilse (289, 101)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94073] = {
+	Title = "The Pale Crown: The King and the Bearer",
+	Description = {
+		"Defeat the Pale King on his throne, at (192, 97). He receives you only while his Chamberlain is dead. If he isn't there, sit down on the Great Throne (192, 98). Then look behind it. When that's done, talk to Sister Ilse, who's beside the throne (199, 95)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94074] = {
+	Title = "The Pale Crown: Paid in Full",
+	Description = {
+		"Take the headsman's wages out of the Royal Strongbox behind the Great Throne, at (192, 118). Put them into the Rider's Coffin on Execution Hill, on Gallows Heath, at (312, 138). Then return to Sister Ilse beside the throne (199, 95)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94075] = {
+	Title = "A Prince's Due",
+	Description = {
+		"Stay on your feet when the court of the Pale Throne is told to kneel, until you have all 5 Defiance. Then do it twice more. Defiance lasts 150 seconds after the last one, and a death takes it. The Crier's Bell (50, 274) has a call made at once. Then return to Prince Florian (14, 236)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94076] = {
+	Title = "Silence the Keening",
+	Description = {
+		"Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 6 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236)."
+	},
+	Summary = "Pale Throne"
+}
+QuestInfoList[94077] = {
+	Title = "No Bended Knee",
+	Description = {
+		"Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He has to make at least one call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88)."
+	},
+	Summary = "Pale Throne"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",

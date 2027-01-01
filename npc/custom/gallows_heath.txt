@@ -872,12 +872,26 @@ a4_fild01,312,138,4	script	Rider's Coffin	4_NFCOFFIN,{
 		questinfo_refresh;
 		end;
 	}
+	if (checkquest(94074) == 1 && A4Wages == 1) {	// Paid in Full (pale_court.txt)
+		mes "You put the bags in, the oldest first. Forty of them, and there's just room. And then the lid goes " +
+			"^0000FFshut^000000.";
+		next;
+		mes "Somebody in there is counting. He takes his time, and he doesn't lose his place, and nobody hurries him.";
+		next;
+		A4Wages = 2;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "The lid opens by the width of a hand, and that's what comes out: a hand, with a receipt. It's " +
+			"^0000FFsigned^000000. He waits until you've got hold of it properly.";
+		mes "^777777(Take it to Sister Ilse, beside the Great Throne, in the Pale Throne, at (199, 95).)^000000";
+		close;
+	}
 	if ($@HeathHead == 2) {
 		mes "The coffin isn't empty anymore. \"Don't look at me,\" the head says. \"Look at ^0000FFhim^000000.\"";
 		close;
 	}
 	mes "A coffin, open and empty. It's a good one, and far too short. Carved into the lid: FOR THE HEADSMAN, WITH " +
-		"THE CITY'S THANKS.";
+		"THE CITY'S THANKS." + (A4Wages == 2 ? " And below that, in a lovely hand: RECEIVED IN FULL." : "");
 	if ($@HeathHead || !A4Head)
 		close;
 	.@rests = $@HeathRest - gettimetick(2);
@@ -900,6 +914,7 @@ a4_fild01,312,138,4	script	Rider's Coffin	4_NFCOFFIN,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "callfunc(\"F_HeathWants\") & 4";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94074) == 1 && A4Wages == 1";
 	end;
 }
 
@@ -1265,8 +1280,8 @@ a4_fild01,176,250,4	script	Gibbet#gh0	CLEAR_NPC,{
 		mes .@line$[.@k];
 		close;
 	}
-	mes "A ^0000FFred ribbon^000000, around the left wrist, tied in a bow. To cut him down, you'd have to stand right " +
-		"under the cage and keep still for 6 seconds.";
+	mes "A ^0000FFred ribbon^000000, around the left wrist, tied in a bow. To cut him down, you'd have to stand " +
+		"right under the cage and keep still for 6 seconds.";
 	getmapxy .@m$, .@gx, .@gy, BL_NPC;
 	getmapxy .@m$, .@x, .@y, BL_PC;
 	if (distance(.@x, .@y, .@gx, .@gy) > 2)

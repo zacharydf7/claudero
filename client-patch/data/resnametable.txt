@@ -3939,4 +3939,8 @@ a6_tale.rsw#iz_d05_i.rsw#
 a6_tale.gat#iz_d05_i.gat#
 a6_tale.gnd#iz_d05_i.gnd#
 유저인터페이스\map\a6_tale.bmp#유저인터페이스\map\iz_d05_i.bmp#
+a4_heir.rsw#a4_dun04.rsw#
+a4_heir.gat#a4_dun04.gat#
+a4_heir.gnd#a4_dun04.gnd#
+유저인터페이스\map\a4_heir.bmp#유저인터페이스\map\a4_dun04.bmp#
 // --- End of custom maps ---

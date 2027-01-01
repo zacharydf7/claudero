@@ -395,3 +395,35 @@ achievement_tbl[290026] = {
 	reward = { title = 1125 },
 	score = 20
 }
+
+-- The title for The Pale Crown in the Pale Throne (npc/custom/pale_court.txt)
+achievement_tbl[290027] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Kingbreaker",
+	content = {
+		summary = "Somebody had to.",
+		details = "Finish The Pale Crown, Sister Ilse's story in the Pale Throne."
+	},
+	resource = { [1] = { text = "Finish The Pale Crown" } },
+	reward = { title = 1126 },
+	score = 20
+}
+
+-- The title for No Bended Knee in the Pale Throne (npc/custom/pale_court.txt)
+achievement_tbl[290028] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Unbowed",
+	content = {
+		summary = "Knees are for stairs.",
+		details = "For the Man with a Number in the Pale Throne, defeat the Pale Chamberlain without kneeling to him once."
+	},
+	resource = { [1] = { text = "Defeat the Pale Chamberlain on your feet" } },
+	reward = { title = 1127 },
+	score = 20
+}

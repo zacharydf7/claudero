@@ -10409,6 +10409,160 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 94070,
+     "title": "The Pale Crown: Into the Court",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "When the court of the Pale Throne bows, sit down with it to be safe, or stay on your feet for the lash, which takes 20% of your Max HP and gives you Defiance. Do each once, and then either one a third time. Ring the Crier's Bell (50, 274) for a call at once. Then return to Sister Ilse (44, 274).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Calls",
+       "count": 3,
+       "label": "calls",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94071,
+     "title": "The Pale Crown: The Dowagers' Grief",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Defeat 10 Keening Dowagers in the cloister of the Pale Throne. One keens 6 seconds after she notices you, and then up to three Pallid Shades come for you. Then look at the Fallen Veil (83, 230), and return to Sister Ilse (44, 274).",
+     "targets": [
+      {
+       "count": 10,
+       "mob": 31378
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94072,
+     "title": "The Pale Crown: An Audience",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), in the east. If he isn't there, sign the Visitors' Book (262, 101). When he lifts his staff, get 4 cells away. Then talk to Sister Ilse (289, 101).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31412
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94073,
+     "title": "The Pale Crown: The King and the Bearer",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Defeat the Pale King on his throne, at (192, 97). He receives you only while his Chamberlain is dead. If he isn't there, sit down on the Great Throne (192, 98). Then look behind it. When that's done, talk to Sister Ilse, who's beside the throne (199, 95).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31033
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94074,
+     "title": "The Pale Crown: Paid in Full",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Take the headsman's wages out of the Royal Strongbox behind the Great Throne, at (192, 118). Put them into the Rider's Coffin on Execution Hill, on Gallows Heath, at (312, 138). Then return to Sister Ilse beside the throne (199, 95).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Wages",
+       "count": 2,
+       "label": "wages",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94075,
+     "title": "A Prince's Due",
+     "kind": "side",
+     "daily": null,
+     "giver": "Prince Florian",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Stay on your feet when the court of the Pale Throne is told to kneel, until you have all 5 Defiance. Then do it twice more. Defiance lasts 150 seconds after the last one, and a death takes it. The Crier's Bell (50, 274) has a call made at once. Then return to Prince Florian (14, 236).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Defied",
+       "count": 2,
+       "label": "defied",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94076,
+     "title": "Silence the Keening",
+     "kind": "side",
+     "daily": null,
+     "giver": "Prince Florian",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 6 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Silenced",
+       "count": 5,
+       "label": "silenced",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94077,
+     "title": "No Bended Knee",
+     "kind": "side",
+     "daily": null,
+     "giver": "Man with a Number",
+     "place": "Pale Throne",
+     "area": "Pale Throne",
+     "description": "Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He has to make at least one call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Unbowed",
+       "count": 1,
+       "label": "unbowed",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -10908,8 +11062,8 @@
      "mob": 31033,
      "amount": 1,
      "minutes": [
-      5,
-      7
+      30,
+      30
      ]
     },
     {

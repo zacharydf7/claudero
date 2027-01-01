@@ -3896,8 +3896,8 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Attacks have a 10% chance to cast Fire Bolt Lv 5 on the target', 'bonus3 bAutoSpell,"MG_FIREBOLT",5,200;'),
         ('ATK +13%', 'bonus bAtkRate,13;'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 160}),
-    # The Pale Throne (npc/custom/act4.txt): the Wailing Matrons drop the brooch, the Throne Guards the saber and the
-    # Grief Shades the mantle. The Pale Chamberlain drops the katar.
+    # The Pale Throne (npc/custom/act4.txt): the Keening Dowagers drop the brooch, the Throne Guards the saber and the
+    # Pallid Shades the mantle. The Pale Chamberlain drops the katar.
     Unique(61428, "Matron's Jet Brooch", 2605, 85, [], 'Pinned over a heart that stopped long ago.', [
         ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
         ('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
@@ -7802,6 +7802,56 @@ showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;''', exclusive=Tru
          'autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,'
          'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";'),
     ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 185}, look=590087),
+    # The Pale Throne (npc/custom/pale_court.txt): Prince Florian gives the signet for A Prince's Due and the veil for
+    # Silence the Keening, and the cracked crown ends The Pale Crown. Sister Ilse makes the staff from what the Pale
+    # Chamberlain leaves, and the scepter from what the Pale King does.
+    Unique(61837, "Prince's Signet", 2601, 84, [], 'It was his father\'s, and he never grew into it.', [
+        ('INT +4, VIT +3', 'bonus bInt,4; bonus bVit,3;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Each kill has a 15% chance to make you stand up straight: for 8 seconds damage +10%, and nothing can stun '
+         'you',
+         None),
+    ], [(5, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus2 bAddClass,Class_All,10; bonus2 bMagicAddClass,Class_All,10; bonus2 bResEff,Eff_Stun,10000; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_BLESSING;
+}''', exclusive=True, look=32242),
+    Unique(61838, "Dowager's Mourning Veil", 2206, 85, [], 'She put it over him, because he looked cold.', [
+        ('INT +4, MDEF +5', 'bonus bInt,4; bonus bMdef,5;'),
+        ('Damage taken from Dark attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;'),
+        ('Each kill has a 15% chance to make the room go quiet: for 8 seconds MATK +8%, and skills cost half the SP '
+         'and take 30% less time to cast', None),
+    ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)],
+        kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus bMatkRate,8; bonus bUseSPrate,-50; bonus bVariableCastrate,-30; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_SPHERE;
+}''', exclusive=True, look=18994),
+    Unique(61839, 'Staff of Office', 1610, 86, [], 'It announced everybody. It has never let anybody in.', [
+        ('INT +5', 'bonus bInt,5;'),
+        ('MATK +14%', 'bonus bMatkRate,14;'),
+        ('Magic damage against Demi-Human and Undead monsters +10%',
+         'bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Undead,10;'),
+        ('Attacks have a 10% chance to call the room to order: for 8 seconds magic damage +12% and 20% less variable '
+         'cast time',
+         'autobonus "{ bonus2 bMagicAddClass,Class_All,12; bonus bVariableCastrate,-20; }",100,8000,BF_WEAPON|BF_MAGIC,'
+         '"{ specialeffect2 EF_SIGHT; }";'),
+    ], [(6, 12, 24), (18, 60, 120), (2, 160, 320)], exclusive=True, look=12364),
+    Unique(61840, "Pale King's Scepter", 1516, 87, [],
+           'He only ever had to lift it. He had forgotten that it was heavy.', [
+        ('STR +5, VIT +4', 'bonus bStr,5; bonus bVit,4;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Undead and Demon monsters +12%', 'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;'),
+        ('Attacks have an 8% chance to pass judgment: Gloria Domini Lv 5', 'bonus3 bAutoSpell,"PA_PRESSURE",5,80;'),
+    ], [(3, 12, 24), (5, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 190}, look=590046),
+    Unique(61841, 'Cracked Pale Crown', 2235, 87, [], 'It fits everybody now. That was the whole trouble with it.', [
+        ('All stats +3', 'bonus bAllStats,3;'),
+        ('Damage against Undead and Dark monsters +5%',
+         'bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 '
+         'bMagicAddEle,Ele_Dark,5;'),
+        ('When hit, 10% chance to stay on your feet: for 8 seconds damage +12%, and nothing knocks you back',
+         'autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",'
+         '100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";'),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)], exclusive=True, look=7754),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8425,6 +8475,21 @@ if (.@up)
         2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Fire monsters +15%', 'bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15;')],
+    }, jobs='nonovice', crafted=True),
+    # Sister Ilse makes it from what the Pale Throne's two bosses always leave (npc/custom/pale_court.txt).
+    Set('Court Mourning', 84, [
+        Piece(62096, 'Court Mourning Coat', 2322, 'Forty years of it, and nobody at court has asked who for.',
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')], look=7170),
+        Piece(62097, 'Court Mourning Shawl', 2505, 'It was altar cloth first. She says that it will not mind.',
+              [('Damage taken from Dark attacks -8%', 'bonus2 bSubEle,Ele_Dark,8;')], look=20932),
+        Piece(62098, 'Court Mourning Shoes', 2405, 'Soft soles. One did not want to be heard leaving.',
+              [('VIT +3, DEX +3', 'bonus bVit,3; bonus bDex,3;')], look=470017),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Undead and Demon monsters +12%',
+             'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 '
+             'bMagicAddRace,RC_Demon,12;')],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

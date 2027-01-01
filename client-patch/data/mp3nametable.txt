@@ -2037,4 +2037,5 @@ a6_knock.rsw#bgm\\09.mp3#
 a6_tale.rsw#bgm\\49.mp3#
 a4_moor.rsw#bgm\\85.mp3#
 a4_ford.rsw#bgm\\85.mp3#
+a4_heir.rsw#bgm\\44.mp3#
 // --- End of custom maps ---

@@ -297,7 +297,7 @@ OnInit:
 	$@CompostKind[707] = 2;	$@CompostPoints[707] = 5;
 	$@CompostKind[710] = 2;	$@CompostPoints[710] = 25;
 	$@CompostKind[711] = 2;	$@CompostPoints[711] = 1;
-	$@CompostKind[724] = 4;	$@CompostPoints[724] = 1;
+	$@CompostKind[724] = 4;	$@CompostPoints[724] = 5;
 	$@CompostKind[725] = 4;	$@CompostPoints[725] = 25;
 	$@CompostKind[727] = 4;	$@CompostPoints[727] = 5;
 	$@CompostKind[731] = 4;	$@CompostPoints[731] = 25;

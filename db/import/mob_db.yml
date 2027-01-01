@@ -4224,16 +4224,16 @@ Body:
       - Item: Emberlord_Card
         Rate: 1
         StealProtected: true
-  # The Pale King, the act boss: the Lord of the Dead scaled down to the Pale Throne, with his knights.
+  # The Pale King, the act's boss, on his throne (npc/custom/pale_throne.txt).
   - Id: 31033
     AegisName: A4_PALE_KING
     Name: Pale King
     Level: 87
-    Hp: 525000
-    BaseExp: 140000
-    JobExp: 96000
-    MvpExp: 63000
-    Attack: 1500
+    Hp: 900000
+    BaseExp: 45000
+    JobExp: 40000
+    MvpExp: 25000
+    Attack: 460
     Attack2: 465
     Defense: 127
     MagicDefense: 76
@@ -4265,14 +4265,23 @@ Body:
       - Item: Yggdrasilberry
         Rate: 3000
     Drops:
+      - Item: Shard_of_the_Pale_Crown
+        Rate: 10000
       - Item: Pale_Kings_Reaper
         Rate: 400
       - Item: Elunium
-        Rate: 3500
-      - Item: Oridecon
-        Rate: 3000
-      - Item: Old_Blue_Box
         Rate: 2500
+      - Item: Oridecon
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 1000
+      - Item: Silver_Chest_Key
+        Rate: 2000
+      - Item: Pale_Crest
+        Rate: 3000
+      - Item: Pale_King_Card
+        Rate: 1
+        StealProtected: true
       - Item: Old_Card_Album
         Rate: 75
   # Act 5's own monsters (npc/custom/act5.txt): monsters from lower levels scaled up to about level 87-97,
@@ -22923,11 +22932,11 @@ Body:
       - Item: Ashbound_Ronin_Card
         Rate: 1
         StealProtected: true
-  # Pale Throne (npc/custom/act4.txt): its own monsters for levels 84 to 86, wailing matrons, throne guards
-  # and grief shades, with a rarer despair (mob_avail.yml, mob_skill_db.txt), each with its own card.
+  # Pale Throne (npc/custom/act4.txt): its own monsters, levels 84 to 86, Keening Dowagers, Throne Guards, Pallid Shades
+  # and Despairs (mob_avail.yml, mob_skill_db.txt), each with its own card. Its knights and bosses are further down.
   - Id: 31378
-    AegisName: A4_WAILING_MATRON
-    Name: Wailing Matron
+    AegisName: A4_KEENING_DOWAGER
+    Name: Keening Dowager
     Level: 85
     Hp: 31900
     BaseExp: 1750
@@ -22970,7 +22979,7 @@ Body:
         Rate: 3000
       - Item: Grief_Mote
         Rate: 1500
-      - Item: Wailing_Matron_Card
+      - Item: Keening_Dowager_Card
         Rate: 1
         StealProtected: true
       - Item: Matrons_Jet_Brooch
@@ -23026,8 +23035,8 @@ Body:
       - Item: Throne_Guards_Saber
         Rate: 5
   - Id: 31380
-    AegisName: A4_GRIEF_SHADE
-    Name: Grief Shade
+    AegisName: A4_PALLID_SHADE
+    Name: Pallid Shade
     Level: 84
     Hp: 31700
     BaseExp: 1690
@@ -23068,7 +23077,7 @@ Body:
         Rate: 2000
       - Item: Grief_Mote
         Rate: 3000
-      - Item: Grief_Shade_Card
+      - Item: Pallid_Shade_Card
         Rate: 1
         StealProtected: true
       - Item: Griefwoven_Mantle
@@ -23090,7 +23099,7 @@ Body:
     Int: 83
     Dex: 123
     Luk: 55
-    AttackRange: 2
+    AttackRange: 9
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -23098,7 +23107,7 @@ Body:
     Element: Ghost
     ElementLevel: 4
     WalkSpeed: 150
-    AttackDelay: 900
+    AttackDelay: 1400
     AttackMotion: 528
     ClientAttackMotion: 384
     DamageMotion: 360
@@ -24988,16 +24997,92 @@ Body:
         StealProtected: true
       - Item: Serpentfire_Bow
         Rate: 200
-  # The Pale Throne's rare monster (npc/custom/act4.txt): the Pale Chamberlain strikes with shadow, drains blood and
-  # calls Grief Shades at half HP (mob_skill_db.txt).
+  # Who rides the galleries of the Pale Throne (npc/custom/act4.txt, #284), and comes when the Chamberlain or the King
+  # calls (npc/custom/pale_throne.txt).
+  - Id: 31092
+    AegisName: A4_PALE_KNIGHT
+    Name: Knight of the Pale
+    Level: 86
+    Hp: 56000
+    BaseExp: 3000
+    JobExp: 2400
+    Attack: 420
+    Attack2: 110
+    Defense: 110
+    MagicDefense: 46
+    Str: 104
+    Agi: 24
+    Vit: 62
+    Int: 30
+    Dex: 84
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Dark
+    ElementLevel: 3
+    WalkSpeed: 165
+    AttackDelay: 1328
+    AttackMotion: 528
+    ClientAttackMotion: 288
+    DamageMotion: 192
+    Ai: 04
+    Drops:
+      - Item: Broken_Crown
+        Rate: 2000
+      - Item: Elunium
+        Rate: 300
+      - Item: Pale_Crest
+        Rate: 1500
+      - Item: Widows_Lace
+        Rate: 1500
+      - Item: Knight_of_the_Pale_Card
+        Rate: 1
+        StealProtected: true
+  # B. with the crown on, at the end of The King and the Bearer (npc/custom/the_bearer.txt), once for each character.
+  - Id: 31093
+    AegisName: A4_CROWNED_USURPER
+    Name: Crowned Usurper
+    Level: 87
+    Hp: 480000
+    BaseExp: 24000
+    JobExp: 21000
+    Attack: 400
+    Attack2: 120
+    Defense: 90
+    MagicDefense: 70
+    Str: 80
+    Agi: 50
+    Vit: 50
+    Int: 90
+    Dex: 110
+    Luk: 60
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 1
+    WalkSpeed: 190
+    AttackDelay: 1290
+    AttackMotion: 1140
+    ClientAttackMotion: 780
+    DamageMotion: 576
+    Ai: 21
+    Class: Boss
+  # The Pale Chamberlain strikes with shadow and drains blood (mob_skill_db.txt). What else he does is in
+  # npc/custom/pale_throne.txt.
   - Id: 31412
     AegisName: A4_PALE_CHAMBERLAIN
     Name: Pale Chamberlain
     Level: 86
-    Hp: 43600
-    BaseExp: 1030
-    JobExp: 1670
-    Attack: 320
+    Hp: 270000
+    BaseExp: 11500
+    JobExp: 9800
+    Attack: 300
     Attack2: 131
     Defense: 101
     MagicDefense: 71
@@ -25019,23 +25104,26 @@ Body:
     AttackMotion: 1140
     ClientAttackMotion: 780
     DamageMotion: 576
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Chamberlains_Staff_Ferrule
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Cardinal_Jewel_
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Silk_Robe_
-        Rate: 50
       - Item: Pale_Crest
         Rate: 3000
       - Item: Pale_Chamberlain_Card
         Rate: 1
         StealProtected: true
       - Item: Chamberlains_Katar
-        Rate: 100
+        Rate: 200
   # The rare monsters of Windscar Heights and Cloudbreak Ridge (npc/custom/act5.txt). The Thunderhead Owl strikes with
   # wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider strikes with wind, stuns and calls
   # Cliffhoofs at half HP (mob_skill_db.txt).

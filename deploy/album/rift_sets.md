@@ -4,7 +4,7 @@ The card album's sets for the Memory Rifts (#331): every card that drops in a ri
 set holds already, is in exactly one. [build.py](build.py) writes this from the rules in
 [rift_sets.py](rift_sets.py), and reads it back so that a card keeps its set when the maps of the rifts change.
 
-54 sets hold 903 cards, 497 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
+54 sets hold 904 cards, 497 of them regular. A set is full with its regular cards; the rare ones raise its bonus.
 
 | Set | Regular | Rare |
 |---|---|---|
@@ -28,7 +28,7 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | Pyramid and Sands | 6 | 12 |
 | Sphinx | 7 | 5 |
 | Payon | 8 | 6 |
-| Geffen and Geffenia | 10 | 12 |
+| Geffen and Geffenia | 10 | 13 |
 | Glast Heim Castle | 8 | 5 |
 | Under Glast Heim | 13 | 13 |
 | Polluted Glast Heim | 8 | 3 |
@@ -551,6 +551,7 @@ set holds already, is in exactly one. [build.py](build.py) writes this from the 
 | 4147 | Baphomet | Baphomet | 81 | rare | three maps have one, so it goes with its son | Act 1, Act 3, Soulfall |
 | 4250 | Executioner | Executioner | 101 | rare | home | Act 3, Act 4 |
 | 4254 | Ogretooth | Ogretooth | 114 | rare | home | Act 3, Act 4 |
+| 4320 | Bloody Knight | Bloody Knight | 116 | rare | home | Act 3, Act 4 |
 | 4207 | Mysteltainn | Mysteltainn | 130 | rare | home | Act 3, Act 4, Soulfall |
 | 63493 | Marionette Ringleader | Marionette Ringleader | 90 | rare | a kind of Marionette: home | Act 2 |
 | 64391 | Solid Deviruchi | Solid Deviruchi | 93 | rare | a kind of Deviruchi: home | Act 2 |

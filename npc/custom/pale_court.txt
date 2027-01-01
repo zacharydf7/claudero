@@ -1,0 +1,759 @@
+//===== The Pale Throne: who's there =========================
+//= The people and the places of the Pale King's court (a4_dun04, #284); what goes on there is in pale_throne.txt, and
+//= the throne room of The King and the Bearer in the_bearer.txt.
+//============================================================
+
+//===== The Pale Crown =======================================
+// Into the Court (94070, A4Calls), The Dowagers' Grief (94071, A4Veil), An Audience (94072), The King and the Bearer
+// (94073, A4Heir) and Paid in Full (94074, A4Wages), from three Sister Ilses: one in the cloister, one in the
+// antechamber and one on the floor beside the throne. Each floor of the act's underworld before it has to be finished.
+a4_dun04,44,274,4	script	Sister Ilse#pt1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94058) != 2 || checkquest(94066) != 2) {
+		mes "Not yet, dear. I'm still getting my ^0000FFbreath^000000 back from the stairs.";
+		mes "^777777(Finish The Descent in the Damned City and The Crown's Forging in the Burning Deep first.)^000000";
+		close;
+	}
+	if (checkquest(94070) == -1) {
+		mes "Mind the statues, dear. Some of them are ^0000FFpeople^000000.";
+		mes "I thought there'd be something at the bottom. There's always something at the bottom. And it's only " +
+			"this. They stand about and they cry, and then somebody bangs a stick, and they all get down on their " +
+			"knees. And then they get up again and cry.";
+		next;
+		mes "[Sister Ilse]";
+		mes "He's here. He was sitting over there with his hatbox on his lap, like a man at the dentist's. And then " +
+			"the stick went, and he got down with the rest of them, and looked at me, and ^0000FFwinked^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 85, 87) + ")^000000";
+		next;
+		if (select("What happens if you don't kneel?:Not now") == 2)
+			close;
+		A4Calls = 0;
+		setquest 94070;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes "Something comes down out of the ceiling and hits you. I sat down. I was going to anyway, it's my " +
+			"^0000FFfeet^000000.";
+		mes "But there's a boy in the corner who has never once got down, and he's got a back like a poker. So you " +
+			"try it, dear. One of each. And then whichever you liked.";
+		mes "^777777(The court is told to kneel every " + $@CallEvery / 60 + " minutes, and bows 5 seconds later. " +
+			"Sit down while it bows, with Insert or /sit, and nothing happens: a moment is enough. Stay on your " +
+			"feet, and the lash takes " + $@LashHurt + "% of your Max HP and gives you one Defiance: " +
+			$@DefianceMore + "% more damage for " + $@DefianceFor + " seconds, up to " + $@DefianceMost + " times. " +
+			"The Crier's Bell at (50, 274) has the call made at once.)^000000";
+		close;
+	}
+	if (checkquest(94070) == 1 && A4Calls == 7) {
+		completequest 94070;
+		getexp 200000, 170000;
+		mes "Which one was ^0000FFworse^000000?";
+		next;
+		switch (select("Kneeling:Standing:Neither")) {
+		case 1:
+			mes "[Sister Ilse]";
+			mes "It's only knees, dear. I've been on mine for forty years. It depends who's at the other end.";
+			break;
+		case 2:
+			mes "[Sister Ilse]";
+			mes "It looked it. You've got smoke coming off your collar.";
+			break;
+		case 3:
+			mes "[Sister Ilse]";
+			mes "Then you're getting used to it. I'd ^0000FFwatch^000000 that, if I were you. So did they.";
+		}
+		mes "^0000FFHe^000000 doesn't mind it. He'd kneel to a coat stand, if there was money in it.";
+		callsub S_Dowagers;
+	}
+	if (checkquest(94070) == 1) {
+		mes "There's no hurry. They're not going anywhere, and the one with the stick never forgets.";
+		mes "^777777(" + (A4Calls & 1 ? "You've knelt" : "Sit down for one call") + ", and " + (A4Calls & 2 ?
+			"you've refused" : "stay on your feet for one") + ". The third is up to you. The Crier's Bell at (50, " +
+			"274) has one made at once.)^000000";
+		close;
+	}
+	if (checkquest(94071) == -1) {
+		mes "Listen. No, dear, not to ^0000FFme^000000.";
+		callsub S_Dowagers;
+	}
+	if (checkquest(94071) == 1 && A4Veil) {
+		completequest 94071;
+		getexp 250000, 210000;
+		mes "B. ^0000FFwhat^000000. Well, that's what I'd like to know.";
+		mes "So that's what he's sitting there for. He's got the crown, and he's got the bill, and there's a man at " +
+			"the door with a stick who wants the rest of his name.";
+		next;
+		mes "[Sister Ilse]";
+		mes "And he hasn't ^0000FFgot^000000 any. So he sits with his hatbox and waits for somebody to come along " +
+			"who doesn't care what it says on the list.";
+		next;
+		mes "[Sister Ilse]";
+		mes "That's us, dear. That's been us all the way down.";
+		callsub S_Audience;
+	}
+	if (checkquest(94071) == 1) {
+		if (checkquest(94071, HUNTING) == 2)
+			mes "They've gone quiet. One of them has left her ^0000FFveil^000000 behind, on the big statue. I didn't " +
+				"like to touch it. ^777777(The Fallen Veil is at (83, 230).)^000000";
+		else
+			mes "Don't let them get going, dear. Once one of them's started, they ^0000FFall^000000 come. " +
+				"^777777(Defeat 10 Keening Dowagers, in the cloister. One calls up to three Pallid Shades " + $@KeenIn +
+				" seconds into the fight.)^000000";
+		close;
+	}
+	if (checkquest(94072) == -1) {
+		mes "He's still sitting there. He's got his hatbox open, and he's ^0000FFpolishing^000000 something.";
+		callsub S_Audience;
+	}
+	if (checkquest(94072) == 1) {
+		mes "I'm just having a minute, dear. You go on, I'll be there before you. ^777777(Sister Ilse is in the " +
+			"antechamber as well, at (289, 101), by the door to the camp.)^000000";
+		close;
+	}
+	mes "I came back for my ^0000FFumbrella^000000. ^777777(Sister Ilse is " + (checkquest(94073) == 1 && A4Heir ||
+		checkquest(94073) == 2 ? "beside the throne, at (199, 95)" : "in the antechamber, at (289, 101)") + ".)^000000";
+	close;
+
+// S_Dowagers: she sends the attached player to the Dowagers.
+S_Dowagers:
+	next;
+	mes "[Sister Ilse]";
+	mes "^777777Through the arches, a long way off, somebody is crying. And then somebody else is.^000000 Those are " +
+		"the ^0000FFdowagers^000000. Every one of them was married to a king, and had to bury him.";
+	mes "He sat with them for a whole evening. He held their hands, and he wrote things down. They won't talk to me. " +
+		"I never married.";
+	next;
+	if (select("I'll see to them:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	A4Veil = false;
+	setquest 94071;
+	callfunc "F_ThroneMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "Be quick about it. I don't mean ^0000FFrough^000000. I mean quick.";
+	mes "^777777(Defeat 10 Keening Dowagers, in the cloister. One calls up to three Pallid Shades " + $@KeenIn +
+		" seconds into the fight. Then look at the Fallen Veil on the statue, at (83, 230).)^000000";
+	close;
+
+// S_Audience: she sends the attached player to the Chamberlain.
+S_Audience:
+	next;
+	if (select("I'll talk to the man at the door:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94072;
+	callfunc "F_ThroneMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "You can't ^0000FFtalk^000000 to him, dear. I've tried. He only writes things down.";
+	mes "^777777(Defeat the Pale Chamberlain in the antechamber, at (270, 95). In a fight he has everybody around " +
+		"him kneel every 30 seconds. Sister Ilse will be by the door to the camp, at (289, 101).)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94058) == 2 && checkquest(94066) == 2 && " +
+		"(checkquest(94070) == -1 || (checkquest(94070) == 2 && checkquest(94071) == -1) || " +
+		"(checkquest(94071) == 2 && checkquest(94072) == -1))";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(94070) == 1 && A4Calls == 7) || (checkquest(94071) == 1 && " +
+		"A4Veil)";
+	end;
+}
+
+// It has the court told to kneel, for whoever's quest wants a call (94070 and 94075), so that nobody waits for one.
+a4_dun04,50,274,4	script	Crier's Bell	30912,{
+	mes "A handbell on a stand. ^777777FOR THE USE OF THE CHAMBERLAIN,^000000 it says, and under that, scratched in " +
+		"with a nail: ^777777and anybody else who's in a hurry. B.^000000";
+	if ((checkquest(94070) != 1 || A4Calls == 7) && (checkquest(94075) != 1 || A4Defied == 2))
+		close;
+	if (select("Ring it:Leave it") == 2)
+		close;
+	close2;
+	if (getvariableofnpc(.Busy, "PaleThrone") || getvariableofnpc(.Part, "PaleThrone")) {
+		dispbottom "Nobody's listening. Somebody's fighting the Chamberlain or the King, and they're all watching " +
+			"that.", 0xC0B0A0;
+		end;
+	}
+	.@wait = .Rang + $@CallRest - gettimetick(2);
+	if (.@wait > 0) {
+		dispbottom "They've only just gotten up. Give them " + callfunc("F_InsertPlural", .@wait, "second") + ".",
+			0xC0B0A0;
+		end;
+	}
+	.Rang = gettimetick(2);
+	specialeffect EF_MAGICALATTHIT;
+	donpcevent "PaleThrone::OnBell";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(94070) == 1 && A4Calls != 7) || (checkquest(94075) == 1 && " +
+		"A4Defied < 2)";
+	end;
+}
+
+// What the last of the Dowagers leaves behind, for The Dowagers' Grief (94071, A4Veil).
+a4_dun04,83,230,4	script	Fallen Veil	CLEAR_NPC,{
+	if (checkquest(94071) != 1 || checkquest(94071, HUNTING) != 2) {
+		mes "A black veil over the foot of the statue. It's wet through, and it's getting wetter.";
+		close;
+	}
+	mes "A black veil over the foot of the statue. Something's pinned to it: a page out of a small book.";
+	mes "^777777\"Her Majesty (3rd): is owed one husband. Her Majesty (7th): is owed an apology. Her Majesty (11th): " +
+		"will not say. All of them, the same thing. It can't be TAKEN. It's given, or it's owed. B.\"^000000";
+	next;
+	mes "On the back, in somebody else's very good handwriting:";
+	mes "^777777\"NO AUDIENCE. You have given no name. 'B.' is not a name. B. WHAT?\"^000000";
+	if (!A4Veil) {
+		A4Veil = true;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		dispbottom "The Dowagers' Grief: show the page to Sister Ilse (44, 274).", 0xFFE0A0;
+	}
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94071) == 1 && checkquest(94071, HUNTING) == 2 && !A4Veil";
+	end;
+}
+
+//===== The antechamber ======================================
+a4_dun04,289,101,4	script	Sister Ilse#pt2	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94072) == -1) {
+		mes "Oh, it's you, dear. I thought I was the ^0000FFfirst^000000 one here. I came round by the camp.";
+		mes "^777777(Sister Ilse is in the cloister as well, at (44, 274).)^000000";
+		close;
+	}
+	if (checkquest(94072) == 1 && checkquest(94072, HUNTING) == 2) {
+		completequest 94072;
+		getexp 330000, 280000;
+		callfunc "F_ThroneMarks";
+		mes "There's a book on his desk. I had a look. It's everybody who ever asked to see the King, from the first " +
+			"page on, and do you know how many of them he ^0000FFlet in^000000?";
+		next;
+		mes "[Sister Ilse]";
+		mes "^0000FFNobody^000000, dear. Not one. And on the last page it says \"B.\", and he's crossed that out and " +
+			"written \"B.\", and crossed that out as well.";
+		callsub S_King;
+	}
+	if (checkquest(94072) == 1) {
+		mes "He hasn't looked at me once. I've said ^0000FFgood morning^000000 to him, twice.";
+		mes "^777777(Defeat the Pale Chamberlain, at (270, 95). If he isn't there, sign the Visitors' Book.)^000000";
+		close;
+	}
+	if (checkquest(94073) == -1) {
+		mes "The door's ^0000FFopen^000000. It makes a draft.";
+		callsub S_King;
+	}
+	if (checkquest(94073) == 1 && checkquest(94073, HUNTING) != 2) {
+		mes "He'll tell you to ^0000FFstate your case^000000. I wouldn't, dear. They've all stated it.";
+		mes "^777777(Defeat the Pale King on his throne, at (192, 97). He receives you only while his Chamberlain is " +
+			"dead. Below 15% of his HP you have 90 seconds to finish him.)^000000";
+		close;
+	}
+	if (checkquest(94073) == 1 && !A4Heir) {
+		mes "I heard somebody ^0000FFclap^000000. That wasn't the King. ^777777(Look behind the Great Throne, at " +
+			"(192, 97).)^000000";
+		close;
+	}
+	mes "I'm only here for my ^0000FFhandkerchief^000000. I lent it to somebody in the queue. ^777777(Sister Ilse is " +
+		"beside the throne, at (199, 95).)^000000";
+	close;
+
+// S_King: she sends the attached player to the King.
+S_King:
+	next;
+	mes "[Sister Ilse]";
+	mes "B. isn't sitting over there anymore. He's gone ^0000FFin^000000. He's left his newspaper, and it's forty " +
+		"years old.";
+	mes "You go and see the King, dear. I'd like somebody to have ^0000FFasked^000000 him first. Nicely, if you can. " +
+		"I don't think you can.";
+	next;
+	if (select("I'll see the King:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	A4Heir = false;
+	setquest 94073;
+	callfunc "F_ThroneMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "And if there's anybody else in there, you come and ^0000FFget^000000 me. I've walked a long way, and I've " +
+		"got things to say.";
+	mes "^777777(Defeat the Pale King on his throne, at (192, 97). He receives you only while his Chamberlain is " +
+		"dead. Then look behind the Great Throne.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94072) == 2 && checkquest(94073) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94072) == 1 && checkquest(94072, HUNTING) == 2";
+	end;
+}
+
+// It calls the Chamberlain back for whoever's quest is about him (94072 and 94077).
+a4_dun04,262,101,4	script	Visitors' Book	4_VR_BOOK_WHITE,{
+	callfunc "F_CallBoss", 31412, 270, 95, (checkquest(94072) == 1 && checkquest(94072, HUNTING) != 2) ||
+		(checkquest(94077) == 1 && A4Unbowed != 1), "Name, rank, and nature of the grievance. The last column is " +
+		"headed ^0000FFADMITTED^000000, and it's empty all the way down.", "Nobody signs this book without somebody " +
+		"coming to cross it out. That would be the Pale Chamberlain." + (checkquest(94077) == 1 && A4Unbowed == 2 ?
+		" He'd have nothing on him, this time." : ""), "Sign it with a B.", checkquest(94077) == 1 && A4Unbowed == 2;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(94072) == 1 && checkquest(94072, HUNTING) != 2) || " +
+		"(checkquest(94077) == 1 && A4Unbowed != 1)";
+	end;
+}
+
+// No Bended Knee (94077): the Chamberlain beaten by somebody who has stood up to him every time. A4Unbowed is 1 once
+// they have, and 2 after a win that didn't count: whoever calls him back then gets nothing else for it.
+a4_dun04,281,88,2	script	Man with a Number	4_M_NFDEADMAN2,{
+	mes "[Man with a Number]";
+	if (checkquest(94077) == 1 && A4Unbowed == 1) {
+		if (!checkweight(60023, 1)) {
+			mes "I've got something for you, and you've got no room for it. I can wait. I'm ^0000FFgood^000000 at it.";
+			close;
+		}
+		completequest 94077;
+		callfunc "F_AreaLegacy", "#ThroneLegacy", 1, 100, "No Bended Knee";
+		getexp 230000, 195000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290028;	// Unbowed
+		questinfo_refresh;
+		mes "On your ^0000FFfeet!^000000 The whole way through! I stood up to see better, and somebody's taken my " +
+			"place, and I don't care.";
+		mes "Here. I was going to give it to him, to be let in. ^777777(You have a new title, \"Unbowed\": it's in " +
+			"your achievements.)^000000";
+		close;
+	}
+	if (checkquest(94077) == 1) {
+		if (A4Unbowed == 2)
+			mes "I saw that. That one ^0000FFdoesn't count^000000.";
+		else
+			mes "I can see it all from ^0000FFhere^000000. Go on.";
+		mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He has to make at " +
+			"least one. If you kneel to him, that fight doesn't count. The Visitors' Book at (262, 101) calls him " +
+			"back, but after a win that didn't count he'll have nothing on him.)^000000";
+		close;
+	}
+	if (checkquest(94077) == 2) {
+		mes "I've got a new number. Four thousand and ^0000FFthirty-one^000000. It was worth it.";
+		close;
+	}
+	mes "Four thousand and seventeen. That's me. They're on ^0000FFthree^000000.";
+	if (checkquest(94072) != 2)
+		close;
+	mes "You went right past all of us. And then you ^0000FFhit^000000 him! But every time he banged that stick, " +
+		"down you went. Or somebody did. I was on the floor myself, I couldn't see.";
+	next;
+	mes "[Man with a Number]";
+	mes "What I'd give to see somebody do it ^0000FFstanding up^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 86, 87) + ")^000000";
+	next;
+	if (select("I'll stand:Not now") == 2)
+		close;
+	A4Unbowed = 0;
+	setquest 94077;
+	callfunc "F_ThroneMarks";
+	questinfo_refresh;
+	mes "[Man with a Number]";
+	mes "You're not joking? Hang on, hang on. I want to get ^0000FFround^000000 this pillar.";
+	mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He has to make at least " +
+		"one, and he makes one every 30 seconds. The Visitors' Book at (262, 101) calls him back.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94072) == 2 && checkquest(94077) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94077) == 1 && A4Unbowed == 1";
+	end;
+}
+
+//===== The throne ===========================================
+// It calls the King back for whoever's quest is about him (94073 and the Lantern Warden's 90304). Once he's dead, for
+// The King and the Bearer, there's somebody behind it.
+a4_dun04,192,98,4	script	Great Throne	CLEAR_NPC,{
+	.@wants = (checkquest(94073) == 1 && checkquest(94073, HUNTING) != 2) ||
+		(checkquest(90304) == 1 && checkquest(90304, HUNTING) != 2);
+	.@open = checkquest(94073) == 1 && checkquest(94073, HUNTING) == 2 && !A4Heir;
+	// Anybody can go along with a party that has somebody behind it already.
+	if (!.@open) {
+		.@id = instance_id(IM_PARTY);
+		if (.@id > 0) {
+			if (getinstancevar('Map$, .@id) == "a4_heir")
+				.@open = getinstancevar('State, .@id) < 2;
+		}
+	}
+	if (.@open) {
+		mes "The throne's empty, and it's still cold. Behind it, somebody claps: twice, and not very hard.";
+		next;
+		.@pick = select("Look behind the throne:" + (.@wants ? "See about the King" : "") + ":Leave");
+		if (.@pick == 3)
+			close;
+		if (.@pick == 1) {
+			callfunc "F_DeepEnter", "a4_heir", "The Bearer", "Great Throne";	// the_bearer.txt
+			end;
+		}
+	}
+	callfunc "F_CallBoss", 31033, 192, 97, .@wants, "A throne made out of everybody who sat on it before. The arms " +
+		"are worn smooth.", "Nobody's sitting on it. He doesn't like that. He'd come back from anywhere for it.",
+		"Sit down on it";
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(94073) == 1 && !A4Heir) || (checkquest(90304) == 1 && " +
+		"checkquest(90304, HUNTING) != 2)";
+	end;
+}
+
+// Here only for those who have seen B. off. She ends The King and the Bearer (94073) and Paid in Full (94074), and
+// makes what can be made of the court's things.
+a4_dun04,199,95,4	script	Sister Ilse#pt3	4_F_SISTER,{
+	if (checkquest(94073) != 2 && !A4Heir)	// hiding her only tells the client not to draw her
+		end;
+	mes "[Sister Ilse]";
+	if (checkquest(94073) == 1) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I've got something for you out of the cupboard, and you've got your arms full. Put something down, " +
+				"dear.";
+			close;
+		}
+		mes "He went out the back. He thanked me for the ^0000FFcandle^000000.";
+		mes "I thought I'd be angrier. I've been practicing since the abbey. And then he was just a man with an " +
+			"empty box.";
+		next;
+		mes "[Sister Ilse]";
+		mes "There's a cupboard here with what they used to give people. Medals and things. For " +
+			"^0000FFservices^000000. Have one. You've done more services than any of them.";
+		next;
+		if (!callfunc("F_QuestChoice", 94073, 80, 88))
+			close;
+		completequest 94073;
+		getexp 620000, 520000;
+		callfunc "F_AreaLegacy", "#ThroneLegacy", 2, 600, "The King and the Bearer";
+		callfunc "F_ThroneMarks";
+		callsub S_Paid;
+	}
+	if (checkquest(94074) == -1) {
+		mes "I thought I'd sit down for a bit. Not ^0000FFon^000000 it. Next to it.";
+		callsub S_Paid;
+	}
+	if (checkquest(94074) == 1 && A4Wages == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I've got something for you, and you've got your arms full. Put something down, dear.";
+			close;
+		}
+		completequest 94074;
+		callfunc "F_GetUnique", 61841;	// Cracked Pale Crown
+		getexp 400000, 335000;
+		callfunc "F_AreaLegacy", "#ThroneLegacy", 4, 1000, "The Pale Crown";
+		achievementcomplete 290027;	// Kingbreaker
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "He ^0000FFsigned^000000 for it? Let me see. Oh, he's got a lovely hand.";
+		mes "^777777She tears the top sheet off a very thick book, and folds it up small.^000000 That's one.";
+		next;
+		mes "[Sister Ilse]";
+		mes "There's the oil, and the swans, and that poor boy's buttons. I've got the key and I've got all day. And " +
+			"if anybody wants to come in and be King, they can ^0000FFwait^000000. I've kept the book with the " +
+			"numbers.";
+		next;
+		mes "[Sister Ilse]";
+		mes "You take the crown. It's cracked right through, so it doesn't weigh anything now. I'd only trip on it.";
+		mes "Wear it for ^0000FFfun^000000, dear. That's the only way anybody should. ^777777(It's unidentified: a " +
+			"Magnifier shows its bonuses. You have a new title, \"Kingbreaker\": it's in your achievements.)^000000";
+		close;
+	}
+	if (checkquest(94074) == 1) {
+		if (A4Wages)
+			mes "It's ^0000FFheavy^000000, isn't it? You'd think fourpence wouldn't be. ^777777(Put the wages into " +
+				"the Rider's Coffin on Execution Hill, on Gallows Heath, at (312, 138).)^000000";
+		else
+			mes "It's round the back of the chair, where the curtain used to be. It wasn't even " +
+				"^0000FFlocked^000000. ^777777(The Royal Strongbox is at (192, 118).)^000000";
+		close;
+	}
+	mes "Number ^0000FFfour^000000, I said to them. And they all looked at each other.";
+	next;
+	switch (select("Can you make something of this?", "Aren't you coming home?", "Where did the King go?", "Goodbye")) {
+	case 1:
+		.@g = callfunc("F_TradeFor", "Sister Ilse", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sister Ilse]";
+		mes "There. I learned on altar cloths. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	case 2:
+		mes "[Sister Ilse]";
+		mes "If I get up, dear, somebody will ^0000FFsit down^000000. I know people.";
+		mes "I've got my candle. And the boy comes by in the evenings, and brings his father.";
+		close;
+	case 3:
+		mes "[Sister Ilse]";
+		mes "For a walk. He's got a list of everybody he's ever sent for, and he's going to see where he put them. " +
+			"He said it might take him a while to get to the ^0000FFend^000000 of it.";
+	}
+	close;
+
+// S_Paid: she sends the attached player to pay the first bill.
+S_Paid:
+	next;
+	mes "[Sister Ilse]";
+	mes "There's a strongbox behind the chair. Do you know what's in it? ^0000FFMoney^000000, dear. It's full. It " +
+		"was always full. He could have paid every one of them, on any day he liked. Nobody had ever told him how " +
+		"much.";
+	mes "B. had it all written down for him, and then he couldn't read it out. It takes people like that.";
+	next;
+	mes "[Sister Ilse]";
+	mes "There's one who should go first. Forty years, and fourpence a neck, and a long walk home with nothing on " +
+		"his shoulders.";
+	next;
+	if (select("I'll take it to him:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	A4Wages = 0;
+	setquest 94074;
+	callfunc "F_ThroneMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "Count it out ^0000FFproperly^000000. He'll know.";
+	mes "^777777(Take the headsman's wages out of the Royal Strongbox, behind the throne, at (192, 118). Put them " +
+		"into the Rider's Coffin on Execution Hill, on Gallows Heath, at (312, 138). Then come back here.)^000000";
+	close;
+
+OnInit:
+	// The Staff of Office and the Pale King's Scepter, then the Court Mourning set
+	setarray .Gear, 61839, 61840, 62096, 62097, 62098;
+	setarray .Recipe$, "60893 3 60163 30 60164 15", "60894 3 60164 30 60165 15", "60894 1 60893 1 60163 40",
+		"60893 1 60165 40 60164 20", "60894 1 60165 40 60163 20";
+	cloakonnpc strnpcinfo(0);
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94073) == 2 && checkquest(94074) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(94073) == 1 && A4Heir) || (checkquest(94074) == 1 && A4Wages " +
+		"== 2)";
+	end;
+}
+
+// The headsman's wages (Paid in Full, 94074, A4Wages), and once for each character (A4ThroneBox: 2) what's left over.
+a4_dun04,192,118,4	script	Royal Strongbox	4_STEELBOX,{
+	mes "[Royal Strongbox]";
+	if (checkquest(94074) == -1) {
+		mes "A strongbox with a crown on the lid. Whoever used to sit in front of it has worn a hollow into the back " +
+			"of the throne.";
+		close;
+	}
+	if (!A4Wages) {
+		A4Wages = 1;
+		callfunc "F_ThroneMarks";
+		mes "It's full of fourpences. Somebody has tied them up in bags, one for each year, and written the year on, " +
+			"and who for. There are forty that say ^0000FFHEADSMAN^000000. It takes both arms.";
+		mes "^777777(Put them into the Rider's Coffin on Execution Hill, on Gallows Heath, at (312, 138).)^000000";
+		close;
+	}
+	if (A4ThroneBox & 2) {
+		mes "There are still a great many bags in it. Sister Ilse is looking at you.";
+		close;
+	}
+	if (checkquest(94074) != 2) {
+		mes "You've got your hands full already.";
+		close;
+	}
+	if (!checkweight(60024, 1, 60164, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4ThroneBox |= 2;
+	getitem 60024, 1;	// Gold Key
+	getitem 60164, 10;	// Pale Crest
+	mes "One of the bags has your name on it. It wasn't there before. ^777777\"For carrying. Don't argue. I.\"^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94074) == 1 && !A4Wages";
+	end;
+}
+
+//===== The prince ===========================================
+// A Prince's Due (94075, A4Defied) and Silence the Keening (94076, A4Silenced).
+a4_dun04,14,236,6	script	Prince Florian	4_M_YOUNGKNIGHT,{
+	mes "[Prince Florian]";
+	if (checkquest(94070) != 2) {
+		mes "You're standing on my foot. ... No, you aren't. I keep ^0000FFforgetting^000000.";
+		close;
+	}
+	if (checkquest(94075) == 1 && A4Defied == 2) {
+		callfunc "F_SideDone", 94075, "#ThroneLegacy", 8, 100, "A Prince's Due";
+		callfunc "F_GetUnique", 61837;	// Prince's Signet
+		getexp 230000, 195000;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "And did it ^0000FFhurt^000000? It did, didn't it. I could hear it from here.";
+		mes "That's what I'd have been like. I've thought about it a great deal. I'd have stood there, and he'd have " +
+			"had to look.";
+		next;
+		mes "[Prince Florian]";
+		mes "This is Father's. He took it off to wash my face, and it rolled under the bed, and he never came back " +
+			"for it. It's much too big for me. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94076) == 1 && A4Silenced >= 5) {
+		callfunc "F_SideDone", 94076, "#ThroneLegacy", 16, 100, "Silence the Keening";
+		callfunc "F_GetUnique", 61838;	// Dowager's Mourning Veil
+		getexp 230000, 195000;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "I heard a ^0000FFclock^000000. Just now. I didn't know that we had one.";
+		next;
+		mes "[Prince Florian]";
+		mes "One of them put this over me. She said I must be cold. I don't think I was. But it was nice of her. " +
+			"^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94075) == -1) {
+		mes "I'm Florian. I was going to be King, and then I had a ^0000FFcough^000000.";
+		mes "Father doesn't come in here. He goes past. Nobody has ever told me to kneel, and I don't, and nobody " +
+			"has ever hit me for it. I think they've forgotten that there's anybody in here to hit.";
+		next;
+		mes "[Prince Florian]";
+		mes "I'd have liked to know what it's like. Would you do it twice? ^0000FFProperly.^000000 Not just the " +
+			"once, and then sitting down.";
+		mes "^777777(" + callfunc("F_PowerLine", 84, 86) + ")^000000";
+		next;
+		if (select("I'll do it properly:Not now") == 2)
+			close;
+		A4Defied = 0;
+		setquest 94075;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "[Prince Florian]";
+		mes "Stand up ^0000FFstraight^000000. I'll do it, too.";
+		mes "^777777(Refuse calls until you have all " + $@DefianceMost + " Defiance, and then refuse 2 more. " +
+			"Defiance lasts " + $@DefianceFor + " seconds after the last one, and a death takes it. The Crier's Bell " +
+			"at (50, 274) has a call made at once.)^000000";
+		close;
+	}
+	if (checkquest(94075) == 1) {
+		mes "I counted. That's ^0000FF" + A4Defied + "^000000. The ones before don't count, you weren't cross enough " +
+			"yet.";
+		mes "^777777(You have " + callfunc("F_DefianceNow") + " of " + $@DefianceMost + " Defiance. Once you have " +
+			"all of it, refuse 2 calls. The Crier's Bell is at (50, 274).)^000000";
+		close;
+	}
+	if (checkquest(94076) == -1) {
+		mes "They do that for ^0000FFme^000000, you know. The crying. I've asked them to stop. They can't hear me " +
+			"over it.";
+		next;
+		if (select("I'll make them stop:Not now") == 2)
+			close;
+		A4Silenced = 0;
+		setquest 94076;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+		mes "[Prince Florian]";
+		mes "Only for a minute. I want to hear what it's like when it's ^0000FFquiet^000000.";
+		mes "^777777(Defeat 5 Keening Dowagers before they keen: one does " + $@KeenIn + " seconds after she notices " +
+			"you. Your party's kills count, and nothing takes back what you have.)^000000";
+		close;
+	}
+	if (checkquest(94076) == 1) {
+		mes "^0000FF" + A4Silenced + "^000000 of them stopped in the middle of a breath. I heard it.";
+		mes "^777777(Defeat 5 Keening Dowagers before they keen: one does " + $@KeenIn + " seconds after she notices " +
+			"you.)^000000";
+		close;
+	}
+	if (checkquest(94073) == 2) {
+		mes "There was an ^0000FFold man^000000 here. He sat down on the floor, right where you are, and he didn't " +
+			"say anything for a long time. He's got the same ears as me.";
+		mes "He's coming back tomorrow.";
+		close;
+	}
+	mes "It's very ^0000FFloud^000000 in here when it's quiet.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94070) == 2 && (checkquest(94075) == -1 || (checkquest(94075) " +
+		"== 2 && checkquest(94076) == -1))";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "(checkquest(94075) == 1 && A4Defied == 2) || (checkquest(94076) == 1 && " +
+		"A4Silenced >= 5)";
+	end;
+}
+
+// It opens once for each character (A4ThroneBox: 1).
+a4_dun04,174,254,4	script	Toy Chest	4_TREASURE_BOX,{
+	mes "[Toy Chest]";
+	if (A4ThroneBox & 1) {
+		mes "A wooden sword, and a horse on wheels. The horse has been kissed on the nose until the paint came off.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60165, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4ThroneBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60165, 10;	// Grief Mote
+	mes "A wooden sword, and a horse on wheels, and a crown made of ^0000FFpaper^000000. Somebody has written on the " +
+		"inside of it, very carefully: FLORIAN THE FIRST.";
+	close;
+}
+
+//===== Kills and marks ======================================
+// F_ThroneKill (a kill hook, killhook.txt): a Dowager who never got to keen counts for Silence the Keening (94076),
+// and the Chamberlain for No Bended Knee (94077) if it's somebody who stood up to him in that fight and never knelt.
+function	script	F_ThroneKill	{
+	if (strcharinfo(3) != "a4_dun04")	// they live in the Labyrinth as well
+		return;
+	if (getarg(0) == 31378) {
+		if (!callfunc("F_HasKeened", killedgid))
+			callfunc "F_QuestCount", getarg(4), getarg(5), 94076, "A4Silenced", 5, "Silence the Keening",
+				"Tell Prince Florian (14, 236).", "F_ThroneMarks";
+	} else if (getarg(0) != 31412 && getarg(0) != 31033)
+		return;
+	.@fight = getvariableofnpc(.Fight, "PaleThrone");
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (getarg(0) == 31412 && checkquest(94077) == 1 && A4Unbowed != 1) {
+			if (@stoodto == .@fight && @kneltto != .@fight) {
+				A4Unbowed = 1;
+				dispbottom "No Bended Knee: on your feet, all the way. Tell the Man with a Number (281, 88).", 0xFFE0A0;
+			} else
+				A4Unbowed = 2;
+		}
+		if (getarg(0) == 31033 && checkquest(94073) == 1 && !A4Heir)
+			dispbottom "The King and the Bearer: somebody's clapping, behind the Great Throne (192, 97).", 0xFFE0A0;
+		callfunc "F_ThroneMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_ThroneMarks: marks what the attached player's quests want on the minimap (740 to 746), there or on Gallows Heath,
+// and shows them the Sister Ilse beside the throne once she's there.
+function	script	F_ThroneMarks	{
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_fild01")
+		viewpoint checkquest(94074) == 1 && A4Wages == 1 ? 1 : 2, 312, 138, 746, 0xFFE0A0;
+	if (.@m$ != "a4_dun04")
+		return;
+	viewpoint (checkquest(94070) == 1 && A4Calls != 7) || (checkquest(94075) == 1 && A4Defied < 2) ? 1 : 2, 50, 274,
+		740, 0xFFE0A0;
+	viewpoint (checkquest(94071) == 1 && checkquest(94071, HUNTING) != 2) || (checkquest(94076) == 1 && A4Silenced < 5)
+		? 1 : 2, 100, 250, 741, 0xFF4444;
+	viewpoint checkquest(94071) == 1 && checkquest(94071, HUNTING) == 2 && !A4Veil ? 1 : 2, 83, 230, 742, 0xFFE0A0;
+	viewpoint (checkquest(94072) == 1 && checkquest(94072, HUNTING) != 2) || (checkquest(94077) == 1 && A4Unbowed != 1)
+		? 1 : 2, 270, 95, 743, 0xFF4444;
+	viewpoint (checkquest(94073) == 1 && !A4Heir) || (checkquest(90304) == 1 && checkquest(90304, HUNTING) != 2) ? 1
+		: 2, 192, 97, 744, 0xFF4444;
+	viewpoint checkquest(94074) == 1 && !A4Wages ? 1 : 2, 192, 118, 745, 0xFFE0A0;
+	if ((checkquest(94073) == 1 && A4Heir) || checkquest(94073) == 2)
+		cloakoffnpcself "Sister Ilse#pt3";
+	return;
+}
+
+-	script	PaleThroneMarks	-1,{
+OnPCLoadMapEvent:
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_dun04" || .@m$ == "a4_fild01")
+		callfunc "F_ThroneMarks";
+	end;
+}

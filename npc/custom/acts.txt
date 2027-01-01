@@ -208,7 +208,8 @@ function	script	F_PiecesLeft	{
 		break;
 	case 92059:	// and all eight, for Charting the Dead
 		.@bits = A2Chart;
-		setarray .@at$, "the north", "the Gorgons' ground in the middle", "the southeast", "the west", "the far northwest",
+		setarray .@at$, "the north", "the Gorgons' ground in the middle", "the southeast", "the west", "the far " +
+			"northwest",
 			"the northeast", "the south", "the far southwest";
 		break;
 	case 92060:	// the Kings' Road's statues, in pairs up the avenue
@@ -501,6 +502,55 @@ function	script	F_Waypoints	{
 
 //===== Quest rewards ========================================
 
+// F_QuestPool <min level>, <max level>, <set item>, <array>: fills the array with the uniques, or set items, that drop
+// from monsters of <min level> to <max level> (npc/custom/loot.txt), only those the attached player's job can wear when
+// there are any, and returns how many there are.
+function	script	F_QuestPool	{
+	// Looping over every unique or set item can take more jumps than one script run allows (check_gotocount in
+	// conf/script_athena.conf). F_QuestRoom lifts the limit too, but not every caller runs it first.
+	freeloop(1);
+	if (getarg(2))
+		.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
+	else
+		.@count = getarraysize(getvariableofnpc(.Uniques, "Loot"));
+	for (.@i = 0; .@i < .@count; .@i++) {
+		if (getarg(2)) {
+			.@item = getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i);
+			.@level = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
+		} else {
+			.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
+			.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
+		}
+		// Exclusive uniques drop only from their own monsters.
+		if (.@level < getarg(0) || .@level > getarg(1)
+			|| getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item))
+			continue;
+		.@eligible[getarraysize(.@eligible)] = .@item;
+		if (canwear(.@item))
+			.@wearable[getarraysize(.@wearable)] = .@item;
+	}
+	if (getarraysize(.@wearable))
+		copyarray getarg(3), .@wearable[0], getarraysize(.@wearable);
+	else
+		copyarray getarg(3), .@eligible[0], getarraysize(.@eligible);
+	return getarraysize(.@wearable) ? getarraysize(.@wearable) : getarraysize(.@eligible);
+}
+
+// F_QuestGive <quest>, <item>, <set item>: gives the attached player the unique or set item for a quest, identified and
+// rolled, notes that their account has had it, and tells everybody.
+function	script	F_QuestGive	{
+	.@reward = getarg(1);
+	if (callfunc("F_RollUnique", .@reward, .@id, .@value))
+		getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
+	else
+		getitem2 .@reward, 1, 1, 0, 0, 0, 0, 0, 0;
+	if (getarg(0))
+		#QuestReward[getarg(0)] = 1;
+	announce strcharinfo(0) + " was given " + (getarg(2) ? "a set item" : "a unique item") + ": " +
+		getitemname(.@reward) + "!", bc_all, getarg(2) ? 0x00CC00 : 0xFFAA00;
+	return;
+}
+
 // F_QuestReward <quest>, <min level>, <max level>{, <set item>}: gives the attached player a random unique,
 // identified and rolled, from those that drop from monsters of <min level> to <max level> (npc/custom/loot.txt), and
 // one its job can wear when there is one. With <set item> true, a set item instead. <quest> is the quest's ID
@@ -514,42 +564,41 @@ function	script	F_QuestReward	{
 			+ (.@set ? "set item" : "unique") + ".)^000000";
 		return;
 	}
-	// Looping over every unique or set item can take more jumps than one script run allows (check_gotocount in
-	// conf/script_athena.conf). F_QuestRoom lifts the limit too, but not every caller runs it first.
-	freeloop(1);
-	if (.@set)
-		.@count = getarraysize(getvariableofnpc(.SetItems, "Loot"));
-	else
-		.@count = getarraysize(getvariableofnpc(.Uniques, "Loot"));
-	for (.@i = 0; .@i < .@count; .@i++) {
-		if (.@set) {
-			.@item = getelementofarray(getvariableofnpc(.SetItems, "Loot"), .@i);
-			.@level = getelementofarray(getvariableofnpc(.SetItemMinLevel, "Loot"), .@i);
-		} else {
-			.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
-			.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
-		}
-		// Exclusive uniques drop only from their own monsters.
-		if (.@level < getarg(1) || .@level > getarg(2)
-			|| getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item))
-			continue;
-		.@eligible[getarraysize(.@eligible)] = .@item;
-		if (canwear(.@item))
-			.@wearable[getarraysize(.@wearable)] = .@item;
-	}
-	if (getarraysize(.@wearable))
-		.@reward = .@wearable[rand(getarraysize(.@wearable))];
-	else
-		.@reward = .@eligible[rand(getarraysize(.@eligible))];
-	if (callfunc("F_RollUnique", .@reward, .@id, .@value))
-		getitem3 .@reward, 1, 1, 0, 0, 0, 0, 0, 0, .@id, .@value, .@param;
-	else
-		getitem2 .@reward, 1, 1, 0, 0, 0, 0, 0, 0;
-	if (getarg(0))
-		#QuestReward[getarg(0)] = 1;
-	announce strcharinfo(0) + " was given " + (.@set ? "a set item" : "a unique item") + ": " + getitemname(.@reward) +
-		"!", bc_all, .@set ? 0x00CC00 : 0xFFAA00;
+	.@n = callfunc("F_QuestPool", getarg(1), getarg(2), .@set, .@pool);
+	callfunc "F_QuestGive", getarg(0), .@pool[rand(.@n)], .@set;
 	return;
+}
+
+// F_QuestChoice <quest>, <min level>, <max level>: like F_QuestReward, but the attached player picks one of three
+// uniques. It's always the same three for that quest, account and job, so closing the window and asking again brings no
+// others. Like F_QuestReward it comes before any other item and after F_QuestRoom. Returns false if they'd rather think
+// about it.
+function	script	F_QuestChoice	{
+	if (#QuestReward[getarg(0)]) {
+		mes "^777777(Another of your characters has already been given this quest's unique.)^000000";
+		return true;
+	}
+	.@n = callfunc("F_QuestPool", getarg(1), getarg(2), false, .@pool);
+	.@seed = getcharid(3) % 9973 * 31 + getarg(0);
+	while (.@n && getarraysize(.@choice) < 3) {
+		.@k = .@seed % .@n;
+		.@choice[getarraysize(.@choice)] = .@pool[.@k];
+		deletearray .@pool[.@k], 1;
+		.@n--;
+		.@seed = .@seed * 7 + 5;
+	}
+	mes "^777777(Choose one. Click a name here to see what it does. On the next page, the one you click is " +
+		"yours.)^000000";
+	for (.@i = 0; .@i < getarraysize(.@choice); .@i++) {
+		mes mesitemlink(.@choice[.@i], false);
+		.@menu$ += getitemname(.@choice[.@i]) + ":";
+	}
+	next;
+	.@i = select(.@menu$ + "Let me think about it") - 1;
+	if (.@i == getarraysize(.@choice))
+		return false;
+	callfunc "F_QuestGive", getarg(0), .@choice[.@i], false;
+	return true;
 }
 
 // F_QuestRoom {<heaviest>}: whether the attached player has a free slot and room for the weight of the heaviest unique
@@ -591,7 +640,7 @@ OnInit:
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
 	// against db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4, 29;
-	setarray .Side[1], 120, 70, 75, 69, 30, 24;
+	setarray .Side[1], 120, 70, 75, 77, 30, 24;
 	end;
 
 OnCommand:

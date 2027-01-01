@@ -324,18 +324,20 @@ a4_fire02,225,135,8,8	monster	Ashbound Ronin	31377,8,20000,40000
 a4_fire02,172,40	boss_monster	Slag Wyrm	31411,1,900000
 a4_fire02,140,202	boss_monster	Emberlord	31032,1,1200000
 
-// The Pale Throne (84-86): the act's boss every 5 to 7.5 minutes, before his throne.
-// Wailing Matrons strike with shadow and silence, Throne Guards strike with undeath and stun, and Grief
-// Shades strike as ghosts and curse. The rarer Despairs strike as ghosts, cast Soul Strike and make their
-// targets see things. A few Bloody Knights stay: elsewhere they spawn only rarely.
-a4_dun04,0,0	monster	Wailing Matron	31378,42
-a4_dun04,0,0	monster	Throne Guard	31379,42
-a4_dun04,0,0	monster	Grief Shade	31380,41
-a4_dun04,0,0	monster	Bloody Knight	1268,6
-a4_dun04,0,0	monster	Despair	31381,4
-// A rare one respawns slowly, every 15 minutes.
-a4_dun04,0,0	boss_monster	Pale Chamberlain	31412,1,900000
-a4_dun04,192,72,10,5	boss_monster	Pale King	31033,1,300000,150000
+// The Pale Throne (84-87, #284). Throne Guards and Pallid Shades all over, Keening Dowagers on both sides of the
+// cloister, Knights of the Pale in the galleries, Despairs in the throne hall, the Pale Chamberlain in the antechamber,
+// and the Pale King on his throne. What they do is in pale_throne.txt.
+a4_dun04,0,0	monster	Throne Guard	31379,40
+a4_dun04,0,0	monster	Pallid Shade	31380,40
+a4_dun04,57,236,16,30	monster	Keening Dowager	31378,13,15000,30000
+a4_dun04,110,236,16,30	monster	Keening Dowager	31378,12,15000,30000
+a4_dun04,70,150,16,6	monster	Knight of the Pale	31092,4,30000,60000
+a4_dun04,102,106,16,6	monster	Knight of the Pale	31092,3,30000,60000
+a4_dun04,159,168,22,6	monster	Knight of the Pale	31092,4,30000,60000
+a4_dun04,209,144,22,6	monster	Knight of the Pale	31092,4,30000,60000
+a4_dun04,196,54,40,18	monster	Despair	31381,15,30000,60000
+a4_dun04,270,95	boss_monster	Pale Chamberlain	31412,1,900000
+a4_dun04,192,97	boss_monster	Pale King	31033,1,1800000
 
 // Soulfall. Everything in it attacks on sight, and its maps are crowded.
 

@@ -456,12 +456,12 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[444], 49, 16, 56; setarray $@StarSpotY[444], 148, 98, 198; $@StarSpots[111] = 3;
 	$@StarMaps$[56] = "a4_dun04"; $@StarNames$[56] = "Pale Throne";
 	$@StarRegion[56] = 4; $@StarHunt[56] = 500; $@StarTier[56] = 3;
-	$@StarMobs$[56] = " 31378 31379 31380 1268 31381 ";
-	$@StarBosses$[56] = " 31033 ";
-	$@StarQuests$[56] = "90304"; $@StarQuestCount[56] = 1;
+	$@StarMobs$[56] = " 31379 31380 31378 31092 31381 ";
+	$@StarBosses$[56] = " 31412 31033 ";
+	$@StarQuests$[56] = "90304 94070 94071 94072 94073 94074 94075 94076 94077"; $@StarQuestCount[56] = 9;
 	$@StarChests[56] = 2;
-	setarray $@StarSpotX[448], 239, 130, 47, 111; setarray $@StarSpotY[448], 32, 261, 147, 58; $@StarSpots[112] = 4;
-	setarray $@StarSpotX[452], 193, 261, 163; setarray $@StarSpotY[452], 117, 99, 32; $@StarSpots[113] = 3;
+	setarray $@StarSpotX[448], 243, 130, 71, 199; setarray $@StarSpotY[448], 31, 261, 101, 152; $@StarSpots[112] = 4;
+	setarray $@StarSpotX[452], 275, 169, 225; setarray $@StarSpotY[452], 101, 67, 81; $@StarSpots[113] = 3;
 	$@StarMaps$[57] = "a4_moor"; $@StarNames$[57] = "Cauldron Moor";
 	$@StarRegion[57] = 4; $@StarHunt[57] = 500; $@StarTier[57] = 3;
 	$@StarMobs$[57] = " 31340 31697 31344 31345 31399 ";
@@ -2462,6 +2462,14 @@ function	script	F_StarData	{
 	$@StarQuestName$[94067] = "Gritt's Quota";
 	$@StarQuestName$[94068] = "Rail Rider";
 	$@StarQuestName$[94069] = "No Fusion";
+	$@StarQuestName$[94070] = "The Pale Crown: Into the Court";
+	$@StarQuestName$[94071] = "The Pale Crown: The Dowagers' Grief";
+	$@StarQuestName$[94072] = "The Pale Crown: An Audience";
+	$@StarQuestName$[94073] = "The Pale Crown: The King and the Bearer";
+	$@StarQuestName$[94074] = "The Pale Crown: Paid in Full";
+	$@StarQuestName$[94075] = "A Prince's Due";
+	$@StarQuestName$[94076] = "Silence the Keening";
+	$@StarQuestName$[94077] = "No Bended Knee";
 	$@StarQuestName$[95001] = "The Huntmaster's Stores";
 	$@StarQuestName$[95002] = "Buried on the Ridge";
 	$@StarQuestName$[95003] = "Rimesmith's Steel";
@@ -2597,8 +2605,8 @@ a4_dun02,61,250,0	duplicate(StarChest)	Treasure Chest#a4_dun02_0	1324,8,8
 a4_dun02,130,260,0	duplicate(StarChest)	Treasure Chest#a4_dun02_1	1324,8,8
 a4_dun03,36,31,0	duplicate(StarChest)	Treasure Chest#a4_dun03_0	1324,8,8
 a4_dun03,49,148,0	duplicate(StarChest)	Treasure Chest#a4_dun03_1	1324,8,8
-a4_dun04,239,32,0	duplicate(StarChest)	Treasure Chest#a4_dun04_0	1324,8,8
-a4_dun04,193,117,0	duplicate(StarChest)	Treasure Chest#a4_dun04_1	1324,8,8
+a4_dun04,243,31,0	duplicate(StarChest)	Treasure Chest#a4_dun04_0	1324,8,8
+a4_dun04,275,101,0	duplicate(StarChest)	Treasure Chest#a4_dun04_1	1324,8,8
 a4_moor,111,284,0	duplicate(StarChest)	Treasure Chest#a4_moor_0	1324,8,8
 a4_moor,73,211,0	duplicate(StarChest)	Treasure Chest#a4_moor_1	1324,8,8
 a4_ford,25,61,0	duplicate(StarChest)	Treasure Chest#a4_ford_0	1324,8,8

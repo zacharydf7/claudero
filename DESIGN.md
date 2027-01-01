@@ -2284,17 +2284,29 @@ to the next, so a new player always knows where to go and never has to look up a
   only there: the Hellfire Horseshoes from the Hellfire Mules, the Bullhorn Lance from the Forge Bulls, the Slagplate
   Hauberk from the Slag Constructs, the Magmaheart Wand from the Magma Sprites, the Slagforged Bulwark from the
   Slagforged Colossus and the Serpentfire Bow from the Slag Wyrm.
-- The Pale Throne (levels 84 to 86) has monsters of its own, each with a card. Wailing Matrons strike with shadow and
-  silence, Throne Guards strike with undeath and stun, and Grief Shades strike as ghosts and curse. Despairs spawn in
-  smaller numbers and drop the Throne's chase card; they strike as ghosts, cast Soul Strike and make their targets see
-  things. The Wailing Matron, Throne Guard and Grief Shade cards make the Pale Court set. The Succubi and Abysmal
-  Knights have left the Throne; they still walk the rifts, so their cards keep a source. A few Bloody Knights stay,
-  since elsewhere they spawn only rarely. The Throne's monsters also drop Widow's Lace, Pale Crests and Grief Motes,
-  which Arrow Crafting turns into 35 Arrows of Shadow, 30 Silver Arrows and 30 Immaterial Arrows. A rare monster, the
-  Pale Chamberlain, respawns slowly, every 15 minutes. It strikes with shadow, drains blood, calls Grief Shades at
-  half HP and has a card of its own. Four uniques drop only there: the Matron's Jet Brooch from the Wailing Matrons, the
-  Throne Guard's Saber from the Throne Guards, the Griefwoven Mantle from the Grief Shades and the Chamberlain's Katar
-  from the Pale Chamberlain.
+- The Pale Throne (levels 84 to 87, npc/custom/pale_throne.txt) is the court at the bottom of the Damned City, and the
+  end of Act 4. Its rule is the call to kneel: as long as the Pale Chamberlain is up, the whole court bows every 2
+  minutes, and can't do anything for 4 seconds. A player who sits down meanwhile is safe. One who doesn't is lashed
+  for 20% of Max HP and gets Defiance, 6% more damage for 150 seconds, up to five times. A bell in the cloister has
+  the call made at once.
+- Keening Dowagers, in the cloister, keen 6 seconds after they notice somebody and bring Pallid Shades, which are
+  everywhere like the Throne Guards. Knights of the Pale ride the galleries, and the Despairs, who drop the map's
+  chase card, are in the throne hall.
+- The Pale Chamberlain (15 minutes) makes calls of his own in a fight, and two Knights join him at half his HP. The
+  Pale King (30 minutes, level 87) can't be hurt while his Chamberlain lives. He judges from his throne, comes down
+  and has players kneel, calls his court, and below 15% takes the color out of the hall: everybody loses Max HP until
+  he falls, and after 90 seconds he has it for himself. Each always leaves a piece, and Sister Ilse makes the Staff of
+  Office, the Pale King's Scepter and the Court Mourning set from them and from the court's materials.
+- Sister Ilse's last quest in the act, The Pale Crown (pale_court.txt), ends with B. behind the throne, in an instance
+  (The Bearer, the_bearer.txt). "B." stands for bearer: he's whoever holds the paper. He puts the crown on, inherits
+  what the court owes, and fights with what he bought from four of the act's fallen. The crown cracks, and he gets
+  away. The quest's fourth part lets the player choose one of three uniques (F_QuestChoice in acts.txt), and its fifth
+  pays the headsman.
+- The court's monsters also drop Widow's Lace, Pale Crests and Grief Motes, which Arrow Crafting turns into 35 Arrows
+  of Shadow, 30 Silver Arrows and 30 Immaterial Arrows. Four uniques drop only there: the Matron's Jet Brooch from the
+  Keening Dowagers, the Throne Guard's Saber from the Throne Guards, the Griefwoven Mantle from the Pallid Shades and
+  the Chamberlain's Katar from the Pale Chamberlain. The Keening Dowager, Throne Guard and Pallid Shade cards make the
+  Pale Court set.
 - Act 5 is the climb to the gods, for levels 87 to 99. Once a character has beaten the Pale King, the Caravan Masters
   also travel to Skyreach, a mountain town at the foot of the climb. The road runs from Windscar Heights over
   Cloudbreak Ridge, up through the ice caves of Rimeholt to the Allfather's Temple, then across the Einherjar Forge,

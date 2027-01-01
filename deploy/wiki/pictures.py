@@ -152,6 +152,8 @@ PLACES = {
     'city-fennick': ('damned_court', 'Fennick'), 'city-ysolde': ('damned_pit', 'Ysolde the Unbeaten'),
     'deep-ilse': ('burning_mine', 'Sister Ilse#bm1'), 'deep-gritt': ('burning_mine', 'Gritt'),
     'deep-bram': ('burning_forge', 'Bram'),
+    'pale-ilse': ('pale_court', 'Sister Ilse#pt1'), 'pale-florian': ('pale_court', 'Prince Florian'),
+    'pale-number': ('pale_court', 'Man with a Number'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -233,6 +235,8 @@ def pictures():
     all_of['deep-colossus'] = wild('a4_fire01', 46, 50, '1668')
     all_of['deep-wyrm'] = wild('a4_fire02', 172, 40, '2068')
     all_of['deep-emberlord'] = wild('a4_fire02', 140, 202, '1832')
+    all_of['pale-chamberlain'] = wild('a4_dun04', 270, 95, '2923')
+    all_of['pale-king'] = wild('a4_dun04', 192, 97, '1373')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

@@ -14248,6 +14248,23 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Pale Chamberlain and the Pale King leave these (npc/custom/pale_throne.txt); Sister Ilse works them.
+  - Id: 60893
+    AegisName: Chamberlains_Staff_Ferrule
+    Name: Chamberlain's Staff Ferrule
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60894
+    AegisName: Shard_of_the_Pale_Crown
+    Name: Shard of the Pale Crown
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14277,6 +14294,39 @@ Body:
       bonus bMatk,20;
       bonus2 bAddEle,Ele_Fire,20;
       bonus2 bMagicAddEle,Ele_Fire,20;
+  # The Pale Throne (npc/custom/pale_throne.txt, #284)
+  - Id: 63597
+    AegisName: Knight_of_the_Pale_Card
+    Name: Knight of the Pale Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,2;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Dark,12;
+  - Id: 63598
+    AegisName: Pale_King_Card
+    Name: Pale King Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bStr,3;
+      bonus bInt,3;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bResEff,Eff_Stun,3000;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -19155,8 +19205,8 @@ Body:
       bonus bCritAtkRate,15;
       bonus2 bAddRace,RC_DemiHuman,10;
   - Id: 63110
-    AegisName: Wailing_Matron_Card
-    Name: Wailing Matron Card
+    AegisName: Keening_Dowager_Card
+    Name: Keening Dowager Card
     Type: Card
     Buy: 17000
     Weight: 10
@@ -19186,8 +19236,8 @@ Body:
       bonus2 bSubRace,RC_Undead,15;
       bonus bMaxHPrate,5;
   - Id: 63112
-    AegisName: Grief_Shade_Card
-    Name: Grief Shade Card
+    AegisName: Pallid_Shade_Card
+    Name: Pallid Shade Card
     Type: Card
     Buy: 16800
     Weight: 10
@@ -43159,6 +43209,148 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61837
+    AegisName: Princes_Signet
+    Name: Prince's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bInt,4; bonus bVit,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61838
+    AegisName: Dowagers_Mourning_Veil
+    Name: Dowager's Mourning Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 85
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bInt,4; bonus bMdef,5;
+      bonus2 bSubEle,Ele_Dark,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61839
+    AegisName: Staff_of_Office
+    Name: Staff of Office
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Undead,10;
+      autobonus "{ bonus2 bMagicAddClass,Class_All,12; bonus bVariableCastrate,-20; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SIGHT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61840
+    AegisName: Pale_Kings_Scepter
+    Name: Pale King's Scepter
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 190
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,4;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus3 bAutoSpell,"PA_PRESSURE",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61841
+    AegisName: Cracked_Pale_Crown
+    Name: Cracked Pale Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Dark,5;
+      autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -45998,6 +46190,79 @@ Body:
       .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62093) && !isequipped(62094)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62096
+    AegisName: Court_Mourning_Coat
+    Name: Court Mourning Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62097
+    AegisName: Court_Mourning_Shawl
+    Name: Court Mourning Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62098
+    AegisName: Court_Mourning_Shoes
+    Name: Court Mourning Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096) && !isequipped(62097)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -99785,6 +100050,419 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688371
+    AegisName: Princes_Signet_S1
+    Original: Princes_Signet
+    Name: Prince's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bInt,4; bonus bVit,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688372
+    AegisName: Princes_Signet_S2
+    Original: Princes_Signet
+    Name: Prince's Signet
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bInt,4; bonus bVit,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688381
+    AegisName: Dowagers_Mourning_Veil_S1
+    Original: Dowagers_Mourning_Veil
+    Name: Dowager's Mourning Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 85
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bInt,4; bonus bMdef,5;
+      bonus2 bSubEle,Ele_Dark,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688382
+    AegisName: Dowagers_Mourning_Veil_S2
+    Original: Dowagers_Mourning_Veil
+    Name: Dowager's Mourning Veil
+    Type: Armor
+    Buy: 23000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 85
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,5;
+      bonus bInt,4; bonus bMdef,5;
+      bonus2 bSubEle,Ele_Dark,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688392
+    AegisName: Staff_of_Office_S2
+    Original: Staff_of_Office
+    Name: Staff of Office
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Undead,10;
+      autobonus "{ bonus2 bMagicAddClass,Class_All,12; bonus bVariableCastrate,-20; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SIGHT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688393
+    AegisName: Staff_of_Office_S3
+    Original: Staff_of_Office
+    Name: Staff of Office
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Undead,10;
+      autobonus "{ bonus2 bMagicAddClass,Class_All,12; bonus bVariableCastrate,-20; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SIGHT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688394
+    AegisName: Staff_of_Office_S4
+    Original: Staff_of_Office
+    Name: Staff of Office
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 86
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Undead,10;
+      autobonus "{ bonus2 bMagicAddClass,Class_All,12; bonus bVariableCastrate,-20; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SIGHT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688401
+    AegisName: Pale_Kings_Scepter_S1
+    Original: Pale_Kings_Scepter
+    Name: Pale King's Scepter
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 190
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,4;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus3 bAutoSpell,"PA_PRESSURE",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688402
+    AegisName: Pale_Kings_Scepter_S2
+    Original: Pale_Kings_Scepter
+    Name: Pale King's Scepter
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 190
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,4;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus3 bAutoSpell,"PA_PRESSURE",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688403
+    AegisName: Pale_Kings_Scepter_S3
+    Original: Pale_Kings_Scepter
+    Name: Pale King's Scepter
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 190
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,4;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus3 bAutoSpell,"PA_PRESSURE",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688404
+    AegisName: Pale_Kings_Scepter_S4
+    Original: Pale_Kings_Scepter
+    Name: Pale King's Scepter
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 190
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,4;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12;
+      bonus3 bAutoSpell,"PA_PRESSURE",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688411
+    AegisName: Cracked_Pale_Crown_S1
+    Original: Cracked_Pale_Crown
+    Name: Cracked Pale Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Dark,5;
+      autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688412
+    AegisName: Cracked_Pale_Crown_S2
+    Original: Cracked_Pale_Crown
+    Name: Cracked Pale Crown
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bAllStats,3;
+      bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Dark,5;
+      autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -106716,6 +107394,162 @@ Body:
       .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62093) && !isequipped(62094)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690962
+    AegisName: Court_Mourning_Coat_S2
+    Original: Court_Mourning_Coat
+    Name: Court Mourning Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690963
+    AegisName: Court_Mourning_Coat_S3
+    Original: Court_Mourning_Coat
+    Name: Court Mourning Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690971
+    AegisName: Court_Mourning_Shawl_S1
+    Original: Court_Mourning_Shawl
+    Name: Court Mourning Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690972
+    AegisName: Court_Mourning_Shawl_S2
+    Original: Court_Mourning_Shawl
+    Name: Court Mourning Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690981
+    AegisName: Court_Mourning_Shoes_S1
+    Original: Court_Mourning_Shoes
+    Name: Court Mourning Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096) && !isequipped(62097)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690982
+    AegisName: Court_Mourning_Shoes_S2
+    Original: Court_Mourning_Shoes
+    Name: Court Mourning Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62096) && !isequipped(62097)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -128999,9 +129833,9 @@ Body:
       bonus bCritAtkRate,18;
       bonus2 bAddRace,RC_DemiHuman,12;
   - Id: 73110
-    AegisName: Foil_Wailing_Matron_Card
-    Name: Foil Wailing Matron Card
-    Original: Wailing_Matron_Card
+    AegisName: Foil_Keening_Dowager_Card
+    Name: Foil Keening Dowager Card
+    Original: Keening_Dowager_Card
     Type: Card
     Buy: 17000
     Weight: 10
@@ -129034,9 +129868,9 @@ Body:
       bonus2 bSubRace,RC_Undead,18;
       bonus bMaxHPrate,6;
   - Id: 73112
-    AegisName: Foil_Grief_Shade_Card
-    Name: Foil Grief Shade Card
-    Original: Grief_Shade_Card
+    AegisName: Foil_Pallid_Shade_Card
+    Name: Foil Pallid Shade Card
+    Original: Pallid_Shade_Card
     Type: Card
     Buy: 16800
     Weight: 10
@@ -136557,6 +137391,42 @@ Body:
       bonus bMatk,24;
       bonus2 bAddEle,Ele_Fire,24;
       bonus2 bMagicAddEle,Ele_Fire,24;
+  - Id: 73597
+    AegisName: Foil_Knight_of_the_Pale_Card
+    Name: Foil Knight of the Pale Card
+    Original: Knight_of_the_Pale_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Dark,14;
+  - Id: 73598
+    AegisName: Foil_Pale_King_Card
+    Name: Foil Pale King Card
+    Original: Pale_King_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus bInt,4;
+      bonus2 bAddRace,RC_Undead,12;
+      bonus2 bMagicAddRace,RC_Undead,12;
+      bonus2 bResEff,Eff_Stun,3600;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -155537,9 +156407,9 @@ Body:
       bonus bCritAtkRate,21;
       bonus2 bAddRace,RC_DemiHuman,14;
   - Id: 83110
-    AegisName: Elite_Wailing_Matron_Card
-    Name: Elite Wailing Matron Card
-    Original: Wailing_Matron_Card
+    AegisName: Elite_Keening_Dowager_Card
+    Name: Elite Keening Dowager Card
+    Original: Keening_Dowager_Card
     Type: Card
     Buy: 17000
     Weight: 10
@@ -155572,9 +156442,9 @@ Body:
       bonus2 bSubRace,RC_Undead,21;
       bonus bMaxHPrate,7;
   - Id: 83112
-    AegisName: Elite_Grief_Shade_Card
-    Name: Elite Grief Shade Card
-    Original: Grief_Shade_Card
+    AegisName: Elite_Pallid_Shade_Card
+    Name: Elite Pallid Shade Card
+    Original: Pallid_Shade_Card
     Type: Card
     Buy: 16800
     Weight: 10
@@ -156142,24 +157012,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83158
-    AegisName: Elite_Pale_Chamberlain_Card
-    Name: Elite Pale Chamberlain Card
-    Original: Pale_Chamberlain_Card
-    Type: Card
-    Buy: 17200
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,11;
-      bonus2 bSubRace,RC_Demon,21;
-      bonus2 bSubEle,Ele_Dark,14;
-      bonus bVit,5;
-      bonus bMdef,7;
   - Id: 83159
     AegisName: Elite_Thunderhead_Owl_Card
     Name: Elite Thunderhead Owl Card
@@ -161459,6 +162311,22 @@ Body:
       bonus bVit,5;
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Fire,16;
+  - Id: 83597
+    AegisName: Elite_Knight_of_the_Pale_Card
+    Name: Elite Knight of the Pale Card
+    Original: Knight_of_the_Pale_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Dark,16;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

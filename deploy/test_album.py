@@ -190,6 +190,19 @@ class BookTests(unittest.TestCase):
         self.assertGreater(len(combined), 100)
         self.assertEqual([], sorted(card for card in combined if '"^2E8B57' not in texts.get(card, '')))
 
+    def test_set_lines_should_name_cards_there_are_when_given_every_cards_text(self):
+        info = (books.ROOT / 'client-patch/SystemEN/itemInfo_C.lua').read_bytes().decode('cp949').replace('\\', '')
+        cards = set(re.findall(r'\bidentifiedDisplayName = "(.*?) Card"', info))
+        lines = set(re.findall(r'\^2E8B57[^":]*? set, with the ([^":]*?) Cards?:', info))
+        self.assertGreater(len(lines), 200)
+        for line in lines:
+            *some, last = line.split(', ')
+            # the last two are joined by "and", which a card's own name can have in it as well
+            pairs = [last.split(' and ', 1)] if ' and ' in last and last not in cards else [[last]]
+            pairs += [last.rsplit(' and ', 1)]
+            with self.subTest(line):
+                self.assertTrue(set(some) <= cards and any(set(pair) <= cards for pair in pairs))
+
     def test_album_sets_should_leave_four_cards_for_bounties_when_given_the_rare_spawns(self):
         # F_CardBountyPick names four different cards, and may have only one started set to pick from.
         script = (books.ROOT / 'npc/custom/album_sets.txt').read_text(encoding='utf-8')

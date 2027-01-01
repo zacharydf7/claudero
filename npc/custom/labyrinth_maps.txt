@@ -36,7 +36,7 @@ function	script	F_LabFloor	{
 		break;
 	case 3:	// The Labyrinth F3 (a4_dun04)
 		'Map$ = "lab_f3";
-		setarray 'Mobs, 31378, 31379, 31380, 1268;
+		setarray 'Mobs, 31379, 31380, 31378, 31092, 31381;
 		'BossId = 31440;	// Memory Eater
 		'BossHp = 0;
 		'BossPays = 0;

@@ -1791,6 +1791,8 @@
 63594#Unchained#
 63595#Fused#
 63596#Emberforged#
+63597#Galleried#
+63598#Pale#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2680,6 +2682,7 @@
 83155#Headsman's#
 83156#Slagforged#
 83157#Molten#
+83158#Courtly#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4030,6 +4033,8 @@
 73594#Unchained#
 73595#Fused#
 73596#Emberforged#
+73597#Galleried#
+73598#Pale#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5223,7 +5228,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83158#Courtly#
 83159#Thunderhead#
 83160#Squallborn#
 83161#Frostvein#
@@ -5552,6 +5556,7 @@
 83593#Cheering#
 83594#Unchained#
 83595#Fused#
+83597#Galleried#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

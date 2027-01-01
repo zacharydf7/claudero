@@ -37,10 +37,13 @@ class ActQuestTests(unittest.TestCase):
         # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
         # address in Selvage is looked for in Evenfall (A6Address), and Harbard's order there is made at the mill (A6Hired and
         # A6Iron). Liv counts Tarry's seconds from A6Since, which the Ghostwriter sets when he finishes her quest.
-        # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors, and A4DeepBox for each of the
-        # Burning Deep's, on two.
-        shared = {'A1Pilgrim', 'A4CityBox', 'A4DeepBox', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried',
-                  'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+        # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors, and A4DeepBox for each
+        # of the Burning Deep's, on two. The Pale Throne's quests are given in one script (pale_court.txt), and the
+        # court counts for them in another (pale_throne.txt: A4Calls and A4Defied). Their last parts end in the
+        # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages).
+        shared = {'A1Pilgrim', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir', 'A4Wages', 'A4Open',
+                  'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address',
+                  'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
@@ -51,11 +54,12 @@ class ActQuestTests(unittest.TestCase):
 
     def test_quest_rewards_should_wait_for_room_when_a_script_gives_one(self):
         # A reward that doesn't fit is lost, and it's given once for each account. The cases of a switch share one check.
+        # F_QuestReward rolls one, and F_QuestChoice lets the player pick.
         found = 0
         for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
             for body in re.split(r'(?m)^}$', path.read_text(encoding='utf-8')):
                 checked = False
-                for before in re.split(r'callfunc "F_QuestReward"', body)[:-1]:
+                for before in re.split(r'callfunc ?\(?"F_Quest(?:Reward|Choice)"', body)[:-1]:
                     found += 1
                     guard = re.search('"F_QuestRoom"|"F_SideDone"', before)
                     with self.subTest(path.name, quest=re.findall(r'completequest ([^;]+);', before)[-1:]):
