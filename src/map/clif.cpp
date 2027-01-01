@@ -937,8 +937,9 @@ void clif_dropflooritem( const flooritem_data* fitem, bool canShowEffect ){
 			p.showdropeffect = 0;
 			p.dropeffectmode = DROPEFFECT_NONE;
 		}
-		// Custom: a rare drop without a beam of its own gets a blue one (#302).
-		if( p.showdropeffect == 0 && pc_is_rare_drop( fitem->drop_rate ) ){
+		// Custom: a monster's rare drop without a beam of its own gets a blue one (#302). The extra loot that scripts add
+		// has no monster here and gets none (#344).
+		if( p.showdropeffect == 0 && fitem->mob_id != 0 && pc_is_rare_drop( fitem->drop_rate ) ){
 			p.showdropeffect = 1;
 			p.dropeffectmode = DROPEFFECT_BLUE_PILLAR - 1;
 		}

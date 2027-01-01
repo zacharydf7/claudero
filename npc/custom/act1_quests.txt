@@ -87,9 +87,9 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 			break;
 		case 4:
 			mes "[Camp Elder]";
-			mes "Gear often drops with bonuses, and a pillar of light shows how many: ^0000FFblue^000000 for one, " +
-				"^CCAA00yellow^000000 for two and ^AA00FFpurple^000000 for three or more. Anything else under a blue " +
-				"pillar is a rare find.";
+			mes "Gear often drops with bonuses, up to four of them. Nothing on the ground tells you which pieces " +
+				"have them, so pick gear up and identify it. A pillar of light is only for the best finds, such as " +
+				"cards and treasures.";
 			next;
 			mes "[Camp Elder]";
 			mes "Now and then something rarer drops: a ^FF8800unique^000000, with a power no other item has, or a " +
@@ -103,7 +103,7 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 			next;
 			mes "[Camp Elder]";
 			mes "If the pickup messages crowd your chat, hide them in the chat window's settings and use " +
-				"@rareloot: it tells you only about items that drop less than 1% of the time.";
+				"@rareloot: it tells you only about items that drop less than 0.5% of the time.";
 			next;
 			break;
 		case 5:

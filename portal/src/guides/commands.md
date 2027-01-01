@@ -37,7 +37,7 @@ Every command the server adds for players, in one place. Type them in the chat b
   guide](/guide/rifts#finding-a-map).
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
-- `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time.
+- `@rareloot`: turns on or off a chat line for each item you get that drops less than 0.5% of the time.
 - `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short
   of.
 - `@market`: takes you to the Market Square, though not while you're dead or from maps you can't teleport out of.

@@ -85,11 +85,36 @@ class ZenyTests(unittest.TestCase):
         for items, pillar in (TREASURES[:half], 'YELLOW_PILLAR'), (TREASURES[half:], 'RED_PILLAR'):
             self.assertEqual({self.ITEMS[item]['Flags']['DropEffect'] for item in items}, {pillar})
 
+    def test_pillars_of_light_should_mark_only_the_best_finds_when_dropped(self):
+        shards = [60005, 60007]  # Radiant and Corruption
+        for item in self.ITEMS.values():
+            if (item.get('Flags') or {}).get('DropEffect', 'CLIENT') != 'CLIENT' and item['Type'] != 'Card':
+                original = self.BY_AEGIS[item['Original']] if 'Original' in item else item['Id']
+                with self.subTest(item['Name']):
+                    self.assertTrue(61000 <= original < 63000 or original in TREASURES + shards)
+        # A drop's bonuses give it none, and the guides say how rare anything else has to be.
+        self.assertIn('\nrndopt_drop_pillar: off\n', (ROOT / 'conf/import/battle_conf.txt').read_text(encoding='utf-8'))
+        code = (ROOT / 'src/map/pc.cpp').read_text(encoding='utf-8')
+        rare = re.search(r'return drop_rate > 0 && drop_rate < (\d+);', code)
+        self.assertIn(f'if it drops less than {int(rare[1]) / 100:g}% of the time', ' '.join(GUIDE.split()))
+
     def test_guide_should_give_every_valuable_its_price_when_given_the_loot_guide(self):
         for item in VALUABLES:
             name, zeny = self.ITEMS[item]['Name'], f'{self.sells(self.ITEMS[item]):,}'
             with self.subTest(name):
                 self.assertRegex(GUIDE, rf'{re.escape(name)}(?: \||,) {zeny} \|')
+
+    def test_guide_should_give_the_servers_chances_when_given_what_drops_a_valuable(self):
+        by_aegis = {name.lower(): i for name, i in self.BY_AEGIS.items()}
+        for item in set(VALUABLES) - set(TREASURES):
+            name = self.ITEMS[item]['Name']
+            chances = {hunt.drop_rate(drop['Rate'], self.ITEMS[item], mob, False, self.SETTINGS) / 100
+                       for mob in self.MOBS.values() for drop in mob.get('Drops') or []
+                       if by_aegis.get(drop['Item'].lower()) == item}
+            said = {float(n) for row in re.findall(rf'^\|.*\| {re.escape(name)} \|.*$', GUIDE, re.M)
+                    for n in re.findall(r'([\d.]+)%', row)}
+            with self.subTest(name):
+                self.assertLessEqual(said, chances)
 
 
 if __name__ == '__main__':

@@ -104,6 +104,14 @@ and exciting to see.
   their bonuses rolled and are announced the same way, though not when they drop from quest waves. Finding one doesn't
   reset the bad-luck count. All of a player's Item Find raises their chance, not only what they wear.
 - Rare drops should be noticeable when they happen, through server announcements, effects or colored names.
+- What ordinary monsters have on their own lists drops at 2x, and what bosses have at 1x (#344; loot was at 3x and 2x
+  before). What buys gear outright kept its pace through higher rates of its own: the Vacancy's and the Last Anvil's
+  Tempering Stones, Moon Shards and the trophies that go with them, Sun Coins, Illusion Stones and what Bangungot drops.
+  Fetch quests that would have taken much longer got quest drops (db/import/quest_db.yml), which go straight into the
+  bag.
+- A pillar of light is for what's worth walking back for: uniques, set items, cards, Radiant and Corruption Shards,
+  treasures, and whatever a monster drops less than 0.5% of the time. Nothing else gets one (#344), since a screen full
+  of them says nothing. @rareloot goes by the same 0.5%.
 - Most loot can drop from almost any monster, at different rates. Beyond its own drop list, each monster rolls on
   shared pools chosen by its level, so higher-tier pools are gated by monster level and the rarest chase items can
   come from any monster strong enough to roll them.
@@ -222,9 +230,9 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 Crafting should feel like Path of Exile 2's currencies: shards that drop as loot and change an item's bonuses at
 random, so gear keeps improving between drops and there's a reason to keep every plain item.
 
-- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, matching its drop pillar. Every bonus
-  should be worth having, even at the bottom of its range (no stat below +5), and a Rare rolls each value twice and
-  keeps the better.
+- An item is Normal with no bonuses, Magic with 1 or 2 and Rare with 3 or 4, and no pillar of light shows which (#344).
+  Every bonus should be worth having, even at the bottom of its range (no stat below +5), and a Rare rolls each value
+  twice and keeps the better.
 - Crafting has to beat what drops (#73): a bonus added or rerolled by a shard rolls from the middle of the drop range
   to a quarter past its top, so crafting is the only way past the top of the drop range.
 - Essences add bonuses no drop has: movement speed on shoes, a bolt cast on attack on weapons, and Kyrie Eleison cast
@@ -250,9 +258,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
   included: nothing else (25%), an extra bonus no other shard gives (35%), every bonus half again past its
   range (20%), every bonus rerolled (10%) or a curse (10%). Its line takes the item's fifth bonus slot, shows in the
   item's bonuses as "Corrupted", and no shard changes a corrupted item again.
-- Rarer shards drop less often. Shards show a pillar of light: blue for the common Awakening Shard (the same as
-  gear with 1 bonus), green for rarer ones and red for the rarest. Tempering Stones show the same colors by rarity:
-  blue for Rough and plain, green for Fine and Flawless, and red for Divine.
+- Rarer shards drop less often. Only the two rarest, Radiant and Corruption, show a pillar of light (#344).
 - One Artisan in each camp does every gear job from one menu: crafting with shards, refining, salvaging, trading four
   of a shard for one of the next kind up, pulling cards, trading shards for Marks and repairing broken gear, which is free
   (#225). Shard crafting works on equipped items for now; a proper item window can come later.
@@ -853,9 +859,9 @@ to the next, so a new player always knows where to go and never has to look up a
   the Gaol set from the crypt (Undead and Ghost) and the Court set from the Lady's court (Demon and Fire). Each set has
   three pieces, one of them an accessory; each piece takes 30 of one material and 10 of another, and all three add a set
   bonus. For 5 Moon Shards she makes a worn piece Moonlit, its stronger version, keeping its refine, cards and options;
-  plain and Moonlit pieces mix in the set. Moon-touched elites drop one Moon Shard each, the Giant Dragonfly (20%),
-  Deadeye Warden (30%) and Crypt Warden (50%) drop them too, and Ilse makes one from 30 Moonstone Chips. The three
-  guardians also drop a trophy (30%, 30% and 50%), and 3 trophies and 3 Moon Shards make its accessory: the Dragonwing
+  plain and Moonlit pieces mix in the set. Moon-touched elites drop one Moon Shard each, the Giant Dragonfly (40%),
+  Deadeye Warden (90%) and Crypt Warden (always) drop them too, and Ilse makes one from 30 Moonstone Chips. The three
+  guardians also drop a trophy (60%, 90% and always), and 3 trophies and 3 Moon Shards make its accessory: the Dragonwing
   Brooch, Deadeye Charm and Warden's Seal. The Giant Dragonfly has its own card now (AGI +8, ASPD +8% on a garment), and
   Ink Sacs replace Squid Ink in its tomb, Moon Fox Tails replace Nine Tails in the Hatter's Foxtail and Kitsune Mask.
 - The Hollows have two side quests on each floor (#203, 91066 to 91073, 100 Legacy XP each through #HollowsLegacy):

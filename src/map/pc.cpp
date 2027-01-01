@@ -6912,12 +6912,12 @@ bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, 
 }
 
 /**
- * Whether an item is a rare drop, one under 1%, for its beam of light (clif_dropflooritem) and @rareloot.
+ * Whether an item is a rare drop, one under 0.5%, for its beam of light (clif_dropflooritem) and @rareloot.
  * @param drop_rate: Its chance to drop, out of 10000; 0 if not known, which counts as not rare
  */
 bool pc_is_rare_drop(uint32 drop_rate)
 {
-	return drop_rate > 0 && drop_rate < 100;
+	return drop_rate > 0 && drop_rate < 50;
 }
 
 /**

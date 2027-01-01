@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover -s deploy -p "test_*.py" """
 import importlib.util
+import json
 import re
 import unittest
 from pathlib import Path
@@ -8,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location('acts_build', ROOT / 'deploy/acts/build.py')
 acts_build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(acts_build)
+_spec = importlib.util.spec_from_file_location('hunt_build', ROOT / 'deploy/hunt/build.py')
+hunt = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(hunt)
 
 
 def table(name):
@@ -42,6 +46,25 @@ class ActQuestTests(unittest.TestCase):
                 scripts.setdefault(name, set()).add(path.name)
         self.assertGreater(len(scripts), 40)
         self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
+
+    def test_fetch_quests_should_take_at_most_35_kills_when_hunting_the_monster_that_drops_most(self):
+        mobs, settings = hunt.bestiary.monsters(), hunt.battle_settings()
+        items, by_aegis = hunt.item_table()
+        by_aegis = {name.lower(): i for name, i in by_aegis.items()}
+        quests = {quest['Id']: quest for quest in hunt.load('db/import/quest_db.yml')}
+        for act in json.loads((ROOT / 'portal/src/acts.json').read_text(encoding='utf-8'))['acts']:
+            for quest in act['quests']:
+                extra = {(drop.get('Mob'), by_aegis[drop['Item'].lower()]): drop['Rate']
+                         for drop in quests[quest['id']].get('Drops') or []}
+                for item, amount, *_ in quest.get('items') or []:
+                    chances = [hunt.drop_rate(drop['Rate'], items[item], mob, False, settings)
+                               + extra.get((mob['AegisName'], item), 0)
+                               for mob in mobs.values() if mob.get('Class') != 'Boss' and mob['Id'] > 30000
+                               for drop in mob.get('Drops') or [] if by_aegis.get(drop['Item'].lower()) == item]
+                    if chances:
+                        with self.subTest(quest['title'], item=items[item]['Name']):
+                            most = 45 if quest['title'] == 'Paid in Full' else 35
+                            self.assertLessEqual(amount * 10000 / max(chances), most)
 
     def test_act_progress_should_count_every_side_quest_when_given_quest_db(self):
         for act, count in enumerate(table('Side'), 1):

@@ -1797,16 +1797,13 @@ Body:
       autobonus "{ bonus bLuk,60; }",15,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_MVP; }";
     UnEquipScript: ""
   # Crafting shards (npc/custom/crafting.txt), dropped by npc/custom/loot.txt; also a currency between players, so NPC
-  # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua. Shards show a pillar
-  # of light when dropped: blue for the common Awakening Shard, green for rarer ones and red for the rarest.
+  # shops don't buy them. Client names and sprites are in client-patch/SystemEN/itemInfo_C.lua.
   - Id: 60001
     AegisName: Awakening_Shard
     Name: Awakening Shard
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: BLUE_PILLAR
     Trade:
       NoSell: true
   - Id: 60002
@@ -1815,8 +1812,6 @@ Body:
     Type: Etc
     Buy: 400
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60003
@@ -1825,8 +1820,6 @@ Body:
     Type: Etc
     Buy: 800
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60004
@@ -1835,8 +1828,6 @@ Body:
     Type: Etc
     Buy: 600
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60005
@@ -1865,8 +1856,6 @@ Body:
     Type: Etc
     Buy: 1200
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   # Essences (#73): the Artisan makes them from shards and Shard Dust and sets each into worn gear (crafting.txt).
@@ -1917,8 +1906,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60187
@@ -1927,8 +1914,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60188
@@ -1937,8 +1922,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60189
@@ -1947,8 +1930,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60190
@@ -1957,8 +1938,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60191
@@ -1967,8 +1946,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60192
@@ -1977,8 +1954,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60193
@@ -1987,8 +1962,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60194
@@ -1997,8 +1970,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60195
@@ -2007,8 +1978,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60196
@@ -2017,8 +1986,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60197
@@ -2027,8 +1994,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60198
@@ -2037,8 +2002,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60199
@@ -2047,8 +2010,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60200
@@ -2057,8 +2018,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60201
@@ -2067,8 +2026,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60202
@@ -2077,8 +2034,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60203
@@ -2087,8 +2042,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60204
@@ -2097,8 +2050,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60205
@@ -2107,8 +2058,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   # Skill Catalysts (#183): dropped by elites, mini-bosses and MVPs; the Artisan adds one to a shard for a bonus to one
@@ -2119,8 +2068,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60407
@@ -2129,8 +2076,6 @@ Body:
     Type: Etc
     Buy: 100
     Weight: 1
-    Flags:
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   # Salvaged from gear by the Salvager (npc/custom/crafting.txt) and traded back to it for shards. NPC shops don't
@@ -2220,8 +2165,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60210
     AegisName: Waystone_2
     Name: Waystone (Tier 2)
@@ -2233,8 +2176,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60211
     AegisName: Waystone_3
     Name: Waystone (Tier 3)
@@ -2246,8 +2187,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60212
     AegisName: Waystone_4
     Name: Waystone (Tier 4)
@@ -2259,8 +2198,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60213
     AegisName: Waystone_5
     Name: Waystone (Tier 5)
@@ -2272,8 +2209,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60474
     AegisName: Waystone_6
     Name: Waystone (Tier 6)
@@ -2285,8 +2220,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60475
     AegisName: Waystone_7
     Name: Waystone (Tier 7)
@@ -2298,8 +2231,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60476
     AegisName: Waystone_8
     Name: Waystone (Tier 8)
@@ -2311,8 +2242,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60477
     AegisName: Waystone_9
     Name: Waystone (Tier 9)
@@ -2324,8 +2253,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60478
     AegisName: Waystone_10
     Name: Waystone (Tier 10)
@@ -2337,8 +2264,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60546
     AegisName: Waystone_11
     Name: Waystone (Tier 11)
@@ -2350,8 +2275,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60547
     AegisName: Waystone_12
     Name: Waystone (Tier 12)
@@ -2363,8 +2286,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60548
     AegisName: Waystone_13
     Name: Waystone (Tier 13)
@@ -2376,8 +2297,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60549
     AegisName: Waystone_14
     Name: Waystone (Tier 14)
@@ -2389,8 +2308,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60550
     AegisName: Waystone_15
     Name: Waystone (Tier 15)
@@ -2402,8 +2319,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60551
     AegisName: Waystone_16
     Name: Waystone (Tier 16)
@@ -2415,8 +2330,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60552
     AegisName: Waystone_17
     Name: Waystone (Tier 17)
@@ -2428,8 +2341,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60553
     AegisName: Waystone_18
     Name: Waystone (Tier 18)
@@ -2441,8 +2352,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60554
     AegisName: Waystone_19
     Name: Waystone (Tier 19)
@@ -2454,8 +2363,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60555
     AegisName: Waystone_20
     Name: Waystone (Tier 20)
@@ -2467,8 +2374,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
 
   # Skyfall's Tempering Stone and materials (#236)
   - Id: 60556
@@ -2479,7 +2384,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60557
@@ -2622,8 +2526,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60677
     AegisName: Waystone_22
     Name: Waystone (Tier 22)
@@ -2635,8 +2537,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60678
     AegisName: Waystone_23
     Name: Waystone (Tier 23)
@@ -2648,8 +2548,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60679
     AegisName: Waystone_24
     Name: Waystone (Tier 24)
@@ -2661,8 +2559,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60680
     AegisName: Waystone_25
     Name: Waystone (Tier 25)
@@ -2674,8 +2570,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   # Strangler's Path (#254, npc/custom/strangler.txt)
   - Id: 60681
     AegisName: Vine_Machete
@@ -3112,7 +3006,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   # The Two Vales (npc/custom/two_vales.txt, #276)
@@ -3408,8 +3301,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60766
     AegisName: Waystone_27
     Name: Waystone (Tier 27)
@@ -3421,8 +3312,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60767
     AegisName: Waystone_28
     Name: Waystone (Tier 28)
@@ -3434,8 +3323,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60768
     AegisName: Waystone_29
     Name: Waystone (Tier 29)
@@ -3447,8 +3334,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60769
     AegisName: Waystone_30
     Name: Waystone (Tier 30)
@@ -3460,8 +3345,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   # The Limbo band's Waystones, Tier 31 to 35 (#308).
   - Id: 60805
     AegisName: Waystone_31
@@ -3474,8 +3357,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60806
     AegisName: Waystone_32
     Name: Waystone (Tier 32)
@@ -3487,8 +3368,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60807
     AegisName: Waystone_33
     Name: Waystone (Tier 33)
@@ -3500,8 +3379,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60808
     AegisName: Waystone_34
     Name: Waystone (Tier 34)
@@ -3513,8 +3390,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60809
     AegisName: Waystone_35
     Name: Waystone (Tier 35)
@@ -3526,8 +3401,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   # The Oblivion band's Waystones, Tier 36 to 40 (#312).
   - Id: 60842
     AegisName: Waystone_36
@@ -3540,8 +3413,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60843
     AegisName: Waystone_37
     Name: Waystone (Tier 37)
@@ -3553,8 +3424,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60844
     AegisName: Waystone_38
     Name: Waystone (Tier 38)
@@ -3566,8 +3435,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60845
     AegisName: Waystone_39
     Name: Waystone (Tier 39)
@@ -3579,8 +3446,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60846
     AegisName: Waystone_40
     Name: Waystone (Tier 40)
@@ -3592,8 +3457,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   # The Ragnarok band's Waystones, Tier 41 to 45 (#313).
   - Id: 60869
     AegisName: Waystone_41
@@ -3606,8 +3469,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60870
     AegisName: Waystone_42
     Name: Waystone (Tier 42)
@@ -3619,8 +3480,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60871
     AegisName: Waystone_43
     Name: Waystone (Tier 43)
@@ -3632,8 +3491,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60872
     AegisName: Waystone_44
     Name: Waystone (Tier 44)
@@ -3645,8 +3502,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   - Id: 60873
     AegisName: Waystone_45
     Name: Waystone (Tier 45)
@@ -3658,8 +3513,6 @@ Body:
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
   # The World Root (npc/custom/world_root.txt, #276): the Windfalls, which last for one run, the Deepwood Knots that take a
   # spare copy's place at the Collector (F_RankKnots, collections.txt), and the lantern for the first ten floors.
   - Id: 60770
@@ -3764,8 +3617,6 @@ Body:
     Type: Etc
     Buy: 10
     Weight: 1
-    Flags:
-      DropEffect: PURPLE_PILLAR
     Trade:
       NoDrop: true
       NoTrade: true
@@ -3825,7 +3676,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60816
@@ -4065,7 +3915,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60851
@@ -4195,7 +4044,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60783
@@ -4444,7 +4292,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60579
@@ -5991,7 +5838,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60539
@@ -6353,24 +6199,18 @@ Body:
     Type: Etc
     Buy: 1000
     Weight: 1
-    Flags:
-      DropEffect: BLUE_PILLAR
   - Id: 60023
     AegisName: Silver_Chest_Key
     Name: Silver Key
     Type: Etc
     Buy: 1000
     Weight: 1
-    Flags:
-      DropEffect: BLUE_PILLAR
   - Id: 60024
     AegisName: Gold_Chest_Key
     Name: Gold Key
     Type: Etc
     Buy: 1000
     Weight: 1
-    Flags:
-      DropEffect: BLUE_PILLAR
 
   # The Haunted Woods (npc/custom/act1.txt): Cursed Bark, a material from its trees, the Hollow Crown Shard from the
   # Hollow King (npc/custom/haunted_woods.txt), the woods' other materials and consumables, and its monsters' cards.
@@ -9800,8 +9640,8 @@ Body:
       NoMail: true
       NoAuction: true
   # Refining (npc/custom/refiner.txt): the Tempering Stones, one tier for each act and one for each third-class band
-  # (60420 and up), and the Warding Seal that keeps an item's level when a refine fails. They drop from monsters (npc/custom/loot.txt). NPCs don't buy them. The Seal drops with a purple
-  # pillar of light, a color no other crafting or refining item uses (#68).
+  # (60420 and up), and the Warding Seal that keeps an item's level when a refine fails. They drop from monsters
+  # (npc/custom/loot.txt). NPCs don't buy them.
   - Id: 60051
     AegisName: Rough_Tempering_Stone
     Name: Rough Tempering Stone
@@ -9810,7 +9650,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: BLUE_PILLAR
     Trade:
       NoSell: true
   - Id: 60052
@@ -9821,7 +9660,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: BLUE_PILLAR
     Trade:
       NoSell: true
   - Id: 60053
@@ -9832,7 +9670,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60054
@@ -9843,7 +9680,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   - Id: 60055
@@ -9854,7 +9690,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60420
@@ -9865,7 +9700,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60421
@@ -9876,7 +9710,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60422
@@ -9887,7 +9720,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: RED_PILLAR
     Trade:
       NoSell: true
   - Id: 60056
@@ -9898,7 +9730,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-      DropEffect: PURPLE_PILLAR
     Trade:
       NoSell: true
   # The Stolen Stash's quest item (npc/custom/act1_side.txt), dropped by Nutthieves only for players on the quest.
@@ -14172,7 +14003,6 @@ Body:
     Weight: 1
     Flags:
       BuyingStore: true
-      DropEffect: GREEN_PILLAR
     Trade:
       NoSell: true
   # Bagot Laboratory (npc/custom/bagot_lab.txt, #313)

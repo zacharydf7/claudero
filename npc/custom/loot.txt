@@ -5,11 +5,11 @@
 //= killer rolls, as with the monster's own drops, unless personal loot is on (personal_loot_time): then each member of
 //= their party on the map rolls for themselves, and each one's drops are theirs alone for that long, unless the party
 //= shares item pickup.
-//= The number of bonuses sets the color of the pillar of light the client shows on the drop (rndopt_drop_pillar): none,
-//= blue (1), yellow (2) or purple (3+). Elites and their minions (the elite_* battle settings) raise every chance here
-//= by their drop rate, more for each modifier past the first, except that elites have chances of their own for uniques
-//= and set pieces. An elite always drops gear one tier higher, with at least one bonus per modifier. Tune the settings
-//= under OnInit.
+//= Of these, only uniques, set items, treasures and the Radiant and Corruption Shards show a pillar of light, the
+//= DropEffect in db/import/item_db.yml (#344). Elites and their minions (the elite_* battle settings) raise every chance
+//= here by their drop rate, more for each modifier past the first, except that elites have chances of their own for
+//= uniques and set pieces. An elite always drops gear one tier higher, with at least one bonus per modifier. Tune the
+//= settings under OnInit.
 //============================================================
 
 // F_PartyHere <account IDs>: fills the array with the attached player's account ID and then those of their party

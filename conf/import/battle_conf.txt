@@ -18,16 +18,15 @@ agi_penalty_num: 5
 vit_penalty_count: 5
 
 // --- Drop rates ---
-// Common/usable/equip items
-item_rate_common: 300
-item_rate_heal: 300
-item_rate_use: 300
+// What ordinary monsters have on their own lists drops at 2x, and what bosses have at 1x (#344). Gear's rate is also that
+// of every unique on an ordinary monster's list, so their rates in db/import/mob_db.yml count on it.
+// Loot that scripts add, such as crafting shards and gear with bonuses, has chances of its own (npc/custom/loot.txt).
+item_rate_common: 200
+item_rate_heal: 200
+item_rate_use: 200
 item_rate_equip: 200
 // Cards drop at 0.1% from normal monsters, 0.5% from minibosses and 1% from MVPs (CARDS.md)
 item_rate_card: 1000
-// Boss/MVP-specific drops (leave near official to preserve value)
-item_rate_common_boss: 200
-item_rate_common_mvp: 100
 item_rate_card_boss: 5000
 item_rate_card_mvp: 10000
 
@@ -61,6 +60,9 @@ mob_spawn_variance: 3
 feature.refineui: off
 
 // --- Loot ---
+// A drop's random bonuses give it no beam of light (#344). Cards have one, the best finds have their own in
+// db/import/item_db.yml, and so does whatever a monster drops less than 0.5% of the time (pc_is_rare_drop in pc.cpp).
+rndopt_drop_pillar: off
 // Picking up an item also picks up the loot within this many cells of it.
 area_loot_range: 2
 // NPCs pay a quarter of their sell value for weapons, armor and shadow gear, whatever bonuses they have, so gear is worth

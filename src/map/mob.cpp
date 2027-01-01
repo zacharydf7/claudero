@@ -4070,6 +4070,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					}
 
 					std::shared_ptr<s_item_drop> ditem = mob_setdropitem(mobdrop, 1, md->mob_id);
+					ditem->drop_rate = 0;	// Custom: the player's own find, so no beam and no @rareloot line (#344)
 
 					mob_item_drop(md, dlist, ditem, 0, mobdrop->rate, homkillonly || merckillonly);
 				}
@@ -4232,6 +4233,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				mobdrop->rate = entry->adj_rate;
 
 				std::shared_ptr<s_item_drop> ditem = mob_setdropitem(mobdrop, 1, md->mob_id);
+				ditem->drop_rate = 0;	// Custom: as above (#344)
 
 				mob_item_drop(md, dlist, ditem, 0, mobdrop->rate, homkillonly || merckillonly);
 			}
@@ -4403,7 +4405,7 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 				if((temp = pc_additem(mvp_sd,&item,1,LOG_TYPE_PICKDROP_PLAYER)) != 0) {
 					clif_additem(mvp_sd,0,0,temp);
-					map_addflooritem(&item,1,mvp_sd->m,mvp_sd->x,mvp_sd->y,mvp_sd->status.char_id,(second_sd?second_sd->status.char_id:0),(third_sd?third_sd->status.char_id:0),1,0,true,DIR_CENTER,BL_NUL,entry->rate);	// Custom: the rate, for its beam (#302)
+					map_addflooritem(&item,1,mvp_sd->m,mvp_sd->x,mvp_sd->y,mvp_sd->status.char_id,(second_sd?second_sd->status.char_id:0),(third_sd?third_sd->status.char_id:0),1,0,true,DIR_CENTER,BL_NUL,entry->rate);	// Custom: the rate, for @rareloot (#302)
 				}
 
 				if (i_data->flag.broadcast)

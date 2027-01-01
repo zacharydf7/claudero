@@ -32,7 +32,7 @@ monsters and Ringleaders count as minibosses here. Renewal's data has higher rat
 
 A card on the ground shows a pillar of light colored by the strongest monster that drops it (#56,
 `mob_set_card_drop_effect` in [src/map/mob.cpp](src/map/mob.cpp)): yellow if that's a normal monster, purple if it's a
-miniboss and red if it's an MVP. The client has only five pillar colors, so cards share them with gear and uniques.
+miniboss and red if it's an MVP. The client has only five pillar colors, so cards share them with uniques and set items.
 
 ## Reworked cards
 

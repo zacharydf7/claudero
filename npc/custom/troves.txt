@@ -37,8 +37,8 @@ OnInit:
 
 	// What ten minutes on the zeny map of a level's band make (deploy/test_zeny.py)
 	setarray $@TroveLevel, 1, 15, 30, 45, 65, 80, 95, 130, 170, 205, 225, 245, 265;
-	setarray $@TroveZeny, 10000, 75000, 85000, 230000, 235000, 330000, 345000, 375000, 405000, 460000, 560000, 560000,
-		650000;
+	setarray $@TroveZeny, 7000, 55000, 60000, 150000, 160000, 230000, 235000, 255000, 290000, 340000, 390000, 390000,
+		440000;
 	$@TroveBlows = 10;
 
 	// A geode's taps: what each brings out, how many, and the chance in percent that it holds for it

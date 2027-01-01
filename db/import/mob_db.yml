@@ -2799,11 +2799,11 @@ Body:
       - Item: Violet_Jewel
         Rate: 1500
       - Item: Dragonfly_Wing
-        Rate: 3000
+        Rate: 6000
       - Item: Clip
         Rate: 3000
       - Item: Moon_Shard
-        Rate: 2000
+        Rate: 4000
       - Item: Grape_Juice
         Rate: 3000
       - Item: Giant_Dragonfly_Card
@@ -4590,7 +4590,7 @@ Body:
       - Item: Magni_Cap
         Rate: 50
       - Item: Hoard_Gold
-        Rate: 330
+        Rate: 350
       - Item: Roost_Drake_Card
         Rate: 1
         StealProtected: true
@@ -4642,7 +4642,7 @@ Body:
       - Item: Dragonball_Blue
         Rate: 100
       - Item: Hoard_Gold
-        Rate: 330
+        Rate: 350
       - Item: Venom_Wyrm_Card
         Rate: 1
         StealProtected: true
@@ -6020,7 +6020,7 @@ Body:
     Ai: 04
     Drops:
       - Item: Moon_Shard
-        Rate: 3000
+        Rate: 4500
       - Item: Skel_Bone
         Rate: 5000
       - Item: Tarnished_Silver
@@ -6034,7 +6034,7 @@ Body:
       - Item: Elunium_Stone
         Rate: 300
       - Item: Deadeye_Arrowhead
-        Rate: 3000
+        Rate: 4500
       - Item: Deadeye_Warden_Card
         Rate: 1
         StealProtected: true
@@ -6121,7 +6121,7 @@ Body:
     Class: Boss
     Drops:
       - Item: Moon_Shard
-        Rate: 5000
+        Rate: 10000
       - Item: Mementos
         Rate: 5000
       - Item: Tarnished_Silver
@@ -6133,7 +6133,7 @@ Body:
       - Item: Elunium
         Rate: 1000
       - Item: Wardens_Seal_Fragment
-        Rate: 5000
+        Rate: 10000
       - Item: Crypt_Warden_Card
         Rate: 1
         StealProtected: true
@@ -11702,7 +11702,7 @@ Body:
       - Item: Bronze_Chest_Key
         Rate: 2500
       - Item: Sun_Coin
-        Rate: 3000
+        Rate: 4500
       - Item: Meat
         Rate: 3000
       - Item: Old_Sunback_Card
@@ -23473,7 +23473,7 @@ Body:
       - Item: Hatchling_Tooth
         Rate: 3000
       - Item: Hoard_Gold
-        Rate: 330
+        Rate: 350
       - Item: Roost_Wyrmling_Card
         Rate: 1
         StealProtected: true
@@ -23525,7 +23525,7 @@ Body:
       - Item: Goldscale_Pearl
         Rate: 3000
       - Item: Hoard_Gold
-        Rate: 330
+        Rate: 350
       - Item: Goldscale_Drake_Card
         Rate: 1
         StealProtected: true
@@ -29195,7 +29195,7 @@ Body:
       - Item: Abysmal_Clam
         Rate: 3000
       - Item: IllusionStone
-        Rate: 300
+        Rate: 450
       - Item: ILL_Sedora_Card
         Rate: 1
         StealProtected: true
@@ -29235,7 +29235,7 @@ Body:
       - Item: Deepsea_Fish_Tail
         Rate: 3000
       - Item: IllusionStone
-        Rate: 300
+        Rate: 450
       - Item: ILL_Sword_Fish_Card
         Rate: 1
         StealProtected: true
@@ -29275,7 +29275,7 @@ Body:
       - Item: Deep_Sea_Starfish
         Rate: 3000
       - Item: IllusionStone
-        Rate: 300
+        Rate: 450
       - Item: ILL_Strouf_Card
         Rate: 1
         StealProtected: true
@@ -29315,7 +29315,7 @@ Body:
       - Item: Rotten_Deepseafish
         Rate: 3000
       - Item: IllusionStone
-        Rate: 300
+        Rate: 450
       - Item: ILL_Phen_Card
         Rate: 1
         StealProtected: true
@@ -29355,7 +29355,7 @@ Body:
       - Item: Deep_Sea_Crab
         Rate: 3000
       - Item: IllusionStone
-        Rate: 300
+        Rate: 450
       - Item: ILL_King_Dramoh_Card
         Rate: 1
         StealProtected: true
@@ -32252,7 +32252,7 @@ Body:
       - Item: Rosette
         Rate: 10000
       - Item: Vacancy_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -32512,7 +32512,7 @@ Body:
       - Item: Red_Tape
         Rate: 10000
       - Item: Vacancy_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -32785,7 +32785,7 @@ Body:
       - Item: Pearl_Button
         Rate: 10000
       - Item: Vacancy_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -33041,7 +33041,7 @@ Body:
       - Item: Wax_Seal
         Rate: 10000
       - Item: Vacancy_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -33851,7 +33851,7 @@ Body:
       - Item: Gilt_Feather
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -34143,7 +34143,7 @@ Body:
       - Item: Worn_Spindle
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 2500
+        Rate: 5000
       - Item: Gold_Chest_Key
         Rate: 1500
       - Item: Elunium
@@ -34193,7 +34193,7 @@ Body:
       - Item: Worn_Spindle
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 2500
+        Rate: 5000
       - Item: Gold_Chest_Key
         Rate: 1500
       - Item: Elunium
@@ -34457,7 +34457,7 @@ Body:
       - Item: Inch_High_Palace
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -34702,7 +34702,7 @@ Body:
       - Item: Odd_Bit
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 5000
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -34961,7 +34961,7 @@ Body:
       - Item: Last_Straw
         Rate: 10000
       - Item: Anvil_Tempering_Stone
-        Rate: 300
+        Rate: 450
       - Item: Happy_Ending_Card
         Rate: 1
         StealProtected: true
@@ -43386,8 +43386,29 @@ Body:
     Drops:
       - Item: Shade_of_the_Root_Gnawer
         Rate: 200
-  - Id: 2327  # Bangungot Hospital
+  # Bangungot and his Pillar of Spirit. What buys gear there keeps the pace it had before #344.
+  - Id: 2317
     Drops:
+      - Index: 0
+        Item: Bangungot_Doll
+        Rate: 4000
+      - Index: 1
+        Item: Bangungot_Spirit_Piece
+        Rate: 100
+      - Index: 2
+        Item: Ancient_Grudge
+        Rate: 4000
+  - Id: 2327
+    Drops:
+      - Index: 0
+        Item: Bangungot_Doll
+        Rate: 4000
+      - Index: 1
+        Item: Bangungot_Spirit_Piece
+        Rate: 4000
+      - Index: 2
+        Item: Ancient_Grudge
+        Rate: 4000
       - Item: Night_Nurses_Lamp
         Rate: 200
   - Id: 2476  # Old Glast Heim

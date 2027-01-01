@@ -453,7 +453,7 @@ S_PickPage:
 		.@page += .@sel == .@k ? 1 : -1;
 	}
 
-// @rareloot: turns on or off a chat line for each item this character gets that drops less than 1% of the time.
+// @rareloot: turns on or off a chat line for each item this character gets that drops less than 0.5% of the time.
 // src/map/pc.cpp reads RareLoot.
 OnRareLoot:
 	RareLoot = !RareLoot;

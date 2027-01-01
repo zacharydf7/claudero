@@ -5,7 +5,7 @@ Instance, its relics, what its guide trades them for, and how many of each a cle
 - npc/custom/memory_instances.txt: what a clear and the boss's chest pay, and the camp that opens each instance;
 - npc/custom/instances.txt, npc/custom/act6.txt and deploy/maps.py: that camp's guide and name;
 - npc/custom/hatter.txt: the Nurse Cap's price, so the page can show every use of a relic;
-- db/re/mob_db.yml and conf/import/battle_conf.txt: what the bosses drop, at the server's rates.
+- db/re/mob_db.yml, db/import/mob_db.yml and conf/import/battle_conf.txt: what the bosses drop, at the server's rates.
 
 Rerun it after changing any of those, from anywhere, and then portal/src/calc/paceReport.ts:
 python deploy/relics/build.py
@@ -86,7 +86,7 @@ def render():
     table = {name: array(instances, f'$@Mem{name}') for name in ('Label$', 'Act', 'Boss', 'BossAlt', 'BossLv', 'Relic',
                                                                  'RelicN', 'ChestN')}
     items, ids = hunt.item_table()
-    mobs, settings = hunt.load('db/re/mob_db.yml'), hunt.battle_settings()
+    mobs, settings = hunt.bestiary.monsters().values(), hunt.battle_settings()
     hats = {hat: {'id': hat, 'price': price(mats), 'zeny': zeny} for hat, mats, zeny in
             zip(array(hatter, '.Hats'), array(hatter, '.Mats$'), array(hatter, '.Zeny'))}
     data = []

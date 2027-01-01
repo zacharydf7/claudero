@@ -82,27 +82,27 @@ most maps around it do:
 
 | Where | Levels | Valuable | Sells for | From |
 | --- | --- | --- | --- | --- |
-| Act 1: Mossgate Gardens | 13 to 19 | Stolen Silverware | 5,000 | 15% from Rootworms, Nutthieves and Root Lurkers |
-| Act 2: The Kings' Road | 42 to 50 | Looted Grave Gold | 8,000 | 15% from Dune Runners, Burial Dolls and Tomb Chargers |
-| Act 3: Smugglers' Cove | 66 to 69 | Smuggled Silks | 11,000 | 15% from Drowned Pirates, Drowned Smugglers, Cargo Brutes and Smuggler Lookouts |
-| Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 15% from Drowned Dead, Shore Ghouls, Wailing Wives and Salt Wights |
-| Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 9.9% from drakes and wyrms |
-| Emberfall: Forgefall Crater | 105 to 108 | Star-Iron Nugget | 18,000 | 12% from Unfinished Einherjar and Unfinished Archers |
-| Glassfall: The Sealed Tomb | 120 to 123 | Obsidian Death Mask | 19,000 | 8.1% from every monster |
-| Tidefall: The Coral Sanctum | 135 to 138 | Votive Pearls | 20,000 | 8.1% from every monster |
-| Soulfall: Pale Crypt F1 | 152 to 155 | Debtor's Gold Teeth | 21,000 | 9.9% from every monster but the Headless Ushers |
-| Skyfall: Allfather's Vault F1 | 175 to 179 | Vault-Stamped Ingot | 23,000 | 9.9% from every monster but the Halberd Reeves |
-| The Forge's Heart: The Restless Hall | 190 to 194 | Gilded Mead Horn | 26,000 | 9.9% from Slain Templars, Dancers, Pipers and Cutthroats |
-| The Unmade: The Gnawed Heart | 212 to 215 | Half-Swallowed Crown | 30,000 | 12% from every monster |
-| The Standstill: The Splash | 223 to 227 | Starfall Glass | 45,000 | 6% from every monster |
-| The Vacancy: Underfoot | 243 to 247 | Pearl Button | 50,000 | 1.5% to 6% from every monster |
+| Act 1: Mossgate Gardens | 13 to 19 | Stolen Silverware | 5,000 | 10% from Rootworms, Nutthieves and Root Lurkers |
+| Act 2: The Kings' Road | 42 to 50 | Looted Grave Gold | 8,000 | 10% from Dune Runners, Burial Dolls and Tomb Chargers |
+| Act 3: Smugglers' Cove | 66 to 69 | Smuggled Silks | 11,000 | 10% from Drowned Pirates, Drowned Smugglers, Cargo Brutes and Smuggler Lookouts |
+| Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 10% from Drowned Dead, Shore Ghouls, Wailing Wives and Salt Wights |
+| Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 7% from drakes and wyrms |
+| Emberfall: Forgefall Crater | 105 to 108 | Star-Iron Nugget | 18,000 | 8% from Unfinished Einherjar and Unfinished Archers |
+| Glassfall: The Sealed Tomb | 120 to 123 | Obsidian Death Mask | 19,000 | 5.4% from every monster |
+| Tidefall: The Coral Sanctum | 135 to 138 | Votive Pearls | 20,000 | 5.4% from every monster |
+| Soulfall: Pale Crypt F1 | 152 to 155 | Debtor's Gold Teeth | 21,000 | 6.6% from every monster but the Headless Ushers |
+| Skyfall: Allfather's Vault F1 | 175 to 179 | Vault-Stamped Ingot | 23,000 | 6.6% from every monster but the Halberd Reeves |
+| The Forge's Heart: The Restless Hall | 190 to 194 | Gilded Mead Horn | 26,000 | 6.6% from Slain Templars, Dancers, Pipers and Cutthroats |
+| The Unmade: The Gnawed Heart | 212 to 215 | Half-Swallowed Crown | 30,000 | 8% from every monster |
+| The Standstill: The Splash | 223 to 227 | Starfall Glass | 45,000 | 4% from every monster |
+| The Vacancy: Underfoot | 243 to 247 | Pearl Button | 50,000 | 1% to 4% from every monster |
 | The Vacancy: Underfoot | 243 to 247 | Dropped Coin | 800 | One for each hit on Loose Change, up to 12 |
-| The Last Anvil: The Small Country | 263 to 267 | Inch-High Palace | 55,000 | Up to three from each Pack Rat (18%, 9% and 3%), and 1.2% to 3.6% from the others |
+| The Last Anvil: The Small Country | 263 to 267 | Inch-High Palace | 55,000 | Up to three from each Pack Rat (12%, 6% and 2%), and 0.8% to 2.4% from the others |
 | The Last Anvil: The Small Country | 263 to 267 | Dropped Coin | 800 | One for each hit on a Pack Rat, up to 12 |
 
 Each of these maps except Forgefall Crater and Pale Crypt F1 also has a mini-boss or boss that always drops its
 valuable. On other maps, some thieves and raiders, such as the Roadside Cutpurses of Fallowfield Farms and the Grave
-Robbers of Gallows Heath, drop their act's or area's valuable 6% of the time. The upper floors of the Allfather's Temple
+Robbers of Gallows Heath, drop their act's or area's valuable 4% of the time. The upper floors of the Allfather's Temple
 pay about as well as Wyrm's Roost, and F3 also drops Valhalla's Flowers, worth 20,000 zeny each.
 
 **Treasures** are valuables that any monster can drop. The monster's level decides which one, and the number after each
@@ -145,11 +145,12 @@ bonus. The [Masterworks guide](/guide/masterworks) lists every Masterwork.
 
 A piece rolls no bonuses 55% of the time, one 28%, two 12%, three 4% and four 1%. An item with no bonuses is **Normal**,
 with one or two **Magic**, and with three or more **Rare**. A Rare item rolls each bonus twice and keeps the better
-value. Gear with bonuses drops with a pillar of light: **blue** for one, **yellow** for two and **purple** for three or
-more. Uniques always show a red pillar, and set items a green one. A treasure's is yellow or red, as above. A card's
-pillar is yellow from a regular monster, purple from a mini-boss and red from an MVP, while foil cards are always green
-and elite cards red. Some other items, such as crafting shards and Waystones, have a color of their own. Anything else
-that drops less than 1% of the time gets a blue pillar.
+value.
+
+Only the best finds get a pillar of light. Uniques, Radiant Shards and Corruption Shards show a red one, and set items a
+green one. A treasure's is yellow or red, as above. A card's pillar is yellow from a regular monster, purple from a
+mini-boss and red from an MVP, while foil cards are always green and elite cards red. Anything else on a monster's own
+drop list gets a blue pillar if it drops less than 0.5% of the time.
 
 Bonuses cover stats, HP and SP, attack and magic attack, hit, critical and attack speed, damage against a race, size or
 element, defenses and resistances, drain, Zeny, Item and Shard Find, experience, and power for one of your class's
@@ -378,6 +379,7 @@ treasure keys and whatever your open quests ask for are always picked up.
 
 - `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
-- `@rareloot`: turns on or off a chat line for each item you get that drops less than 1% of the time, with its chance.
+- `@rareloot`: turns on or off a chat line for each item you get that drops less than 0.5% of the time, with its
+  chance.
 - `@magnify`: identifies everything you carry, using a Magnifier each and paying zeny for any you're short of.
 - `@drops`: what raises your drops on this map, and your card luck for the monster you last killed.

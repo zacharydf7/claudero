@@ -97,7 +97,7 @@ after that.
 | Haymaker | 226 | In the wheat, and along the lanes | Nothing | Magic |
 | Barnstormer | 227 | Around the barn and the orchard | Earth | Magic |
 
-All of them drop Starfall Glass, 6% of the time. It's only for selling: any shop gives you 45,000 zeny.
+All of them drop Starfall Glass, 4% of the time. It's only for selling: any shop gives you 45,000 zeny.
 
 - **Burrs:** when 5 of them are right next to you, you walk slower.
 - **A Stray Spark** goes off 2 seconds after it falls, and again 4 seconds later: 15% of the HP of everybody within 2 cells, and 10% of every

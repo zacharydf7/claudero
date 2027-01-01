@@ -11,7 +11,7 @@ running fully in Docker (3 game servers + MariaDB).
 | Mode               | **Renewal** (`PRERE` commented out in `src/config/renewal.hpp`) |
 | Server name        | `EvermoreRO` (`tools/docker/asset/char_conf.txt`)  |
 | Self-registration  | Enabled (`conf/import/login_conf.txt`)             |
-| Rates              | 5x EXP / 3x drop (`conf/import/battle_conf.txt`)   |
+| Rates              | 10x EXP / 2x drop (`conf/import/battle_conf.txt`)   |
 | DB                 | MariaDB, db/user/pass = `ragnarok`                 |
 | Ports              | login `6900`, char `6121`, map `5121`, db `3306`   |
 
