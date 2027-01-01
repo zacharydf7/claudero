@@ -9157,6 +9157,13 @@ did.
 
 ---------------------------------------
 
+*mobalias(<mob ID>,"<name>","<what they read>")
+
+Until they log out, the attached player reads <what they read> on every monster of that ID whose name is <name>.
+Everybody else still reads <name>. A monster with any other name, such as an elite, keeps it for everybody.
+
+---------------------------------------
+
 *unitheal <GID>,<HP>;
 
 This command gives a unit that much HP back. Unlike setting it with setunitdata, somebody close by who has eaten

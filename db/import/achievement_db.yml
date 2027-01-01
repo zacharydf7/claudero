@@ -168,3 +168,14 @@ Body:
     Rewards:
       TitleId: 1120
     Score: 20
+  # The titles for the Nameless Shore's names and for Salt and Silence (npc/custom/nameless_shore.txt)
+  - Id: 290022
+    Name: Namegiver
+    Rewards:
+      TitleId: 1121
+    Score: 20
+  - Id: 290023
+    Name: Namekeeper's Aide
+    Rewards:
+      TitleId: 1122
+    Score: 20

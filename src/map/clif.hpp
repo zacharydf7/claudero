@@ -1026,6 +1026,7 @@ void clif_wis_end( const map_session_data& sd, e_ack_whisper result );
 
 void clif_solved_charname( const map_session_data& sd, uint32 charid, const char* name );
 void clif_name( const block_list* src, const block_list* bl, send_target target );
+void clif_mobalias( map_session_data& sd, int32 mob_id, const char* name, const char* alias );
 #define clif_name_self(bl) clif_name( (bl), (bl), SELF )
 #define clif_name_area(bl) clif_name( (bl), (bl), AREA )
 

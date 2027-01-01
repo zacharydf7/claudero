@@ -107,7 +107,9 @@ function	script	F_GraveKill	{
 	if (.@fell)
 		dispbottom .@fell + (.@fell == 1 ? " monster falls" : " monsters fall") + " with the elite that held " +
 			(.@fell == 1 ? "it" : "them") + " up.", 0xC0C0E0;
+	getunitdata killedgid, .@elite;
 	callfunc "F_WeepWith", .@fell, getarg(4), getarg(5);
+	callfunc "F_ShoreQuiet", .@elite[UMOB_HITELEMENT], getarg(4), getarg(5);
 	callfunc "F_EliteGood", $@GraveGoods[.@k], getarg(4), getarg(5);
 	return;
 }

@@ -795,12 +795,12 @@ OnInit:
 	setarray .Won$[1], "A1WardFire", "A2Spring", "A3Beacon", "A4Bell", "A5Signal";
 	// Lost Woodsman and Grave Spores; Mire Toads; Rockpool Stars; Shore Ghouls; Storm Harpies
 	setarray .Wave1$[1], "31100,1,31101,2", "31221,5", "31304,5", "31353,6", "31034,5";
-	// Withered Willows and Wisps; Shore Crabs and Date Thieves; Wreck Gulls and Rockpool Stars; Drowned Dead and
+	// Withered Willows and Wisps; Shore Crabs and Date Thieves; Wreck Gulls and Rockpool Stars; Brinewalkers and
 	// Veiled Mourners; Thundergoats and Gale Spirits
 	setarray .Wave2$[1], "31099,3,31102,2", "31223,4,31225,2", "31307,5,31304,2", "31352,4,31024,2",
 		"31035,4,31036,2";
 	// Pumpkin Wraiths and Hollow Elders; Miasma Clouds and Mirage Motes; Barnacle Crawlers and Tidewrack Lurkers;
-	// Wailing Wives and Drowned Dead; Gale Spirits and Storm Harpies
+	// Wailing Wives and Brinewalkers; Gale Spirits and Storm Harpies
 	setarray .Wave3$[1], "31104,3,31105,2", "31226,4,31224,3", "31305,3,31306,3", "31354,4,31352,3",
 		"31036,4,31034,3";
 	// Grave Warden; Oasis Lurker; Tide Caller; Bellringer; Sky Wolf

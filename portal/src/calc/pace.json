@@ -151,9 +151,9 @@
    "band": "act4",
    "job": "Hunter",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 11.82,
-   "median": 11.82,
-   "p90": 11.82
+   "sure": 11.75,
+   "median": 11.75,
+   "p90": 11.75
   },
   {
    "item": 61161,
@@ -162,9 +162,9 @@
    "band": "act4",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.57,
-   "median": 6.57,
-   "p90": 6.57
+   "sure": 6.53,
+   "median": 6.53,
+   "p90": 6.53
   },
   {
    "item": 61164,
@@ -173,9 +173,9 @@
    "band": "act4",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.45,
-   "median": 14.45,
-   "p90": 14.45
+   "sure": 14.36,
+   "median": 14.36,
+   "p90": 14.36
   },
   {
    "item": 61167,
@@ -184,9 +184,9 @@
    "band": "act4",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 13.13,
-   "median": 13.13,
-   "p90": 13.13
+   "sure": 13.05,
+   "median": 13.05,
+   "p90": 13.05
   },
   {
    "item": 61161,
@@ -481,9 +481,9 @@
    "band": "glassfall",
    "job": "Rune_Knight",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 20.89,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61518,
@@ -492,9 +492,9 @@
    "band": "glassfall",
    "job": "Royal_Guard",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 23.77,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61508,
@@ -503,9 +503,9 @@
    "band": "glassfall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 20.89,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61512,
@@ -514,9 +514,9 @@
    "band": "glassfall",
    "job": "Sorcerer",
    "source": "Glassmaw (L116), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 20.89,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61514,
@@ -525,9 +525,9 @@
    "band": "glassfall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 9.17,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61523,
@@ -536,9 +536,9 @@
    "band": "glassfall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 0.10% a kill, farming a2_glass02 (drop alone: median 14 h, 90th percentile 48 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 14.49,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61526,
@@ -547,9 +547,9 @@
    "band": "glassfall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 20.89,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61510,
@@ -558,9 +558,9 @@
    "band": "glassfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 17.03,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61530,
@@ -569,9 +569,9 @@
    "band": "glassfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 17.03,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61531,
@@ -580,9 +580,9 @@
    "band": "glassfall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 23.77,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61534,
@@ -591,9 +591,9 @@
    "band": "glassfall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 19.93,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61511,
@@ -602,9 +602,9 @@
    "band": "glassfall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 9.17,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61539,
@@ -613,9 +613,9 @@
    "band": "glassfall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 17.03,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61541,
@@ -624,9 +624,9 @@
    "band": "glassfall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 9.17,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61548,
@@ -635,9 +635,9 @@
    "band": "glassfall",
    "job": "Kagerou",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 9.17,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61548,
@@ -646,9 +646,9 @@
    "band": "glassfall",
    "job": "Oboro",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 9.17,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61551,
@@ -657,9 +657,9 @@
    "band": "glassfall",
    "job": "Rebellion",
    "source": "Keelbreaker (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 20.89,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61554,
@@ -668,9 +668,9 @@
    "band": "glassfall",
    "job": "Star_Emperor",
    "source": "Stormcaller Squid (L132), 0.10% a kill, farming a3_tide02 (drop alone: median 17 h, 90th percentile 56 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 16.83,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61557,
@@ -679,7 +679,7 @@
    "band": "glassfall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 4.6,
    "p90": 15.3
   },
@@ -690,7 +690,7 @@
    "band": "glassfall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 4.6,
    "p90": 15.3
   },
@@ -701,9 +701,9 @@
    "band": "glassfall",
    "job": "Super_Novice_E",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 12.9,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61563,
@@ -712,9 +712,9 @@
    "band": "glassfall",
    "job": "Summoner",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 24.69,
+   "sure": 24.7,
    "median": 12.9,
-   "p90": 24.69
+   "p90": 24.7
   },
   {
    "item": 61515,
@@ -723,9 +723,9 @@
    "band": "tidefall",
    "job": "Rune_Knight",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 20.89,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61504,
@@ -734,9 +734,9 @@
    "band": "tidefall",
    "job": "Royal_Guard",
    "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 19.93,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61508,
@@ -745,9 +745,9 @@
    "band": "tidefall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 20.89,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61512,
@@ -756,9 +756,9 @@
    "band": "tidefall",
    "job": "Sorcerer",
    "source": "Glassmaw (L116), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 20.89,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61514,
@@ -767,9 +767,9 @@
    "band": "tidefall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 9.17,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61523,
@@ -778,9 +778,9 @@
    "band": "tidefall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 0.10% a kill, farming a2_glass02 (drop alone: median 14 h, 90th percentile 48 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 14.49,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61526,
@@ -789,9 +789,9 @@
    "band": "tidefall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 20.89,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61510,
@@ -800,9 +800,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 17.03,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61530,
@@ -811,9 +811,9 @@
    "band": "tidefall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 17.03,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61531,
@@ -822,9 +822,9 @@
    "band": "tidefall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 23.77,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61534,
@@ -833,9 +833,9 @@
    "band": "tidefall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 19.93,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61511,
@@ -844,9 +844,9 @@
    "band": "tidefall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 9.17,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61539,
@@ -855,9 +855,9 @@
    "band": "tidefall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 17.03,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61541,
@@ -866,9 +866,9 @@
    "band": "tidefall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 9.17,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61548,
@@ -877,9 +877,9 @@
    "band": "tidefall",
    "job": "Kagerou",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 9.17,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61548,
@@ -888,9 +888,9 @@
    "band": "tidefall",
    "job": "Oboro",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 9.17,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61551,
@@ -899,9 +899,9 @@
    "band": "tidefall",
    "job": "Rebellion",
    "source": "Keelbreaker (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 20.89,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61554,
@@ -910,9 +910,9 @@
    "band": "tidefall",
    "job": "Star_Emperor",
    "source": "Stormcaller Squid (L132), 0.10% a kill, farming a3_tide02 (drop alone: median 17 h, 90th percentile 56 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 16.83,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61557,
@@ -921,7 +921,7 @@
    "band": "tidefall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 4.6,
    "p90": 15.3
   },
@@ -932,7 +932,7 @@
    "band": "tidefall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 4.6,
    "p90": 15.3
   },
@@ -943,9 +943,9 @@
    "band": "tidefall",
    "job": "Super_Novice_E",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 12.9,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61563,
@@ -954,9 +954,9 @@
    "band": "tidefall",
    "job": "Summoner",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 24.67,
+   "sure": 24.68,
    "median": 12.9,
-   "p90": 24.67
+   "p90": 24.68
   },
   {
    "item": 61515,
@@ -965,9 +965,9 @@
    "band": "soulfall",
    "job": "Rune_Knight",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 20.89,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61504,
@@ -976,9 +976,9 @@
    "band": "soulfall",
    "job": "Royal_Guard",
    "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 19.93,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61508,
@@ -987,9 +987,9 @@
    "band": "soulfall",
    "job": "Warlock",
    "source": "Kindled Queen (L109), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 20.89,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61521,
@@ -998,9 +998,9 @@
    "band": "soulfall",
    "job": "Sorcerer",
    "source": "Cinderdrop (L106), 0.10% a kill, farming a1_ember02 (drop alone: median 14 h, 90th percentile 47 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 14,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61514,
@@ -1009,9 +1009,9 @@
    "band": "soulfall",
    "job": "Ranger",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 9.17,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61523,
@@ -1020,9 +1020,9 @@
    "band": "soulfall",
    "job": "Minstrel",
    "source": "Squall Wisp (L117), 0.10% a kill, farming a2_glass02 (drop alone: median 14 h, 90th percentile 48 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 14.49,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61526,
@@ -1031,9 +1031,9 @@
    "band": "soulfall",
    "job": "Wanderer",
    "source": "Glasstorm Serpent (L119), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 20.89,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61510,
@@ -1042,9 +1042,9 @@
    "band": "soulfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 17.03,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61530,
@@ -1053,9 +1053,9 @@
    "band": "soulfall",
    "job": "Arch_Bishop",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 17.03,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61531,
@@ -1064,9 +1064,9 @@
    "band": "soulfall",
    "job": "Sura",
    "source": "Heartfire (L112), 1.50% a kill, 1 on a respawn timer (drop alone: median 24 h, 90th percentile 79 h), or the Cash Shop",
-   "sure": 23.56,
-   "median": 23.56,
-   "p90": 23.56
+   "sure": 23.57,
+   "median": 23.57,
+   "p90": 23.57
   },
   {
    "item": 61534,
@@ -1075,9 +1075,9 @@
    "band": "soulfall",
    "job": "Mechanic",
    "source": "Slag Tusker (L108), 1.50% a kill, 1 on a respawn timer (drop alone: median 20 h, 90th percentile 66 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 19.93,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61511,
@@ -1086,9 +1086,9 @@
    "band": "soulfall",
    "job": "Genetic",
    "source": "Glasshide Mammoth (L115), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 9.17,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61539,
@@ -1097,9 +1097,9 @@
    "band": "soulfall",
    "job": "Guillotine_Cross",
    "source": "Sunfire Scarab (L113), 0.10% a kill, farming a2_glass01 (drop alone: median 17 h, 90th percentile 57 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 17.03,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61541,
@@ -1108,9 +1108,9 @@
    "band": "soulfall",
    "job": "Shadow_Chaser",
    "source": "Old Stormfang (L118), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 9.17,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61548,
@@ -1119,9 +1119,9 @@
    "band": "soulfall",
    "job": "Kagerou",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 9.17,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61548,
@@ -1130,9 +1130,9 @@
    "band": "soulfall",
    "job": "Oboro",
    "source": "Old Mudjaw (L128), 1.40% a kill, 1 on a respawn timer (drop alone: median 9.2 h, 90th percentile 30 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 9.17,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61551,
@@ -1141,9 +1141,9 @@
    "band": "soulfall",
    "job": "Rebellion",
    "source": "Keelbreaker (L134), 1.50% a kill, 1 on a respawn timer (drop alone: median 21 h, 90th percentile 69 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 20.89,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61554,
@@ -1152,9 +1152,9 @@
    "band": "soulfall",
    "job": "Star_Emperor",
    "source": "Stormcaller Squid (L132), 0.10% a kill, farming a3_tide02 (drop alone: median 17 h, 90th percentile 56 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 16.83,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61557,
@@ -1163,7 +1163,7 @@
    "band": "soulfall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 4.6,
    "p90": 15.3
   },
@@ -1174,7 +1174,7 @@
    "band": "soulfall",
    "job": "Soul_Reaper",
    "source": "Drowned Banyan (L129), 1.50% a kill, 1 on a respawn timer (drop alone: median 4.6 h, 90th percentile 15 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 4.6,
    "p90": 15.3
   },
@@ -1185,9 +1185,9 @@
    "band": "soulfall",
    "job": "Super_Novice_E",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 12.9,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61563,
@@ -1196,9 +1196,9 @@
    "band": "soulfall",
    "job": "Summoner",
    "source": "Mangrove Dryad (L127), 0.10% a kill, farming a3_tide01 (drop alone: median 13 h, 90th percentile 43 h), or the Cash Shop",
-   "sure": 23.56,
+   "sure": 23.57,
    "median": 12.9,
-   "p90": 23.56
+   "p90": 23.57
   },
   {
    "item": 61515,
@@ -4402,41 +4402,41 @@
    "item": 61401,
    "name": "Drowned Man's Boots",
    "kind": "exclusive",
-   "source": "Drowned Dead (L78), 0.10% a kill, farming a4_shore",
-   "median": 4.44,
-   "p90": 14.75
+   "source": "Brinewalker (L78), 0.10% a kill, farming a4_shore",
+   "median": 2.91,
+   "p90": 9.67
   },
   {
    "item": 61402,
    "name": "Ghoul's Talons",
    "kind": "exclusive",
    "source": "Shore Ghoul (L77), 0.10% a kill, farming a4_shore",
-   "median": 4.78,
-   "p90": 15.88
+   "median": 3.27,
+   "p90": 10.87
   },
   {
    "item": 61403,
    "name": "Keening Rod",
    "kind": "exclusive",
    "source": "Wailing Wife (L78), 0.10% a kill, farming a4_shore",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 6.55,
+   "p90": 21.75
   },
   {
    "item": 61404,
    "name": "Crawler's Carapace",
    "kind": "exclusive",
    "source": "Shellback Crawler (L77), 0.10% a kill, farming a4_shore",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 5.24,
+   "p90": 17.4
   },
   {
    "item": 61405,
    "name": "Salt-Crusted Cloak",
    "kind": "exclusive",
    "source": "Salt Wight (L79), 0.10% a kill, farming a4_shore",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 6.55,
+   "p90": 21.75
   },
   {
    "item": 61406,
@@ -4450,9 +4450,9 @@
    "item": 61407,
    "name": "Bosun's Cutlass",
    "kind": "exclusive",
-   "source": "Drowned Bosun (L80), 2.00% a kill, 1 on a respawn timer",
-   "median": 9.33,
-   "p90": 30.4
+   "source": "Bosun Crake (L80), 2.50% a kill, once a run",
+   "median": 2.06,
+   "p90": 6.7
   },
   {
    "item": 61408,
@@ -6470,6 +6470,38 @@
    "p90": null
   },
   {
+   "item": 61817,
+   "name": "The Short Epitaph",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61818,
+   "name": "Ned's Net",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61819,
+   "name": "Inkstained Dagger",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61820,
+   "name": "Crake's Boathook",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6913,17 +6945,17 @@
   },
   {
    "band": "act4",
-   "perHour": 19.03,
+   "perHour": 19.15,
    "chase": {
     "price": 475,
-    "hours": 33.84
+    "hours": 33.57
    },
    "sources": {
     "shards": 6.28,
     "bestiary": 4.85,
-    "album": 2.55,
+    "album": 2.67,
     "collection": 0.59,
-    "bounties": 4.77
+    "bounties": 4.76
    }
   },
   {
@@ -6938,7 +6970,7 @@
     "bestiary": 3.57,
     "album": 2.23,
     "collection": 0.49,
-    "bounties": 4.88
+    "bounties": 4.87
    }
   },
   {
@@ -6976,7 +7008,7 @@
    "perHour": 21.28,
    "chase": {
     "price": 525,
-    "hours": 32.25
+    "hours": 32.26
    },
    "sources": {
     "shards": 6.28,

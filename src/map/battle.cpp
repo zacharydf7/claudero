@@ -914,11 +914,12 @@ int32 battle_calc_cardfix(int32 attack_type, block_list *src, block_list *target
 
 	sd = BL_CAST(BL_PC, src);
 	tsd = BL_CAST(BL_PC, target);
-	t_class = status_get_class(target);
-	s_class = status_get_class(src);
-	// For the bestiary's bonuses (pc_bestiary_bonus), which go by the monster's ID rather than the class it shows as
+	// Bonuses against one monster go by its ID, the bestiary's (pc_bestiary_bonus) and items' (bAddDamageClass) alike.
+	// status_get_class would give the look it has borrowed (mob_avail.yml).
 	mob_data* smd = BL_CAST(BL_MOB, src);
 	mob_data* tmd = BL_CAST(BL_MOB, target);
+	t_class = tmd != nullptr ? tmd->mob_id : status_get_class(target);
+	s_class = smd != nullptr ? smd->mob_id : status_get_class(src);
 	///< Attacker status data
 	status_data* sstatus = status_get_status_data(*src);
 	///< Target status data

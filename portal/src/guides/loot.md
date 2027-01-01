@@ -85,7 +85,7 @@ most maps around it do:
 | Act 1: Mossgate Gardens | 13 to 19 | Stolen Silverware | 5,000 | 10% from Rootworms, Nutthieves and Root Lurkers |
 | Act 2: The Kings' Road | 42 to 50 | Looted Grave Gold | 8,000 | 10% from Dune Runners, Burial Dolls and Tomb Chargers |
 | Act 3: Smugglers' Cove | 66 to 69 | Smuggled Silks | 11,000 | 10% from Drowned Pirates, Drowned Smugglers, Cargo Brutes and Smuggler Lookouts |
-| Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 10% from Drowned Dead, Shore Ghouls, Wailing Wives and Salt Wights |
+| Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 10% from Brinewalkers, Shore Ghouls, Wailing Wives and Salt Wights |
 | Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 7% from drakes and wyrms |
 | Emberfall: Forgefall Crater | 105 to 108 | Star-Iron Nugget | 18,000 | 8% from Unfinished Einherjar and Unfinished Archers |
 | Glassfall: The Sealed Tomb | 120 to 123 | Obsidian Death Mask | 19,000 | 5.4% from every monster |

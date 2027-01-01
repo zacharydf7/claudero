@@ -1,0 +1,1271 @@
+//===== Nameless Shore =======================================
+//= What happens on the Nameless Shore (a4_shore, act4.txt, #280), where the sea leaves everybody who drowned without a
+//= name:
+//= - Names: every monster here is a Nameless Dead and hard to hurt, until the account has found all five pieces of its
+//=   epitaph and Ottilie has read them (#A4Names, #A4Epitaphs).
+//= - Inkmaw in the ink cove, whose arms keep it safe, and Bosun Crake on his wreck, who comes when somebody rings his
+//=   bell.
+//= - Namekeeper Ottilie: Names for the Nameless (94035 to 94039) and Salt and Silence (94042).
+//= - Gravedigger Orla: Proper Graves (94040), the Shoreline set and two uniques. Old Ned: The Fisherman's Son (94041).
+//= - Two chests, in the southeast cove and on the wreck.
+//= The monsters' big blows are in act4_blows.txt. The Shore Warden and the Drowned Bell are in act4_side.txt.
+//============================================================
+
+//===== The map ==============================================
+// What the map's script and its people tell each other: $@CrakeRest is until when the Bosun rests, and $@CrakeCalled
+// asks for him in the next second: somebody has rung the bell.
+-	script	NamelessShore	-1,{
+OnInit:
+	.Map$ = "a4_shore";
+	// Names: the monsters, in the order of #A4Names' bits, and how many pieces make a name
+	setarray $@NameMob, 31352, 31353, 31355, 31356, 31354;
+	setarray $@NameWho$, "the ones who walk up out of the surf", "the ones who crawl under the sheets",
+		"the ones with a shell on their back", "the ones white with salt", "the ones who wail";
+	$@NamePieces = 5;
+	// Inkmaw: where it comes up along the cove's edge, its arms and its ink
+	setarray .InkX, 90, 80, 62;
+	setarray .InkY, 106, 92, 110;
+	.Arms = 4;
+	.ArmHelps = 10;
+	.SprayEvery = 15;
+	.SprayReach = 7;
+	.SprayHurt = 12;
+	.DiveFor = 10;
+	.GrabHurt = 10;
+	// Bosun Crake: the middle of his deck, the masts one can hold on to, his hook, his whistle and the deck
+	.DeckX = 82;
+	.DeckY = 262;
+	setarray .MastX, 76, 91;
+	setarray .MastY, 259, 268;
+	.HookEvery = 12;
+	.HookHurt = 10;
+	.WhistleEvery = 20;
+	.WhistleMost = 6;
+	.LurchEvery = 15;
+	.LurchHurt = 9;
+	.CrakeStays = 90;
+	$@CrakeRestFor = 1200;
+	// The Deckhands' walks over the deck, from one end to the other, and how far they see
+	setarray .FromX, 65, 76, 93;
+	setarray .FromY, 251, 264, 275;
+	setarray .ToX, 70, 88, 99;
+	setarray .ToY, 259, 263, 272;
+	.HandSees = 4;
+	// The Fisherman's Son: where he stands, where his father is, and how close to him ghouls get
+	setarray .SonAt, 158, 276;
+	setarray .HomeAt, 234, 152;
+	.SonFears = 4;
+	$@CrakeRest = $@Crake = 0;
+	$@CrakeCalled = false;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	callsub S_Inkmaw;
+	callsub S_Crake;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Hands;
+	callsub S_Sons;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player: whoever they carry, and the monsters near them.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (@nsbody)
+		callsub S_Body, .@x, .@y;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_Blow", .@gids[.@i];
+	return;
+
+//===== Inkmaw ===============================================
+// S_Inkmaw: a second of it. It's rooted where it comes up, and its arms take the blows: each one that's down makes it
+// easier to hurt. .SprayDir is where it looked when it began to swell, and at half its HP it goes down once
+// (.DiveUntil), grabs from below and comes up somewhere else with its arms grown back.
+S_Inkmaw:
+	.@last = .Ink;
+	.Ink = callfunc("F_Boss", .Map$, 31403, .@last);
+	if (.Ink)
+		getunitdata .Ink, .@it;
+	if (.@it[UMOB_HP] <= 0)
+		.Ink = 0;
+	if (.Ink != .@last) {
+		callfunc "F_BroodLeft", .@last, true;
+		.SprayAt = .DiveUntil = .Dived = .Grabs = 0;
+		.SprayNext = .Now + 8;
+		if (.Ink)
+			callfunc "F_BroodCall", .Ink, .Map$, 31714, .Arms;
+	}
+	if (!.Ink)
+		return;
+	if (.DiveUntil) {
+		callsub S_Below, .@it[UMOB_X], .@it[UMOB_Y];
+		return;
+	}
+	.@takes = 100 + (.Arms - callfunc("F_BroodLeft", .Ink)) * .ArmHelps;
+	if (.@it[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .Ink, UMOB_DAMAGETAKEN, .@takes;
+	// Nobody hurts it from out of its ink's reach for free
+	callsub S_Grabs, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_HP] < .@it[UMOB_MAXHP] &&
+		!callfunc("F_Living", .Map$, .@it[UMOB_X], .@it[UMOB_Y], .SprayReach);
+	if (!.@it[UMOB_TARGETID]) {
+		.SprayAt = 0;
+		return;
+	}
+	if (!.Dived && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Dived = true;
+		.DiveUntil = .Now + .DiveFor;
+		.SprayAt = 0;
+		.Grabs = 0;
+		.GrabNext = .Now + 1;
+		callfunc "F_BroodLeft", .Ink, true;
+		mapannounce .Map$, "Inkmaw goes under, and the whole cove turns black. Keep moving.", bc_map, 0xB0A0E0;
+		specialeffect EF_WATERBALL2, AREA, .Ink;
+		callfunc "F_BossHide", .Ink, .Map$, .@it[UMOB_X], .@it[UMOB_Y];
+		return;
+	}
+	if (.SprayAt && .Now >= .SprayAt) {
+		.SprayAt = 0;
+		callsub S_Spray, .@it[UMOB_X], .@it[UMOB_Y];
+	} else if (!.SprayAt && .Now >= .SprayNext) {
+		// Toward somebody close by, if it's fighting a homunculus
+		.@aim = .@it[UMOB_TARGETID];
+		if (getunittype(.@aim) != BL_PC)
+			.@aim = callfunc("F_Living", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 16);
+		if (!.@aim)
+			return;
+		.SprayNext = .Now + .SprayEvery;
+		.SprayAt = .Now + 2;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aim;
+		.SprayDir = callfunc("F_Dir", .@px - .@it[UMOB_X], .@py - .@it[UMOB_Y]);
+		unittalk .Ink, "Inkmaw : *swells*";
+		specialeffect EF_BLIND, AREA, .Ink;
+	}
+	return;
+
+// S_Spray <x>, <y>: ink over everybody in front of it, in the direction it looked when it swelled.
+S_Spray:
+	specialeffect EF_DARKBREATH, AREA, .Ink;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .SprayReach, getarg(1) - .SprayReach, getarg(0) + .SprayReach,
+		getarg(1) + .SprayReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (!callfunc("F_Ahead", getarg(0), getarg(1), .SprayDir, .@x, .@y))
+			continue;
+		sc_start SC_BLIND, 3000, 1, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		callfunc "F_Struck", .@aids[.@i], .SprayHurt, "Ink, all over you. When Inkmaw swells, get around to its " +
+			"side, or " + (.SprayReach + 1) + " cells away.";
+	}
+	return;
+
+// S_Below <x>, <y>: a second while it's under water there. It comes up at another spot of the cove.
+S_Below:
+	if (.Now < .DiveUntil) {
+		callsub S_Grabs, getarg(0), getarg(1), true;
+		return;
+	}
+	.DiveUntil = .Grabs = 0;
+	.@at = rand(1, 2);
+	for (.@i = 0; .@i < 3; .@i++)
+		if (distance(.InkX[.@i], .InkY[.@i], getarg(0), getarg(1)) <= 3) {
+			.@at = (.@i + .@at) % 3;
+			break;
+		}
+	callfunc "F_BossRise", .Ink, .Map$, .InkX[.@at], .InkY[.@at], "#nsink";
+	callfunc "F_BroodCall", .Ink, .Map$, 31714, .Arms;
+	.SprayNext = .Now + 6;
+	mapannounce .Map$, "Inkmaw is up again, and so are its arms.", bc_map, 0xB0A0E0;
+	return;
+
+// S_Grabs <x>, <y>, <more>: an arm comes up where up to three people stand, 2 seconds after the ground is marked, and
+// with <more>, another three every 3 seconds.
+S_Grabs:
+	if (.Grabs && .Now >= .GrabAt) {
+		for (.@i = 0; .@i < .Grabs; .@i++) {
+			specialeffect EF_WATERBALL2, AREA, "#nsgrab" + .@i;
+			callfunc "F_Burst", .Map$, .GrabX[.@i], .GrabY[.@i], 1, .GrabHurt,
+				"An arm, out of the ground. Get 2 cells away from every mark.";
+		}
+		.Grabs = 0;
+	}
+	if (!getarg(2) || .Grabs || .Now < .GrabNext)
+		return;
+	.GrabNext = .Now + 3;
+	.GrabAt = .Now + 2;
+	.Grabs = callfunc("F_MarkPlayers", .Map$, getarg(0), getarg(1), 16, "#nsgrab", .GrabX, .GrabY);
+	return;
+
+//===== Bosun Crake ==========================================
+// S_Crake: a second of him. He hooks whoever he looks at, from 60% of his HP on he whistles for his crew, and from 30%
+// on the deck lurches: whoever holds on to a mast stays where they are.
+S_Crake:
+	if ($@CrakeCalled) {
+		$@CrakeCalled = false;
+		monster .Map$, .DeckX, .DeckY, "--ja--", 31404, 1, "", Size_Large;
+		.Crake = $@Crake = $@mobid[0];
+		.HookNext = .Now + 6;
+		.HookAt = .WhistleNext = .LurchNext = .LurchAt = 0;
+		.CrakeTill = .Now + .CrakeStays;
+		mapannounce .Map$, "\"ALL HANDS!\" On the wreck in the northwest, somebody has rung the Bosun's bell.",
+			bc_map, 0xA0C0FF;
+		return;
+	}
+	if (!.Crake)
+		return;
+	if (unitexists(.Crake))
+		getunitdata .Crake, .@him;
+	.@gone = .@him[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], 20);
+	if (.@near)
+		.CrakeTill = .Now + .CrakeStays;
+	if (.@gone || .Now >= .CrakeTill) {
+		callfunc "F_BroodLeft", .Crake, true;
+		if (!.@gone) {
+			removemonster .Crake;
+			mapannounce .Map$, "The Bosun goes below again. Nobody has answered.", bc_map, 0xC0C0C0;
+		}
+		.Crake = $@Crake = 0;
+		return;
+	}
+	if (!.@near) {
+		.HookAt = .LurchAt = 0;
+		return;
+	}
+	if (.HookAt && .Now >= .HookAt) {
+		.HookAt = 0;
+		callsub S_Hooked, .@him[UMOB_X], .@him[UMOB_Y];
+	} else if (!.HookAt && .Now >= .HookNext && .@him[UMOB_TARGETID]) {
+		.HookNext = .Now + .HookEvery;
+		.HookAt = .Now + 2;
+		getmapxy .@m$, .@px, .@py, BL_PC,
+			getunittype(.@him[UMOB_TARGETID]) == BL_PC ? .@him[UMOB_TARGETID] : .@near;
+		.HookX = .@him[UMOB_X];
+		.HookY = .@him[UMOB_Y];
+		.HookTo = callfunc("F_LineMark", .Map$, .HookX, .HookY,
+			.@px != .HookX || .@py != .HookY ? .@px - .HookX : 1, .@py - .HookY, 10, "#nshook");
+		unittalk .Crake, "Bosun Crake : *swings the boathook back*";
+	}
+	.@left = .@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP];
+	if (.@left <= 60 && .Now >= .WhistleNext) {
+		.WhistleNext = .Now + .WhistleEvery;
+		if (callfunc("F_BroodLeft", .Crake) <= .WhistleMost - 4) {
+			unittalk .Crake, "Bosun Crake : All hands! All of you! I don't care what you're called!";
+			callfunc "F_BroodCall", .Crake, .Map$, 31352, 4;
+			for (.@i = 0; .@i < 4; .@i++)
+				setunitname $@mobid[.@i], "Nameless Dead";
+		}
+	}
+	if (.@left > 30)
+		return;
+	if (.LurchAt && .Now >= .LurchAt) {
+		.LurchAt = 0;
+		callsub S_Lurch;
+	} else if (!.LurchAt && .Now >= .LurchNext) {
+		.LurchNext = .Now + .LurchEvery;
+		.LurchAt = .Now + 3;
+		mapannounce .Map$, "The deck groans. Get to a mast and hold on!", bc_map, 0xFFE0A0;
+		for (.@i = 0; .@i < getarraysize(.MastX); .@i++)
+			specialeffect EF_LOCKON, AREA, "#nsmast" + .@i;
+	}
+	return;
+
+// S_Hooked <x>, <y>: everybody on the marked line comes to where he stands now.
+S_Hooked:
+	.@n = callfunc("F_Line", .Map$, .HookX, .HookY, .HookTo / 1000, .HookTo % 1000, .HookHurt,
+		"The hook's in your collar. When the Bosun swings it back, step 2 cells out of its line.", false, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@far = distance(.@x, .@y, getarg(0), getarg(1));
+		if (Hp > 0 && .@far > 1)
+			pushpc callfunc("F_Dir", getarg(0) - .@x, getarg(1) - .@y), min(8, .@far - 1);
+		detachrid;
+	}
+	return;
+
+// S_Lurch: everybody on the deck who isn't within 2 cells of a mast slides toward the sea.
+S_Lurch:
+	soundeffectall "se_creak01.wav", 0, .Map$, .DeckX - 24, .DeckY - 24, .DeckX + 24, .DeckY + 24;
+	.@n = getareaunits(BL_PC, .Map$, .DeckX - 20, .DeckY - 18, .DeckX + 20, .DeckY + 18, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		for (.@k = 0; .@k < getarraysize(.MastX); .@k++)
+			if (distance(.@x, .@y, .MastX[.@k], .MastY[.@k]) <= 2)
+				break;
+		if (.@k < getarraysize(.MastX) || isdead(.@aids[.@i]))
+			continue;
+		attachrid .@aids[.@i];
+		pushpc DIR_NORTHWEST, 3;
+		detachrid;
+		callfunc "F_Struck", .@aids[.@i], .LurchHurt, "You go over the boards on your back. When the deck groans, get " +
+			"within 2 cells of a mast and hold on.";
+	}
+	return;
+
+//===== The wreck's deck =====================================
+// S_Hands: a second of the three Deckhands, who walk up and down the deck. One who sees somebody with The Manifest puts
+// them ashore. .Hand[] are their GIDs, .HandBack has a bit for each that's on its way back, and .HandStops[] are until
+// when they stand and look.
+S_Hands:
+	for (.@i = 0; .@i < getarraysize(.FromX); .@i++) {
+		if (!callfunc("F_Alive", .Hand[.@i])) {
+			monster .Map$, .FromX[.@i], .FromY[.@i], "Deckhand", 31352, 1;
+			.Hand[.@i] = $@mobid[0];
+			setunitdata .Hand[.@i], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+			setunitdata .Hand[.@i], UMOB_DMGIMMUNE, 1;
+			setunitdata .Hand[.@i], UMOB_SPEED, 400;
+			.HandStops[.@i] = 0;
+			continue;
+		}
+		getunitdata .Hand[.@i], .@hand;
+		callsub S_Seen, .Hand[.@i];
+		.@back = .HandBack & 1 << .@i;
+		.@tox = .@back ? .FromX[.@i] : .ToX[.@i];
+		.@toy = .@back ? .FromY[.@i] : .ToY[.@i];
+		if (distance(.@hand[UMOB_X], .@hand[UMOB_Y], .@tox, .@toy) > 1) {
+			callfunc "F_WalkTo", .Hand[.@i], .@tox, .@toy;
+			continue;
+		}
+		if (!.HandStops[.@i])
+			.HandStops[.@i] = .Now + 4;
+		else if (.Now >= .HandStops[.@i]) {
+			.HandStops[.@i] = 0;
+			.HandBack ^= 1 << .@i;
+		}
+	}
+	return;
+
+// S_Seen <deckhand>: it puts everybody ashore who's in front of it, close, and after the manifest.
+S_Seen:
+	.@n = callfunc("F_Facing", getarg(0), .Map$, .HandSees, false, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		if (checkquest(94038) == 1) {
+			unittalk getarg(0), "Deckhand : You're not on the list.";
+			warp .Map$, 100, 243;
+			dispbottom "The Deckhand walks you down the plank, quite politely. You keep the pieces you have. They only " +
+				"see what's in front of them, up to " + .HandSees + " cells away.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+//===== The Fisherman's Son ==================================
+// S_Sons: a second of everybody's Davy. Each follows whoever brings him home (.Son[], .SonOf[]), and sits down while a
+// ghoul is close to him. .SonTill[] is until when he waits for somebody who's gone, and 0 once he's home. .SonFoe[] is
+// the last ghoul that came for him, and .SonGhoul[] when the next one may.
+S_Sons:
+	for (.@i = getarraysize(.Son) - 1; .@i >= 0; .@i--) {
+		.@aid = .SonOf[.@i];
+		.@here = isloggedin(.@aid) && callfunc("F_Alive", .Son[.@i]);
+		if (.@here) {
+			getunitdata .Son[.@i], .@he;
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+			.@far = .@m$ == .Map$ ? distance(.@x, .@y, .@he[UMOB_X], .@he[UMOB_Y]) : 99;
+			if (.@far <= 14 && .SonTill[.@i])
+				.SonTill[.@i] = .Now + 60;
+		}
+		if (!.@here || .Now >= .SonTill[.@i]) {
+			if (callfunc("F_Alive", .Son[.@i]))
+				removemonster .Son[.@i];
+			if (callfunc("F_Alive", .SonFoe[.@i]))
+				removemonster .SonFoe[.@i];
+			deletearray .Son[.@i], 1;
+			deletearray .SonOf[.@i], 1;
+			deletearray .SonTill[.@i], 1;
+			deletearray .SonGhoul[.@i], 1;
+			deletearray .SonFoe[.@i], 1;
+			deletearray .SonSits[.@i], 1;
+			continue;
+		}
+		callsub S_Homeward, .@i, .@he[UMOB_X], .@he[UMOB_Y], .@x, .@y, .@far;
+	}
+	return;
+
+// S_Homeward <number>, <x>, <y>, <player's x>, <player's y>, <how far the player is>
+S_Homeward:
+	.@i = getarg(0);
+	if (distance(getarg(1), getarg(2), .HomeAt[0], .HomeAt[1]) <= 6) {
+		.@aid = .SonOf[.@i];
+		unittalk .Son[.@i], "Davy : ...Da?";
+		.SonTill[.@i] = 0;
+		attachrid .@aid;
+		if (checkquest(94041) == 1 && !A4Davy) {
+			A4Davy = true;
+			dispbottom "The Fisherman's Son: he's home. Talk to Old Ned.", 0xFFE0A0;
+			callfunc "F_ShoreMarks";
+			questinfo_refresh;
+		}
+		detachrid;
+		return;
+	}
+	// The sand gives him no rest: it's a ghoul's idea of a free meal
+	if (getarg(5) <= 14 && .Now >= .SonGhoul[.@i] && !isdead(.SonOf[.@i]) && !callfunc("F_Alive", .SonFoe[.@i])) {
+		.SonGhoul[.@i] = .Now + 20;
+		areamonster .Map$, getarg(1) - 5, getarg(2) - 5, getarg(1) + 5, getarg(2) + 5, "Nameless Dead", 31353, 1;
+		.SonFoe[.@i] = $@mobid[0];
+		unitattack .SonFoe[.@i], .SonOf[.@i];
+	}
+	.@n = getareaunits(BL_MOB, .Map$, getarg(1) - .SonFears, getarg(2) - .SonFears, getarg(1) + .SonFears,
+		getarg(2) + .SonFears, .@gids);
+	for (.@k = 0; .@k < .@n; .@k++) {
+		getunitdata .@gids[.@k], .@mob;
+		if (.@mob[UMOB_MOBID] == 31353 && .@mob[UMOB_HP] > 0)
+			break;
+	}
+	if (.@k < .@n) {
+		if (!.SonSits[.@i])
+			unittalk .Son[.@i], "Davy : *sits down and puts his arms over his head*";
+		.SonSits[.@i] = true;
+		return;
+	}
+	if (.SonSits[.@i])
+		unittalk .Son[.@i], "Davy : *gets up again*";
+	.SonSits[.@i] = false;
+	if (getarg(5) > 2 && getarg(5) <= 14)
+		callfunc "F_WalkTo", .Son[.@i], getarg(3), getarg(4);
+	return;
+
+// OnSon: the attached player has told Davy to come along.
+OnSon:
+	.@aid = getcharid(3);
+	if (inarray(.SonOf, .@aid) >= 0)
+		end;
+	.@i = getarraysize(.Son);
+	monster .Map$, .SonAt[0], .SonAt[1], "Davy", 31352, 1;
+	.Son[.@i] = $@mobid[0];
+	.SonOf[.@i] = .@aid;
+	.SonTill[.@i] = gettimetick(2) + 60;
+	.SonGhoul[.@i] = gettimetick(2) + 12;
+	.SonFoe[.@i] = 0;
+	.SonSits[.@i] = false;
+	setunitdata .Son[.@i], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	setunitdata .Son[.@i], UMOB_DMGIMMUNE, 1;
+	setunitdata .Son[.@i], UMOB_SPEED, 120;
+	unittalk .Son[.@i], "Davy : *looks at the scarf, and then at you*";
+	end;
+
+//===== Proper Graves ========================================
+// S_Body <x>, <y>: the attached player, who stands there, has one of the named dead on their back (@nsbody, its number
+// plus 1) or has let go of them (@nsdropped, where, as x * 1000 + y). Whoever stands where the body lies for 2 seconds
+// has it again. @nsat is where they were a second ago: nobody flies with a body.
+S_Body:
+	if (checkquest(94040) != 1) {
+		@nsbody = @nsdropped = 0;
+		return;
+	}
+	if (!@nsdropped && @nsat && distance(getarg(0), getarg(1), @nsat / 1000, @nsat % 1000) > 12)
+		callfunc "F_LetGo", @nsat / 1000, @nsat % 1000, "They come loose when you do that.";
+	if (@nsdropped) {
+		if (distance(getarg(0), getarg(1), @nsdropped / 1000, @nsdropped % 1000) > 1) {
+			@nslift = 0;
+			return;
+		}
+		if (++@nslift < 2)
+			return;
+		@nslift = @nsdropped = @nsheavy = 0;
+		viewpoint 2, 1, 1, 687, 0xFFFFFF;
+		dispbottom "You have them again.", 0xFFE0A0;
+	}
+	@nsat = getarg(0) * 1000 + getarg(1);
+	if (gettimetick(2) >= @nsheavy) {
+		@nsheavy = gettimetick(2) + 10;
+		sc_start SC_SLOWDOWN, 12000, 30, 10000, SCSTART_NOAVOID;
+	}
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_NameKnown";
+	callfunc "F_ShoreMarks";
+	end;
+}
+
+// What the names do here. This runs without an NPC, so it reads only account and $@ variables.
+-	script	NameBonuses	-1,{
+OnPCStatCalcEvent:
+	if (strcharinfo(3) != "a4_shore")
+		end;
+	for (.@i = 0; .@i < 5; .@i++) {
+		.@more = #A4Names & 1 << .@i ? 5 : -15;
+		bonus2 bAddDamageClass, $@NameMob[.@i], .@more;
+		bonus2 bAddMagicDamageClass, $@NameMob[.@i], .@more;
+	}
+	if (#A4Names == 31)
+		bonus2 bDropAddRace, RC_All, 3;
+	end;
+}
+
+// The places the bosses' attacks show
+a4_shore,1,1,0	script	#nsink	HIDDEN_NPC,{
+	end;
+}
+a4_shore,1,1,0	duplicate(#nsink)	#nsgrab0	HIDDEN_NPC
+a4_shore,1,1,0	duplicate(#nsink)	#nsgrab1	HIDDEN_NPC
+a4_shore,1,1,0	duplicate(#nsink)	#nsgrab2	HIDDEN_NPC
+a4_shore,1,1,0	duplicate(#nsink)	#nshook0	HIDDEN_NPC
+a4_shore,1,1,0	duplicate(#nsink)	#nshook1	HIDDEN_NPC
+a4_shore,1,1,0	duplicate(#nsink)	#nshook2	HIDDEN_NPC
+a4_shore,76,259,0	duplicate(#nsink)	#nsmast0	HIDDEN_NPC
+a4_shore,91,268,0	duplicate(#nsink)	#nsmast1	HIDDEN_NPC
+
+//===== Names ================================================
+// F_NameKnown: the attached player sees the names their account knows.
+function	script	F_NameKnown	{
+	for (.@i = 0; .@i < getarraysize($@NameMob); .@i++)
+		if (#A4Names & 1 << .@i)
+			mobalias $@NameMob[.@i], "Nameless Dead", getmonsterinfo($@NameMob[.@i], MOB_NAME);
+	return;
+}
+
+// F_NamelessKill: a hook of killhook.txt. One in 20 of the nameless has a piece of its epitaph, and the 25th in a row
+// always does (@epitaph<n>). The Bosun's death sends him to rest.
+function	script	F_NamelessKill	{
+	if (strcharinfo(3) != "a4_shore")
+		return;
+	.@mob = getarg(0);
+	.@k = inarray($@NameMob, .@mob);
+	if (.@mob == 31404)
+		$@CrakeRest = gettimetick(2) + $@CrakeRestFor;
+	else if (.@k < 0 && .@mob != 31403)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@k < 0) {
+			callfunc "F_ShoreMarks";
+			questinfo_refresh;
+			continue;
+		}
+		.@pieces = #A4Epitaphs >> .@k * 3 & 7;
+		if (#A4Names & 1 << .@k || .@pieces >= $@NamePieces)
+			continue;
+		.@since = getd("@epitaph" + .@k) + 1;
+		if (.@since < 25 && rand(20)) {
+			setd "@epitaph" + .@k, .@since;
+			continue;
+		}
+		setd "@epitaph" + .@k, 0;
+		#A4Epitaphs += 1 << .@k * 3;
+		.@pieces++;
+		dispbottom "A piece of an epitaph, from " + $@NameWho$[.@k] + ". You have " + .@pieces + " of " + $@NamePieces +
+			"." + (.@pieces == $@NamePieces ? " That's a whole name: take it to Namekeeper Ottilie (166, 178)." : ""),
+			0xE0D0FF;
+		if (.@pieces == $@NamePieces) {
+			specialeffect2 EF_BLESSING;
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+// F_ShoreQuiet <element>, <account ids>, <count>: an elite has fallen to a blow of that element (F_GraveKill,
+// act4_elites.txt), for Salt and Silence (94042, A4Quiet).
+function	script	F_ShoreQuiet	{
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		if (checkquest(94042) != 1 || A4Quiet >= 5)
+			continue;
+		if (getarg(0) != Ele_Holy && getarg(0) != Ele_Fire) {
+			dispbottom "Salt and Silence: that one won't stay down. The last blow has to be Holy or Fire.", 0xFFAA66;
+			continue;
+		}
+		A4Quiet++;
+		dispbottom "Salt and Silence: that one stays down. " + A4Quiet + " of 5." +
+			(A4Quiet == 5 ? " Tell Namekeeper Ottilie." : ""), 0xFFE0A0;
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_LetGo <x>, <y>, <why>: the attached player lets go of whoever they carry, there (S_Body).
+function	script	F_LetGo	{
+	if (!@nsbody || @nsdropped)
+		return;
+	@nsdropped = getarg(0) * 1000 + getarg(1);
+	@nslift = 0;
+	sc_end SC_SLOWDOWN;
+	viewpoint 1, getarg(0), getarg(1), 687, 0xFFFFFF;
+	dispbottom getarg(2) + " They're lying at " + getarg(0) + ", " + getarg(1) + ", and your minimap has the spot. " +
+		"Stand there, and you pick them up again.", 0xFFAA66;
+	return;
+}
+
+// F_ShoreMarks: what the attached player looks for on the shore, on their minimap.
+function	script	F_ShoreMarks	{
+	if (strcharinfo(3) != "a4_shore")
+		return;
+	callfunc "F_SpotMarks", "Sheet#ns", 12, checkquest(94036) == 1 && A4Shrouds < 15 ? 4095 : 0, 660, 0xFFE0A0;
+	viewpoint checkquest(94037) == 1 ? 1 : 2, 90, 106, 672, 0xFF4444;
+	callfunc "F_SpotMarks", "Manifest#ns", 3, checkquest(94038) == 1 ? 7 & ~A4Manifest : 0, 673, 0xA0FFE0;
+	viewpoint checkquest(94039) == 1 && checkquest(94039, HUNTING) != 2 ? 1 : 2, 84, 261, 676, 0xFF4444;
+	callfunc "F_SpotMarks", "Chalked Sheet#ns", 3, checkquest(94040) == 1 && !@nsbody ? 7 & ~A4Buried : 0, 677,
+		0xE0D0FF;
+	viewpoint checkquest(94040) == 1 && @nsbody ? 1 : 2, 94, 170, 680, 0xA0FFE0;
+	viewpoint @nsdropped ? 1 : 2, @nsdropped / 1000, @nsdropped % 1000, 687, 0xFFFFFF;
+	viewpoint checkquest(94041) == 1 && !A4Davy ? 1 : 2, 158, 276, 681, 0xE0D0FF;
+	return;
+}
+
+//===== Namekeeper Ottilie ===================================
+// Names for the Nameless (94035 to 94039), Salt and Silence (94042), and the wall with the names she reads.
+a4_shore,166,178,4	script	Namekeeper Ottilie	4_F_RUSWOMAN1,{
+	mes "[Namekeeper Ottilie]";
+	for (.@i = 0; .@i < 5; .@i++)
+		if (!(#A4Names & 1 << .@i) && (#A4Epitaphs >> .@i * 3 & 7) >= $@NamePieces) {
+			.@k = .@i + 1;
+			break;
+		}
+	if (.@k) {
+		.@k--;
+		#A4Names |= 1 << .@k;
+		#A4Epitaphs &= ~(7 << .@k * 3);
+		callfunc "F_NameKnown";
+		recalculatestat;
+		questinfo_refresh;
+		mes "Five pieces. Give me a moment. I like to do this properly.";
+		mes "^777777She lays them together on the ground, and blows the sand out of the letters.^000000";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes .Read$[.@k];
+		mes "^777777(Your whole account knows this name now. You do 5% more damage to them here, instead of " +
+			"15% less.)^000000";
+		if (#A4Names == 31) {
+			next;
+			mes "[Namekeeper Ottilie]";
+			mes "And that's the wall. ^0000FFAll five^000000. I've never seen it full. I thought it would be bigger.";
+			mes "You'd better have this. It isn't much, but nobody else has one. ^777777(The title is in your " +
+				"achievements. Monsters on the shore drop things 3% more often for your whole account.)^000000";
+			achievementcomplete 290022;	// Namegiver
+		}
+		close;
+	}
+	if (checkquest(94035) == 1 && callfunc("F_BitCount", #A4Names) >= 2) {
+		completequest 94035;
+		getexp 150000, 125000;
+		A4Shrouds = 0;
+		setquest 94036;
+		callfunc "F_ShoreMarks";
+		questinfo_refresh;
+		mes "Two names. That's more than I had from the last three who offered. So now I'll tell you about your man " +
+			"with the ^0000FFhatbox^000000.";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "He came on the Bosun's ship. He didn't come alone: he had ^0000FFfour^000000 with him, from the heath " +
+			"and the moor. They'd each done a job for him. And in the morning he walked up the beach by himself, and " +
+			"there were four more sheets.";
+		mes "I have their names. He gave them to me, he was very correct about it. What I don't have is which sheet.";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "I'll tell you what each of them ^0000FFdid^000000. Look at their hands. You can always tell from the " +
+			"hands.";
+		mes "^777777(The four are in your quest log, and your minimap shows the sheets. Lift one, and give him his " +
+			"name.)^000000";
+		close;
+	}
+	if (checkquest(94036) == 1 && A4Shrouds == 15) {
+		completequest 94036;
+		getexp 160000, 135000;
+		setquest 94037;
+		callfunc "F_ShoreMarks";
+		questinfo_refresh;
+		mes "\"Paid in full.\" On all four? He does close his books, your ^0000FFB.^000000";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "He'll have a line of his own in the ship's ^0000FFmanifest^000000. Everybody has. But it's in the " +
+			"strongbox, and the purser had the key, and the purser saw the four go over the side, and thought that " +
+			"was worth some money.";
+		mes "He's in the ^0000FFink cove^000000, in the southwest. So is the key. So is ^0000FFInkmaw^000000, which is " +
+			"why nobody's asked for it back.";
+		close;
+	}
+	if (checkquest(94039) == 1 && checkquest(94039, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 94039;
+		callfunc "F_QuestReward", 94039, 74, 82;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 512, 600, "Names for the Nameless";
+		getexp 440000, 370000;
+		questinfo_refresh;
+		mes "You have the list? The ^0000FFwhole^000000 list? Thirty hands, four on deck. Oh, they're all here. I can " +
+			"do them one after the other. That's the winter, that is.";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "And him. \"One passenger, cabin. One hatbox, not to be stacked. Put ashore at the ^0000FFcathedral^000000 " +
+			"steps.\"";
+		mes "There's nobody in there to pray with. There's only what they left behind when it burned. He said he was " +
+			"going to ^0000FFcollect^000000 something. He said it had been left to him.";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "He asked me how his name was spelled, you know. He watched me write it down. And then he took the page " +
+			"with him. I can tell you it was ^0000FFlonger^000000 than a B.";
+		close;
+	}
+	if (checkquest(94042) == 1 && A4Quiet >= 5) {
+		callfunc "F_SideDone", 94042, "#HeathLegacy", 1024, 100, "Salt and Silence";
+		getexp 220000, 185000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290023;	// Namekeeper's Aide
+		questinfo_refresh;
+		mes "I could hear it from here. I mean I couldn't. That's the nicest thing anybody's done for me this year.";
+		mes "I've put you down as my ^0000FFaide^000000. It isn't paid. ^777777(It's a title: it's in your " +
+			"achievements.)^000000";
+		close;
+	}
+	if (checkquest(94035) == -1) {
+		mes "Mind the slates. That's somebody.";
+		if (BaseLevel < 76)
+			close;
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "The sea brings them here, everybody who went down without a grave. They don't remember what they were " +
+			"called. And you can't get hold of somebody, if you don't know what to ^0000FFcall^000000 them. You'll " +
+			"have noticed. Everything slides off.";
+		mes "^777777(" + callfunc("F_PowerLine", 77, 80) + ")^000000";
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "They carry it with them, in pieces. On slate, mostly. Bring me ^0000FFfive pieces^000000 from the same " +
+			"sort, and I can read it to you. Then you know it, and so do all your people.";
+		next;
+		if (select("And a man with a hatbox?:Not now") == 2)
+			close;
+		setquest 94035;
+		questinfo_refresh;
+		mes "[Namekeeper Ottilie]";
+		mes "Oh, ^0000FFhim^000000. Yes. I'll tell you about him when you've brought me ^0000FFtwo^000000 names. I've " +
+			"been promised help before.";
+		close;
+	}
+	mes "Keep your voice down. I'm at the ^0000FFD^000000s, and there are a lot of Ds.";
+	.@done = checkquest(94039) == 2;
+	while (1) {
+		switch (select("The wall", .@done ? "" : "Names for the Nameless", checkquest(94042) == 2 ? "" :
+			"Why it's so loud here", "This shore", "Leave")) {
+		case 1:
+			mes "[Namekeeper Ottilie]";
+			for (.@i = 0; .@i < 5; .@i++) {
+				if (#A4Names & 1 << .@i)
+					mes "^0000FF" + getmonsterinfo($@NameMob[.@i], MOB_NAME) + "^000000";
+				else
+					mes "^777777(" + $@NameWho$[.@i] + ": " + (#A4Epitaphs >> .@i * 3 & 7) + " of " + $@NamePieces +
+						" pieces)^000000";
+			}
+			break;
+		case 2:
+			mes "[Namekeeper Ottilie]";
+			if (checkquest(94035) == 1)
+				mes "^0000FFTwo^000000 names, and then I'll tell you about the man with the hatbox. You have " +
+					callfunc("F_BitCount", #A4Names) + ".";
+			else if (checkquest(94036) == 1)
+				mes "You've found " + callfunc("F_BitCount", A4Shrouds) + " of the 4. Look at the ^0000FFhands^000000, " +
+					"and then look at your list.";
+			else if (checkquest(94037) == 1)
+				mes "The ^0000FFink cove^000000, in the southwest (90, 106). The purser won't mind. He's past minding.";
+			else if (checkquest(94038) == 1)
+				mes "It's on the Bosun's ^0000FFwreck^000000, in the northwest, and it'll be in three pieces. The " +
+					"Deckhands tear things up when they're told to keep quiet. Don't let them see you.";
+			else
+				mes "Ring his ^0000FFbell^000000, on the deck (84, 261). He won't stop calling them until somebody " +
+					"answers.";
+			break;
+		case 3:
+			mes "[Namekeeper Ottilie]";
+			if (checkquest(94042) == 1) {
+				mes "You've put down " + A4Quiet + " of the 5. ^0000FFHoly^000000 or ^0000FFFire^000000 for the last " +
+					"blow, or they get up again, and then they start over from the beginning.";
+				break;
+			}
+			mes "It's the ^0000FFGravebound^000000 ones. They still know who they were, and they won't stop saying it. " +
+				"Day and night. I can't hear the others.";
+			mes "Put five of them down, anywhere between Lanternhold and the Throne. But with something " +
+				"^0000FFHoly^000000, or with ^0000FFFire^000000, for the last blow. Otherwise they're only resting.";
+			if (select("I'll put five of them down:Not now") == 2)
+				break;
+			A4Quiet = 0;
+			setquest 94042;
+			questinfo_refresh;
+			mes "[Namekeeper Ottilie]";
+			mes "Thank you. Tell them I have them written down. They don't need to keep ^0000FFsaying^000000 it.";
+			break;
+		case 4:
+			mes "[Namekeeper Ottilie]";
+			mes "Crawlers in the coves, south. Salt and worse on the ^0000FFpans^000000, east. The ones who wail are " +
+				"in the old chapel yard, west. And two sorts go everywhere, and one of them goes under the sheets.";
+			mes "That's the town, around us. They nailed it shut from the outside, and then they all left. I have that " +
+				"written down, too.";
+			break;
+		case 5:
+			close;
+		}
+		next;
+		mes "[Namekeeper Ottilie]";
+		mes "Was there something else?";
+	}
+
+OnInit:
+	setarray .Read$, "^0000FFBrinewalker.^000000 They raked the salt at low tide, barefoot, out past where you can " +
+		"see. And one day the tide was early. They're still walking in. That's all they're doing.",
+		"^0000FFShore Ghoul.^000000 Oh. I'd hoped for something nicer. I expect they had, too.",
+		"^0000FFShellback Crawler.^000000 A shellback's a sailor who has crossed the line. He must have been so proud " +
+		"of it. Look, he still has the shell.",
+		"^0000FFSalt Wight.^000000 That's the ones they packed in salt, to keep them until somebody came. I don't need " +
+		"to tell you the rest.",
+		"^0000FFWailing Wife.^000000 Wife. It doesn't even say whose. I'll put it on the wall, but I'll have a word " +
+		"with the mason.";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 76 && checkquest(94035) == -1";
+	for (.@i = 0; .@i < 5; .@i++)
+		questinfo QTYPE_QUEST2, QMARK_YELLOW, "!(#A4Names & " + (1 << .@i) + ") && (#A4Epitaphs >> " + .@i * 3 +
+			" & 7) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94035) == 1 && F_BitCount(#A4Names) >= 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94036) == 1 && A4Shrouds == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94039) == 1 && checkquest(94039, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94042) == 1 && A4Quiet >= 5";
+	end;
+}
+
+// Under the Sheets (94036): twelve sheets, and each character finds the same twelve under them in another order. The
+// first four are B.'s (A4Shrouds, a bit for each), the next five were somebody else's, and under the last three there's
+// a ghoul.
+a4_shore,157,256,4	script	Sheet#ns0	CLEAR_NPC,{
+	.@who = (atoi(substr(strnpcinfo(2), 2, getstrlen(strnpcinfo(2)) - 1)) * 5 + getcharid(0)) % 12;
+	if (checkquest(94036) != 1) {
+		mes "A sheet, with somebody under it. You leave it where it is.";
+		close;
+	}
+	if (.@who > 8) {
+		mes "You lift a corner of the sheet. Something lifts the other one.";
+		close2;
+		if (@nsghoul && unitexists(@nsghoul))
+			end;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "Nameless Dead", 31353, 1;
+		@nsghoul = $@mobid[0];
+		unitattack @nsghoul, getcharid(3);
+		end;
+	}
+	if (.@who < 4 && A4Shrouds & 1 << .@who) {
+		mes "There's a slate on the sheet now: ^0000FF" + .Name$[.@who] + "^000000.";
+		close;
+	}
+	mes .Under$[.@who];
+	next;
+	.@name = select(.Name$[0] + ":" + .Name$[1] + ":" + .Name$[2] + ":" + .Name$[3] + ":Put the sheet back") - 1;
+	if (.@name == 4)
+		close;
+	if (.@name != .@who) {
+		mes "You say it out loud. " + .Name$[.@name] + ". It doesn't settle on him. He was somebody else.";
+		close;
+	}
+	A4Shrouds |= 1 << .@who;
+	mes "You say it out loud. " + .Name$[.@name] + ". And the sheet sinks a little, as if somebody had let out a " +
+		"breath.";
+	mes "In the pocket there's a slip of paper, quite dry: ^777777\"Paid in full. B.\"^000000";
+	close2;
+	.@n = callfunc("F_BitCount", A4Shrouds);
+	dispbottom "Under the Sheets: " + .@n + " of 4." + (.@n == 4 ? " Tell Namekeeper Ottilie." : ""), 0xFFE0A0;
+	callfunc "F_ShoreMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Name$, "Abel Coker", "Crispin Dole", "Hamo Birch", "Silas Venn";
+	setarray .Under$, "Big hands, blistered open, and red clay under the nails. You only find that clay a long way " +
+		"down.",
+		"A good coat. One sleeve is three colors, up to the elbow: red, violet and green.",
+		"Tooth marks on his right hand, one row over the other, and short black hair all over the coat.",
+		"There's ink along the edge of his left hand, where it drags over the page, and a brass rule in his breast " +
+		"pocket.",
+		"Blisters across the palms, and hemp in them. He's hauled on a rope all his life.",
+		"One sleeve is red, up to the elbow. Only red. There's a cleaver in his belt.",
+		"Scratches, up and down both arms, and gray fur on his collar. There's a herring in his pocket.",
+		"Ink on the fingers of his right hand, and chalk on both cuffs. Somebody has drawn a donkey on his back.",
+		"Clay on his knees, and tulip bulbs in his pockets. His hands are soft.";
+	end;
+}
+a4_shore,168,266,4	duplicate(Sheet#ns0)	Sheet#ns1	CLEAR_NPC
+a4_shore,213,240,4	duplicate(Sheet#ns0)	Sheet#ns2	CLEAR_NPC
+a4_shore,236,238,4	duplicate(Sheet#ns0)	Sheet#ns3	CLEAR_NPC
+a4_shore,127,246,4	duplicate(Sheet#ns0)	Sheet#ns4	CLEAR_NPC
+a4_shore,219,90,4	duplicate(Sheet#ns0)	Sheet#ns5	CLEAR_NPC
+a4_shore,151,102,4	duplicate(Sheet#ns0)	Sheet#ns6	CLEAR_NPC
+a4_shore,175,90,4	duplicate(Sheet#ns0)	Sheet#ns7	CLEAR_NPC
+a4_shore,146,84,4	duplicate(Sheet#ns0)	Sheet#ns8	CLEAR_NPC
+a4_shore,239,226,4	duplicate(Sheet#ns0)	Sheet#ns9	CLEAR_NPC
+a4_shore,251,104,4	duplicate(Sheet#ns0)	Sheet#ns10	CLEAR_NPC
+a4_shore,235,188,4	duplicate(Sheet#ns0)	Sheet#ns11	CLEAR_NPC
+
+// The Black Water (94037): what Inkmaw has let go of.
+a4_shore,98,118,4	script	Purser	CLEAR_NPC,{
+	if (checkquest(94037) != 1) {
+		mes "Something has been dragged over the sand here, more than once.";
+		close;
+	}
+	if (checkquest(94037, HUNTING) != 2) {
+		mes "A boot sticks out of the ink, and it's being pulled in. Whatever's pulling has to let go first.";
+		if (callfunc("F_Alive", getvariableofnpc(.Ink, "NamelessShore")))
+			close;
+		mes "^777777(Inkmaw has gone down for a while. If somebody pulled back, it would come up again.)^000000";
+		if (select("Pull at the boot:Leave it") == 2)
+			close;
+		close2;
+		if (callfunc("F_Alive", getvariableofnpc(.Ink, "NamelessShore")))
+			end;
+		monster "a4_shore", 90, 106, "--ja--", 31403, 1;
+		$@TombSummon[31403] = $@mobid[0];	// for F_Boss, as if from its gravestone
+		end;
+	}
+	completequest 94037;
+	getexp 170000, 140000;
+	A4Manifest = 0;
+	setquest 94038;
+	callfunc "F_ShoreMarks";
+	questinfo_refresh;
+	mes "It's let go of him. He's black all over, and he's still holding on to his belt with both hands. There's a " +
+		"^0000FFkey^000000 on it.";
+	mes "On his arm there's a tattoo of a ship, three masts, every rope. You know her: she's lying in the northwest. " +
+		"Under her it says ^777777MOTHER^000000.";
+	close2;
+	dispbottom "The Manifest: three pieces of it are on the Bosun's wreck. Keep out of the Deckhands' sight: they only " +
+		"see what's right in front of them.", 0xFFE0A0;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94037) == 1 && checkquest(94037, HUNTING) == 2";
+	end;
+}
+
+// The Manifest (94038): its three pieces on the deck (A4Manifest, a bit for each).
+a4_shore,66,256,4	script	Manifest#ns0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94038) != 1 && checkquest(94039) == -1) {
+		mes .Empty$[.@k];
+		close;
+	}
+	mes .Page$[.@k];
+	close2;
+	if (checkquest(94038) != 1 || A4Manifest & 1 << .@k)
+		end;
+	A4Manifest |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A4Manifest);
+	dispbottom "The Manifest: " + .@n + " of 3 pieces.", 0xFFE0A0;
+	if (.@n == 3) {
+		completequest 94038;
+		getexp 180000, 150000;
+		setquest 94039;
+		dispbottom "All Hands Lost: the Bosun's crew is on that list until all hands are accounted for. Ring his bell " +
+			"(84, 261), and account for him.", 0xFFE0A0;
+	}
+	callfunc "F_ShoreMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Empty$, "The purser's strongbox. It's locked, and somebody has sat on it for a very long time.",
+		"A ship's log, nailed shut.", "A hatch. Something below it is counting.";
+	setarray .Page$, "^777777\"Crew: 30. Wages: none. Term: until all hands are accounted for. Signed for all hands by " +
+		"the Bosun. Countersigned: B.\"^000000",
+		"^777777\"Passengers, deck: four. Coker, Dole, Birch, Venn. One way. To be put off in deep water.\"^000000",
+		"^777777\"Passengers, cabin: one. One hatbox, not to be stacked. Paid in advance, in full. To be put ashore at " +
+		"the cathedral steps.\"^000000";
+	end;
+}
+a4_shore,79,266,4	duplicate(Manifest#ns0)	Manifest#ns1	CLEAR_NPC
+a4_shore,97,276,4	duplicate(Manifest#ns0)	Manifest#ns2	CLEAR_NPC
+
+// The bell that calls Bosun Crake. He rests for 20 minutes, except for whoever has All Hands Lost (94039).
+a4_shore,84,261,4	script	Ship's Bell	4_ENERGY_WHITE,{
+	.@now = gettimetick(2);
+	if ($@Crake) {
+		mes "It's still ringing. He's here.";
+		close;
+	}
+	if (.@now >= $@CrakeRest || checkquest(94039) == 1 && checkquest(94039, HUNTING) != 2) {
+		mes "The ship's bell. It's green, and the rope has been spliced so often that it's mostly splices.";
+		if (select("Ring it:Leave it alone") == 2)
+			close;
+		close2;
+		callsub S_Ring;
+	}
+	mes "The bell's still warm. Nobody's going to answer for a while.";
+	mes "^777777(He comes back in " + callfunc("F_InsertPlural", ($@CrakeRest - .@now + 59) / 60, "minute") +
+		", or at once for 15 " + getitemname(.Rime) + ". You have " + callfunc("F_Have", .Rime, 1) + ".)^000000";
+	if (callfunc("F_Have", .Rime, 1) < 15)
+		close;
+	if (select("Scatter 15 " + getitemname(.Rime) + " and ring:Leave it") == 2)
+		close;
+	close2;
+	if ($@Crake || callfunc("F_Have", .Rime, 1) < 15)
+		end;
+	callfunc "F_Take", .Rime, 15;
+S_Ring:
+	if (!$@Crake) {
+		$@CrakeCalled = true;
+		soundeffectall "se_prtchbell_02.wav", 0, "a4_shore", 50, 230, 120, 290;
+	}
+	end;
+
+OnInit:
+	.Rime = 60153;	// Grave Rime
+	end;
+}
+
+//===== Gravedigger Orla =====================================
+// Proper Graves (94040, A4Buried, @nsbody), and the Shoreline set and the bosses' weapons, for whoever has done it.
+a4_shore,108,166,4	script	Gravedigger Orla	4_F_EINWOMAN,{
+	mes "[Gravedigger Orla]";
+	if (checkquest(94040) == 1 && A4Buried == 7) {
+		callfunc "F_SideDone", 94040, "#HeathLegacy", 2048, 100, "Proper Graves";
+		callfunc "F_GetUnique", 61817;	// The Short Epitaph
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "Six feet, all three, and straight sides. And nobody had to be told to lie ^0000FFstill^000000.";
+		mes "This was going to be for the stone. I write them short. People will put the whole winter on a stone, if " +
+			"you let them. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		next;
+		mes "[Gravedigger Orla]";
+		mes "And bring me what those two leave you, the one in the ink and the one on the wreck. Beaks, whistles. " +
+			"And sea glass, and rime. I can make something of it. Something you could ^0000FFswim^000000 home in.";
+		close;
+	}
+	if (checkquest(94040) == -1) {
+		mes "You're standing in the next one. No, no, you're all right. He isn't coming today.";
+		if (BaseLevel < 76)
+			close;
+		next;
+		mes "[Gravedigger Orla]";
+		mes "I dig, and Ottilie tells me who it's for. That's the arrangement. I've dug forty, and she's given me " +
+			"four. I don't bury anybody I can't ^0000FFcall^000000 something.";
+		if (callfunc("F_BitCount", #A4Names) < 3) {
+			mes "Come back when your people know ^0000FFthree^000000 of them by name. You have " +
+				callfunc("F_BitCount", #A4Names) + ".";
+			close;
+		}
+		mes "But you've been at her with the slates. So there's three down on the strand I could do today, if somebody " +
+			"carried them up. I've chalked the sheets.";
+		next;
+		mes "[Gravedigger Orla]";
+		mes "One at a time. They're ^0000FFheavy^000000, they're full of sea. And mind the ^0000FFWives^000000: if one " +
+			"of them wails at you, you'll let go. Everybody does. Just pick them up again. They won't say anything.";
+		next;
+		if (select("I'll carry them:Not now") == 2)
+			close;
+		A4Buried = 0;
+		setquest 94040;
+		callfunc "F_ShoreMarks";
+		questinfo_refresh;
+		mes "[Gravedigger Orla]";
+		mes "Head first. I mean them. You can walk how you like.";
+		close;
+	}
+	if (checkquest(94040) == 1) {
+		mes "That's " + callfunc("F_BitCount", A4Buried) + " of 3. Chalked sheets, down on the strand, and then up " +
+			"here into the ^0000FFyard^000000 (94, 170). Walk. Don't fly with them, they come loose.";
+		close;
+	}
+	mes "I've got the needle, if you've got the beaks. What's it to be?";
+	next;
+	.@g = callfunc("F_TradeFor", "Gravedigger Orla", .Gear, .Recipe$);
+	if (.@g < 0)
+		close;
+	callfunc "F_GetUnique", .Gear[.@g];
+	mes "[Gravedigger Orla]";
+	mes "There. Keep it dry. Or don't, it's used to it. ^777777(It's unidentified: a Magnifier shows its " +
+		"bonuses.)^000000";
+	close;
+
+OnInit:
+	// The Inkstained Dagger and Crake's Boathook, then the Shoreline set
+	setarray .Gear, 61819, 61820, 62084, 62085, 62086;
+	setarray .Recipe$, "60880 3 60152 30 60153 15", "60881 3 60153 30 60152 15", "60880 2 60152 25",
+		"60881 1 60880 1 60152 25", "60881 1 60153 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 76 && checkquest(94040) == -1 && F_BitCount(#A4Names) >= 3";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94040) == 1 && A4Buried == 7";
+	end;
+}
+
+// The sheets she has chalked. .@k is which of the three.
+a4_shore,216,262,4	script	Chalked Sheet#ns0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94040) != 1 || A4Buried & 1 << .@k) {
+		mes "Somebody has written on the sheet with chalk: ^777777\"Mine. O.\"^000000";
+		close;
+	}
+	if (@nsdropped) {
+		mes "The one you let go of is still lying at " + @nsdropped / 1000 + ", " + @nsdropped % 1000 + ". This one " +
+			"will wait.";
+		close;
+	}
+	if (@nsbody) {
+		mes "You only have one back. This one will wait.";
+		close;
+	}
+	mes .Who$[.@k];
+	if (select("Pick them up:Not yet") == 2)
+		close;
+	close2;
+	@nsbody = .@k + 1;
+	@nsdropped = @nsheavy = @nsat = 0;
+	dispbottom "Proper Graves: take them to the yard in the west (94, 170). You're slow until then, and if one of the " +
+		"women around the yard wails at you, you let go.", 0xFFE0A0;
+	callfunc "F_ShoreMarks";
+	end;
+
+OnInit:
+	setarray .Who$, "A big one. Somebody has folded their hands for them, and then unfolded them again to take the " +
+		"ring.",
+		"Hardly anything to them. There's a cork in their fist, and a bit of string.",
+		"Salt in the eyebrows, and the best boots you've seen on this whole beach. Nobody has dared.";
+	end;
+}
+a4_shore,263,128,4	duplicate(Chalked Sheet#ns0)	Chalked Sheet#ns1	CLEAR_NPC
+a4_shore,160,84,4	duplicate(Chalked Sheet#ns0)	Chalked Sheet#ns2	CLEAR_NPC
+
+a4_shore,94,170,4	script	Open Graves	CLEAR_NPC,{
+	if (checkquest(94040) != 1) {
+		mes "A row of open graves, all the same depth. There's a ladder in the last one, and a sandwich.";
+		close;
+	}
+	if (@nsdropped) {
+		mes "You have nobody with you. You let go of them at " + @nsdropped / 1000 + ", " + @nsdropped % 1000 + ".";
+		close;
+	}
+	if (!@nsbody) {
+		mes "Three graves are ready. They're for whoever is under the chalked sheets, on the strand.";
+		close;
+	}
+	A4Buried |= 1 << @nsbody - 1;
+	@nsbody = @nsat = 0;
+	sc_end SC_SLOWDOWN;
+	.@n = callfunc("F_BitCount", A4Buried);
+	mes "You let them down as gently as you can. It's a long way, for somebody you've only just met.";
+	close2;
+	dispbottom "Proper Graves: " + .@n + " of 3." + (.@n == 3 ? " Tell Gravedigger Orla." : ""), 0xFFE0A0;
+	callfunc "F_ShoreMarks";
+	questinfo_refresh;
+	end;
+}
+
+//===== Old Ned ==============================================
+// The Fisherman's Son (94041, A4Davy): S_Sons walks his boy home.
+a4_shore,234,152,4	script	Old Ned	4_M_SEAMAN,{
+	mes "[Old Ned]";
+	if (checkquest(94041) == 1 && A4Davy) {
+		callfunc "F_SideDone", 94041, "#HeathLegacy", 4096, 100, "The Fisherman's Son";
+		callfunc "F_GetUnique", 61818;	// Ned's Net
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "^777777He's holding one end of a red scarf. There's nobody at the other end now. It's wet.^000000";
+		mes "He said the nets want mending. Eleven years, and he comes up the beach and says the ^0000FFnets^000000 " +
+			"want mending.";
+		next;
+		mes "[Old Ned]";
+		mes "And then he went to bed. That's what it looked like. Like when he was small.";
+		mes "Here. I've mended it. I don't need it tonight. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94041) == 2) {
+		mes "I leave the lamp on. It isn't for anything. It's only on.";
+		close;
+	}
+	if (checkquest(94041) == 1) {
+		mes "North of the square, by the water (158, 276). He'll be the one that isn't going anywhere. And keep the " +
+			"^0000FFghouls^000000 off him. He was always frightened of them, and now they're real.";
+		close;
+	}
+	mes "Evening. If it's fish you want, I don't take them out of this water. I know who's been in it.";
+	if (BaseLevel < 76)
+		close;
+	next;
+	mes "[Old Ned]";
+	mes "My boy went to rake salt at low tide. Davy. And the tide came in. I see him, some days, down at the edge, " +
+		"with all the others. He has the scarf on. I call him, and he doesn't turn around.";
+	if (!(#A4Names & 1)) {
+		mes "Ottilie says they can't hear you, unless you know what they ^0000FFare^000000. So you'd want the name of " +
+			"the ones who walk up out of the surf. Ask her. I can't read it. I mean I can't look.";
+		close;
+	}
+	mes "But you know what they are now, she says. ^0000FFBrinewalkers.^000000 So he might hear you.";
+	next;
+	if (select("I'll bring him home:Not now") == 2)
+		close;
+	A4Davy = false;
+	setquest 94041;
+	callfunc "F_ShoreMarks";
+	questinfo_refresh;
+	mes "[Old Ned]";
+	mes "Say the kettle's on. That always worked.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 76 && #A4Names & 1 && checkquest(94041) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94041) == 1 && A4Davy";
+	end;
+}
+
+a4_shore,158,276,0	script	Nameless Dead#davy	31352,{
+	if (checkquest(94041) != 1 || A4Davy) {
+		mes "This one doesn't walk. He stands with his feet in the water, and looks at the sea.";
+		close;
+	}
+	mes "There's a ^FF0000red scarf^000000 around his neck. Somebody has knitted it who wasn't very good at it.";
+	if (select("\"Davy. The kettle's on.\":Leave him for now") == 2)
+		close;
+	close2;
+	doevent "NamelessShore::OnSon";
+	dispbottom "The Fisherman's Son: he follows you. Walk him to Old Ned (234, 152), and keep within 14 cells of him. " +
+		"While a ghoul, the kind that crawls under the sheets, is close, he won't take a step.", 0xFFE0A0;
+	end;
+}
+
+//===== Two chests ===========================================
+// In the southeast cove and on the wreck. Each opens once for each character (A4ShoreBox).
+a4_shore,290,68,4	script	Tide Box	4_TREASURE_BOX,{
+	mes "[Tide Box]";
+	if (A4ShoreBox & 1) {
+		mes "Sand, and a crab who has moved in. He looks settled.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60152, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4ShoreBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60152, 10;	// Sea Glass
+	mes "Somebody's holiday: bits of glass the sea has rubbed smooth, sorted by color, and a key that must have looked " +
+		"^0000FFpretty^000000 to them.";
+	close;
+}
+
+a4_shore,70,252,4	script	Sea Chest	4_TREASURE_BOX,{
+	mes "[Sea Chest]";
+	if (A4ShoreBox & 2) {
+		mes "A clean shirt, folded. You leave it for him.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60153, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4ShoreBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60153, 10;	// Grave Rime
+	mes "The Bosun's own: a razor, a clean shirt, and thirty letters he was supposed to ^0000FFpost^000000.";
+	close;
+}

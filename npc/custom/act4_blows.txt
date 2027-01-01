@@ -7,16 +7,19 @@
 OnInit:
 	// Whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
 	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699,
-		31349, 31346, 31348, 31347, 31401;
-	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7;
-	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000;
-	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12;
-	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them
-	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2;
+		31349, 31346, 31348, 31347, 31401, 31352, 31353, 31355, 31356, 31354;
+	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5;
+	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000, 1000, 1000,
+		1000, 1500, 1500;
+	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8;
+	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them,
+	// 3 in the monster's reach, but only on the side where the player stood
+	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 3;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
 		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
-		"*the leaves shiver*", "*reaches for your hand*", "*lowers its head*";
+		"*the leaves shiver*", "*reaches for your hand*", "*lowers its head*",
+		"*holds out both arms*", "*crouches*", "*snaps its claws*", "*swings the chain back*", "*draws breath*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -30,7 +33,12 @@ OnInit:
 		"Tears, and they're heavy. When a Widow sobs, walk 2 cells from where you stand.",
 		"The branches come around like whips. When a Willow's leaves shiver, get 3 cells away.",
 		"Wet fingers, and they pull. When a Wraith reaches for your hand, get 3 cells away.",
-		"All teeth, and it goes straight through you. When the Barghest lowers its head, step 2 cells out of its line.";
+		"All teeth, and it goes straight through you. When the Barghest lowers its head, step 2 cells out of its line.",
+		"It only wanted to hold on to somebody. When one holds out its arms, get 3 cells away.",
+		"Claws, and then more claws. When one crouches, get 3 cells away.",
+		"The claws close, and they pull you toward the water. When they snap, get 3 cells away.",
+		"The chain comes all the way around, with salt on it. When it swings back, get 4 cells away.",
+		"The wail goes right through you. When one draws breath, step around to her side.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
 	$@BlowLine = 10;	// how many cells a Nightmare or the Barghest goes
@@ -61,6 +69,8 @@ OnBlow:
 	}
 	if ($@BlowShape[.@kind] == 1 ? distance(.@x, .@y, @blowx, @blowy) > 1 : .@away > $@BlowReach[.@kind])
 		end;
+	if ($@BlowShape[.@kind] == 3 && !callfunc("F_Ahead", .@mob[UMOB_X], .@mob[UMOB_Y], @blowdir, .@x, .@y))
+		end;
 	switch (.@mob[UMOB_MOBID]) {
 	case 31022:	// Gallows Tree
 		if (isequipped(61810))	// Hatchell's Ribbon
@@ -79,6 +89,19 @@ OnBlow:
 	case 31347:	// River Wraith: toward the pool in the middle of the Weeping Fields
 		pushpc callfunc("F_Dir", 198 - .@x, 200 - .@y), 2;
 		break;
+	case 31352:	// Brinewalker
+		sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+		break;
+	case 31355:	// Shellback Crawler: toward the water, away from the middle of the Nameless Shore
+		pushpc callfunc("F_Dir", .@x - 160, .@y - 180), 2;
+		break;
+	case 31356:	// Salt Wight
+		bonus_script "{ bonus bAspdRate,-10; }", 5, 1|8|1024, 2;
+		break;
+	case 31354:	// Wailing Wife
+		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+		callfunc "F_LetGo", .@x, .@y, "You let go.";
+		break;
 	}
 	callfunc "F_Struck", getcharid(3), $@BlowHurt[.@kind], $@BlowTip$[.@kind];
 	end;
@@ -86,8 +109,8 @@ OnBlow:
 
 // F_Blow <monster>: the monster shows its big blow if the attached player is in its reach and had their rest, and it's
 // after them. A Gallows Tree is after everybody. @blow is the monster whose blow is on its way, @blowkind its place in
-// $@BlowMob[], and @blowx and @blowy where it lands, or where the line from @blowfromx and @blowfromy ends. The NPCs
-// named # plus the map's name plus "line" or "spot" mark it.
+// $@BlowMob[], and @blowx and @blowy where it lands, or where the line from @blowfromx and @blowfromy ends. @blowdir
+// is the side they stood on. The NPCs named # plus the map's name plus "line" or "spot" mark it.
 function	script	F_Blow	{
 	.@now = gettimetick(2);
 	if (.@now < @blowrest)
@@ -104,6 +127,7 @@ function	script	F_Blow	{
 		return;
 	@blow = getarg(0);
 	@blowkind = .@kind;
+	@blowdir = callfunc("F_Dir", .@dx, .@dy);
 	@blowrest = .@now + ($@HeathCarrier == .@aid ? $@BlowRunRest : $@BlowRest);
 	if ($@BlowShape[.@kind] == 1) {
 		$@BlowSpot = ($@BlowSpot + 1) % 6;
@@ -118,7 +142,9 @@ function	script	F_Blow	{
 		@blowx = .@end / 1000;
 		@blowy = .@end % 1000;
 	}
-	unittalk @blow, getunitname(@blow) + " : " + $@BlowSays$[.@kind];
+	// Everybody nearby reads the same line, so one of the Nameless Dead has no name in it: some know it by another.
+	.@who$ = getunitname(@blow);
+	unittalk @blow, (.@who$ == "Nameless Dead" ? "" : .@who$ + " : ") + $@BlowSays$[.@kind];
 	addtimer $@BlowIn[.@kind], "Act4Blows::OnBlow";
 	return;
 }

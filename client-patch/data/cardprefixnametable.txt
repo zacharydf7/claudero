@@ -2663,6 +2663,8 @@
 83146#Barrow#
 83147#Omen#
 83148#Marshlit#
+83149#Inkveiled#
+83150#Keelhauled#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -5196,8 +5198,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83149#Inkveiled#
-83150#Keelhauled#
 83151#Pyrebound#
 83152#Tolling#
 83153#Shackled#

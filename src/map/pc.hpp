@@ -872,6 +872,8 @@ public:
 	uint16 change_level_4th; // job level when changing from 3rd to 4th class [jobchange_level_4rd in global_reg_value]
 
 	char fakename[NAME_LENGTH]; // fake names [Valaris]
+	// Custom: by monster ID, a name a monster can have and what this player reads in its place (mobalias)
+	std::unordered_map<int32, std::pair<std::string, std::string>> mob_alias;
 
 	size_t duel_group; // duel vars [LuzZza]
 	size_t duel_invite;

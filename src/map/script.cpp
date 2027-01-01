@@ -20780,6 +20780,23 @@ BUILDIN_FUNC(unitdamagedby)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// The attached player reads another name on every monster with that ID that has this one, until they log out.
+///
+/// mobalias(<mob_id>, "<name>", "<what they read instead>") -> <bool>
+BUILDIN_FUNC(mobalias)
+{
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, false);
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	clif_mobalias(*sd, script_getnum(st, 2), script_getstr(st, 3), script_getstr(st, 4));
+	script_pushint(st, true);
+	return SCRIPT_CMD_SUCCESS;
+}
+
 /// Gives a player the end of a thread to hold for that many milliseconds. What they tie on it stays tied for that many
 /// once they let go (thread.hpp). Returns false if they already have one.
 ///
@@ -30120,6 +30137,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(unitslide,"iii"),
 	BUILDIN_DEF(unitdamage,"ii??"),
 	BUILDIN_DEF(unitdamagedby,"i"),
+	BUILDIN_DEF(mobalias,"iss"),
 	BUILDIN_DEF(unitheal,"ii"),
 	BUILDIN_DEF(lasthitskill,""),
 	BUILDIN_DEF(unitattack,"iv?"),

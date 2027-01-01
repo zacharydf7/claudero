@@ -1105,6 +1105,10 @@ OnNPCKillEvent:
 		if (rand(100) < 30)
 			callfunc "F_LanternCalls";
 	}
+	// The Short Epitaph
+	if (isequipped(61817)) {
+		bonus_script "{ " + callfunc("F_Grows", 61817) + "bonus2 bAddDamageClass," + killedrid + ",15; bonus2 bAddMagicDamageClass," + killedrid + ",15; }", 30, 1|8|1024, 1;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2510,6 +2514,10 @@ OnInit:
 	.Rolls$[61814] = "6 12 24 7 12 24 17 60 120";
 	.Rolls$[61815] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61816] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61817] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61818] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61819] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61820] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5608,6 +5616,46 @@ function	script	F_UniqueEvent	{
 			bonus_script "{ " + callfunc("F_Grows", 61816) + "bonus2 bSubClass,Class_All,30; }", 8, 1|8|1024, 1;
 			specialeffect2 EF_GUARD;
 		}
+		break;
+	case 61818:	// Ned's Net
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 20, 1, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STOP, 2000, 1, 10000, SCSTART_NONE, .@gid[.@i];
+		specialeffect2 EF_BOTTOM_SPIDER;
+		break;
+	case 61819:	// Inkstained Dagger
+		if (@uniquecast)
+			break;
+		if (gettimetick(2) < @inkdagger)
+			end;
+		@inkdagger = gettimetick(2) + 60;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_BLIND, 10000, 1, 10000, SCSTART_NONE, .@gid[.@i];
+		bonus_script "{ " + callfunc("F_Grows", 61819) + "bonus2 bAddClass,Class_All,15; bonus2 bMagicAddClass,Class_All,15; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_DARKBREATH;
+		break;
+	case 61820:	// Crake's Boathook
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 9, 50, 1, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gid[.@i], .@foe;
+			.@away = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
+			if (.@away > .@far) {
+				.@far = .@away;
+				.@hooked = .@gid[.@i];
+			}
+		}
+		if (.@far < 3)
+			end;
+		unitslide .@hooked, .@x + rand(-1, 1), .@y + rand(-1, 1);
+		unitattack .@hooked, getcharid(3);
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

@@ -1065,6 +1065,55 @@ static int32 clif_setlevel(const block_list* bl) {
 	return lv;
 }
 
+/// Custom: the monsters that somebody knows by another name (clif_mobalias).
+static std::unordered_set<int32> mob_aliased;
+
+/// Custom: the name this player reads on a monster.
+static const char* clif_mob_name( const map_session_data& sd, const mob_data& md ){
+	const auto alias = sd.mob_alias.find( md.mob_id );
+
+	return alias != sd.mob_alias.end() && alias->second.first == md.name ? alias->second.second.c_str() : md.name;
+}
+
+/// Custom: sends a packet with a unit's name in it. Whoever knows a monster by another name gets the packet with that one.
+template <typename T>
+static void clif_send_named( T& p, const block_list& bl, const block_list* src, send_target target ){
+	const mob_data* md = BL_CAST( BL_MOB, &bl );
+
+	if( md == nullptr || clif_ally_only || mob_aliased.find( md->mob_id ) == mob_aliased.end() ){
+		clif_send( &p, sizeof( p ), src, target );
+	}else if( target == SELF ){
+		if( const map_session_data* viewer = BL_CAST( BL_PC, src ); viewer != nullptr ){
+			safestrncpy( p.name, clif_mob_name( *viewer, *md ), NAME_LENGTH );
+			clif_send( &p, sizeof( p ), viewer, SELF );
+		}
+	}else{
+		map_foreachinallarea( []( block_list* viewer, va_list ap ) -> int32 {
+			T& p = *va_arg( ap, T* );
+			const mob_data* md = va_arg( ap, const mob_data* );
+
+			safestrncpy( p.name, clif_mob_name( *reinterpret_cast<map_session_data*>( viewer ), *md ), NAME_LENGTH );
+			clif_send( &p, sizeof( p ), viewer, SELF );
+			return 1;
+		}, bl.m, bl.x - AREA_SIZE, bl.y - AREA_SIZE, bl.x + AREA_SIZE, bl.y + AREA_SIZE, BL_PC, &p, md );
+	}
+}
+
+/// Custom: from now on, this player reads another name on every monster with that ID that has this one.
+void clif_mobalias( map_session_data& sd, int32 mob_id, const char* name, const char* alias ){
+	sd.mob_alias[mob_id] = { name, alias };
+	mob_aliased.insert( mob_id );
+
+	map_foreachinallarea( []( block_list* bl, va_list ap ) -> int32 {
+		map_session_data* sd = va_arg( ap, map_session_data* );
+
+		if( reinterpret_cast<mob_data*>( bl )->mob_id == va_arg( ap, int32 ) )
+			clif_name( sd, bl, SELF );
+		return 1;
+	}, sd.m, sd.x - AREA_SIZE, sd.y - AREA_SIZE, sd.x + AREA_SIZE, sd.y + AREA_SIZE, BL_MOB, &sd, mob_id );
+}
+
+
 /*==========================================
  * Prepares 'unit standing/spawning' packet
  *------------------------------------------*/
@@ -1223,7 +1272,7 @@ static void clif_set_unit_idle( const block_list* bl, bool walking, send_target 
 	safestrncpy(p.name, status_get_name( *bl ), NAME_LENGTH);
 #endif
 
-	clif_send( &p, sizeof( p ), tbl, target );
+	clif_send_named( p, *bl, tbl, target );
 	// if disguised, send to self
 	if( disguised( bl ) ){
 #if PACKETVER >= 20091103
@@ -1389,7 +1438,7 @@ static void clif_spawn_unit( const block_list* bl, enum send_target target ){
 #endif
 		clif_send( &p, sizeof( p ), bl, SELF );
 	}else{
-		clif_send( &p, sizeof( p ), bl, target );
+		clif_send_named( p, *bl, bl, target );
 	}
 }
 
@@ -1478,7 +1527,7 @@ static void clif_set_unit_walking( const block_list& bl, const map_session_data*
 	safestrncpy(p.name, status_get_name( bl ), NAME_LENGTH);
 #endif
 
-	clif_send( &p, sizeof(p), tsd ? tsd : &bl, target );
+	clif_send_named( p, bl, tsd ? tsd : &bl, target );
 
 	// if disguised, send the info to self
 	if( disguised( &bl ) ){
@@ -10125,7 +10174,7 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 					safestrncpy( packet.party_name, mobhp, NAME_LENGTH );
 				}
 
-				clif_send(&packet, sizeof(packet), src, target);
+				clif_send_named( packet, *md, src, target );
 			} else {
 				PACKET_ZC_ACK_REQNAMEALL_NPC packet = { 0 };
 
@@ -10161,7 +10210,7 @@ void clif_name( const block_list* src, const block_list* bl, send_target target 
 				}
 #endif
 
-				clif_send(&packet, sizeof(packet), src, target);
+				clif_send_named( packet, *md, src, target );
 			}
 		}
 			break;

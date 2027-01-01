@@ -1109,6 +1109,29 @@ Body:
     Title: The Last Letter
   - Id: 94034
     Title: Mourning Clothes
+  # The Nameless Shore (npc/custom/nameless_shore.txt)
+  - Id: 94035
+    Title: "Names for the Nameless: Two Names"
+  - Id: 94036
+    Title: "Names for the Nameless: Under the Sheets"
+  - Id: 94037
+    Title: "Names for the Nameless: The Black Water"
+    Targets:
+      - Mob: A4_INKMAW
+        Count: 1
+  - Id: 94038
+    Title: "Names for the Nameless: The Manifest"
+  - Id: 94039
+    Title: "Names for the Nameless: All Hands Lost"
+    Targets:
+      - Mob: A4_DROWNED_BOSUN
+        Count: 1
+  - Id: 94040
+    Title: Proper Graves
+  - Id: 94041
+    Title: The Fisherman's Son
+  - Id: 94042
+    Title: Salt and Silence
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores

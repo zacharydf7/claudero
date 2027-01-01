@@ -21649,10 +21649,10 @@ Body:
         StealProtected: true
   # Nameless Shore (npc/custom/act4.txt): its own monsters for levels 77 to 80, the shore's drowned dead, ghouls,
   # wailing wives, shellback crawlers and salt wights and a rarer tide revenant and bell siren (mob_avail.yml,
-  # mob_skill_db.txt), each with its own card. They share the shore with the Veiled Mourners.
+  # mob_skill_db.txt), each with its own card.
   - Id: 31352
     AegisName: A4_DROWNED_DEAD
-    Name: Drowned Dead
+    Name: Brinewalker
     Level: 78
     Hp: 28300
     BaseExp: 1240
@@ -21674,7 +21674,7 @@ Body:
     Race: Undead
     Element: Undead
     ElementLevel: 2
-    WalkSpeed: 200
+    WalkSpeed: 260
     AttackDelay: 676
     AttackMotion: 648
     ClientAttackMotion: 432
@@ -21763,7 +21763,7 @@ Body:
     Int: 85
     Dex: 65
     Luk: 1
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -24062,16 +24062,43 @@ Body:
         StealProtected: true
       - Item: Mirelight_Bow
         Rate: 250
-  # The Nameless Shore's rare monsters (npc/custom/act4.txt). The Inkmaw blinds, poisons and calls Shellback
-  # Crawlers at half HP; the Drowned Bosun strikes with water, stuns and calls Drowned Dead at half HP
-  # (mob_skill_db.txt).
+  # The Nameless Shore's two bosses (npc/custom/nameless_shore.txt, #280): Inkmaw, rooted in the ink cove with its arms
+  # around it, and Bosun Crake, who comes to his ship's bell.
+  - Id: 31714
+    AegisName: A4_INKMAW_ARM
+    Name: Arm of Inkmaw
+    Level: 78
+    Hp: 12000
+    Attack: 210
+    Attack2: 30
+    Defense: 40
+    MagicDefense: 20
+    Str: 40
+    Agi: 20
+    Vit: 20
+    Int: 5
+    Dex: 90
+    Luk: 5
+    AttackRange: 5
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Fish
+    Element: Water
+    ElementLevel: 3
+    WalkSpeed: 1000
+    AttackDelay: 1800
+    AttackMotion: 800
+    ClientAttackMotion: 432
+    DamageMotion: 600
+    Ai: 10
   - Id: 31403
     AegisName: A4_INKMAW
     Name: Inkmaw
     Level: 79
-    Hp: 36900
-    BaseExp: 1140
-    JobExp: 1870
+    Hp: 230000
+    BaseExp: 10000
+    JobExp: 8600
     Attack: 265
     Attack2: 71
     Defense: 97
@@ -24082,7 +24109,7 @@ Body:
     Int: 45
     Dex: 97
     Luk: 21
-    AttackRange: 1
+    AttackRange: 9
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -24094,8 +24121,15 @@ Body:
     AttackMotion: 756
     ClientAttackMotion: 468
     DamageMotion: 528
-    Ai: 04
+    Ai: 21
+    Class: Boss
+    Modes:
+      CanMove: false
     Drops:
+      - Item: Inkmaw_Beak
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Tentacle
         Rate: 5000
       - Item: Elunium_Stone
@@ -24110,15 +24144,15 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Inkwake_Bow
-        Rate: 100
+        Rate: 200
   - Id: 31404
     AegisName: A4_DROWNED_BOSUN
-    Name: Drowned Bosun
+    Name: Bosun Crake
     Level: 80
-    Hp: 37500
-    BaseExp: 1200
-    JobExp: 1910
-    Attack: 270
+    Hp: 690000
+    BaseExp: 17500
+    JobExp: 16400
+    Attack: 410
     Attack2: 26
     Defense: 112
     MagicDefense: 36
@@ -24140,16 +24174,21 @@ Body:
     AttackMotion: 816
     ClientAttackMotion: 384
     DamageMotion: 336
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Bosuns_Whistle
+        Rate: 10000
       - Item: Brigan
         Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Cutlas_
-        Rate: 50
+        Rate: 600
+      - Item: Silver_Chest_Key
+        Rate: 1000
       - Item: Grave_Rime
         Rate: 3000
       - Item: Unclaimed_Dowry
@@ -24158,7 +24197,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Bosuns_Cutlass
-        Rate: 100
+        Rate: 250
   # The Ashen Cathedral's rare monsters (npc/custom/act4.txt). The Pyre Abbot strikes with fire, casts Fire Ball and
   # calls Charred Monks at half HP; the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP
   # (mob_skill_db.txt).

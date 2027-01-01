@@ -217,7 +217,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift049",
@@ -549,7 +549,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift046",
@@ -813,7 +813,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift031",
@@ -933,7 +933,7 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 5
@@ -1383,7 +1383,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       },
       {
        "map": "a1_rift069",
@@ -1739,7 +1739,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift046",
@@ -1772,7 +1772,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift046",
@@ -1805,7 +1805,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift046",
@@ -2205,7 +2205,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       }
      ],
      "total": 2
@@ -2233,7 +2233,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift030",
@@ -2515,7 +2515,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       }
      ],
      "total": 2
@@ -2537,13 +2537,13 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 2
@@ -3115,19 +3115,19 @@
        "map": "a1_rift053",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift113",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift123",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       }
      ],
      "total": 13
@@ -3247,7 +3247,7 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 2
@@ -3405,7 +3405,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a1_rift131",
@@ -3651,7 +3651,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       }
      ],
      "total": 1
@@ -3713,7 +3713,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       }
      ],
      "total": 1
@@ -4329,7 +4329,7 @@
        "map": "a1_rift113",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       }
      ],
      "total": 4
@@ -4461,13 +4461,13 @@
        "map": "a1_rift053",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift123",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift104",
@@ -4641,7 +4641,7 @@
        "map": "a2_rift054",
        "name": "Memory Rift: Payon Forest F11",
        "act": 2,
-       "power": 1408
+       "power": 1409
       },
       {
        "map": "a4_rift2_00",
@@ -4841,7 +4841,7 @@
        "map": "a1_rift053",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a3_rift006",
@@ -5229,7 +5229,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       },
       {
        "map": "a4_rift2_01",
@@ -5278,7 +5278,7 @@
        "map": "a4_rift2_14",
        "name": "Memory Rift: Nightmare Glastheim F2",
        "act": 4,
-       "power": 3833
+       "power": 3834
       }
      ],
      "total": 1
@@ -5665,7 +5665,7 @@
        "map": "a2_rift054",
        "name": "Memory Rift: Payon Forest F11",
        "act": 2,
-       "power": 1408
+       "power": 1409
       }
      ],
      "total": 4
@@ -6063,13 +6063,13 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift019",
@@ -6149,7 +6149,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 3
@@ -6205,7 +6205,7 @@
        "map": "a2_rift054",
        "name": "Memory Rift: Payon Forest F11",
        "act": 2,
-       "power": 1408
+       "power": 1409
       },
       {
        "map": "a2_rift062",
@@ -6255,19 +6255,19 @@
        "map": "a1_rift053",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift113",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a1_rift123",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       },
       {
        "map": "a2_rift031",
@@ -6295,7 +6295,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 1
@@ -6745,7 +6745,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift084",
@@ -6779,7 +6779,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift119",
@@ -6813,7 +6813,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       },
       {
        "map": "a1_rift106",
@@ -7051,13 +7051,13 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 2
@@ -7115,7 +7115,7 @@
        "map": "a4_rift2_14",
        "name": "Memory Rift: Nightmare Glastheim F2",
        "act": 4,
-       "power": 3833
+       "power": 3834
       }
      ],
      "total": 7
@@ -7965,13 +7965,13 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 2
@@ -8259,13 +8259,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 1602
+       "power": 1603
       }
      ],
      "total": 2
@@ -9265,7 +9265,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 3
@@ -9441,7 +9441,7 @@
        "map": "a2_rift054",
        "name": "Memory Rift: Payon Forest F11",
        "act": 2,
-       "power": 1408
+       "power": 1409
       }
      ],
      "total": 4
@@ -9463,7 +9463,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 1
@@ -9703,13 +9703,13 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       },
       {
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 2
@@ -9737,7 +9737,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 2
@@ -9839,7 +9839,7 @@
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 1
@@ -9926,7 +9926,7 @@
        "map": "a4_rift2_14",
        "name": "Memory Rift: Nightmare Glastheim F2",
        "act": 4,
-       "power": 3833
+       "power": 3834
       }
      ],
      "total": 1
@@ -10048,7 +10048,7 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       }
      ],
      "total": 1
@@ -10216,13 +10216,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a2_rift062",
@@ -10442,7 +10442,7 @@
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 1
@@ -10464,13 +10464,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a3_rift027",
@@ -10562,7 +10562,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 3
@@ -10680,7 +10680,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 5
@@ -10824,13 +10824,13 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       },
       {
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 1602
+       "power": 1603
       }
      ],
      "total": 2
@@ -10858,7 +10858,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 2
@@ -10880,13 +10880,13 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a1_rift103",
@@ -10920,13 +10920,13 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a1_rift103",
@@ -10960,13 +10960,13 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a1_rift103",
@@ -11074,7 +11074,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 1
@@ -11096,7 +11096,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 1
@@ -11118,13 +11118,13 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       },
       {
        "map": "a1_rift103",
@@ -11136,7 +11136,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 4
@@ -11200,7 +11200,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 9
@@ -11222,7 +11222,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 1
@@ -11302,19 +11302,19 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 9
@@ -11336,25 +11336,25 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 4
@@ -11382,7 +11382,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11410,7 +11410,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11438,7 +11438,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11466,7 +11466,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11494,7 +11494,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11522,7 +11522,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11544,7 +11544,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 1
@@ -11572,7 +11572,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11600,7 +11600,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 2
@@ -11712,7 +11712,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       },
       {
        "map": "a5_rift000",
@@ -13721,13 +13721,13 @@
        "map": "a2_rift065",
        "name": "Memory Rift: Rachel Ice Cave F2",
        "act": 2,
-       "power": 2362
+       "power": 2363
       },
       {
        "map": "a2_rift069",
        "name": "Memory Rift: Rachel Ice Cave F3",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 2
@@ -13749,13 +13749,13 @@
        "map": "a2_rift025",
        "name": "Memory Rift: Rachel Ice Cave F1",
        "act": 2,
-       "power": 1849
+       "power": 1850
       },
       {
        "map": "a2_rift065",
        "name": "Memory Rift: Rachel Ice Cave F2",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 2
@@ -13777,13 +13777,13 @@
        "map": "a2_rift065",
        "name": "Memory Rift: Rachel Ice Cave F2",
        "act": 2,
-       "power": 2362
+       "power": 2363
       },
       {
        "map": "a2_rift069",
        "name": "Memory Rift: Rachel Ice Cave F3",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 2
@@ -13805,19 +13805,19 @@
        "map": "a2_rift025",
        "name": "Memory Rift: Rachel Ice Cave F1",
        "act": 2,
-       "power": 1849
+       "power": 1850
       },
       {
        "map": "a2_rift065",
        "name": "Memory Rift: Rachel Ice Cave F2",
        "act": 2,
-       "power": 2362
+       "power": 2363
       },
       {
        "map": "a2_rift069",
        "name": "Memory Rift: Rachel Ice Cave F3",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 3
@@ -13839,7 +13839,7 @@
        "map": "a2_rift025",
        "name": "Memory Rift: Rachel Ice Cave F1",
        "act": 2,
-       "power": 1849
+       "power": 1850
       },
       {
        "map": "a2_rift066",
@@ -13939,7 +13939,7 @@
        "map": "a2_rift021",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 8
@@ -13985,7 +13985,7 @@
        "map": "a2_rift025",
        "name": "Memory Rift: Rachel Ice Cave F1",
        "act": 2,
-       "power": 1849
+       "power": 1850
       },
       {
        "map": "a1_rift128",
@@ -14159,13 +14159,13 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2339
+       "power": 2340
       },
       {
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 6
@@ -14193,7 +14193,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 2
@@ -14227,7 +14227,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 3
@@ -14261,7 +14261,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 3
@@ -14295,7 +14295,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 3
@@ -14317,7 +14317,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 1
@@ -14345,7 +14345,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 2
@@ -14451,7 +14451,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       },
       {
        "map": "a3_rift032",
@@ -14485,7 +14485,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       },
       {
        "map": "a3_rift032",
@@ -14581,7 +14581,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       },
       {
        "map": "a3_rift032",
@@ -14621,7 +14621,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       },
       {
        "map": "a4_rift001",
@@ -14670,7 +14670,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       }
      ],
      "total": 1
@@ -14788,13 +14788,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 4
@@ -14874,13 +14874,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 4
@@ -15606,13 +15606,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 2
@@ -15634,13 +15634,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 2
@@ -15668,13 +15668,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 3
@@ -15696,13 +15696,13 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       },
       {
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 2
@@ -16186,7 +16186,7 @@
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -16208,7 +16208,7 @@
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -16230,7 +16230,7 @@
        "map": "a1_rift2_00",
        "name": "Memory Rift: Bangungot Hospital F1",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -16252,7 +16252,7 @@
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -16296,13 +16296,13 @@
        "map": "a1_rift2_00",
        "name": "Memory Rift: Bangungot Hospital F1",
        "act": 1,
-       "power": 2434
+       "power": 2435
       },
       {
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 2
@@ -16330,7 +16330,7 @@
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 2
@@ -17169,7 +17169,7 @@
        "map": "a1_rift2_04",
        "name": "Memory Rift: Special Border Area OS",
        "act": 1,
-       "power": 2077
+       "power": 2078
       }
      ],
      "total": 1
@@ -17213,7 +17213,7 @@
        "map": "a1_rift2_04",
        "name": "Memory Rift: Special Border Area OS",
        "act": 1,
-       "power": 2077
+       "power": 2078
       }
      ],
      "total": 1
@@ -17279,7 +17279,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 3746
+       "power": 3747
       }
      ],
      "total": 1
@@ -17329,7 +17329,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 3746
+       "power": 3747
       }
      ],
      "total": 2
@@ -17351,7 +17351,7 @@
        "map": "a1_rift2_04",
        "name": "Memory Rift: Special Border Area OS",
        "act": 1,
-       "power": 2077
+       "power": 2078
       },
       {
        "map": "a1_rift2_05",
@@ -17379,7 +17379,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 3746
+       "power": 3747
       }
      ],
      "total": 1
@@ -17423,7 +17423,7 @@
        "map": "a5_rift2_05",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
        "act": 5,
-       "power": 3746
+       "power": 3747
       }
      ],
      "total": 1
@@ -18839,7 +18839,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -19341,7 +19341,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -19837,7 +19837,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -19905,7 +19905,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -20023,7 +20023,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -20079,7 +20079,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -20147,7 +20147,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -20277,7 +20277,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -20847,13 +20847,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -20971,13 +20971,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -21343,13 +21343,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -21405,13 +21405,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -21467,13 +21467,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -21635,7 +21635,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -21703,7 +21703,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -21765,7 +21765,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -21951,7 +21951,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22013,7 +22013,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22075,7 +22075,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22137,7 +22137,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22193,7 +22193,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -22255,7 +22255,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -22317,7 +22317,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -22385,7 +22385,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22633,7 +22633,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -22937,7 +22937,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -23005,7 +23005,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23067,7 +23067,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23129,7 +23129,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23191,7 +23191,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23315,7 +23315,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23637,13 +23637,13 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a1_rift123",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      }
     ],
     "total": 301
@@ -23687,7 +23687,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -23805,7 +23805,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -23997,7 +23997,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -24735,7 +24735,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -25051,7 +25051,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25113,7 +25113,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25237,7 +25237,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25361,7 +25361,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25547,7 +25547,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25609,7 +25609,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25671,7 +25671,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25795,7 +25795,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25857,7 +25857,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -25919,7 +25919,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26105,7 +26105,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26167,7 +26167,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26229,7 +26229,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26291,7 +26291,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26341,7 +26341,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -26415,7 +26415,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26477,7 +26477,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26539,7 +26539,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26601,7 +26601,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26663,7 +26663,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -26719,7 +26719,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -26781,7 +26781,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -26843,7 +26843,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -26905,7 +26905,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -26967,7 +26967,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27029,7 +27029,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27091,7 +27091,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27153,7 +27153,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27215,7 +27215,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27277,7 +27277,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27339,7 +27339,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27401,7 +27401,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27463,7 +27463,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27525,7 +27525,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27587,7 +27587,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27649,7 +27649,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -27829,7 +27829,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -27891,7 +27891,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -27953,7 +27953,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -28021,7 +28021,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -28089,7 +28089,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -28145,7 +28145,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -28213,7 +28213,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -28269,7 +28269,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -28325,7 +28325,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -28399,7 +28399,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -29084,7 +29084,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -29196,7 +29196,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -29252,7 +29252,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -29586,7 +29586,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -29908,7 +29908,7 @@
       "map": "a3_rift008",
       "name": "Memory Rift: Einbech Mine F2",
       "act": 3,
-      "power": 1595
+      "power": 1596
      }
     ],
     "total": 202
@@ -29931,7 +29931,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -29954,7 +29954,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -29977,7 +29977,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30000,7 +30000,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30023,7 +30023,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30038,7 +30038,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30061,7 +30061,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30084,7 +30084,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -30102,7 +30102,7 @@
      "map": "a1_fild04",
      "name": "Haunted Woods",
      "act": 1,
-     "power": 660
+     "power": 659
     }
    }
   },
@@ -30117,7 +30117,7 @@
      "map": "a1_fild04",
      "name": "Haunted Woods",
      "act": 1,
-     "power": 660
+     "power": 659
     }
    }
   },
@@ -30132,7 +30132,7 @@
      "map": "a1_fild04",
      "name": "Haunted Woods",
      "act": 1,
-     "power": 660
+     "power": 659
     }
    }
   },
@@ -30147,7 +30147,7 @@
      "map": "a1_fild04",
      "name": "Haunted Woods",
      "act": 1,
-     "power": 660
+     "power": 659
     }
    }
   },
@@ -33630,7 +33630,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -34726,7 +34726,7 @@
    "tier": 4,
    "monsters": [
     {
-     "name": "Drowned Dead",
+     "name": "Brinewalker",
      "level": 78,
      "chance": 0.1,
      "boss": false,
@@ -34844,7 +34844,7 @@
      "name": "Inkmaw",
      "level": 79,
      "chance": 2.0,
-     "boss": false,
+     "boss": true,
      "places": [
       {
        "map": "a4_shore",
@@ -34864,10 +34864,10 @@
    "tier": 4,
    "monsters": [
     {
-     "name": "Drowned Bosun",
+     "name": "Bosun Crake",
      "level": 80,
-     "chance": 2.0,
-     "boss": false,
+     "chance": 2.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_shore",
@@ -37100,7 +37100,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -37156,7 +37156,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -42787,7 +42787,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       },
       {
        "map": "a4_ring",
@@ -42849,7 +42849,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -42928,7 +42928,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43007,7 +43007,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43086,7 +43086,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43165,7 +43165,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43244,7 +43244,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43323,7 +43323,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43402,7 +43402,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43481,7 +43481,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43560,7 +43560,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43639,7 +43639,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43718,7 +43718,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43797,7 +43797,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43876,7 +43876,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -43955,7 +43955,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44034,7 +44034,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44113,7 +44113,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44192,7 +44192,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44271,7 +44271,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44350,7 +44350,7 @@
       "map": "a5_rift2_05",
       "name": "Memory Rift: Rudus, Experiment Waste Disposal F3",
       "act": 5,
-      "power": 3746
+      "power": 3747
      },
      {
       "map": "a5_heart",
@@ -44732,7 +44732,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -44744,7 +44744,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -44811,7 +44811,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -44823,7 +44823,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -44890,7 +44890,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -44902,7 +44902,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -44969,7 +44969,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -44981,7 +44981,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45048,7 +45048,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45060,7 +45060,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45127,7 +45127,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45139,7 +45139,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45206,7 +45206,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45218,7 +45218,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45285,7 +45285,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45297,7 +45297,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45364,7 +45364,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45376,7 +45376,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45443,7 +45443,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45455,7 +45455,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45522,7 +45522,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45534,7 +45534,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45601,7 +45601,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45613,7 +45613,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45680,7 +45680,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45692,7 +45692,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45759,7 +45759,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45771,7 +45771,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45838,7 +45838,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45850,7 +45850,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45917,7 +45917,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -45929,7 +45929,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -45996,7 +45996,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -46008,7 +46008,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -46075,7 +46075,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -46087,7 +46087,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -46154,7 +46154,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -46166,7 +46166,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -46233,7 +46233,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -46245,7 +46245,7 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      }
     ],
     "total": 39
@@ -47013,7 +47013,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47025,13 +47025,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47049,7 +47049,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47072,7 +47072,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -47092,7 +47092,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47104,13 +47104,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47128,7 +47128,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47171,7 +47171,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47183,13 +47183,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47207,7 +47207,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47230,7 +47230,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -47250,7 +47250,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47262,13 +47262,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47286,7 +47286,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47309,7 +47309,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -47329,7 +47329,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47341,13 +47341,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47365,7 +47365,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47388,7 +47388,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -47408,7 +47408,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47420,13 +47420,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47444,7 +47444,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47487,7 +47487,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47499,13 +47499,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47523,7 +47523,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47566,7 +47566,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47578,13 +47578,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47602,7 +47602,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47625,7 +47625,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -47645,7 +47645,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47657,13 +47657,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47681,7 +47681,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47724,7 +47724,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47736,13 +47736,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47760,7 +47760,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47803,7 +47803,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47815,13 +47815,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47839,7 +47839,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47882,7 +47882,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47894,13 +47894,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47918,7 +47918,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -47961,7 +47961,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -47973,13 +47973,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -47997,7 +47997,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48020,7 +48020,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -48040,7 +48040,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48052,13 +48052,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48076,7 +48076,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48099,7 +48099,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -48119,7 +48119,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48131,13 +48131,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48155,7 +48155,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48178,7 +48178,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -48198,7 +48198,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48210,13 +48210,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48234,7 +48234,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48257,7 +48257,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -48277,7 +48277,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48289,13 +48289,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48313,7 +48313,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48356,7 +48356,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48368,13 +48368,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48392,7 +48392,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48435,7 +48435,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48447,13 +48447,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48471,7 +48471,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48494,7 +48494,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -48514,7 +48514,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -48526,13 +48526,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -48550,7 +48550,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -48654,7 +48654,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       },
       {
        "map": "a4_ring",
@@ -48683,7 +48683,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       },
       {
        "map": "a4_ring",
@@ -48712,7 +48712,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       },
       {
        "map": "a4_ring",
@@ -48833,7 +48833,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -49066,7 +49066,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49078,13 +49078,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49096,19 +49096,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49145,7 +49145,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49157,13 +49157,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49175,19 +49175,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49224,7 +49224,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49236,13 +49236,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49254,19 +49254,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49283,7 +49283,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -49303,7 +49303,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49315,13 +49315,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49333,19 +49333,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49362,7 +49362,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -49382,7 +49382,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49394,13 +49394,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49412,19 +49412,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49461,7 +49461,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49473,13 +49473,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49491,19 +49491,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49520,7 +49520,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -49540,7 +49540,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49552,13 +49552,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49570,19 +49570,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49619,7 +49619,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49631,13 +49631,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49649,19 +49649,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49678,7 +49678,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -49698,7 +49698,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49710,13 +49710,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49728,19 +49728,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49757,7 +49757,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -49777,7 +49777,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49789,13 +49789,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49807,19 +49807,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49836,7 +49836,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -49856,7 +49856,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49868,13 +49868,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49886,19 +49886,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49935,7 +49935,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -49947,13 +49947,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -49965,19 +49965,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -49994,7 +49994,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -50014,7 +50014,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50026,13 +50026,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50044,19 +50044,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50093,7 +50093,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50105,13 +50105,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50123,19 +50123,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50152,7 +50152,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -50172,7 +50172,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50184,13 +50184,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50202,19 +50202,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50231,7 +50231,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -50251,7 +50251,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50263,13 +50263,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50281,19 +50281,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50330,7 +50330,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50342,13 +50342,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50360,19 +50360,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50409,7 +50409,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50421,13 +50421,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50439,19 +50439,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50468,7 +50468,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -50488,7 +50488,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50500,13 +50500,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50518,19 +50518,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50567,7 +50567,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_sea",
@@ -50579,13 +50579,13 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_tarry",
       "name": "Tarry",
       "act": 6,
-      "power": 5822
+      "power": 5821
      },
      {
       "map": "a6_splash",
@@ -50597,19 +50597,19 @@
       "map": "a6_last",
       "name": "The Last Second",
       "act": 6,
-      "power": 6455
+      "power": 6454
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      }
     ],
     "total": 21
@@ -50626,7 +50626,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -50672,7 +50672,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -50718,7 +50718,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -50741,7 +50741,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -50784,7 +50784,7 @@
       "map": "a6_tale",
       "name": "Illusion of Underwater",
       "act": 6,
-      "power": 4684
+      "power": 4683
      },
      {
       "map": "a6_roots",
@@ -50796,13 +50796,13 @@
       "map": "a6_draft",
       "name": "First Drafts",
       "act": 6,
-      "power": 4796
+      "power": 4795
      },
      {
       "map": "a6_gnawed",
       "name": "The Gnawed Heart",
       "act": 6,
-      "power": 4901
+      "power": 4900
      },
      {
       "map": "a6_vale1",
@@ -50820,7 +50820,7 @@
       "map": "a6_ground",
       "name": "The Raising Ground",
       "act": 6,
-      "power": 5048
+      "power": 5047
      },
      {
       "map": "a6_rift1_00",
@@ -50941,7 +50941,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -50964,7 +50964,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -51010,7 +51010,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -51030,19 +51030,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51060,19 +51060,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51109,19 +51109,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51139,19 +51139,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51168,7 +51168,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -51188,19 +51188,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51218,19 +51218,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51267,19 +51267,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51297,19 +51297,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51326,7 +51326,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -51346,19 +51346,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51376,19 +51376,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51405,7 +51405,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -51425,19 +51425,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51455,19 +51455,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51484,7 +51484,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -51504,19 +51504,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51534,19 +51534,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51563,7 +51563,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -51583,19 +51583,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51613,19 +51613,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51642,7 +51642,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -51662,19 +51662,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51692,19 +51692,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51721,7 +51721,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -51741,19 +51741,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51771,19 +51771,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51820,19 +51820,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51850,19 +51850,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51879,7 +51879,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -51899,19 +51899,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -51929,19 +51929,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -51958,7 +51958,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -51978,19 +51978,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52008,19 +52008,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52057,19 +52057,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52087,19 +52087,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52136,19 +52136,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52166,19 +52166,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52215,19 +52215,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52245,19 +52245,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52274,7 +52274,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -52294,19 +52294,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52324,19 +52324,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52353,7 +52353,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -52373,19 +52373,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52403,19 +52403,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52452,19 +52452,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52482,19 +52482,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52511,7 +52511,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -52531,19 +52531,19 @@
       "map": "a6_small",
       "name": "The Small Country",
       "act": 6,
-      "power": 5794
+      "power": 5793
      },
      {
       "map": "a6_smith",
       "name": "The Smithy",
       "act": 6,
-      "power": 6660
+      "power": 6659
      },
      {
       "map": "a6_ink",
       "name": "The Inkwell",
       "act": 6,
-      "power": 6812
+      "power": 6811
      },
      {
       "map": "a6_drawer",
@@ -52561,19 +52561,19 @@
       "map": "a6_anvil",
       "name": "The Last Anvil",
       "act": 6,
-      "power": 6959
+      "power": 6958
      },
      {
       "map": "a6_folio",
       "name": "Folio",
       "act": 6,
-      "power": 7011
+      "power": 7010
      },
      {
       "map": "a6_under",
       "name": "Underfoot",
       "act": 6,
-      "power": 7243
+      "power": 7242
      }
     ],
     "total": 14
@@ -52659,7 +52659,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -52682,7 +52682,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -52697,7 +52697,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -52720,7 +52720,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -52743,7 +52743,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -52766,7 +52766,7 @@
        "map": "a6_end",
        "name": "The Anvil's Face",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -52962,6 +52962,30 @@
   {
    "id": 61816,
    "name": "Hester's Shawl",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61817,
+   "name": "The Short Epitaph",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61818,
+   "name": "Ned's Net",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61819,
+   "name": "Inkstained Dagger",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61820,
+   "name": "Crake's Boathook",
    "kind": "unique",
    "tier": 4
   },
@@ -53244,7 +53268,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53492,7 +53516,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53554,7 +53578,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53616,7 +53640,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53678,7 +53702,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53740,7 +53764,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53802,7 +53826,7 @@
       "map": "a1_rift045",
       "name": "Memory Rift: Ant Hell F2",
       "act": 1,
-      "power": 552
+      "power": 553
      },
      {
       "map": "a1_rift048",
@@ -53870,7 +53894,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -53932,7 +53956,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -53994,7 +54018,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift097",
@@ -54044,7 +54068,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -54106,7 +54130,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -54168,7 +54192,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -54230,7 +54254,7 @@
       "map": "a1_rift087",
       "name": "Memory Rift: Undersea Tunnel B3",
       "act": 1,
-      "power": 720
+      "power": 721
      },
      {
       "map": "a1_rift075",
@@ -55352,7 +55376,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55414,7 +55438,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55476,7 +55500,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55538,7 +55562,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55600,7 +55624,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55662,7 +55686,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55724,7 +55748,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -55786,7 +55810,7 @@
       "map": "a1_rift113",
       "name": "Memory Rift: Mt.Mjolnir North Area",
       "act": 1,
-      "power": 1090
+      "power": 1091
      },
      {
       "map": "a2_rift040",
@@ -58151,15 +58175,9 @@
        "name": "Weeping Fields",
        "act": 4,
        "power": 1367
-      },
-      {
-       "map": "a4_shore",
-       "name": "Nameless Shore",
-       "act": 4,
-       "power": 1487
       }
      ],
-     "total": 2
+     "total": 1
     }
    ]
   },
@@ -58297,11 +58315,11 @@
   },
   {
    "id": 63079,
-   "name": "Drowned Dead Card",
+   "name": "Brinewalker Card",
    "kind": "card",
    "monsters": [
     {
-     "name": "Drowned Dead",
+     "name": "Brinewalker",
      "level": 78,
      "chance": 0.1,
      "boss": false,
@@ -60017,8 +60035,8 @@
     {
      "name": "Inkmaw",
      "level": 79,
-     "chance": 0.1,
-     "boss": false,
+     "chance": 0.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_shore",
@@ -60033,14 +60051,14 @@
   },
   {
    "id": 63150,
-   "name": "Drowned Bosun Card",
+   "name": "Bosun Crake Card",
    "kind": "card",
    "monsters": [
     {
-     "name": "Drowned Bosun",
+     "name": "Bosun Crake",
      "level": 80,
-     "chance": 0.1,
-     "boss": false,
+     "chance": 0.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_shore",
@@ -61642,7 +61660,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -63116,7 +63134,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63138,7 +63156,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63160,7 +63178,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63182,7 +63200,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63204,7 +63222,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63226,7 +63244,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       }
      ],
      "total": 1
@@ -63248,7 +63266,7 @@
        "map": "a5_coil",
        "name": "Cloudbreak Coil",
        "act": 5,
-       "power": 3326
+       "power": 3327
       },
       {
        "map": "a4_ring",
@@ -65078,7 +65096,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65100,7 +65118,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65122,7 +65140,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65144,7 +65162,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65166,7 +65184,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65188,7 +65206,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       }
      ],
      "total": 1
@@ -65210,7 +65228,7 @@
        "map": "a6_ground",
        "name": "The Raising Ground",
        "act": 6,
-       "power": 5048
+       "power": 5047
       },
       {
        "map": "a4_ring",
@@ -65238,7 +65256,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65260,7 +65278,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65282,7 +65300,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65304,7 +65322,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65326,7 +65344,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65348,7 +65366,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       }
      ],
      "total": 1
@@ -65370,7 +65388,7 @@
        "map": "a6_draft",
        "name": "First Drafts",
        "act": 6,
-       "power": 4796
+       "power": 4795
       },
       {
        "map": "a4_ring",
@@ -65398,7 +65416,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65420,7 +65438,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65442,7 +65460,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65464,7 +65482,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65486,7 +65504,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65508,7 +65526,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       }
      ],
      "total": 1
@@ -65530,7 +65548,7 @@
        "map": "a6_gnawed",
        "name": "The Gnawed Heart",
        "act": 6,
-       "power": 4901
+       "power": 4900
       },
       {
        "map": "a4_ring",
@@ -65690,7 +65708,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65712,7 +65730,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65734,7 +65752,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65756,7 +65774,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65778,7 +65796,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65800,7 +65818,7 @@
        "map": "a6_tarry",
        "name": "Tarry",
        "act": 6,
-       "power": 5822
+       "power": 5821
       }
      ],
      "total": 1
@@ -65954,7 +65972,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -65969,7 +65987,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -65984,7 +66002,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66006,7 +66024,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66021,7 +66039,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66036,7 +66054,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66058,7 +66076,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66073,7 +66091,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66088,7 +66106,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66110,7 +66128,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66125,7 +66143,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66140,7 +66158,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66162,7 +66180,7 @@
        "map": "a6_back",
        "name": "The Backwater",
        "act": 6,
-       "power": 6858
+       "power": 6857
       }
      ],
      "total": 1
@@ -66184,7 +66202,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -66206,7 +66224,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -66228,7 +66246,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -66250,7 +66268,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -66272,7 +66290,7 @@
        "map": "a6_last",
        "name": "The Last Second",
        "act": 6,
-       "power": 6455
+       "power": 6454
       }
      ],
      "total": 1
@@ -66426,7 +66444,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66448,7 +66466,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66470,7 +66488,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66492,7 +66510,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66514,7 +66532,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66536,7 +66554,7 @@
        "map": "a6_folio",
        "name": "Folio",
        "act": 6,
-       "power": 7011
+       "power": 7010
       }
      ],
      "total": 1
@@ -66894,7 +66912,7 @@
        "map": "a1_rift073",
        "name": "Memory Rift: Toy Factory Warehouse",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 1
@@ -67004,7 +67022,7 @@
        "map": "a1_rift123",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       }
      ],
      "total": 1
@@ -67180,7 +67198,7 @@
        "map": "a2_rift001",
        "name": "Memory Rift: Einbroch Field 4",
        "act": 2,
-       "power": 1487
+       "power": 1488
       }
      ],
      "total": 1
@@ -67334,7 +67352,7 @@
        "map": "a3_rift038",
        "name": "Memory Rift: Turtle Village",
        "act": 3,
-       "power": 1602
+       "power": 1603
       }
      ],
      "total": 1
@@ -67400,7 +67418,7 @@
        "map": "a3_rift039",
        "name": "Memory Rift: Turtle Palace",
        "act": 3,
-       "power": 1602
+       "power": 1603
       }
      ],
      "total": 1
@@ -67774,7 +67792,7 @@
        "map": "a3_rift016",
        "name": "Memory Rift: Somatology Laboratory F2",
        "act": 3,
-       "power": 3793
+       "power": 3794
       }
      ],
      "total": 1
@@ -67818,7 +67836,7 @@
        "map": "a3_rift2_05",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 1
@@ -67840,7 +67858,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -67862,7 +67880,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -67884,7 +67902,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -67906,7 +67924,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -67928,7 +67946,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -67950,7 +67968,7 @@
        "map": "a6_under",
        "name": "Underfoot",
        "act": 6,
-       "power": 7243
+       "power": 7242
       }
      ],
      "total": 1
@@ -68104,7 +68122,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68126,7 +68144,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68148,7 +68166,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68170,7 +68188,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68192,7 +68210,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68214,7 +68232,7 @@
        "map": "a6_ink",
        "name": "The Inkwell",
        "act": 6,
-       "power": 6812
+       "power": 6811
       }
      ],
      "total": 1
@@ -68258,7 +68276,7 @@
        "map": "a1_rift2_00",
        "name": "Memory Rift: Bangungot Hospital F1",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -68302,7 +68320,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68324,7 +68342,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68346,7 +68364,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68368,7 +68386,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68390,7 +68408,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68412,7 +68430,7 @@
        "map": "a6_even",
        "name": "Evenfall",
        "act": 6,
-       "power": 7673
+       "power": 7672
       }
      ],
      "total": 1
@@ -68434,7 +68452,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68456,7 +68474,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68478,7 +68496,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68500,7 +68518,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68522,7 +68540,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68544,7 +68562,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68566,7 +68584,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7852
+       "power": 7851
       }
      ],
      "total": 1
@@ -68588,7 +68606,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68610,7 +68628,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68632,7 +68650,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68654,7 +68672,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68676,7 +68694,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68698,7 +68716,7 @@
        "map": "a6_small",
        "name": "The Small Country",
        "act": 6,
-       "power": 5794
+       "power": 5793
       }
      ],
      "total": 1
@@ -68720,7 +68738,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68742,7 +68760,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68764,7 +68782,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68786,7 +68804,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68808,7 +68826,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68830,7 +68848,7 @@
        "map": "a6_smith",
        "name": "The Smithy",
        "act": 6,
-       "power": 6660
+       "power": 6659
       }
      ],
      "total": 1
@@ -68852,7 +68870,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68874,7 +68892,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68896,7 +68914,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68918,7 +68936,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68940,7 +68958,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68962,7 +68980,7 @@
        "map": "a6_anvil",
        "name": "The Last Anvil",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -68984,7 +69002,7 @@
        "map": "a6_end",
        "name": "The Anvil's Face",
        "act": 6,
-       "power": 6959
+       "power": 6958
       }
      ],
      "total": 1
@@ -69006,7 +69024,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69021,7 +69039,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69036,7 +69054,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69051,7 +69069,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69073,7 +69091,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69088,7 +69106,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69103,7 +69121,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69118,7 +69136,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69140,7 +69158,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69155,7 +69173,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69170,7 +69188,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69185,7 +69203,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69207,7 +69225,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69222,7 +69240,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69237,7 +69255,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69252,7 +69270,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69274,7 +69292,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69289,7 +69307,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69304,7 +69322,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69319,7 +69337,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69341,7 +69359,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69356,7 +69374,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69371,7 +69389,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69386,7 +69404,7 @@
        "map": "a6_rift1_06",
        "name": "Memory Rift: Forgotten Time Zone 1",
        "act": 6,
-       "power": 7690
+       "power": 7689
       }
      ],
      "total": 1
@@ -69408,7 +69426,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69423,7 +69441,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69438,7 +69456,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69453,7 +69471,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69475,7 +69493,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69490,7 +69508,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69505,7 +69523,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69520,7 +69538,7 @@
        "map": "a6_rift1_07",
        "name": "Memory Rift: Forgotten Time Zone 2",
        "act": 6,
-       "power": 7582
+       "power": 7581
       }
      ],
      "total": 1
@@ -69608,7 +69626,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       },
       {
        "map": "a1_fild09",
@@ -69636,7 +69654,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69680,7 +69698,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69702,7 +69720,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69724,7 +69742,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69768,7 +69786,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69790,7 +69808,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69834,7 +69852,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69856,7 +69874,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69900,7 +69918,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -69922,7 +69940,7 @@
        "map": "a1_fild04",
        "name": "Haunted Woods",
        "act": 1,
-       "power": 660
+       "power": 659
       }
      ],
      "total": 1
@@ -70978,7 +70996,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -71000,7 +71018,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -71022,7 +71040,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -71066,7 +71084,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -71110,7 +71128,7 @@
        "map": "a1_dun01",
        "name": "Moonlit Hollows F1",
        "act": 1,
-       "power": 559
+       "power": 560
       }
      ],
      "total": 1
@@ -74376,7 +74394,7 @@
        "map": "a4_rift007",
        "name": "Memory Rift: Cursed Abbey Dungeon F2",
        "act": 4,
-       "power": 2473
+       "power": 2474
       }
      ],
      "total": 1
@@ -75196,7 +75214,7 @@
        "map": "a2_rift065",
        "name": "Memory Rift: Rachel Ice Cave F2",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 1
@@ -75350,7 +75368,7 @@
        "map": "a2_rift025",
        "name": "Memory Rift: Rachel Ice Cave F1",
        "act": 2,
-       "power": 1849
+       "power": 1850
       }
      ],
      "total": 1
@@ -75592,7 +75610,7 @@
        "map": "a5_rift001",
        "name": "Memory Rift: Thor Volcano Dungeon",
        "act": 5,
-       "power": 4602
+       "power": 4603
       }
      ],
      "total": 1
@@ -76468,7 +76486,7 @@
        "map": "a2_rift033",
        "name": "Memory Rift: Einbroch Field 5",
        "act": 2,
-       "power": 1487
+       "power": 1488
       }
      ],
      "total": 1
@@ -76600,7 +76618,7 @@
        "map": "a4_rift2_14",
        "name": "Memory Rift: Nightmare Glastheim F2",
        "act": 4,
-       "power": 3833
+       "power": 3834
       }
      ],
      "total": 1
@@ -76644,7 +76662,7 @@
        "map": "a1_rift139",
        "name": "Memory Rift: Toy Monitoring Room",
        "act": 1,
-       "power": 736
+       "power": 737
       }
      ],
      "total": 1
@@ -76864,7 +76882,7 @@
        "map": "a3_rift008",
        "name": "Memory Rift: Einbech Mine F2",
        "act": 3,
-       "power": 1595
+       "power": 1596
       }
      ],
      "total": 1
@@ -77304,7 +77322,7 @@
        "map": "a3_rift2_06",
        "name": "Memory Rift: Bifrost Bridge",
        "act": 3,
-       "power": 2975
+       "power": 2976
       }
      ],
      "total": 1
@@ -77568,7 +77586,7 @@
        "map": "a2_rift069",
        "name": "Memory Rift: Rachel Ice Cave F3",
        "act": 2,
-       "power": 2362
+       "power": 2363
       }
      ],
      "total": 1
@@ -77700,7 +77718,7 @@
        "map": "a1_rift127",
        "name": "Memory Rift: Audumra Grass Land",
        "act": 1,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 1
@@ -77722,7 +77740,7 @@
        "map": "a2_rift012",
        "name": "Memory Rift: Ida Plane",
        "act": 2,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 1
@@ -78426,7 +78444,7 @@
        "map": "a1_rift053",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       }
      ],
      "total": 1
@@ -78536,7 +78554,7 @@
        "map": "a2_rift060",
        "name": "Memory Rift: Skellington, a Solitary Village in Niflheim",
        "act": 2,
-       "power": 1828
+       "power": 1829
       }
      ],
      "total": 1
@@ -78762,7 +78780,7 @@
        "map": "a1_rift087",
        "name": "Memory Rift: Undersea Tunnel B3",
        "act": 1,
-       "power": 720
+       "power": 721
       }
      ],
      "total": 1
@@ -78982,7 +79000,7 @@
        "map": "a1_rift2_02",
        "name": "Memory Rift: Forest",
        "act": 1,
-       "power": 2434
+       "power": 2435
       }
      ],
      "total": 1
@@ -79180,7 +79198,7 @@
        "map": "a1_rift113",
        "name": "Memory Rift: Mt.Mjolnir North Area",
        "act": 1,
-       "power": 1090
+       "power": 1091
       }
      ],
      "total": 1
@@ -79312,7 +79330,7 @@
        "map": "a1_rift045",
        "name": "Memory Rift: Ant Hell F2",
        "act": 1,
-       "power": 552
+       "power": 553
       }
      ],
      "total": 1
@@ -79334,7 +79352,7 @@
        "map": "a1_rift079",
        "name": "Memory Rift: Ida Plane",
        "act": 1,
-       "power": 2339
+       "power": 2340
       }
      ],
      "total": 1
@@ -79488,7 +79506,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79510,7 +79528,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79532,7 +79550,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79554,7 +79572,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79569,7 +79587,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79584,7 +79602,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79599,7 +79617,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79621,7 +79639,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79643,7 +79661,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79665,7 +79683,7 @@
        "map": "a5_rift3_03",
        "name": "Memory Rift: Einbech Mine F3",
        "act": 5,
-       "power": 4796
+       "power": 4797
       }
      ],
      "total": 1
@@ -79846,7 +79864,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -79868,7 +79886,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -80204,7 +80222,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -80226,7 +80244,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -80248,7 +80266,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -80270,7 +80288,7 @@
        "map": "a5_rift2_02",
        "name": "Memory Rift: Lost Farm",
        "act": 5,
-       "power": 2767
+       "power": 2768
       }
      ],
      "total": 1
@@ -80292,7 +80310,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80314,7 +80332,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80336,7 +80354,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80358,7 +80376,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80380,7 +80398,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80402,7 +80420,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80424,7 +80442,7 @@
        "map": "a6_tale",
        "name": "Illusion of Underwater",
        "act": 6,
-       "power": 4684
+       "power": 4683
       }
      ],
      "total": 1
@@ -80810,7 +80828,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9631
+       "power": 9630
       }
      ],
      "total": 1
@@ -80832,7 +80850,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9631
+       "power": 9630
       }
      ],
      "total": 1
@@ -80854,7 +80872,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9631
+       "power": 9630
       }
      ],
      "total": 1
@@ -80876,7 +80894,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9631
+       "power": 9630
       }
      ],
      "total": 1
@@ -80898,7 +80916,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9631
+       "power": 9630
       }
      ],
      "total": 1
@@ -80920,7 +80938,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1
@@ -80942,7 +80960,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1
@@ -80964,7 +80982,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1
@@ -80986,7 +81004,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1
@@ -81008,7 +81026,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1
@@ -81030,7 +81048,7 @@
        "map": "a6_rift1_03",
        "name": "Memory Rift: Amicitia General Lab",
        "act": 6,
-       "power": 8202
+       "power": 8201
       }
      ],
      "total": 1
@@ -81052,7 +81070,7 @@
        "map": "a6_rift1_03",
        "name": "Memory Rift: Amicitia General Lab",
        "act": 6,
-       "power": 8202
+       "power": 8201
       }
      ],
      "total": 1
@@ -81074,7 +81092,7 @@
        "map": "a6_rift1_03",
        "name": "Memory Rift: Amicitia General Lab",
        "act": 6,
-       "power": 8202
+       "power": 8201
       }
      ],
      "total": 1
@@ -81096,7 +81114,7 @@
        "map": "a6_rift1_03",
        "name": "Memory Rift: Amicitia General Lab",
        "act": 6,
-       "power": 8202
+       "power": 8201
       }
      ],
      "total": 1
@@ -81118,7 +81136,7 @@
        "map": "a6_rift1_04",
        "name": "Memory Rift: Amicitia General Lab F2",
        "act": 6,
-       "power": 8873
+       "power": 8872
       }
      ],
      "total": 1
@@ -81140,7 +81158,7 @@
        "map": "a6_rift1_04",
        "name": "Memory Rift: Amicitia General Lab F2",
        "act": 6,
-       "power": 8873
+       "power": 8872
       }
      ],
      "total": 1
@@ -81162,7 +81180,7 @@
        "map": "a6_rift1_04",
        "name": "Memory Rift: Amicitia General Lab F2",
        "act": 6,
-       "power": 8873
+       "power": 8872
       }
      ],
      "total": 1
@@ -81184,7 +81202,7 @@
        "map": "a6_rift1_04",
        "name": "Memory Rift: Amicitia General Lab F2",
        "act": 6,
-       "power": 8873
+       "power": 8872
       }
      ],
      "total": 1
@@ -81206,7 +81224,7 @@
        "map": "a6_rift1_04",
        "name": "Memory Rift: Amicitia General Lab F2",
        "act": 6,
-       "power": 8873
+       "power": 8872
       }
      ],
      "total": 1
@@ -81228,7 +81246,7 @@
        "map": "a6_rift1_01",
        "name": "Memory Rift: Rudus, Experiment Waste Disposal F4",
        "act": 6,
-       "power": 6411
+       "power": 6410
       }
      ],
      "total": 1

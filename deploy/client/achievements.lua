@@ -316,3 +316,34 @@ achievement_tbl[290021] = {
 	reward = { title = 1120 },
 	score = 20
 }
+
+-- The titles for all five names and for Salt and Silence on the Nameless Shore (npc/custom/nameless_shore.txt)
+achievement_tbl[290022] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Namegiver",
+	content = {
+		summary = "Know what to call everybody.",
+		details = "Bring Namekeeper Ottilie on the Nameless Shore the whole epitaph of all five kinds of Nameless Dead."
+	},
+	resource = { [1] = { text = "Learn all five names" } },
+	reward = { title = 1121 },
+	score = 20
+}
+
+achievement_tbl[290023] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Namekeeper's Aide",
+	content = {
+		summary = "Some peace and quiet, please.",
+		details = "For Namekeeper Ottilie on the Nameless Shore, bring down five Gravebound elites with a Holy or Fire attack."
+	},
+	resource = { [1] = { text = "Lay five Gravebound elites to rest" } },
+	reward = { title = 1122 },
+	score = 20
+}

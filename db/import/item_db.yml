@@ -14037,6 +14037,22 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 60880
+    AegisName: Inkmaw_Beak
+    Name: Inkmaw Beak
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60881
+    AegisName: Bosuns_Whistle
+    Name: Bosun's Whistle
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -18466,7 +18482,7 @@ Body:
       bonus3 bAutoSpell,"MG_SOULSTRIKE",3,30;
   - Id: 63079
     AegisName: Drowned_Dead_Card
-    Name: Drowned Dead Card
+    Name: Brinewalker Card
     Type: Card
     Buy: 15600
     Weight: 10
@@ -19516,7 +19532,7 @@ Body:
       bonus bMaxSPrate,5;
   - Id: 63150
     AegisName: Drowned_Bosun_Card
-    Name: Drowned Bosun Card
+    Name: Bosun Crake Card
     Type: Card
     Buy: 16000
     Weight: 10
@@ -42351,6 +42367,126 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61817
+    AegisName: The_Short_Epitaph
+    Name: The Short Epitaph
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61818
+    AegisName: Neds_Net
+    Name: Ned's Net
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61818; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61819
+    AegisName: Inkstained_Dagger
+    Name: Inkstained Dagger
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61819; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61820
+    AegisName: Crakes_Boathook
+    Name: Crake's Boathook
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 170
+    Range: 3
+    Slots: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Fish,10;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61820; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -44899,6 +45035,79 @@ Body:
       .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62081) && !isequipped(62082)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62084
+    AegisName: Shoreline_Souwester
+    Name: Shoreline Sou'wester
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 798
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62085
+    AegisName: Shoreline_Oilcloth
+    Name: Shoreline Oilcloth
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62086
+    AegisName: Shoreline_Waders
+    Name: Shoreline Waders
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084) && !isequipped(62085)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -97321,6 +97530,228 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688171
+    AegisName: The_Short_Epitaph_S1
+    Original: The_Short_Epitaph
+    Name: The Short Epitaph
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688172
+    AegisName: The_Short_Epitaph_S2
+    Original: The_Short_Epitaph
+    Name: The Short Epitaph
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688181
+    AegisName: Neds_Net_S1
+    Original: Neds_Net
+    Name: Ned's Net
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61818; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688182
+    AegisName: Neds_Net_S2
+    Original: Neds_Net
+    Name: Ned's Net
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61818; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688193
+    AegisName: Inkstained_Dagger_S3
+    Original: Inkstained_Dagger
+    Name: Inkstained Dagger
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61819; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688194
+    AegisName: Inkstained_Dagger_S4
+    Original: Inkstained_Dagger
+    Name: Inkstained Dagger
+    Type: Weapon
+    SubType: Dagger
+    Buy: 43000
+    Weight: 700
+    Attack: 118
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 79
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61819; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688204
+    AegisName: Crakes_Boathook_S4
+    Original: Crakes_Boathook
+    Name: Crake's Boathook
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 170
+    Range: 3
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Fish,10;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61820; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -103573,6 +104004,189 @@ Body:
       .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62081) && !isequipped(62082)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690841
+    AegisName: Shoreline_Souwester_S1
+    Original: Shoreline_Souwester
+    Name: Shoreline Sou'wester
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 798
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690842
+    AegisName: Shoreline_Souwester_S2
+    Original: Shoreline_Souwester
+    Name: Shoreline Sou'wester
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 798
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690851
+    AegisName: Shoreline_Oilcloth_S1
+    Original: Shoreline_Oilcloth
+    Name: Shoreline Oilcloth
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690852
+    AegisName: Shoreline_Oilcloth_S2
+    Original: Shoreline_Oilcloth
+    Name: Shoreline Oilcloth
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690853
+    AegisName: Shoreline_Oilcloth_S3
+    Original: Shoreline_Oilcloth
+    Name: Shoreline Oilcloth
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690861
+    AegisName: Shoreline_Waders_S1
+    Original: Shoreline_Waders
+    Name: Shoreline Waders
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084) && !isequipped(62085)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690862
+    AegisName: Shoreline_Waders_S2
+    Original: Shoreline_Waders
+    Name: Shoreline Waders
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62084) && !isequipped(62085)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -125345,7 +125959,7 @@ Body:
       bonus3 bAutoSpell,"MG_SOULSTRIKE",3,36;
   - Id: 73079
     AegisName: Foil_Drowned_Dead_Card
-    Name: Foil Drowned Dead Card
+    Name: Foil Brinewalker Card
     Original: Drowned_Dead_Card
     Type: Card
     Buy: 15600
@@ -126537,7 +127151,7 @@ Body:
       bonus bMaxSPrate,6;
   - Id: 73150
     AegisName: Foil_Drowned_Bosun_Card
-    Name: Foil Drowned Bosun Card
+    Name: Foil Bosun Crake Card
     Original: Drowned_Bosun_Card
     Type: Card
     Buy: 16000
@@ -151717,7 +152331,7 @@ Body:
       bonus3 bAutoSpell,"MG_SOULSTRIKE",3,42;
   - Id: 83079
     AegisName: Elite_Drowned_Dead_Card
-    Name: Elite Drowned Dead Card
+    Name: Elite Brinewalker Card
     Original: Drowned_Dead_Card
     Type: Card
     Buy: 15600
@@ -152833,44 +153447,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83149
-    AegisName: Elite_Inkmaw_Card
-    Name: Elite Inkmaw Card
-    Original: Inkmaw_Card
-    Type: Card
-    Buy: 47000
-    Weight: 10
-    Locations:
-      Head_Top: true
-      Head_Mid: true
-      Head_Low: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,6;
-      bonus bHit,25;
-      bonus2 bResEff,Eff_Blind,7000;
-      bonus2 bResEff,Eff_Poison,7000;
-      bonus bMaxSPrate,7;
-  - Id: 83150
-    AegisName: Elite_Drowned_Bosun_Card
-    Name: Elite Drowned Bosun Card
-    Original: Drowned_Bosun_Card
-    Type: Card
-    Buy: 16000
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,11;
-      bonus2 bSubRace,RC_Undead,21;
-      bonus bNearAtkDef,8;
-      bonus2 bResEff,Eff_Stun,7000;
-      bonus bVit,4;
   - Id: 83151
     AegisName: Elite_Pyre_Abbot_Card
     Name: Elite Pyre Abbot Card

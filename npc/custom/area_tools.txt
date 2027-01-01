@@ -342,6 +342,13 @@ function	script	F_Facing	{
 	return .@found;
 }
 
+// F_Ahead <x>, <y>, <direction>, <x2>, <y2>: whether the second point is in front of somebody who stands at the first and
+// looks that way.
+function	script	F_Ahead	{
+	.@turn = (callfunc("F_Dir", getarg(3) - getarg(0), getarg(4) - getarg(1)) - getarg(2) + 8) % 8;
+	return .@turn < 2 || .@turn > 6;
+}
+
 // F_Struck <account ID>, <percent>, <text>: an attack hits a player for <percent> of their Max HP, and tells them why.
 function	script	F_Struck	{
 	attachrid getarg(0);
@@ -505,7 +512,8 @@ function	script	F_WaterSlow	{
 
 // F_TheName <monster's name>: "the Wolf", but "The Third Bench" and those with a name of their own as they are.
 function	script	F_TheName	{
-	setarray .@own$, "Elevenses", "Grandam Sourdock", "Krampus", "Landfall", "Stitchbeak", "Twain";
+	setarray .@own$, "Bosun Crake", "Elevenses", "Grandam Sourdock", "Inkmaw", "Krampus", "Landfall", "Stitchbeak",
+		"Twain";
 	if (inarray(.@own$, getarg(0)) >= 0)
 		return getarg(0);
 	return substr(getarg(0) + "    ", 0, 3) == "The " ? getarg(0) : "the " + getarg(0);

@@ -2101,7 +2101,7 @@ QuestInfoList[94002] = {
 QuestInfoList[94003] = {
 	Title = "Still the Dead",
 	Description = {
-		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Drowned Dead and 16 Shore Ghouls, then return to the Shore Warden."
+		"The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Brinewalkers, the ones who walk up out of the surf, and 16 Shore Ghouls, the ones who crawl under the sheets, then return to the Shore Warden."
 	},
 	Summary = "Nameless Shore"
 }
@@ -2333,6 +2333,67 @@ QuestInfoList[94034] = {
 		"Anywhere between Lanternhold and the Pale Throne, bring down three Gravebound elites that each take at least two other monsters with them: get those close to it, hit them until they stand at their last HP, and then bring down the elite. Then return to Keeper Isaura (209, 277) on the Weeping Fields."
 	},
 	Summary = "Weeping Fields"
+}
+QuestInfoList[94035] = {
+	Title = "Names for the Nameless: Two Names",
+	Description = {
+		"Every monster on the Nameless Shore is a Nameless Dead to you, and hard to hurt. Each can carry a piece of its epitaph. Bring Namekeeper Ottilie (166, 178) five pieces from the same kind, and she reads you its name. Do that for two kinds.",
+		"Your whole account knows a name from then on."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94036] = {
+	Title = "Names for the Nameless: Under the Sheets",
+	Description = {
+		"Four of the twelve sheets on the Nameless Shore's strand have somebody under them who came with B. and his hatbox. Lift them, look at what lies there, and give each of the four his name. Then return to Namekeeper Ottilie (166, 178).",
+		"Ottilie's list: Abel Coker. Dug for B. on the heath, and was the only one who came back up.",
+		"Crispin Dole. Brought the coven its contracts, and stirred all three pots to see what would happen.",
+		"Hamo Birch. Kept a black dog for B., for as long as he could hold on to it.",
+		"Silas Venn. Copied his letters. Always wrote with the wrong hand."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94037] = {
+	Title = "Names for the Nameless: The Black Water",
+	Description = {
+		"The ship's purser lies in the ink cove, in the southwest of the Nameless Shore (90, 106), and he has the key to the strongbox. Defeat Inkmaw, and search what it lets go of (98, 118)."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94038] = {
+	Title = "Names for the Nameless: The Manifest",
+	Description = {
+		"Find the three pieces of the ship's manifest on the Bosun's wreck, in the northwest of the Nameless Shore: (66, 256), (79, 266) and (97, 276). Three Deckhands walk the deck, and put you ashore if you're in front of them. You keep the pieces you have."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94039] = {
+	Title = "Names for the Nameless: All Hands Lost",
+	Description = {
+		"Ring the ship's bell on the wreck (84, 261) and defeat Bosun Crake. Then return to Namekeeper Ottilie (166, 178)."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94040] = {
+	Title = "Proper Graves",
+	Description = {
+		"Three of the sheets on the Nameless Shore have a chalk mark: (216, 262), (263, 128) and (160, 84). Carry whoever is under them to the yard in the west (94, 170), one at a time. The women around the yard are Wailing Wives, and their wail makes you let go. Then return to Gravedigger Orla (108, 166)."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94041] = {
+	Title = "The Fisherman's Son",
+	Description = {
+		"Old Ned's boy stands at the water on the Nameless Shore (158, 276), with a red scarf on. Tell him the kettle's on, and walk him home to Old Ned (234, 152). He sits down while a Shore Ghoul, the kind that crawls under the sheets, is close."
+	},
+	Summary = "Nameless Shore"
+}
+QuestInfoList[94042] = {
+	Title = "Salt and Silence",
+	Description = {
+		"Bring down five Gravebound elites with a Holy or Fire attack as the last blow, anywhere in Act 4 outside Soulfall. Then return to Namekeeper Ottilie (166, 178) on the Nameless Shore."
+	},
+	Summary = "Nameless Shore"
 }
 
 -- Act 5's side quests (npc/custom/act5_side.txt)

@@ -201,21 +201,19 @@ a4_fild02,240,140,30,18	monster	River Wraith	31347,11,20000,40000
 a4_fild02,0,0	monster	Lady of Sorrows	31350,4
 a4_fild02,0,0	monster	Ferryman's Shade	31351,4
 
-// Nameless Shore (77-80). Drowned Dead strike with water and stun, Shore Ghouls poison and drain blood,
-// Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights
-// strike with water and blind. Tide Revenants strike with shadow and drain blood, and Bell Sirens
-// sing their prey to sleep and cast Water Ball and Frost Diver.
-a4_shore,0,0	monster	Veiled Mourner	31024,16
-a4_shore,0,0	monster	Drowned Dead	31352,28
-a4_shore,0,0	monster	Shore Ghoul	31353,26
-a4_shore,0,0	monster	Wailing Wife	31354,24
-a4_shore,0,0	monster	Shellback Crawler	31355,24
-a4_shore,0,0	monster	Salt Wight	31356,24
+// Nameless Shore (77-80, #280): until an account knows its name, every monster here is a Nameless Dead. Brinewalkers
+// and Shore Ghouls are everywhere, Shellback Crawlers in the coves, Salt Wights on the pans in the east and Wailing
+// Wives in the old chapel yard in the west. What they do, and Bosun Crake, are in nameless_shore.txt. The Tide
+// Revenants and Bell Sirens are here until they have a map of their own. Inkmaw comes back every 10 minutes.
+a4_shore,0,0	monster	Nameless Dead	31352,45
+a4_shore,0,0	monster	Nameless Dead	31353,40
+a4_shore,236,94,34,20	monster	Nameless Dead	31355,13,15000,30000
+a4_shore,150,90,44,18	monster	Nameless Dead	31355,12,15000,30000
+a4_shore,270,146,26,26	monster	Nameless Dead	31356,20,20000,40000
+a4_shore,88,188,14,20	monster	Nameless Dead	31354,20,20000,40000
 a4_shore,0,0	monster	Tide Revenant	31357,4
 a4_shore,0,0	monster	Bell Siren	31358,4
-// Two rare ones respawn slowly: the Inkmaw every 10 minutes and the Drowned Bosun every 15.
-a4_shore,0,0	boss_monster	Inkmaw	31403,1,600000
-a4_shore,0,0	boss_monster	Drowned Bosun	31404,1,900000
+a4_shore,90,106,2,2	boss_monster	Inkmaw	31403,1,600000
 
 // Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
 // Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and

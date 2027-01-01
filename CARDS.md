@@ -828,7 +828,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Ferryman's Shade (chase) | Weeping Fields | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
 | Barghest | Weeping Fields | Footgear | AGI +3; FLEE +12; Damage taken from Shadow attacks -15%; Max HP +6%; ASPD +4% |
 | Will-o'-the-Mire | Weeping Fields | Accessory | INT +3; Damage taken from Water attacks -15%; MATK +6%; Resistance to Blind +50%; Max SP +5% |
-| Drowned Dead | Nameless Shore | Armor | Max HP +6%; Damage taken from Water attacks -15%; VIT +2 |
+| Brinewalker | Nameless Shore | Armor | Max HP +6%; Damage taken from Water attacks -15%; VIT +2 |
 | Shore Ghoul | Nameless Shore | Footgear | Max HP +5%; HP recovery +40%; Resistance to Stun +30% |
 | Wailing Wife | Nameless Shore | Headgear | Resistance to Silence and Sleep +30%; Max SP +5%; DEX +2 |
 | Shellback Crawler | Nameless Shore | Shield | DEF +3; Damage taken from Water attacks -10%; Damage taken from Fish monsters -15% |
@@ -836,7 +836,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Tide Revenant (chase) | Nameless Shore | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
 | Bell Siren (chase) | Nameless Shore | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
 | Inkmaw | Nameless Shore | Headgear | DEX +4; HIT +18; Resistance to Blind and Poison +50%; Max SP +5% |
-| Drowned Bosun | Nameless Shore | Armor | Max HP +8%; Damage taken from Undead monsters -15%; Damage taken from melee attacks -6%; Resistance to Stun +50%; VIT +2 |
+| Bosun Crake | Nameless Shore | Armor | Max HP +8%; Damage taken from Undead monsters -15%; Damage taken from melee attacks -6%; Resistance to Stun +50%; VIT +2 |
 | Charred Monk | Ashen Cathedral | Armor | Max HP +5%; Damage taken from Fire attacks -15%; STR +2 |
 | Cinder Nun | Ashen Cathedral | Headgear | Resistance to Blind and Curse +30%; INT +2; Max SP +5% |
 | Flagellant | Ashen Cathedral | Footgear | Max HP +6%; AGI +2; FLEE +10 |
@@ -1257,7 +1257,7 @@ cards and the bonus.
 | Tyrant's Court | Tyrant's Throne | Honor Guard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
 | Gallows | Gallows Heath, Cauldron Moor | Gallows Tree, Headless Knight, Moor Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
-| Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
+| Shore | Nameless Shore | Brinewalker, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |

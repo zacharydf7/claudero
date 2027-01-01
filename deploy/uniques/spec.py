@@ -3643,9 +3643,9 @@ for (.@i = 0; .@i < .@n; .@i++)
          'autobonus "{ bonus bLongAtkRate,10; bonus2 bAddEle,Ele_Dark,20; }",80,5000,BF_WEAPON,"{ specialeffect2 '
          'EF_MAGNIFICAT; }";'),
     ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 150}),
-    # The Nameless Shore (npc/custom/act4.txt): the Drowned Dead drop the boots, the Shore Ghouls the talons, the
+    # The Nameless Shore (npc/custom/act4.txt): the Brinewalkers drop the boots, the Shore Ghouls the talons, the
     # Wailing Wives the rod, the Shellback Crawlers the carapace and the Salt Wights the cloak. The Inkmaw drops the
-    # bow and the Drowned Bosun the cutlass. The rod and the bow trade some damage for staying alive.
+    # bow and Bosun Crake the cutlass. The rod and the bow trade some damage for staying alive.
     Unique(61401, "Drowned Man's Boots", 2403, 78, [], 'Still full of seawater, however long they dry.', [
         ('VIT +2, Max HP +5%', 'bonus bVit,2; bonus bMaxHPrate,5;'),
         ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
@@ -7590,6 +7590,62 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
 	bonus_script "{ bonus2 bSubClass,Class_All,30; }", 8, 1|8|1024, 1;
 	specialeffect2 EF_GUARD;
 }''', exclusive=True, look=2518),
+    # The Nameless Shore (npc/custom/nameless_shore.txt): the epitaph is Orla's thanks for Proper Graves and the net Old
+    # Ned's. Orla makes the dagger from Inkmaw's beaks and the boathook from the Bosun's whistles.
+    Unique(61817, 'The Short Epitaph', 2603, 78, [], 'People will put the whole winter on a stone, if you let them.', [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +6%, MATK +6%', 'bonus bAtkRate,6; bonus bMatkRate,6;'),
+        ('A kill writes down that kind of monster for 30 seconds: damage against it +15%', None),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        kill='bonus_script "{ bonus2 bAddDamageClass," + killedrid + ",15; bonus2 bAddMagicDamageClass," + killedrid + '
+             '",15; }", 30, 1|8|1024, 1;', exclusive=True, look=7333),
+    Unique(61818, "Ned's Net", 2505, 78, [], 'Eleven years of knots, and one new one.', [
+        ('VIT +3, Max HP +6%', 'bonus bVit,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('When hit, 8% chance to throw itself: every monster within 3 cells that can walk is caught for 2 seconds',
+         'autobonus2 "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 20, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STOP, 2000, 1, 10000, SCSTART_NONE, .@gid[.@i];
+specialeffect2 EF_BOTTOM_SPIDER;''', exclusive=True, look=1025),
+    Unique(61819, 'Inkstained Dagger', 1219, 79, [], "It writes, if you're quick.", [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +11%, MATK +11%', 'bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ('Once a minute, an attack sprays ink: for 10 seconds, every monster within 4 cells is blinded and you deal 15% '
+         'more damage', 'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        event='''if (gettimetick(2) < @inkdagger)
+	end;
+@inkdagger = gettimetick(2) + 60;
+getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_BLIND, 10000, 1, 10000, SCSTART_NONE, .@gid[.@i];
+bonus_script "{ bonus2 bAddClass,Class_All,15; bonus2 bMagicAddClass,Class_All,15; }", 10, 1|8|1024, 1;
+specialeffect2 EF_DARKBREATH;''', exclusive=True),
+    Unique(61820, "Crake's Boathook", 1407, 80, [], 'He only ever wanted everybody back on board.', [
+        ('STR +4, VIT +3', 'bonus bStr,4; bonus bVit,3;'),
+        ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Damage against Undead and Fish monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Fish,10;'),
+        ('Attacks have a 10% chance to haul the farthest monster within 9 cells to your side',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 9, 50, 1, .@gid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@gid[.@i], .@foe;
+	.@away = distance(.@x, .@y, .@foe[UMOB_X], .@foe[UMOB_Y]);
+	if (.@away > .@far) {
+		.@far = .@away;
+		.@hooked = .@gid[.@i];
+	}
+}
+if (.@far < 3)
+	end;
+unitslide .@hooked, .@x + rand(-1, 1), .@y + rand(-1, 1);
+unitattack .@hooked, getcharid(3);''', exclusive=True, look=1421, stats={'Attack': 170}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8158,6 +8214,22 @@ if (.@up)
              'autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
              'EF_POTION_BERSERK; }";'),
             ("On the Weeping Fields, Sorrow doesn't slow you and Catharsis lasts 45 seconds", None)],
+    }, jobs='nonovice', crafted=True),
+    # Gravedigger Orla makes it from what Inkmaw and Bosun Crake always leave (npc/custom/nameless_shore.txt). #A4Names
+    # has a bit for each of the five names an account knows.
+    Set('Shoreline', 77, [
+        Piece(62084, "Shoreline Sou'wester", 2232, "The rain can't get in. Nothing can get out, either.",
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')], look=18645),
+        Piece(62085, 'Shoreline Oilcloth', 2309, 'It has floated before, without anybody in it.',
+              [('Damage taken from Water attacks -8%', 'bonus2 bSubEle,Ele_Water,8;')], look=15125),
+        Piece(62086, 'Shoreline Waders', 2405, "They come up to here. So does the tide.",
+              [('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;')]),
+    ], {
+        2: [('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage +2% for each name your account has learned on the Nameless Shore',
+             '.@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + '
+             '(#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k;')],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

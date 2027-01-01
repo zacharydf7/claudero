@@ -2113,7 +2113,7 @@ to the next, so a new player always knows where to go and never has to look up a
   Emberlord for a set item, and the Pale King.
 - Act 4's side quests (npc/custom/act4_side.txt) follow Act 3's: rope, cloaks and dolls for the Gravedigger on
   Gallows Heath (potions and Yggdrasil Berries), Dullahan plate for the Bonesmith (gear with bonuses), a hunt of 18
-  Drowned Dead and 16 Shore Ghouls for the Shore Warden (Shard Dust and shards), a lost boy's soul, found by
+  Brinewalkers and 16 Shore Ghouls for the Shore Warden (Shard Dust and shards), a lost boy's soul, found by
   following his crying to one of four faint lights in the Damned City and freed from his Soul Jailer (better gear), a
   daily bounty on five Act 4 elites from Lanternhold's Bounty Board, three waves and the Bellringer at a drowned bell
   on the Nameless Shore (Turmoil and Radiant Shards), four road lanterns relit with Burning Hearts (zeny and two
@@ -2153,7 +2153,7 @@ to the next, so a new player always knows where to go and never has to look up a
   The moor's monsters drop Cleaver Shards, which Arrow Crafting turns into 25 Steel Arrows, and three uniques drop only
   there: the Moor Butcher's Cleaver, the Shroud of the Hanged from the Fen Shrouds and Sourdock's Ladle, which stirs up
   one of the three brews at random once a minute.
-- Act 4's monsters show their big blow before it lands on the heath, the moor and the Weeping Fields. Each is a row in
+- Act 4's monsters show their big blow before it lands from the heath to the Nameless Shore. Each is a row in
   npc/custom/act4_blows.txt, and a map's script calls F_Blow for the monsters near a player.
 - The Weeping Fields (levels 75 to 78, npc/custom/weeping_fields.txt) are where everybody hanged on the heath is buried.
   Veiled Mourners walk the whole map and harm nobody, but every 20 seconds one near a player keens, and everybody within
@@ -2179,21 +2179,32 @@ to the next, so a new player always knows where to go and never has to look up a
   Pendant from the River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire
   Pilgrims, the Sorrowing Stiletto from the Ladies of Sorrows, the Barghest Fang from the Barghest and the Mirelight Bow
   from the Will-o'-the-Mire.
-- The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
-  Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
-  Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and
-  blind. Tide Revenants, which strike with shadow and drain blood, and Bell Sirens, which sing
-  their targets to sleep and cast Water Ball and Frost Diver, spawn in smaller numbers and drop the shore's chase
-  cards. The Drowned Dead, Shore Ghoul and Wailing Wife cards make the Shore set. The Zombie Slaughters, Ragged Zombies
-  and Banshees have left the shore; they still walk the rifts, so their cards keep a source.
-  The shore's monsters also drop Sea Glass and Grave Rime, which Arrow Crafting turns into 30 Crystal Arrows and 25
-  Frozen Arrows. Two rare monsters respawn slowly: the Inkmaw every 10 minutes and the Drowned Bosun every 15. The
-  Inkmaw blinds, poisons and calls Shellback Crawlers at half HP, and the Drowned Bosun strikes with water,
-  stuns and calls Drowned Dead at half HP. Each has a card of its own. Seven uniques drop only there: the Drowned
-  Man's Boots from the Drowned Dead, Ghoul's Talons from the Shore Ghouls, the Keening Rod from the Wailing Wives, the
-  Crawler's Carapace from the Shellback Crawlers, the Salt-Crusted Cloak from the Salt Wights, the Inkwake Bow from the
-  Inkmaw and the Bosun's Cutlass from the Drowned Bosun. The Keening Rod and the Inkwake Bow are for casters and
-  archers who would rather stay alive: they give up damage bonuses for Max HP and resistances.
+- The Nameless Shore (levels 77 to 80, npc/custom/nameless_shore.txt) is where the sea leaves everybody who drowned
+  without a grave. All of its monsters are called Nameless Dead and take 15% less damage, until the account has five
+  pieces of their epitaph (one in 20 kills, and the 25th in a row for sure) and Namekeeper Ottilie reads them. From then
+  on the whole account sees their name (mobalias) and does 5% more damage to them there, and all five names add 3% to the
+  shore's drops. Elites keep their name: they still know it. Brinewalkers and Shore Ghouls are everywhere, Shellback
+  Crawlers in the southern coves, Salt Wights on the pans in the east and Wailing Wives in the old chapel yard in the
+  west. Each has a card, and the Brinewalker, Shore Ghoul and Wailing Wife cards make the Shore set. Tide Revenants and
+  Bell Sirens, in smaller numbers, drop the shore's chase cards.
+- Inkmaw is rooted in the ink cove. Each of its four arms that's down makes it easier to hurt, it inks everything in
+  front of it, and at half its HP it goes under, grabs from below and comes up elsewhere with its arms grown back. Bosun
+  Crake comes to his ship's bell, on the wreck's deck: he hooks people to him, whistles for his crew, and then the deck
+  lurches and only the masts are safe. He rests for 20 minutes, and 15 Grave Rime call him at once.
+- Ottilie's Names for the Nameless, in five parts, follows B. from the Weeping Fields: the four men who worked for him on
+  the heath and the moor came on the Bosun's ship with him, and only he walked up the beach. Players tell them apart by
+  their hands under twelve sheets, take the strongbox's key from Inkmaw, get the manifest past three Deckhands who only
+  see what's in front of them, and account for the Bosun. B. went ashore at the cathedral's steps, to collect something.
+  Ottilie also wants five Gravebound elites put down with Holy or Fire (a title), Gravedigger Orla three of the dead
+  carried to her yard (an accessory that learns from each kill), and Old Ned his son walked home (a garment that nets
+  monsters). Orla makes the Shoreline set, the Inkstained Dagger and Crake's Boathook from what the two bosses always
+  leave.
+- The shore's monsters also drop Sea Glass and Grave Rime, which Arrow Crafting turns into 30 Crystal Arrows and 25
+  Frozen Arrows. Seven uniques drop only there: the Drowned Man's Boots from the Brinewalkers, Ghoul's Talons from the
+  Shore Ghouls, the Keening Rod from the Wailing Wives, the Crawler's Carapace from the Shellback Crawlers, the
+  Salt-Crusted Cloak from the Salt Wights, the Inkwake Bow from Inkmaw and the Bosun's Cutlass from Bosun Crake. The
+  Keening Rod and the Inkwake Bow are for casters and archers who would rather stay alive: they give up damage bonuses
+  for Max HP and resistances.
 - The Ashen Cathedral (levels 78 to 82) has monsters of its own beside the Ember Skulls, each with a card. On the first
   floor, Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt, and Flagellants strike
   with undeath and grow stronger when badly hurt. On the second, Soot Gargoyles strike with wind and shoot Double

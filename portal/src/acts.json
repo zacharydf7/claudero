@@ -9195,7 +9195,7 @@
      "giver": "Shore Warden",
      "place": "Nameless Shore",
      "area": "Nameless Shore",
-     "description": "The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Drowned Dead and 16 Shore Ghouls, then return to the Shore Warden.",
+     "description": "The Shore Warden wants the dead on the Nameless Shore put back in the sand. Defeat 18 Brinewalkers, the ones who walk up out of the surf, and 16 Shore Ghouls, the ones who crawl under the sheets, then return to the Shore Warden.",
      "targets": [
       {
        "count": 18,
@@ -9775,6 +9775,141 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 94035,
+     "title": "Names for the Nameless: Two Names",
+     "kind": "side",
+     "daily": null,
+     "giver": "Namekeeper Ottilie",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Every monster on the Nameless Shore is a Nameless Dead to you, and hard to hurt. Each can carry a piece of its epitaph. Bring Namekeeper Ottilie (166, 178) five pieces from the same kind, and she reads you its name. Do that for two kinds. Your whole account knows a name from then on.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94036,
+     "title": "Names for the Nameless: Under the Sheets",
+     "kind": "side",
+     "daily": null,
+     "giver": "Namekeeper Ottilie",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Four of the twelve sheets on the Nameless Shore's strand have somebody under them who came with B. and his hatbox. Lift them, look at what lies there, and give each of the four his name. Then return to Namekeeper Ottilie (166, 178). Ottilie's list: Abel Coker. Dug for B. on the heath, and was the only one who came back up. Crispin Dole. Brought the coven its contracts, and stirred all three pots to see what would happen. Hamo Birch. Kept a black dog for B., for as long as he could hold on to it. Silas Venn. Copied his letters. Always wrote with the wrong hand.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Shrouds",
+       "count": 4,
+       "label": "shrouds",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94037,
+     "title": "Names for the Nameless: The Black Water",
+     "kind": "side",
+     "daily": null,
+     "giver": "Namekeeper Ottilie",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "The ship's purser lies in the ink cove, in the southwest of the Nameless Shore (90, 106), and he has the key to the strongbox. Defeat Inkmaw, and search what it lets go of (98, 118).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31403
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94038,
+     "title": "Names for the Nameless: The Manifest",
+     "kind": "side",
+     "daily": null,
+     "giver": "Purser",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Find the three pieces of the ship's manifest on the Bosun's wreck, in the northwest of the Nameless Shore: (66, 256), (79, 266) and (97, 276). Three Deckhands walk the deck, and put you ashore if you're in front of them. You keep the pieces you have.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94039,
+     "title": "Names for the Nameless: All Hands Lost",
+     "kind": "side",
+     "daily": null,
+     "giver": "Namekeeper Ottilie",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Ring the ship's bell on the wreck (84, 261) and defeat Bosun Crake. Then return to Namekeeper Ottilie (166, 178).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31404
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94040,
+     "title": "Proper Graves",
+     "kind": "side",
+     "daily": null,
+     "giver": "Gravedigger Orla",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Three of the sheets on the Nameless Shore have a chalk mark: (216, 262), (263, 128) and (160, 84). Carry whoever is under them to the yard in the west (94, 170), one at a time. The women around the yard are Wailing Wives, and their wail makes you let go. Then return to Gravedigger Orla (108, 166).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Buried",
+       "count": 3,
+       "label": "buried",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94041,
+     "title": "The Fisherman's Son",
+     "kind": "side",
+     "daily": null,
+     "giver": "Old Ned",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Old Ned's boy stands at the water on the Nameless Shore (158, 276), with a red scarf on. Tell him the kettle's on, and walk him home to Old Ned (234, 152). He sits down while a Shore Ghoul, the kind that crawls under the sheets, is close.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94042,
+     "title": "Salt and Silence",
+     "kind": "side",
+     "daily": null,
+     "giver": "Namekeeper Ottilie",
+     "place": "Nameless Shore",
+     "area": "Nameless Shore",
+     "description": "Bring down five Gravebound elites with a Holy or Fire attack as the last blow, anywhere in Act 4 outside Soulfall. Then return to Namekeeper Ottilie (166, 178) on the Nameless Shore.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Quiet",
+       "count": 5,
+       "label": "quiet",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -10156,16 +10291,6 @@
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a4_shore",
-     "place": "Nameless Shore",
-     "mob": 31404,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

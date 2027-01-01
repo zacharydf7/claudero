@@ -1219,7 +1219,7 @@ OnInit:
 	$@BestMaps$[1096] = " xmas_dun01 pay_fild04 yuno_fild03 a1_rift017 a1_rift030 a1_rift073 ";
 	$@BestBoss[1096] = 1;
 	$@BestMaps$[1192] = " gef_dun03 gl_church gl_chyard a1_rift125 a2_rift024 a2_rift052 ";
-	$@BestMaps$[31024] = " a4_fild02 a4_shore ";
+	$@BestMaps$[31024] = " a4_fild02 ";
 	$@BestMaps$[31030] = " a4_fild01 ";
 	$@BestBoss[31030] = 1;
 	$@BestMaps$[31347] = " a4_fild02 ";
@@ -1254,7 +1254,7 @@ OnInit:
 	$@BestMaps$[31356] = " a4_shore ";
 	$@BestMaps$[31359] = " a4_abbey01 ";
 	$@BestMaps$[31403] = " a4_shore ";
-	$@BestRare[31403] = 1;
+	$@BestBoss[31403] = 1;
 	$@BestMaps$[1117] = " gl_cas02 gl_church gl_chyard a2_rift024 a2_rift052 a3_rift015 ";
 	$@BestMaps$[1263] = " gef_dun03 gl_step a1_rift125 a2_rift058 ";
 	$@BestMaps$[1372] = " yuno_fild03 yuno_fild04 yuno_fild07 yuno_fild08 yuno_fild11 a1_rift006 a1_rift030 a2_rift022 a2_rift043 a2_rift046 ";
@@ -1287,7 +1287,7 @@ OnInit:
 	$@BestMaps$[31367] = " a4_dun01 a4_dun03 ";
 	$@BestMaps$[31372] = " a4_fire01 ";
 	$@BestMaps$[31404] = " a4_shore ";
-	$@BestRare[31404] = 1;
+	$@BestBoss[31404] = 1;
 	$@BestMaps$[1039] = " gld_dun03 prt_maze03 a1_rift119 a3_rift022 ";
 	$@BestBoss[1039] = 1;
 	$@BestMaps$[1213] = " alde_dun02 a2_rift040 a2_rift059 ";
