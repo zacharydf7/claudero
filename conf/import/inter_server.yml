@@ -90,3 +90,8 @@ Body:
     Name: "Garden Chest"
     Table: locker10
     Max: 600
+  # What the account sold from the website (npc/custom/moves.txt), until it can't be bought back anymore
+  - ID: 15
+    Name: "Sold"
+    Table: sold
+    Max: 600

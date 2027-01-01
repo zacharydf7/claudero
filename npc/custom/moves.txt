@@ -1,15 +1,21 @@
 //===== Moves ================================================
-//= Moves items between an account's storages, bags and carts for the website's Storage page (#341). As with web requests
-//= (webrequests.txt), the site can't touch what the map server holds in memory: it adds a row to web_move, with the
-//= stacks in web_move_item, and this NPC moves them within seconds, or once a character logs in. It has its own queue,
-//= because loading a locker takes a moment and a move can be hundreds of stacks. The site adds both in one transaction.
+//= Moves items between an account's storages, bags and carts for the website's Storage page, and sells them (#341). As
+//= with web requests (webrequests.txt), the site can't touch what the map server holds in memory: it adds a row to
+//= web_move, with the stacks in web_move_item, and this NPC moves them within seconds, or once a character logs in. It
+//= has its own queue, because loading a locker takes a moment and a move can be hundreds of stacks. The site adds both
+//= in one transaction.
 //= web_move:      a move of one account. char_id is the character whose bag or cart it's about, or 0 for any of them.
 //=                state is 0 while it waits and 1 once it's done. waits is why a character who's online still waits: 1
 //=                for a town or camp, which bags and carts need, 2 for an open storage, trade or shop, 3 for a storage
-//=                that didn't load, 4 for an open dialog. undoes is the move it takes back.
+//=                that didn't load, 4 for an open dialog. undoes is the move it takes back. bank is 1 when a sale's
+//=                zeny goes to the account's bank, or comes from it for buying back, and not the character's purse.
 //= web_move_item: its stacks: from and to are the places (-2 a bag, -1 a cart, or a storage's ID), stack is what
 //=                movestored takes, moved is how many moved, and reason, for the rest, an e_storage_move without its
-//=                minus.
+//=                minus, 6 when selling it would pass the most zeny there can be, or 7 when there wasn't enough to
+//=                buy it back.
+//= A sale is a move to $@MoveSold, a storage nobody can open, which keeps what was sold just as it was. Buying it back
+//= is the move that undoes that one, with the same line numbers. price is what each one sold for, and kept how many of a
+//= sold stack are still there. F_SoldTidy deletes what can't be bought back anymore.
 //============================================================
 
 -	script	Moves	-1,{
@@ -26,8 +32,18 @@ OnInit:
 		+ "`line` SMALLINT UNSIGNED NOT NULL, `from` TINYINT NOT NULL, `to` TINYINT NOT NULL, "
 		+ "`stack` VARCHAR(255) NOT NULL, `amount` INT NOT NULL, `moved` INT NULL, "
 		+ "`reason` TINYINT NOT NULL DEFAULT 0, PRIMARY KEY (`move`, `line`)) ENGINE=InnoDB";
+	query_sql "ALTER TABLE `web_move` ADD COLUMN IF NOT EXISTS `bank` TINYINT NOT NULL DEFAULT 0";
+	query_sql "ALTER TABLE `web_move_item` ADD COLUMN IF NOT EXISTS `price` INT NOT NULL DEFAULT 0, "
+		+ "ADD COLUMN IF NOT EXISTS `kept` INT NOT NULL DEFAULT 0";
+	query_sql "CREATE TABLE IF NOT EXISTS `sold` LIKE `storage`";
+	$@MoveSold = 15;
+	$@SoldHours = 24;
+	$@SoldSales = 100;
+	$@SoldStacks = 600;	// as many as that storage holds (conf/import/inter_server.yml)
+	// But for a sale that F_SoldTidy hasn't deleted from `sold` yet
 	query_sql "DELETE m, i FROM `web_move` m LEFT JOIN `web_move_item` i ON i.`move` = m.`id` "
-		+ "WHERE m.`created` < NOW() - INTERVAL 30 DAY";
+		+ "LEFT JOIN `web_move_item` k ON k.`move` = m.`id` AND k.`kept` > 0 "
+		+ "WHERE m.`created` < NOW() - INTERVAL 30 DAY AND k.`move` IS NULL";
 	initnpctimer;
 	end;
 
@@ -57,7 +73,8 @@ OnMove:
 	freeloop(1);	// a move can be hundreds of stacks
 	@moveSent = 0;
 	@moving = gettimetick(2) + 120;	// until it's through, unless something ends it
-	.@n = query_sql("SELECT `id`, `char_id`, `waits` FROM `web_move` WHERE `state` = 0 AND `account_id` = " + getcharid(3)
+	.@n = query_sql("SELECT `id`, `char_id`, `waits` FROM `web_move` WHERE `state` = 0 AND `account_id` = " +
+		getcharid(3)
 		+ " AND `char_id` IN (0, " + getcharid(0) + ") ORDER BY `id`", .@id, .@char, .@waits);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@now = callfunc("F_Move", .@id[.@i], .@char[.@i]);
@@ -88,12 +105,19 @@ function	script	F_Move	{
 			return .@ready == -2 ? 1 : 3;
 	}
 	query_sql "UPDATE `web_move` SET `state` = 1, `done` = NOW() WHERE `id` = " + getarg(0);
-	query_sql "SELECT COUNT(*), SUM(`reason` = 0) FROM `web_move_item` WHERE `move` = " + getarg(0), .@all, .@moved;
-	if (.@all && .@moved == .@all)
-		dispbottom "Your move on the website is done: " + .@all + (.@all == 1 ? " stack." : " stacks.");
-	else if (.@all)
-		dispbottom "Your move on the website is done: " + .@moved + " of " + .@all + (.@all == 1 ? " stack" : " stacks")
-			+ " moved in full. The Storage page says why.";
+	query_sql "SELECT COUNT(*), SUM(`reason` = 0), SUM(`moved` * `price`), MAX(`to` = " + $@MoveSold + "), " +
+		"MAX(`from` = "
+		+ $@MoveSold + ") FROM `web_move_item` WHERE `move` = " + getarg(0), .@all, .@moved, .@zeny, .@sale, .@back;
+	if (!.@all)
+		return 0;
+	.@what$ = .@sale ? "sale" : (.@back ? "buyback" : "move");
+	.@for$ = .@zeny ? ", for " + callfunc("F_InsertComma", .@zeny) + " zeny" : "";
+	if (.@moved == .@all)
+		dispbottom "Your " + .@what$ + " on the website is done: " + .@all + (.@all == 1 ? " stack" : " stacks") +
+			.@for$ + ".";
+	else
+		dispbottom "Your " + .@what$ + " on the website is done: " + .@moved + " of " + .@all + (.@all == 1 ? " stack"
+			: " stacks") + " went through in full" + .@for$ + ". The Storage page says what didn't and why.";
 	return 0;
 }
 
@@ -115,16 +139,47 @@ function	script	F_MoveLoad	{
 }
 
 // F_MovePair <move>, <from>, <to>: moves the stacks of a move that go from one place to another, which F_MoveLoad has
-// loaded, and saves how each one went. Returns 1, or -1 when a storage, trade or shop window is open.
+// loaded, and saves how each one went. Sells them or buys them back when one of the places is $@MoveSold. Returns 1, or
+// -1 when a storage, trade or shop window is open.
 function	script	F_MovePair	{
 	.@these$ = " WHERE `move` = " + getarg(0) + " AND `from` = " + getarg(1) + " AND `to` = " + getarg(2)
 		+ " AND `moved` IS NULL";
 	.@n = query_sql("SELECT `line`, `stack`, `amount` FROM `web_move_item`" + .@these$ + " ORDER BY `line`", .@line,
 		.@stack$, .@amount);
+	.@trade = getarg(1) == $@MoveSold || getarg(2) == $@MoveSold;
+	if (getarg(2) == $@MoveSold)
+		callfunc "F_SoldTidy", getarg(0);
+	if (.@trade) {
+		query_sql "SELECT `bank`, `undoes` FROM `web_move` WHERE `id` = " + getarg(0), .@bank, .@sale;
+		.@zeny = .@bank ? BankVault : Zeny;
+	}
 	for (.@i = 0; .@i < .@n; .@i++) {
-		.@did[.@i] = movestored(.@stack$[.@i], .@amount[.@i], getarg(1), getarg(2));
+		if (getarg(2) == $@MoveSold)
+			.@did[.@i] = callfunc("F_SellStack", .@stack$[.@i], .@amount[.@i], getarg(1), MAX_ZENY - .@zeny);
+		else if (getarg(1) == $@MoveSold)
+			.@did[.@i] = callfunc("F_BuyBackStack", .@stack$[.@i], .@amount[.@i], getarg(2), .@zeny, .@sale,
+				.@line[.@i]);
+		else
+			.@did[.@i] = movestored(.@stack$[.@i], .@amount[.@i], getarg(1), getarg(2));
 		if (!.@did[.@i])
-			return -1;	// nothing can open a window while this runs, so it's the first and nothing has moved
+			return -1;	// nothing can open a window while this runs, so nothing has moved yet
+		if (.@trade && .@did[.@i] > 0) {
+			.@zeny += .@did[.@i] * @soldFor * (getarg(2) == $@MoveSold ? 1 : -1);
+			.@prices$ += " WHEN " + .@line[.@i] + " THEN " + @soldFor;
+			.@counts$ += " WHEN " + .@line[.@i] + " THEN " + .@did[.@i];
+		}
+	}
+	if (.@counts$ != "") {
+		if (.@bank)
+			BankVault = .@zeny;
+		else
+			Zeny = .@zeny;
+		query_sql "UPDATE `web_move_item` SET `price` = CASE `line`" + .@prices$ + " ELSE 0 END" + .@these$;
+		if (getarg(2) == $@MoveSold)
+			query_sql "UPDATE `web_move_item` SET `kept` = CASE `line`" + .@counts$ + " ELSE 0 END" + .@these$;
+		else
+			query_sql "UPDATE `web_move_item` SET `kept` = `kept` - CASE `line`" + .@counts$ + " ELSE 0 END "
+				+ "WHERE `move` = " + .@sale;
 	}
 	// A query for each reason, one for each stack that had fewer than asked for, and one for all the rest.
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -132,8 +187,8 @@ function	script	F_MovePair	{
 		if (.@why > 0)
 			.@lines$[.@why] = .@lines$[.@why] + "," + .@line[.@i];
 		else if (.@did[.@i] < .@amount[.@i])
-			query_sql "UPDATE `web_move_item` SET `moved` = " + .@did[.@i] + ", `reason` = 1 WHERE `move` = " + getarg(0)
-				+ " AND `line` = " + .@line[.@i];
+			query_sql "UPDATE `web_move_item` SET `moved` = " + .@did[.@i] + ", `reason` = 1 WHERE `move` = "
+				+ getarg(0) + " AND `line` = " + .@line[.@i];
 	}
 	for (.@why = 1; .@why < getarraysize(.@lines$); .@why++)
 		if (.@lines$[.@why] != "")
@@ -141,4 +196,79 @@ function	script	F_MovePair	{
 				+ " AND `line` IN (" + substr(.@lines$[.@why], 1, getstrlen(.@lines$[.@why]) - 1) + ")";
 	query_sql "UPDATE `web_move_item` SET `moved` = `amount`" + .@these$;
 	return 1;
+}
+
+// F_SellStack "<stack>", <amount>, <from>, <most zeny>: sells up to that many of a stack to $@MoveSold, for no more than
+// that, and puts what a shop pays for each in @soldFor. Returns what movestored does, or -2 when shops don't buy it and
+// -6 when it's too much zeny.
+function	script	F_SellStack	{
+	@soldFor = sellprice(getarg(0));
+	if (!@soldFor)
+		return -2;
+	if (getarg(1) * @soldFor > getarg(3))
+		return -6;
+	.@did = movestored(getarg(0), getarg(1), getarg(2), $@MoveSold);
+	while (.@did == -3) {
+		// More than one stack holds of an item, since F_SoldTidy made room for a stack. The ones sold first make way.
+		if (query_sql("SELECT i.`move`, i.`line`, i.`kept` FROM `web_move_item` i JOIN `web_move` m ON m.`id` = i.`move` "
+				+ "WHERE m.`account_id` = " + getcharid(3) + " AND i.`kept` > 0 AND i.`stack` = '" + getarg(0)
+				+ "' AND NOT " + callfunc("F_SoldWanted") + " ORDER BY i.`move`, i.`line` LIMIT 1", .@move, .@line,
+				.@kept) < 1)
+			break;
+		movestored getarg(0), .@kept, $@MoveSold, -3;
+		query_sql "UPDATE `web_move_item` SET `kept` = 0 WHERE `move` = " + .@move + " AND `line` = " + .@line;
+		.@did = movestored(getarg(0), getarg(1), getarg(2), $@MoveSold);
+	}
+	return .@did;
+}
+
+// F_BuyBackStack "<stack>", <amount>, <to>, <zeny>, <sale>, <line>: buys back up to that many of a stack of a sale, with
+// no more zeny than that, for what each was sold for, which it puts in @soldFor. Returns what movestored does, or -7 when
+// the zeny's short.
+function	script	F_BuyBackStack	{
+	query_sql "SELECT `kept`, `price` FROM `web_move_item` WHERE `move` = " + getarg(4) + " AND `line` = " + getarg(5),
+		.@kept, .@price;
+	@soldFor = .@price;
+	.@amount = getarg(1) < .@kept ? getarg(1) : .@kept;
+	if (!.@amount)
+		return -1;
+	if (.@amount * @soldFor > getarg(3))
+		return -7;
+	return movestored(getarg(0), .@amount, $@MoveSold, getarg(2));
+}
+
+// F_SoldWanted: the SQL for whether a waiting buyback is about to take a sale's line (i).
+function	script	F_SoldWanted	{
+	return "EXISTS (SELECT 1 FROM `web_move` b JOIN `web_move_item` l ON l.`move` = b.`id` WHERE b.`undoes` = i.`move` "
+		+ "AND b.`state` = 0 AND l.`line` = i.`line` AND l.`moved` IS NULL)";
+}
+
+// F_SoldTidy <sale>: makes room in $@MoveSold, which F_MoveLoad has loaded, for a sale of the attached player's. It
+// deletes what was sold more than $@SoldHours hours ago, all but the latest sales that make $@SoldSales with this one,
+// and the oldest of the rest when there are more stacks than fit. What a waiting buyback is about to take stays.
+function	script	F_SoldTidy	{
+	// First what stays, then the latest sales. Several lines can be in the same stack, which .@stack counts once.
+	.@stays$ = "(i.`move` = " + getarg(0) + " OR " + callfunc("F_SoldWanted") + ")";
+	.@n = query_sql("SELECT i.`move`, i.`line`, i.`stack`, i.`kept`, " + .@stays$ + " AS `stays`, m.`done` < NOW() - "
+		+ "INTERVAL " + $@SoldHours + " HOUR, ROW_NUMBER() OVER (PARTITION BY i.`stack` ORDER BY " + .@stays$
+		+ " DESC, i.`move` DESC, i.`line`) = 1 FROM `web_move_item` i JOIN `web_move` m ON m.`id` = i.`move` "
+		+ "WHERE m.`account_id` = " + getcharid(3) + " AND (i.`kept` > 0 OR i.`move` = " + getarg(0)
+		+ ") ORDER BY `stays` DESC, i.`move` DESC, i.`line`", .@move, .@line, .@stack$, .@kept, .@stays, .@old, .@stack);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!.@stays[.@i] && .@move[.@i] != .@sale) {
+			.@sale = .@move[.@i];
+			.@sales++;
+		}
+		if (.@stays[.@i] || (!.@old[.@i] && .@sales < $@SoldSales)) {
+			.@stacks += .@stack[.@i];
+			if (.@stays[.@i] || .@stacks <= $@SoldStacks)
+				continue;
+		}
+		if (movestored(.@stack$[.@i], .@kept[.@i], $@MoveSold, -3))	// 0 is an open window, and it's still there
+			.@gone$ += ", (" + .@move[.@i] + ", " + .@line[.@i] + ")";
+	}
+	if (.@gone$ != "")
+		query_sql "UPDATE `web_move_item` SET `kept` = 0 WHERE (`move`, `line`) IN ("
+			+ substr(.@gone$, 2, getstrlen(.@gone$) - 1) + ")";
+	return;
 }

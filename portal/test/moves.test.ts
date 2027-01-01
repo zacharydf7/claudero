@@ -24,10 +24,10 @@ const plan = (...args: Parameters<typeof planMove> extends [unknown, ...infer Re
   assert.ok(typeof made === "object", String(made));
   return made;
 };
-const line = (more: Partial<MoveLine> = {}): MoveLine => ({ from: 0, to: 4, stack: `${JELLOPY}:1:0`, amount: 300,
-  moved: 300, reason: 0, ...more });
-const move = (lines: MoveLine[], more: Partial<ItemMove> = {}): ItemMove => ({ id: 7, charId: 0, undoes: 0, lines,
-  createdAt: new Date(0), doneAt: new Date(0), waits: 0, ...more });
+const line = (more: Partial<MoveLine> = {}): MoveLine => ({ line: 0, from: 0, to: 4, stack: `${JELLOPY}:1:0`,
+  amount: 300, moved: 300, reason: 0, price: 0, kept: 0, ...more });
+const move = (lines: MoveLine[], more: Partial<ItemMove> = {}): ItemMove => ({ id: 7, charId: 0, undoes: 0, bank: false,
+  lines, createdAt: new Date(0), doneAt: new Date(0), waits: 0, ...more });
 const suyin = { charId: 1, name: "Suyin", online: false } as AccountCharacter;
 
 test("planMove_ShouldNeedNoSlot_WhenAStackJoinsAnotherOfItsKind", () => {
@@ -75,8 +75,8 @@ test("heldStacks_ShouldMarkWhatIsLockedOrOnItsWay_WhenGivenLocksAndMoves", () =>
 
 test("undoOf_ShouldSendBackWhatMoved_WhenAMoveIsDone", () => {
   const done = move([line({ moved: 200 }), line({ stack: "1201:1:0", moved: 0, reason: 3 }), line({ from: 14 })]);
-  assert.deepEqual(undoOf(done), { charId: 0, undoes: 7,
-    lines: [{ from: 4, to: 0, stack: "909:1:0", amount: 200, moved: null, reason: 0 }] });
+  assert.deepEqual(undoOf(done), { charId: 0, undoes: 7, bank: false,
+    lines: [{ line: 0, from: 4, to: 0, stack: "909:1:0", amount: 200 }] });
   assert.equal(undoOf(move([line({ moved: 0, reason: 1 })])), null);
 });
 
@@ -100,6 +100,6 @@ test("moveText_ShouldNameWhatWentWhere_WhenGivenAMove", () => {
   assert.equal(lineText(DB, line({ stack: "1201:1:7", amount: 1 })), "+7 Knife");
   assert.deepEqual([line(), line({ moved: 20, reason: 1 }), line({ moved: 1, reason: 1 }),
     line({ moved: 0, reason: 4 }), line({ moved: 0, reason: 5 })].map(lineResult),
-  ["", "only moved in part, since just 20 were left", "only moved in part, since just 1 was left", "was too heavy",
-    "couldn't move because the character had no cart equipped"]);
+  ["", "only went through in part, since just 20 were left", "only went through in part, since just 1 was left",
+    "was too heavy", "couldn't move because the character had no cart equipped"]);
 });

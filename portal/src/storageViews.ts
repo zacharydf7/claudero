@@ -118,8 +118,8 @@ function savedSearches({ pick, saved }: StorageView) {
 }
 
 /** What sets a stack apart besides what's on the item, such as "worn, favorite". */
-const marks = ({ stack, locked, moving }: Held) => [stack.equip && "worn", stack.favorite && "favorite",
-  stack.rental && "rented", locked && "locked", moving && "on its way"].filter(Boolean).join(", ");
+const marks = ({ stack, locked, moving, junk }: Held) => [stack.equip && "worn", stack.favorite && "favorite",
+  stack.rental && "rented", locked && "locked", junk && "junk", moving && "on its way"].filter(Boolean).join(", ");
 
 const price = ({ price: each, stack }: Held) => !each ? "nothing"
   : stack.amount > 1 ? `${count(each)} each, ${count(each * stack.amount)} in all` : count(each);
@@ -134,7 +134,7 @@ function ranks({ chosen, rank }: StorageView, { item, original, duplicate }: Hel
 
 function list(view: StorageView, database: Database, shown: Found[]) {
   const { pick } = view, pattern = effectPattern(pick.search);
-  const part = (one: Held) => (canMove(one) && one.stack.amount > 1 ? html`<label class="part">Move <input type="number"
+  const part = (one: Held) => (canMove(one) && one.stack.amount > 1 ? html`<label class="part">Amount <input type="number"
     form="move" name="amount-${stackName(one)}" min="1" max="${one.stack.amount}" value="${one.stack.amount}"></label>`
     : "");
   return html`<table class="data ticks"><thead><tr><th><input type="checkbox" form="move" data-every hidden
@@ -205,6 +205,7 @@ export function storagePage(view: StorageView, database: Database) {
     <h1>Storage</h1>
     ${accountTabs("storage")}
     ${placeLinks(view)}
+    <p><a href="/storage/selling">Your junk list, and what you can buy back</a></p>
   </div>
   ${view.error || view.short || view.requests.length || view.moves.length ? html`<div class="card" id="requests">${
     view.error ? html`<p class="error">${view.error}</p>` : ""}${view.short ? noRoom(view.short) : ""}${

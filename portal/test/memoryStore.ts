@@ -4,8 +4,8 @@ import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
   ItemStack, Listing, Locker, LootFilter, NewMove, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer,
-  RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
-  WebRequest,
+  RestockEntry, Sale, SavedSearch, SellChoice, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress,
+  WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
@@ -68,6 +68,8 @@ export class MemoryStore implements Store {
   /** Accounts' moves, oldest first, and the items they locked. */
   itemMoves: (ItemMove & { accountId: number })[] = [];
   locks: (ItemLock & { accountId: number })[] = [];
+  junkLists = new Map<number, number[]>();
+  sellChoices = new Map<number, SellChoice>();
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
   /** Every account's loot filters, and the one each character that has picked one uses, by character id. */
@@ -246,7 +248,7 @@ export class MemoryStore implements Store {
   async addMoves(accountId: number, moves: NewMove[]) {
     for (const move of moves) {
       this.itemMoves.push({ ...move, accountId, id: this.itemMoves.length + 1, createdAt: new Date(0), doneAt: null,
-        waits: 0 });
+        waits: 0, lines: move.lines.map((line) => ({ ...line, moved: null, reason: 0, price: 0, kept: 0 })) });
     }
   }
 
@@ -263,6 +265,29 @@ export class MemoryStore implements Store {
     move.doneAt = new Date();
     if (!move.lines.length) this.itemMoves = this.itemMoves.filter((one) => one !== move);
     return true;
+  }
+
+  async itemSales(accountId: number, hours: number, limit: number) {
+    const since = Date.now() - hours * 3_600_000;
+    return this.itemMoves.filter((move) => move.accountId === accountId && move.doneAt && move.doneAt.getTime() > since
+      && move.lines.some(({ kept }) => kept)).toReversed().slice(0, limit);
+  }
+
+  async junk(accountId: number) {
+    return this.junkLists.get(accountId) ?? [];
+  }
+
+  async setJunk(accountId: number, itemIds: number[], listed: boolean) {
+    const others = (await this.junk(accountId)).filter((id) => !itemIds.includes(id));
+    this.junkLists.set(accountId, listed ? [...others, ...itemIds] : others);
+  }
+
+  async sellChoice(accountId: number) {
+    return this.sellChoices.get(accountId) ?? null;
+  }
+
+  async setSellChoice(accountId: number, choice: SellChoice) {
+    this.sellChoices.set(accountId, choice);
   }
 
   async itemLocks(accountId: number) {

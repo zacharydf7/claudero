@@ -26653,40 +26653,20 @@ BUILDIN_FUNC(delstoreditem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
-// Custom (#341): movestored("<stack>", <amount>, <from>, <to>); moves up to that many of a stack from one of the
-// attached player's places to another, without opening a window: their bag (-2), cart (-1), Kafra storage (0) or a
-// storage that loadstorage loaded. <stack> is how the site names a stack (stackKey in portal/src/mariadb.ts), numbers
-// joined with ":": its item ID, whether it's identified, refine, whether it's broken, grade, expiry, bound type, unique
-// ID, cards, and each bonus's ID, value and param. Returns how many moved, 0 while a storage, trade or shop window is
-// open, or, when nothing moved, an e_storage_move. Call savestorage after the last one.
-BUILDIN_FUNC(movestored) {
-	map_session_data* sd;
-
-	if (!script_rid2sd(sd))
-		return SCRIPT_CMD_FAILURE;
-
-	int32 from_id = script_getnum(st, 4), to_id = script_getnum(st, 5);
-	auto place = [sd](int32 id) {
-		return id == -2 ? &sd->inventory : id == -1 ? &sd->cart : script_stashstorage(sd, id, "movestored");
-	};
-	s_storage* from = place(from_id);
-	s_storage* to = place(to_id);
-
-	if (from == nullptr || to == nullptr || from == to)
-		return SCRIPT_CMD_FAILURE;
-
+// Custom (#341): reads a stack as the site names it (stackKey in portal/src/mariadb.ts), numbers joined with ":": its
+// item ID, whether it's identified, refine, whether it's broken, grade, expiry, bound type, unique ID, cards, and each
+// bonus's ID, value and param. Returns false, with an error naming the command, for anything else.
+static bool script_readstack(const char* stack, item& wanted, const char* command) {
 	std::vector<uint64> parts;
-	std::istringstream text(script_getstr(st, 2));
+	std::istringstream text(stack);
 
 	for (std::string part; std::getline(text, part, ':');)
 		parts.push_back(strtoull(part.c_str(), nullptr, 10));
 	if (parts.size() != 8 + MAX_SLOTS + 3 * MAX_ITEM_RDM_OPT) {
-		ShowError("buildin_movestored: Not a stack: '%s'.\n", script_getstr(st, 2));
-		script_pushint(st, STORAGE_MOVE_GONE);
-		return SCRIPT_CMD_SUCCESS;
+		ShowError("buildin_%s: Not a stack: '%s'.\n", command, stack);
+		return false;
 	}
 
-	item wanted = {};
 	size_t next = 0;
 
 	wanted.nameid = static_cast<t_itemid>(parts[next++]);
@@ -26704,7 +26684,51 @@ BUILDIN_FUNC(movestored) {
 		option.value = static_cast<int16>(parts[next++]);
 		option.param = static_cast<char>(parts[next++]);
 	}
-	script_pushint(st, !storage_canstash(*sd) ? 0 : storage_moveitem(*sd, wanted, script_getnum(st, 3), *from, *to));
+	return true;
+}
+
+// Custom (#341): movestored("<stack>", <amount>, <from>, <to>); moves up to that many of a stack (script_readstack) from
+// one of the attached player's places to another, without opening a window: their bag (-2), cart (-1), Kafra storage (0)
+// or a storage that loadstorage loaded. With -3 for <to> they're deleted. Returns how many moved, 0 while a storage,
+// trade or shop window is open, or, when nothing moved, an e_storage_move. Call savestorage after the last one.
+BUILDIN_FUNC(movestored) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 from_id = script_getnum(st, 4), to_id = script_getnum(st, 5);
+	auto place = [sd](int32 id) {
+		return id == -2 ? &sd->inventory : id == -1 ? &sd->cart : script_stashstorage(sd, id, "movestored");
+	};
+	s_storage* from = place(from_id);
+	s_storage* to = to_id == -3 ? nullptr : place(to_id);
+
+	if (from == nullptr || (to == nullptr && to_id != -3) || from == to)
+		return SCRIPT_CMD_FAILURE;
+
+	item wanted = {};
+
+	if (!script_readstack(script_getstr(st, 2), wanted, "movestored"))
+		script_pushint(st, STORAGE_MOVE_GONE);
+	else
+		script_pushint(st, storage_canstash(*sd) ? storage_moveitem(*sd, wanted, script_getnum(st, 3), *from, to) : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#341): sellprice("<stack>"); what a shop pays the attached player for one of a stack (script_readstack), with
+// their Overcharge, or 0 when shops don't buy it from them.
+BUILDIN_FUNC(sellprice) {
+	map_session_data* sd;
+	item sold = {};
+
+	if (!script_rid2sd(sd) || !script_readstack(script_getstr(st, 2), sold, "sellprice"))
+		return SCRIPT_CMD_FAILURE;
+
+	std::shared_ptr<item_data> data = item_db.find(sold.nameid);
+	bool sells = data != nullptr && sold.expire_time == 0 && pc_can_sell_item(sd, &sold, NPCTYPE_SHOP);
+
+	script_pushint(st, sells ? pc_modifysellvalue(sd, pc_itemsellvalue(*data)) : 0);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -30269,6 +30293,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getstoredlist,"i"),
 	BUILDIN_DEF(delstoreditem,"iii"),
 	BUILDIN_DEF(movestored,"siii"),
+	BUILDIN_DEF(sellprice,"s"),
 	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),

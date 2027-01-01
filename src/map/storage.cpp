@@ -1443,10 +1443,10 @@ int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid
  * @param sd Player
  * @param wanted The stack, with everything that sets it apart
  * @param amount Most to move
- * @param from, to The two places
+ * @param from, to The two places, or nullptr for `to` to delete them
  * @return how many moved, or an e_storage_move
  **/
-int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage& to) {
+int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage* to) {
 	item* items = from.u.items_storage; // the union has every kind's items at the same place
 	bool bag = from.type == TABLE_INVENTORY;
 	int32 size = bag ? MAX_INVENTORY : from.type == TABLE_CART ? MAX_CART : MAX_STORAGE, i;
@@ -1458,17 +1458,17 @@ int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_stora
 	if (i == size || amount < 1)
 		return STORAGE_MOVE_GONE;
 	amount = std::min(amount, static_cast<int32>(items[i].amount));
-	if ((from.type == TABLE_CART || to.type == TABLE_CART) && !pc_iscarton(&sd))
+	if ((from.type == TABLE_CART || (to != nullptr && to->type == TABLE_CART)) && !pc_iscarton(&sd))
 		return STORAGE_MOVE_NOCART;
 
-	if (to.type == TABLE_INVENTORY || to.type == TABLE_CART) {
-		e_additem_result result = to.type == TABLE_CART ? pc_cart_additem(&sd, &items[i], amount, LOG_TYPE_STORAGE)
+	if (to != nullptr && (to->type == TABLE_INVENTORY || to->type == TABLE_CART)) {
+		e_additem_result result = to->type == TABLE_CART ? pc_cart_additem(&sd, &items[i], amount, LOG_TYPE_STORAGE)
 			: pc_additem(&sd, &items[i], amount, LOG_TYPE_STORAGE);
 
 		if (result != ADDITEM_SUCCESS)
 			return result == ADDITEM_OVERWEIGHT ? STORAGE_MOVE_HEAVY
 				: result == ADDITEM_INVALID ? STORAGE_MOVE_REFUSED : STORAGE_MOVE_FULL;
-	} else if (int32 failed = storage_additem(&sd, &to, &items[i], amount, false); failed != 0)
+	} else if (int32 failed = to == nullptr ? 0 : storage_additem(&sd, to, &items[i], amount, false); failed != 0)
 		return failed == 1 ? STORAGE_MOVE_REFUSED : STORAGE_MOVE_FULL;
 
 	if (bag)

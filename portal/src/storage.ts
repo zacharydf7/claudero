@@ -34,7 +34,7 @@ export interface Held {
   item: DbItem | undefined;
   /** The item it was made from, for a copy with more card slots or a focus: the one its rank belongs to. */
   original: number;
-  /** What a shop pays for one. */
+  /** What a shop pays for one, without anybody's Overcharge, or 0 when it doesn't buy it. */
   price: number;
   tier: number;
   /** Whether the account has another stack of it somewhere. */
@@ -44,6 +44,8 @@ export interface Held {
   locked: "every" | "this" | "";
   /** Whether a move that hasn't been made yet takes it from there. */
   moving: boolean;
+  /** Whether the item is on the account's junk list. */
+  junk: boolean;
 }
 
 /** How many stacks fit in Kafra storage and in a cart (MAX_STORAGE and MAX_CART in src/common/mmo.hpp). */
@@ -65,15 +67,15 @@ const tierOf = (crafting: CraftingData, db: Database, item: DbItem | undefined, 
   Number(/^Tier (\d+)/.exec(headline(item))?.[1] ?? 0)
     || (item && isGear(item) ? itemTier(crafting, db, original, step) : 0);
 
-/** Every stack in `places`, given what the account locked and its waiting moves. */
+/** Every stack in `places`, given what the account locked, its waiting moves and its junk list. */
 export function heldStacks(crafting: CraftingData, db: Database, places: Place[], locks: ItemLock[] = [],
-  waiting: ItemMove[] = []): Held[] {
+  waiting: ItemMove[] = [], junk: number[] = []): Held[] {
   const originals = new Map(crafting.originals);
   const held = places.flatMap((place) => place.items.map((stack) => {
     const item = db.item.get(stack.itemId), original = rankItem(originals.get(stack.itemId) ?? stack.itemId);
-    return { place, stack, item, original, price: item?.sell ?? 0,
+    return { place, stack, item, original, price: stack.rental || stack.bound ? 0 : item?.sell ?? 0,
       tier: tierOf(crafting, db, item, original, stack.step), duplicate: false, locked: lockOf(locks, original, stack),
-      moving: isMoving(waiting, place, stack) };
+      moving: isMoving(waiting, place, stack), junk: junk.includes(original) };
   }));
   for (const alike of Map.groupBy(held, ({ original }) => original).values()) {
     if (alike.length > 1) for (const one of alike) one.duplicate = true;
@@ -105,6 +107,7 @@ export const STATES: Choice<Held>[] = [
   { value: "worn", label: "Worn", keeps: ({ stack }) => stack.equip > 0 },
   { value: "favorite", label: "Favorites", keeps: ({ stack }) => stack.favorite },
   { value: "locked", label: "Locked", keeps: ({ locked }) => locked !== "" },
+  { value: "junk", label: "On your junk list", keeps: ({ junk }) => junk },
   { value: "carded", label: "Gear with cards", keeps: ({ stack }) => slotCards(stack).length > 0 },
   { value: "uncarded", label: "Gear without cards",
     keeps: ({ item, stack }) => !!item && isGear(item) && !slotCards(stack).length },

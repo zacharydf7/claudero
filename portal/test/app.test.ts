@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 import { type ActQuest, type ActsData, loadActs } from "../src/acts.ts";
 import type { AdventureData } from "../src/adventures.ts";
 import { type EventsData, loadEvents } from "../src/events.ts";
@@ -3412,6 +3412,143 @@ test("storageMove_ShouldMoveAllOfTheOtherPlace_WhenTwoAreSideBySide", async () =
   for (const to of ["4", "0"]) await post("/storage/move", { all: "1", to, address: "/storage?tab=0&beside=4" });
   assert.deepEqual(store.itemMoves.map(({ lines }) => [lines.length, lines[0].from, lines[0].to]),
     [[3, 0, 4], [1, 4, 0]]);
+});
+
+/** mover, with a price for what it has: 3 zeny for a Jellopy and 50 for a Knife. */
+async function seller(t: TestContext) {
+  const items = [909, 1201].map((id) => DATABASE.item.get(id)!), before = items.map(({ sell }) => sell);
+  t.after(() => items.forEach((item, i) => { item.sell = before[i]; }));
+  [items[0].sell, items[1].sell] = [3, 50];
+  return mover();
+}
+
+test("storageSell_ShouldAskFirst_WhenSomethingIsTicked", async (t) => {
+  const { store, get, post } = await seller(t);
+  assert.match(await get("/storage?tab=0"), /formaction="\/storage\/sell" formnovalidate>Sell<[^]*>Sell all</);
+  const asked = await post("/storage/sell", { stack: "0.1", "amount-0.1": "50", address: "/storage?tab=0" });
+  const body = await asked.text();
+  assert.match(body, /1 stack, for 150 zeny<[^]*name="stack" value="0\.1"[^]*name="amount-0\.1"\s+value="50"/);
+  assert.match(body, /<td>50 of 300<\/td>/);
+  assert.equal(store.itemMoves.length, 0);
+  const sent = await post("/storage/sell/confirm",
+    { stack: "0.1", "amount-0.1": "50", address: "/storage?tab=0", bank: "1", junk: "1" });
+  assert.equal(sent.headers.get("location"), "/storage?tab=0#requests");
+  const [{ bank, lines: [line] }] = store.itemMoves;
+  assert.deepEqual([bank, line.from, line.to, line.amount], [true, 0, 15, 50]);
+  const waiting = await get("/storage");
+  assert.match(waiting, /Sale: Jellopy ×50 from Kafra storage<[^]*Waiting for one of[^]*\(junk, on its way\)/);
+  // The next sale starts with what was picked last.
+  assert.match(await (await post("/storage/sell", { stack: "0.2" })).text(), /value="1" selected>My bank</);
+  assert.deepEqual(await store.junk(2000000), [909]);
+});
+
+test("storageSell_ShouldWantASecondYes_WhenAnItemIsRefined", async (t) => {
+  const { store, post } = await seller(t);
+  store.storages.get(2000000)![1].refine = 7;
+  const body = await (await post("/storage/sell", { all: "1", address: "/storage?tab=0" })).text();
+  assert.match(body, /2 stacks, for 950 zeny</);
+  assert.match(body, /name="sure" value="0\.2" data-zeny="50"[^]*>\(refined to \+7\)</);
+  // Sent along as if it were like the others, it's asked about again.
+  const again = await post("/storage/sell/confirm", { stack: "0.2" });
+  assert.equal(again.status, 400);
+  assert.match(await again.text(), /nothing was sold yet/);
+  assert.equal(store.itemMoves.length, 0);
+  assert.equal((await post("/storage/sell/confirm", { sure: "0.2" })).status, 302);
+  assert.equal(store.itemMoves[0].lines.length, 1);
+});
+
+test("storageSell_ShouldRefuse_WhenNothingCanBeSold", async (t) => {
+  const { store, post } = await seller(t);
+  await post("/storage/lock", { stack: "0.1", copies: "every" });
+  const says = async (path: string, fields: Record<string, string>) => {
+    const refused = await post(path, fields);
+    assert.equal(refused.status, 400);
+    return refused.text();
+  };
+  assert.match(await says("/storage/sell", { stack: "0.1" }), /Those are locked\. Unlock them first\./);
+  assert.match(await says("/storage/sell/confirm", { stack: "0.1" }), /nothing was sold yet/);
+  assert.match(await says("/storage/sell", {}), /First tick the items/);
+  assert.match(await says("/storage/sell/confirm", {}), /Nothing was ticked/);
+  assert.match(await says("/storage/sell", { stack: "0.9" }), /That item isn&#39;t there anymore/);
+  assert.equal(store.itemMoves.length, 0);
+});
+
+test("storageSell_ShouldGoThroughOnce_WhenItsSentTwiceAtOnce", async (t) => {
+  const { store, post } = await seller(t);
+  const choice = store.sellChoice.bind(store);
+  store.sellChoice = (accountId) => new Promise((done) => setTimeout(() => done(choice(accountId)), 5));
+  const send = () => post("/storage/sell/confirm", { stack: "0.1", "amount-0.1": "50" });
+  assert.deepEqual((await Promise.all([send(), send()])).map(({ status }) => status).sort(), [302, 400]);
+  assert.equal(store.itemMoves.length, 1);
+});
+
+test("storageLock_ShouldRefuse_WhenASaleOfTheItemIsWaiting", async (t) => {
+  const { store, post } = await seller(t);
+  store.storages.get(2000000)!.push({ ...STACK, itemId: 909, amount: 5, uniqueId: "7" });
+  await post("/storage/sell/confirm", { stack: "0.1", "amount-0.1": "50" });
+  // The other stack isn't in the sale, but a lock on every copy would cover the one that is.
+  for (const [stack, copies] of [["0.1", "this"], ["0.4", "every"]]) {
+    const refused = await post("/storage/lock", { stack, copies });
+    assert.equal(refused.status, 400);
+    assert.match(await refused.text(), /in a sale that&#39;s still waiting/);
+  }
+  assert.equal((await post("/storage/lock", { stack: "0.4", copies: "this" })).status, 302);
+  assert.equal((await post("/storage/lock", { stack: "0.2", copies: "every" })).status, 302);
+  store.itemMoves[0].doneAt = new Date();
+  assert.equal((await post("/storage/lock", { stack: "0.4", copies: "every" })).status, 302);
+});
+
+test("storageSell_ShouldTakeWhatIsOnTheJunkList_WhenItsSoldAtOnce", async (t) => {
+  const { store, get, post } = await seller(t);
+  await post("/storage/junk", { item: "1201", junk: "1", address: "/storage?tab=0&item=0.2" });
+  assert.match(await get("/storage?tab=0&item=0.2"), /It&#39;s on your|It's on your/);
+  store.inventories.set(150000, [{ ...STACK, itemId: 1201, uniqueId: "9" }]);
+  const list = await get("/storage/selling");
+  assert.match(list, /value="\/storage\?state=junk"><button type="submit" name="all" value="1">Sell all your/);
+  assert.match(list, />Sell all your junk: 3\s+stacks</);
+  assert.match(list, />Knife<\/a><\/td><td>3</);
+  const body = await (await post("/storage/sell", { all: "1", address: "/storage?state=junk" })).text();
+  assert.match(body, /3 stacks, for 150 zeny</);
+  assert.doesNotMatch(body, /Jellopy/);
+  await post("/storage/junk", { item: "1201" });
+  assert.deepEqual(await store.junk(2000000), []);
+  await post("/storage/junk", { valuables: "1" });
+  assert.ok((await store.junk(2000000)).includes(60763));
+});
+
+test("storageSell_ShouldAskAboutMore_WhenTheAccountLowersThePrice", async (t) => {
+  const { get, post } = await seller(t);
+  await post("/storage/selling/above", { above: "49" });
+  assert.match(await (await post("/storage/sell", { stack: "0.2" })).text(), /sells for more than 49 each/);
+  assert.equal((await post("/storage/selling/above", { above: "lots" })).status, 400);
+  await post("/storage/selling/above", { above: "1,000" });
+  assert.match(await get("/storage/selling"), /name="above"\s+value="1000"/);
+});
+
+test("storageBuyback_ShouldReturnAStackForItsPrice_WhenItWasSoldToday", async (t) => {
+  const { store, get, post } = await seller(t);
+  await post("/storage/sell/confirm", { all: "1", stack: "0.1", address: "/storage?tab=0" });
+  await post("/storage/sell/confirm", { stack: "0.2" });
+  for (const move of store.itemMoves) {
+    move.doneAt = new Date();
+    move.lines = move.lines.map((line) => ({ ...line, moved: line.amount, kept: line.amount, price: 4 }));
+  }
+  assert.match(await get("/storage"), /Sold for 1,200 zeny\.<[^]*href="\/storage\/selling#sold">Buy back</);
+  const list = await get("/storage/selling");
+  assert.match(list, /Jellopy ×300<\/td><td>1,200 zeny<[^]*value="1\.0"/);
+  assert.equal((await post("/storage/buyback", { buy: "1.0", to: "4", bank: "1" })).status, 302);
+  const { undoes, bank, lines } = store.itemMoves[2];
+  assert.deepEqual([undoes, bank, lines.map(({ line, from, to, amount }) => [line, from, to, amount])],
+    [1, true, [[0, 15, 4, 300]]]);
+  assert.match(await get("/storage"), />Buyback: Jellopy ×300/);
+  // It can't be bought back twice, and isn't offered meanwhile.
+  assert.equal((await post("/storage/buyback", { buy: "1.0", to: "" })).status, 400);
+  assert.doesNotMatch(await get("/storage/selling"), /value="1\.0"/);
+  // Nor from a sale that's too old or somebody else's, or into the Garden Chest.
+  assert.equal((await post("/storage/buyback", { buy: "9" })).status, 400);
+  assert.equal((await post("/storage/buyback", { buy: "2", to: "14" })).status, 400);
+  store.itemMoves[1].doneAt = new Date(0);
+  assert.equal((await post("/storage/buyback", { buy: "2" })).status, 400);
 });
 
 test("storage_ShouldShowTwoPlaces_WhenOneIsPutBesideTheOther", async () => {

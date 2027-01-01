@@ -64,6 +64,13 @@ Every command the server adds for players, in one place. Type them in the chat b
   items to where they came from.
   To keep an item out when you move everything at once, open its details and lock that copy or every copy you have. You
   can still move a locked item by itself. `@stash` ignores locks for now, so it still puts locked items away.
+  The Storage page sells items too, for what a shop in town pays. What's in Kafra storage or a locker sells wherever you
+  are, and what's in a bag or cart sells once that character is in a town or camp. You see the list and the total first.
+  Uniques, set items, Masterworks, cards, refined or carded gear, and anything worth more than a limit you set each need
+  a tick of their own, and selling everything at once skips gear with cards in it. The zeny goes to the character you're
+  playing or to your bank. Mark items you never want as junk, and one button sells all of them. You can [buy
+  back](/storage/selling) anything you sold in the last 24 hours, up to your last 100 sales, for what you got for it.
+  You can't sell locked items there.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
   equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
   one that already holds the same item, if it has room, or else the first with room. The locker you started with is

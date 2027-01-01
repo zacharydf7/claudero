@@ -6,7 +6,7 @@ import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
   ItemStack, Listing, Locker, LootFilter, MonsterRecord, MoveLine, NewMove, OnlineCharacter, OwnParagonCharacter,
-  ParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak,
+  ParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale, SavedSearch, SellChoice, ServerCounts, Store, Streak,
   VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
@@ -77,6 +77,18 @@ const SCHEMA = [
     item_id INT UNSIGNED NOT NULL,
     copy VARCHAR(255) NOT NULL DEFAULT '',
     PRIMARY KEY (account_id, item_id, copy)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // The items on each account's junk list.
+  `CREATE TABLE IF NOT EXISTS portal_junk (
+    account_id INT UNSIGNED NOT NULL,
+    item_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (account_id, item_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // How each account likes to sell (SellChoice in store.ts).
+  `CREATE TABLE IF NOT EXISTS portal_sell_choice (
+    account_id INT UNSIGNED NOT NULL PRIMARY KEY,
+    bank BOOLEAN NOT NULL,
+    above INT UNSIGNED NOT NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
@@ -189,7 +201,11 @@ export const stackKey = (row: Record<string, unknown>) => [row.nameid, row.ident
   row.enchantgrade, row.expire_time, row.bound, row.unique_text, row.card0, row.card1, row.card2, row.card3,
   ...[0, 1, 2, 3, 4].flatMap((i) => [row[`option_id${i}`], row[`option_val${i}`], row[`option_parm${i}`]])].join(":");
 
-const toHeldStack = (row: RowDataPacket): ItemStack => ({ ...toItemStack(row), rowId: row.id, key: stackKey(row) });
+/** An account's moves, for MariaDbStore's queries to narrow. */
+const ACCOUNT_MOVES = "SELECT id, char_id, undoes, bank, created, waits, done FROM web_move WHERE account_id = ?";
+
+const toHeldStack = (row: RowDataPacket): ItemStack => ({ ...toItemStack(row), bound: !!row.bound, rowId: row.id,
+  key: stackKey(row) });
 
 // A listing with its seller's name and stall sign, in the columns toItemStack reads; consign has no equip, attribute,
 // expire_time or unique_id, since only unequipped, unbroken, lasting items are listed and a bought one gets a new ID.
@@ -475,26 +491,39 @@ export class MariaDbStore implements Store {
   // npc/custom/moves.txt creates web_move and web_move_item and makes the moves.
   async addMoves(accountId: number, moves: NewMove[]): Promise<void> {
     await this.transaction(async (connection) => {
-      for (const { charId, undoes, lines } of moves) {
+      for (const { charId, undoes, bank, lines } of moves) {
         const [{ insertId }] = await connection.query<mysql.ResultSetHeader>(
-          "INSERT INTO web_move (account_id, char_id, undoes) VALUES (?, ?, ?)", [accountId, charId, undoes]);
+          "INSERT INTO web_move (account_id, char_id, undoes, bank) VALUES (?, ?, ?, ?)",
+          [accountId, charId, undoes, bank]);
         await connection.query("INSERT INTO web_move_item (move, line, `from`, `to`, stack, amount) VALUES ?",
-          [lines.map(({ from, to, stack, amount }, i) => [insertId, i, from, to, stack, amount])]);
+          [lines.map(({ line, from, to, stack, amount }) => [insertId, line, from, to, stack, amount])]);
       }
     });
   }
 
   async moves(accountId: number, limit: number): Promise<ItemMove[]> {
-    const ofAccount = "SELECT id, char_id, undoes, created, waits, done FROM web_move WHERE account_id = ?";
-    const [rows] = await this.pool.query<RowDataPacket[]>(`(${ofAccount} AND state = 0) UNION `
-      + `(${ofAccount} AND state = 1 ORDER BY id DESC LIMIT ?) ORDER BY id DESC`, [accountId, accountId, limit]);
+    const [rows] = await this.pool.query<RowDataPacket[]>(`(${ACCOUNT_MOVES} AND state = 0) UNION `
+      + `(${ACCOUNT_MOVES} AND state = 1 ORDER BY id DESC LIMIT ?) ORDER BY id DESC`, [accountId, accountId, limit]);
+    return this.withLines(rows);
+  }
+
+  async itemSales(accountId: number, hours: number, limit: number): Promise<ItemMove[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(`${ACCOUNT_MOVES} AND done > NOW() - INTERVAL ? HOUR `
+      + "AND EXISTS (SELECT 1 FROM web_move_item i WHERE i.move = web_move.id AND i.kept > 0) ORDER BY id DESC LIMIT ?",
+      [accountId, hours, limit]);
+    return this.withLines(rows);
+  }
+
+  /** The moves of web_move's `rows`, with their stacks. */
+  private async withLines(rows: RowDataPacket[]): Promise<ItemMove[]> {
     if (!rows.length) return [];
-    const [items] = await this.pool.query<RowDataPacket[]>("SELECT move, `from`, `to`, stack, amount, moved, reason "
-      + "FROM web_move_item WHERE move IN (?) ORDER BY move, line", [rows.map(({ id }) => id)]);
+    const [items] = await this.pool.query<RowDataPacket[]>("SELECT move, line, `from`, `to`, stack, amount, moved, "
+      + "reason, price, kept FROM web_move_item WHERE move IN (?) ORDER BY move, line", [rows.map(({ id }) => id)]);
     const lines = Map.groupBy(items, ({ move }) => move);
-    return rows.map((row) => ({ id: row.id, charId: row.char_id, undoes: row.undoes, createdAt: row.created,
-      waits: row.waits, doneAt: row.done, lines: (lines.get(row.id) ?? []).map((line): MoveLine => ({ from: line.from,
-        to: line.to, stack: line.stack, amount: line.amount, moved: line.moved, reason: line.reason })) }));
+    return rows.map((row) => ({ id: row.id, charId: row.char_id, undoes: row.undoes, bank: !!row.bank,
+      createdAt: row.created, waits: row.waits, doneAt: row.done, lines: (lines.get(row.id) ?? []).map(
+        ({ line, from, to, stack, amount, moved, reason, price, kept }): MoveLine =>
+          ({ line, from, to, stack, amount, moved, reason, price, kept })) }));
   }
 
   async cancelMove(accountId: number, id: number): Promise<boolean> {
@@ -509,6 +538,30 @@ export class MariaDbStore implements Store {
         : "DELETE FROM web_move WHERE id = ?", [id]);
       return true;
     });
+  }
+
+  async junk(accountId: number): Promise<number[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT item_id FROM portal_junk WHERE account_id = ?",
+      [accountId]);
+    return rows.map((row) => row.item_id);
+  }
+
+  async setJunk(accountId: number, itemIds: number[], listed: boolean): Promise<void> {
+    if (!itemIds.length) return;
+    await (listed ? this.pool.query("INSERT IGNORE INTO portal_junk (account_id, item_id) VALUES ?",
+      [itemIds.map((id) => [accountId, id])])
+      : this.pool.query("DELETE FROM portal_junk WHERE account_id = ? AND item_id IN (?)", [accountId, itemIds]));
+  }
+
+  async sellChoice(accountId: number): Promise<SellChoice | null> {
+    const [[row]] = await this.pool.query<RowDataPacket[]>(
+      "SELECT bank, above FROM portal_sell_choice WHERE account_id = ?", [accountId]);
+    return row ? { bank: !!row.bank, above: row.above } : null;
+  }
+
+  async setSellChoice(accountId: number, { bank, above }: SellChoice): Promise<void> {
+    await this.pool.query("REPLACE INTO portal_sell_choice (account_id, bank, above) VALUES (?, ?, ?)",
+      [accountId, bank, above]);
   }
 
   async itemLocks(accountId: number): Promise<ItemLock[]> {

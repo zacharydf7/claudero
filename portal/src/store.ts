@@ -243,6 +243,8 @@ export interface ItemStack {
   favorite: boolean;
   /** A rental, which expires. */
   rental: boolean;
+  /** Bound to somebody, for a stack in one of the account's own places. Shops don't buy it. */
+  bound?: boolean;
   /** How many bonus locks the Artificer has put on it. */
   locks: number;
   /** Which of its bonuses the Artisan moved in from another item, 0 for the first; -1 for none. */
@@ -307,17 +309,20 @@ export interface Locker {
 /** A search saved on the Storage page: its name and the page's address with it (pickAddress in storage.ts). */
 export interface SavedSearch { name: string; address: string }
 
-/** A stack in a move: `from` and `to` are its places' numbers (placeNumber in moves.ts), `stack` its key. The game fills
- * in how many moved, null until it has, and why the rest didn't (e_storage_move in src/map/storage.hpp, without the
- * minus), or 0. */
-export interface MoveLine {
-  from: number; to: number; stack: string; amount: number; moved: number | null; reason: number;
-}
+/** A stack in a move, by its number in it: `from` and `to` are its places' numbers (placeNumber in moves.ts), `stack` its
+ * key. */
+export interface NewLine { line: number; from: number; to: number; stack: string; amount: number }
+/** What the game fills in once it has made the move: how many moved, null until then, and why the rest didn't (REASONS in
+ * moves.ts), or 0. In a sale or a buyback, `price` is what each one sold for. `kept` is how many of a sold stack can
+ * still be bought back. */
+export interface MoveLine extends NewLine { moved: number | null; reason: number; price: number; kept: number }
 
-/** A move from the Storage page (npc/custom/moves.txt): the character whose bag or cart it's about, or 0, and the move it
- * takes back, or 0. */
-export interface NewMove { charId: number; undoes: number; lines: MoveLine[] }
+/** A move from the Storage page (npc/custom/moves.txt): the character whose bag or cart it's about, or 0, the move it
+ * takes back, or 0, and whether a sale's zeny goes to the account's bank, or comes from it in a buyback, instead of the
+ * character's purse. */
+export interface NewMove { charId: number; undoes: number; bank: boolean; lines: NewLine[] }
 export interface ItemMove extends NewMove {
+  lines: MoveLine[];
   id: number;
   createdAt: Date;
   /** When the game finished it, or null while it waits. */
@@ -326,6 +331,10 @@ export interface ItemMove extends NewMove {
    * didn't load, 4 for an open dialog, or 0. */
   waits: number;
 }
+
+/** How an account likes to sell on the Storage page: whether the zeny goes to its bank, and above what price for one a
+ * sale asks again. */
+export interface SellChoice { bank: boolean; above: number }
 
 /** An item the account locked on the Storage page: every copy of it, or with `copy` (copyName in moves.ts), that one. */
 export interface ItemLock { itemId: number; copy: string }
@@ -418,6 +427,15 @@ export interface Store {
   moves(accountId: number, limit: number): Promise<ItemMove[]>;
   /** Takes back a move that's still waiting, or what's left of it once some has moved, and returns whether it did. */
   cancelMove(accountId: number, id: number): Promise<boolean>;
+  /** The account's latest `limit` sales of the last `hours` with something left to buy back, newest first. */
+  itemSales(accountId: number, hours: number, limit: number): Promise<ItemMove[]>;
+  /** The items on the account's junk list. */
+  junk(accountId: number): Promise<number[]>;
+  /** Puts items on the account's junk list or takes them off. */
+  setJunk(accountId: number, itemIds: number[], listed: boolean): Promise<void>;
+  /** How the account likes to sell, or null before it has sold anything or picked a price. */
+  sellChoice(accountId: number): Promise<SellChoice | null>;
+  setSellChoice(accountId: number, choice: SellChoice): Promise<void>;
   itemLocks(accountId: number): Promise<ItemLock[]>;
   setItemLock(accountId: number, lock: ItemLock, locked: boolean): Promise<void>;
   /** The rift maps the account marked as favorites, on the site or in the game, in the order it marked them. */

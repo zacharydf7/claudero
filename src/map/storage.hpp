@@ -120,7 +120,7 @@ bool storage_canstash(const map_session_data& sd);
 // Custom (#341): moving items for the site (npc/custom/moves.txt)
 bool storage_loadsecond(map_session_data& sd, uint8 num);
 void storage_dropsecond(map_session_data& sd, bool again = false);
-int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage& to);
+int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage* to);
 bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount);
 int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount);
 int32 storage_countplain(const s_storage& stor, t_itemid nameid); // Custom: hand-ins

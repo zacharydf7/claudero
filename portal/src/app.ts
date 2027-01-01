@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { Hono, type Context } from "hono";
+import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
@@ -71,15 +71,20 @@ import {
   bestiaryAreas, binderPanel, CODEX_KINDS, CODEX_SORTS, CODEX_STATES, elsewhereKeys, JOURNAL_SHOWS, JOURNAL_TABS,
   journalFrame, journalPage, PIN_LIMIT, type AlbumView, type FeatureTab, type JournalTab,
 } from "./journalViews.ts";
-import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker } from "./lockers.ts";
+import { GARDEN_CHEST, LOCKER_MARKS, lockerRequest, nextLocker, VALUABLES } from "./lockers.ts";
 import {
-  CART_SLOTS, findStacks, heldStacks, KAFRA_SLOTS, pickAddress, type Place, SAVED_MOST, storagePick,
+  CART_SLOTS, findStacks, type Held, heldStacks, KAFRA_SLOTS, pickAddress, type Place, SAVED_MOST, storagePick,
 } from "./storage.ts";
 import { storagePage } from "./storageViews.ts";
 import {
-  canMove, copyName, isBeingMade, isUndone, LATEST_MOVES, PAST_MOVES, type Picked, planMove, stackName, undoOf,
+  canMove, copyName, isBeingMade, isBuyback, isMoving, isSale, isUndone, LATEST_MOVES, lockOf, PAST_MOVES, type Picked,
+  planMove, stackName, undoOf,
 } from "./moves.ts";
 import { movesPage, type NoRoom } from "./movesViews.ts";
+import {
+  buyBack, BUYBACK_HOURS, BUYBACK_SALES, MAX_ZENY, planSale, SALE_MOST, salesOf, SELL_CHOICE, soldLines,
+} from "./selling.ts";
+import { salePage, sellingPage } from "./sellingViews.ts";
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
@@ -109,7 +114,7 @@ import { PARAGON_HEAD, paragonCard, paragonPage } from "./paragonViews.ts";
 import type { Probe, ServerState } from "./probe.ts";
 import { RESTOCK_KINDS, restockChange, restockPurchases, restockShown, restockSources } from "./restock.ts";
 import { type SkillData, skillPlan, skillTrees } from "./skills.ts";
-import type { Account, AccountCharacter, ItemStack, Locker, Store, WebRequest } from "./store.ts";
+import type { Account, AccountCharacter, ItemMove, ItemStack, Locker, Store, WebRequest } from "./store.ts";
 import type { ReadUpdates } from "./updates.ts";
 import {
   accountPage, adventuresPage, boardPage, count, downloadPage, guideIndexPage, guidePage, homePage,
@@ -1380,14 +1385,15 @@ export function createApp(options: AppOptions): Hono<Env> {
   const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
-  /** The account's places with everything in them, its lockers, characters and locks, and its waiting moves with the
+  /** The account's places with everything in them, its lockers, characters and junk list, and its waiting moves with the
    * latest others. */
   const loadStorage = async (accountId: number) => {
-    const [lockers, characters, moves, locks] = await Promise.all([store.accountLockers(accountId),
-      store.accountCharacters(accountId), store.moves(accountId, LATEST_MOVES), store.itemLocks(accountId)]);
+    const [lockers, characters, moves, locks, junk] = await Promise.all([store.accountLockers(accountId),
+      store.accountCharacters(accountId), store.moves(accountId, LATEST_MOVES), store.itemLocks(accountId),
+      store.junk(accountId)]);
     const places = await accountPlaces(accountId, characters, lockers);
-    return { lockers, characters, moves, places, held: heldStacks(crafting, database, places, locks,
-      moves.filter(({ doneAt }) => !doneAt)) };
+    return { lockers, characters, moves, places, junk, held: heldStacks(crafting, database, places, locks,
+      moves.filter(({ doneAt }) => !doneAt), junk) };
   };
 
   // The Storage page as its address asks (storagePick), or for `asked`, or at the tab `tab`. After a refused change it
@@ -1427,8 +1433,26 @@ export function createApp(options: AppOptions): Hono<Env> {
     return storagePick((key) => asked.get(key) ?? undefined);
   };
 
-  // Moves what's ticked (`stack`, as stackName names it, with how many in `amount-<stack>` or, for a single one,
-  // `amount`), or `all` the search in `address` finds that isn't locked, to the place `to`. The game makes it.
+  /** The stacks a form names (as stackName does), with how many of each in `amount-<stack>` or, for a single one,
+   * `amount`. Those that are gone or can't move now are left out. */
+  const namedStacks = (held: Held[], form: Record<string, unknown>, names: string[]): Picked[] => {
+    const byName = new Map(held.map((one) => [stackName(one), one]));
+    return names.flatMap((name) => {
+      const one = byName.get(name);
+      const amount = wholeNumber(form[`amount-${name}`] ?? (names.length === 1 ? form.amount : undefined));
+      return one && canMove(one) ? [{ one, amount: Math.min(amount || one.stack.amount, one.stack.amount) }] : [];
+    });
+  };
+  const fieldValues = (field: unknown) => [field ?? []].flat().map(String);
+  const isGone = (names: string[], what: string) => `${names.length === 1 ? "That item isn't"
+    : "Some of those items aren't"} there anymore or can't be moved right now, so nothing was ${what}. Choose again from `
+    + "what's below.";
+  const tooManyWait = (moves: ItemMove[]) => (moves.filter(({ doneAt }) => !doneAt).length >= MAX_PENDING
+    ? `You have ${MAX_PENDING} moves and sales waiting for the game. Cancel some on the Storage page, or try again once `
+      + "they're done." : null);
+
+  // Moves what's ticked (namedStacks' `stack`), or `all` the search in `address` finds that isn't locked, to the place
+  // `to`. The game makes it.
   app.post("/storage/move", async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody({ all: true });
@@ -1437,25 +1461,16 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { places, held, moves, characters } = await loadStorage(accountId);
     const target = places.find(({ id }) => id === form.to);
     if (!target) return refuse("Pick a place to move them to.");
-    if (moves.filter(({ doneAt }) => !doneAt).length >= MAX_PENDING) {
-      return refuse(`You have ${MAX_PENDING} moves waiting for the game. Take some back, or try again once they're `
-        + "made.");
-    }
-    const names = [form.stack ?? []].flat().map(String), byName = new Map(held.map((one) => [stackName(one), one]));
+    const wait = tooManyWait(moves);
+    if (wait) return refuse(wait);
+    const names = fieldValues(form.stack);
     // With two places side by side, all of the one that isn't the target.
     const all = pick.beside && target.id === pick.tab ? { ...pick, tab: pick.beside } : pick;
     const picked: Picked[] = form.all
       ? findStacks(database, held, all, characters).filter(({ one }) => canMove(one) && !one.locked
         && one.place.id !== target.id).map(({ one }) => ({ one, amount: one.stack.amount }))
-      : names.flatMap((name) => {
-        const one = byName.get(name);
-        const amount = wholeNumber(form[`amount-${name}`] ?? (names.length === 1 ? form.amount : undefined));
-        return one && canMove(one) ? [{ one, amount: Math.min(amount || one.stack.amount, one.stack.amount) }] : [];
-      });
-    if (names.length && !form.all && picked.length < names.length) {
-      return refuse(`${names.length === 1 ? "That item isn't" : "Some of those items aren't"} there anymore or can't be `
-        + "moved right now, so nothing was moved. Choose again from what's below.");
-    }
+      : namedStacks(held, form, names);
+    if (names.length && !form.all && picked.length < names.length) return refuse(isGone(names, "moved"));
     const plan = planMove(database, picked, target, !!form.fitting);
     if (typeof plan === "string") return refuse(plan);
     if (plan.needs > plan.free && !form.fitting) {
@@ -1471,7 +1486,116 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { accountId } = me(c);
     const [{ places, characters }, moves] = await Promise.all([loadStorage(accountId),
       store.moves(accountId, PAST_MOVES)]);
-    return page(c, "Your moves", movesPage(database, { moves, places, characters }));
+    return page(c, "Your moves and sales", movesPage(database, { moves, places, characters }));
+  });
+
+  // Asks whether to sell what's ticked, or `all` the search in `address` finds, and shows what it would bring in.
+  app.post("/storage/sell", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody({ all: true }), pick = pickFrom(form.address);
+    const refuse = (error: string) => showStorage(c, undefined, error, pick);
+    const [{ held, characters }, saved] = await Promise.all([loadStorage(accountId), store.sellChoice(accountId)]);
+    const choice = saved ?? SELL_CHOICE, names = fieldValues(form.stack);
+    const picked = form.all ? findStacks(database, held, pick, characters).filter(({ one }) => canMove(one))
+      .map(({ one }) => ({ one, amount: one.stack.amount })) : namedStacks(held, form, names);
+    if (!form.all && picked.length < names.length) return refuse(isGone(names, "sold"));
+    if (!picked.length) return refuse("First tick the items you want to sell.");
+    const plan = planSale(picked, choice.above, !!form.all), { sure, asks, locked, unsold } = plan;
+    if (!sure.length && !asks.length && !plan.carded) {
+      return refuse(!locked ? "Shops don't buy any of those."
+        : unsold ? "Those are locked, or shops don't buy them." : "Those are locked. Unlock them first.");
+    }
+    const over = Math.max(0, sure.length + asks.length - SALE_MOST);
+    plan.sure = sure.slice(0, SALE_MOST);
+    plan.asks = asks.slice(0, SALE_MOST - plan.sure.length);
+    return page(c, "Sell these?", salePage(database, { plan, choice, over, error: null,
+      address: pickAddress(pick, { page: pick.page }) }));
+  });
+
+  // Lets an account's requests in one after the other, so a sale sent twice, or a lock on what's in it, finds it waiting.
+  const turns = new Map<number, Promise<void>>();
+  const inTurn: MiddlewareHandler<Env> = async (c, next) => {
+    const { accountId } = me(c), turn = (turns.get(accountId) ?? Promise.resolve()).then(next, next);
+    turns.set(accountId, turn);
+    await turn;
+    if (turns.get(accountId) === turn) turns.delete(accountId);
+  };
+
+  // Sells what the page before asked about: every `stack`, and each one that needs a second yes that's in `sure`.
+  app.post("/storage/sell/confirm", inTurn, async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody({ all: true }), pick = pickFrom(form.address);
+    const refuse = (error: string) => showStorage(c, undefined, error, pick);
+    const [{ held, moves }, saved] = await Promise.all([loadStorage(accountId), store.sellChoice(accountId)]);
+    const choice = { ...saved ?? SELL_CHOICE, bank: form.bank === "1" }, address = pickAddress(pick, { page: pick.page });
+    const sure = fieldValues(form.sure), names = [...new Set([...fieldValues(form.stack), ...sure])];
+    const picked = namedStacks(held, form, names);
+    if (picked.length < names.length) return refuse(isGone(names, "sold"));
+    if (!picked.length) return refuse("Nothing was ticked, so nothing was sold.");
+    const wait = tooManyWait(moves);
+    if (wait) return refuse(wait);
+    const plan = planSale(picked, choice.above, false);
+    if (plan.locked || plan.unsold || plan.asks.some(({ one }) => !sure.includes(stackName(one)))
+      || picked.length > SALE_MOST) {
+      return page(c, "Sell these?", salePage(database, { plan, choice, over: 0, address,
+        error: "Some of these changed after you opened this page, so nothing was sold yet. Check the list, tick what you "
+          + "want again, and confirm." }), 400);
+    }
+    await store.setSellChoice(accountId, choice);
+    if (form.junk) await store.setJunk(accountId, [...new Set(picked.map(({ one }) => one.original))], true);
+    await store.addMoves(accountId, salesOf(picked, choice.bank));
+    return c.redirect(`${address}#requests`);
+  });
+
+  // The junk list, when a sale asks again, and what can be bought back.
+  const showSelling = async (c: Context<Env>, error: string | null = null) => {
+    const { accountId } = me(c);
+    const [{ held, junk, moves, places }, saved, sales] = await Promise.all([loadStorage(accountId),
+      store.sellChoice(accountId), store.itemSales(accountId, BUYBACK_HOURS, BUYBACK_SALES)]);
+    return page(c, "Selling", sellingPage(database, { junk, held, choice: saved ?? SELL_CHOICE, sales, places, error,
+      waiting: moves.filter(({ doneAt }) => !doneAt), now: now() }), error ? 400 : 200);
+  };
+
+  app.get("/storage/selling", (c) => showSelling(c));
+
+  // Puts an item on the junk list with `junk`, or takes it off, or puts every valuable on it with `valuables`.
+  app.post("/storage/junk", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody(), item = wholeNumber(form.item);
+    if (form.valuables) await store.setJunk(accountId, [...VALUABLES], true);
+    else if (item && database.item.has(item)) await store.setJunk(accountId, [item], !!form.junk);
+    if (!form.address) return c.redirect("/storage/selling#junk");
+    const pick = pickFrom(form.address);
+    return c.redirect(`${pickAddress(pick, { page: pick.page, item: pick.item })}#item`);
+  });
+
+  app.post("/storage/selling/above", async (c) => {
+    const { accountId } = me(c);
+    const above = wholeNumber(String((await c.req.parseBody()).above ?? "").replaceAll(",", "").trim());
+    if (above === null || above > MAX_ZENY) return showSelling(c, "Give a price in zeny, such as 100000.");
+    await store.setSellChoice(accountId, { ...await store.sellChoice(accountId) ?? SELL_CHOICE, above });
+    return c.redirect("/storage/selling#junk");
+  });
+
+  // Buys a sale back, or one of its stacks (`buy` is the sale's number, or <sale>.<line>), to the place `to` or, without
+  // one, to where it was.
+  app.post("/storage/buyback", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody(), [id, line] = String(form.buy ?? "").split(".");
+    const [{ places, moves }, saved, sales] = await Promise.all([loadStorage(accountId), store.sellChoice(accountId),
+      store.itemSales(accountId, BUYBACK_HOURS, BUYBACK_SALES)]);
+    const wait = tooManyWait(moves);
+    if (wait) return showSelling(c, wait);
+    const sale = sales.find((one) => String(one.id) === id), target = places.find((place) => place.id === form.to);
+    const lines = sale ? soldLines(sale, moves.filter(({ doneAt }) => !doneAt)).filter((one) => line === undefined
+      || String(one.line) === line) : [];
+    if (!lines.length || (form.to && !target) || target?.id === String(GARDEN_CHEST)) {
+      return showSelling(c, "You can't buy that back anymore, or it's already on its way.");
+    }
+    const choice = { ...saved ?? SELL_CHOICE, bank: form.bank === "1" };
+    await store.setSellChoice(accountId, choice);
+    await store.addMoves(accountId, [buyBack(sale!, lines, target ?? null, choice.bank)]);
+    return c.redirect("/storage#requests");
   });
 
   // Takes back a waiting move, unless the game is already making it.
@@ -1481,10 +1605,12 @@ export function createApp(options: AppOptions): Hono<Env> {
     const [moves, characters] = await Promise.all([store.moves(accountId, 0), store.accountCharacters(accountId)]);
     const move = moves.find((one) => one.id === id);
     if (move && isBeingMade(move, characters)) {
-      return showStorage(c, "", "The game is already making that move. You can undo it once it's done.");
+      return showStorage(c, "", isSale(move) ? "The game is already making that sale. You can buy the items back once "
+        + "it's done." : isBuyback(move) ? "The game is already making that buyback, so you can't cancel it "
+        + "anymore." : "The game is already making that move. You can undo it once it's done.");
     }
     if (!move || !await store.cancelMove(accountId, move.id)) {
-      return showStorage(c, "", "That move isn't waiting anymore. Reload the page to see how it went.");
+      return showStorage(c, "", "That isn't waiting anymore. Reload the page to see how it went.");
     }
     return c.redirect("/storage#requests");
   });
@@ -1502,12 +1628,18 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // Locks a stack's item: `copies` is "every" for all of them, "this" for the one copy or "" to unlock it.
-  app.post("/storage/lock", async (c) => {
+  app.post("/storage/lock", inTurn, async (c) => {
     const { accountId } = me(c);
     const form = await c.req.parseBody(), pick = pickFrom(form.address);
-    const one = (await loadStorage(accountId)).held.find((held) => stackName(held) === form.stack);
+    const { held, moves } = await loadStorage(accountId), one = held.find((each) => stackName(each) === form.stack);
     if (!one) return showStorage(c, undefined, "That item isn't there anymore.", { ...pick, item: "" });
     const lock = { itemId: one.original, copy: (form.copies || one.locked) === "this" ? copyName(one.stack) : "" };
+    const sales = moves.filter((move) => !move.doneAt && isSale(move));
+    if (form.copies && held.some(({ original, place, stack }) => lockOf([lock], original, stack)
+      && isMoving(sales, place, stack))) {
+      return showStorage(c, undefined, "A copy of this item is in a sale that's still waiting. Cancel the sale, or try "
+        + "again once it's done.", pick);
+    }
     await store.setItemLock(accountId, lock, !!form.copies);
     return c.redirect(`${pickAddress(pick, { page: pick.page, item: pick.item })}#item`);
   });

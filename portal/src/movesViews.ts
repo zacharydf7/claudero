@@ -8,7 +8,8 @@ import type { Database } from "./database.ts";
 import { option } from "./databaseViews.ts";
 import { GARDEN_CHEST } from "./lockers.ts";
 import {
-  canMove, isBeingMade, isUndone, LATEST_MOVES, lineResult, lineText, moveText, PAST_MOVES, stackName, undoOf, waitsFor,
+  canMove, isBeingMade, isBuyback, isSale, isUndone, LATEST_MOVES, lineResult, lineText, moveText, moveZeny, PAST_MOVES,
+  stackName, undoOf, waitsFor,
 } from "./moves.ts";
 import { type Found, hasRank, type Held, isNarrowed, pickAddress, type Place, type StoragePick } from "./storage.ts";
 import type { AccountCharacter, ItemMove } from "./store.ts";
@@ -42,20 +43,31 @@ const ticked = (none: string, icons: boolean) => html`<span data-picked>${none}<
   ? html`<label data-part hidden>How many? <input name="amount" type="number" min="1" disabled></label>
   <a data-details hidden>Details</a>` : ""}`;
 
+/** How many of the stacks a pick found a big move or sale takes, which leaves the locked ones, and how many of those
+ * stay. */
+function openStacks(found: Found[]) {
+  const all = found.filter(({ one }) => canMove(one)), open = all.filter(({ one }) => !one.locked).length;
+  return { open, locked: all.length - open };
+}
+
 /** The button that moves everything a search or a place has, but for what's locked. */
 function moveAll(found: Found[], pick: StoragePick) {
-  const all = found.filter(({ one }) => canMove(one)), open = all.filter(({ one }) => !one.locked).length;
-  const locked = all.length - open;
+  const { open, locked } = openStacks(found);
   return open ? html`<button type="submit" name="all" value="1" class="pick">Move all ${count(open)}${
     isNarrowed(pick) ? " that match" : ""}</button>${locked ? html`<span class="muted">${count(locked)} locked ${
     locked === 1 ? "item stays" : "items stay"}</span>` : ""}` : "";
 }
 
-/** The bar under what the pick found that moves what's ticked, or all of it. */
+/** A button that asks whether to sell what its form would move. */
+const sellButton = (text: string, all = false) => html`<button type="submit" formaction="/storage/sell" formnovalidate${
+  all ? raw(` name="all" value="1" class="pick"`) : ""}>${text}</button>`;
+
+/** The bar under what the pick found that moves or sells what's ticked, or all of it. */
 export const moveBar = (pick: StoragePick, places: Place[], found: Found[]) => html`<form method="post"
   action="/storage/move" id="move" class="row move-form move-bar">${comeBack(pick)}
-  ${ticked("Tick what you want to move.", pick.grid)}${placeChoice(places, pick.tab)}
-  <button type="submit">Move</button>${moveAll(found, pick)}</form>`;
+  ${ticked("Tick what you want to move or sell.", pick.grid)}${placeChoice(places, pick.tab)}
+  <button type="submit">Move</button>${moveAll(found, pick)}<span class="muted">or</span>${sellButton("Sell")}${
+    openStacks(found).open ? sellButton(isNarrowed(pick) ? "Sell all that match" : "Sell all", true) : ""}</form>`;
 
 /** One of two places side by side: what the pick finds in it as icons to tick or to drag to the `other` one. */
 function side(database: Database, pick: StoragePick, place: Place, other: Place, found: Found[],
@@ -102,7 +114,7 @@ export function itemPanel(database: Database, pick: StoragePick, places: Place[]
   const lock = (copies: string, text: string) => html`<button type="submit" name="copies" value="${copies}"
     class="pick">${text}</button>`;
   const stays = stack.equip ? "Take it off to move it." : stack.favorite ? "It's a favorite, so it stays in the bag."
-    : one.moving ? "It's in a move that's still waiting. Take that move back to send it elsewhere." : "";
+    : one.moving ? "It's in a move or sale that's still waiting. Cancel that first to do something else with it." : "";
   return html`<div class="card" id="item"><h2>${name}</h2>
     <table class="data"><tbody><tr>${stackIcon(database, stack)}<td>${stackCell(database, stack)}</td></tr></tbody>
     </table>
@@ -113,24 +125,33 @@ export function itemPanel(database: Database, pick: StoragePick, places: Place[]
     <p><a href="/database/items/${stack.itemId}">What it's for and where it comes from</a>${more}</p>
     ${stays ? html`<p class="muted">${stays}</p>` : html`<form method="post" action="/storage/move" class="row move-form">
       ${comeBack({ ...pick, item: "" })}<input type="hidden" name="stack" value="${stackName(one)}">
-      ${stack.amount > 1 ? html`<label>Move <input name="amount" type="number" min="1" max="${stack.amount}"
+      ${stack.amount > 1 ? html`<label>Amount <input name="amount" type="number" min="1" max="${stack.amount}"
         value="${stack.amount}" required></label>` : ""}
-      ${placeChoice(places, place.id)}<button type="submit">Move</button></form>`}
+      ${placeChoice(places, place.id)}<button type="submit">Move</button>${price && !locked ? sellButton("Sell") : ""}
+      </form>`}
     <form method="post" action="/storage/lock" class="row move-form">${comeBack(pick)}
       <input type="hidden" name="stack" value="${stackName(one)}">${locked ? html`<span>${locked === "this"
         ? "This copy is locked." : "Every copy is locked."}</span>${lock("", "Unlock")}`
         : hasRank(one.item) ? html`${lock("this", "Lock this copy")}${lock("every", "Lock every copy")}`
         : html`${lock("every", "Lock every copy")}${lock("this", "Lock this one")}`}
-      <span class="muted">"Move all" and ticking a whole page or range leave locked items out. You can still tick one
-        yourself or move it from here.</span>
+      <span class="muted">You can't sell a locked item here. "Move all" and ticking a whole page or range skip it, but
+        you can still tick it yourself to move it, or move it from here.</span>
     </form>
+    ${price || one.junk ? html`<form method="post" action="/storage/junk" class="row move-form">${comeBack(pick)}
+      <input type="hidden" name="item" value="${original}">${one.junk ? html`<span>It's on your <a
+        href="/storage/selling#junk">junk list</a>.</span><button type="submit" class="pick">Take it off the
+        list</button>`
+        : html`<button type="submit" name="junk" value="1" class="pick">Put it on my junk list</button><span
+        class="muted">One button sells everything on the <a href="/storage/selling#junk">junk list</a>.</span>`}
+    </form>` : ""}
     <p><a href="${pickAddress(pick, { page: pick.page })}">Close</a></p></div>`;
 }
 
 /** What a move did or waits for, with its lines when `whole`. */
 function moveLine(database: Database, view: MovesView, move: ItemMove, whole: boolean) {
   const { places, characters, moves } = view;
-  const text = `${move.undoes ? "Undo: " : ""}${moveText(database, move, places)}`;
+  const sale = isSale(move), buyback = isBuyback(move);
+  const text = `${move.undoes && !buyback ? "Undo: " : ""}${moveText(database, move, places)}`;
   const button = (action: string, label: string) => html`<form method="post" action="${action}"><input type="hidden"
     name="move" value="${move.id}"><button type="submit" class="link" aria-label="${label} ${text}">${label}</button>
     </form>`;
@@ -139,34 +160,42 @@ function moveLine(database: Database, view: MovesView, move: ItemMove, whole: bo
   const all = whole && move.lines.length > 1 ? html`<details><summary>What was in it</summary>${lines}</details>` : "";
   if (!move.doneAt) {
     return html`<li><span>${text}</span><span class="muted">${waitsFor(move, characters)}</span>${
-      isBeingMade(move, characters) ? "" : button("/storage/move/cancel", "Take back")}${all}</li>`;
+      isBeingMade(move, characters) ? "" : button("/storage/move/cancel", sale || buyback ? "Cancel" : "Take back")}${
+      all}</li>`;
   }
   const stayed = move.lines.filter(lineResult), some = stayed.slice(0, 5);
   const why = `${some.map((line) => `${lineText(database, line)} ${lineResult(line)}`).join("; ")}${
     stayed.length > some.length ? `; and ${count(stayed.length - some.length)} more` : ""}`;
+  const did = sale ? "sold" : buyback ? "bought back" : "moved";
+  const zeny = moveZeny(move), paid = zeny ? ` for ${count(zeny)} zeny${move.bank ? sale ? ", now in your bank"
+    : " from your bank" : ""}` : "";
+  const back = sale ? move.lines.some(({ kept }) => kept) && html`<a href="/storage/selling#sold">Buy back</a>`
+    : isUndone(move, moves) ? html`<span class="muted">Undo sent</span>`
+      : undoOf(move) && button("/storage/move/undo", "Undo");
   return html`<li><span>${text}</span>${stayed.length ? html`<span class="error">${
-    count(move.lines.length - stayed.length)} of ${stacks(move.lines.length)} moved in full. ${why}.</span>`
-    : html`<span class="notice">Moved.</span>`}
-    <span class="muted">${time(move.doneAt)}</span>${isUndone(move, moves) ? html`<span class="muted">Undo sent</span>`
-      : undoOf(move) ? button("/storage/move/undo", "Undo") : ""}${all}</li>`;
+    count(move.lines.length - stayed.length)} of ${stacks(move.lines.length)} ${did} in full${paid}. ${why}.</span>`
+    : html`<span class="notice">${did[0].toUpperCase()}${did.slice(1)}${paid}.</span>`}
+    <span class="muted">${time(move.doneAt)}</span>${back || ""}${all}</li>`;
 }
 
 /** The moves to show, and what puts them in words. */
 export interface MovesView { moves: ItemMove[]; places: Place[]; characters: AccountCharacter[] }
 
 /** The moves on the Storage page: what waits, and the latest that were made. */
-export const latestMoves = (database: Database, view: MovesView) => (view.moves.length ? html`<h3>Moves</h3>
+export const latestMoves = (database: Database, view: MovesView) => (view.moves.length ? html`<h3>Moves and sales</h3>
   <ul class="request-log">${view.moves.map((move) => moveLine(database, view, move, false))}</ul>
-  ${view.moves.length > LATEST_MOVES - 1 ? html`<p><a href="/storage/moves">All your moves</a></p>` : ""}` : "");
+  ${view.moves.length > LATEST_MOVES - 1 ? html`<p><a href="/storage/moves">All your moves and sales</a></p>`
+    : ""}` : "");
 
 /** Every move of the last 30 days, up to PAST_MOVES of them. */
-export const movesPage = (database: Database, view: MovesView) => html`<div class="card"><h1>Your moves</h1>
+export const movesPage = (database: Database, view: MovesView) => html`<div class="card"><h1>Your moves and sales</h1>
   <p><a href="/storage">Back to your storage</a></p>
-  <p>Your last ${PAST_MOVES} moves from the Storage page, for up to 30 days. Undo returns a move's items to where they
-    came from, except any that have changed or gone somewhere else since. Items from the Garden Chest can't go back into
-    it.</p>
+  <p>Your last ${PAST_MOVES} moves and sales from the Storage page, for up to 30 days. Undo returns a move's items to
+    where they came from, except any that have changed or gone somewhere else since. Items from the Garden Chest can't go
+    back into it. What you sold, you can <a href="/storage/selling#sold">buy back</a> for a day.</p>
   ${view.moves.length ? html`<ul class="request-log">${view.moves.map((move) =>
-    moveLine(database, view, move, true))}</ul>` : html`<p class="muted">You haven't moved anything yet.</p>`}</div>`;
+    moveLine(database, view, move, true))}</ul>` : html`<p class="muted">You haven't moved or sold anything yet.</p>`}
+  </div>`;
 
 /** Why a move didn't go to the game: `needs` more slots than `free` in `target`. Its form asks for the same again,
  * with only as many as fit. */

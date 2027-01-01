@@ -2463,7 +2463,11 @@ in depth; a few starting points:
   command, which takes a stack by everything that sets it apart, so the copy that was picked is the one that moves. For a
   move between two lockers, loadstorage loads the second one next to the first. Bags and carts need a town or camp. A
   move that has to wait says why on the page, and undoing one is a new move the other way. Locks (portal_item_lock) are
-  the site's own: they keep items out of the moves that take everything a search finds.
+  the site's own: they keep items out of the moves that take everything a search finds, and out of every sale.
+- Selling on the Storage page is a move too, to storage 15 (Sold, table sold), which nobody can open and which keeps
+  every copy just as it was. The sellprice script command works out what a shop would pay the character, Overcharge
+  included, and the zeny goes to that character or the bank. Buying back is the move that undoes the sale, for what each
+  one sold for. The account's next sale deletes what it sold more than 24 hours ago and all but its last 100 sales.
 - The portal's character page (#123) draws the character as the select screen does and shows its stats and skill
   trees. Through web_request too, it raises stats and skills as the status and skill windows do (the custom skillup
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.
