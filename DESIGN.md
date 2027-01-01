@@ -548,16 +548,18 @@ to the next, so a new player always knows where to go and never has to look up a
   owner attacks. Something it can't get to or hit, it leaves alone for 5 seconds, and twice as long each time after, up
   to 2 minutes; if that one attacks, never for more than 5 seconds. So it does with what its hits don't hurt, unless
   that one attacks or its owner attacks it. On standby (Alt+T) it only follows. It uses no skills and picks nothing up
-  by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for. It never leaves over hunger or too
-  much food: its loyalty stops at the lowest (src/map/homunculus.cpp), and once it starves, the chat says what it eats
-  and whether auto-feed is on. From level 99, monsters' HP grows much faster than its stats, so its damage to monsters is
-  raised by its owner's level (#324, db/homunculus_rates.yml): its own hits kill an ordinary monster of the owner's area
-  in about 10 seconds, and from level 200 about ten casts of an attack skill do. deploy/homunculus.py works the table out
-  from each area's monsters, and its test fails until a new area is in it. The raise never falls as the owner levels, and
-  what a monster reflects is worked out without it, except by Magic Mirror. In the fourth-class areas, Dieter's Lava
-  Slide, Magma Flow and Blast Forge do about half of another form's cast each time they hit; the rest is how it
-  strengthens its owner. Magma Flow rolls its chance once for each hit it takes, not again for each monster around it as
-  rAthena does.
+  by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for. The Harness only gets it to take
+  what lies within 2 cells of it without a beam of light (#344): when it emptied every kill into the bag, other
+  characters felt slow next to it, and nobody saw the beams. It never leaves over hunger or too much food: its loyalty
+  stops at the lowest (src/map/homunculus.cpp), and once it starves, the chat says what it eats and whether auto-feed
+  is on. From level 99, monsters' HP grows much faster than its stats, so its damage to monsters is raised by its
+  owner's level (#324, db/homunculus_rates.yml): its own hits kill an ordinary monster of the owner's area in about 10
+  seconds, and from level 200 about ten casts of an attack skill do. deploy/homunculus.py works the table out from each
+  area's monsters, and its test fails until a new area is in it. The raise never falls as the owner levels, and what a
+  monster reflects is worked out without it, except by Magic Mirror. In the fourth-class areas, Dieter's Lava Slide,
+  Magma Flow and Blast Forge do about half of another form's cast each time they hit; the rest is how it strengthens
+  its owner. Magma Flow rolls its chance once for each hit it takes, not again for each monster around it as rAthena
+  does.
 - The Market Square (#153; `market`, a map of our own, reached from each camp's Market Porter or @market) holds the shops
   no camp has (npc/custom/market.txt). The endgame's NPCs stand on its north side: the Star Atlas, the Labyrinth Warden,
   the Hoard Seeker and the Tournament Herald, whose runs all lead back out to it. They stood in the Guild Hall until it

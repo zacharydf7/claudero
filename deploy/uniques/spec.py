@@ -639,18 +639,19 @@ for (.@i = 0; .@i < .@n; .@i++)
     Unique(61501, "Forager's Harness", 2550, 30, ['AM_CALLHOMUN'],
            'Straps, pouches and a little bell, sized for something not quite an animal.', [
         ('Weight limit +500', 'bonus bAddMaxWeight,5000;'),
-        ('Your homunculus forages: it picks up the drops from your kills and its own right away, and every 2 seconds any '
-         'other drops within 3 cells of it. It only takes what you\'re allowed to loot, and turning area loot off with '
-         '@arealoot stops it too', None),
+        ('Your homunculus forages: every 2 seconds, it picks up the drops within 2 cells of it. It only takes what '
+         'you\'re allowed to loot, and turning area loot off with @arealoot stops it too', None),
+        ('Your homunculus leaves anything in a beam of light for you, and rings its bell when one of your drops nearby '
+         'has a beam', None),
         ('Outside towns, when your bag is 80% full by weight, your homunculus takes a load to storage following your '
          'Quick Stash rules, at most once a minute. It leaves chest keys, and supplies and Restock items no locker '
          'takes', None),
         ('Your homunculus gets hungry half as fast and never starves', None),
         ("Your homunculus's loyalty gains are doubled", None),
-    ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist', kill='homforage 3, .@x, .@y;',
-        labels='''// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it and, when the bag gets heavy
-// outside towns, takes it to storage. Its hunger falls half as fast and never to starving, and its loyalty gains
-// count twice.
+    ], [(5, 7, 14), (9, 7, 14), (22, 15, 30)], jobs='alchemist',
+        labels='''// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it, rings its bell for what has
+// come to lie in a beam of light and, when the bag gets heavy outside towns, takes it to storage. Its hunger falls half
+// as fast and never to starving, and its loyalty gains count twice.
 OnForage:
 	@forage = 0;
 	if (!isequipped(61501)) {
@@ -681,7 +682,13 @@ OnForage:
 	.@hunger = max(11, min(.@hunger, 100));
 	if (.@hunger != gethominfo(4))
 		setunitdata gethominfo(7), UHOM_HUNGER, .@hunger;
-	homforage 3;
+	homforage 2;
+	.@beam = newestbeam(14);
+	if (.@beam > @foragebeam) {
+		soundeffect "se_ding1.wav", 0;
+		emotion ET_SURPRISE, gethominfo(7);
+		@foragebeam = .@beam;
+	}
 	// Quick Stash waits for the lockers to load, so the courier goes last.
 	if (Weight * 5 >= MaxWeight * 4 && gettimetick(2) >= @foragecourier && !getmapflag(strcharinfo(3), MF_TOWN)) {
 		@foragecourier = gettimetick(2) + 60;

@@ -16357,19 +16357,27 @@ BUILDIN_FUNC(addhomintimacy)
 	return SCRIPT_CMD_SUCCESS;
 }
 
-// Custom: homforage <cells>{,<x>,<y>}; the attached player's homunculus picks up the monster drops within that many cells
-// of it that the player may take, for the player (pc_homforage). With a cell, it's those around that cell in a moment: a
-// kill event runs before the monster has dropped anything.
+// Custom: homforage <cells>; the attached player's homunculus picks up the monster drops within that many cells of it
+// that the player may take, for the player, apart from what lies in a beam of light (pc_homforage).
 BUILDIN_FUNC(homforage)
 {
 	map_session_data *sd;
 
 	if (!script_rid2sd(sd))
 		return SCRIPT_CMD_FAILURE;
-	if (script_hasdata(st, 4))
-		pc_homforage_kill(*sd, script_getnum(st, 2), script_getnum(st, 3), script_getnum(st, 4));
-	else if (sd->hd != nullptr)
-		pc_homforage(*sd, script_getnum(st, 2), sd->hd->x, sd->hd->y);
+	pc_homforage(*sd, script_getnum(st, 2));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+// Custom (#344): newestbeam(<cells>); the ID of the last of the attached player's drops within that many cells that
+// lies in a beam of light, or 0 (pc_newest_beam).
+BUILDIN_FUNC(newestbeam)
+{
+	map_session_data *sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+	script_pushint(st, pc_newest_beam(*sd, script_getnum(st, 2)));
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -29956,7 +29964,8 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(getpetinfo,"i?"),
 	BUILDIN_DEF(gethominfo,"i?"),
 	BUILDIN_DEF(addhomintimacy,"i?"),
-	BUILDIN_DEF(homforage,"i??"),
+	BUILDIN_DEF(homforage,"i"),
+	BUILDIN_DEF(newestbeam,"i"),
 	BUILDIN_DEF(refreshloot,""),
 	BUILDIN_DEF(homactive,""),
 	BUILDIN_DEF(homheal,"ii"),

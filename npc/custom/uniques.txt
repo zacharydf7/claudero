@@ -249,10 +249,6 @@ OnNPCKillEvent:
 			callfunc "F_UniqueSummon", "@sprouts", 4,
 				BaseLevel < 45 ? 1020 : (BaseLevel < 65 ? 1118 : 1368), 30000;
 	}
-	// Forager's Harness
-	if (isequipped(61501)) {
-		homforage 3, .@x, .@y;
-	}
 	// Bondkeeper's Locket
 	if (isequipped(61502)) {
 		if (rand(100) < 10)
@@ -1305,9 +1301,9 @@ OnZoneFollow:
 		addtimer 4000, "Uniques::OnZoneFollow";
 	end;
 
-// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it and, when the bag gets heavy
-// outside towns, takes it to storage. Its hunger falls half as fast and never to starving, and its loyalty gains
-// count twice.
+// Forager's Harness: every 2 seconds the wearer's homunculus picks up loot near it, rings its bell for what has
+// come to lie in a beam of light and, when the bag gets heavy outside towns, takes it to storage. Its hunger falls half
+// as fast and never to starving, and its loyalty gains count twice.
 OnForage:
 	@forage = 0;
 	if (!isequipped(61501)) {
@@ -1338,7 +1334,13 @@ OnForage:
 	.@hunger = max(11, min(.@hunger, 100));
 	if (.@hunger != gethominfo(4))
 		setunitdata gethominfo(7), UHOM_HUNGER, .@hunger;
-	homforage 3;
+	homforage 2;
+	.@beam = newestbeam(14);
+	if (.@beam > @foragebeam) {
+		soundeffect "se_ding1.wav", 0;
+		emotion ET_SURPRISE, gethominfo(7);
+		@foragebeam = .@beam;
+	}
 	// Quick Stash waits for the lockers to load, so the courier goes last.
 	if (Weight * 5 >= MaxWeight * 4 && gettimetick(2) >= @foragecourier && !getmapflag(strcharinfo(3), MF_TOWN)) {
 		@foragecourier = gettimetick(2) + 60;

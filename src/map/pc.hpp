@@ -1573,9 +1573,10 @@ e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, 
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item);
 bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
-void pc_homforage(map_session_data &sd, int32 range, int16 x, int16 y);
-void pc_homforage_kill(const map_session_data &sd, int32 range, int16 x, int16 y);
+void pc_homforage(map_session_data &sd, int32 range);
+int32 pc_newest_beam(const map_session_data &sd, int32 range);
 bool pc_is_rare_drop(uint32 drop_rate);
+bool pc_has_beam(const flooritem_data& fitem);
 void pc_rareloot_notice(map_session_data& sd, t_itemid nameid, uint32 drop_rate);
 /// The bestiary's bonuses against a monster (pc_bestiary_bonus)
 enum e_bestiary_bonus : uint8 {

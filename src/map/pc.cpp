@@ -6920,6 +6920,14 @@ bool pc_is_rare_drop(uint32 drop_rate)
 	return drop_rate > 0 && drop_rate < 50;
 }
 
+/// Custom: whether an item on the floor lies in a beam of light (clif_dropflooritem): one it always has, or the one a
+/// monster's rare drop gets (#302). Bonuses give it none, since rndopt_drop_pillar is off (#344).
+bool pc_has_beam(const flooritem_data& fitem)
+{
+	return itemdb_dropeffect(fitem.item.nameid) > DROPEFFECT_CLIENT
+		|| (fitem.mob_id != 0 && pc_is_rare_drop(fitem.drop_rate));
+}
+
 /**
  * Tells a player who turned on @rareloot (npc/custom/commands.txt sets RareLoot) that they got a rare item.
  * @param sd: Player who got the item
@@ -6967,8 +6975,9 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 	map_session_data *sd = va_arg(ap, map_session_data *);
 	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
 
-	// Only loot: an item a player dropped stays where they left it.
-	if (!pc_is_loot(*fitem))
+	// Only loot: an item a player dropped stays where they left it. So does what lies in a beam of light, for the player
+	// to find (#344).
+	if (!pc_is_loot(*fitem) || pc_has_beam(*fitem))
 		return 0;
 
 	int64 lootgear = pc_lootgear(*sd, fitem->item);
@@ -6992,38 +7001,42 @@ static int32 pc_homforage_sub(block_list *bl, va_list ap)
 }
 
 /*==========================================
- * Custom: the player's homunculus picks up the loot within range cells of (x, y) on its map that the player may take, for
- * the player, like area loot (homforage in script.cpp, for the Forager's Harness). Drops that don't fit in the bag or
- * would bring it to 90% weight stay on the floor, and so does everything for players who turned area loot off with
- * @arealoot. It follows @lootfilter.
+ * Custom: the player's homunculus picks up the loot within range cells of it that the player may take, for the player,
+ * like area loot (homforage in script.cpp, for the Forager's Harness). What lies in a beam of light stays on the floor,
+ * and so do drops that don't fit in the bag or would bring it to 90% weight, and everything for players who turned area
+ * loot off with @arealoot. It follows @lootfilter.
  *------------------------------------------*/
-void pc_homforage(map_session_data &sd, int32 range, int16 x, int16 y)
+void pc_homforage(map_session_data &sd, int32 range)
 {
 	homun_data *hd = sd.hd;
 
 	if (!hom_is_active(hd) || range <= 0 || pc_readglobalreg(&sd, add_str("AreaLootOff")) != 0)
 		return;
-	map_foreachinallarea(pc_homforage_sub, hd->m, x - range, y - range, x + range, y + range, BL_ITEM, &sd);
+	map_foreachinallarea(pc_homforage_sub, hd->m, hd->x - range, hd->y - range, hd->x + range, hd->y + range, BL_ITEM,
+		&sd);
 }
 
-/// How long after a kill the homunculus looks for what it dropped: the drops land on the next timer (mob_dead)
-constexpr t_tick HOMFORAGE_KILL_DELAY = 100;
-
-static TIMER_FUNC(pc_homforage_timer)
+static int32 pc_newest_beam_sub(block_list *bl, va_list ap)
 {
-	map_session_data *sd = map_id2sd(id);
-	const uint32 cell = static_cast<uint32>(data);
+	const map_session_data *sd = va_arg(ap, const map_session_data *);
+	int32 *newest = va_arg(ap, int32 *);
+	const flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
+	const bool owned = fitem->first_get_charid == 0 || fitem->first_get_charid == sd->status.char_id;
 
-	if (sd != nullptr)
-		pc_homforage(*sd, static_cast<int32>(data >> 32), GetWord(cell, 0), GetWord(cell, 1));
+	if (owned && pc_is_loot(*fitem) && pc_has_beam(*fitem) && !pc_loot_hidden(*sd, *fitem))
+		*newest = std::max(*newest, fitem->id);
 	return 0;
 }
 
-/// The same, a moment from now: for what a monster that's dying at (x, y) is about to drop.
-void pc_homforage_kill(const map_session_data &sd, int32 range, int16 x, int16 y)
+/// Custom: the ID of the last of a player's drops within range cells of them that lies in a beam of light, or 0
+/// (newestbeam in script.cpp). Later drops have higher IDs.
+int32 pc_newest_beam(const map_session_data &sd, int32 range)
 {
-	add_timer(gettick() + HOMFORAGE_KILL_DELAY, pc_homforage_timer, sd.id,
-		static_cast<intptr_t>(range) << 32 | MakeDWord(x, y));
+	int32 newest = 0;
+
+	map_foreachinallarea(pc_newest_beam_sub, sd.m, sd.x - range, sd.y - range, sd.x + range, sd.y + range, BL_ITEM,
+		&sd, &newest);
+	return newest;
 }
 
 /*==========================================
@@ -17138,7 +17151,6 @@ void do_init_pc(void) {
 
 	add_timer_func_list(pc_invincible_timer, "pc_invincible_timer");
 	add_timer_func_list(pc_eventtimer, "pc_eventtimer");
-	add_timer_func_list(pc_homforage_timer, "pc_homforage_timer");
 	add_timer_func_list(pc_inventory_rental_end, "pc_inventory_rental_end");
 	add_timer_func_list(pc_calc_pvprank_timer, "pc_calc_pvprank_timer");
 	add_timer_func_list(pc_autosave, "pc_autosave");
