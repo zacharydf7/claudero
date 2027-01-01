@@ -4009,8 +4009,10 @@ bool status_calc_weight(map_session_data *sd, enum e_status_calc_weight_opt flag
 			sd->max_weight += 5000 + 2000 * pc_checkskill(sd, RK_DRAGONTRAINING);
 		if (sc->getSCE(SC_KNOWLEDGE))
 			sd->max_weight += sd->max_weight * sc->getSCE(SC_KNOWLEDGE)->val1 / 10;
+		// Custom (#343): +500 a level instead of +200, and Gym Passes go past the skill's 10 levels (F_GymPass in
+		// npc/custom/marks.txt).
 		if ((skill = pc_checkskill(sd, ALL_INCCARRY)) > 0)
-			sd->max_weight += 2000 * skill;
+			sd->max_weight += 5000 * std::max<int32>(skill, static_cast<int32>(pc_readreg2(sd, "gympassmemory")));
 		if (pc_ismadogear(sd))
 			sd->max_weight += 15000;
 	}

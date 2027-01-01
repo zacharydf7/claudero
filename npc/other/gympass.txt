@@ -139,7 +139,7 @@ payon,173,141,4	script	Ripped Cabus#GymPass	899,{
 			mes "muscles grew back,";
 			mes "just like that! Try not to";
 			mes "wimp out again, okay?";
-			skill "ALL_INCCARRY",gympassmemory,SKILL_PERM_GRANT;
+			skill "ALL_INCCARRY",min(10, gympassmemory),SKILL_PERM_GRANT;
 			close;
 		}
 		else {

@@ -83,8 +83,8 @@ The Database page of any item the Cash Shop sells shows its price.
 - **Bubble Gum:** 25 Marks. Item drops +100% for 30 minutes.
 - **Elite Lure:** 25 Marks. Elite spawns +100% on whatever map you're on for 30 minutes, for everyone there (see the
   [Loot guide](/guide/loot)).
-- **Gym Pass:** 30 Marks. Use it from your inventory for one level of Enlarge Weight Limit (+200 weight limit), up to
-  10 passes.
+- **Gym Pass:** 30 Marks. Use it from your inventory for one level of Enlarge Weight Limit (+500 weight limit), up to
+  level 20. Each level past 10 takes two passes. The skill window stops at level 10, but the higher levels count.
 - **Steamed Tongue:** 8 Marks. STR +10 for 30 minutes.
 - **Steamed Scorpion:** 8 Marks. AGI +10 for 30 minutes.
 - **Stew Of Immortality:** 8 Marks. VIT +10 for 30 minutes.

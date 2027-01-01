@@ -79,17 +79,24 @@ function	script	F_CharSlotCard	{
 }
 
 // F_GymPass (the Gym Pass's script, #177): takes one pass and raises the attached player's Enlarge Weight Limit one
-// level, as the gym trainer does (gympassmemory, npc/other/gympass.txt), up to level 10.
+// level, as the gym trainer does (gympassmemory, npc/other/gympass.txt). #343 took it from 10 levels to 20, with two
+// passes for each past the 10th. The skill itself stays at level 10, and status.cpp works the weight out from
+// gympassmemory.
 function	script	F_GymPass	{
-	if (gympassmemory >= 10) {
-		dispbottom "Your Enlarge Weight Limit is already at level 10, so the pass wasn't used.";
+	if (gympassmemory >= 20) {
+		dispbottom "Your Enlarge Weight Limit is already at level 20, so the pass wasn't used.";
 		return;
 	}
-	delitem 7776, 1;
+	.@passes = gympassmemory < 10 ? 1 : 2;
+	if (countitem(7776) < .@passes) {
+		dispbottom "You need two Gym Passes in your bag for each level past 10, so this one wasn't used.";
+		return;
+	}
+	delitem 7776, .@passes;
 	gympassmemory++;
-	skill "ALL_INCCARRY", gympassmemory, SKILL_PERM_GRANT;
+	skill "ALL_INCCARRY", min(10, gympassmemory), SKILL_PERM_GRANT;
 	specialeffect2 EF_BLESSING;
-	dispbottom "Your Enlarge Weight Limit is now level " + gympassmemory + ", so you can carry " + gympassmemory * 200
+	dispbottom "Your Enlarge Weight Limit is now level " + gympassmemory + ", so you can carry " + gympassmemory * 500
 		+ " more weight.";
 	return;
 }

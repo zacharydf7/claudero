@@ -118,6 +118,11 @@ HITS = {
 
 # skill: (pattern, what to write instead), wherever it is in the skill's description.
 WORDING = {
+    # status.cpp adds 500 a level instead of 200, and Gym Passes go past level 10 (#343).
+    'ALL_INCCARRY': [
+        (r'(?<=\+)\d+', lambda weight: str(int(weight[0]) * 5 // 2)),
+        (r'(\s*)"\[Lv 10\][^"]*"', r'\g<0>,\1"^777777Past Lv 10, every two Gym Passes add one more level",'
+                                r'\1"(+500), up to Lv 20.^000000"')],
     # Its explosion is a skill of its own in the data, which nothing casts.
     'CD_ARBITRIUM': [
         (r'Then the light explodes to inflict additional",\s*"\^009999Holy\^777777 elemental magic damage to the",'

@@ -207,7 +207,8 @@ Marks give players agency over rare finds: a lucky shard can be traded toward so
 - The Cash Shop sells uniques, set items and shards for Marks, and doubles as a catalog of the custom items. It also
   sells 30-minute boosts: Battle Manuals (+50% experience), Job Battle Manuals (+50% job experience) and Bubble Gum
   (+100% item drops). Dying costs no experience, so it sells no Life Insurance. Gym Passes are there too: each one, used
-  from the inventory, gives a level of Enlarge Weight Limit (+200 weight, up to 10). The shop also sells the +10 stat
+  from the inventory, gives a level of Enlarge Weight Limit (+500 weight, up to level 20, with two passes a level past
+  10, #343). The shop also sells the +10 stat
   foods (30 minutes), Tokens of Siegfried, Giant Fly Wings, Kafra Cards, Neuralizers, Speed Potions, the elemental
   resist potions and level 10 Increase Agility and Blessing scrolls (#54). All of them stack with the Camp Cook's meals,
   which use statuses the Cash Shop's items don't (npc/custom/meals.txt).

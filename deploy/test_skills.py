@@ -88,6 +88,33 @@ class SkillsTests(unittest.TestCase):
         untracked = [path.name for path in db.glob('*.yml') if path.name not in tracked.split()]
         self.assertEqual([name for name in untracked if re.search(r'^Body:', (db / name).read_text('utf-8'), re.M)], [])
 
+    def test_gym_passes_should_add_the_same_weight_everywhere_when_given_each_text_that_names_it(self):
+        def read(path, encoding='utf-8'):
+            return (Path(__file__).resolve().parents[1] / path).read_bytes().decode(encoding).replace('\r\n', '\n')
+        script = read('npc/custom/marks.txt').split('F_GymPass\t{')[1].split('\n}\n')[0]
+        most = re.search(r'gympassmemory >= (\d+)', script)[1]
+        weight = re.search(r'gympassmemory \* (\d+)', script)[1]
+
+        # Weights in the engine are in tenths.
+        self.assertIn('sd->max_weight += %s0 * std::max<int32>(skill, static_cast<int32>(pc_readreg2(sd, "gympassmemory")))'
+                      % weight, read('src/map/status.cpp'))
+        skill = read('client-patch/data/luafiles514/lua files/skillinfoz/skilldescript.lub', 'cp949')
+        skill = skill.split('[SKID.ALL_INCCARRY]')[1].split('\n\t}')[0]
+        self.assertEqual(re.findall(r'Maximum Weight \+(\d+)', skill), [str(int(weight) * n) for n in range(1, 11)])
+        self.assertIn('(+%s), up to Lv %s.' % (weight, most), skill)
+        item = read('client-patch/SystemEN/itemInfo_C.lua', 'cp949').split('\n\t[7776] = ')[1].split('\n\t}')[0]
+        self.assertEqual(item.count('up to level %s. Each level past 10 takes two passes.' % most), 2)
+        self.assertEqual(item.count('weight limit by ^0000FF%s^000000' % weight), 2)
+        guide = ' '.join(read('portal/src/guides/marks.md').split())
+        self.assertIn('(+%s weight limit), up to level %s. Each level past 10 takes two passes.' % (weight, most), guide)
+
+    def test_gym_passes_should_keep_the_skill_at_its_own_most_when_past_level_10(self):
+        for path in ('npc/custom/marks.txt', 'npc/other/gympass.txt'):
+            script = (Path(__file__).resolve().parents[1] / path).read_text(encoding='utf-8')
+            given = re.findall(r'skill "ALL_INCCARRY", ?(.+?), ?SKILL_PERM_GRANT;', script)
+            self.assertIn('min(10, gympassmemory)', given)
+            self.assertNotIn('gympassmemory', given)
+
     def test_render_should_match_skills_json_when_called(self):
         self.assertEqual(skills.OUT.read_text(encoding='utf-8'), skills.render(),
                          'portal/src/skills.json is stale: run python deploy/skills/build.py')
