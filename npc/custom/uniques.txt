@@ -1095,6 +1095,11 @@ OnNPCKillEvent:
 			showscript "The end.", getcharid(3), SELF;
 		}
 	}
+	// Lark's Shovel
+	if (isequipped(61811)) {
+		if (rand(10000) < 20 * .@drop)
+			Zeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -1187,6 +1192,11 @@ OnNPCKillEvent:
 	if (isequipped(62065, 62066, 62067)) {
 		if (rand(100) < 15)
 			bonus_script "{ " + callfunc("F_SetGrows", 62065, 62067) + "bonus bAtkRate,8; bonus bMatkRate,8; }", 6, 1|8|1024, 1;
+	}
+	// Headsman
+	if (isequipped(62078, 62079, 62080)) {
+		if (rand(100) < 15)
+			bonus_script "{ " + callfunc("F_SetGrows", 62078, 62080) + "bonus bAtkRate,10; bonus bMatkRate,10; }", 6, 1|8|1024, 1;
 	}
 	// Bloodsworn Regalia
 	if (isequipped(62031, 62032, 62033, 62034)) {
@@ -2486,6 +2496,10 @@ OnInit:
 	.Rolls$[61500] = "3 12 24 17 60 120 24 11 22";
 	.Rolls$[61543] = "9 9 18 1 550 1100 220 10 15";
 	.Rolls$[61544] = "22 30 60 16 10 15 220 13 20";
+	.Rolls$[61808] = "1 900 1800 2 160 320 21 10 16";
+	.Rolls$[61809] = "3 12 24 17 60 120 24 11 22";
+	.Rolls$[61810] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61811] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

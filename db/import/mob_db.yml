@@ -4080,14 +4080,14 @@ Body:
         Rate: 1
         StealProtected: true
   # Act 4's bosses (npc/custom/act4.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
-  # The Headless Rider, a Dullahan who rides Gallows Heath and comes when his coffin is closed: brings his knights.
+  # The Headless Rider, who comes after whoever carries his head (npc/custom/gallows_heath.txt).
   - Id: 31030
     AegisName: A4_HEADLESS_RIDER
     Name: Headless Rider
     Level: 77
-    Hp: 79600
-    BaseExp: 3000
-    JobExp: 3130
+    Hp: 700000
+    BaseExp: 17000
+    JobExp: 16000
     Attack: 415
     Attack2: 46
     Defense: 108
@@ -4101,7 +4101,7 @@ Body:
     AttackRange: 2
     SkillRange: 10
     ChaseRange: 12
-    Size: Medium
+    Size: Large
     Race: Undead
     Element: Undead
     ElementLevel: 3
@@ -4113,6 +4113,8 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Headsmans_Axe_Head
+        Rate: 10000
       - Item: Headless_Riders_Mantle
         Rate: 250
       - Item: Elunium
@@ -4121,6 +4123,11 @@ Body:
         Rate: 1500
       - Item: Old_Blue_Box
         Rate: 600
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Headless_Rider_Card
+        Rate: 1
+        StealProtected: true
   # The Ash Bishop, the Fallen Bishop scaled down to the Ashen Cathedral's second floor: raises Ember Skulls.
   - Id: 31031
     AegisName: A4_ASH_BISHOP
@@ -23731,9 +23738,8 @@ Body:
       - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true
-  # Gallows Heath's rare monsters (npc/custom/act4.txt). The Gallows Shroud curses, blinds and calls Hanged
-  # Men at half HP; the Barrow King stuns, strikes with shadow and calls Headless Knights at half HP
-  # (mob_skill_db.txt).
+  # Gallows Heath's rare monsters. The Gallows Shroud (npc/custom/act4.txt) curses, blinds and calls Hanged Men at half
+  # HP; the Barrow King stuns and strikes with shadow, and his script does the rest (npc/custom/gallows_heath.txt).
   - Id: 31399
     AegisName: A4_GALLOWS_SHROUD
     Name: Gallows Shroud
@@ -23784,9 +23790,9 @@ Body:
     AegisName: A4_BARROW_KING
     Name: Barrow King
     Level: 76
-    Hp: 35000
-    BaseExp: 980
-    JobExp: 1780
+    Hp: 190000
+    BaseExp: 9000
+    JobExp: 7600
     Attack: 250
     Attack2: 33
     Defense: 113
@@ -23809,8 +23815,13 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 216
     DamageMotion: 432
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Barrow_Crown_Fragment
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Skel_Bone
         Rate: 5000
       - Item: Oridecon_Stone
@@ -23825,7 +23836,7 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Barrow_Kings_Greatsword
-        Rate: 100
+        Rate: 200
   # The Weeping Fields' rare monsters (npc/custom/act4.txt). The Barghest strikes with shadow, curses and
   # calls River Wraiths at half HP; the Will-o'-the-Mire blinds, strikes with water and calls Mire
   # Pilgrims at half HP (mob_skill_db.txt).

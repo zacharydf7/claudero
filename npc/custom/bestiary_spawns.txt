@@ -1213,7 +1213,7 @@ OnInit:
 	$@BestMaps$[31346] = " a4_fild02 ";
 	$@BestMaps$[31349] = " a4_fild02 ";
 	$@BestMaps$[31400] = " a4_fild01 ";
-	$@BestRare[31400] = 1;
+	$@BestBoss[31400] = 1;
 	$@BestMaps$[1046] = " gef_dun02 gld_dun04 a2_rift010 a3_rift034 ";
 	$@BestBoss[1046] = 1;
 	$@BestMaps$[1096] = " xmas_dun01 pay_fild04 yuno_fild03 a1_rift017 a1_rift030 a1_rift073 ";

@@ -1,0 +1,1487 @@
+//===== Gallows Heath ========================================
+//= What happens on Gallows Heath (a4_fild01, act4.txt, #278), where the city's headsman rides without his head:
+//= - The head run: the Rider's Head lies in the Great Barrow, behind the Barrow King, who comes out when somebody
+//= knocks.
+//=   Whoever takes it carries it over the Hanging Road to the coffin on Execution Hill, with the Headless Rider after
+//=   them all the way. He can't be hurt until the head is in the coffin.
+//= - The Barrow King and the Headless Rider.
+//= - Warnings: every monster here shows its big blow before it lands, and the Gallows Trees' nooses pull.
+//= - Sexton Mabry: The Headsman's Due (94017 to 94021), Lanterns Home (94024), the Headsman set and two uniques.
+//= - Widow Hatchell: Cut Him Down (94022). Lark: Honest Digging (94023).
+//= - Two hidden boxes.
+//= The Rider is also the act's first quest (90301, act4_quests.txt), and the Gravedigger is in act4_side.txt.
+//============================================================
+
+//===== The map ==============================================
+// What the Great Barrow, the coffin and the map's script tell each other: $@HeathKing is the Barrow King while he's
+// out, $@HeathOpen until when his barrow stands open, $@HeathKnock and $@HeathRest until when he and the Rider rest,
+// $@HeathHead where the head is (0 in the barrow, 1 on its way, 2 in the coffin) and $@HeathCarrier who carries it.
+// $@HeathKnocked and $@HeathPlaced are requests for the next second.
+-	script	GallowsHeath	-1,{
+OnInit:
+	.Map$ = "a4_fild01";
+	// The warnings: whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
+	setarray .BlowMob, 31022, 31342, 31023, 31341, 31343;
+	setarray .BlowReach, 5, 2, 2, 2, 2;
+	setarray .BlowIn, 1500, 1000, 1500, 1000, 1000;
+	setarray .BlowHurt, 3, 7, 12, 8, 7;
+	setarray .BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
+		"*raises a shovel*", "*the lantern flickers*";
+	setarray .BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
+		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
+		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
+		"The flat of a shovel. When a Robber raises it, get 3 cells away.",
+		"The lantern hits harder than it looks. When it flickers, get 3 cells away.";
+	.BlowRest = 6;	// seconds between two blows on one player
+	.NooseRest = 3;	// the same for whoever carries the head
+	// How close somebody gets before a Grave Robber turns on them, and a Lantern Lad runs
+	.RobberSees = 3;
+	.LadSees = 4;
+	// The chapel ruin, where the Lantern Lads belong
+	setarray .Chapel, 94, 264, 114, 276;
+	.LadsWanted = 3;
+	// The Barrow King
+	$@HeathOpenFor = 600;
+	$@HeathKingRest = 600;
+	.KingStays = 300;
+	.CrownEvery = 15;
+	.Guards = 4;
+	.StonesEvery = 8;
+	.StonesHurt = 12;
+	// The head run: how much slower the head makes its carrier, how long until the Rider is there, how far ahead of him
+	// the mist lets anybody get, and his milliseconds a cell: on a character's first run, afterward, and on the hill.
+	// Every new heading costs him 2 cells, so he's really about 50 slower than these say, and a carrier who keeps
+	// running gets away with a noose or two.
+	.HeadSlow = 10;
+	.HeadStart = 6;
+	.Lead = 14;
+	.Jump = 25;	// more cells than that in a second, and the carrier has teleported
+	.RideFirst = 135;
+	.RideSpeed = 118;
+	.RideHill = 300;
+	.CaughtHurt = 35;
+	.HillX = 312;
+	.HillY = 138;
+	.HillReach = 17;
+	// The Headless Rider: the HP percent each stage ends at, and whose sprite he has on his horse and off it
+	setarray .RiderMark, 60, 30, 0;
+	.Mounted = 1219;
+	.OnFoot = 1504;
+	$@HeathRiderRest = 1200;
+	.FightStays = 300;
+	.ChargeEvery = 9;
+	.ChargeHurt = 16;
+	.FootSpeed = 110;
+	.ReachEvery = 25;
+	.ReachLasts = 5;
+	.ReachBreak = 4;	// percent of his Max HP that stops him
+	.ReachHeal = 15;
+	.AxeEvery = 12;
+	.AxeHurt = 30;
+	setarray .WatchX, 300, 324, 301, 322;
+	setarray .WatchY, 134, 134, 146, 147;
+	// The robber with the sack (94018): his way, how far behind him is too close, how far while he listens, and too far
+	setarray .SackX, 116, 107, 102, 106, 106, 97, 88, 86, 77, 71, 70, 79, 80, 82, 86, 92, 94, 99, 108, 115, 124,
+		133, 138;
+	setarray .SackY, 210, 201, 192, 187, 181, 173, 172, 170, 161, 152, 143, 134, 132, 123, 114, 105, 102, 93, 84,
+		80, 71, 63, 68;
+	.SackNear = 3;
+	.SackEars = 6;
+	.SackFar = 12;
+	.SackListens = 4;
+	.SackDeaf = 6;
+	// What the head says on the way
+	setarray .HeadSays$, "Left. Left! No, MY left.", "He's behind us, you know. He's very persistent. I always was.",
+		"Mind the ropes. They're what the city got instead of me.", "You run like somebody with a clear conscience. " +
+		"It won't last.",
+		"Forty years. Fourpence a neck. I've done the sum.", "Don't look at the edge. Everybody looks at the edge.",
+		"If you drop me, I'll be very cross for about a second.",
+		"It's the hill in the east. You can't miss it. Nobody ever did.";
+	$@HeathKing = $@HeathOpen = $@HeathKnock = $@HeathRest = $@HeathHead = $@HeathCarrier = 0;
+	$@HeathKnocked = $@HeathPlaced = false;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_King;
+	callsub S_Chase;
+	callsub S_Rider;
+	callsub S_Sack;
+	if (!getmapusers(.Map$))
+		end;
+	if (.Tick % 5 == 0)
+		callsub S_Habits;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+//===== The heath's monsters =================================
+// S_Habits: here the Gallows Trees are rooted, and Grave Robbers and Lantern Lads look for nobody (S_Player).
+S_Habits:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@id = .@mob[UMOB_MOBID];
+		.@not = .@id == 31022 ? MD_CANMOVE : .@id == 31341 || .@id == 31343 ? MD_AGGRESSIVE : 0;
+		if (.@mob[UMOB_MODE] & .@not)
+			setunitdata .@gids[.@i], UMOB_MODE, .@mob[UMOB_MODE] & ~.@not;
+	}
+	return;
+
+// S_Player: a second for the attached player: what comes near them, and their quests' places. @blow is the monster
+// whose blow is on its way, and @blowkind its place in .BlowMob[].
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@aid = getcharid(3);
+	if (checkquest(94024) == 1 && A4Lads < .LadsWanted)
+		callsub S_Home, .@aid;
+	if (!.Sack && checkquest(94018) == 1) {
+		if (distance(.@x, .@y, .SackX[A4Sack], .SackY[A4Sack]) <= .SackFar)
+			callsub S_SackComes, .@aid;
+	}
+	.@rests = .Now < @blowrest;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		.@kind = inarray(.BlowMob, .@mob[UMOB_MOBID]);
+		if (.@kind < 0 || .@mob[UMOB_HP] <= 0 || .@gid == .Sack)
+			continue;
+		.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (!.@mob[UMOB_TARGETID]) {
+			if (.@kind == 3 && .@away <= .RobberSees)
+				unitattack .@gid, .@aid;
+			if (.@kind == 4 && .@away <= .LadSees) {
+				if (!callsub(S_Flee, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@x, .@y, .@aid))
+					continue;
+				unitattack .@gid, .@aid;	// nowhere left to run
+			} else if (.@kind)
+				continue;
+		} else if (.@kind && .@mob[UMOB_TARGETID] != .@aid)
+			continue;
+		if (.@rests || .@away > .BlowReach[.@kind])
+			continue;
+		.@rests = true;
+		@blow = .@gid;
+		@blowkind = .@kind;
+		@blowrest = .Now + ($@HeathCarrier == .@aid ? .NooseRest : .BlowRest);
+		unittalk .@gid, getunitname(.@gid) + " : " + .BlowSays$[.@kind];
+		addtimer .BlowIn[.@kind], strnpcinfo(3) + "::OnBlow";
+	}
+	return;
+
+// OnBlow: the blow the attached player was warned of lands, if they're still in its reach.
+OnBlow:
+	.@gid = @blow;
+	@blow = 0;
+	.@kind = @blowkind;
+	if (strcharinfo(3) != .Map$ || Hp <= 0 || !unitexists(.@gid))
+		end;
+	getunitdata .@gid, .@mob;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != .BlowMob[.@kind] || .@away > .BlowReach[.@kind])
+		end;
+	if (.@kind == 0) {
+		if (isequipped(61810))	// Hatchell's Ribbon
+			end;
+		if (.@away > 1)
+			pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(2, .@away - 1);
+		if ($@HeathCarrier == getcharid(3))
+			sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+	} else if (.@kind == 1)
+		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+	callfunc "F_Struck", getcharid(3), .BlowHurt[.@kind], .BlowTip$[.@kind];
+	end;
+
+// S_Flee <lad>, <x>, <y>, <player's x>, <player's y>, <player>: a Lantern Lad runs 6 cells straight away from the
+// player, or to one side when there's nothing but the edge behind it. Returns true when it can't. .Herd<GID> is who has
+// driven it, for Lanterns Home: one that's in the chapel already doesn't count.
+S_Flee:
+	.@dx = getarg(1) - getarg(3);
+	.@dy = getarg(2) - getarg(4);
+	if (!.@dx && !.@dy)
+		.@dx = 1;
+	.@len = distance(0, 0, .@dx, .@dy);
+	setarray .@toward_x, .@dx, .@dy, -.@dy;
+	setarray .@toward_y, .@dy, -.@dx, .@dx;
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@tx = getarg(1) + .@toward_x[.@k] * 6 / .@len;
+		.@ty = getarg(2) + .@toward_y[.@k] * 6 / .@len;
+		if (!checkcell(.Map$, .@tx, .@ty, cell_chkpass))
+			continue;
+		callfunc "F_WalkTo", getarg(0), .@tx, .@ty;
+		if (!callsub(S_InChapel, getarg(1), getarg(2)))
+			setd ".Herd" + getarg(0), getarg(5);
+		return false;
+	}
+	return true;
+
+S_InChapel:
+	return getarg(0) >= .Chapel[0] && getarg(0) <= .Chapel[2] && getarg(1) >= .Chapel[1] && getarg(1) <= .Chapel[3];
+
+// S_Home <player>: the Lads the attached player has driven into the chapel are home, and their lights go out.
+S_Home:
+	.@n = getareaunits(BL_MOB, .Map$, .Chapel[0], .Chapel[1], .Chapel[2], .Chapel[3], .@gids);
+	for (.@i = 0; .@i < .@n && A4Lads < .LadsWanted; .@i++) {
+		if (getd(".Herd" + .@gids[.@i]) != getarg(0))
+			continue;
+		setd ".Herd" + .@gids[.@i], 0;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31343 || .@mob[UMOB_HP] <= 0)
+			continue;
+		unittalk .@gids[.@i], "Lantern Lad : *looks around, and blows the lantern out*";
+		getfreecell .Map$, .@tx, .@ty;
+		unitwarp .@gids[.@i], .Map$, .@tx, .@ty;
+		A4Lads++;
+		dispbottom "Lanterns Home: " + A4Lads + " of " + .LadsWanted + " are in the chapel." +
+			(A4Lads >= .LadsWanted ? " Tell Sexton Mabry." : ""), 0xFFE0A0;
+		if (A4Lads >= .LadsWanted) {
+			callfunc "F_HeathMarks";
+			questinfo_refresh;
+		}
+	}
+	return;
+
+//===== The Barrow King ======================================
+// S_King: a second of him. He raises what's left of his crown, and 2 seconds later two of his guards are there, at most
+// .Guards at a time. From half his HP on, his roof comes down.
+S_King:
+	if ($@HeathKnocked) {
+		$@HeathKnocked = false;
+		monster .Map$, 98, 136, "--ja--", 31400, 1;
+		.King = $@HeathKing = $@mobid[0];
+		.KingTill = .Now + .KingStays;
+		.CrownNext = .Now + 6;
+		.CrownAt = .StonesAt = .StonesNext = 0;
+		soundeffectall "earth_quake.wav", 0, .Map$, 70, 110, 126, 166;
+		unittalk .King, "Barrow King : They came. They took it. And now they KNOCK?";
+		return;
+	}
+	if (!.King)
+		return;
+	if (unitexists(.King))
+		getunitdata .King, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@gone = .@mob[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .@x, .@y, 16);
+	if (.@gone || !.@near && .Now >= .KingTill) {
+		callfunc "F_BroodLeft", .King, true;
+		if (!.@gone) {
+			removemonster .King;
+			mapannounce .Map$, "Stone grinds on stone in the Barrows. The Barrow King has gone back in.", bc_map,
+				0xC0C0E0;
+		}
+		.King = $@HeathKing = 0;
+		return;
+	}
+	if (!.@near)
+		return;
+	.KingTill = .Now + .KingStays;
+	if (.CrownAt && .Now >= .CrownAt) {
+		.CrownAt = 0;
+		.@call = .Guards - callfunc("F_BroodLeft", .King);
+		if (.@call > 0)
+			callfunc "F_BroodCall", .King, .Map$, 31023, .@call > 2 ? 2 : .@call, .@near;
+	} else if (!.CrownAt && .Now >= .CrownNext) {
+		.CrownNext = .Now + .CrownEvery;
+		.CrownAt = .Now + 2;
+		unittalk .King, "Barrow King : *raises what's left of the crown*";
+	}
+	if (.@mob[UMOB_HP] > .@mob[UMOB_MAXHP] / 2)
+		return;
+	if (!.StonesNext) {
+		.StonesNext = .Now + 3;
+		unittalk .King, "Barrow King : You want the house as well? Have the ROOF.";
+		return;
+	}
+	if (.StonesAt) {
+		if (.Now < .StonesAt)
+			return;
+		.StonesAt = 0;
+		for (.@i = 0; .@i < .Falling; .@i++) {
+			specialeffect EF_HEAVENSDRIVE, AREA, "#ghstone" + .@i;
+			callfunc "F_Burst", .Map$, .StoneX[.@i], .StoneY[.@i], 1, .StonesHurt,
+				"A stone from the barrow's roof. When the ground is marked, get 2 cells away from it.";
+		}
+		return;
+	}
+	if (.Now < .StonesNext)
+		return;
+	.StonesNext = .Now + .StonesEvery;
+	.StonesAt = .Now + 2;
+	.Falling = callfunc("F_MarkPlayers", .Map$, .@x, .@y, 14, "#ghstone", .StoneX, .StoneY);
+	return;
+
+//===== The head run =========================================
+// S_Chase: a second of it. .TrailX[] and .TrailY[] are where the carrier has been, one cell a second, and .Steps how
+// many. The Rider comes out of the mist on that trail whenever he's more than .Lead cells behind or can't get on.
+S_Chase:
+	.@aid = $@HeathCarrier;
+	if (!.@aid || .Fight || $@HeathPlaced)
+		return;
+	if (!attachrid(.@aid)) {
+		callsub S_HeadBack, "The head has been left lying on the heath. The Rider carries it back to the Great Barrow.";
+		return;
+	}
+	.@here = strcharinfo(3) == .Map$;
+	.@alive = Hp > 0;
+	.@first = checkquest(94020) == 1;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.@here && .@alive)
+		sc_start SC_SLOWDOWN, 1500, .HeadSlow, 10000, SCSTART_NOAVOID;
+	detachrid;
+	if (!.Steps) {
+		.ChaseFrom = .Now;
+		.Stuck = 0;
+		.SaysNext = .Now + 4;
+		mapannounce .Map$, "Somebody has the Rider's head! Hooves in the mist, coming closer.", bc_map, 0xFF8844;
+	}
+	if (.Steps) {
+		.@last = .Steps - 1;
+		.@gone = distance(.@x, .@y, .TrailX[.@last], .TrailY[.@last]) > .Jump;
+	}
+	if (!.@here || !.@alive || .@gone) {
+		callsub S_HeadBack, .@here && .@gone ? "The head doesn't hold with magic. It's back in the Great Barrow." :
+			"The Rider has his head again, and carries it back to the Great Barrow.";
+		return;
+	}
+	.TrailX[.Steps] = .@x;
+	.TrailY[.Steps] = .@y;
+	.Steps++;
+	if (.Now >= .SaysNext) {
+		.SaysNext = .Now + 9;
+		showscript "Rider's Head : " + .HeadSays$[rand(getarraysize(.HeadSays$))], .@aid, AREA;
+	}
+	if (.Now < .ChaseFrom + .HeadStart)
+		return;
+	if (!.Rider) {
+		.@at = callsub(S_Behind, .@x, .@y, .Lead - 4);
+		callsub S_Mount, .@at / 1000, .@at % 1000;
+		setunitdata .Rider, UMOB_DMGIMMUNE, 1;
+		setunitdata .Rider, UMOB_MODE, getmonsterinfo(31030, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST |
+			MD_CASTSENSORIDLE | MD_CASTSENSORCHASE) | MD_NORANDOMWALK;
+		if (attachrid(.@aid)) {
+			dispbottom "The Rider is behind you. He can't be hurt: get to the coffin on Execution Hill (312, 138).",
+				0xFF8844;
+			detachrid;
+		}
+	}
+	getunitdata .Rider, .@mob;
+	.@rx = .@mob[UMOB_X];
+	.@ry = .@mob[UMOB_Y];
+	.@gap = distance(.@x, .@y, .@rx, .@ry);
+	if (.@gap <= 1) {
+		unittalk .Rider, "Headless Rider : *swings once, and picks up what falls*";
+		callfunc "F_Struck", .@aid, .CaughtHurt, "He has you, and he has his head. The Great Barrow is still open: " +
+			"try again.";
+		callsub S_HeadBack, "The Rider has his head again, and carries it back to the Great Barrow.";
+		return;
+	}
+	.Stuck = .@rx == .RideX && .@ry == .RideY ? .Stuck + 1 : 0;
+	.RideX = .@rx;
+	.RideY = .@ry;
+	if (.@gap > .Lead || .Stuck >= 3) {
+		.@at = callsub(S_Behind, .@x, .@y, .@gap > .Lead ? .Lead - 2 : 6);
+		unitwarp .Rider, .Map$, .@at / 1000, .@at % 1000;
+		.Stuck = 0;
+		showscript "Hooves, right behind you", .@aid, SELF;
+	}
+	.@speed = distance(.@x, .@y, .HillX, .HillY) <= .HillReach ? .RideHill : .@first ? .RideFirst : .RideSpeed;
+	if (.@mob[UMOB_SPEED] != .@speed)
+		setunitdata .Rider, UMOB_SPEED, .@speed;
+	if (.@gap <= 5 || .Stuck || distance(.@rx, .@ry, .RideToX, .RideToY) <= 6 || .@gap > .Lead) {
+		.RideToX = .@x;
+		.RideToY = .@y;
+		callfunc "F_WalkTo", .Rider, .@x, .@y;
+	}
+	return;
+
+// S_Mount <x>, <y>: the Rider is there, on his horse.
+S_Mount:
+	monster .Map$, getarg(0), getarg(1), "--ja--", 31030, 1, "", Size_Large;
+	.Rider = $@mobid[0];
+	setunitdata .Rider, UMOB_CLASS, .Mounted;
+	return;
+
+// S_Behind <x>, <y>, <cells>: the newest cell of the trail that's at least that far from the point, as x * 1000 + y, or
+// any free cell that far when the carrier hasn't moved.
+S_Behind:
+	for (.@s = .Steps - 1; .@s >= 0; .@s--)
+		if (distance(.TrailX[.@s], .TrailY[.@s], getarg(0), getarg(1)) >= getarg(2))
+			return .TrailX[.@s] * 1000 + .TrailY[.@s];
+	for (.@i = 0; .@i < 20; .@i++) {
+		getfreecell .Map$, .@fx, .@fy, getarg(0), getarg(1), getarg(2) + 2, getarg(2) + 2;
+		if (distance(.@fx, .@fy, getarg(0), getarg(1)) >= getarg(2))
+			break;
+	}
+	return .@fx * 1000 + .@fy;
+
+// S_HeadBack <text>: the head is back in the barrow, which stays open for another go.
+S_HeadBack:
+	if (.Rider) {
+		if (unitexists(.Rider))
+			removemonster .Rider;
+	}
+	.@aid = $@HeathCarrier;
+	.Rider = .Fight = .Steps = $@HeathHead = $@HeathCarrier = 0;
+	$@HeathOpen = .Now + $@HeathOpenFor;
+	mapannounce .Map$, getarg(0), bc_map, 0xC0C0E0;
+	if (attachrid(.@aid)) {
+		sc_end SC_SLOWDOWN;
+		callfunc "F_HeathMarks";
+		detachrid;
+	}
+	return;
+
+//===== The Headless Rider ===================================
+// S_Rider: a second of the fight, from when the head is in the coffin. Mounted, he charges along a line. On foot, he
+// reaches for his head now and then, and has some of his HP back if nobody stops him. At the end the axe falls where
+// players stand, while four Hanged Men watch, and come down if it falls next to them.
+S_Rider:
+	if ($@HeathPlaced) {
+		$@HeathPlaced = false;
+		callsub S_Dismount;
+		return;
+	}
+	if (!.Fight)
+		return;
+	if (unitexists(.Rider))
+		getunitdata .Rider, .@mob;
+	.@x = .@mob[UMOB_X];
+	.@y = .@mob[UMOB_Y];
+	.@gone = .@mob[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .@x, .@y, 18);
+	if (.@gone || !.@near && .Now >= .FightTill) {
+		for (.@k = 0; .@k < 4; .@k++) {
+			if (.Watch[.@k] && callfunc("F_Alive", .Watch[.@k]))
+				removemonster .Watch[.@k];
+			.Watch[.@k] = 0;
+		}
+		if (.@gone)
+			.Rider = .Fight = .Steps = $@HeathHead = 0;
+		else
+			callsub S_HeadBack, "The hill is empty. The Rider takes his head, and carries it back to the Great Barrow.";
+		return;
+	}
+	if (!.@near)
+		return;
+	.FightTill = .Now + .FightStays;
+	if (.Stage < 2 && .@mob[UMOB_HP] <= .@mob[UMOB_MAXHP] / 100 * .RiderMark[.Stage]) {
+		.Stage++;
+		.ChargeAt = .ReachTill = 0;
+		setunitdata .Rider, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .RiderMark[.Stage];
+		setunitdata .Rider, UMOB_MODE, getmonsterinfo(31030, MOB_MODE);
+		if (.Stage == 1) {
+			.ReachNext = .Now + 8;
+			setunitdata .Rider, UMOB_CLASS, .OnFoot;
+			setunitdata .Rider, UMOB_SPEED, .FootSpeed;
+			npctalk "Rider's Head : That was my HORSE. Get up. Get UP, man, use your feet!", "Rider's Coffin";
+		} else {
+			.AxeNext = .Now + 4;
+			npctalk "Rider's Head : Oh, now he remembers the axe. Mind your neck. I'd know.", "Rider's Coffin";
+			callsub S_Watchers;
+		}
+		return;
+	}
+	switch (.Stage) {
+	case 0:
+		if (.ChargeAt) {
+			if (.Now < .ChargeAt)
+				return;
+			.ChargeAt = 0;
+			callfunc "F_Line", .Map$, .@x, .@y, .ChargeX, .ChargeY, .ChargeHurt,
+				"The horse goes right over you. When it stamps, get off the marked line.";
+			unitwarp .Rider, .Map$, .ChargeX, .ChargeY;
+			setunitdata .Rider, UMOB_MODE, getmonsterinfo(31030, MOB_MODE);
+			return;
+		}
+		if (.Now < .ChargeNext)
+			return;
+		.ChargeNext = .Now + .ChargeEvery;
+		.ChargeAt = .Now + 2;
+		getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+		.@end = callfunc("F_LineMark", .Map$, .@x, .@y, .@px - .@x, .@py - .@y, 14, "#ghcharge");
+		.ChargeX = .@end / 1000;
+		.ChargeY = .@end % 1000;
+		callfunc "F_BossHold", .Rider;
+		unittalk .Rider, "Headless Rider : *the horse stamps*";
+		return;
+	case 1:
+		if (.ReachTill) {
+			.@stopped = .ReachHp - .@mob[UMOB_HP] >= .@mob[UMOB_MAXHP] / 100 * .ReachBreak ||
+				callfunc("F_Living", .Map$, .HillX, .HillY, 1);
+			if (!.@stopped && .Now < .ReachTill)
+				return;
+			.ReachTill = 0;
+			setunitdata .Rider, UMOB_MODE, getmonsterinfo(31030, MOB_MODE);
+			if (.@stopped) {
+				npctalk "Rider's Head : Ha! Butterfingers.", "Rider's Coffin";
+				return;
+			}
+			// No more than he had when he got off his horse
+			.@full = .@mob[UMOB_MAXHP] / 100 * .RiderMark[0];
+			.@hp = .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] / 100 * .ReachHeal;
+			setunitdata .Rider, UMOB_HP, .@hp > .@full ? .@full : .@hp;
+			npctalk "Rider's Head : Get your hands off my... oh. That does feel better.", "Rider's Coffin";
+			return;
+		}
+		if (.Now < .ReachNext)
+			return;
+		.ReachNext = .Now + .ReachEvery;
+		.ReachTill = .Now + .ReachLasts;
+		.ReachHp = .@mob[UMOB_HP];
+		callfunc "F_BossHold", .Rider;
+		specialeffect EF_LOCKON, AREA, "Rider's Coffin";
+		unittalk .Rider, "Headless Rider : *reaches for the coffin*";
+		npctalk "Rider's Head : He's reaching for me! Hit him! Or sit on the lid!", "Rider's Coffin";
+		return;
+	case 2:
+		if (.AxeAt && .Now >= .AxeAt) {
+			.AxeAt = 0;
+			for (.@i = 0; .@i < .Axes; .@i++) {
+				specialeffect EF_BOWLINGBASH, AREA, "#ghaxe" + .@i;
+				callfunc "F_Burst", .Map$, .AxeX[.@i], .AxeY[.@i], 2, .AxeHurt,
+					"The axe. When the ground is marked, get 3 cells away from it, and not toward the crowd.";
+				for (.@k = 0; .@k < 4; .@k++)
+					if (distance(.AxeX[.@i], .AxeY[.@i], .WatchX[.@k], .WatchY[.@k]) <= 4)
+						callsub S_Rouse, .@k, .@near;
+			}
+		} else if (!.AxeAt && .Now >= .AxeNext) {
+			.AxeNext = .Now + .AxeEvery;
+			.AxeAt = .Now + 2;
+			.Axes = callfunc("F_MarkPlayers", .Map$, .@x, .@y, 16, "#ghaxe", .AxeX, .AxeY);
+			unittalk .Rider, "Headless Rider : *the axe goes up*";
+		}
+		for (.@k = 0; .@k < 4; .@k++) {
+			if (!.Watch[.@k] || !callfunc("F_Alive", .Watch[.@k]))
+				continue;
+			getunitdata .Watch[.@k], .@man;
+			if (.@man[UMOB_HP] < .@man[UMOB_MAXHP])
+				callsub S_Rouse, .@k, .@near;
+		}
+		return;
+	}
+	return;
+
+// S_Dismount: the head is in the coffin, so the Rider fights for it: where he is when he was on its trail, or called
+// up.
+S_Dismount:
+	.@aid = $@HeathCarrier;
+	if (attachrid(.@aid)) {
+		sc_end SC_SLOWDOWN;
+		callfunc "F_HeathMarks";
+		detachrid;
+	}
+	$@HeathCarrier = 0;
+	$@HeathHead = 2;
+	.Fight = true;
+	.Stage = .ChargeAt = .ReachTill = .AxeAt = 0;
+	.FightTill = .Now + .FightStays;
+	.ChargeNext = .Now + 5;
+	if (.Rider && unitexists(.Rider))
+		unitwarp .Rider, .Map$, .HillX, .HillY - 5;
+	else
+		callsub S_Mount, .HillX, .HillY - 5;
+	getunitdata .Rider, .@mob;
+	setunitdata .Rider, UMOB_DMGIMMUNE, 0;
+	setunitdata .Rider, UMOB_SPEED, getmonsterinfo(31030, MOB_SPEED);
+	setunitdata .Rider, UMOB_MODE, getmonsterinfo(31030, MOB_MODE);
+	setunitdata .Rider, UMOB_HPMARK, .@mob[UMOB_MAXHP] / 100 * .RiderMark[0];
+	npctalk "Rider's Head : Home at last. Well? There he is. Somebody tell him we're CLOSED.", "Rider's Coffin";
+	mapannounce .Map$, "The Rider's head lies in its coffin on Execution Hill. Now he can be hurt.", bc_map, 0xFF8844;
+	return;
+
+// S_Watchers: four Hanged Men come up to the hill, and only look on.
+S_Watchers:
+	for (.@k = 0; .@k < 4; .@k++) {
+		monster .Map$, .WatchX[.@k], .WatchY[.@k], "--ja--", 31342, 1;
+		.Watch[.@k] = $@mobid[0];
+		setunitdata .Watch[.@k], UMOB_MODE,
+			getmonsterinfo(31342, MOB_MODE) & ~(MD_CANMOVE | MD_CANATTACK | MD_AGGRESSIVE);
+	}
+	return;
+
+// S_Rouse <watcher>, <player>: it has seen enough.
+S_Rouse:
+	.@gid = .Watch[getarg(0)];
+	if (!.@gid || !callfunc("F_Alive", .@gid))
+		return;
+	.Watch[getarg(0)] = 0;
+	setunitdata .@gid, UMOB_MODE, getmonsterinfo(31342, MOB_MODE) | MD_AGGRESSIVE;
+	unitattack .@gid, getarg(1);
+	return;
+
+//===== Follow the sack (94018) ==============================
+// A Grave Robber carries a sack south (.SackX[], .SackY[]), one at a time. .SackAt is the cell he walks to, and A4Sack
+// the last one he stopped to listen at: whoever loses him, or is seen, picks him up again there. He hears nothing for
+// the first .SackDeaf seconds, since the minimap leads players right to where he starts.
+S_SackComes:
+	if (.Now < .SackRest)
+		return;
+	.Tailer = getarg(0);
+	.SackAt = A4Sack;
+	.SackListen = .Now + 3;
+	.SackHears = .Now + .SackDeaf;
+	.SackClose = .SackLost = 0;
+	monster .Map$, .SackX[.SackAt], .SackY[.SackAt], "Robber with a Sack", 31341, 1;
+	.Sack = $@mobid[0];
+	setunitdata .Sack, UMOB_DMGIMMUNE, 1;
+	setunitdata .Sack, UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	setunitdata .Sack, UMOB_SPEED, 220;
+	dispbottom "There he is, with a sack. Stay 4 to 10 cells behind him, and hang back when he stops to listen.",
+		0xFFE0A0;
+	return;
+
+S_Sack:
+	if (!.Sack)
+		return;
+	if (!unitexists(.Sack)) {
+		.Sack = 0;
+		return;
+	}
+	getunitdata .Sack, .@mob;
+	.@sx = .@mob[UMOB_X];
+	.@sy = .@mob[UMOB_Y];
+	if (!attachrid(.Tailer))
+		.SackLost = 99;
+	else {
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@away = distance(.@x, .@y, .@sx, .@sy);
+		.SackClose = .Now >= .SackHears && .@away <= (.Now < .SackListen ? .SackEars : .SackNear) ? .SackClose + 1 : 0;
+		.SackLost = .@m$ != .Map$ || Hp <= 0 ? 99 : .@away > .SackFar ? .SackLost + 1 : 0;
+	}
+	if (.SackLost >= 4) {
+		if (.SackLost < 99)
+			dispbottom "You've lost him. He'll be by again in a moment, where your map shows it.", 0xFFAA66;
+		removemonster .Sack;
+		.Sack = 0;
+		.SackRest = .Now + 5;
+	} else if (.SackClose >= 2) {
+		dispbottom "He's heard you. Another one will be by in a moment, where your map shows it.", 0xFFAA66;
+		unittalk .Sack, "Robber with a Sack : Oi! Dig your OWN holes!";
+		setunitdata .Sack, UMOB_DMGIMMUNE, 0;
+		setunitdata .Sack, UMOB_MODE, getmonsterinfo(31341, MOB_MODE);
+		unitattack .Sack, .Tailer;
+		.Sack = 0;
+		.SackRest = .Now + 15;
+	} else if (distance(.@sx, .@sy, .SackX[.SackAt], .SackY[.SackAt]) <= 1) {
+		.SackAt++;
+		if (.SackAt >= getarraysize(.SackX)) {
+			removemonster .Sack;
+			.Sack = 0;
+			completequest 94018;
+			A4Paper = false;
+			setquest 94019;
+			getexp 130000, 110000;
+			callfunc "F_HeathMarks";
+			questinfo_refresh;
+			dispbottom "The sack goes into an empty house, and the robber with it. They've left a fire burning " +
+				"outside (140, 70).",
+				0xFFE0A0;
+		} else if (.SackAt % 5 == 0) {
+			A4Sack = .SackAt;
+			.SackListen = .Now + .SackListens;
+			callfunc "F_HeathMarks";
+			unittalk .Sack, "Robber with a Sack : *stops, and listens*";
+		}
+	}
+	if (playerattached())
+		detachrid;
+	if (.Sack && .Now >= .SackListen)
+		callfunc "F_WalkTo", .Sack, .SackX[.SackAt], .SackY[.SackAt];
+	return;
+
+//===== Moments
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_HeathMarks";
+	if (@heath)
+		end;
+	@heath = true;
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	end;
+
+OnMoment:
+	if (strcharinfo(3) != .Map$) {
+		@heath = false;
+		end;
+	}
+	addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
+	setarray .@line$,
+		"All the ropes creak at once. There's no wind.",
+		"A crow looks at you, then at the nearest gallows, then at you again.",
+		"Far off, somebody counts out loud. They stop at fourpence.",
+		"A small light comes toward you, thinks better of it, and runs.",
+		"Hooves, somewhere in the mist. They stop when you stop.";
+	dispbottom .@line$[rand(getarraysize(.@line$))], 0xFFE0A0;
+	end;
+}
+
+// The stones of the King's roof, the Rider's charge and his axe
+a4_fild01,1,1,0	script	#ghstone0	HIDDEN_NPC,{
+	end;
+}
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghstone1	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghstone2	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghcharge0	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghcharge1	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghcharge2	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghaxe0	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghaxe1	HIDDEN_NPC
+a4_fild01,1,1,0	duplicate(#ghstone0)	#ghaxe2	HIDDEN_NPC
+
+// F_HeathWants: where the attached player's quests send them, as bits: 1 to the Great Barrow for its King (94019), 2
+// there for the head (94020, and 94021 and 90301 without A4Head), 4 to the coffin, where a knock is enough. Whoever
+// wants something never has to wait for it.
+function	script	F_HeathWants	{
+	.@wants = checkquest(94019) == 1 && checkquest(94019, HUNTING) != 2;
+	if (checkquest(94020) == 1)
+		.@wants |= 2;
+	if (checkquest(94021) == 1 && checkquest(94021, HUNTING) != 2 ||
+		checkquest(90301) == 1 && checkquest(90301, HUNTING) != 2)
+		.@wants |= A4Head ? 4 : 2;
+	return .@wants;
+}
+
+// F_HeathMarks: what the attached player looks for on the heath, on their minimap.
+function	script	F_HeathMarks	{
+	if (strcharinfo(3) != "a4_fild01")
+		return;
+	callfunc "F_SpotMarks", "Fresh Grave#gh", 5, checkquest(94017) == 1 ? 31 & ~A4Graves : 0, 600, 0xC060FF;
+	callfunc "F_SpotMarks", "Gibbet#gh", 6, checkquest(94022) == 1 && A4Gibbet < 100 ? 63 & ~A4Cages : 0, 605, 0xFF8888;
+	// Mounds only once there's something to bury
+	.@carried = A4Goods & 31 & ~(A4Goods >> 5);
+	callfunc "F_SpotMarks", "Old Mound#gh", 5, checkquest(94023) == 1 && .@carried ? 31 & ~(A4Goods >> 5) : 0, 611,
+		0xE0C080;
+	viewpoint checkquest(94024) == 1 && A4Lads < 3 ? 1 : 2, 104, 268, 616, 0xFFE0A0;
+	.@wants = callfunc("F_HeathWants");
+	.@carries = $@HeathCarrier == getcharid(3);
+	viewpoint !.@carries && .@wants & 3 ? 1 : 2, 98, 138, 617, 0xFFFFFF;
+	viewpoint .@carries || .@wants & 4 ? 1 : 2, 312, 138, 618, 0xFF4444;
+	viewpoint checkquest(94018) == 1 ? 1 : 2, getelementofarray(getvariableofnpc(.SackX, "GallowsHeath"), A4Sack),
+		getelementofarray(getvariableofnpc(.SackY, "GallowsHeath"), A4Sack), 619, 0xFF8800;
+	viewpoint checkquest(94019) == 1 && !A4Paper ? 1 : 2, 140, 70, 620, 0xFF8800;
+	return;
+}
+
+// F_GallowsKill: a hook of killhook.txt. The Barrow King's death opens his barrow, the Rider's sends him to rest, and a
+// Grave Robber may have one of Lark's grave goods (94023, A4Goods).
+function	script	F_GallowsKill	{
+	if (strcharinfo(3) != "a4_fild01")
+		return;
+	.@mob = getarg(0);
+	.@now = gettimetick(2);
+	if (.@mob == 31400) {
+		$@HeathOpen = .@now + $@HeathOpenFor;
+		$@HeathKnock = .@now + $@HeathKingRest;
+		mapannounce "a4_fild01", "The Barrow King is down, and the Great Barrow stands open. Something in there is " +
+			"talking to itself.",
+			bc_map, 0xC0C0E0;
+	} else if (.@mob == 31030) {
+		$@HeathRest = .@now + $@HeathRiderRest;
+		mapannounce "a4_fild01", "The Headless Rider is down. On Execution Hill, a head asks who's going to pay for " +
+			"this.", bc_map,
+			0xC0C0E0;
+	} else if (.@mob != 31341)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (.@mob == 31341) {
+			.@have = A4Goods & 31;
+			if (checkquest(94023) != 1 || .@have == 31 || rand(100) >= 35)
+				continue;
+			for (.@k = 0; .@have & 1 << .@k; .@k++);
+			A4Goods |= 1 << .@k;
+			dispbottom "Honest Digging: the robber had a " + $@HeathGoods$[.@k] + ". " + (.@k + 1) + " of 5." +
+				(.@k == 4 ? " That's all of them." : ""), 0xFFE0A0;
+		} else if (.@mob == 31030)
+			A4Head = false;
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+//===== The Great Barrow and the coffin ======================
+// The King comes out for a knock, 10 minutes after his last death, or for 15 Hallowed Earth. The head is there while
+// the barrow stands open, 20 minutes after the Rider's last death, or for 15 Cleaver Shards. A quest for either needs
+// no wait.
+a4_fild01,98,138,4	script	Great Barrow	CLEAR_NPC,{
+	.@now = gettimetick(2);
+	.@wants = callfunc("F_HeathWants");
+	if ($@HeathKing || $@HeathKnocked) {
+		mes "The door's open, and he's out here with you.";
+		close;
+	}
+	if ($@HeathHead) {
+		mes $@HeathHead == 1 ? "The hollow behind the door is empty. Somebody's running with it." :
+			"The hollow behind the door is empty. The head is in its coffin on Execution Hill, and so much for the " +
+			"quiet.";
+		close;
+	}
+	.@open = $@HeathOpen > .@now;
+	.@gone = .@open && $@HeathRest > .@now && !(.@wants & 6);
+	.@wait = $@HeathKnock > .@now && !(.@wants & 1);
+	if (!.@open)
+		mes "A door of black stone, twice as tall as you. Somebody has carved a crown over it, and somebody else has " +
+			"been at the crown with a chisel.";
+	else if (.@gone) {
+		mes "The door's open. Behind it there's a hollow in the stone, the size of a crown, with nothing in it.";
+		mes "^777777(The head is back in " + callfunc("F_InsertPlural", ($@HeathRest - .@now + 59) / 60, "minute") +
+			", or at once for 15 " + getitemname(60136) + "s. You have " + F_Have(60136) + ".)^000000";
+	} else {
+		mes "The door's open. Behind it there's a hollow in the stone, the size of a crown. There's a " +
+			"^0000FFhead^000000 in it. It opens one eye.";
+		mes "\"You'll want to ^0000FFrun^000000,\" it says. \"Over the road, and up the hill in the east. He'll be " +
+			"right behind us.\"";
+	}
+	if (.@open)
+		mes "^777777(The head makes you slower. The Headless Rider comes after it, and can't be hurt until it's in " +
+			"the coffin at 312, 138. Teleporting loses it.)^000000";
+	if (.@wait)
+		mes "^777777(The Barrow King answers in " +
+			callfunc("F_InsertPlural", ($@HeathKnock - .@now + 59) / 60, "minute") + ", or at once for 15 " +
+			getitemname(60134) + " on his doorstep. You have " + F_Have(60134) + ".)^000000";
+	else
+		mes "^777777(The Barrow King answers a knock. " + callfunc("F_PowerLine", 75, 77) + ")^000000";
+	if (.@open && !.@gone)
+		.@head$ = "Take the head";
+	else if (.@open && F_Have(60136) >= 15)
+		.@head$ = "Leave 15 " + getitemname(60136) + "s for the head";
+	if (!.@wait)
+		.@knock$ = "Knock";
+	else if (F_Have(60134) >= 15)
+		.@knock$ = "Leave 15 " + getitemname(60134) + " and knock";
+	if (.@head$ == "" && .@knock$ == "")
+		close;
+	next;
+	switch (select(.@head$, .@knock$, "Not now")) {
+	case 1:
+		if ($@HeathHead || $@HeathKing || $@HeathKnocked || $@HeathOpen <= gettimetick(2)) {
+			mes "The barrow isn't what it was a moment ago. Look again.";
+			close;
+		}
+		if (.@gone && $@HeathRest > gettimetick(2)) {
+			F_Take(60136, 15);
+			$@HeathRest = 0;
+			mes "^777777Something rolls into the hollow.^000000 \"Already?\" says the ^0000FFhead^000000. \"Well. " +
+				"Run.\"";
+		}
+		close2;
+		progressbar "FFCC66", 5;
+		if ($@HeathHead || $@HeathKing || $@HeathKnocked || $@HeathOpen <= gettimetick(2))
+			end;
+		$@HeathHead = 1;
+		$@HeathCarrier = getcharid(3);
+		callfunc "F_HeathMarks";
+		end;
+	case 2:
+		close2;
+		if ($@HeathKing || $@HeathKnocked || $@HeathHead)
+			end;
+		if (.@wait)
+			F_Take(60134, 15);
+		$@HeathKnocked = true;
+		end;
+	}
+	close;
+
+// A "!" leads a player whose quest needs the King or the head here.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "callfunc(\"F_HeathWants\") & 3";
+	end;
+}
+
+// A4Head is true from when a character has put the head in here until they beat the Rider: until then they can call him
+// up again without another run.
+a4_fild01,312,138,4	script	Rider's Coffin	4_NFCOFFIN,{
+	if ($@HeathCarrier == getcharid(3)) {
+		progressbar "FFCC66", 2;
+		if ($@HeathCarrier != getcharid(3))
+			end;
+		A4Head = true;
+		$@HeathPlaced = true;
+		if (checkquest(94020) == 1) {
+			completequest 94020;
+			setquest 94021;
+			getexp 130000, 110000;
+		}
+		questinfo_refresh;
+		end;
+	}
+	if ($@HeathHead == 2) {
+		mes "The coffin isn't empty anymore. \"Don't look at me,\" the head says. \"Look at ^0000FFhim^000000.\"";
+		close;
+	}
+	mes "A coffin, open and empty. It's a good one, and far too short. Carved into the lid: FOR THE HEADSMAN, WITH " +
+		"THE CITY'S THANKS.";
+	if ($@HeathHead || !A4Head)
+		close;
+	.@rests = $@HeathRest - gettimetick(2);
+	if (.@rests > 0 && !(callfunc("F_HeathWants") & 4)) {
+		mes "^777777(The Rider's had enough for now. He'll hear a knock again in " +
+			callfunc("F_InsertPlural", (.@rests + 59) / 60, "minute") + ".)^000000";
+		close;
+	}
+	mes "He has his head back, for now. But he knows where you brought it, and that lid will carry a " +
+		"^0000FFknock^000000 a long way.";
+	next;
+	if (select("Knock on the lid:Leave") == 2)
+		close;
+	close2;
+	if ($@HeathHead)
+		end;
+	$@HeathHead = 2;
+	$@HeathPlaced = true;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "callfunc(\"F_HeathWants\") & 4";
+	end;
+}
+
+//===== Sexton Mabry =========================================
+// The Headsman's Due: Fresh Digging (94017, A4Graves), Follow the Sack (94018, A4Sack), The Paid Diggers (94019,
+// A4Paper), The First Run (94020) and The Axe (94021). Lanterns Home (94024, A4Lads). Afterward he makes the Headsman
+// set, and two uniques.
+a4_fild01,128,246,4	script	Sexton Mabry	4_M_OLDFRIAR,{
+	mes "[Sexton Mabry]";
+	if (checkquest(94017) == 1 && A4Graves == 31) {
+		completequest 94017;
+		getexp 110000, 90000;
+		A4Sack = 0;
+		setquest 94018;
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+		mes "Measuring ^0000FFheads^000000. With string. ^777777Mabry takes his hat off, feels around his own, and " +
+			"puts the hat back on.^000000";
+		next;
+		mes "[Sexton Mabry]";
+		mes "You measure a head for a hat or a ^0000FFcrown^000000, and nobody digs for hats. There's one crown on " +
+			"this heath, and it isn't in any grave of mine.";
+		mes "One of them comes past the old graves south of here (116, 210) with a ^0000FFsack^000000. Every night, " +
+			"same way. Follow him. Don't catch him. I want to know who he's working ^0000FFfor^000000.";
+		next;
+		mes "[Sexton Mabry]";
+		mes "Four to ten cells behind him, I'd say. And when he stops to listen, stay well back. A man with a sack " +
+			"like that listens a lot.";
+		close;
+	}
+	if (checkquest(94019) == 1 && A4Paper && checkquest(94019, HUNTING) == 2) {
+		completequest 94019;
+		getexp 150000, 125000;
+		setquest 94020;
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+		mes "He's down? He'll get up again, they always do. Kings. And what was behind the door, with the crown gone?";
+		mes "^777777You tell him. Mabry sits down on somebody's gravestone.^000000";
+		next;
+		mes "[Sexton Mabry]";
+		mes "So that's where they put him. We had a ^0000FFheadsman^000000 here, before the ropes. Forty years, and " +
+			"the city never paid him. When he sent them the bill, they gave him his own ^0000FFaxe^000000. And hid " +
+			"the head under a king, so he couldn't ask again.";
+		mes "He isn't hunting anybody, you know. He's looking for his head, so he can go and ask for his " +
+			"^0000FFmoney^000000.";
+		next;
+		mes "[Sexton Mabry]";
+		mes "The head has to go back where they took it off. ^0000FFExecution Hill^000000, over the road and south. " +
+			"There's a coffin up there with his name on it. Put it in, and he'll get down off that horse.";
+		mes "He'll be behind you the whole way. He wears a ^0000FFhelmet^000000, for the look of it, but there's " +
+			"nothing in it, and you can't hurt him: there's nobody ^0000FFhome^000000. Mind the trees on the road. " +
+			"If he gets you, he only wants the head. Go back and take it again.";
+		close;
+	}
+	if (checkquest(94021) == 1 && checkquest(94021, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 94021;
+		callfunc "F_QuestReward", 94021, 70, 78;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 1, 600, "The Headsman's Due";
+		getexp 380000, 320000;
+		questinfo_refresh;
+		mes "^777777You hold up the head. It looks around the chapel with some interest, and then at the " +
+			"furnace.^000000";
+		mes "\"Oh, very nice,\" it says. \"And who do I send the bill to?\"";
+		next;
+		mes "[Sexton Mabry]";
+		mes "^777777It doesn't take long. Mabry takes his hat off for it.^000000";
+		mes "He'll be back. I give it an evening. You can burn a head, but you can't burn what you " +
+			"^0000FFowe^000000, and the city still owes him.";
+		next;
+		mes "[Sexton Mabry]";
+		mes "And there's somebody who knows that better than I do. \"^0000FFB.^000000\" He doesn't want a crown to " +
+			"wear. That old king in the barrow was the first of the line, and the ^0000FFPale King^000000 is the " +
+			"last. Whoever holds that crown can send him a bill, too.";
+		mes "^0000FFB.^000000 went west with it, into the ^0000FFWeeping Fields^000000. Here. This was in the " +
+			"coffin, and it isn't the headsman's size.";
+		next;
+		mes "[Sexton Mabry]";
+		mes "And come by when you've got pieces of the Rider and that old king lying around. I used to sew for the " +
+			"headsman.";
+		close;
+	}
+	if (checkquest(94024) == 1 && A4Lads >= 3) {
+		callfunc "F_SideDone", 94024, "#HeathLegacy", 2, 100, "Lanterns Home";
+		getexp 200000, 170000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290020;	// Lamplighter
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+		mes "Three of them. Asleep in the front pew, all in a row. There hasn't been a pew there in ^0000FFsixty " +
+			"years^000000, but they don't seem to mind.";
+		mes "Take this. It was in the poor box, and there's nobody poorer here than the poor box. ^777777(You've " +
+			"earned the title Lamplighter: it's in your achievements.)^000000";
+		close;
+	}
+	if (checkquest(94017) == -1) {
+		mes "I bury what they hang. Thirty-one years. Nobody has ever thanked me, but then nobody has ever " +
+			"complained, either.";
+		if (BaseLevel < 72)
+			close;
+		next;
+		mes "[Sexton Mabry]";
+		mes "And now somebody's digging them ^0000FFup^000000 again. Five this week. Not for rings: they leave the " +
+			"rings. I'd go and look, but I've got old knees and a lot of imagination.";
+		mes "^777777(" + callfunc("F_PowerLine", 73, 77) + ")^000000";
+		next;
+		if (select("I'll look:Not now") == 2)
+			close;
+		A4Graves = 0;
+		setquest 94017;
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+		mes "[Sexton Mabry]";
+		mes "Five ^0000FFfresh graves^000000, and your map has them. Look at what they took, and at what they " +
+			"didn't. And if one's still moving, it's probably only the man with the shovel.";
+		close;
+	}
+	.@done = checkquest(94021) == 2;
+	while (1) {
+		switch (select("The Headsman's Due", checkquest(94024) == 2 ? "" : "The lights on the heath", "This heath",
+			.@done ? "The headsman's clothes" : "", "Leave")) {
+		case 1:
+			mes "[Sexton Mabry]";
+			if (checkquest(94017) == 1)
+				mes "You've looked at " + callfunc("F_BitCount", A4Graves) + " of the 5. The rest are on your map.";
+			else if (checkquest(94018) == 1)
+				mes "The one with the ^0000FFsack^000000. He starts at the old graves, south of here, and if you've " +
+					"lost him on the way, that's where he'll be by again. Your map shows it. Four to ten cells " +
+					"behind him.";
+			else if (checkquest(94019) == 1)
+				mes A4Paper ? "A crown from the ^0000FFGreat Barrow^000000. And they broke in. Then he's awake, and " +
+					"he knows it's gone. Knock (98, 138), and put him back to bed. Then we'll see what they left." :
+					"They've got a fire by the empty house, in the south (140, 70). If they work for somebody, " +
+					"there's ^0000FFpaper^000000. There's always paper.";
+			else if (checkquest(94020) == 1)
+				mes "Knock on the Great Barrow, take the ^0000FFhead^000000, and don't stop until you're up on " +
+					"Execution Hill (312, 138). It talks. Don't argue with it, you'll want the breath.";
+			else if (checkquest(94021) == 1)
+				mes "The head's been in its coffin, so he knows the way down now. If he's gone back to riding, " +
+					"^0000FFknock^000000 on the lid. And then it's him or you.";
+			else
+				mes "I saw him last night, riding. He lifted his helmet to me. There was nothing ^0000FFunder^000000 " +
+					"it, but I nodded anyway.";
+			break;
+		case 2:
+			mes "[Sexton Mabry]";
+			if (checkquest(94024) == 1) {
+				mes "You've got " + A4Lads + " of 3 in. They run straight away from you, so you want to be on the " +
+					"^0000FFfar^000000 side of them. The chapel's door is on its south side.";
+				break;
+			}
+			mes "Lads. They walked ahead of the carts with a lantern, so the horses could see the edge. And one " +
+				"night nobody called them ^0000FFin^000000.";
+			mes "They should be in the chapel. They won't come to me, and they won't come to you: they " +
+				"^0000FFrun^000000. So mind where you stand when they do. Three would be a start.";
+			next;
+			if (select("I'll get them in:Not now") == 2)
+				break;
+			A4Lads = 0;
+			setquest 94024;
+			callfunc "F_HeathMarks";
+			mes "[Sexton Mabry]";
+			mes "The chapel's the one without a roof, right behind me (104, 268). Don't hit them. They hit " +
+				"^0000FFback^000000, and then you've got a cross child ^0000FFand^000000 a bruise.";
+			break;
+		case 3:
+			mes "[Sexton Mabry]";
+			mes "The ^0000FFtrees^000000 on the road don't walk, but they've got a long arm. When a rope swings, be " +
+				"somewhere else. In the east there's the ^0000FFDrop^000000, where the hanged men come down, and the " +
+				"hill. South of here, the ^0000FFBarrows^000000.";
+			mes "And if you see one with a grave's worth of cold around it, a ^0000FFGravebound^000000 one: nothing " +
+				"that stands near it will die before it does. So see to that one first. Or last, if you like a " +
+				"crowd.";
+			break;
+		case 4:
+			mes "[Sexton Mabry]";
+			mes "He'd never wear the same thing twice, for the smell. I can make his ^0000FFhood, apron and " +
+				"boots^000000. What's left of the king's crown would make a ^0000FFcirclet^000000, if you aren't " +
+				"proud. And his axe only needs a new handle.";
+			next;
+			.@g = callfunc("F_TradeFor", "Sexton Mabry", .Gear, .Recipe$);
+			if (.@g < 0)
+				close;
+			callfunc "F_GetUnique", .Gear[.@g];
+			mes "[Sexton Mabry]";
+			mes "There. I've washed it twice. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+			close;
+		default:
+			close;
+		}
+		next;
+		mes "[Sexton Mabry]";
+		mes "Anything else?";
+	}
+
+OnInit:
+	// Barrow Circlet and Severance, then the Headsman set
+	setarray .Gear, 61808, 61809, 62078, 62079, 62080;
+	setarray .Recipe$, "60875 3 60134 25 60135 20", "60876 3 60136 30 7218 30", "60876 1 60135 25 7218 20",
+		"60876 1 60875 1 60136 25", "60875 2 60134 25 7218 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 72 && checkquest(94017) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94017) == 1 && A4Graves == 31";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94019) == 1 && A4Paper && checkquest(94019, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94021) == 1 && checkquest(94021, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94024) == 1 && A4Lads >= 3";
+	end;
+}
+
+// Fresh Digging: five graves, and somebody's still in two of them (A4Graves, a bit for each).
+a4_fild01,96,290,4	script	Fresh Grave#gh0	MOB_TOMB,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94017) != 1 || A4Graves & 1 << .@k) {
+		mes "Somebody has dug here, and not to put anything in.";
+		close;
+	}
+	switch (.@k) {
+	case 0:
+		mes "The lid has been pried up at the ^0000FFhead^000000 end, and only there. Both coins are still on the " +
+			"eyes.";
+		break;
+	case 1:
+		mes "There's a shovel stuck in the dirt. There are ^0000FFhands^000000 on the shovel.";
+		break;
+	case 2:
+		mes "A wedding ring, a good one, still on the finger. Around the skull somebody has laid a piece of " +
+			"^0000FFstring^000000, and cut it to length.";
+		break;
+	case 3:
+		mes "The dirt moves before you've touched it.";
+		break;
+	case 4:
+		mes "A note, under a stone: ^777777Not this one either. Too small. Try the kings.^000000";
+		break;
+	}
+	close2;
+	A4Graves |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A4Graves);
+	dispbottom "Fresh Digging: " + .@n + " of 5 graves." + (.@n == 5 ? " They're measuring heads. Tell Sexton Mabry." :
+		""),
+		0xFFE0A0;
+	callfunc "F_HeathMarks";
+	questinfo_refresh;
+	if (.@k == 1 || .@k == 3) {
+		getmapxy .@m$, .@x, .@y, BL_NPC;
+		areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31341, 2;
+		for (.@i = 0; .@i < 2; .@i++)
+			unitattack $@mobid[.@i], getcharid(3);
+		unittalk $@mobid[0], "Grave Robber : This one's TAKEN.";
+	}
+	end;
+}
+a4_fild01,90,209,4	duplicate(Fresh Grave#gh0)	Fresh Grave#gh1	MOB_TOMB
+a4_fild01,321,279,4	duplicate(Fresh Grave#gh0)	Fresh Grave#gh2	MOB_TOMB
+a4_fild01,84,88,4	duplicate(Fresh Grave#gh0)	Fresh Grave#gh3	MOB_TOMB
+a4_fild01,356,219,4	duplicate(Fresh Grave#gh0)	Fresh Grave#gh4	MOB_TOMB
+
+// The Paid Diggers (94019): what they've left by their fire.
+a4_fild01,140,70,4	script	Robbers' Fire	4_BONFIRE,{
+	if (checkquest(94019) != 1) {
+		mes "A small fire, and three shovels leaning on each other like friends.";
+		close;
+	}
+	mes "A contract, folded into a boot to keep it dry. ^777777\"One crown, iron, from the Great Barrow. Whatever " +
+		"else you find is yours. For the file of our client on the Pale Throne. Half now.\"^000000";
+	mes "It's signed with a ^0000FFB^000000, and the seal is an open ledger.";
+	next;
+	mes "Under it, in pencil: ^777777\"Got it. HE WOKE UP. Three of us didn't get out. We'll have the other half " +
+		"NOW.\"^000000";
+	mes "And under that, in the first hand again: ^777777\"Paid to the one remaining.\"^000000";
+	if (A4Paper)
+		close;
+	close2;
+	A4Paper = true;
+	dispbottom checkquest(94019, HUNTING) == 2 ? "B. has the crown, and the Barrow King is down. Tell Sexton Mabry." :
+		"B. has the crown, and the Barrow King is awake. Knock on the Great Barrow (98, 138).", 0xFFE0A0;
+	callfunc "F_HeathMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94019) == 1 && !A4Paper";
+	end;
+}
+
+//===== Cut Him Down =========================================
+// Widow Hatchell's quest (94022): her husband hangs on one of the six gibbets along the Hanging Road. A4Gibbet is
+// which, and 100 once he's down. A4Cages has a bit for each one looked at.
+a4_fild01,334,262,4	script	Widow Hatchell	4_F_KHELLY,{
+	mes "[Widow Hatchell]";
+	switch (checkquest(94022)) {
+	case -1:
+		mes "They cut them down on Fridays. I've been here for eleven Fridays. They're always very " +
+			"^0000FFsorry^000000.";
+		if (BaseLevel < 72)
+			close;
+		next;
+		mes "[Widow Hatchell]";
+		mes "My Edwin's up there, on one of the six ^0000FFgibbets^000000 along the road. He's got my ribbon around " +
+			"his wrist. A ^0000FFred^000000 one. He stole a horse. It was ^0000FFour^000000 horse. He'd sold it, and " +
+			"then he missed it.";
+		mes "The trees don't like anybody near him, and I'm not as quick as I was. ^777777(" + callfunc("F_PowerLine",
+			73, 77) +
+			")^000000";
+		next;
+		if (select("I'll cut him down:Not now") == 2)
+			close;
+		A4Gibbet = rand(6);
+		A4Cages = 0;
+		setquest 94022;
+		callfunc "F_HeathMarks";
+		questinfo_refresh;
+		mes "[Widow Hatchell]";
+		mes "You'll need to ^0000FFstand still^000000 for it. Six seconds, with a good knife. I've timed it. See to " +
+			"the trees first, or they'll have you off him again.";
+		close;
+	case 1:
+		if (A4Gibbet < 100) {
+			mes "A red ribbon, around his wrist. You've looked at " + callfunc("F_BitCount", A4Cages) + " of the 6.";
+			close;
+		}
+		callfunc "F_SideDone", 94022, "#HeathLegacy", 4, 100, "Cut Him Down";
+		callfunc "F_GetUnique", 61810;	// Hatchell's Ribbon
+		getexp 200000, 170000;
+		questinfo_refresh;
+		mes "He came by. Last night. He didn't stop, they don't, but he ^0000FFslowed down^000000.";
+		next;
+		mes "[Widow Hatchell]";
+		mes "And this morning the ribbon was on my step. Washed. He never washed a thing in his life. You have it. " +
+			"It'll keep the ^0000FFropes^000000 off you. I've got what I came for.";
+		close;
+	default:
+		mes "I'll stay until Friday. I want to see their ^0000FFfaces^000000.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 72 && checkquest(94022) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94022) == 1 && A4Gibbet == 100";
+	end;
+}
+
+a4_fild01,176,250,4	script	Gibbet#gh0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94022) != 1 || A4Gibbet == 100) {
+		mes "The cage turns a little, to look at you.";
+		close;
+	}
+	if (!(A4Cages & 1 << .@k)) {
+		A4Cages |= 1 << .@k;
+		callfunc "F_HeathMarks";
+	}
+	if (.@k != A4Gibbet) {
+		setarray .@line$,
+			"Bare wrists. Somebody has put a hat on him, and it suits him.",
+			"The card says COINER. Somebody has thrown him a copper, for the joke.",
+			"Nobody in it. The door's been opened from the ^0000FFinside^000000.",
+			"A ribbon! ^0000FFBlue^000000, though, and around the crow.",
+			"He's got a wooden hand, on a string. No ribbon.",
+			"Two of them, in one cage. They've had time to make up.";
+		mes .@line$[.@k];
+		close;
+	}
+	mes "A ^0000FFred ribbon^000000, around the left wrist, tied in a bow. To cut him down, you'd have to stand right " +
+		"under the cage and keep still for 6 seconds.";
+	getmapxy .@m$, .@gx, .@gy, BL_NPC;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, .@gx, .@gy) > 2)
+		close;
+	next;
+	if (select("Cut him down:Leave him") == 2)
+		close;
+	close2;
+	progressbar "FF8888", 6;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, .@gx, .@gy) > 2) {
+		dispbottom "A noose has pulled you off him. See to the trees first.", 0xFFAA66;
+		end;
+	}
+	A4Gibbet = 100;
+	callfunc "F_HeathMarks";
+	questinfo_refresh;
+	dispbottom "Cut Him Down: he lands on his feet, straightens his coat, and walks off east. Tell Widow Hatchell.",
+		0xFFE0A0;
+	end;
+}
+a4_fild01,206,244,4	duplicate(Gibbet#gh0)	Gibbet#gh1	CLEAR_NPC
+a4_fild01,220,213,4	duplicate(Gibbet#gh0)	Gibbet#gh2	CLEAR_NPC
+a4_fild01,244,232,4	duplicate(Gibbet#gh0)	Gibbet#gh3	CLEAR_NPC
+a4_fild01,256,213,4	duplicate(Gibbet#gh0)	Gibbet#gh4	CLEAR_NPC
+a4_fild01,277,224,4	duplicate(Gibbet#gh0)	Gibbet#gh5	CLEAR_NPC
+
+//===== Honest Digging =======================================
+// Lark's quest (94023): five grave goods back from the Grave Robbers (F_GallowsKill), and each to the mound it came out
+// of. A4Goods has a bit for each one found, and 5 bits further up for each one buried.
+a4_fild01,118,198,4	script	Lark	4_M_THIEF_RUMIN,{
+	mes "[Lark]";
+	switch (checkquest(94023)) {
+	case -1:
+		mes "I used to rob these. I've stopped. You can tell by the ^0000FFshovel^000000: I'm filling holes in.";
+		if (BaseLevel < 72)
+			close;
+		next;
+		mes "[Lark]";
+		mes "I put back everything I still had. But there's five things I'd already sold, and the fellows who bought " +
+			"them are out there with them right now. A " + $@HeathGoods$[0] + ", a " + $@HeathGoods$[1] + ", a " +
+			$@HeathGoods$[2] + ", a " + $@HeathGoods$[3] +
+			" and a " + $@HeathGoods$[4] + ".";
+		mes "^777777(" + callfunc("F_PowerLine", 73, 77) + ")^000000";
+		next;
+		if (select("I'll get them back:Not now") == 2)
+			close;
+		A4Goods = 0;
+		setquest 94023;
+		questinfo_refresh;
+		mes "[Lark]";
+		mes "Off the ^0000FFGrave Robbers^000000. Then each one goes back where it ^0000FFbelongs^000000: five " +
+			"mounds, five stones. I'd do it, but I can't read, and I didn't ask whose they were. That's sort of the " +
+			"whole problem with me.";
+		close;
+	case 1:
+		if (A4Goods != 1023) {
+			mes "You've got back " + callfunc("F_BitCount", A4Goods & 31) + " of the 5, and " + callfunc("F_BitCount",
+				A4Goods >> 5) +
+				" are in the ground again. Each mound has a ^0000FFstone^000000 with something on it. I always " +
+				"thought they were prices.";
+			close;
+		}
+		callfunc "F_SideDone", 94023, "#HeathLegacy", 8, 100, "Honest Digging";
+		callfunc "F_GetUnique", 61811;	// Lark's Shovel
+		getexp 200000, 170000;
+		questinfo_refresh;
+		mes "All five? And all in the right mounds? ^777777Lark looks at the shovel for a while.^000000";
+		mes "You have it. I keep finding I've ^0000FFstarted^000000 something with it.";
+		close;
+	default:
+		mes "I've got a real job now. I carry things ^0000FFto^000000 graves. It's the same walk, but people wave.";
+		close;
+	}
+
+OnInit:
+	// In the order the robbers have them, and as the mounds' stones are numbered
+	setarray $@HeathGoods$, "bone comb", "bronze mirror", "clay horse", "loom weight", "drinking horn";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 72 && checkquest(94023) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94023) == 1 && A4Goods == 1023";
+	end;
+}
+
+a4_fild01,76,128,4	script	Old Mound#gh0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	setarray .@line$,
+		"HER HAIR REACHED THE FLOOR, AND SHE WAS NEVER LATE.",
+		"THE FAIREST OF THE VALLEY. SHE CHECKED.",
+		"HE WAS SIX, AND HE RODE EVERYTHING.",
+		"SHE MADE THE SHIRTS OF THREE KINGS, AND SAID ALL THREE WERE FAT.",
+		"HE NEVER SPILLED A DROP.";
+	mes "A stone, set into the mound. ^777777" + .@line$[.@k] + "^000000";
+	.@have = A4Goods & 31 & ~(A4Goods >> 5);
+	if (checkquest(94023) != 1 || !.@have)
+		close;
+	if (A4Goods & 32 << .@k) {
+		mes "The dirt at its foot is fresh, and somebody has patted it flat.";
+		close;
+	}
+	next;
+	for (.@i = 0; .@i < 5; .@i++)
+		.@menu$[.@i] = .@have & 1 << .@i ? "Bury the " + $@HeathGoods$[.@i] : "";
+	.@pick = select(.@menu$[0], .@menu$[1], .@menu$[2], .@menu$[3], .@menu$[4], "Leave") - 1;
+	if (.@pick == 5)
+		close;
+	if (.@pick != .@k) {
+		mes "You dig, and you lay the " + $@HeathGoods$[.@pick] + " down, and it's ^0000FFwrong^000000. You can feel " +
+			"it in your teeth. You take it out again.";
+		close;
+	}
+	A4Goods |= 32 << .@k;
+	.@n = callfunc("F_BitCount", A4Goods >> 5);
+	mes "You lay the " + $@HeathGoods$[.@k] + " down, and the heath is a little quieter. ^777777(" + .@n + " of " +
+		"5)^000000";
+	callfunc "F_HeathMarks";
+	questinfo_refresh;
+	close;
+}
+a4_fild01,126,160,4	duplicate(Old Mound#gh0)	Old Mound#gh1	CLEAR_NPC
+a4_fild01,82,168,4	duplicate(Old Mound#gh0)	Old Mound#gh2	CLEAR_NPC
+a4_fild01,97,114,4	duplicate(Old Mound#gh0)	Old Mound#gh3	CLEAR_NPC
+a4_fild01,120,138,4	duplicate(Old Mound#gh0)	Old Mound#gh4	CLEAR_NPC
+
+//===== The boxes ============================================
+// A4HeathBox: a bit for each, and each opens once for each character. The wages wait until the Headless Rider is
+// beaten.
+a4_fild01,41,357,4	script	Nailed Box	4_TREASURE_BOX,{
+	mes "[Nailed Box]";
+	if (A4HeathBox & 1) {
+		mes "Nails, and a shirt. It's a good shirt, but you've got a shirt.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60134, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4HeathBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60134, 10;	// Hallowed Earth
+	mes "Somebody's best things, rolled up in a shirt. There's a note pinned to the sleeve. ^777777If I'm not back " +
+		"by Friday, it's Lark's. If he's not either, it's yours.^000000";
+	close;
+}
+
+a4_fild01,319,144,4	script	Wage Chest	4_TREASURE_BOX,{
+	mes "[Wage Chest]";
+	mes "It's bolted under the platform. ^0000FFHEADSMAN'S WAGES^000000, it says, and below that, in red: " +
+		"^0000FFPENDING^000000.";
+	if (A4HeathBox & 2) {
+		mes "Only the receipts are left.";
+		close;
+	}
+	if (checkquest(94021, HUNTING) != 2 && checkquest(94021) != 2 && checkquest(90301, HUNTING) != 2 &&
+			checkquest(90301) != 2) {
+		mes "There's no keyhole. ^777777(It opens once you've beaten the Headless Rider on a quest.)^000000";
+		close;
+	}
+	if (!checkweight(60023, 1, 60136, 10)) {
+		mes "It's open now, but you couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4HeathBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60136, 10;	// Cleaver Shard
+	mes "It's open now. There are forty years of receipts in it, one for each, and nobody has ever signed any of " +
+		"them. He never knew it was here. Nobody ever had the nerve to tell him.";
+	close;
+}

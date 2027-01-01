@@ -13994,6 +13994,37 @@ Body:
       bonus2 bSubEle,Ele_Earth,18;
       bonus2 bSubEle,Ele_Wind,9;
       bonus bMaxHPrate,3;
+  # Gallows Heath (npc/custom/gallows_heath.txt, #278): what its two bosses always leave
+  - Id: 60875
+    AegisName: Barrow_Crown_Fragment
+    Name: Barrow Crown Fragment
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60876
+    AegisName: Headsmans_Axe_Head
+    Name: "Headsman's Axe Head"
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 63585
+    AegisName: Headless_Rider_Card
+    Name: Headless Rider Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,8;
   # As Meant (npc/custom/as_meant.txt, #313)
   - Id: 60874
     AegisName: Drawing_Pin
@@ -42017,6 +42048,125 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bUnhurt,getrefine() >= 15 ? 38 : 30;
       bonus bMaxHP,3500;
+  - Id: 61808
+    AegisName: Barrow_Circlet
+    Name: Barrow Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      autobonus2 "{ bonus bDef,40; bonus bMdef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61809
+    AegisName: Severance
+    Name: Severance
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,2;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12;
+      autobonus "{ bonus bCritical,25; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61810
+    AegisName: Hatchells_Ribbon
+    Name: Hatchell's Ribbon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    View: 17
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,2; bonus bVit,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61811
+    AegisName: Larks_Shovel
+    Name: Lark's Shovel
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -44419,6 +44569,79 @@ Body:
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 4) { bonus bAllStats,max(5, wornrank(62071,62074,4)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62071,62074,2)); bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { refinescale 95 + max(5, wornrank(62071,62074,4)); bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62078
+    AegisName: Headsmans_Hood
+    Name: Headsman's Hood
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 326
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62079
+    AegisName: Headsmans_Apron
+    Name: Headsman's Apron
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62080
+    AegisName: Headsmans_Boots
+    Name: Headsman's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078) && !isequipped(62079)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -96241,6 +96464,292 @@ Body:
       bonus bAllStats,15; bonus bAtkRate,15; bonus bMatkRate,15;
       bonus bUnhurt,getrefine() >= 15 ? 38 : 30;
       bonus bMaxHP,3500;
+  - Id: 688081
+    AegisName: Barrow_Circlet_S1
+    Original: Barrow_Circlet
+    Name: Barrow Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      autobonus2 "{ bonus bDef,40; bonus bMdef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688082
+    AegisName: Barrow_Circlet_S2
+    Original: Barrow_Circlet
+    Name: Barrow Circlet
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 76
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMdef,3;
+      bonus bVit,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+      bonus2 bSubRace,RC_Undead,10;
+      autobonus2 "{ bonus bDef,40; bonus bMdef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688093
+    AegisName: Severance_S3
+    Original: Severance
+    Name: Severance
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,2;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12;
+      autobonus "{ bonus bCritical,25; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688094
+    AegisName: Severance_S4
+    Original: Severance
+    Name: Severance
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 200
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bVit,2;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12;
+      autobonus "{ bonus bCritical,25; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 EF_TWOHANDQUICKEN; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688101
+    AegisName: Hatchells_Ribbon_S1
+    Original: Hatchells_Ribbon
+    Name: Hatchell's Ribbon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    View: 17
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,2; bonus bVit,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688102
+    AegisName: Hatchells_Ribbon_S2
+    Original: Hatchells_Ribbon
+    Name: Hatchell's Ribbon
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    View: 17
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,2; bonus bVit,2;
+      bonus bMaxHPrate,6;
+      bonus2 bSubRace,RC_Undead,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688112
+    AegisName: Larks_Shovel_S2
+    Original: Larks_Shovel
+    Name: Lark's Shovel
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688113
+    AegisName: Larks_Shovel_S3
+    Original: Larks_Shovel
+    Name: Lark's Shovel
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688114
+    AegisName: Larks_Shovel_S4
+    Original: Larks_Shovel
+    Name: Lark's Shovel
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -102127,6 +102636,189 @@ Body:
       .@n = isequipped(62071) + isequipped(62072) + isequipped(62073) + isequipped(62074);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62071) && !isequipped(62072) && !isequipped(62073)) { if (.@n >= 4) { bonus bAllStats,max(5, wornrank(62071,62074,4)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62071,62074,2)); bonus2 bSubEle,Ele_Water,10; } if (.@n >= 4) { refinescale 95 + max(5, wornrank(62071,62074,4)); bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8; } if (.@n >= 4 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690781
+    AegisName: Headsmans_Hood_S1
+    Original: Headsmans_Hood
+    Name: Headsman's Hood
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 326
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690782
+    AegisName: Headsmans_Hood_S2
+    Original: Headsmans_Hood
+    Name: Headsman's Hood
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 326
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690791
+    AegisName: Headsmans_Apron_S1
+    Original: Headsmans_Apron
+    Name: Headsman's Apron
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690792
+    AegisName: Headsmans_Apron_S2
+    Original: Headsmans_Apron
+    Name: Headsman's Apron
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690793
+    AegisName: Headsmans_Apron_S3
+    Original: Headsmans_Apron
+    Name: Headsman's Apron
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Undead,8;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690801
+    AegisName: Headsmans_Boots_S1
+    Original: Headsmans_Boots
+    Name: Headsman's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078) && !isequipped(62079)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690802
+    AegisName: Headsmans_Boots_S2
+    Original: Headsmans_Boots
+    Name: Headsman's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62078) && !isequipped(62079)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -131770,6 +132462,22 @@ Body:
       bonus2 bSubEle,Ele_Earth,21;
       bonus2 bSubEle,Ele_Wind,10;
       bonus bMaxHPrate,4;
+  - Id: 73585
+    AegisName: Foil_Headless_Rider_Card
+    Name: Foil Headless Rider Card
+    Original: Headless_Rider_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,4;
+      bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Undead,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -151339,24 +152047,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83146
-    AegisName: Elite_Barrow_King_Card
-    Name: Elite Barrow King Card
-    Original: Barrow_King_Card
-    Type: Card
-    Buy: 45000
-    Weight: 10
-    Locations:
-      Right_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,5;
-      bonus2 bAddRace,RC_Undead,35;
-      bonus2 bAddEle,Ele_Dark,21;
-      bonus2 bAddEff,Eff_Stun,420;
-      bonus bMaxHPrate,7;
   - Id: 83147
     AegisName: Elite_Barghest_Card
     Name: Elite Barghest Card

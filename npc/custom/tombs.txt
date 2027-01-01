@@ -193,10 +193,8 @@ OnInit:
 	setarray .Cost31989, 60862, 40;	// Odds and Ends
 	// The Last Anvil (a6_anvil): Last Straws
 	setarray .Cost31996, 60865, 40;	// The End
-	// a4_fild01: Cleaver Shard, Hallowed Earth, Lantern Wick
-	setarray .Cost31030, 60136, 15;	// Headless Rider
+	// a4_fild01: Hallowed Earth
 	setarray .Cost31399, 60134, 10;	// Gallows Shroud
-	setarray .Cost31400, 60135, 15;	// Barrow King
 	// a4_fild02: Black Crepe, River Mist
 	setarray .Cost31401, 60146, 10;	// Barghest
 	setarray .Cost31402, 60147, 15;	// Will-o'-the-Mire

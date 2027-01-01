@@ -1779,6 +1779,7 @@
 63582#Airy#
 63583#Rock-Solid#
 63584#Dusty#
+63585#Headless#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2657,6 +2658,7 @@
 64429#Elusive#
 64430#Swift#
 64431#Solid#
+83146#Barrow#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -3995,6 +3997,7 @@
 73582#Airy#
 73583#Rock-Solid#
 73584#Dusty#
+73585#Headless#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5187,7 +5190,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83146#Barrow#
 83147#Omen#
 83148#Marshlit#
 83149#Inkveiled#

@@ -628,6 +628,8 @@ def set_db_block(equip):
             # The official database spells the type both ways; the builders and the portal read ShadowGear.
             if item.get('Type', '').lower() == 'shadowgear':
                 item['Type'] = 'ShadowGear'
+            if 'View' in equip.get(piece.look, {}):
+                item['View'] = equip[piece.look]['View']
             item.update(floors(item, s.level))
             level = required_level(s.level, item.get('EquipLevelMin'))
             if level > 1:
@@ -733,7 +735,8 @@ def set_info_block(official):
             lines += ['Level Requirement:^009900 %d^000000' % level] if level > 1 else []
             lines += [JOBS_TEXT[s.jobs]] if s.jobs else base.jobs
             kind = 'Set %s' % base.get('unidentifiedDisplayName').strip('"').removeprefix('Unidentified ')
-            out += info_entry(piece.id, piece.name, kind, tier_word(s.level, 'set'), lines, base)
+            look = Official(official, piece.look) if piece.look else None
+            out += info_entry(piece.id, piece.name, kind, tier_word(s.level, 'set'), lines, base, look)
     return SET_INFO_START + '\r\n'.join(out) + '\r\n' + SET_INFO_END
 
 

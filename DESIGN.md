@@ -2120,16 +2120,27 @@ to the next, so a new player always knows where to go and never has to look up a
   Socket Shards) and three epitaphs that spell the Pale King's forgotten name, typed in at his tomb (a unique, once
   per account). The Lamplighter and the Bounty Board are in Lanternhold; every other giver stands by a waypoint on
   its own map.
-- Gallows Heath (levels 73 to 76) has monsters of its own beside its Gallows Trees and Headless Knights, each with a
-  card: Heath Butchers that strike twice and make wounds bleed, Grave Robbers that poison and stun, Hanged Men that
+- Gallows Heath (levels 73 to 77, npc/custom/gallows_heath.txt) tells of the city's headsman, who worked forty years, sent a
+  bill, and was paid with his own axe. His head lies in the Great Barrow behind the Barrow King, who comes out for a
+  knock. Whoever takes it runs 400 cells over the Hanging Road to the coffin on Execution Hill, past rooted Gallows
+  Trees whose nooses pull and hold, with the Headless Rider behind them. He can't be hurt until the head is in
+  the coffin. Then he fights in three stages: he charges on his horse, reaches for his head on foot and heals if
+  nobody stops him, and at the end swings an axe that wakes the Hanged Men watching from the edge of the hill. Every
+  monster shows its big blow before it lands. Sexton Mabry's quest, The Headsman's Due, has five parts: five dug-up
+  graves, a robber to follow unheard, a contract signed by B., the run and the Rider. He also wants three Lantern Lads
+  herded into the chapel (a title), Widow Hatchell wants her husband cut down (an accessory that nooses don't catch), and
+  Lark wants five grave goods buried where they belong (a mace). The King always leaves a Barrow Crown Fragment and the
+  Rider a Headsman's Axe Head, from which Mabry makes the Headsman set, the Barrow Circlet and the axe Severance.
+  Every elite of Act 4's maps but the Soulfall ones is Gravebound (npc/custom/act4_elites.txt): nothing within 5 cells of it dies
+  before it does.
+- The heath has monsters of its own beside its Gallows Trees and Headless Knights, each with a card: Heath Butchers that strike twice and make wounds bleed, Grave Robbers that poison and stun, Hanged Men that
   curse and drain blood, and Lantern Lads that strike with fire and shadow. Gallows Witches, which cast Soul Strike and
   curse, and Heath Nightmares, which put their targets to sleep, spawn in smaller numbers and drop the heath's chase
-  cards. The Gallows Trees now hold their prey in place and curse, and the Headless Knights stun and strike with
+  cards. The Gallows Trees curse, and the Headless Knights stun and strike with
   shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
   drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
-  Arrows and 25 Steel Arrows. Two rare monsters respawn slowly: the Gallows Shroud every 10 minutes and the
-  Barrow King every 15. The Gallows Shroud curses, blinds and calls Hanged Men at half HP, and the Barrow King
-  stuns, strikes with shadow and calls Headless Knights at half HP. Each has a card of its own. Seven uniques drop
+  Arrows and 25 Steel Arrows. The Gallows Shroud comes back every 10 minutes; it curses, blinds and calls Hanged Men at
+  half HP. It, the Barrow King and the Headless Rider each have a card of their own. Seven uniques drop
   only there: the Heath Butcher's Cleaver from the Heath Butchers, Grave Robber's Gloves from the Grave Robbers, the
   Hanged Man's Shoes from the Hanged Men, the Wickstaff from the Lantern Lads, the Gibbet-Wood Guard from the Gallows
   Trees, the Shroud of the Hanged from the Gallows Shroud and the Barrow King's Greatsword from the Barrow King.

@@ -9071,7 +9071,7 @@
      "giver": "Lantern Warden",
      "place": "Lanternhold",
      "area": "Gallows Heath",
-     "description": "A headless rider haunts Gallows Heath, outside Lanternhold. Close the empty coffin under the old gallows to call him out. Defeat him, then return to the Lantern Warden of Lanternhold.",
+     "description": "A headless rider haunts Gallows Heath, outside Lanternhold. Knock on the Great Barrow (98, 138), beat the Barrow King, and carry the head you find to the coffin on Execution Hill (312, 138). The rider can't be hurt until it's there. Defeat him, then return to the Lantern Warden of Lanternhold.",
      "targets": [
       {
        "count": 1,
@@ -9453,6 +9453,148 @@
      ],
      "counters": [],
      "later": 9
+    },
+    {
+     "id": 94017,
+     "title": "The Headsman's Due: Fresh Digging",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Search the five fresh graves on Gallows Heath, which your minimap marks, then return to Sexton Mabry (128, 246). Somebody may still be digging in them.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Graves",
+       "count": 5,
+       "label": "graves",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94018,
+     "title": "The Headsman's Due: Follow the Sack",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "A robber carries a sack south from the old graves on Gallows Heath (116, 210). Follow him, 4 to 10 cells behind, and stay well back when he stops to listen. If you lose him, he comes by again where your minimap shows it.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94019,
+     "title": "The Headsman's Due: The Paid Diggers",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Read what the robbers left by their fire on Gallows Heath (140, 70). Then knock on the Great Barrow (98, 138), beat the Barrow King and return to Sexton Mabry (128, 246).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31400
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94020,
+     "title": "The Headsman's Due: The First Run",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Take the Rider's head from the Great Barrow on Gallows Heath (98, 138) and carry it to the coffin on Execution Hill (312, 138). The Headless Rider can't be hurt on the way. If he catches you, go back and take the head again. If the barrow has closed, knock and beat the Barrow King again.",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94021,
+     "title": "The Headsman's Due: The Axe",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Defeat the Headless Rider on Execution Hill, then return to Sexton Mabry (128, 246) on Gallows Heath. If the Rider has gone, knock on the coffin's lid (312, 138).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31030
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94022,
+     "title": "Cut Him Down",
+     "kind": "side",
+     "daily": null,
+     "giver": "Widow Hatchell",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Widow Hatchell's husband hangs on one of the six gibbets along the Hanging Road on Gallows Heath, with a red ribbon around his wrist. Find him and cut him down, which takes 6 seconds of standing still. Then return to Widow Hatchell (334, 262).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Gibbet",
+       "count": 100,
+       "label": "gibbet",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94023,
+     "title": "Honest Digging",
+     "kind": "side",
+     "daily": null,
+     "giver": "Lark",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Get back five grave goods from the Grave Robbers on Gallows Heath, and bury each at the mound it belongs to. Each mound has a stone with a line about who lies there. Then return to Lark (118, 198).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Goods",
+       "count": 10,
+       "label": "goods",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94024,
+     "title": "Lanterns Home",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sexton Mabry",
+     "place": "Gallows Heath",
+     "area": "Gallows Heath",
+     "description": "Drive three Lantern Lads into the chapel ruin on Gallows Heath (104, 268), whose door is on its south side. They run straight away from you. Then return to Sexton Mabry (128, 246).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Lads",
+       "count": 3,
+       "label": "lads",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -9819,31 +9961,11 @@
     {
      "map": "a4_fild01",
      "place": "Gallows Heath",
-     "mob": 31030,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
-     ]
-    },
-    {
-     "map": "a4_fild01",
-     "place": "Gallows Heath",
      "mob": 31399,
      "amount": 1,
      "minutes": [
       10,
       10
-     ]
-    },
-    {
-     "map": "a4_fild01",
-     "place": "Gallows Heath",
-     "mob": 31400,
-     "amount": 1,
-     "minutes": [
-      15,
-      15
      ]
     },
     {

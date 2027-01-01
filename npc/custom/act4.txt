@@ -158,25 +158,23 @@ a4_crypt01,146,277,0	warp	a4_crypt01_crypt02	1,1,a4_crypt02,146,22
 a4_crypt02,146,15,0	warp	a4_crypt02_crypt01	1,1,a4_crypt01,146,272
 
 //===== Spawns ===============================================
-// The act's own monsters and bosses are in db/import/mob_db.yml. The Headless Rider also comes out for a player on
-// his quest (act4_quests.txt).
+// The act's own monsters and bosses are in db/import/mob_db.yml.
 
-// Gallows Heath (73-76), with the Headless Rider every 15 minutes. Gallows Trees hold and curse,
-// Headless Knights stun and strike with shadow, Heath Butchers strike twice and make wounds bleed,
-// Grave Robbers poison and stun, Hanged Men curse and drain blood, and Lantern Lads strike with fire and
-// shadow. Gallows Witches cast Soul Strike and curse, and Heath Nightmares put their targets to sleep.
-a4_fild01,0,0	monster	Gallows Tree	31022,31
-a4_fild01,0,0	monster	Heath Butcher	31340,25
-a4_fild01,0,0	monster	Grave Robber	31341,24
-a4_fild01,0,0	monster	Hanged Man	31342,19
-a4_fild01,0,0	monster	Lantern Lad	31343,19
-a4_fild01,0,0	monster	Headless Knight	31023,19
+// Gallows Heath (73-77, #278): Grave Robbers, which turn on whoever comes close, and Lantern Lads, which run from
+// everybody, all over. The Gallows Trees are rooted along the Hanging Road, the Hanged Men walk the Drop, and the
+// Headless Knights guard the Barrows. What they do, the Barrow King and the Headless Rider are in gallows_heath.txt.
+// The Heath Butchers, Gallows Witches, Heath Nightmares and the Gallows Shroud will move to Cauldron Moor.
+a4_fild01,0,0	monster	Grave Robber	31341,45
+a4_fild01,0,0	monster	Lantern Lad	31343,40
+a4_fild01,174,241,16,10	monster	Gallows Tree	31022,7,30000,60000
+a4_fild01,250,222,43,21	monster	Gallows Tree	31022,18,30000,60000
+a4_fild01,318,306,24,22	monster	Hanged Man	31342,20,15000,30000
+a4_fild01,105,158,13,8	monster	Headless Knight	31023,10,20000,40000
+a4_fild01,135,138,8,10	monster	Headless Knight	31023,5,20000,40000
+a4_fild01,0,0	monster	Heath Butcher	31340,15
 a4_fild01,0,0	monster	Gallows Witch	31344,4
 a4_fild01,0,0	monster	Heath Nightmare	31345,4
-a4_fild01,0,0	boss_monster	Headless Rider	31030,1,900000
-// Two rare ones respawn slowly: the Gallows Shroud every 10 minutes and the Barrow King every 15.
 a4_fild01,0,0	boss_monster	Gallows Shroud	31399,1,600000
-a4_fild01,0,0	boss_monster	Barrow King	31400,1,900000
 
 // Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
 // River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and

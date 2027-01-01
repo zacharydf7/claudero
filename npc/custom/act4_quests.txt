@@ -83,8 +83,9 @@ S_Task:
 	switch (.@q) {
 	case 0:
 		mes "A rider without a head hunts Gallows Heath, and he takes our dead before the lanterns can find them. " +
-			"There is an empty coffin under the old gallows that he keeps for himself. Close its lid, and he will " +
-			"come for whoever did it. Make sure he does not leave.";
+			"The head lies in the Great Barrow, behind its king. Knock, put the king down, and carry the head to the " +
+			"coffin on Execution Hill. The rider will be behind you all the way, and nothing can hurt him until it is " +
+			"there. Then make sure he does not leave.";
 		mes "^777777(" + callfunc("F_PowerLine", 74, 77) + ")^000000";
 		break;
 	case 1:
@@ -164,33 +165,5 @@ OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90301) == -1 || (checkquest(90301) == 2 && checkquest(90302) == -1) || " +
 		"(checkquest(90302) == 2 && checkquest(90303) == -1) || (checkquest(90303) == 2 && checkquest(90304) == -1)";
-	end;
-}
-
-// The Headless Rider: closing the coffin under the gallows calls him out, with his knights, for a player on the quest.
-a4_fild01,120,140,4	script	Rider's Coffin	4_NFCOFFIN,{
-	if (checkquest(90301) != 1 || checkquest(90301, HUNTING) == 2) {
-		mes "An empty coffin lies open under the old gallows. Its lid is carved: FOR THE RIDER.";
-		close;
-	}
-	if (.Rider && unitexists(.Rider)) {
-		mes "Hoofbeats are already coming across the heath.";
-		close;
-	}
-	mes "An empty coffin lies open under the old gallows. Its lid is carved: FOR THE RIDER. Closing it would be an " +
-		"invitation.";
-	next;
-	if (select("Close the lid:Leave") == 2)
-		close;
-	close2;
-	// He brings his own knights (db/import/mob_skill_db.txt).
-	monster "a4_fild01", 120, 136, "--ja--", 31030, 1;
-	.Rider = $@mobid[0];
-	unittalk .Rider, "Headless Rider : Who closed my coffin?";
-	end;
-
-// A "!" and a minimap dot lead a player on the quest to the coffin until the Headless Rider is dead.
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90301) == 1 && checkquest(90301, HUNTING) != 2";
 	end;
 }

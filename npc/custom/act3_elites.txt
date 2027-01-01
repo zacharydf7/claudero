@@ -92,8 +92,7 @@ a3_fild04,1,1,0	duplicate(Rustle#jb0)	Rustle#jb6	HIDDEN_WARP_NPC
 a3_fild06,1,1,0	duplicate(Rustle#jb0)	Rustle#jb7	HIDDEN_WARP_NPC
 a3_fild07,1,1,0	duplicate(Rustle#jb0)	Rustle#jb8	HIDDEN_WARP_NPC
 
-// F_A3EliteKill (a kill hook, killhook.txt): one more of the map's common material, for the killer and each party member
-// on the map.
+// F_A3EliteKill (a kill hook, killhook.txt): one more of the map's common material.
 function	script	F_A3EliteKill	{
 	if (getarg(3) != 1)
 		return;
@@ -105,12 +104,18 @@ function	script	F_A3EliteKill	{
 		.@good = $@TideGoods[.@shore];
 	else
 		return;
-	for (.@i = 0; .@i < getarg(5); .@i++) {
-		attachrid getelementofarray(getarg(4), .@i);
-		if (checkweight(.@good, 1))
-			getitem .@good, 1;
+	callfunc "F_EliteGood", .@good, getarg(4), getarg(5);
+	return;
+}
+
+// F_EliteGood <item>, <account IDs>, <count>: what an elite was carrying, one for each of those players.
+function	script	F_EliteGood	{
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		if (checkweight(getarg(0), 1))
+			getitem getarg(0), 1;
 		else
-			dispbottom "You don't have room for the " + getitemname(.@good) + " it was carrying.", 0xFFD27F;
+			dispbottom "You don't have room for the " + getitemname(getarg(0)) + " it was carrying.", 0xFFD27F;
 	}
 	return;
 }

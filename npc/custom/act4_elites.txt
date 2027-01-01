@@ -1,0 +1,112 @@
+//===== Act 4's elites =======================================
+//= Act 4's regional elite trait (#278): every elite is Gravebound. While it stands, nothing within $@GraveReach cells
+//= of it dies: what's hit there stays at 1 HP (UMOB_HPMARK), and falls when the elite does. It gives everyone who
+//= helped one more of the map's common material, as Act 3's do (act3_elites.txt). The Soulfall maps have rules of their
+//= own.
+//============================================================
+
+-	script	Gravebound	-1,{
+OnInit:
+	setarray $@GraveMaps$, "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01", "a4_fire01",
+		"a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04";
+	// Hallowed Earth, Black Crepe, Sea Glass, Votive Ash, Scourge Barb, Hellfire Fang, Molten Nail, Slag Ingot, Hexed
+	// Soulstone, Hellfire Fang and Widow's Lace
+	setarray $@GraveGoods, 60134, 60146, 60152, 60154, 60155, 60159, 60160, 60161, 60158, 60159, 60163;
+	$@GraveReach = 5;
+	.SaysEvery = 10;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Tick++;
+	for (.@m = 0; .@m < getarraysize($@GraveMaps$); .@m++)
+		if (getmapusers($@GraveMaps$[.@m]))
+			callsub S_Map, .@m, $@GraveMaps$[.@m];
+	end;
+
+// S_Map <n>, <map>: holds what's near the map's elites, and lets go of what no longer is. .Held<n>[] has those held
+// now.
+S_Map:
+	.@m = getarg(0);
+	if (.Tick % 2 == 0)
+		callsub S_Find, .@m, getarg(1);
+	for (.@e = 0; .@e < getd(".Elites" + .@m); .@e++) {
+		.@elite = getd(".Elite" + .@m + "[" + .@e + "]");
+		if (!callfunc("F_Alive", .@elite))
+			continue;
+		getunitdata .@elite, .@mob;
+		.@n = getareaunits(BL_MOB, getarg(1), .@mob[UMOB_X] - $@GraveReach, .@mob[UMOB_Y] - $@GraveReach,
+			.@mob[UMOB_X] + $@GraveReach, .@mob[UMOB_Y] + $@GraveReach, .@near);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@near[.@i], .@unit;
+			// Not other elites, which would hold each other for good, nor bosses and players' own monsters
+			if (.@unit[UMOB_HP] <= 0 || .@unit[UMOB_ELITE] || .@unit[UMOB_HPMARK] > 1 || .@unit[UMOB_MASTERAID] ||
+				(.@unit[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
+				continue;
+			if (!.@unit[UMOB_HPMARK])
+				setunitdata .@near[.@i], UMOB_HPMARK, 1;
+			else if (.@unit[UMOB_HP] == 1 && .Tick >= getd(".Says" + .@elite)) {
+				setd ".Says" + .@elite, .Tick + .SaysEvery;
+				unittalk .@elite, getunitname(.@elite) + " : Nobody leaves before me.";
+			}
+			if (inarray(.@now, .@near[.@i]) < 0)
+				.@now[getarraysize(.@now)] = .@near[.@i];
+		}
+	}
+	.@held = getd(".Helds" + .@m);
+	for (.@i = 0; .@i < .@held; .@i++) {
+		.@gid = getd(".Held" + .@m + "[" + .@i + "]");
+		if (inarray(.@now, .@gid) >= 0 || !callfunc("F_Alive", .@gid))
+			continue;
+		getunitdata .@gid, .@unit;
+		if (.@unit[UMOB_HPMARK] == 1)
+			setunitdata .@gid, UMOB_HPMARK, 0;
+	}
+	.@held = getarraysize(.@now);
+	for (.@i = 0; .@i < .@held; .@i++)
+		setd ".Held" + .@m + "[" + .@i + "]", .@now[.@i];
+	setd ".Helds" + .@m, .@held;
+	return;
+
+// S_Find <n>, <map>: lists the map's elites, and names the new ones.
+S_Find:
+	.@m = getarg(0);
+	.@n = getmapunits(BL_MOB, getarg(1), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		setd ".Elite" + .@m + "[" + .@found + "]", .@gids[.@i];
+		.@found++;
+		callfunc "F_EliteName", .@gids[.@i], "Gravebound";
+	}
+	setd ".Elites" + .@m, .@found;
+	return;
+}
+
+// F_GraveKill (a kill hook, killhook.txt): what the elite held falls with it, and is the killer's.
+function	script	F_GraveKill	{
+	if (getarg(3) != 1)
+		return;
+	.@m$ = strcharinfo(3);
+	.@k = inarray($@GraveMaps$, .@m$);
+	if (.@k < 0)
+		return;
+	.@n = getareaunits(BL_MOB, .@m$, getarg(1) - $@GraveReach, getarg(2) - $@GraveReach, getarg(1) + $@GraveReach,
+		getarg(2) + $@GraveReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@unit;
+		if (.@unit[UMOB_HP] != 1 || .@unit[UMOB_HPMARK] != 1)
+			continue;
+		setunitdata .@gids[.@i], UMOB_HPMARK, 0;
+		unitdamage .@gids[.@i], 1;
+		.@fell++;
+	}
+	if (.@fell)
+		dispbottom .@fell + (.@fell == 1 ? " monster falls" : " monsters fall") + " with the elite that held " +
+			(.@fell == 1 ? "it" : "them") + " up.", 0xC0C0E0;
+	callfunc "F_EliteGood", $@GraveGoods[.@k], getarg(4), getarg(5);
+	return;
+}

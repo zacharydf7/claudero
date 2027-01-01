@@ -253,6 +253,7 @@ class EffectTests(unittest.TestCase):
                   61694: "saves a hold's goods once a day (shipgraveyard.txt)",
                   61695: "Hounds, Lookouts and Abbesses can't call others after you (F_CallHelp in area_tools.txt)",
                   61698: "isn't slowed by water (F_WaterSlow in area_tools.txt)",
+                  61810: "isn't caught by nooses (gallows_heath.txt)",
                   61799: "counts for every set (QUILT_COUNTS in uniques/build.py)",
                   61697: "Clear Notes last twice as long (S_Notes in drowned_temple.txt)",
                   61676: 'keeps the webs from slowing you (webwood.txt)'}

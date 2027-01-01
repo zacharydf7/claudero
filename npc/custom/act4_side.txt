@@ -18,7 +18,7 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 	mes "[Gravedigger]";
 	switch (checkquest(94001)) {
 	case -1:
-		mes "Nobody on this heath gets buried. They hang from the trees until the trees get up and walk, and the " +
+		mes "The sexton can't keep up. Most of the dead here hang from the trees until the rope rots, and the " +
 			"Butchers wear what's left of their cloaks.";
 		mes "Bring me 20 " + getitemname(7218) + "s from the Gallows Trees, 12 " + getitemname(7207) + "s from the " +
 			"Heath Butchers for shrouds and 8 " + getitemname(7212) + "s. I'll give them a proper grave.";

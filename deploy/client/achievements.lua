@@ -284,3 +284,19 @@ achievement_tbl[290019] = {
 	reward = { title = 1118 },
 	score = 20
 }
+
+-- The title for Lanterns Home on Gallows Heath (npc/custom/gallows_heath.txt)
+achievement_tbl[290020] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Lamplighter",
+	content = {
+		summary = "Bring three Lantern Lads home.",
+		details = "On Gallows Heath, drive three Lantern Lads into the chapel ruin for Sexton Mabry."
+	},
+	resource = { [1] = { text = "Bring three Lantern Lads home" } },
+	reward = { title = 1119 },
+	score = 20
+}

@@ -7504,6 +7504,38 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
          'bonus bUnhurt,getrefine() >= 15 ? 38 : 30;'),
         ('Max HP +3500', 'bonus bMaxHP,3500;'),
     ], step='they take 38% more', jobs='all', exclusive=True, look=2976),
+    # Gallows Heath (npc/custom/gallows_heath.txt): Sexton Mabry makes the circlet and the axe from what the Barrow King
+    # and the Headless Rider always leave, and the ribbon and the shovel are Widow Hatchell's and Lark's thanks.
+    Unique(61808, 'Barrow Circlet', 2232, 76, [], "Part of it was a king's. The rest is wire.", [
+        ('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;'),
+        ("When hit, 8% chance for the Barrow King's guard to step in for 5 seconds: DEF +40 and MDEF +15",
+         'autobonus2 "{ bonus bDef,40; bonus bMdef,15; }",80,5000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GUARD; }";'),
+    ], [(1, 900, 1800), (2, 160, 320), (21, 10, 16)], exclusive=True),
+    Unique(61809, 'Severance', 1361, 77, [], 'Forty years of service, and this is what they gave him.', [
+        ('STR +5, VIT +2', 'bonus bStr,5; bonus bVit,2;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Undead and Demi-Human monsters +12%',
+         'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_DemiHuman,12;'),
+        ('Attacks have an 8% chance to raise the axe for 5 seconds: Critical +25 and critical damage +15%',
+         'autobonus "{ bonus bCritical,25; bonus bCritAtkRate,15; }",80,5000,BF_WEAPON,"{ specialeffect2 '
+         'EF_TWOHANDQUICKEN; }";'),
+    ], [(3, 12, 24), (17, 60, 120), (24, 11, 22)], exclusive=True, look=1369),
+    Unique(61810, "Hatchell's Ribbon", 2603, 74, [], 'Washed, for once.', [
+        ('DEX +2, VIT +2', 'bonus bDex,2; bonus bVit,2;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Damage taken from Undead monsters -8%', 'bonus2 bSubRace,RC_Undead,8;'),
+        ("The nooses on Gallows Heath don't catch you", None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)], exclusive=True, look=2208),
+    Unique(61811, "Lark's Shovel", 1513, 74, [], 'For filling in. Mostly.', [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +10%, MATK +10%', 'bonus bAtkRate,10; bonus bMatkRate,10;'),
+        ('Damage against Undead monsters +12%', 'bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;'),
+        ('Kills have a 20% chance to turn up 3 to 6 zeny per level of the monster', None),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        kill='if (rand(10000) < 20 * .@drop)\n\tZeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True,
+        look=6381),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -7876,12 +7908,14 @@ TARGETS = {
 
 @dataclass
 class Piece:
-    """A set piece: its id (62022 up), name, base item, flavor line and own (description line, script line) bonuses."""
+    """A set piece: its id (62022 up), name, base item, flavor line, own (description line, script line) bonuses and the
+    item whose sprite and icon it takes, its base by default."""
     id: int
     name: str
     base: int
     flavor: str
     effects: list
+    look: int = 0
 
 
 @dataclass
@@ -8042,6 +8076,20 @@ if (.@up)
         4: [('Damage against Undead monsters +8%', 'bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;'),
             ("Floods, tides and an elite's seawater slow you half as much in Act 3", None)],
     }, jobs='nonovice', crafted=True),
+    # Sexton Mabry makes it from what the Barrow King and the Headless Rider always leave (npc/custom/gallows_heath.txt).
+    Set('Headsman', 74, [
+        Piece(62078, "Headsman's Hood", 2232, 'The eyeholes are a little too far apart.',
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')], look=5304),
+        Piece(62079, "Headsman's Apron", 2309, 'Washed twice. It used to be white.',
+              [('Damage taken from Undead monsters -8%', 'bonus2 bSubRace,RC_Undead,8;')]),
+        Piece(62080, "Headsman's Boots", 2405, 'He always wiped them first. He was that sort of man.',
+              [('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;')]),
+    ], {
+        2: [('Damage taken from Shadow attacks -10%', 'bonus2 bSubEle,Ele_Dark,10;')],
+        3: [('Damage against Undead monsters +10%', 'bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10;'),
+            ('Kills have a 15% chance to steady your hand for 6 seconds: ATK and MATK +10%', None)],
+    }, jobs='nonovice', crafted=True, kill='''if (rand(100) < 15)
+	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; }", 6, 1|8|1024, 1;'''),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

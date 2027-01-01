@@ -2199,6 +2199,64 @@ QuestInfoList[94016] = {
 	Summary = "Pale Crypt F1"
 }
 
+-- Gallows Heath (npc/custom/gallows_heath.txt)
+QuestInfoList[94017] = {
+	Title = "The Headsman's Due: Fresh Digging",
+	Description = {
+		"Search the five fresh graves on Gallows Heath, which your minimap marks, then return to Sexton Mabry (128, 246). Somebody may still be digging in them."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94018] = {
+	Title = "The Headsman's Due: Follow the Sack",
+	Description = {
+		"A robber carries a sack south from the old graves on Gallows Heath (116, 210). Follow him, 4 to 10 cells behind, and stay well back when he stops to listen. If you lose him, he comes by again where your minimap shows it."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94019] = {
+	Title = "The Headsman's Due: The Paid Diggers",
+	Description = {
+		"Read what the robbers left by their fire on Gallows Heath (140, 70). Then knock on the Great Barrow (98, 138), beat the Barrow King and return to Sexton Mabry (128, 246)."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94020] = {
+	Title = "The Headsman's Due: The First Run",
+	Description = {
+		"Take the Rider's head from the Great Barrow on Gallows Heath (98, 138) and carry it to the coffin on Execution Hill (312, 138). The Headless Rider can't be hurt on the way. If he catches you, go back and take the head again. If the barrow has closed, knock and beat the Barrow King again."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94021] = {
+	Title = "The Headsman's Due: The Axe",
+	Description = {
+		"Defeat the Headless Rider on Execution Hill, then return to Sexton Mabry (128, 246) on Gallows Heath. If the Rider has gone, knock on the coffin's lid (312, 138)."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94022] = {
+	Title = "Cut Him Down",
+	Description = {
+		"Widow Hatchell's husband hangs on one of the six gibbets along the Hanging Road on Gallows Heath, with a red ribbon around his wrist. Find him and cut him down, which takes 6 seconds of standing still. Then return to Widow Hatchell (334, 262)."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94023] = {
+	Title = "Honest Digging",
+	Description = {
+		"Get back five grave goods from the Grave Robbers on Gallows Heath, and bury each at the mound it belongs to. Each mound has a stone with a line about who lies there. Then return to Lark (118, 198)."
+	},
+	Summary = "Gallows Heath"
+}
+QuestInfoList[94024] = {
+	Title = "Lanterns Home",
+	Description = {
+		"Drive three Lantern Lads into the chapel ruin on Gallows Heath (104, 268), whose door is on its south side. They run straight away from you. Then return to Sexton Mabry (128, 246)."
+	},
+	Summary = "Gallows Heath"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",
@@ -2839,7 +2897,7 @@ QuestInfoList[90204] = {
 QuestInfoList[90301] = {
 	Title = "The Headless Rider",
 	Description = {
-		"A headless rider haunts Gallows Heath, outside Lanternhold. Close the empty coffin under the old gallows to call him out. Defeat him, then return to the Lantern Warden of Lanternhold."
+		"A headless rider haunts Gallows Heath, outside Lanternhold. Knock on the Great Barrow (98, 138), beat the Barrow King, and carry the head you find to the coffin on Execution Hill (312, 138). The rider can't be hurt until it's there. Defeat him, then return to the Lantern Warden of Lanternhold."
 	},
 	Summary = "Gallows Heath"
 }
