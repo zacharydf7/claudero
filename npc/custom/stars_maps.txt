@@ -697,8 +697,8 @@ function	script	F_StarData	{
 	$@StarBosses$[90] = " 31622 ";
 	$@StarQuests$[90] = "95013 95017"; $@StarQuestCount[90] = 2;
 	$@StarChests[90] = 2;
-	setarray $@StarSpotX[720], 278, 52, 150, 176; setarray $@StarSpotY[720], 77, 275, 160, 74; $@StarSpots[180] = 4;
-	setarray $@StarSpotX[724], 224, 234, 257; setarray $@StarSpotY[724], 42, 81, 59; $@StarSpots[181] = 3;
+	setarray $@StarSpotX[720], 279, 89, 163, 55; setarray $@StarSpotY[720], 74, 284, 149, 188; $@StarSpots[180] = 4;
+	setarray $@StarSpotX[724], 215, 234, 257; setarray $@StarSpotY[724], 46, 81, 59; $@StarSpots[181] = 3;
 	$@StarMaps$[91] = "a5_vault01"; $@StarNames$[91] = "Allfather's Vault F1";
 	$@StarRegion[91] = 11; $@StarHunt[91] = 500; $@StarTier[91] = 3;
 	$@StarMobs$[91] = " 31623 31624 31626 31627 31625 ";
@@ -2629,8 +2629,8 @@ a4_crypt02,55,275,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_0	1324,8,8
 a4_crypt02,147,263,0	duplicate(StarChest)	Treasure Chest#a4_crypt02_1	1324,8,8
 a5_isles,36,235,0	duplicate(StarChest)	Treasure Chest#a5_isles_0	1324,8,8
 a5_coil,257,348,0	duplicate(StarChest)	Treasure Chest#a5_coil_0	1324,8,8
-a5_rime,278,77,0	duplicate(StarChest)	Treasure Chest#a5_rime_0	1324,8,8
-a5_rime,224,42,0	duplicate(StarChest)	Treasure Chest#a5_rime_1	1324,8,8
+a5_rime,279,74,0	duplicate(StarChest)	Treasure Chest#a5_rime_0	1324,8,8
+a5_rime,215,46,0	duplicate(StarChest)	Treasure Chest#a5_rime_1	1324,8,8
 a5_vault01,134,239,0	duplicate(StarChest)	Treasure Chest#a5_vault01_0	1324,8,8
 a5_vault01,126,195,0	duplicate(StarChest)	Treasure Chest#a5_vault01_1	1324,8,8
 a5_vault02,44,175,0	duplicate(StarChest)	Treasure Chest#a5_vault02_0	1324,8,8
