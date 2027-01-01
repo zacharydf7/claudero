@@ -209,7 +209,7 @@ OnInit:
 	// a4_dun02: Hexed Soulstone
 	setarray .Cost31408, 60158, 10;	// Painted Duchess
 	// a4_dun03: Hellfire Fang
-	setarray .Cost31409, 60159, 15;	// Pyre Executioner
+	setarray .Cost31409, 60159, 15;	// Pit Champion
 	// a4_fire01: Molten Nail
 	setarray .Cost31410, 60160, 10;	// Slagforged Colossus
 	// a4_fire02: Slag Ingot, Magma Spark

@@ -1785,6 +1785,10 @@
 63588#Muddy#
 63589#Overpaid#
 63590#Preaching#
+63591#Masked#
+63592#Absolving#
+63593#Cheering#
+63594#Unchained#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2669,6 +2673,9 @@
 83150#Keelhauled#
 83151#Pyrebound#
 83152#Tolling#
+83153#Shackled#
+83154#Gilded#
+83155#Headsman's#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4013,6 +4020,10 @@
 73588#Muddy#
 73589#Overpaid#
 73590#Preaching#
+73591#Masked#
+73592#Absolving#
+73593#Cheering#
+73594#Unchained#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5206,9 +5217,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83153#Shackled#
-83154#Gilded#
-83155#Headsman's#
 83156#Slagforged#
 83157#Molten#
 83158#Courtly#
@@ -5535,6 +5543,10 @@
 83584#Dusty#
 83587#Wicker#
 83588#Muddy#
+83591#Masked#
+83592#Absolving#
+83593#Cheering#
+83594#Unchained#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

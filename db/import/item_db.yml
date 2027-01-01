@@ -14132,6 +14132,89 @@ Body:
       bonus bInt,3;
       bonus2 bMagicAtkEle,Ele_Fire,10;
       bonus2 bMagicAtkEle,Ele_Holy,10;
+  # The Damned City (npc/custom/damned_gate.txt, damned_court.txt and damned_pit.txt, #282)
+  - Id: 60886
+    AegisName: Turnkeys_Iron_Key
+    Name: Turnkey's Iron Key
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60887
+    AegisName: Duchess_Porcelain_Mask
+    Name: Duchess's Porcelain Mask
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60888
+    AegisName: Pit_Laurel
+    Name: Pit Laurel
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 63591
+    AegisName: Masked_Courtier_Card
+    Name: Masked Courtier Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus2 bSubEle,Ele_Dark,6;
+      bonus2 bSubEle,Ele_Ghost,6;
+      bonus2 bSubEle,Ele_Fire,6;
+      bonus2 bSubEle,Ele_Water,6;
+  - Id: 63592
+    AegisName: Sin_Eater_Card
+    Name: Sin-Eater Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bMaxHPrate,5;
+      bonus bHPGainValue,300;
+      bonus bMagicHPGainValue,300;
+  - Id: 63593
+    AegisName: Crowd_Shade_Card
+    Name: Crowd Shade Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bHit,10;
+      bonus2 bAddEle,Ele_Ghost,15;
+      bonus2 bMagicAddEle,Ele_Ghost,15;
+  - Id: 63594
+    AegisName: Chained_Beast_Card
+    Name: Chained Beast Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus2 bAddSize,Size_Medium,15;
+      bonus2 bAddEff,Eff_Bleeding,500;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -19689,8 +19772,8 @@ Body:
       bonus bMaxSPrate,8;
       bonus bFlee,10;
   - Id: 63155
-    AegisName: Pyre_Executioner_Card
-    Name: Pyre Executioner Card
+    AegisName: Pit_Champion_Card
+    Name: Pit Champion Card
     Type: Card
     Buy: 17000
     Weight: 10
@@ -42749,6 +42832,132 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61827
+    AegisName: Pettigrews_Quill
+    Name: Pettigrew's Quill
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus "{ bonus bCastrate,-20; bonus bDelayrate,-20; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61828
+    AegisName: Fennicks_Bow
+    Name: Fennick's Bow
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bAgi,3; bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bAspdRate,2*@charge61828; bonus bDelayrate,-2*@charge61828;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61829
+    AegisName: Ring_of_Every_Key
+    Name: Ring of Every Key
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,4; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61829; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61830
+    AegisName: Masquerade_Mask
+    Name: Masquerade Mask
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 710
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bStr,3;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61830; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61831
+    AegisName: Champions_Greatsword
+    Name: Champion's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 220
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bHit,10;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddClass,Class_All,3*@charge61831;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -45442,6 +45651,79 @@ Body:
       .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62087) && !isequipped(62088)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62090
+    AegisName: Damned_Doublet
+    Name: Damned Doublet
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62091
+    AegisName: Damned_Mantle
+    Name: Damned Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62092
+    AegisName: Damned_Dancing_Shoes
+    Name: Damned Dancing Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090) && !isequipped(62091)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -98561,6 +98843,338 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688271
+    AegisName: Pettigrews_Quill_S1
+    Original: Pettigrews_Quill
+    Name: Pettigrew's Quill
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus "{ bonus bCastrate,-20; bonus bDelayrate,-20; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688272
+    AegisName: Pettigrews_Quill_S2
+    Original: Pettigrews_Quill
+    Name: Pettigrew's Quill
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus "{ bonus bCastrate,-20; bonus bDelayrate,-20; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_SUFFRAGIUM; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688281
+    AegisName: Fennicks_Bow_S1
+    Original: Fennicks_Bow
+    Name: Fennick's Bow
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bAgi,3; bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bAspdRate,2*@charge61828; bonus bDelayrate,-2*@charge61828;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688282
+    AegisName: Fennicks_Bow_S2
+    Original: Fennicks_Bow
+    Name: Fennick's Bow
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bAgi,3; bonus bLuk,3;
+      bonus bCritical,5;
+      bonus bAspdRate,2*@charge61828; bonus bDelayrate,-2*@charge61828;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688291
+    AegisName: Ring_of_Every_Key_S1
+    Original: Ring_of_Every_Key
+    Name: Ring of Every Key
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,4; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61829; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688292
+    AegisName: Ring_of_Every_Key_S2
+    Original: Ring_of_Every_Key
+    Name: Ring of Every Key
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bVit,4; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61829; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688301
+    AegisName: Masquerade_Mask_S1
+    Original: Masquerade_Mask
+    Name: Masquerade Mask
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 710
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bStr,3;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61830; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688302
+    AegisName: Masquerade_Mask_S2
+    Original: Masquerade_Mask
+    Name: Masquerade Mask
+    Type: Armor
+    Buy: 20
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 710
+    EquipLevelMin: 84
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bStr,3;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61830; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688311
+    AegisName: Champions_Greatsword_S1
+    Original: Champions_Greatsword
+    Name: Champion's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 220
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bHit,10;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddClass,Class_All,3*@charge61831;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688312
+    AegisName: Champions_Greatsword_S2
+    Original: Champions_Greatsword
+    Name: Champion's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 220
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bHit,10;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddClass,Class_All,3*@charge61831;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688313
+    AegisName: Champions_Greatsword_S3
+    Original: Champions_Greatsword
+    Name: Champion's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 220
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bHit,10;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddClass,Class_All,3*@charge61831;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688314
+    AegisName: Champions_Greatsword_S4
+    Original: Champions_Greatsword
+    Name: Champion's Greatsword
+    Type: Weapon
+    SubType: 2hSword
+    Buy: 74000
+    Weight: 2500
+    Attack: 220
+    Range: 1
+    Jobs:
+      Crusader: true
+      Knight: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5; bonus bHit,10;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddClass,Class_All,3*@charge61831;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -105180,6 +105794,162 @@ Body:
       .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62087) && !isequipped(62088)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690902
+    AegisName: Damned_Doublet_S2
+    Original: Damned_Doublet
+    Name: Damned Doublet
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690903
+    AegisName: Damned_Doublet_S3
+    Original: Damned_Doublet
+    Name: Damned Doublet
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690911
+    AegisName: Damned_Mantle_S1
+    Original: Damned_Mantle
+    Name: Damned Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690912
+    AegisName: Damned_Mantle_S2
+    Original: Damned_Mantle
+    Name: Damned Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690921
+    AegisName: Damned_Dancing_Shoes_S1
+    Original: Damned_Dancing_Shoes
+    Name: Damned Dancing Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090) && !isequipped(62091)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690922
+    AegisName: Damned_Dancing_Shoes_S2
+    Original: Damned_Dancing_Shoes
+    Name: Damned Dancing Shoes
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62090) && !isequipped(62091)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -128232,9 +129002,9 @@ Body:
       bonus bMaxSPrate,9;
       bonus bFlee,12;
   - Id: 73155
-    AegisName: Foil_Pyre_Executioner_Card
-    Name: Foil Pyre Executioner Card
-    Original: Pyre_Executioner_Card
+    AegisName: Foil_Pit_Champion_Card
+    Name: Foil Pit Champion Card
+    Original: Pit_Champion_Card
     Type: Card
     Buy: 17000
     Weight: 10
@@ -134922,6 +135692,72 @@ Body:
       bonus bInt,4;
       bonus2 bMagicAtkEle,Ele_Fire,12;
       bonus2 bMagicAtkEle,Ele_Holy,12;
+  - Id: 73591
+    AegisName: Foil_Masked_Courtier_Card
+    Name: Foil Masked Courtier Card
+    Original: Masked_Courtier_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,7;
+      bonus2 bSubEle,Ele_Ghost,7;
+      bonus2 bSubEle,Ele_Fire,7;
+      bonus2 bSubEle,Ele_Water,7;
+  - Id: 73592
+    AegisName: Foil_Sin_Eater_Card
+    Name: Foil Sin-Eater Card
+    Original: Sin_Eater_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      bonus bHPGainValue,360;
+      bonus bMagicHPGainValue,360;
+  - Id: 73593
+    AegisName: Foil_Crowd_Shade_Card
+    Name: Foil Crowd Shade Card
+    Original: Crowd_Shade_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus bHit,12;
+      bonus2 bAddEle,Ele_Ghost,18;
+      bonus2 bMagicAddEle,Ele_Ghost,18;
+  - Id: 73594
+    AegisName: Foil_Chained_Beast_Card
+    Name: Foil Chained Beast Card
+    Original: Chained_Beast_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus2 bAddSize,Size_Medium,18;
+      bonus2 bAddEff,Eff_Bleeding,600;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -154507,61 +155343,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83153
-    AegisName: Elite_Iron_Turnkey_Card
-    Name: Elite Iron Turnkey Card
-    Original: Iron_Turnkey_Card
-    Type: Card
-    Buy: 16600
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,11;
-      bonus bDef,5;
-      bonus2 bSubRace,RC_Demon,21;
-      bonus2 bResEff,Eff_Stun,7000;
-  - Id: 83154
-    AegisName: Elite_Painted_Duchess_Card
-    Name: Elite Painted Duchess Card
-    Original: Painted_Duchess_Card
-    Type: Card
-    Buy: 16800
-    Weight: 10
-    Locations:
-      Garment: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus2 bSubEle,Ele_Ghost,28;
-      bonus2 bResEff,Eff_Curse,7000;
-      bonus bInt,5;
-      bonus bMaxSPrate,11;
-      bonus bFlee,14;
-  - Id: 83155
-    AegisName: Elite_Pyre_Executioner_Card
-    Name: Elite Pyre Executioner Card
-    Original: Pyre_Executioner_Card
-    Type: Card
-    Buy: 17000
-    Weight: 10
-    Locations:
-      Head_Top: true
-      Head_Mid: true
-      Head_Low: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,6;
-      bonus bHit,8;
-      bonus bCritical,11;
-      bonus bCritAtkRate,21;
-      bonus2 bResEff,Eff_Stun,7000;
   - Id: 83156
     AegisName: Elite_Slagforged_Colossus_Card
     Name: Elite Slagforged Colossus Card
@@ -159832,6 +160613,72 @@ Body:
       bonus bLuk,5;
       bonus bFlee,11;
       bonus2 bGetZenyNum,300,10;
+  - Id: 83591
+    AegisName: Elite_Masked_Courtier_Card
+    Name: Elite Masked Courtier Card
+    Original: Masked_Courtier_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      bonus2 bSubEle,Ele_Ghost,8;
+      bonus2 bSubEle,Ele_Fire,8;
+      bonus2 bSubEle,Ele_Water,8;
+  - Id: 83592
+    AegisName: Elite_Sin_Eater_Card
+    Name: Elite Sin-Eater Card
+    Original: Sin_Eater_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,7;
+      bonus bHPGainValue,420;
+      bonus bMagicHPGainValue,420;
+  - Id: 83593
+    AegisName: Elite_Crowd_Shade_Card
+    Name: Elite Crowd Shade Card
+    Original: Crowd_Shade_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus bHit,14;
+      bonus2 bAddEle,Ele_Ghost,21;
+      bonus2 bMagicAddEle,Ele_Ghost,21;
+  - Id: 83594
+    AegisName: Elite_Chained_Beast_Card
+    Name: Elite Chained Beast Card
+    Original: Chained_Beast_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,28;
+      bonus2 bAddSize,Size_Medium,21;
+      bonus2 bAddEff,Eff_Bleeding,700;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

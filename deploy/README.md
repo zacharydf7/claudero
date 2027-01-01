@@ -83,7 +83,8 @@ names short enough for the server to send, 23 characters: `water_drop1.wav` to `
 `se_subterranean_waterdrop_01.wav` to `_04.wav`, `brook.wav` is `se_prtthewaterofabrook.wav`, `festival_music.wav` is
 `effect\tr_musical_interlude.wav` and `ice_crack.wav` is `effect\ef_frostdiver2.wav`. And no client we have has the
 sprite of the look `4_SKULL_MUD`, so [ours](../client-patch/data/sprite/npc/) is the Clattering Skull's item sprite,
-made half as large again.
+made half as large again. `gate_horn.wav` and `pit_gong.wav` in the same folder, the Damned City's horn and gong, are
+ours.
 
 The patch also carries the Lua files of the English fan translation
 [ROenglishRE](https://github.com/llchrisll/ROenglishRE), at the commit pinned in [translation.py](translation.py);

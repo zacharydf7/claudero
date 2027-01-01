@@ -906,8 +906,8 @@ function	script	F_AbbeyKill	{
 		if (getarg(0) == 31361) {
 			set getvariableofnpc(getd(".Lashes" + killedgid), "AshenNave"), 0;
 			if (callfunc("F_Hallowed", getarg(1), getarg(2)))
-				callfunc "F_AbbeyCount", getarg(4), getarg(5), 94050, "A4Lashed", $@LashedNeed,
-					"Holy Ground", "Tell Sister Ilse (104, 302).";
+				callfunc "F_QuestCount", getarg(4), getarg(5), 94050, "A4Lashed", $@LashedNeed,
+					"Holy Ground", "Tell Sister Ilse (104, 302).", "F_AbbeyMarks";
 		}
 		if (getarg(0) != 31365)
 			return;
@@ -915,8 +915,8 @@ function	script	F_AbbeyKill	{
 		getunitdata killedgid, .@saint;
 		if (.@saint[UMOB_MODE] & MD_CANMOVE)
 			return;
-		callfunc "F_AbbeyCount", getarg(4), getarg(5), 94051, "A4Shattered", $@ShatteredNeed,
-			"Saints in Ash", "Tell Brother Tam (323, 137).";
+		callfunc "F_QuestCount", getarg(4), getarg(5), 94051, "A4Shattered", $@ShatteredNeed,
+			"Saints in Ash", "Tell Brother Tam (323, 137).", "F_AbbeyMarks";
 		return;
 	}
 	if (.@m$ != "a4_abbey02" || getarg(0) == 31717 || getarg(0) == 31718)
@@ -944,24 +944,6 @@ function	script	F_AbbeyKill	{
 	getunitdata killedgid, .@mob;
 	if (.@mob[UMOB_HITELEMENT] != Ele_Fire && .@mob[UMOB_HITELEMENT] != Ele_Holy)
 		callfunc "F_LayBody", getarg(1), getarg(2);
-	return;
-}
-
-// F_AbbeyCount <account ids>, <count>, <quest>, "<variable>", <most>, <name>, <what then>: one more for each of them
-// who has the quest.
-function	script	F_AbbeyCount	{
-	for (.@i = 0; .@i < getarg(1); .@i++) {
-		attachrid getelementofarray(getarg(0), .@i);
-		if (checkquest(getarg(2)) != 1 || getd(getarg(3)) >= getarg(4))
-			continue;
-		setd getarg(3), getd(getarg(3)) + 1;
-		dispbottom getarg(5) + ": " + getd(getarg(3)) + " of " + getarg(4) + "." + (getd(getarg(3)) < getarg(4) ? "" :
-			" " + getarg(6)), 0xFFE0A0;
-		if (getd(getarg(3)) == getarg(4)) {
-			callfunc "F_AbbeyMarks";
-			questinfo_refresh;
-		}
-	}
 	return;
 }
 
@@ -1467,31 +1449,10 @@ OnInit:
 }
 
 //===== Calling the three of them ============================
-// F_AbbeyCall <boss>, <x>, <y>, <wanted>, "<what's there>", "<who would come>", "<what to do>"{, <for nothing>}: nobody
-// waits for one of the three to come back. Whoever's quest is about him (<wanted>) calls him there. A Bellwarden's
-// kill doesn't always end the quest, so from the second on he comes for nothing: no EXP and no drops.
-function	script	F_AbbeyCall	{
-	.@m$ = strcharinfo(3);
-	mes getarg(4);
-	if (!getarg(3) || callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
-		close;
-	mes "^777777(" + getarg(5) + ")^000000";
-	if (select(getarg(6) + ":Leave it") == 2)
-		close;
-	close2;
-	if (callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
-		end;
-	monster .@m$, getarg(1), getarg(2), "--ja--", getarg(0), 1;
-	$@TombSummon[getarg(0)] = $@mobid[0];	// for F_Boss, as if from its gravestone
-	if (getarg(7, false)) {
-		setunitdata $@mobid[0], UMOB_EXPRATE, 0;
-		setunitdata $@mobid[0], UMOB_DROPRATE, 0;
-	}
-	end;
-}
-
+// Nobody waits for one of the three to come back (F_CallBoss). A Bellwarden's kill doesn't always end the quest, so
+// from the second on he comes for nothing.
 a4_abbey01,60,40,4	script	Box of Matches	CLEAR_NPC,{
-	callfunc "F_AbbeyCall", 31405, 52, 44, checkquest(94047) == 1 && checkquest(94047, HUNTING) != 2,
+	callfunc "F_CallBoss", 31405, 52, 44, checkquest(94047) == 1 && checkquest(94047, HUNTING) != 2,
 		"A box of matches, half empty. The used ones are lined up next to it, by size.",
 		"The Pyre Abbot has burned down for a while. If somebody struck one, he'd come to see it done properly.",
 		"Strike one";
@@ -1502,7 +1463,7 @@ OnInit:
 	end;
 }
 a4_abbey02,231,246,4	script	Bell Rope	CLEAR_NPC,{
-	callfunc "F_AbbeyCall", 31406, 224, 251, checkquest(94052) == 1 && A4Toll != 1,
+	callfunc "F_CallBoss", 31406, 224, 251, checkquest(94052) == 1 && A4Toll != 1,
 		"The end of a rope, worn thin where a hand goes.",
 		"The Bellwarden has let go for a while. If somebody else pulled on it, he wouldn't stand for it." +
 		(A4Toll == 2 ? " He'd have nothing on him, this time." : ""), "Pull it", A4Toll == 2;
@@ -1513,7 +1474,7 @@ OnInit:
 	end;
 }
 a4_abbey02,149,226,4	script	Front Pew	CLEAR_NPC,{
-	callfunc "F_AbbeyCall", 31031, 149, 240, (checkquest(94049) == 1 && checkquest(94049, HUNTING) != 2) ||
+	callfunc "F_CallBoss", 31031, 149, 240, (checkquest(94049) == 1 && checkquest(94049, HUNTING) != 2) ||
 		(checkquest(90302) == 1 && checkquest(90302, HUNTING) != 2),
 		"The front row. There's room in it. There's always room in it.",
 		"The Ash Bishop has stopped for a while. If somebody sat down in the front row, he couldn't help himself.",

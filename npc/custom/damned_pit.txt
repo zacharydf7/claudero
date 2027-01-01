@@ -1,0 +1,915 @@
+//===== The Damned City: The Pit =============================
+//= What happens on the Damned City's third floor (a4_dun03, act4.txt, #282), where the condemned fight for the Pale
+//= King's amusement:
+//= - Duels: an Ash Duelist who gets to a player has them to himself in a ring of fires, and whoever wins has Renown.
+//= - The crowd, who come to watch and cheer for the duelist.
+//= - The Pit Champion, who only fights somebody with Renown.
+//= - Sister Ilse and Ysolde the Unbeaten: The Descent's last part (94057 and 94058), and By Proxy (94061).
+//= - The box in the wardens' gallery, and the one under the Champion's Ring.
+//= The other two floors are in damned_gate.txt and damned_court.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+//===== The floor ============================================
+// $@PitRenown is the percent of damage and Max HP that each Renown gives, for $@PitRenownFor seconds, up to
+// $@PitRenownMost of them, and $@PitWants how many the Champion asks for.
+-	script	DamnedPit	-1,{
+OnInit:
+	.Map$ = "a4_dun03";
+	$@PitRenown = 4;
+	$@PitRenownFor = 180;
+	$@PitRenownMost = 5;
+	$@PitWants = 3;
+	// Duels: how many there can be at once, how far the ring reaches, from how far a Hell Warden could shoot into it,
+	// how long one lasts at most, how many seconds somebody who hasn't won theirs is left alone, and how long a duelist
+	// stays up for By Proxy (S_Salute)
+	.Duels = 4;
+	.Ring = 7;
+	.Shot = .Ring + 9;
+	setarray .FireX, 7, 5, 0, -5, -7, -5, 0, 5;	// where its eight fires stand
+	setarray .FireY, 0, 5, 7, 5, 0, -5, -7, -5;
+	.DuelFor = 60;
+	.RestAfter = 10;
+	$@ProxyFor = 10;
+	// The crowd: from how far they come, how near they have to be to cheer, by how many percent each helps, and how
+	// many can at most
+	.CrowdFrom = 25;
+	.CheerReach = 8;
+	.Cheer = 3;
+	.CheerMost = 10;
+	// The Pit Champion: his ring, and how many seconds he waits for somebody to come back into it
+	.X = 138;
+	.Y = 146;
+	.Radius = 20;
+	.Near = 24;
+	.WaitFor = 8;
+	// His leap
+	.LeapFirst = 9;
+	.LeapEvery = 14;
+	.LeapIn = 2;
+	.LeapReach = 2;
+	.LeapHurt = 20;
+	// The HP, in percent, at which the crowd comes in and the beasts are let out, and how often more of them do
+	.CrowdAt = 60;
+	.BeastsAt = 30;
+	.MoreEvery = 20;
+	.Fans = 4;
+	.FansMost = 8;
+	.FanHits = 5;
+	.BeastsMost = 3;
+	// What his last blows leave burning
+	.BurnFor = 5;
+	.BurnReach = 1;
+	.BurnHurt = 6;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty < 5)	// a Fly Wing takes whoever uses it off the map for a moment
+			end;
+		for (.@k = 0; .@k < .Duels; .@k++)
+			if ($@PitDuelist[.@k])
+				callsub S_Over, .@k;
+		if (.Bout)
+			callsub S_BoutOff;
+		end;
+	}
+	.Empty = 0;
+	freeloop(1);
+	.Tick++;
+	for (.@k = 0; .@k < .Duels; .@k++)
+		if ($@PitDuelist[.@k])
+			callsub S_Duel, .@k;
+	callsub S_Champion;
+	callsub S_Burning;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player: an Ash Duelist who has got to them wants a duel, and the blows of what's
+// near them.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@aid = getcharid(3);
+	.@duel = inarray($@PitDueling, .@aid);
+	if (.@duel >= 0)
+		.@foe = $@PitDuelist[.@duel];
+	.@free = @duelrest <= .Now && .@duel < 0 &&
+		(!.Bout || distance(.@x, .@y, .X, .Y) > .Near + .Ring);
+	if (.Champion)
+		callfunc "F_Blow", .Champion;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!.@foe || .@gids[.@i] == .@foe)
+			callfunc "F_Blow", .@gids[.@i];
+		if (!.@free)
+			continue;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31369 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] != .@aid ||
+			distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > 3)
+			continue;
+		callsub S_Salute, .@gids[.@i], .@aid, .@x, .@y;
+		.@free = false;
+	}
+	return;
+
+//===== The duels ============================================
+// S_Salute <duelist>, <player>, <x>, <y>: a duel begins, if there's room for another and no Hell Warden would shoot
+// into it. $@PitDuelist[], $@PitDueling[], $@PitCheers[], .RingX[], .RingY[], .DuelEnds[] and .DuelMin[] and
+// .DuelMax[], his ATK before, have one each.
+S_Salute:
+	if (inarray($@PitDuelist, getarg(0)) >= 0 || callsub(S_Shot, getarg(2), getarg(3)))
+		return;
+	for (.@k = 0; .@k < .Duels; .@k++)
+		if (!$@PitDuelist[.@k])
+			break;
+	if (.@k == .Duels)
+		return;
+	$@PitDuelist[.@k] = getarg(0);
+	$@PitDueling[.@k] = getarg(1);
+	.RingX[.@k] = getarg(2);
+	.RingY[.@k] = getarg(3);
+	.DuelEnds[.@k] = .Now + .DuelFor;
+	getunitdata getarg(0), .@mob;
+	.DuelMin[.@k] = .@mob[UMOB_ATKMIN];
+	.DuelMax[.@k] = .@mob[UMOB_ATKMAX];
+	setunitdata getarg(0), UMOB_DUELIST, getarg(1);
+	if (checkquest(94061) == 1 && !A4Proxy)	// the crowd needs time to get here, however hard the player hits
+		setunitdata getarg(0), UMOB_HPMARK, 2;
+	unittalk getarg(0), getunitname(getarg(0)) + " : *salutes*";
+	specialeffect EF_ENDURE, AREA, getarg(0);
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@fire$ = "Ring Fire#dp" + .@k + .@i;
+		.@x = getarg(2) + .FireX[.@i];
+		.@y = getarg(3) + .FireY[.@i];
+		if (!checkcell(.Map$, .@x, .@y, cell_chkpass))
+			continue;
+		movenpc .@fire$, .@x, .@y;
+		enablenpc .@fire$;
+	}
+	dispbottom "A duel! Nobody else can touch either of you. Stay inside the fires until one of you falls.", 0xFFB060;
+	return;
+
+// S_Duel <duel>: a second of it. Everybody else is kept out of the ring, and the crowd comes to watch.
+S_Duel:
+	.@k = getarg(0);
+	.@gid = $@PitDuelist[.@k];
+	if (!callfunc("F_Alive", .@gid)) {
+		callsub S_Over, .@k;
+		return;
+	}
+	.@aid = $@PitDueling[.@k];
+	.@here = attachrid(.@aid);
+	if (.@here) {
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@here = strcharinfo(3) == .Map$;
+		.@dead = isdead();
+		if (.@here && !.@dead && distance(.@x, .@y, .RingX[.@k], .RingY[.@k]) > .Ring) {
+			@duelrest = .Now + .RestAfter;
+			if (callfunc("F_RenownNow")) {
+				callfunc "F_Renown", -1;
+				dispbottom "You've left the ring, and the duel's off. That costs you a Renown: you have " + @renown +
+					".",
+					0xFFB060;
+			} else
+				dispbottom "You've left the ring, and the duel's off.", 0xFFB060;
+			.@here = false;
+		} else if (.@here && !.@dead && .Now >= .DuelEnds[.@k]) {
+			@duelrest = .Now + .RestAfter;
+			dispbottom "Time! Neither of you has won.", 0xFFB060;
+			.@here = false;
+		}
+		detachrid;
+	}
+	if (.@dead)
+		unittalk .@gid, getunitname(.@gid) + " : *salutes, and wipes the blade*";
+	if (!.@here || .@dead) {
+		callsub S_Over, .@k;
+		return;
+	}
+	if (.Now >= .DuelEnds[.@k] - .DuelFor + $@ProxyFor)
+		callsub S_LetFall, .@gid;
+	callsub S_KeepOut, .RingX[.@k], .RingY[.@k], .Ring;
+	callsub S_KeepOut, .RingX[.@k], .RingY[.@k], .Shot, 31371;
+	if (.Tick % 2 == 0)
+		callsub S_Crowd, .RingX[.@k], .RingY[.@k];
+	.@cheer = min(.CheerMost, callsub(S_Cheering, .RingX[.@k], .RingY[.@k]));
+	if (.@cheer == $@PitCheers[.@k])
+		return;
+	if (.@cheer > $@PitCheers[.@k])
+		unittalk .@gid, getunitname(.@gid) + " : *" + .@cheer + (.@cheer == 1 ? " is" : " are") + " cheering*";
+	$@PitCheers[.@k] = .@cheer;
+	setunitdata .@gid, UMOB_ATKMIN, .DuelMin[.@k] * (100 + .@cheer * .Cheer) / 100;
+	setunitdata .@gid, UMOB_ATKMAX, .DuelMax[.@k] * (100 + .@cheer * .Cheer) / 100;
+	return;
+
+// S_LetFall <duelist>: if he was staying up for By Proxy (UMOB_HPMARK 2; an elite's 1 is act4_elites.txt's), he can
+// fall now.
+S_LetFall:
+	getunitdata getarg(0), .@mob;
+	if (.@mob[UMOB_HPMARK] == 2)
+		setunitdata getarg(0), UMOB_HPMARK, 0;
+	return;
+
+// S_Over <duel>: it's over, and everybody can fight him again.
+S_Over:
+	.@k = getarg(0);
+	if (callfunc("F_Alive", $@PitDuelist[.@k])) {
+		callsub S_LetFall, $@PitDuelist[.@k];
+		setunitdata $@PitDuelist[.@k], UMOB_DUELIST, 0;
+		setunitdata $@PitDuelist[.@k], UMOB_ATKMIN, .DuelMin[.@k];
+		setunitdata $@PitDuelist[.@k], UMOB_ATKMAX, .DuelMax[.@k];
+	}
+	$@PitDuelist[.@k] = $@PitDueling[.@k] = $@PitCheers[.@k] = 0;
+	for (.@i = 0; .@i < 8; .@i++)
+		disablenpc "Ring Fire#dp" + .@k + .@i;
+	return;
+
+// S_Shot <x>, <y>: whether a Hell Warden is near enough to shoot into a ring there.
+S_Shot:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - .Shot, getarg(1) - .Shot, getarg(0) + .Shot, getarg(1) + .Shot,
+		.@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31371 && .@mob[UMOB_HP] > 0)
+			return true;
+	}
+	return false;
+
+// S_KeepOut <x>, <y>, <radius>{, <monster>}: whatever else is in that ring is thrown out of it, or only that monster:
+// not the crowd, the duelists, the Champion and his beasts.
+S_KeepOut:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
+		getarg(1) + getarg(2), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (getarg(3, .@mob[UMOB_MOBID]) != .@mob[UMOB_MOBID])
+			continue;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] == 31815 || .@mob[UMOB_MOBID] == 31409 ||
+			inarray($@PitDuelist, .@gid) >= 0 || inarray(.Beasts, .@gid) >= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {	// nor what players have summoned
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		.@dx = .@mob[UMOB_X] - getarg(0);
+		.@dy = .@mob[UMOB_Y] - getarg(1);
+		.@far = max(1, distance(0, 0, .@dx, .@dy));
+		.@x = getarg(0) + (.@dx || .@dy ? .@dx : 1) * (getarg(2) + 2) / .@far;
+		.@y = getarg(1) + .@dy * (getarg(2) + 2) / .@far;
+		unitstopattack .@gid;
+		if (checkcell(.Map$, .@x, .@y, cell_chkpass))
+			unitslide .@gid, .@x, .@y;
+		else
+			unitwarp .@gid, .Map$, -1, -1;
+	}
+	return;
+
+// S_Crowd <x>, <y>: Crowd Shades who aren't near enough to see come closer.
+S_Crowd:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - .CrowdFrom, getarg(1) - .CrowdFrom, getarg(0) + .CrowdFrom,
+		getarg(1) + .CrowdFrom, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31815 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		.@dx = getarg(0) - .@mob[UMOB_X];
+		.@dy = getarg(1) - .@mob[UMOB_Y];
+		.@far = distance(0, 0, .@dx, .@dy);
+		if (.@far < .CheerReach)
+			continue;
+		.@step = min(9, .@far - .CheerReach + 1);
+		.@x = .@mob[UMOB_X] + .@dx * .@step / .@far;
+		.@y = .@mob[UMOB_Y] + .@dy * .@step / .@far;
+		if (checkcell(.Map$, .@x, .@y, cell_chkpass))
+			callfunc "F_WalkTo", .@gids[.@i], .@x, .@y;
+	}
+	return;
+
+// S_Cheering <x>, <y>: how many of the crowd are near enough to cheer.
+S_Cheering:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - .CheerReach, getarg(1) - .CheerReach, getarg(0) + .CheerReach,
+		getarg(1) + .CheerReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31815 && .@mob[UMOB_HP] > 0)
+			.@found++;
+	}
+	return .@found;
+
+// OnWon: the duelist of duel .Won is dead. Whoever won has been told (F_PitKill).
+OnWon:
+	callsub S_Over, .Won;
+	end;
+
+//===== The Pit Champion =====================================
+// S_Champion: a second of him. He waits in his ring, out of reach, until somebody with Renown strikes the gong (.Bout).
+// Then he fights, leaps, and below .CrowdAt and .BeastsAt percent of his HP he isn't alone.
+S_Champion:
+	.@last = .Champion;
+	.Champion = callfunc("F_Boss", .Map$, 31409, .@last);
+	if (.Champion)
+		getunitdata .Champion, .@him;
+	if (.@him[UMOB_HP] <= 0) {
+		if (.Bout)
+			callsub S_Clear;
+		.Champion = .Bout = 0;
+		return;
+	}
+	if (.Champion != .@last) {
+		callsub S_BoutOff;
+		return;
+	}
+	if (!.Bout)
+		return;
+	if (callfunc("F_Living", .Map$, .X, .Y, .Near))
+		.SeenAt = .Now;
+	else if (.Now >= .SeenAt + .WaitFor) {
+		mapannounce .Map$, "Nobody's left in the Champion's Ring. He sits down again.", bc_map, 0xFFB060;
+		callsub S_BoutOff;
+		return;
+	}
+	callsub S_KeepOut, .X, .Y, .Radius;
+	if (distance(.@him[UMOB_X], .@him[UMOB_Y], .X, .Y) > .Radius)
+		unitslide .Champion, .X, .Y;
+	.@percent = .@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP];
+	if (.@percent <= .CrowdAt && .Now >= .FansAt)
+		callsub S_Fans;
+	if (.@percent <= .BeastsAt && .Now >= .BeastsNext)
+		callsub S_Beasts;
+	callsub S_Cheered;
+	if (.LeapAt) {
+		if (.Now >= .LeapAt)
+			callsub S_Leap, .@percent <= .BeastsAt;
+		return;
+	}
+	if (.Now < .LeapNext || !.@him[UMOB_TARGETID])
+		return;
+	.@aid = callfunc("F_Living", .Map$, .X, .Y, .Radius);
+	if (!.@aid)
+		return;
+	getmapxy .@m$, .LeapX, .LeapY, BL_PC, .@aid;
+	movenpc "#dpleap", .LeapX, .LeapY;
+	specialeffect EF_LOCKON, AREA, "#dpleap";
+	.LeapNext = .Now + .LeapEvery;
+	.LeapAt = .Now + .LeapIn;
+	callfunc "F_BossHold", .Champion;
+	unittalk .Champion, "Pit Champion : *crouches, and looks up*";
+	return;
+
+// OnGong: the attached player has struck the gong with enough Renown, and he takes the challenge.
+OnGong:
+	if (.Bout || !.Champion)
+		end;
+	.Bout = getcharid(3);
+	.SeenAt = .Now + 10;
+	.LeapAt = .FansAt = .BeastsNext = 0;
+	.LeapNext = .Now + .LeapFirst;
+	// He'd hit whoever is dueling by his ring, so that duel is over, and it costs nothing
+	for (.@k = 0; .@k < .Duels; .@k++) {
+		if (!$@PitDuelist[.@k])
+			continue;
+		if (distance(.RingX[.@k], .RingY[.@k], .X, .Y) <= .Near + .Ring)
+			callsub S_Over, .@k;
+	}
+	setunitdata .Champion, UMOB_DMGIMMUNE, 0;
+	setunitdata .Champion, UMOB_MODE, getmonsterinfo(31409, MOB_MODE);
+	mapannounce .Map$, strcharinfo(0) + " has struck the gong. The Champion gets up.", bc_map, 0xFF8040;
+	end;
+
+// S_BoutOff: he waits for somebody to challenge him, with all his HP.
+S_BoutOff:
+	callsub S_Clear;
+	.Bout = .LeapAt = 0;
+	if (!callfunc("F_Alive", .Champion))
+		return;
+	getunitdata .Champion, .@him;
+	callfunc "F_BossHold", .Champion;
+	setunitdata .Champion, UMOB_DMGIMMUNE, 1;
+	setunitdata .Champion, UMOB_HP, .@him[UMOB_MAXHP];
+	setunitdata .Champion, UMOB_ATKMIN, getmonsterinfo(31409, MOB_ATKMIN);
+	setunitdata .Champion, UMOB_ATKMAX, getmonsterinfo(31409, MOB_ATKMAX);
+	unitslide .Champion, .X, .Y;
+	return;
+
+// S_Clear: whoever came into his ring for the bout goes, and nothing burns any more.
+S_Clear:
+	for (.@i = 0; .@i < getarraysize(.Fan); .@i++)
+		if (callfunc("F_Alive", .Fan[.@i]))
+			removemonster .Fan[.@i];
+	for (.@i = 0; .@i < getarraysize(.Beasts); .@i++)
+		if (callfunc("F_Alive", .Beasts[.@i]))
+			removemonster .Beasts[.@i];
+	deletearray .Fan;
+	deletearray .Beasts;
+	deletearray .BurnUntil;
+	.FansHere = 0;
+	return;
+
+// S_Fans: a few of the crowd climb over the rail, and stand around the ring.
+S_Fans:
+	.FansAt = .Now + .MoreEvery;
+	for (.@i = 0; .@i < .Fans && getarraysize(.Fan) < .FansMost; .@i++) {
+		.@k = rand(8);
+		monster .Map$, .X + .FireX[.@k] * 2 + rand(-2, 2), .Y + .FireY[.@k] * 2 + rand(-2, 2), "--ja--", 31815, 1;
+		callfunc "F_Lesser", $@mobid[0], 40;
+		.Fan[getarraysize(.Fan)] = $@mobid[0];
+	}
+	if (.@i)
+		mapannounce .Map$, "The crowd is over the rail. While they're cheering in his ring, the Champion hits harder.",
+			bc_map,
+			0xFFB060;
+	return;
+
+// S_Cheered: how many of them are still cheering, and how hard he hits for it.
+S_Cheered:
+	for (.@i = getarraysize(.Fan) - 1; .@i >= 0; .@i--)
+		if (!callfunc("F_Alive", .Fan[.@i]))
+			deletearray .Fan[.@i], 1;
+	.@n = getarraysize(.Fan);
+	if (.@n == .FansHere)
+		return;
+	.FansHere = .@n;
+	setunitdata .Champion, UMOB_ATKMIN, getmonsterinfo(31409, MOB_ATKMIN) * (100 + .@n * .FanHits) / 100;
+	setunitdata .Champion, UMOB_ATKMAX, getmonsterinfo(31409, MOB_ATKMAX) * (100 + .@n * .FanHits) / 100;
+	return;
+
+// S_Beasts: a Chained Beast is let into the ring.
+S_Beasts:
+	.BeastsNext = .Now + .MoreEvery;
+	for (.@i = getarraysize(.Beasts) - 1; .@i >= 0; .@i--)
+		if (!callfunc("F_Alive", .Beasts[.@i]))
+			deletearray .Beasts[.@i], 1;
+	if (getarraysize(.Beasts) >= .BeastsMost)
+		return;
+	monster .Map$, .X, .Y - .Radius + 4, "--ja--", 31816, 1;
+	callfunc "F_Lesser", $@mobid[0], 50;
+	.Beasts[getarraysize(.Beasts)] = $@mobid[0];
+	.@aid = callfunc("F_Living", .Map$, .X, .Y, .Radius);
+	if (.@aid)
+		unitattack $@mobid[0], .@aid;
+	unittalk .Champion, "Pit Champion : For the King!";
+	mapannounce .Map$, "Somebody has opened the pens. There's a Chained Beast in the ring.", bc_map, 0xFF8040;
+	return;
+
+// S_Leap <burning>: he lands where he was going.
+S_Leap:
+	.LeapAt = 0;
+	setunitdata .Champion, UMOB_MODE, getmonsterinfo(31409, MOB_MODE);
+	unitslide .Champion, .LeapX, .LeapY;
+	specialeffect EF_MAGNUMBREAK, AREA, "#dpleap";
+	callfunc "F_Burst", .Map$, .LeapX, .LeapY, .LeapReach, .LeapHurt, "All of him, from above. When he looks up, " +
+		"walk 3 cells from where you stand.";
+	.@aid = callfunc("F_Living", .Map$, .X, .Y, .Radius);
+	if (.@aid)
+		unitattack .Champion, .@aid;
+	if (getarg(0)) {
+		.@k = .Burn = (.Burn + 1) % 3;
+		.BurnX[.@k] = .LeapX;
+		.BurnY[.@k] = .LeapY;
+		.BurnUntil[.@k] = .Now + .BurnFor;
+		movenpc "#dpburn" + .@k, .LeapX, .LeapY;
+	}
+	return;
+
+// S_Burning: what burns in the ring burns whoever stands in it.
+S_Burning:
+	for (.@k = 0; .@k < getarraysize(.BurnUntil); .@k++) {
+		if (.Now > .BurnUntil[.@k])
+			continue;
+		specialeffect EF_FIREPILLARBOMB, AREA, "#dpburn" + .@k;
+		callfunc "F_Burst", .Map$, .BurnX[.@k], .BurnY[.@k], .BurnReach, .BurnHurt, "The sand's on fire where he " +
+			"landed. Get off it.";
+	}
+	return;
+}
+
+//===== Renown ===============================================
+// F_Renown <change>: the attached player has that much more Renown, or less, and the time starts over. @renown is how
+// much they have until @renowntill, and a death takes it all.
+function	script	F_Renown	{
+	.@now = gettimetick(2);
+	@renown = cap_value((@renowntill > .@now ? @renown : 0) + getarg(0), 0, $@PitRenownMost);
+	@renowntill = .@now + $@PitRenownFor;
+	bonus_script "{ .@n = @renown * $@PitRenown; bonus2 bAddClass,Class_All,.@n; bonus2 " +
+		"bMagicAddClass,Class_All,.@n; bonus bMaxHPrate,.@n; }", $@PitRenownFor, 1|8|1024, 1, EFST_GLORIA;
+	recalculatestat;	// the same script again doesn't
+	return;
+}
+
+// F_RenownNow: how much Renown the attached player has.
+function	script	F_RenownNow	{
+	return @renowntill > gettimetick(2) ? @renown : 0;
+}
+
+-	script	DamnedPitDoor	-1,{
+OnPCDieEvent:
+	@renown = 0;
+	end;
+}
+
+// F_PitKill <monster>, <x>, <y>, <account ids>, <count>: an Ash Duelist in a duel is a win for whoever he was in it
+// with (Renown, 94057, A4Duels, and By Proxy, 94061, A4Proxy), and the Pit Champion has somebody's betting slip on him.
+// A duelist who gets to somebody and falls before he can salute is a win as well, if they beat him alone.
+function	script	F_PitKill	{
+	if (getarg(0) == 31369) {
+		.@k = inarray($@PitDuelist, killedgid);
+		if (.@k >= 0) {
+			.@cheer = $@PitCheers[.@k];
+			.@aid = $@PitDueling[.@k];
+			set getvariableofnpc(.Won, "DamnedPit"), .@k;
+			donpcevent "DamnedPit::OnWon";
+		} else if (getarg(4) == 1)
+			.@aid = getelementofarray(getarg(3), 0);
+		if (!attachrid(.@aid))
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (.@k < 0 && distance(.@x, .@y, getarg(1), getarg(2)) > 3) {
+			if (@pittold <= gettimetick(2)) {
+				@pittold = gettimetick(2) + 60;
+				dispbottom "That one doesn't count: he fell before he reached you. Let an Ash Duelist come within " +
+					"3 cells of you, and he'll want a duel.", 0xFFB060;
+			}
+			return;
+		}
+		@duelrest = gettimetick(2) + 3;
+		callfunc "F_Renown", 1;
+		specialeffect2 EF_ENDURE;
+		dispbottom "You've won the duel. Renown: " + @renown + " of " + $@PitRenownMost + ", and " +
+			@renown * $@PitRenown + "% more damage and Max HP for " + $@PitRenownFor / 60 + " minutes." +
+			(@renown == $@PitWants ? " The Champion will take your challenge." : ""), 0xFFB060;
+		setarray .@aids, .@aid;
+		callfunc "F_QuestCount", .@aids, 1, 94057, "A4Duels", $@PitDuels, "Duels won", "Tell Sister Ilse (262, 178).",
+			"F_CityMarks";
+		if (checkquest(94061) != 1 || A4Proxy || .@cheer < $@ProxyCheer)
+			return;
+		A4Proxy = true;
+		dispbottom "By Proxy: " + .@cheer + " of them were cheering for him, and now they're cheering for you. Tell " +
+			"Ysolde (96, 70).", 0xFFE0A0;
+		questinfo_refresh;
+		return;
+	}
+	if (getarg(0) != 31409)
+		return;
+	for (.@i = 0; .@i < getarg(4); .@i++) {
+		attachrid getelementofarray(getarg(3), .@i);
+		if (checkquest(94058) == 1)
+			dispbottom "The Descent: there's a betting slip in his belt. \"On: whoever comes after me. To win. " +
+				"Stake: one hatbox, empty. B.\" Show it to Sister Ilse (262, 178).", 0xFFE0A0;
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// What marks a duel's ring
+a4_dun03,1,1,4	script	Ring Fire#dp00	4_BONFIRE,{
+	end;
+}
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp01	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp02	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp03	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp04	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp05	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp06	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp07	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp10	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp11	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp12	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp13	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp14	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp15	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp16	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp17	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp20	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp21	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp22	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp23	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp24	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp25	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp26	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp27	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp30	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp31	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp32	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp33	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp34	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp35	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp36	4_BONFIRE
+a4_dun03,1,1,4	duplicate(Ring Fire#dp00)	Ring Fire#dp37	4_BONFIRE
+
+// Where the Champion lands and what he leaves burning, and what lands along a line and where somebody stood
+// (act4_blows.txt)
+a4_dun03,1,1,0	script	#dpleap	HIDDEN_NPC,{
+	end;
+}
+a4_dun03,1,1,0	duplicate(#dpleap)	#dpburn0	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#dpburn1	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#dpburn2	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03line0	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03line1	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03line2	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot0	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot1	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot2	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot3	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot4	HIDDEN_NPC
+a4_dun03,1,1,0	duplicate(#dpleap)	#a4_dun03spot5	HIDDEN_NPC
+
+//===== The gong =============================================
+// The Champion gets up for somebody with enough Renown who strikes it. If he's dead and a quest wants him, it calls him
+// back.
+a4_dun03,161,146,4	script	Champion's Gong	CLEAR_NPC,{
+	if (!callfunc("F_Alive", callfunc("F_Boss", "a4_dun03", 31409))) {
+		callfunc "F_CallBoss", 31409, 138, 146, checkquest(94058) == 1 && checkquest(94058, HUNTING) != 2,
+			"A gong, with a dent in the middle where everybody hits it. The ring behind it is empty.",
+			"The Pit Champion is having his wounds seen to. If somebody called for him, he'd be back before the " +
+			"bandages were on.", "Call for him";
+		end;
+	}
+	mes "A gong, with a dent in the middle where everybody hits it. The ^0000FFPit Champion^000000 is sitting in the " +
+		"ring behind it, with a sword as long as you are laid across his knees.";
+	if (getvariableofnpc(.Bout, "DamnedPit")) {
+		mes "^777777(There's a bout on. Anybody can join in.)^000000";
+		close;
+	}
+	.@renown = callfunc("F_RenownNow");
+	if (.@renown < $@PitWants) {
+		mes "He looks up, and sees who it is, and looks down again.";
+		mes "^777777(You have " + .@renown + " Renown, and he only fights somebody with " + $@PitWants + ". Win " +
+			"duels against Ash Duelists: each win is one Renown, for " + $@PitRenownFor / 60 + " minutes.)^000000";
+		close;
+	}
+	mes "He looks up, and puts a hand on the sword.";
+	mes "^777777(Your party can come into the ring with you. If nobody's left in it, he sits down again and his " +
+		"wounds close.)^000000";
+	next;
+	if (select("Strike the gong:Not now") == 2)
+		close;
+	close2;
+	if (callfunc("F_RenownNow") < $@PitWants) {
+		dispbottom "It took you too long, and your Renown has faded.", 0xFFB060;
+		end;
+	}
+	soundeffectall "pit_gong.wav", 0, "a4_dun03";
+	doevent "DamnedPit::OnGong";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94058) == 1 && checkquest(94058, HUNTING) != 2";
+	end;
+}
+
+//===== Sister Ilse ==========================================
+// The Descent ends here: Renown (94057) and The Champion (94058).
+a4_dun03,262,178,4	script	Sister Ilse#dp1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94056) != 2) {
+		mes "I know who he ^0000FFsays^000000 he is. I want to know who he ^0000FFthinks^000000 he is. Go and get me " +
+			"that picture. ^777777(Sister Ilse is in the Court, one floor up. Finish The Duchess first.)^000000";
+		close;
+	}
+	if (checkquest(94057) == -1) {
+		mes "They ^0000FFcheer^000000. Did you hear them? They've got nobody to cheer for who isn't dead already, " +
+			"and they do it all day.";
+		mes "He went through here. There's a big fellow in the middle who sees everybody that comes by, and he won't " +
+			"talk to me. He says I haven't ^0000FFwon^000000 anything.";
+		next;
+		mes "[Sister Ilse]";
+		mes "I won a cake once. I didn't say.";
+		mes "^777777(" + callfunc("F_PowerLine", 83, 85) + ")^000000";
+		next;
+		if (select("I'll win something:Not now") == 2)
+			close;
+		A4Duels = 0;
+		setquest 94057;
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes $@PitDuels + " ^0000FFduels^000000. They come up to you and bow, it's all very proper. Don't walk off in " +
+			"the middle. They remember that longer than they remember who won.";
+		mes "^777777(When an Ash Duelist comes within 3 cells of you, he challenges you to a duel in a ring of " +
+			"fires. Nobody else can touch either of you. Each win is one Renown: " + $@PitRenown + "% more damage " +
+			"and Max HP for " +
+			$@PitRenownFor / 60 +
+			" minutes.)^000000";
+		close;
+	}
+	if (checkquest(94057) == 1 && A4Duels >= $@PitDuels) {
+		completequest 94057;
+		getexp 190000, 160000;
+		mes $@PitDuels + "! I watched the last one through my ^0000FFfingers^000000. They were shouting your name. " +
+			"They had it wrong, but it was nice of them.";
+		callsub S_Champion;
+	}
+	if (checkquest(94057) == 1) {
+		mes "That's " + A4Duels + " of " + $@PitDuels + ". And nobody's " +
+			"^0000FFcounting^000000 the ones you lose, dear. Only me.";
+		mes "^777777(The more Crowd Shades there are around a ring, the harder the duelist hits.)^000000";
+		close;
+	}
+	if (checkquest(94058) == -1) {
+		mes "He's looking at you. The big one.";
+		callsub S_Champion;
+	}
+	if (checkquest(94058) == 1 && checkquest(94058, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94058;
+		getexp 440000, 370000;
+		callfunc "F_QuestReward", 94058, 80, 88;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 2097152, 600, "The Descent, in the Pit";
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+		mes "A ^0000FFbetting slip^000000? I don't hold with it. Read it to me.";
+		mes "^777777\"On: whoever comes after me. To win. Stake: one hatbox, empty. B.\"^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "He's put it on ^0000FFyou^000000. He's known there was somebody behind him. All this way, and he's left " +
+			"the doors open.";
+		mes "And it's ^0000FFempty^000000. The hatbox. He's taken that old crown out of it, then. What does he want " +
+			"with a nail and a crown that doesn't fit?";
+		next;
+		mes "[Sister Ilse]";
+		mes "The big fellow spoke to me, just now. He's quite polite when he's lying down. He says the gentleman " +
+			"stood at the rail for one fight, and clapped, and then he asked the way to the ^0000FFfurnace^000000.";
+		mes "There's a fire under this city. You can feel it in the floor. ^777777(The Burning Deep is down the " +
+			"stairs from the Gate's furnace room and the Court's cellar. The Pale Throne is down the stairs from the " +
+			"pens.)^000000";
+		close;
+	}
+	if (checkquest(94058) == 1) {
+		mes "You need " + $@PitWants + " ^0000FFRenown^000000 before he'll look at you, and it doesn't keep. When he " +
+			"looks up, don't be where you were. And if the crowd gets in, see to them first. ^777777(The Champion's " +
+			"Gong is at (161, 146).)^000000";
+		close;
+	}
+	mes "He's ^0000FFproud^000000 of you, in his way. I think that's the worst thing I've heard since I got here.";
+	close;
+
+// S_Champion: she sends the attached player to the Pit Champion.
+S_Champion:
+	next;
+	mes "[Sister Ilse]";
+	mes "He'll take you ^0000FFnow^000000, he says. He says it's about time. He's been champion for so long that " +
+		"nobody can remember who he beat.";
+	next;
+	if (select("I'll fight him:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94058;
+	callfunc "F_CityMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "Strike the ^0000FFgong^000000. And eat something first.";
+	mes "^777777(The Champion's Gong is at (161, 146), by the ring in the middle of the arena. You need " + $@PitWants +
+		" Renown to strike it.)^000000";
+	close;
+
+OnInit:
+	$@PitDuels = 5;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94056) == 2 && checkquest(94057) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94057) == 2 && checkquest(94058) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94057) == 1 && A4Duels >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94058) == 1 && checkquest(94058, HUNTING) == 2";
+	end;
+}
+
+//===== Ysolde ===============================================
+// She lost one fight. By Proxy (94061) is hers, and she makes things out of what the city's three big ones leave.
+a4_dun03,96,70,4	script	Ysolde the Unbeaten	4_F_JOB_KNIGHT,{
+	mes "[Ysolde the Unbeaten]";
+	if (checkquest(94061) == 1 && A4Proxy) {
+		if (!checkweight(60023, 1)) {
+			mes "You've got no room for what I owe you. Drop something and come back.";
+			close;
+		}
+		callfunc "F_SideDone", 94061, "#HeathLegacy", 16777216, 100, "By Proxy";
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290025;	// the title "Unbeaten"
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "They were cheering for ^0000FFhim^000000. And he went down anyway. I saw all of it.";
+		mes "That's all I wanted. It isn't the losing. It's how ^0000FFloud^000000 it was.";
+		next;
+		mes "[Ysolde the Unbeaten]";
+		mes "It's on my belt, and it's been a lie for two hundred years. You have it. The word, I mean. The belt's " +
+			"holding my stomach in.";
+		close;
+	}
+	if (checkquest(94061) == -1)
+		mes "Forty-one fights, and it says UNBEATEN on the belt. They don't take it ^0000FFoff^000000 you. You'd " +
+			"think they would.";
+	else if (checkquest(94061) == 1)
+		mes "With " + $@ProxyCheer + " of them cheering. For ^0000FFhim^000000, not for you. ^777777(Crowd Shades " +
+			"come to watch a duel, and they stay. Fight more than one in the same place, and don't kill the " +
+			"crowd.)^000000";
+	else
+		mes "Look who it is. Unbeaten.";
+	next;
+	switch (select(checkquest(94061) == -1 ? "How did you lose?" : "", "Can you make something of this?",
+		"The gentleman with the hatbox", "Nothing")) {
+	case 1:
+		mes "[Ysolde the Unbeaten]";
+		mes "To the big one. He was fair about it. But they ^0000FFcheered^000000, when I fell, all the way around, " +
+			"and I'd thought they liked me.";
+		next;
+		mes "[Ysolde the Unbeaten]";
+		mes "I can't go back in, there isn't enough of me. But I'd like to see it the other way around. Somebody " +
+			"they're all against. ^0000FF" + $@ProxyCheer + "^000000 of them shouting for the other one, and he loses.";
+		next;
+		if (select("I'll do it for you:Not now") == 2)
+			close;
+		A4Proxy = 0;
+		setquest 94061;
+		questinfo_refresh;
+		mes "[Ysolde the Unbeaten]";
+		mes "Let them ^0000FFcome^000000, then. Don't chase them off. They want to see you lose.";
+		mes "^777777(Win a duel against an Ash Duelist while " + $@ProxyCheer + " Crowd Shades within 8 cells of the " +
+			"ring's middle cheer for him. They come to watch a duel and stay, so fight more than one in the same " +
+			"place. Until you've done it, no duelist falls in his first " + $@ProxyFor + " seconds.)^000000";
+		close;
+	case 2:
+		.@g = callfunc("F_TradeFor", "Ysolde the Unbeaten", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Ysolde the Unbeaten]";
+		mes "I did all my own repairs. You had to, they kept coming off. ^777777(It's unidentified: a Magnifier " +
+			"shows its bonuses.)^000000";
+		close;
+	case 3:
+		mes "[Ysolde the Unbeaten]";
+		mes "He stood where you're standing. He asked me how I ^0000FFlost^000000. Nobody asks that. I said, you " +
+			"think it's yours, and you stop looking.";
+		mes "He thanked me, and he wrote it down. Then he put his hat straight. He hasn't got a hat.";
+		close;
+	}
+	close;
+
+OnInit:
+	$@ProxyCheer = 5;
+	// The Ring of Every Key, the Masquerade Mask and the Champion's Greatsword, then the Damned Regalia set
+	setarray .Gear, 61829, 61830, 61831, 62090, 62091, 62092;
+	setarray .Recipe$, "60886 3 60157 30 60159 15", "60887 3 60158 30 60157 15", "60888 3 60159 30 60158 15",
+		"60888 1 60886 1 60157 25", "60888 1 60887 1 60158 25", "60886 1 60887 1 60159 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94056) == 2 && checkquest(94061) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94061) == 1 && A4Proxy";
+	end;
+}
+
+//===== The boxes ============================================
+// Each opens once for each character (A4CityBox: 4 and 8).
+a4_dun03,280,250,4	script	Wardens' Locker	4_TREASURE_BOX,{
+	mes "[Wardens' Locker]";
+	if (A4CityBox & 4) {
+		mes "A coat, a lunch, and a picture of somebody's dog. They'd like those back.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60159, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4CityBox |= 4;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60159, 10;	// Hellfire Fang
+	mes "Things they've taken off the fighters. A ^0000FFbronze key^000000, and teeth. There's a tag on the teeth. " +
+		"It says CONTRABAND.";
+	close;
+}
+// Under the ring, so only while nobody's sitting on it
+a4_dun03,138,152,4	script	Trapdoor	4_TREASURE_BOX,{
+	mes "[Trapdoor]";
+	if (A4CityBox & 8) {
+		mes "Sand.";
+		close;
+	}
+	if (callfunc("F_Alive", callfunc("F_Boss", "a4_dun03", 31409))) {
+		mes "There's a trapdoor under the sand, and the Champion's ^0000FFboot^000000 is on it. ^777777(It won't " +
+			"open while the Pit Champion is up.)^000000";
+		close;
+	}
+	if (!checkweight(60023, 1, 60159, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4CityBox |= 8;
+	getitem 60023, 1;	// Silver Key
+	getitem 60159, 10;	// Hellfire Fang
+	mes "His winnings. He never spent any of it. There's a ^0000FFsilver key^000000, and on top of everything, " +
+		"folded very small, somebody's first belt.";
+	close;
+}

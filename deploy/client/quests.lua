@@ -2470,6 +2470,71 @@ QuestInfoList[94052] = {
 	Summary = "Ashen Cathedral"
 }
 
+-- The Damned City (npc/custom/damned_gate.txt, damned_court.txt and damned_pit.txt)
+QuestInfoList[94053] = {
+	Title = "The Descent: Processed",
+	Description = {
+		"Pettigrew (134, 77), in the hall behind the gate, shows you the hatbox man's entry when you've been counted at two lockdowns and have three stamped passes. Be alive and on the Damned City's first floor from the start of a lockdown to its end. The Turnkey's horn starts one every 3 minutes, and the Gate Horn (60, 106) starts one at once. About one Damned Sellsword in three, in the barracks, has a pass."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94054] = {
+	Title = "The Descent: The Keys",
+	Description = {
+		"Defeat the Iron Turnkey in his lodge (192, 250), in the north of the Damned City's first floor. If he isn't there, knock at the Lodge Door (188, 244). Then take the stair behind the lodge, down to the Court, and talk to Sister Ilse (210, 36)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94055] = {
+	Title = "The Descent: Unmasked",
+	Description = {
+		"Bring Sister Ilse (210, 36) three pieces of each of the court's four masks: Dark, Ghost, Fire and Water. A Masked Courtier leaves a piece of the mask the court is wearing. It changes masks every 2 minutes, and Fennick (130, 252) goes on to the next dance at once if you ask him."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94056] = {
+	Title = "The Descent: The Duchess",
+	Description = {
+		"Defeat the Painted Duchess in her gallery (186, 238), in the north of the Damned City's second floor. If she isn't there, move the Gilt Frame (182, 256). Then take the portrait out of the frame, and bring it to Sister Ilse (210, 36)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94057] = {
+	Title = "The Descent: Renown",
+	Description = {
+		"Win 5 duels on the Damned City's third floor. When an Ash Duelist comes within 3 cells of you, he challenges you to a duel in a ring of fires. Nobody else can touch either of you. Stay inside the fires until he falls. Then return to Sister Ilse (262, 178)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94058] = {
+	Title = "The Descent: The Champion",
+	Description = {
+		"Win duels, each within 3 minutes of the last, until you have 3 Renown. Then strike the Champion's Gong (161, 146) before it fades, and defeat the Pit Champion in his ring, in the middle of the Damned City's third floor. Then return to Sister Ilse (262, 178)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94059] = {
+	Title = "Lost Paperwork",
+	Description = {
+		"Pull all four Gate Chains on the Damned City's first floor in one lockdown, within its 45 seconds: (57, 95), (118, 78), (186, 142) and (210, 148). The Gate Horn (60, 106) starts a lockdown, and your party's chains count, too. Then return to Pettigrew (134, 77)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94060] = {
+	Title = "The Last Dance",
+	Description = {
+		"Under each of the court's four masks, kill 8 of the court on the Damned City's second floor, with no more than 15 seconds between two kills. A dance that's finished stays finished. Your party's kills count. Then return to Fennick (130, 252)."
+	},
+	Summary = "Damned City"
+}
+QuestInfoList[94061] = {
+	Title = "By Proxy",
+	Description = {
+		"Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. Then return to Ysolde the Unbeaten (96, 70)."
+	},
+	Summary = "Damned City"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",

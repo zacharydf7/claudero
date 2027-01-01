@@ -255,7 +255,7 @@ OnInit:
 }
 
 a4_dun02,65,120,4	duplicate(FaintLight)	Faint Light#0	4_ENERGY_BLUE
-a4_dun02,60,210,4	duplicate(FaintLight)	Faint Light#1	4_ENERGY_BLUE
+a4_dun02,76,256,4	duplicate(FaintLight)	Faint Light#1	4_ENERGY_BLUE
 a4_dun02,177,149,4	duplicate(FaintLight)	Faint Light#2	4_ENERGY_BLUE
 a4_dun02,231,200,4	duplicate(FaintLight)	Faint Light#3	4_ENERGY_BLUE
 
@@ -435,7 +435,7 @@ OnInit:
 	end;
 }
 
-a4_dun01,150,150,4	duplicate(Epitaph)	Epitaph#0	2_BOARD1
+a4_dun01,60,262,4	duplicate(Epitaph)	Epitaph#0	2_BOARD1
 a4_dun02,119,109,4	duplicate(Epitaph)	Epitaph#1	2_BOARD1
 a4_dun03,150,100,4	duplicate(Epitaph)	Epitaph#2	2_BOARD1
 

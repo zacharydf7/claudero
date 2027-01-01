@@ -916,7 +916,7 @@ Body:
   - Mob: A4_ASH_DUELIST
     Sprite: ECHIO
   - Mob: A4_BLOOD_COUNTESS
-    Sprite: LOLI_RURI
+    Sprite: DEADRE
   - Mob: A4_HELL_WARDEN
     Sprite: ZAKUDAM
   # The monsters of the Burning Deep (mob_db.yml).
@@ -1004,8 +1004,16 @@ Body:
     Sprite: INJUSTICE
   - Mob: A4_PAINTED_DUCHESS
     Sprite: DARK_FRAME
-  - Mob: A4_PYRE_EXECUTIONER
+  - Mob: A4_PIT_CHAMPION
     Sprite: RAYDRIC
+  - Mob: A4_MASKED_COURTIER
+    Sprite: CROW_DUKE
+  - Mob: A4_SIN_EATER
+    Sprite: MUTANT_GHOUL
+  - Mob: A4_CROWD_SHADE
+    Sprite: STANDING_SOUL
+  - Mob: A4_CHAINED_BEAST
+    Sprite: MH_SASQUATCH
   # The Burning Deep's rare monsters (mob_db.yml).
   - Mob: A4_SLAGFORGED_COLOSSUS
     Sprite: ARCHDAM

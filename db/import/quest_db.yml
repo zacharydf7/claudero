@@ -1160,6 +1160,34 @@ Body:
     Title: Saints in Ash
   - Id: 94052
     Title: The Bell Must Stop
+  # The Damned City (npc/custom/damned_gate.txt, damned_court.txt and damned_pit.txt)
+  - Id: 94053
+    Title: "The Descent: Processed"
+  - Id: 94054
+    Title: "The Descent: The Keys"
+    Targets:
+      - Mob: A4_IRON_TURNKEY
+        Count: 1
+  - Id: 94055
+    Title: "The Descent: Unmasked"
+  - Id: 94056
+    Title: "The Descent: The Duchess"
+    Targets:
+      - Mob: A4_PAINTED_DUCHESS
+        Count: 1
+  - Id: 94057
+    Title: "The Descent: Renown"
+  - Id: 94058
+    Title: "The Descent: The Champion"
+    Targets:
+      - Mob: A4_PIT_CHAMPION
+        Count: 1
+  - Id: 94059
+    Title: Lost Paperwork
+  - Id: 94060
+    Title: The Last Dance
+  - Id: 94061
+    Title: By Proxy
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores

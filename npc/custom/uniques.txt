@@ -1113,6 +1113,14 @@ OnNPCKillEvent:
 	if (isequipped(61823)) {
 		bonus_script "{ " + callfunc("F_Grows", 61823) + "bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }", 5, 1|8|1024, 1;
 	}
+	// Fennick's Bow
+	if (isequipped(61828)) {
+		callfunc "F_UniqueCharge", 61828, 10, 15, "Dance";
+	}
+	// Champion's Greatsword
+	if (isequipped(61831)) {
+		callfunc "F_UniqueCharge", 61831, 5, 20, "Renown";
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2528,6 +2536,11 @@ OnInit:
 	.Rolls$[61824] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61825] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61826] = "6 12 24 3 12 24 1 900 1800";
+	.Rolls$[61827] = "6 12 24 5 12 24 21 10 16";
+	.Rolls$[61828] = "4 12 24 8 12 24 22 30 60";
+	.Rolls$[61829] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61830] = "6 12 24 3 12 24 1 900 1800";
+	.Rolls$[61831] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5701,6 +5714,24 @@ function	script	F_UniqueEvent	{
 		@burntmitre = gettimetick(2) + 60;
 		bonus_script "{ " + callfunc("F_Grows", 61826) + "bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; }", 10, 1|8|1024, 1;
 		specialeffect2 EF_FIREPILLARBOMB;
+		break;
+	case 61829:	// Ring of Every Key
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STOP, 3000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+		soundeffect "se_chain_1.wav", 0;
+		break;
+	case 61830:	// Masquerade Mask
+		if (@uniquecast)
+			break;
+		@masquerade = (@masquerade + 1) % 4;
+		setarray .@ele$, "Ele_Dark", "Ele_Ghost", "Ele_Fire", "Ele_Water";
+		setarray .@name$, "Dark", "Ghost", "Fire", "Water";
+		bonus_script "{ " + callfunc("F_Grows", 61830) + ".@e = " + .@ele$[@masquerade] + "; bonus2 bAddEle,.@e,20; bonus2 bMagicAddEle,.@e,20; }", 8, 1|8|1024, 1;
+		showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

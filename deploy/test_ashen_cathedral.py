@@ -79,7 +79,7 @@ class PlaceTests(unittest.TestCase):
 
     def test_bosses_should_be_called_back_to_their_places_when_a_quest_wants_them(self):
         calls = {int(mob): (int(x), int(y)) for mob, x, y in
-                 re.findall(r'callfunc "F_AbbeyCall", (\d+), (\d+), (\d+)', SCRIPT)}
+                 re.findall(r'callfunc "F_CallBoss", (\d+), (\d+), (\d+)', SCRIPT)}
         self.assertEqual(calls, {mob: boss(mob) for mob in (ABBOT, WARDEN, BISHOP)})
 
     def test_way_south_should_be_longer_than_the_fire_when_the_altar_burns(self):

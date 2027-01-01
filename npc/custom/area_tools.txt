@@ -541,3 +541,45 @@ function	script	F_SideDone	{
 	callfunc "F_AreaLegacy", getarg(1), getarg(2), getarg(3), getarg(4);
 	return;
 }
+
+// F_QuestCount <account ids>, <count>, <quest>, "<variable>", <most>, <name>, <what then>, "<marks>": one more for each
+// of them who has the quest. <marks> is the area's function that marks their minimap anew when they have all.
+function	script	F_QuestCount	{
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		if (checkquest(getarg(2)) != 1 || getd(getarg(3)) >= getarg(4))
+			continue;
+		setd getarg(3), getd(getarg(3)) + 1;
+		dispbottom getarg(5) + ": " + getd(getarg(3)) + " of " + getarg(4) + "." + (getd(getarg(3)) < getarg(4) ? "" :
+			" " + getarg(6)), 0xFFE0A0;
+		if (getd(getarg(3)) == getarg(4)) {
+			callfunc getarg(7);
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+// F_CallBoss <boss>, <x>, <y>, <wanted>, "<what's there>", "<who would come>", "<what to do>"{, <for nothing>}: an NPC
+// that calls a dead boss back to that cell of the attached player's map. Nobody waits for one that a quest wants:
+// whoever's quest is about it (<wanted>) calls it there. One called for nothing gives no EXP and no drops. It ends the
+// script.
+function	script	F_CallBoss	{
+	.@m$ = strcharinfo(3);
+	mes getarg(4);
+	if (!getarg(3) || callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
+		close;
+	mes "^777777(" + getarg(5) + ")^000000";
+	if (select(getarg(6) + ":Leave it") == 2)
+		close;
+	close2;
+	if (callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
+		end;
+	monster .@m$, getarg(1), getarg(2), "--ja--", getarg(0), 1;
+	$@TombSummon[getarg(0)] = $@mobid[0];	// for F_Boss, as if from its gravestone
+	if (getarg(7, false)) {
+		setunitdata $@mobid[0], UMOB_EXPRATE, 0;
+		setunitdata $@mobid[0], UMOB_DROPRATE, 0;
+	}
+	end;
+}

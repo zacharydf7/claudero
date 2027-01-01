@@ -9,17 +9,23 @@ OnInit:
 	// percent harder one hits for now (not the lines), which the script of its map sets.
 	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699,
 		31349, 31346, 31348, 31347, 31401, 31352, 31353, 31355, 31356, 31354, 31357, 31351, 31358, 31716,
-		31359, 31360, 31025, 31365, 31362, 31363, 31364, 31080, 31031;
-	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5, 7, 3, 9, 3, 2, 2, 9, 2, 7, 2, 3, 9, 3;
+		31359, 31360, 31025, 31365, 31362, 31363, 31364, 31080, 31031,
+		31026, 31028, 31366, 31367, 31407, 31813, 31368, 31370, 31814, 31369, 31816, 31371, 31409;
+	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5, 7, 3, 9, 3, 2, 2, 9, 2, 7, 2, 3, 9, 3,
+		3, 2, 9, 5, 4, 2, 4, 9, 2, 2, 3, 9, 4;
 	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000, 1000, 1000,
 		1000, 1500, 1500, 1000, 1500, 1500, 1500,
-		1000, 1000, 1500, 1500, 1000, 1000, 1500, 1500, 1500;
+		1000, 1000, 1500, 1500, 1000, 1000, 1500, 1500, 1500,
+		1000, 1000, 1500, 1000, 1500, 1000, 1000, 1500, 1000, 1000, 1500, 1500, 1500;
 	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8, 10, 11, 7, 13, 8, 9, 9, 12,
-		10, 9, 8, 11, 14;
+		10, 9, 8, 11, 14,
+		9, 9, 12, 9, 14, 10, 7, 11, 9, 10, 13, 12, 15;
 	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them,
-	// 3 in the monster's reach, but only on the side where the player stood
+	// which it charges down, 3 in the monster's reach, but only on the side where the player stood, 4 on that line,
+	// with the monster staying where it is
 	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 3, 2, 3, 1, 3, 0, 0, 1, 0,
-		2, 0, 0, 1, 0;
+		2, 0, 0, 1, 0,
+		0, 0, 4, 2, 3, 0, 0, 1, 3, 0, 3, 1, 3;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
 		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
@@ -28,7 +34,10 @@ OnInit:
 		"*draws the spear back*", "*lifts the pole out of the water*", "*sways*", "*swings the pole back*",
 		"*draws the smoldering chain back*", "*holds out a glowing hand*", "*glows*", "*raises both fists*",
 		"*unfolds its wings*", "*swings the box back*", "*swings the censer back*", "*raises both hands*",
-		"*lifts the burning crozier*";
+		"*lifts the burning crozier*",
+		"*spreads what's left of its wings*", "*hops, and lowers the fork*", "*takes aim*", "*crouches*",
+		"*rattles the keys*", "*bows*", "*flourishes*", "*raises the goblet*", "*opens wide*", "*shifts one foot back*",
+		"*winds up the chain*", "*raises a burning hand*", "*swings the burning sword back*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -60,10 +69,23 @@ OnInit:
 		"There's a saint in that box, and it's a heavy one. When a Keeper swings it back, get 3 cells away.",
 		"Smoke, and you can't see a thing. When a Bearer swings the censer back, get 4 cells away.",
 		"It was meant for the dead. When a Necromancer raises both hands, walk 2 cells from where you stand.",
-		"He's still got the arm for it. When the Ash Bishop lifts his crozier, get 4 cells away.";
+		"He's still got the arm for it. When the Ash Bishop lifts his crozier, get 4 cells away.",
+		"A wall of hot air and feathers. When a Seraph spreads its wings, get 4 cells away.",
+		"The fork has three points, and you've found them all. When an Imp hops, get 3 cells away.",
+		"The bolts go through you and out the other side. When a Sellsword takes aim, step 2 cells out of his line.",
+		"All jaws, and it doesn't stop where you were. When a Gate Hound crouches, step 2 cells out of its line.",
+		"Every key in the city, on one ring. When he rattles them, get behind him or 5 cells away.",
+		"There's a blade in the sleeve. When a Courtier bows, don't bow back: get 3 cells away.",
+		"He was there, and now somebody else is. When a Jester flourishes, get 5 cells away.",
+		"It's yours, and she's drinking it. When a Countess raises her goblet, walk 2 cells from where you stand.",
+		"It wasn't after you, it was after what was on you. When a Sin-Eater opens wide, step around to its side.",
+		"Three thrusts, and you saw one. When a Duelist shifts his foot, get 3 cells away.",
+		"Every link of it. When a Chained Beast winds up, step around to its side, or get 4 cells away.",
+		"It comes down burning. When a Warden raises a hand, walk 2 cells from where you stand.",
+		"The sword's on fire, and it's as long as you are. When he swings it back, get behind him or 5 cells away.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
-	$@BlowLine = 10;	// how many cells a Nightmare, the Barghest or a Tide Revenant goes
+	$@BlowLine = 10;	// how many cells a line goes
 	end;
 
 // OnBlow: the blow the attached player was warned of lands, if they're still in the way.
@@ -78,15 +100,16 @@ OnBlow:
 	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != $@BlowMob[.@kind] || .@m$ != @blowmap$)
 		end;
 	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
-	if ($@BlowShape[.@kind] == 2) {
-		// It goes down the marked line, wherever it has walked since, and hits everybody on the way
+	if ($@BlowShape[.@kind] == 2 || $@BlowShape[.@kind] == 4) {
+		// It hits everybody on the marked line, wherever it has walked since, and charges to its end
 		.@fromx = @blowfromx;
 		.@fromy = @blowfromy;
 		.@tox = @blowx;
 		.@toy = @blowy;
 		detachrid;
 		callfunc "F_Line", .@m$, .@fromx, .@fromy, .@tox, .@toy, $@BlowHurt[.@kind], $@BlowTip$[.@kind];
-		unitslide .@gid, .@tox, .@toy;
+		if ($@BlowShape[.@kind] == 2)
+			unitslide .@gid, .@tox, .@toy;
 		end;
 	}
 	if ($@BlowShape[.@kind] == 1 ? distance(.@x, .@y, @blowx, @blowy) > 1 : .@away > $@BlowReach[.@kind])
@@ -127,6 +150,21 @@ OnBlow:
 	case 31364:	// Censer Bearer
 		sc_start SC_BLIND, 2000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
 		break;
+	case 31026:	// Fallen Seraph
+		pushpc callfunc("F_Dir", .@x - .@mob[UMOB_X], .@y - .@mob[UMOB_Y]), 4;
+		break;
+	case 31368:	// Hell's Jester
+		callfunc "F_JesterSwap", .@gid;
+		break;
+	case 31370:	// Blood Countess
+		.@full = .@mob[UMOB_MAXHP];
+		.@fed = .@mob[UMOB_HP] + .@full / 10;
+		setunitdata .@gid, UMOB_HP, min(.@full, .@fed);
+		specialeffect EF_BLOODDRAIN, AREA, .@gid;
+		break;
+	case 31814:	// Sin-Eater
+		callfunc "F_SinEaten";
+		break;
 	case 31358:	// Bell Siren
 		sc_start SC_STUN, 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
 		break;
@@ -162,7 +200,7 @@ function	script	F_Blow	{
 		.@mark$ = "#" + @blowmap$ + "spot" + $@BlowSpot;
 		movenpc .@mark$, @blowx, @blowy;
 		specialeffect EF_LOCKON, AREA, .@mark$;
-	} else if ($@BlowShape[.@kind] == 2) {
+	} else if ($@BlowShape[.@kind] == 2 || $@BlowShape[.@kind] == 4) {
 		.@end = callfunc("F_LineMark", @blowmap$, .@mob[UMOB_X], .@mob[UMOB_Y], .@dx || .@dy ? .@dx : 1, .@dy,
 			$@BlowLine, "#" + @blowmap$ + "line");
 		@blowfromx = .@mob[UMOB_X];

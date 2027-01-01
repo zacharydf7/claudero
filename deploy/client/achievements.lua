@@ -363,3 +363,19 @@ achievement_tbl[290024] = {
 	reward = { title = 1123 },
 	score = 20
 }
+
+-- The title for By Proxy in the Damned City (npc/custom/damned_pit.txt)
+achievement_tbl[290025] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Unbeaten",
+	content = {
+		summary = "Let them cheer.",
+		details = "For Ysolde in the Damned City, win a duel against an Ash Duelist while five Crowd Shades cheer for him."
+	},
+	resource = { [1] = { text = "Win a duel while five are cheering for the other one" } },
+	reward = { title = 1124 },
+	score = 20
+}

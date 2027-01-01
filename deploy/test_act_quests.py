@@ -37,8 +37,9 @@ class ActQuestTests(unittest.TestCase):
         # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
         # address in Selvage is looked for in Evenfall (A6Address), and Harbard's order there is made at the mill (A6Hired and
         # A6Iron). Liv counts Tarry's seconds from A6Since, which the Ghostwriter sets when he finishes her quest.
-        shared = {'A1Pilgrim', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took',
-                  'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+        # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors.
+        shared = {'A1Pilgrim', 'A4CityBox', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen',
+                  'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
@@ -46,6 +47,20 @@ class ActQuestTests(unittest.TestCase):
                 scripts.setdefault(name, set()).add(path.name)
         self.assertGreater(len(scripts), 40)
         self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
+
+    def test_quest_rewards_should_wait_for_room_when_a_script_gives_one(self):
+        # A reward that doesn't fit is lost, and it's given once for each account. The cases of a switch share one check.
+        found = 0
+        for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
+            for body in re.split(r'(?m)^}$', path.read_text(encoding='utf-8')):
+                checked = False
+                for before in re.split(r'callfunc "F_QuestReward"', body)[:-1]:
+                    found += 1
+                    guard = re.search('"F_QuestRoom"|"F_SideDone"', before)
+                    with self.subTest(path.name, quest=re.findall(r'completequest ([^;]+);', before)[-1:]):
+                        self.assertTrue(guard or checked and '\tcase ' in before)
+                    checked = checked or bool(guard)
+        self.assertGreater(found, 40)
 
     def test_fetch_quests_should_take_at_most_35_kills_when_hunting_the_monster_that_drops_most(self):
         mobs, settings = hunt.bestiary.monsters(), hunt.battle_settings()

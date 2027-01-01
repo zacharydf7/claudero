@@ -3778,7 +3778,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 185}),
     # The Damned City (npc/custom/act4.txt): the Damned Sellswords drop the greatblade, the Gate Hounds the collar, the
     # Hell's Jesters the cap and the Ash Duelists the dirk. The Iron Turnkey drops the gauntlets, the Painted
-    # Duchess the wand and the Pyre Executioner the axe.
+    # Duchess the wand and the Pit Champion the axe.
     Unique(61415, "Sellsword's Greatblade", 1116, 81, [], 'Paid for twice, and it remembers both buyers.', [
         ('STR +2, ATK +12', 'bonus bStr,2; bonus bBaseAtk,12;'),
         ('Damage against Demon and Undead monsters +12%',
@@ -7710,6 +7710,54 @@ specialeffect2 EF_SONICBLOW2;''', exclusive=True, stats={'Attack': 170}),
 @burntmitre = gettimetick(2) + 60;
 bonus_script "{ bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; }", 10, 1|8|1024, 1;
 specialeffect2 EF_FIREPILLARBOMB;''', exclusive=True),
+    # The Damned City (npc/custom/damned_gate.txt, damned_court.txt and damned_pit.txt): the quill is Pettigrew's thanks
+    # for Lost Paperwork and the bow Fennick's for The Last Dance. Ysolde makes the other three from what the Iron
+    # Turnkey, the Painted Duchess and the Pit Champion leave.
+    Unique(61827, "Pettigrew's Quill", 2603, 82, [], 'It has written down everybody, and it never once asked why.', [
+        ('INT +3, DEX +3', 'bonus bInt,3; bonus bDex,3;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Attacks have a 10% chance to speed up the paperwork for 6 seconds: cast time and delay after skills -20%',
+         'autobonus "{ bonus bCastrate,-20; bonus bDelayrate,-20; }",100,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+         'EF_SUFFRAGIUM; }";'),
+    ], [(6, 12, 24), (5, 12, 24), (21, 10, 16)], exclusive=True, look=2784),
+    Unique(61828, "Fennick's Bow", 2603, 82, [], 'The horsehair is new. The tune is very, very old.', [
+        ('AGI +3, LUK +3', 'bonus bAgi,3; bonus bLuk,3;'),
+        ('Critical +5', 'bonus bCritical,5;'),
+        ('Each kill within 15 seconds of the last speeds up the dance: ASPD +2% and delay after skills -2%, stacking '
+         'up to 10 times', 'bonus bAspdRate,2*@charge61828; bonus bDelayrate,-2*@charge61828;'),
+    ], [(4, 12, 24), (8, 12, 24), (22, 30, 60)],
+        kill='callfunc "F_UniqueCharge", 61828, 10, 15, "Dance";', exclusive=True, look=2990),
+    Unique(61829, 'Ring of Every Key', 2601, 83, [], 'One of them is for you. He never said which.', [
+        ('VIT +4, Max HP +7%', 'bonus bVit,4; bonus bMaxHPrate,7;'),
+        ('Damage taken from Demon monsters -10%', 'bonus2 bSubRace,RC_Demon,10;'),
+        ('When hit, 10% chance of a lockdown: every monster within 4 cells is held for 3 seconds',
+         'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STOP, 3000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+soundeffect "se_chain_1.wav", 0;''', exclusive=True),
+    Unique(61830, 'Masquerade Mask', 2281, 84, [], 'Nobody asks who you are. They ask who you came as.', [
+        ('INT +3, STR +3', 'bonus bInt,3; bonus bStr,3;'),
+        ('Damage taken from Dark and Ghost attacks -8%', 'bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Ghost,8;'),
+        ('Attacks have a 10% chance to change masks for 8 seconds: damage against one element +20%, which is Dark, '
+         'Ghost, Fire and Water in turn', 'autobonus "{}",100,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(6, 12, 24), (3, 12, 24), (1, 900, 1800)],
+        event='''@masquerade = (@masquerade + 1) % 4;
+setarray .@ele$, "Ele_Dark", "Ele_Ghost", "Ele_Fire", "Ele_Water";
+setarray .@name$, "Dark", "Ghost", "Fire", "Water";
+bonus_script "{ .@e = " + .@ele$[@masquerade] + "; bonus2 bAddEle,.@e,20; bonus2 bMagicAddEle,.@e,20; }", 8, 1|8|1024, 1;
+showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;''', exclusive=True, look=18534),
+    Unique(61831, "Champion's Greatsword", 1163, 85, [], 'He put it down once, and it was the last thing he did.', [
+        ('STR +5, HIT +10', 'bonus bStr,5; bonus bHit,10;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Demon and Demi-Human monsters +10%',
+         'bonus2 bAddRace,RC_Demon,10; bonus2 bAddRace,RC_DemiHuman,10;'),
+        ('Kills are won duels: damage +3% for 20 seconds, stacking up to 5 times',
+         'bonus2 bAddClass,Class_All,3*@charge61831;'),
+    ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)],
+        kill='callfunc "F_UniqueCharge", 61831, 5, 20, "Renown";', exclusive=True, stats={'Attack': 220}),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8307,6 +8355,19 @@ if (.@up)
         2: [('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;')],
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15;')],
+    }, jobs='nonovice', crafted=True),
+    # Ysolde makes it from what the Damned City's three bosses always leave (npc/custom/damned_pit.txt).
+    Set('Damned Regalia', 82, [
+        Piece(62090, 'Damned Doublet', 2322, 'Cut for somebody who meant to be looked at for a very long time.',
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')]),
+        Piece(62091, 'Damned Mantle', 2505, 'It has been to every ball there ever was. There was only the one.',
+              [('Damage taken from Dark attacks -8%', 'bonus2 bSubEle,Ele_Dark,8;')], look=2507),
+        Piece(62092, 'Damned Dancing Shoes', 2405, 'The soles are worn through, and they would still like to go on.',
+              [('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;')], look=2407),
+    ], {
+        2: [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15;')],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

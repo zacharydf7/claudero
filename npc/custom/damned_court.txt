@@ -1,0 +1,556 @@
+//===== The Damned City: The Court ===========================
+//= What happens on the Damned City's second floor (a4_dun02, act4.txt, #282), where the nobility has been at the same
+//= ball for centuries:
+//= - The masquerade: every 2 minutes the whole court changes masks, and with them its element.
+//= - The Painted Duchess, who has four masks of her own.
+//= - Sister Ilse, a gilt frame and Fennick: The Descent's second part (94055 and 94056), and The Last Dance (94060).
+//= - The box behind the portrait.
+//= The other two floors are in damned_gate.txt and damned_pit.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+//===== The floor ============================================
+// $@CourtMask is the mask the court wears now, 0 to 3, $@CourtMask$[] what they're called, and $@CourtWeak$[] what
+// hurts each most.
+-	script	DamnedCourt	-1,{
+OnInit:
+	.Map$ = "a4_dun02";
+	setarray $@CourtMask$, "Dark", "Ghost", "Fire", "Water";
+	setarray $@CourtWeak$, "Holy", "Ghost", "Water", "Wind";
+	setarray .Element, Ele_Dark, Ele_Ghost, Ele_Fire, Ele_Water;
+	.MaskFor = 120;
+	.Warn = 10;
+	// Who wears them: Masked Courtiers, Hell's Jesters, Blood Countesses and Sin-Eaters
+	setarray .Court, 31813, 31368, 31370, 31814;
+	// The Painted Duchess: the HP, in percent, at which she puts on her second, third and fourth mask, their elements,
+	// and her twirl
+	setarray .FaceAt, 75, 50, 25;
+	setarray .Face, Ele_Ghost, Ele_Fire, Ele_Water, Ele_Dark;
+	setarray .FaceSay$, "", "Not that one. I was younger in this one.", "No. I was sadder than that.",
+		"That's the one. That's me. Don't look.";
+	.TwirlFirst = 8;
+	.TwirlEvery = 15;
+	.TwirlIn = 2;
+	.TwirlReach = 4;
+	.TwirlHurt = 14;
+	.Partners = 8;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	callsub S_Masquerade;
+	callsub S_Duchess;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player: what's near them wears the court's mask, and the blows of what's nearer.
+S_Player:
+	if (!@courttold) {
+		@courttold = true;
+		dispbottom "The court is wearing " + $@CourtMask$[$@CourtMask] + ". " + $@CourtWeak$[$@CourtMask] + " hurts " +
+			"it most. It changes again in " + callfunc("F_InsertPlural", .Left, "second") + ".", 0xE0B0FF;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_ELETYPE] != .Element[$@CourtMask] && inarray(.Court, .@mob[UMOB_MOBID]) >= 0) {
+			setunitdata .@gids[.@i], UMOB_ELETYPE, .Element[$@CourtMask];
+			setunitdata .@gids[.@i], UMOB_ELELEVEL, 2;
+		}
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= 9)
+			callfunc "F_Blow", .@gids[.@i];
+	}
+	return;
+
+//===== The masquerade =======================================
+// S_Masquerade: a second of it. The time of day says which mask it is, plus the .Skipped seconds that Fennick has
+// played past. .Left is how many seconds this one has left.
+S_Masquerade:
+	.@time = .Now + .Skipped;
+	.@mask = .@time / .MaskFor % 4;
+	.Left = .MaskFor - .@time % .MaskFor;
+	if (.@mask != $@CourtMask) {
+		$@CourtMask = .@mask;
+		.Told = false;
+		mapannounce .Map$, "The court changes masks. It's wearing " + $@CourtMask$[.@mask] + " now, and " +
+			$@CourtWeak$[.@mask] + " hurts it most.", bc_map, 0xE0B0FF;
+	}
+	if (.Left > .Warn || .Told)
+		return;
+	.Told = true;
+	.@mask = (.@mask + 1) % 4;
+	soundeffectall "festival_music.wav", 0, .Map$;
+	mapannounce .Map$, "The music changes. In " + .Left + " seconds the court puts on " + $@CourtMask$[.@mask] + ", " +
+		"and " +
+		$@CourtWeak$[.@mask] + " will hurt it most.", bc_map, 0xE0C0A0;
+	return;
+
+// OnNextDance: Fennick goes on to the next dance, which begins once the floor has been told.
+OnNextDance:
+	if (.Left > .Warn) {
+		.Skipped += .Left - .Warn;
+		.Left = .Warn;
+	}
+	end;
+
+//===== The Painted Duchess ==================================
+// S_Duchess: a second of her. .On is which of her masks she wears. Each has its own element, and she takes only half as
+// much from the element of the one before. She twirls as well, and every Masked Courtier nearby joins in.
+S_Duchess:
+	.@last = .Duchess;
+	.Duchess = callfunc("F_Boss", .Map$, 31408, .@last);
+	if (.Duchess)
+		getunitdata .Duchess, .@her;
+	if (.Duchess != .@last || .@her[UMOB_HP] <= 0)
+		.On = .TwirlAt = 0;
+	if (.@her[UMOB_HP] <= 0) {
+		.Duchess = 0;
+		return;
+	}
+	if (.TwirlAt) {
+		if (.Now >= .TwirlAt)
+			callsub S_Twirl, .@her[UMOB_X], .@her[UMOB_Y];
+		return;
+	}
+	if (!.@her[UMOB_TARGETID]) {
+		.TwirlNext = max(.TwirlNext, .Now + .TwirlFirst);
+		return;
+	}
+	if (.On < getarraysize(.FaceAt)) {
+		if (.@her[UMOB_HP] * 100 <= .@her[UMOB_MAXHP] * .FaceAt[.On]) {
+			callsub S_Face;
+			return;
+		}
+	}
+	if (.Now < .TwirlNext)
+		return;
+	.TwirlNext = .Now + .TwirlEvery;
+	.TwirlAt = .Now + .TwirlIn;
+	callfunc "F_BossHold", .Duchess;
+	unittalk .Duchess, "Painted Duchess : *holds out both hands*";
+	specialeffect EF_LOCKON, AREA, .Duchess;
+	return;
+
+// S_Face: she puts on her next mask.
+S_Face:
+	.@was = .Face[.On];
+	.On++;
+	setunitdata .Duchess, UMOB_ELETYPE, .Face[.On];
+	setunitdata .Duchess, UMOB_RESISTELE, .@was;
+	setunitdata .Duchess, UMOB_RESISTRATE, 50;
+	unittalk .Duchess, "Painted Duchess : " + .FaceSay$[.On];
+	specialeffect EF_GHOST, AREA, .Duchess;
+	.@now = inarray(.Element, .Face[.On]);
+	.@before = inarray(.Element, .@was);
+	mapannounce .Map$, "The Painted Duchess puts on another face: " + $@CourtMask$[.@now] + ". " + $@CourtWeak$[.@now] +
+		" hurts it most, and " + $@CourtMask$[.@before] + " only does half as much.", bc_map, 0xE0B0FF;
+	return;
+
+// S_Twirl <x>, <y>: she hits everybody near her, and every Masked Courtier nearby is at her side.
+S_Twirl:
+	.TwirlAt = 0;
+	setunitdata .Duchess, UMOB_MODE, getmonsterinfo(31408, MOB_MODE);
+	specialeffect EF_SONICBLOW2, AREA, .Duchess;
+	callfunc "F_Burst", .Map$, getarg(0), getarg(1), .TwirlReach, .TwirlHurt, "Around, and around, and into the " +
+		"wall. When she holds out both hands, get 5 cells away.";
+	.@aid = callfunc("F_Living", .Map$, getarg(0), getarg(1), 14);
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - .Partners, getarg(1) - .Partners, getarg(0) + .Partners,
+		getarg(1) + .Partners, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31813 || .@mob[UMOB_HP] <= 0)
+			continue;
+		unitslide .@gids[.@i], getarg(0), getarg(1);
+		if (.@aid)
+			unitattack .@gids[.@i], .@aid;
+	}
+	return;
+}
+
+//===== Kills and marks ======================================
+// F_CourtKill <monster>, <account ids>, <count>: each of the four masks needs three Masked Courtiers (Unmasked, 94055,
+// A4Masks: two bits for each mask, 0 to 3), and each dance $@DanceKills of the court with no more than $@DanceGap
+// seconds between two of them (The Last Dance, 94060, A4Dances: a bit for each mask that's done). @dance counts the one
+// that's on.
+function	script	F_CourtKill	{
+	if (getarg(0) != 31813 && getarg(0) != 31368 && getarg(0) != 31370 && getarg(0) != 31814 && getarg(0) != 31408)
+		return;
+	.@mask = $@CourtMask;
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		if (getarg(0) == 31408) {
+			callfunc "F_CityMarks";
+			questinfo_refresh;
+			continue;
+		}
+		if (getarg(0) == 31813 && checkquest(94055) == 1 && (A4Masks >> .@mask * 2 & 3) < 3) {
+			A4Masks += 1 << .@mask * 2;
+			dispbottom "Unmasked: a piece of a " + $@CourtMask$[.@mask] + " mask, " + (A4Masks >> .@mask * 2 & 3) +
+				" of 3." + (A4Masks < 255 ? "" : " That's all of them. Take them to Sister Ilse (210, 36)."), 0xFFE0A0;
+			if (A4Masks == 255) {
+				callfunc "F_CityMarks";
+				questinfo_refresh;
+			}
+		}
+		if (checkquest(94060) != 1 || A4Dances & 1 << .@mask)
+			continue;
+		if (@dancemask != .@mask || .@now > @danceat + $@DanceGap)
+			@dance = 0;
+		@dancemask = .@mask;
+		@danceat = .@now;
+		@dance++;
+		showscript "The " + $@CourtMask$[.@mask] + " dance: " + @dance + " of " + $@DanceKills, getcharid(3), SELF;
+		if (@dance < $@DanceKills)
+			continue;
+		A4Dances |= 1 << .@mask;
+		dispbottom "The Last Dance: that's the " + $@CourtMask$[.@mask] + " dance danced to the end, " +
+			callfunc("F_BitCount", A4Dances) + " of 4." + (A4Dances < 15 ? "" : " Tell Fennick (130, 252)."), 0xFFE0A0;
+		if (A4Dances == 15)
+			questinfo_refresh;
+	}
+	return;
+}
+
+//===== Tricks ===============================================
+// F_JesterSwap <jester>: he changes places with another of the court near the attached player, who's after them now.
+function	script	F_JesterSwap	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	while (.@n) {
+		.@k = rand(.@n);
+		.@gid = .@gids[.@k];
+		deletearray .@gids[.@k], 1;
+		.@n--;
+		getunitdata .@gid, .@mob;
+		if (.@gid == getarg(0) || .@mob[UMOB_HP] <= 0 || (.@mob[UMOB_MOBID] != 31813 && .@mob[UMOB_MOBID] != 31370 &&
+			.@mob[UMOB_MOBID] != 31814))
+			continue;
+		getunitdata getarg(0), .@jester;
+		unitwarp getarg(0), .@m$, .@mob[UMOB_X], .@mob[UMOB_Y];
+		unitwarp .@gid, .@m$, .@jester[UMOB_X], .@jester[UMOB_Y];
+		unitattack .@gid, getcharid(3);
+		return;
+	}
+	return;
+}
+
+// F_SinEaten: a Sin-Eater has one of the blessings on the attached player.
+function	script	F_SinEaten	{
+	setarray .@sc, SC_BLESSING, SC_INCREASEAGI, SC_ASSUMPTIO, SC_KYRIE, SC_IMPOSITIO, SC_GLORIA, SC_MAGNIFICAT,
+		SC_SUFFRAGIUM, SC_ASPERSIO, SC_RENOVATIO, SC_EXPIATIO, SC_DUPLELIGHT;
+	setarray .@name$, "Blessing", "Increase AGI", "Assumptio", "Kyrie Eleison", "Impositio Manus", "Gloria",
+		"Magnificat",
+		"Suffragium", "Aspersio", "Renovatio", "Expiatio", "Duple Light";
+	for (.@i = 0; .@i < getarraysize(.@sc); .@i++) {
+		if (!getstatus(.@sc[.@i]))
+			continue;
+		sc_end .@sc[.@i];
+		dispbottom "It has eaten your " + .@name$[.@i] + ".", 0xFFAA66;
+		return;
+	}
+	return;
+}
+
+-	script	DamnedCourtDoor	-1,{
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == "a4_dun02")
+		@courttold = false;
+	end;
+}
+
+// What lands along a line, and where somebody stood (act4_blows.txt)
+a4_dun02,1,1,0	script	#a4_dun02line0	HIDDEN_NPC,{
+	end;
+}
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02line1	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02line2	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot0	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot1	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot2	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot3	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot4	HIDDEN_NPC
+a4_dun02,1,1,0	duplicate(#a4_dun02line0)	#a4_dun02spot5	HIDDEN_NPC
+
+//===== Sister Ilse ==========================================
+// Here she hears how the Turnkey went (94054), and Unmasked (94055) and The Duchess (94056) are hers.
+a4_dun02,210,36,4	script	Sister Ilse#dc1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94054) == 1 && checkquest(94054, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94054;
+		getexp 220000, 185000;
+		callfunc "F_QuestReward", 94054, 78, 86;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 524288, 600, "The Descent";
+		questinfo_refresh;
+		mes "He's let go of them? Good. I don't think he knew he ^0000FFcould^000000.";
+		mes "\"For one door, left open.\" He's very fair, your gentleman. I keep saying it, and I like it less every " +
+			"time.";
+		next;
+		mes "[Sister Ilse]";
+		mes "^777777(She has drawn another circle. This one has a chair in it.)^000000";
+	}
+	if (checkquest(94054) != 2) {
+		mes "You got down here without the keys? Then go back up and do it ^0000FFproperly^000000. I'll be here. " +
+			"^777777(The Descent begins at the Gate, one floor up.)^000000";
+		close;
+	}
+	if (checkquest(94055) == -1) {
+		mes "It's a ball. They've been at it since before the cathedral was built, and there's nobody in there who " +
+			"wants to be.";
+		mes "He went in. I asked the one at the door, which was he? He said, the one in the ^0000FFmask^000000.";
+		next;
+		mes "[Sister Ilse]";
+		mes "They've all got four, and they change when the music does. The ^0000FFcourtiers^000000 wear what the " +
+			"important people wore last, so they'll have bits of his. I thought, if we had enough of them, we could " +
+			"put him back together.";
+		next;
+		if (select("I'll bring you the pieces:Not now") == 2)
+			close;
+		A4Masks = 0;
+		setquest 94055;
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes "Three of each. ^0000FFDark, ghost, fire and water^000000. You'll want to put something else in your " +
+			"hand when they change.";
+		mes "^777777(The court changes masks every 2 minutes. Fennick, at (130, 252), goes on to the next dance at " +
+			"once if somebody asks him.)^000000";
+		close;
+	}
+	if (checkquest(94055) == 1 && A4Masks == 255) {
+		completequest 94055;
+		getexp 190000, 160000;
+		mes "Put them down here. No, that's a chin. ^777777She turns the pieces around, and around again, and then " +
+			"she stops.^000000";
+		mes "I know him.";
+		next;
+		mes "[Sister Ilse]";
+		mes "I've had that face in the collection plate every Sunday of my life. It's on the ^0000FFpennies^000000. " +
+			"That's the ^0000FFKing^000000, before he went pale.";
+		next;
+		mes "[Sister Ilse]";
+		mes "He came to the King's own ball with the King's own face on, and they ^0000FFbowed^000000 to him. Nobody " +
+			"asked. They'll have thought he was the son.";
+		callsub S_Duchess;
+	}
+	if (checkquest(94055) == 1) {
+		for (.@i = 0; .@i < 4; .@i++)
+			mes $@CourtMask$[.@i] + ": " + (A4Masks >> .@i * 2 & 3) + " of 3.";
+		mes "^777777(A Masked Courtier leaves a piece of the mask the court is wearing. Fennick, at (130, 252), goes " +
+			"on to the next dance at once if somebody asks him.)^000000";
+		close;
+	}
+	if (checkquest(94056) == -1) {
+		mes "That face. I keep wanting to put it in the plate.";
+		callsub S_Duchess;
+	}
+	if (checkquest(94056) == 1 && A4Portrait) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94056;
+		getexp 300000, 250000;
+		callfunc "F_QuestReward", 94056, 80, 88;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 1048576, 600, "The Descent, in the Court";
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+		mes "Oh, that's him. That's his own face. He looks as if somebody'd just told him ^0000FFyes^000000.";
+		mes "He's got a ^0000FFcrown^000000 on.";
+		next;
+		mes "[Sister Ilse]";
+		mes "An old king's crown in a hatbox. A nail that held a crown on. And now he's sat for his picture in one. " +
+			"You don't do that with a crown you haven't got. Not unless you're having one ^0000FFmade^000000.";
+		next;
+		mes "[Sister Ilse]";
+		mes "There's a stair at the west end. I can hear people shouting down there, and I don't think it's at each " +
+			"other. I'll see you at the ^0000FFbottom^000000.";
+		close;
+	}
+	if (checkquest(94056) == 1) {
+		mes checkquest(94056, HUNTING) == 2 ? "She's gone out of her frame? Then look what she's left " +
+			"^0000FFin^000000 it. ^777777(The Gilt Frame is at (182, 256).)^000000" : "The ^0000FFDuchess^000000 " +
+			"paints everybody who comes. She'll have done him. She has a gallery of her own, in the north. " +
+			"^777777(If she isn't there, move the Gilt Frame at (182, 256).)^000000";
+		close;
+	}
+	mes "They've asked me to dance. Twice. I said I'd hurt my ^0000FFfoot^000000, and I've felt bad about it since.";
+	close;
+
+// S_Duchess: she sends the attached player to the Painted Duchess.
+S_Duchess:
+	next;
+	mes "[Sister Ilse]";
+	mes "There's one here who ^0000FFpaints^000000. She's a painting herself, they say, and she doesn't paint people " +
+		"the way they look. She paints them the way they think they look. I'd like to see ^0000FFthat^000000 one.";
+	next;
+	if (select("I'll get you his picture:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	A4Portrait = 0;
+	setquest 94056;
+	callfunc "F_CityMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "She won't ^0000FFlend^000000 it. They never do.";
+	mes "^777777(The Painted Duchess is in her gallery, in the north. She changes her face three times.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94054) == 2 && checkquest(94055) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94055) == 2 && checkquest(94056) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94054) == 1 && checkquest(94054, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94055) == 1 && A4Masks == 255";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94056) == 1 && A4Portrait";
+	end;
+}
+
+//===== The gilt frame =======================================
+// What the Duchess steps out of. The portrait of B. is in it once she's dead (The Duchess, 94056, A4Portrait).
+a4_dun02,182,256,4	script	Gilt Frame	CLEAR_NPC,{
+	if (checkquest(94056) == 1 && checkquest(94056, HUNTING) == 2 && !A4Portrait) {
+		mes "Her room is in it, very small, with an easel by the window. There's a ^0000FFportrait^000000 on the " +
+			"easel, and it's dry.";
+		next;
+		mes "It's a young man. He has a long coat on, and a hatbox under his arm, and a ^0000FFcrown^000000. He " +
+			"looks as if it had always been there.";
+		mes "^777777There's a brass plate under it. \"THE HEIR PRESUMPTIVE. Paid in advance. B.\"^000000";
+		next;
+		if (select("Take it:Leave it") == 2)
+			close;
+		A4Portrait = true;
+		callfunc "F_CityMarks";
+		questinfo_refresh;
+		mes "It comes out of the frame like a letter out of an envelope. It weighs almost nothing. ^777777(Take it " +
+			"to Sister Ilse at (210, 36).)^000000";
+		close;
+	}
+	callfunc "F_CallBoss", 31408, 186, 238, checkquest(94056) == 1 && checkquest(94056, HUNTING) != 2,
+		"A gilt frame, twice your height. There's a room painted in it.",
+		"Nobody's in the room. The Painted Duchess has gone to look for a better light. If somebody moved the frame " +
+		"a little, she'd notice.", "Move it a little";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94056) == 1 && !A4Portrait";
+	end;
+}
+
+//===== Fennick ==============================================
+// He can't stop playing. He goes on to the next dance at once if somebody asks him, and The Last Dance (94060) is his.
+a4_dun02,130,252,4	script	Fennick	4_M_BARD,{
+	mes "[Fennick]";
+	if (checkquest(94060) == 1 && A4Dances == 15) {
+		callfunc "F_SideDone", 94060, "#HeathLegacy", 8388608, 100, "The Last Dance";
+		callfunc "F_GetUnique", 61828;	// Fennick's Bow
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "All four. To the ^0000FFend^000000.";
+		mes "^777777He holds the last note for as long as there's bow, and then there isn't any more bow. Nobody in " +
+			"the hall moves. Then somebody coughs, and he starts again.^000000";
+		next;
+		mes "[Fennick]";
+		mes "Did you hear that? That was ^0000FFnothing^000000. That was the best thing I ever played. Take this " +
+			"one, it's had enough, and I've got a spare. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94060) == -1)
+		mes "I can't stop, so you'll have to talk over it. If I stop, they'll ^0000FFnotice^000000, you see. What " +
+			"they are. How long it's been.";
+	else if (checkquest(94060) == 1)
+		mes "That's " + callfunc("F_BitCount", A4Dances) + " of 4, danced to the end. " +
+			"^777777(Kill " + $@DanceKills + " of the court under one mask, with no more than " + $@DanceGap +
+			" seconds between two kills. A dance that's finished stays finished.)^000000";
+	else
+		mes "I still do it, sometimes. The ^0000FFnothing^000000. Only a very short one, between two bars.";
+	next;
+	switch (select("Play the next dance:" + (checkquest(94060) == -1 ? "Do they ever finish one?" : "") +
+		":The gentleman with the hatbox:Nothing")) {
+	case 1:
+		mes "[Fennick]";
+		mes "Gladly. I'm sick of this one.";
+		mes "^777777(In 10 seconds the court changes masks.)^000000";
+		close2;
+		donpcevent "DamnedCourt::OnNextDance";
+		end;
+	case 2:
+		mes "[Fennick]";
+		mes "Never. Somebody always stops in the ^0000FFmiddle^000000. They lose interest, or a wall falls in, and " +
+			"then the music changes and it's all been for nothing. I've never once got to the end of a dance with " +
+			"anybody still in it.";
+		next;
+		mes "[Fennick]";
+		mes "There are four. One for each mask. If somebody kept them ^0000FFmoving^000000, all the way through, I " +
+			"could finish. I'd like to hear what comes after.";
+		next;
+		if (select("I'll keep them moving:Not now") == 2)
+			close;
+		A4Dances = 0;
+		setquest 94060;
+		questinfo_refresh;
+		mes "[Fennick]";
+		mes "Keep ^0000FFtime^000000. That's all it is.";
+		mes "^777777(Under each of the four masks, kill " + $@DanceKills + " of the court with no more than " +
+			$@DanceGap +
+			" seconds between two kills. A dance that's finished stays finished, and your party's kills " +
+			"count.)^000000";
+		close;
+	case 3:
+		mes "[Fennick]";
+		mes "He asked for something ^0000FFslow^000000. He didn't dance, he walked through the middle, and they made " +
+			"way for him. All of them. I lost my place.";
+		mes "On his way out he put a coin in my case. You can't spend them down here. He said it wasn't for " +
+			"spending, it was for ^0000FFlooking at^000000.";
+		close;
+	}
+	close;
+
+OnInit:
+	$@DanceKills = 8;
+	$@DanceGap = 15;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94054) == 2 && checkquest(94060) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94060) == 1 && A4Dances == 15";
+	end;
+}
+
+//===== The box ==============================================
+// It opens once for each character (A4CityBox: 2), and only while the Duchess isn't looking.
+a4_dun02,192,258,4	script	Behind the Portrait	4_TREASURE_BOX,{
+	mes "[Behind the Portrait]";
+	if (A4CityBox & 2) {
+		mes "Turpentine, and a rag.";
+		close;
+	}
+	if (callfunc("F_Alive", callfunc("F_Boss", "a4_dun02", 31408))) {
+		mes "Her eyes follow you. She's very well painted. ^777777(It won't open while the Painted Duchess is " +
+			"watching.)^000000";
+		close;
+	}
+	if (!checkweight(60023, 1, 60158, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4CityBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60158, 10;	// Hexed Soulstone
+	mes "What the sitters paid with. Mostly themselves, by the look of it. One of them had a ^0000FFsilver key^000000.";
+	close;
+}

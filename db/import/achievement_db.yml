@@ -185,3 +185,9 @@ Body:
     Rewards:
       TitleId: 1123
     Score: 20
+  # The title for By Proxy (npc/custom/damned_pit.txt)
+  - Id: 290025
+    Name: Unbeaten
+    Rewards:
+      TitleId: 1124
+    Score: 20

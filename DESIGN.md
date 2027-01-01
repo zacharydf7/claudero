@@ -2234,24 +2234,33 @@ to the next, so a new player always knows where to go and never has to look up a
   Monks, the Ashen Psalter from the Cinder Nuns, the Penitent's Hair Shirt from the Flagellants, the Sootwing Cloak from
   the Soot Gargoyles, the Reliquary Shield from the Relic Keepers, the Pyre Abbot's Vestment from the Pyre Abbot and the
   Bellwarden's Maul from the Bellwarden.
-- The Damned City (levels 80 to 85) has monsters of its own beside the Fallen Seraphs and Pit Imps, and all of them have
-  cards. Fallen Seraphs strike with holy light and silence, and Pit Imps strike with fire and make their targets see
-  things. On every floor, Damned Sellswords strike twice and make wounds bleed. Gate Hounds (first and third floors)
-  bite with fire and provoke, Hell's Jesters (second) make their targets see things and curse them, and Ash Duelists
-  (third) guard against arrows. Blood Countesses on the second floor and Hell Wardens on the
-  third spawn in smaller numbers and drop the city's chase cards. Blood Countesses drain blood, curse and blind; Hell
-  Wardens strike with fire and stun. The Fallen Seraph, Pit Imp and Damned Sellsword cards make
-  the Damned set. The Incubi, Succubi, Abysmal Knights and Bloody Knights have left the city; they still walk the rifts,
-  so their cards keep a source. The city's monsters also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs,
-  which Arrow Crafting turns into 12 Oridecon Arrows, 30 Cursed Arrows and 20 Rusty Arrows. A rare monster on each floor
-  respawns slowly: the Iron Turnkey on the first and the Painted Duchess on the second every 10 minutes, and the
-  Pyre Executioner on the third every 15. The Iron Turnkey stuns, provokes and calls Gate Hounds at half HP; the
-  Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; and the Pyre Executioner
-  strikes with fire, lands critical slashes and calls Ash Duelists at half HP. Each has a card of its own. Seven uniques
-  drop only there: the Sellsword's Greatblade from the Damned Sellswords, the Gatechain Collar from the Gate Hounds, the
-  Jester's Cap from the Hell's Jesters, the Ash Duelist's Dirk from the Ash Duelists, the Turnkey's Gauntlets from
-  the Iron Turnkey, the Duchess's Painted Wand from the Painted Duchess and the Executioner's Axe from the Pyre
-  Executioner.
+- The Damned City (levels 80 to 85) has a rule for each floor. At the Gate (F1, npc/custom/damned_gate.txt), the Iron
+  Turnkey sounds his horn every 3 minutes, and seven portcullises cut the floor into five sections for 45 seconds, with
+  a pack of three Gate Hounds for every section somebody is in. Each section but his lodge has a chain that raises its
+  own. Fallen Seraphs and Pit Imps are everywhere, Damned Sellswords in the barracks and packs of Gate Hounds in the
+  kennels.
+- In the Court (F2, damned_court.txt) everybody wears a mask, and every 2 minutes the whole floor changes it, and its
+  element with it: Dark, Ghost, Fire and Water, in turn. Masked Courtiers and Hell's Jesters are everywhere. The Jesters
+  trade places with somebody else when their big blow lands, Blood Countesses drink from whoever they reach, and Sin-Eaters take
+  one blessing with every big blow. Fennick the fiddler goes on to the next dance at once if somebody asks.
+- In the Pit (F3, damned_pit.txt) an Ash Duelist who gets to a player has a duel with them, in a ring of fires: nobody
+  else can touch either of them. A win is one Renown, which gives 4% more damage and Max HP for 3 minutes, up to five.
+  Crowd Shades come to watch, and each that cheers makes the duelist hit 3% harder. Chained Beasts are in the pens, and
+  Hell Wardens in the gallery.
+- The Iron Turnkey (10 minutes) locks his lodge when a fight starts, and whistles at half his HP for 6 hounds from the
+  kennels, one fewer for each killed in the last 5 minutes. The Painted Duchess (10 minutes) changes her face three times, and her element with it, and
+  twirls with every Masked Courtier nearby. The Pit Champion (20 minutes, level 85) waits in his ring until somebody
+  with 3 Renown strikes the gong. He leaps at players, and lets the crowd in below 60% of his HP and the beasts below
+  30%. Each always leaves a piece, and Ysolde the Unbeaten makes the Ring of Every Key, the Masquerade Mask, the
+  Champion's Greatsword and the Damned Regalia set from them. Sister Ilse's quest, The Descent, follows B. down: he came
+  as an heir, to look over the property, and the King's own court bowed to him. A quest's boss can be called for free
+  next to his place.
+- All of the city's monsters have cards, and the Fallen Seraph, Pit Imp and Damned Sellsword cards make the Damned set.
+  They also drop Sellsword Rivets, Hexed Soulstones and Hellfire Fangs, which Arrow Crafting turns into 12 Oridecon
+  Arrows, 30 Cursed Arrows and 20 Rusty Arrows. Seven uniques drop only there: the Sellsword's Greatblade from the
+  Damned Sellswords, the Gatechain Collar from the Gate Hounds, the Jester's Cap from the Hell's Jesters, the Ash
+  Duelist's Dirk from the Ash Duelists, the Turnkey's Gauntlets from the Iron Turnkey, the Duchess's Painted Wand from
+  the Painted Duchess and the Executioner's Axe from the Pit Champion.
 - The Burning Deep (levels 79 to 84) has monsters of its own beside the Hellhounds, Cinder Fiends and Ember Skulls, and
   all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
   and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast

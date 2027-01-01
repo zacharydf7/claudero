@@ -10104,6 +10104,166 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 94053,
+     "title": "The Descent: Processed",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Damned City F1",
+     "area": "Damned City",
+     "description": "Pettigrew (134, 77), in the hall behind the gate, shows you the hatbox man's entry when you've been counted at two lockdowns and have three stamped passes. Be alive and on the Damned City's first floor from the start of a lockdown to its end. The Turnkey's horn starts one every 3 minutes, and the Gate Horn (60, 106) starts one at once. About one Damned Sellsword in three, in the barracks, has a pass.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Counted",
+       "count": 2,
+       "label": "counted",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94054,
+     "title": "The Descent: The Keys",
+     "kind": "side",
+     "daily": null,
+     "giver": "Pettigrew",
+     "place": "Damned City F1",
+     "area": "Damned City",
+     "description": "Defeat the Iron Turnkey in his lodge (192, 250), in the north of the Damned City's first floor. If he isn't there, knock at the Lodge Door (188, 244). Then take the stair behind the lodge, down to the Court, and talk to Sister Ilse (210, 36).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31407
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94055,
+     "title": "The Descent: Unmasked",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Damned City F2",
+     "area": "Damned City",
+     "description": "Bring Sister Ilse (210, 36) three pieces of each of the court's four masks: Dark, Ghost, Fire and Water. A Masked Courtier leaves a piece of the mask the court is wearing. It changes masks every 2 minutes, and Fennick (130, 252) goes on to the next dance at once if you ask him.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Masks",
+       "count": 255,
+       "label": "masks",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94056,
+     "title": "The Descent: The Duchess",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Damned City F2",
+     "area": "Damned City",
+     "description": "Defeat the Painted Duchess in her gallery (186, 238), in the north of the Damned City's second floor. If she isn't there, move the Gilt Frame (182, 256). Then take the portrait out of the frame, and bring it to Sister Ilse (210, 36).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31408
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94057,
+     "title": "The Descent: Renown",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Damned City F3",
+     "area": "Damned City",
+     "description": "Win 5 duels on the Damned City's third floor. When an Ash Duelist comes within 3 cells of you, he challenges you to a duel in a ring of fires. Nobody else can touch either of you. Stay inside the fires until he falls. Then return to Sister Ilse (262, 178).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Duels",
+       "count": 5,
+       "label": "duels",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 94058,
+     "title": "The Descent: The Champion",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sister Ilse",
+     "place": "Damned City F3",
+     "area": "Damned City",
+     "description": "Win duels, each within 3 minutes of the last, until you have 3 Renown. Then strike the Champion's Gong (161, 146) before it fades, and defeat the Pit Champion in his ring, in the middle of the Damned City's third floor. Then return to Sister Ilse (262, 178).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31409
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94059,
+     "title": "Lost Paperwork",
+     "kind": "side",
+     "daily": null,
+     "giver": "Pettigrew",
+     "place": "Damned City F1",
+     "area": "Damned City",
+     "description": "Pull all four Gate Chains on the Damned City's first floor in one lockdown, within its 45 seconds: (57, 95), (118, 78), (186, 142) and (210, 148). The Gate Horn (60, 106) starts a lockdown, and your party's chains count, too. Then return to Pettigrew (134, 77).",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 94060,
+     "title": "The Last Dance",
+     "kind": "side",
+     "daily": null,
+     "giver": "Fennick",
+     "place": "Damned City F2",
+     "area": "Damned City",
+     "description": "Under each of the court's four masks, kill 8 of the court on the Damned City's second floor, with no more than 15 seconds between two kills. A dance that's finished stays finished. Your party's kills count. Then return to Fennick (130, 252).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Dances",
+       "count": 4,
+       "label": "dances",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 94061,
+     "title": "By Proxy",
+     "kind": "side",
+     "daily": null,
+     "giver": "Ysolde the Unbeaten",
+     "place": "Damned City F3",
+     "area": "Damned City",
+     "description": "Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. Then return to Ysolde the Unbeaten (96, 70).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -10553,8 +10713,8 @@
      "mob": 31409,
      "amount": 1,
      "minutes": [
-      15,
-      15
+      20,
+      20
      ]
     },
     {

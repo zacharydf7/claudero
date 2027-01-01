@@ -22358,7 +22358,7 @@ Body:
     Int: 115
     Dex: 66
     Luk: 13
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -22528,6 +22528,8 @@ Body:
         Rate: 20
       - Item: Seed_Of_Yggdrasil
         Rate: 10
+      - Item: Sellsword_Rivet
+        Rate: 1000
       - Item: Ash_Duelist_Card
         Rate: 1
         StealProtected: true
@@ -22550,18 +22552,18 @@ Body:
     Int: 75
     Dex: 79
     Luk: 44
-    AttackRange: 2
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
-    Size: Large
+    Size: Medium
     Race: Demon
     Element: Dark
     ElementLevel: 3
-    WalkSpeed: 125
-    AttackDelay: 747
-    AttackMotion: 1632
-    ClientAttackMotion: 1440
-    DamageMotion: 576
+    WalkSpeed: 150
+    AttackDelay: 1152
+    AttackMotion: 1152
+    ClientAttackMotion: 672
+    DamageMotion: 720
     Ai: 04
     Drops:
       - Item: Bat_Cage
@@ -22569,13 +22571,13 @@ Body:
       - Item: Striped_Socks
         Rate: 3000
       - Item: Black_Kitty_Doll
-        Rate: 800
+        Rate: 160
       - Item: Elunium
-        Rate: 100
+        Rate: 20
       - Item: Lunatic_Brooch
-        Rate: 5
+        Rate: 1
       - Item: Hexed_Soulstone
-        Rate: 1500
+        Rate: 1000
       - Item: Blood_Countess_Card
         Rate: 1
         StealProtected: true
@@ -22596,7 +22598,7 @@ Body:
     Int: 68
     Dex: 67
     Luk: 14
-    AttackRange: 3
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -22604,7 +22606,7 @@ Body:
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 180
-    AttackDelay: 580
+    AttackDelay: 800
     AttackMotion: 288
     ClientAttackMotion: 240
     DamageMotion: 360
@@ -22613,15 +22615,15 @@ Body:
       - Item: Screw
         Rate: 5000
       - Item: Steel
-        Rate: 500
+        Rate: 100
       - Item: Oridecon
-        Rate: 200
+        Rate: 40
       - Item: Elunium
-        Rate: 200
+        Rate: 40
       - Item: Gate_Keeper
-        Rate: 5
+        Rate: 1
       - Item: Sellsword_Rivet
-        Rate: 1500
+        Rate: 2500
       - Item: Hell_Warden_Card
         Rate: 1
         StealProtected: true
@@ -24471,17 +24473,209 @@ Body:
         StealProtected: true
       - Item: Bellwardens_Maul
         Rate: 200
-  # The Damned City's rare monsters (npc/custom/act4.txt). The Iron Turnkey stuns, provokes and calls Gate Hounds
-  # at half HP; the Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; the
-  # Pyre Executioner strikes with fire, lands critical slashes and calls Ash Duelists at half HP (mob_skill_db.txt).
+  # The Damned City's own (npc/custom/damned_court.txt and damned_pit.txt, #282): the Court's dancers and its glutton,
+  # and the Pit's crowd and what's kept in its pens.
+  - Id: 31813
+    AegisName: A4_MASKED_COURTIER
+    Name: Masked Courtier
+    Level: 82
+    Hp: 31400
+    BaseExp: 1560
+    JobExp: 1340
+    Attack: 350
+    Attack2: 70
+    Defense: 78
+    MagicDefense: 46
+    Str: 60
+    Agi: 52
+    Vit: 40
+    Int: 48
+    Dex: 84
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 768
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: White_Mask
+        Rate: 3500
+      - Item: Fan
+        Rate: 3000
+      - Item: Bloody_Rune
+        Rate: 2500
+      - Item: Silk_Handkerchief
+        Rate: 1500
+      - Item: Hexed_Soulstone
+        Rate: 500
+      - Item: Masked_Courtier_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31814
+    AegisName: A4_SIN_EATER
+    Name: Sin-Eater
+    Level: 83
+    Hp: 33600
+    BaseExp: 1660
+    JobExp: 1400
+    Attack: 365
+    Attack2: 60
+    Defense: 70
+    MagicDefense: 40
+    Str: 78
+    Agi: 30
+    Vit: 62
+    Int: 20
+    Dex: 82
+    Luk: 20
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 220
+    AttackDelay: 1400
+    AttackMotion: 912
+    ClientAttackMotion: 408
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Horrendous_Mouth
+        Rate: 6000
+      - Item: Sticky_Mucus
+        Rate: 4000
+      - Item: Bloody_Rune
+        Rate: 3000
+      - Item: Skull
+        Rate: 2000
+      - Item: Hexed_Soulstone
+        Rate: 700
+      - Item: Leaf_Of_Yggdrasil
+        Rate: 40
+      - Item: Sin_Eater_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31815
+    AegisName: A4_CROWD_SHADE
+    Name: Crowd Shade
+    Level: 83
+    Hp: 30800
+    BaseExp: 1500
+    JobExp: 1290
+    Attack: 330
+    Attack2: 60
+    Defense: 50
+    MagicDefense: 58
+    Str: 30
+    Agi: 40
+    Vit: 20
+    Int: 70
+    Dex: 80
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1500
+    AttackMotion: 864
+    ClientAttackMotion: 576
+    DamageMotion: 480
+    Ai: 01
+    Drops:
+      - Item: Ectoplasm
+        Rate: 5500
+      - Item: Skull
+        Rate: 3500
+      - Item: Bloody_Rune
+        Rate: 2500
+      - Item: Hexed_Soulstone
+        Rate: 1000
+      - Item: Crowd_Shade_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31816
+    AegisName: A4_CHAINED_BEAST
+    Name: Chained Beast
+    Level: 84
+    Hp: 35200
+    BaseExp: 1800
+    JobExp: 1480
+    Attack: 385
+    Attack2: 90
+    Defense: 96
+    MagicDefense: 30
+    Str: 110
+    Agi: 28
+    Vit: 80
+    Int: 8
+    Dex: 78
+    Luk: 16
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Brute
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 1092
+    ClientAttackMotion: 672
+    DamageMotion: 300
+    Ai: 04
+    Drops:
+      - Item: Tangled_Chain
+        Rate: 5500
+      - Item: Ogre_Tooth
+        Rate: 4000
+      - Item: Bear's_Foot
+        Rate: 5000
+      - Item: Bloody_Rune
+        Rate: 3000
+      - Item: Steel
+        Rate: 300
+      - Item: Hellfire_Fang
+        Rate: 3000
+      - Item: Chained_Beast_Card
+        Rate: 1
+        StealProtected: true
+  # The client's looks for three of those: their official entries are empty in db/re.
+  - Id: 3030
+    AegisName: STANDING_SOUL
+    Name: Standing Soul
+    Level: 84
+  - Id: 3032
+    AegisName: MUTANT_GHOUL
+    Name: Mutant Ghoul
+    Level: 84
+  - Id: 3272
+    AegisName: MH_SASQUATCH
+    Name: Gray Sasquatch
+    Level: 84
+  # Its three bosses: the Iron Turnkey stuns and provokes, the Painted Duchess curses and makes her targets see things,
+  # and the Pit Champion strikes with fire and hits where it hurts (mob_skill_db.txt).
   - Id: 31407
     AegisName: A4_IRON_TURNKEY
     Name: Iron Turnkey
     Level: 83
-    Hp: 39400
-    BaseExp: 1390
-    JobExp: 2030
-    Attack: 305
+    Hp: 250000
+    BaseExp: 10700
+    JobExp: 9200
+    Attack: 285
     Attack2: 27
     Defense: 116
     MagicDefense: 44
@@ -24503,31 +24697,34 @@ Body:
     AttackMotion: 720
     ClientAttackMotion: 540
     DamageMotion: 336
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Turnkeys_Iron_Key
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Steel
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Chain_Mail_
-        Rate: 50
       - Item: Sellsword_Rivet
         Rate: 3000
       - Item: Iron_Turnkey_Card
         Rate: 1
         StealProtected: true
       - Item: Turnkeys_Gauntlets
-        Rate: 100
+        Rate: 200
   - Id: 31408
     AegisName: A4_PAINTED_DUCHESS
     Name: Painted Duchess
     Level: 84
-    Hp: 40500
-    BaseExp: 1480
-    JobExp: 2090
-    Attack: 290
+    Hp: 240000
+    BaseExp: 10800
+    JobExp: 9300
+    Attack: 280
     Attack2: 160
     Defense: 96
     MagicDefense: 70
@@ -24549,31 +24746,34 @@ Body:
     AttackMotion: 720
     ClientAttackMotion: 360
     DamageMotion: 200
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Duchess_Porcelain_Mask
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Ectoplasm
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Muffler_
-        Rate: 50
       - Item: Hexed_Soulstone
         Rate: 3000
       - Item: Painted_Duchess_Card
         Rate: 1
         StealProtected: true
       - Item: Duchesss_Painted_Wand
-        Rate: 100
+        Rate: 200
   - Id: 31409
-    AegisName: A4_PYRE_EXECUTIONER
-    Name: Pyre Executioner
+    AegisName: A4_PIT_CHAMPION
+    Name: Pit Champion
     Level: 85
-    Hp: 41400
-    BaseExp: 1560
-    JobExp: 2150
-    Attack: 320
+    Hp: 740000
+    BaseExp: 19000
+    JobExp: 17800
+    Attack: 435
     Attack2: 27
     Defense: 111
     MagicDefense: 52
@@ -24595,23 +24795,26 @@ Body:
     AttackMotion: 780
     ClientAttackMotion: 384
     DamageMotion: 420
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
-      - Item: Flame_Heart
-        Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
+      - Item: Pit_Laurel
+        Rate: 10000
+      - Item: Elunium
+        Rate: 2000
+      - Item: Oridecon
+        Rate: 1500
+      - Item: Silver_Chest_Key
+        Rate: 1000
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Two_Handed_Axe_
-        Rate: 50
+        Rate: 600
       - Item: Hellfire_Fang
         Rate: 3000
-      - Item: Pyre_Executioner_Card
+      - Item: Pit_Champion_Card
         Rate: 1
         StealProtected: true
       - Item: Executioners_Axe
-        Rate: 100
+        Rate: 250
   # The Burning Deep's rare monsters (npc/custom/act4.txt). The Slagforged Colossus strikes with fire, stuns and calls
   # Forge Bulls at half HP; the Magma Matriarch strikes with fire, casts Fire Ball and calls Magma Sprites at half HP
   # (mob_skill_db.txt).
