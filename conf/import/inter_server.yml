@@ -43,7 +43,7 @@ Header:
 #     Max: 300
 
 Body:
-  # The lockers (npc/custom/lockers.txt): one every account starts with, and five that players buy. Each can grow to 600
+  # The lockers (npc/custom/lockers.txt): one every account starts with, and nine that players buy. Each can grow to 600
   # slots; src/map/storage.cpp sizes it from the account variable #LockerSlots<ID> and titles it with #LockerName<ID>$.
   - ID: 4
     Name: "Gear Locker"
@@ -69,8 +69,24 @@ Body:
     Name: "Locker 5"
     Table: locker5
     Max: 600
-  # The Garden Chest (npc/custom/garden.txt), which only the Gathering Garden fills
   - ID: 10
-    Name: "Garden Chest"
+    Name: "Locker 6"
     Table: locker6
+    Max: 600
+  - ID: 11
+    Name: "Locker 7"
+    Table: locker7
+    Max: 600
+  - ID: 12
+    Name: "Locker 8"
+    Table: locker8
+    Max: 600
+  - ID: 13
+    Name: "Locker 9"
+    Table: locker9
+    Max: 600
+  # The Garden Chest (npc/custom/garden.txt), which only the Gathering Garden fills
+  - ID: 14
+    Name: "Garden Chest"
+    Table: locker10
     Max: 600

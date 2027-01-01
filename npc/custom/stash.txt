@@ -88,7 +88,7 @@ function	script	F_QuickStash	{
 	.@targets[.@bought] = $@LockerFirst;
 	.@lockerKinds |= getd("#LockerTakes" + $@LockerFirst);
 	getinventorylist;
-	freeloop(1);	// a full bag and six lockers take more steps than the engine allows a script without it
+	freeloop(1);	// a full bag and ten lockers take more steps than the engine allows a script without it
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@id = @inventorylist_id[.@i];
 		.@amount = @inventorylist_amount[.@i];

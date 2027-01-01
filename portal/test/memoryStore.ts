@@ -77,7 +77,7 @@ export class MemoryStore implements Store {
    * its seller. */
   listings: Listing[] = [];
   sales: (Sale & { charId: number })[] = [];
-  /** Items in accounts' other storages, by account id, then storage id less one: 4 to 9 for the lockers. */
+  /** Items in accounts' other storages, by account id, then storage id less one: 4 to 13 for the lockers. */
   storageTabs = new Map<number, ItemStack[][]>();
   /** Accounts' lockers, by account id, without the first unless a test changes it. */
   lockers = new Map<number, Locker[]>();

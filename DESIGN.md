@@ -273,7 +273,7 @@ random, so gear keeps improving between drops and there's a reason to keep every
   come from kills and crates. Each plant likes a trade beside it, a compost and a way of picking, which players work out
   by trying. A plant's tiers give more of its materials everywhere (F_GardenExtra) and save some when crafting
   (GARDEN_SAVE_VAR in skill_produce_mix). Neither perk is combat power, so both stay outside the limit on account
-  bonuses. Harvests go into the Garden Chest, storage 10, which only the garden fills. Compost gives ordinary drops a
+  bonuses. Harvests go into the Garden Chest, storage 14, which only the garden fills. Compost gives ordinary drops a
   use: a drop's points follow from its drop rate, and what an NPC shop sells makes none.
 - Gathering hats (npc/custom/gathering.txt, #322) are for an hour spent on what a class crafts with, since nobody here
   sells it: on a trade's rich spots, an hour gives about 900 of the material the wearer tracks (90 of the kinds that
@@ -516,7 +516,8 @@ to the next, so a new player always knows where to go and never has to look up a
   lockers (plain copies only: not refined, carded, broken or with random options), then the rest from the inventory and
   then storage. Every new hand-in works the same way (npc/custom/fetch.txt).
 - Each account has lockers beside its Kafra storage (#150), shared by its characters. It starts with one of 600 slots,
-  named Gear Locker and set to take every kind of gear until its owner changes that (#291), and can buy up to five more:
+  named Gear Locker and set to take every kind of gear until its owner changes that (#291), and can buy up to nine more
+  (#342):
   each unlocks for 250 Marks with 100 slots and grows 100 at a time to 600, for 1M, 2M, 4M, 8M and 16M zeny. Players open
   them with @locker or at a camp Kafra, though not during the War of Emperium or on PvP and GvG maps. Each has a name,
   which its window shows, and rules for the kinds of item Quick Stash puts in it (#263:

@@ -1161,7 +1161,7 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 }
 
 /**
- * Custom (#150): sizes one of a player's lockers (npc/custom/lockers.txt) or their Garden Chest, storages 4 to 10 in
+ * Custom (#150): sizes one of a player's lockers (npc/custom/lockers.txt) or their Garden Chest, storages 4 to 14 in
  * conf/import/inter_server.yml. The file gives each its most slots; the account variable #LockerSlots<id> holds how
  * many the account has (0 while it's locked).
  * @param sd Player whose premium storage is loaded
@@ -1169,7 +1169,7 @@ void storage_guild_storage_quit(map_session_data* sd, int32 flag)
 static void storage_premiumStorage_size(map_session_data& sd) {
 	uint8 id = sd.premiumStorage.stor_id;
 
-	if (id < 4 || id > 10 || !storage_exists(id))
+	if (id < 4 || id > 14 || !storage_exists(id))
 		return;
 	std::string slots = "#LockerSlots" + std::to_string(id);
 	int64 bought = pc_readreg2(&sd, slots.c_str());

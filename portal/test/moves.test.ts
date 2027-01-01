@@ -58,7 +58,7 @@ test("planMove_ShouldMakeAMoveForEachCharacter_WhenItsAboutBags", () => {
 test("planMove_ShouldRefuse_WhenTheGameCouldNotDoIt", () => {
   const refused = (from: Place, to: Place) => planMove(DB, picks(from, 1), to, false);
   assert.match(String(refused(place("bag-1", [stack(1, FLY_WING)]), place("bag-2", []))), /straight from \[bag-1\] to/);
-  assert.match(String(refused(kafra, place("10", []))), /Garden Chest/);
+  assert.match(String(refused(kafra, place("14", []))), /Garden Chest/);
   assert.match(String(refused(kafra, kafra)), /in \[0\] already/);
   assert.match(String(planMove(DB, [], kafra, false)), /First tick the items/);
 });
@@ -74,7 +74,7 @@ test("heldStacks_ShouldMarkWhatIsLockedOrOnItsWay_WhenGivenLocksAndMoves", () =>
 });
 
 test("undoOf_ShouldSendBackWhatMoved_WhenAMoveIsDone", () => {
-  const done = move([line({ moved: 200 }), line({ stack: "1201:1:0", moved: 0, reason: 3 }), line({ from: 10 })]);
+  const done = move([line({ moved: 200 }), line({ stack: "1201:1:0", moved: 0, reason: 3 }), line({ from: 14 })]);
   assert.deepEqual(undoOf(done), { charId: 0, undoes: 7,
     lines: [{ from: 4, to: 0, stack: "909:1:0", amount: 200, moved: null, reason: 0 }] });
   assert.equal(undoOf(move([line({ moved: 0, reason: 1 })])), null);

@@ -3563,12 +3563,12 @@ test("storage_ShouldTakeBackAWaitingLockerChange_WhenItsCharacterIsOffline", asy
 test("storage_ShouldShowTheGardenChestWithoutALockersSettings_WhenGivenAnOpenGarden", async () => {
   const { store, get, post, signIn } = setup();
   const cookie = await signIn();
-  store.lockers.set(2000000, [{ id: 10, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
-  const body = await (await get("/storage?tab=10", cookie)).text();
+  store.lockers.set(2000000, [{ id: 14, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
+  const body = await (await get("/storage?tab=14", cookie)).text();
   assert.match(body, /harvests\s+go here/);
   assert.match(body, /Buy a locker<\/a>/);
   assert.doesNotMatch(body, /Quick Stash/);
-  assert.equal((await post("/storage/locker", { locker: "10", do: "name", name: "Mine" }, cookie)).status, 400);
+  assert.equal((await post("/storage/locker", { locker: "14", do: "name", name: "Mine" }, cookie)).status, 400);
   // The first locker to buy is still for sale.
   store.marks.set(2000000, 1000);
   await post("/storage/buy", { locker: "5" }, cookie);
@@ -3758,6 +3758,7 @@ test("almanac_ShouldShowPlantsPlotsAndMaterials_WhenTheGardenIsOpen", async () =
   assert.match(garden, /<strong>Ripe<\/strong>[^]*?Neighbor: <span class="met">happy<\/span>/);
   assert.match(garden, /Ripe in 1 hour 20 minutes, dry/);
   assert.match(garden, /Water every plot<\/button>/);
+  assert.match(garden, /href="\/storage\?tab=14">Garden Chest<\/a>/);
   assert.match(garden, /Scraps: 3 lots/);
   assert.match(garden, /sprinkler runs once your Almanac has 40 tiers\. You have 4\./);
   assert.doesNotMatch(garden, /The east house/);
@@ -4644,10 +4645,10 @@ test("journal_ShouldCountCardsInEveryLocker_WhenGivenTheAlbumTab", async () => {
   // Copies of the Poring Card in Kafra storage and two lockers, one of which also has the foil. Nothing but the garden
   // goes in the Garden Chest, and the game doesn't look for cards there.
   store.lockers.set(2000000, [{ id: 6, name: "Cards", slots: 100, kinds: 0 },
-    { id: 10, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
+    { id: 14, name: "Garden Chest", slots: 100, kinds: 1 << LOCKER_HOLDS }]);
   store.storages.set(2000000, [{ ...STACK, itemId: 4001 }]);
   store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, itemId: 4001, amount: 2 }], [],
-    [{ ...STACK, itemId: 4001, amount: 3 }, { ...STACK, itemId: 73801 }], [], [], [],
+    [{ ...STACK, itemId: 4001, amount: 3 }, { ...STACK, itemId: 73801 }], [], [], [], [], [], [], [],
     [{ ...STACK, itemId: 4001, amount: 50 }]]);
   const body = await (await get("/journal?tab=album", await signIn())).text();
   assert.match(body, /Poring Card<\/a> × 6<\/span>/);

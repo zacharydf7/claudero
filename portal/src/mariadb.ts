@@ -111,7 +111,8 @@ const MOUNTED_OPTIONS = OPTION_RIDING | OPTION_DRAGON | OPTION_WUGRIDER | OPTION
 
 // By the game's storage id: Kafra storage, then the lockers (npc/custom/lockers.txt makes them).
 const STORAGE_TABLES: Record<number, string> = { 0: "storage", 4: "gear_locker", 5: "locker1", 6: "locker2",
-  7: "locker3", 8: "locker4", 9: "locker5", [GARDEN_CHEST]: "locker6" };
+  7: "locker3", 8: "locker4", 9: "locker5", 10: "locker6", 11: "locker7", 12: "locker8", 13: "locker9",
+  [GARDEN_CHEST]: "locker10" };
 
 /** The numbers of the bits set in a BIGINT. */
 const setBits = (value: number | string) =>

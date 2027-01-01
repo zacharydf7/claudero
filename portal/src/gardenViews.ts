@@ -8,6 +8,7 @@ import {
   type Plot, type ShowBench, type Showpiece, type SlateLine,
 } from "./garden.ts";
 import { meter } from "./journalViews.ts";
+import { GARDEN_CHEST } from "./lockers.ts";
 import type { AccountCharacter, WebRequest } from "./store.ts";
 import { count, requestLog } from "./views.ts";
 
@@ -433,7 +434,7 @@ function gardenPage(view: AlmanacView, database: Database) {
       ${plotGrids(data, east, (n) => plotCard(view, n, lots, next?.harvests ?? 0, database))}
       <p class="muted">Neighbors are up, down and sideways. ${hasShow(bench, 3) ? "With the Prism Rose, corners count too."
         : "Corners don't count."} Harvests go into your <a
-        href="/storage?tab=10">Garden Chest</a>, and ripe plants never go bad.</p>
+        href="/storage?tab=${GARDEN_CHEST}">Garden Chest</a>, and ripe plants never go bad.</p>
       <p>${tiers >= data.rules.sprinklerTiers ? "Fennel's sprinkler waters every plot."
         : `Fennel's sprinkler runs once your Almanac has ${data.rules.sprinklerTiers} tiers. You have ${tiers}.`}</p>
       <h3>Fennel's Wheelbarrow</h3>

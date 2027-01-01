@@ -12,8 +12,8 @@ import { LOCKER_KINDS, stackKind } from "./lockers.ts";
 import { isMoving, lockOf } from "./moves.ts";
 import type { AccountCharacter, ItemLock, ItemMove, ItemStack } from "./store.ts";
 
-/** A place that holds items. Its `id` is its name in the page's address: a storage id (0 for Kafra storage, 4 to 9 for
- * the lockers and 10 for the Garden Chest), or bag- or cart- and a character's id. */
+/** A place that holds items. Its `id` is its name in the page's address: a storage id (0 for Kafra storage, 4 to 13 for
+ * the lockers and 14 for the Garden Chest), or bag- or cart- and a character's id. */
 export interface Place {
   id: string;
   kind: "storage" | "bag" | "cart";

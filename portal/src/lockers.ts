@@ -4,9 +4,9 @@ import type { AccountCharacter, Locker, WebRequest } from "./store.ts";
 /** The lockers' storage ids ($@LockerFirst to $@LockerLast). Every account starts with the first (#291) and buys the
  * others. */
 export const FIRST_LOCKER = 4;
-export const LAST_LOCKER = 9;
+export const LAST_LOCKER = 13;
 /** The Garden Chest's storage id ($@GardenChest): a locker only the garden puts things in (#242). */
-export const GARDEN_CHEST = 10;
+export const GARDEN_CHEST = 14;
 export const LOCKER_COUNT = LAST_LOCKER - FIRST_LOCKER + 1;
 /** What a locker costs in Marks ($@LockerMarks). */
 export const LOCKER_MARKS = 250;

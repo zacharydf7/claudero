@@ -221,9 +221,9 @@ function	script	F_UnderFennel	{
 				+ $@PlotFirst[.@i] + ")";
 		if (!@BookFound[1])
 			callfunc "F_BookSave", 1;
-		#LockerSlots10 = 100;
-		#LockerTakes10 = 1 << $@LockerHolds;	// Restock looks there for anything
-		#LockerName10$ = "Garden Chest";
+		#LockerSlots14 = 100;
+		#LockerTakes14 = 1 << $@LockerHolds;	// Restock looks there for anything
+		#LockerName14$ = "Garden Chest";
 	} else
 		callfunc "F_Page", "Fennel", "Come in, and mind the step.", 1;
 	close2;

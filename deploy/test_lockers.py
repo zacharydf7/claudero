@@ -61,6 +61,9 @@ class LockerTests(unittest.TestCase):
         self.assertRegex((ROOT / 'conf/import/inter_server.yml').read_text(encoding='utf-8'),
                          r'- ID: %d\n\s+Name: "Garden Chest"\n\s+Table: locker%d\n' % (chest, chest - self.setting('LockerFirst')))
         self.assertEqual(int(self.portal_setting('GARDEN_CHEST')), chest)
+        self.assertEqual(re.findall(r'if \(#LockerSlots(\d+)\)', self.SCRIPT), [str(chest)])
+        fennel = (ROOT / 'npc/custom/under_gardener.txt').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'#Locker[A-Z][a-z]+(\d+)', fennel), [str(chest)] * 3)
 
     def test_engine_should_size_the_scripts_lockers_when_given_storage_cpp(self):
         source = (ROOT / 'src/map/storage.cpp').read_text(encoding='utf-8')

@@ -1,14 +1,14 @@
 //===== Lockers ==============================================
-//= Storage beside Kafra storage, shared by an account's characters (#150), in storages 4 to 9 of
+//= Storage beside Kafra storage, shared by an account's characters (#150), in storages 4 to 13 of
 //= conf/import/inter_server.yml. Every account starts with the first (#291), with 600 slots and set to take gear, and can
-//= buy up to five more. A bought locker unlocks for $@LockerMarks Marks with 100 slots and grows 100 at a time to 600, for
-//= $@LockerGrow zeny a step. Each has a name and rules that say which kinds of item Quick Stash puts in it (F_QuickStash
-//= in stash.txt).
-//= Account variables, for each locker <id> (4 to 9):
+//= buy up to nine more (#342). A bought locker unlocks for $@LockerMarks Marks with 100 slots and grows 100 at a time to
+//= 600, for $@LockerGrow zeny a step. Each has a name and rules that say which kinds of item Quick Stash puts in it
+//= (F_QuickStash in stash.txt).
+//= Account variables, for each locker <id> (4 to 13):
 //=   #LockerSlots<id>   its slots, 0 while it's locked (src/map/storage.cpp sizes the storage from it)
 //=   #LockerName<id>$   its name
 //=   #LockerTakes<id>   the kinds Quick Stash puts in it, a bit for each of $@LockerKind$ (F_LockerKind)
-//= The Garden Chest (storage 10, #242) is one more, which only the Gathering Garden fills (F_ChestAdd in garden.txt). It
+//= The Garden Chest (storage 14, #242) is one more, which only the Gathering Garden fills (F_ChestAdd in garden.txt). It
 //= comes with the garden, and has the same variables, so hand-ins and Restock take from it as from the others.
 //= The camp Kafras and @locker open them and manage them (F_LockerMenu), and so does the website's Storage page, through
 //= web requests (F_WebLockerBuy and the rest, below).
@@ -21,8 +21,8 @@ OnInit:
 	bindatcmd "locker", strnpcinfo(3) + "::OnLocker";
 	// The lockers' storage ids, as in conf/import/inter_server.yml (and src/map/storage.cpp, which sizes them).
 	$@LockerFirst = 4;
-	$@LockerLast = 9;
-	$@GardenChest = 10;
+	$@LockerLast = 13;
+	$@GardenChest = 14;
 	$@LockerMarks = 250;
 	// The zeny for each step of 100 slots, from 100 to 200 and on up to $@LockerMost.
 	setarray $@LockerGrow, 1000000, 2000000, 4000000, 8000000, 16000000;
@@ -54,6 +54,20 @@ OnInit:
 	if (!$LockerValuables) {
 		query_sql "UPDATE `acc_reg_num` SET `value` = (`value` & 31) | ((`value` >> 5) << 6) WHERE `key` LIKE '#LockerTakes%'";
 		$LockerValuables = 1;
+	}
+	// #342 put four more lockers in front of the Garden Chest, which was storage 10, in `locker6`. Its table moves last,
+	// so a move that was cut short starts over.
+	if (!query_sql("SHOW TABLES LIKE 'locker10'", .@table$) && query_sql("SHOW TABLES LIKE 'locker6'", .@table$)) {
+		.@slots = query_sql("UPDATE `acc_reg_num` SET `key` = '#LockerSlots14' WHERE `key` = '#LockerSlots10'");
+		.@takes = query_sql("UPDATE `acc_reg_num` SET `key` = '#LockerTakes14' WHERE `key` = '#LockerTakes10'");
+		.@name = query_sql("UPDATE `acc_reg_str` SET `key` = '#LockerName14$' WHERE `key` = '#LockerName10$'");
+		if (min(.@slots, .@takes, .@name) >= 0)
+			.@moved = query_sql("RENAME TABLE `locker6` TO `locker10`") + 1;
+		// An empty `locker10`, made below, would keep the harvests from ever moving.
+		if (!.@moved) {
+			debugmes "Lockers: the Garden Chest couldn't move to `locker10`.";
+			end;
+		}
 	}
 	// The storages' tables, with the same columns as `storage`.
 	for (.@id = $@LockerFirst; .@id <= $@GardenChest; .@id++)
@@ -146,7 +160,7 @@ function	script	F_LockerMenu	{
 					callfunc("F_LockerFill", .@id) + "/" + getd("#LockerSlots" + .@id) + ")";
 			}
 		.@owned = getarraysize(.@ids);
-		if (#LockerSlots10) {
+		if (#LockerSlots14) {
 			.@ids[.@owned] = $@GardenChest;
 			.@opts$[.@owned] = "Garden Chest";
 		}

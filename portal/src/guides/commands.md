@@ -46,7 +46,7 @@ Every command the server adds for players, in one place. Type them in the chat b
 
 - `@locker`: opens the locker menu, where you can open, buy and manage your lockers. They're separate from your Kafra
   storage and shared by all your account's characters. Everyone starts with one, named Gear Locker, that has 600 slots
-  and is set to take every kind of gear. You can buy up to five more for 250 Marks each. A bought locker starts with 100
+  and is set to take every kind of gear. You can buy up to nine more for 250 Marks each. A bought locker starts with 100
   slots and can grow to 600 for zeny. You can rename any of them and choose what Quick Stash puts in it: consumables,
   ammo, cards, crafting materials (shards, catalysts, tempering stones and the like), monster loot, valuables, keys and
   tokens, weapons, armor, shadow gear, uniques, costumes or Waystones. A locker can also take anything it already holds:

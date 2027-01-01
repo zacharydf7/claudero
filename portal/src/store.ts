@@ -284,7 +284,7 @@ export interface Sale {
 export interface ItemHolding {
   itemId: number;
   place: "storage" | "locker" | "inventory" | "cart";
-  /** The locker's storage id (4 to 9, or 10 for the Garden Chest) when `place` is "locker", else 0. */
+  /** The locker's storage id (4 to 13, or 14 for the Garden Chest) when `place` is "locker", else 0. */
   tab: number;
   /** The locker's name, when `place` is "locker". */
   locker?: string;
@@ -295,7 +295,7 @@ export interface ItemHolding {
   equipped: number;
 }
 
-/** One of an account's lockers (npc/custom/lockers.txt): its storage id (4 to 9), name and slots, and the kinds of item
+/** One of an account's lockers (npc/custom/lockers.txt): its storage id (4 to 13), name and slots, and the kinds of item
  * Quick Stash puts in it, a bit for each of LOCKER_KINDS. */
 export interface Locker {
   id: number;
@@ -447,8 +447,8 @@ export interface Store {
   refineFails(uniqueIds: string[]): Promise<Map<string, number>>;
   /** The highest gear step the account has re-forged to, by kind of slot (#ReforgeBest, as gearKind numbers them). */
   accountReforged(accountId: number): Promise<number[]>;
-  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage and 4 to 9
-   * for the lockers. */
+  /** The items in one of the account's storages, by the game's storage id: 0 (the default) for Kafra storage and 4 to
+   * 13 for the lockers. */
   storageItems(accountId: number, storage?: number): Promise<ItemStack[]>;
   /** The account's lockers, by storage id: the one every account starts with, then those it bought. */
   accountLockers(accountId: number): Promise<Locker[]>;
