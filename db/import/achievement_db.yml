@@ -191,3 +191,9 @@ Body:
     Rewards:
       TitleId: 1124
     Score: 20
+  # The title for Rail Rider (npc/custom/burning_mine.txt)
+  - Id: 290026
+    Name: Rail Rider
+    Rewards:
+      TitleId: 1125
+    Score: 20

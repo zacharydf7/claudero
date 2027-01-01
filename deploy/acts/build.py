@@ -107,7 +107,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                 3: ('strangler.txt', 'briarwood.txt', 'rootdeep.txt', 'deep_jungle.txt', 'sinkmire.txt', 'webwood.txt', 'grotto.txt', 'ruins.txt', 'archive.txt', 'wreckers_coast.txt', 'cove.txt', 'shipgraveyard.txt', 'drowned_isle.txt', 'drowned_temple.txt', 'tyrants_throne.txt', 'tidefall.txt'),
                 4: ('gallows_heath.txt', 'cauldron_moor.txt', 'weeping_fields.txt', 'nameless_shore.txt',
                     'drowners_ford.txt', 'ashen_cathedral.txt', 'damned_gate.txt', 'damned_court.txt', 'damned_pit.txt',
-                    'soulfall.txt', 'pale_crypt.txt'),
+                    'burning_mine.txt', 'burning_forge.txt', 'soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
                     'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
                     'forges_heart.txt'),

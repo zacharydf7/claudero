@@ -1789,6 +1789,8 @@
 63592#Absolving#
 63593#Cheering#
 63594#Unchained#
+63595#Fused#
+63596#Emberforged#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2179,7 +2181,7 @@
 63105#Forged#
 63106#Slagged#
 63107#Flickering#
-63108#Pyre#
+63108#Kiln-Fired#
 63109#Ashbound#
 63110#Lamenting#
 63111#Warded#
@@ -2676,6 +2678,8 @@
 83153#Shackled#
 83154#Gilded#
 83155#Headsman's#
+83156#Slagforged#
+83157#Molten#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -3561,7 +3565,7 @@
 73105#Forged#
 73106#Slagged#
 73107#Flickering#
-73108#Pyre#
+73108#Kiln-Fired#
 73109#Ashbound#
 73110#Lamenting#
 73111#Warded#
@@ -4024,6 +4028,8 @@
 73592#Absolving#
 73593#Cheering#
 73594#Unchained#
+73595#Fused#
+73596#Emberforged#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5179,7 +5185,7 @@
 83105#Forged#
 83106#Slagged#
 83107#Flickering#
-83108#Pyre#
+83108#Kiln-Fired#
 83109#Ashbound#
 83110#Lamenting#
 83111#Warded#
@@ -5217,8 +5223,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83156#Slagforged#
-83157#Molten#
 83158#Courtly#
 83159#Thunderhead#
 83160#Squallborn#
@@ -5547,6 +5551,7 @@
 83592#Absolving#
 83593#Cheering#
 83594#Unchained#
+83595#Fused#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

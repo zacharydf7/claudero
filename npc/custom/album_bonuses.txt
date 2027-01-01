@@ -965,7 +965,7 @@ OnInit:
 	callsub S_Card, 63105, 104, 1, 2, 3, 4, 5, 28, 1, 2, 2, 2, 2, 140, 300, 600, 900, 1200, 1500, 2, 1, 1, 1, 1, 1;	// Forge Bull Card
 	callsub S_Card, 63106, 28, 1, 2, 2, 2, 2, 8, 1, 2, 3, 4, 5, 117, 1, 2, 3, 4, 5;	// Slag Construct Card
 	callsub S_Card, 63107, 3, 1, 2, 2, 2, 2, 16, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5;	// Magma Sprite Card
-	callsub S_Card, 63108, 8, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3, 28, 1, 1, 1, 1, 1;	// Pyre Knight Card
+	callsub S_Card, 63108, 8, 1, 2, 3, 4, 5, 104, 2, 4, 6, 8, 10, 0, 1, 2, 3, 3, 3, 28, 1, 1, 1, 1, 1;	// Kiln Knight Card
 	callsub S_Card, 63109, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 50, 1, 2, 3, 4, 5;	// Ashbound Ronin Card
 	callsub S_Card, 63110, 3, 1, 2, 2, 2, 2, 102, 2, 3, 5, 6, 8, 137, 300, 600, 900, 1200, 1500, 29, 1, 2, 2, 2, 2;	// Wailing Matron Card
 	callsub S_Card, 63111, 28, 1, 2, 2, 2, 2, 83, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5;	// Throne Guard Card
@@ -1014,7 +1014,7 @@ OnInit:
 	callsub S_Card, 63154, 105, 2, 4, 6, 8, 10, 134, 500, 1000, 1500, 2000, 2500, 3, 1, 2, 3, 3, 3, 10, 1, 2, 3, 4, 5, 30, 1, 2, 3, 4, 5;	// Painted Duchess Card
 	callsub S_Card, 63155, 0, 1, 2, 3, 4, 4, 17, 1, 2, 3, 4, 5, 18, 1, 2, 3, 4, 5, 20, 2, 3, 5, 6, 8, 140, 500, 1000, 1500, 2000, 2500;	// Pit Champion Card
 	callsub S_Card, 63156, 28, 1, 2, 2, 2, 2, 104, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 140, 500, 1000, 1500, 2000, 2500;	// Slagforged Colossus Card
-	callsub S_Card, 63157, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Magma Matriarch Card
+	callsub S_Card, 63157, 8, 1, 2, 3, 4, 5, 10, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 1, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5;	// Slag Wyrm Card
 	callsub S_Card, 63158, 8, 1, 2, 3, 4, 5, 75, 2, 3, 5, 6, 8, 102, 1, 2, 3, 4, 5, 2, 1, 2, 3, 3, 3, 29, 1, 2, 3, 4, 5;	// Pale Chamberlain Card
 	callsub S_Card, 63159, 4, 1, 2, 3, 4, 4, 3, 1, 2, 3, 3, 3, 111, 2, 4, 6, 8, 10, 10, 1, 2, 3, 4, 5, 25, -1, -2, -3, -4, -5;	// Thunderhead Owl Card
 	callsub S_Card, 63160, 28, 1, 2, 2, 2, 2, 111, 2, 4, 6, 8, 10, 8, 1, 2, 3, 4, 5, 140, 500, 1000, 1500, 2000, 2500;	// Squall Strider Card
@@ -1428,6 +1428,8 @@ OnInit:
 	callsub S_Card, 63592, 8, 1, 2, 3, 4, 5, 42, 30, 60, 90, 120, 150, 44, 30, 60, 90, 120, 150;	// Sin-Eater Card
 	callsub S_Card, 63593, 5, 1, 2, 3, 3, 3, 17, 1, 2, 3, 4, 5, 87, 2, 3, 5, 6, 8;	// Crowd Shade Card
 	callsub S_Card, 63594, 13, 2, 4, 6, 8, 10, 114, 2, 3, 5, 6, 8, 141, 50, 100, 150, 200, 250;	// Chained Beast Card
+	callsub S_Card, 63595, 2, 1, 2, 3, 3, 3, 8, 1, 2, 3, 3, 3, 104, 2, 3, 4, 5, 6;	// Molten Mass Card
+	callsub S_Card, 63596, 13, 2, 4, 6, 8, 10, 15, 2, 4, 6, 8, 10, 86, 2, 4, 6, 8, 10;	// Emberlord Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

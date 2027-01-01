@@ -3847,7 +3847,7 @@ for (.@i = 0; .@i < .@n; .@i++)
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 215}),
     # The Burning Deep (npc/custom/act4.txt): the Hellfire Mules drop the horseshoes, the Forge Bulls the lance, the
     # Slag Constructs the hauberk and the Magma Sprites the wand. The Slagforged Colossus drops the bulwark and the
-    # Magma Matriarch the bow.
+    # Slag Wyrm the bow.
     Unique(61422, 'Hellfire Horseshoes', 2405, 80, [], 'They leave little burning prints for a while.', [
         ('AGI +2, FLEE +6', 'bonus bAgi,2; bonus bFlee,6;'),
         ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
@@ -7758,6 +7758,50 @@ showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;''', exclusive=Tru
          'bonus2 bAddClass,Class_All,3*@charge61831;'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)],
         kill='callfunc "F_UniqueCharge", 61831, 5, 20, "Renown";', exclusive=True, stats={'Attack': 220}),
+    # The Burning Deep (npc/custom/burning_mine.txt and burning_forge.txt): the pickaxe is Gritt's, for Gritt's Quota,
+    # and the tongs are Bram's, for No Fusion. He makes the other three from what the Slagforged Colossus, the Slag Wyrm
+    # and the Emberlord leave.
+    Unique(61832, "Gritt's Pickaxe", 1301, 80, [], 'He counted every swing of it, and he was never once wrong.', [
+        ('STR +4, VIT +3', 'bonus bStr,4; bonus bVit,3;'),
+        ('ATK +9%', 'bonus bAtkRate,9;'),
+        ('Each kill has a 15% chance to open a seam: for 8 seconds your normal attacks hit everything within 1 cell of '
+         'the target, and ATK +8%', None),
+    ], [(3, 12, 24), (17, 60, 120), (1, 900, 1800)],
+        kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus bSplashRange,1; bonus bAtkRate,8; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_GROUND_EXPLOSION;
+}''', exclusive=True, look=28116),
+    Unique(61833, "Bram's Tongs", 2603, 82, [], 'They held the crown while it was poured. They are still warm.', [
+        ('DEX +4, INT +3', 'bonus bDex,4; bonus bInt,3;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Each kill has a 15% chance to get something out of the fire in time: for 8 seconds ATK +8%, MATK +8%, and '
+         'skills cost half the SP', None),
+    ], [(5, 12, 24), (6, 12, 24), (21, 10, 16)],
+        kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; bonus bUseSPrate,-50; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_FIREHIT2;
+}''', exclusive=True, look=1531),
+    Unique(61834, 'Colossus Gauntlets', 2601, 83, [], 'They fit whoever puts them on. It takes them a moment.', [
+        ('STR +4, Max HP +6%', 'bonus bStr,4; bonus bMaxHPrate,6;'),
+        ('ATK +5%', 'bonus bAtkRate,5;'),
+        ('When hit, 8% chance to slam the ground: Hammer Fall Lv 5 on the attacker',
+         'bonus3 bAutoSpellWhenHit,"BS_HAMMERFALL",5,80;'),
+    ], [(3, 12, 24), (5, 12, 24), (1, 900, 1800)], exclusive=True, look=7074),
+    Unique(61835, 'Wyrmscale Mantle', 2505, 84, [], 'Nobody told it that it was a cloak, either.', [
+        ('AGI +4, Max HP +6%', 'bonus bAgi,4; bonus bMaxHPrate,6;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('When hit, 10% chance to go under: damage taken -25% for 4 seconds',
+         'autobonus2 "{ bonus2 bSubSize,Size_All,25; }",100,4000,BF_WEAPON|BF_MAGIC,'
+         '"{ specialeffect2 EF_GROUND_EXPLOSION; }";'),
+    ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True, look=20726),
+    Unique(61836, 'Emberforged Hammer', 1516, 85, [], 'It made the chains, and it made the crown. It has no opinion.', [
+        ('STR +4, INT +4', 'bonus bStr,4; bonus bInt,4;'),
+        ('ATK +10%, MATK +10%', 'bonus bAtkRate,10; bonus bMatkRate,10;'),
+        ('Damage against Fire monsters +10%', 'bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;'),
+        ('Attacks have a 10% chance to put the hammer back in the fire: damage +12% for 8 seconds',
+         'autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,'
+         'BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";'),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 185}, look=590087),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8368,6 +8412,19 @@ if (.@up)
         2: [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')],
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Demon monsters +15%', 'bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15;')],
+    }, jobs='nonovice', crafted=True),
+    # Bram makes it from what the Burning Deep's three bosses always leave (npc/custom/burning_forge.txt).
+    Set("Smith's Regalia", 82, [
+        Piece(62093, "Smith's Apron", 2322, 'It has been scrubbed so often that it has forgotten what it was for.',
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')], look=1001631),
+        Piece(62094, "Smith's Mantle", 2505, 'Nobody wears one at the anvil. It is for when somebody is watching.',
+              [('Damage taken from Fire attacks -8%', 'bonus2 bSubEle,Ele_Fire,8;')], look=20936),
+        Piece(62095, "Smith's Boots", 2405, 'Iron all the way through, so that it only hurts once.',
+              [('VIT +3, DEX +3', 'bonus bVit,3; bonus bDex,3;')], look=22208),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Fire monsters +15%', 'bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15;')],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

@@ -379,3 +379,19 @@ achievement_tbl[290025] = {
 	reward = { title = 1124 },
 	score = 20
 }
+
+-- The title for Rail Rider in the Burning Deep (npc/custom/burning_mine.txt)
+achievement_tbl[290026] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Rail Rider",
+	content = {
+		summary = "Mostly hounds.",
+		details = "For Gritt in the Burning Deep, ride an empty ore cart all the way around the mine."
+	},
+	resource = { [1] = { text = "Ride an empty cart all the way around" } },
+	reward = { title = 1125 },
+	score = 20
+}

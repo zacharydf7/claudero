@@ -1,0 +1,957 @@
+//===== The Burning Deep: the forge ==========================
+//= What happens on the Burning Deep's second floor (a4_fire02, act4.txt, #283), where the Pale King's chains were made,
+//= and his crown:
+//= - Fusion: Magma Sprites drift together, and three that touch become a Molten Mass.
+//= - The Slag Wyrm in the slag heap, and the Emberlord at his anvil.
+//= - Bram and The Crown's Forging, parts 3 to 5 (94064 to 94066), and No Fusion (94069).
+//= The first floor, the kill hook and the minimap's marks are in burning_mine.txt, and the monsters' big blows are in
+//= act4_blows.txt.
+//============================================================
+
+-	script	BurningForge	-1,{
+OnInit:
+	.Map$ = "a4_fire02";
+	// Fusion: from how far away sprites drift together, how close three have to be, and how long they glow first. What
+	// a Mass breaks up into can't fuse again for .CoolFor seconds. There are at most .Most of them, and each burns
+	// whoever is within .HeatReach cells for .Heat percent of their Max HP a second.
+	.Drift = 8;
+	.Touch = 2;
+	.GlowFor = 2;
+	.CoolFor = 8;
+	.CalledCool = 5;	// seconds before those somebody calls can glow
+	.Most = 6;
+	.HeatReach = 3;
+	.Heat = 2;
+	// The Slag Wyrm: the heap, and her dive
+	.HeapX = 172;
+	.HeapY = 40;
+	.HeapRange = 30;
+	.DiveFirst = 8;
+	.DiveEvery = 15;
+	.DiveReach = 2;
+	.DiveHurt = 18;
+	.Brood = 3;
+	.BroodMost = 9;
+	.ShellAt = 50;	// percent of her HP at which her shell cracks
+	.ShellTakes = 125;
+	// The Emberlord: his anvil, the sparks off it, the bellows, and the blade he forges
+	.AnvilX = 140;
+	.AnvilY = 202;
+	.AnvilRange = 28;
+	.SparkFirst = 6;
+	.SparkEvery = 15;
+	.SparkHurt = 11;
+	.BellowsAt = 60;
+	.BellowsEvery = 20;
+	.Blown = 6;
+	.BlownMost = 12;
+	.MassHeals = 5;
+	.MassFeeds = 6;	// seconds from when a Mass forms until it can heal him
+	.ForgeAt = 30;
+	.ForgeFor = 15;
+	.ForgeEvery = 45;
+	$@ForgeStop = 8;	// percent of his HP in damage that stops him
+	.Armed = 150;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty == 5)	// a Fly Wing takes whoever uses it off the map for a moment
+			callsub S_Stop;
+		end;
+	}
+	.Empty = 0;
+	freeloop(1);
+	.Tick++;
+	callsub S_Wyrm;
+	callsub S_Lord;
+	callsub S_Glow;
+	callsub S_Masses;
+	deletearray .Near;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	callsub S_Fusion;
+	end;
+
+// S_Stop: nobody's left, and whatever the fusions and the bosses have brought out goes.
+S_Stop:
+	for (.@i = 0; .@i < getarraysize(.Masses); .@i++)
+		if (callfunc("F_Alive", .Masses[.@i]))
+			removemonster .Masses[.@i];
+	for (.@i = 0; .@i < getarraysize(.Extra); .@i++)
+		if (callfunc("F_Alive", .Extra[.@i]))
+			removemonster .Extra[.@i];
+	deletearray .Masses;
+	deletearray .MassAt;
+	deletearray .Extra;
+	deletearray .Glow;
+	return;
+
+// S_Home <boss>, <x>, <y>, <home x>, <home y>: one with nobody to fight goes back to its place.
+S_Home:
+	if (.Tick % 4 == 0 && distance(getarg(1), getarg(2), getarg(3), getarg(4)) > 5)
+		callfunc "F_WalkTo", getarg(0), getarg(3), getarg(4);
+	return;
+
+// S_Player: a second for the attached player: the blows of what's near them, a boss's first. .Near[] gets the sprites
+// around everybody.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.Lord)
+		callfunc "F_Blow", .Lord;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		callfunc "F_Blow", .@gids[.@i];
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31375 || .@mob[UMOB_HP] <= 0 || getarraysize(.Near) >= 30)
+			continue;
+		if (inarray(.Near, .@gids[.@i]) < 0)
+			.Near[getarraysize(.Near)] = .@gids[.@i];
+	}
+	return;
+
+//===== Fusion ===============================================
+// S_Fusion: each sprite near a player looks for two others. If they're close enough, the three begin to glow: .Glow[]
+// has them by threes, and .GlowTill[] until when. Otherwise one with nobody to fight drifts toward the nearest.
+S_Fusion:
+	.@n = getarraysize(.Near);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .Near[.@i], .@mob;
+		.@x[.@i] = .@mob[UMOB_X];
+		.@y[.@i] = .@mob[UMOB_Y];
+		.@idle[.@i] = !.@mob[UMOB_TARGETID];
+		.@out[.@i] = inarray(.Glow, .Near[.@i]) >= 0 || callsub(S_Cooling, .Near[.@i]);
+	}
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@out[.@i])
+			continue;
+		.@found = 0;
+		.@best = .Drift + 1;
+		for (.@k = 0; .@k < .@n; .@k++) {
+			if (.@k == .@i || .@out[.@k])
+				continue;
+			.@far = distance(.@x[.@i], .@y[.@i], .@x[.@k], .@y[.@k]);
+			if (.@far <= .Touch && .@found < 2) {
+				.@with[.@found] = .@k;
+				.@found++;
+			}
+			if (.@far < .@best) {
+				.@best = .@far;
+				.@to = .@k;
+			}
+		}
+		if (.@found == 2 && getarraysize(.Masses) + getarraysize(.Glow) / 3 < .Most) {
+			.@g = getarraysize(.Glow);
+			setarray .Glow[.@g], .Near[.@i], .Near[.@with[0]], .Near[.@with[1]];
+			.GlowTill[.@g / 3] = .Now + .GlowFor;
+			.@out[.@i] = .@out[.@with[0]] = .@out[.@with[1]] = true;
+			unittalk .Near[.@i], getunitname(.Near[.@i]) + " : *glows*";
+			for (.@k = .@g; .@k < .@g + 3; .@k++)
+				specialeffect EF_FIREHIT2, AREA, .Glow[.@k];
+		} else if (.@idle[.@i] && .@best <= .Drift && .@best > 1 && (.Tick + .@i) % 2 == 0)
+			callfunc "F_WalkTo", .Near[.@i], .@x[.@to], .@y[.@to];
+	}
+	return;
+
+// S_Cooling <sprite>: whether it's too new to glow (S_Sprites).
+S_Cooling:
+	.@c = inarray(.Cool, getarg(0));
+	if (.@c < 0)
+		return false;
+	return .CoolTill[.@c] > .Now;
+
+// S_Glow: three that have glowed for long enough become one, if all of them are alive and still together.
+S_Glow:
+	for (.@g = getarraysize(.Glow) / 3 - 1; .@g >= 0; .@g--) {
+		if (.Now < .GlowTill[.@g])
+			continue;
+		.@ok = true;
+		for (.@k = 0; .@k < 3; .@k++) {
+			.@gid = .Glow[.@g * 3 + .@k];
+			if (!callfunc("F_Alive", .@gid)) {
+				.@ok = false;
+				break;
+			}
+			getunitdata .@gid, .@mob;
+			if (!.@k) {
+				.@x = .@mob[UMOB_X];
+				.@y = .@mob[UMOB_Y];
+				.@called = !.@mob[UMOB_EXPRATE];
+				.@aid = .@mob[UMOB_TARGETID];
+			} else if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .Touch + 1)
+				.@ok = false;
+		}
+		if (.@ok)
+			callsub S_Fuse, .@g, .@x, .@y, .@called, .@aid;
+		deletearray .Glow[.@g * 3], 3;
+		deletearray .GlowTill[.@g], 1;
+	}
+	return;
+
+// S_Fuse <three>, <x>, <y>, <called>, <target>: a Molten Mass stands where they did. Those of the map turn up somewhere
+// else on it, and those somebody called are gone. A Mass made of called ones gives nothing either.
+S_Fuse:
+	for (.@k = 0; .@k < 3; .@k++) {
+		.@gid = .Glow[getarg(0) * 3 + .@k];
+		if (!removemonster(.@gid))
+			unitwarp .@gid, .Map$, -1, -1;
+	}
+	monster .Map$, getarg(1), getarg(2), "--ja--", 31819, 1;
+	.@mass = $@mobid[0];
+	.MassAt[getarraysize(.Masses)] = .Now + .MassFeeds;
+	.Masses[getarraysize(.Masses)] = .@mass;
+	if (getarg(3))
+		callfunc "F_Lesser", .@mass, 100;
+	specialeffect EF_FIRESPLASHHIT, AREA, .@mass;
+	unittalk .@mass, "Molten Mass : *three of them, and one of it*";
+	if (getarg(4)) {
+		if (getunittype(getarg(4)) == BL_PC)
+			unitattack .@mass, getarg(4);
+	}
+	return;
+
+// S_Masses: a second of each. It burns whoever is near it, and while the Emberlord has his bellows going it goes to
+// him, and is gone once it has healed him.
+S_Masses:
+	for (.@i = getarraysize(.Masses) - 1; .@i >= 0; .@i--) {
+		.@gid = .Masses[.@i];
+		if (!callfunc("F_Alive", .@gid)) {
+			deletearray .Masses[.@i], 1;
+			deletearray .MassAt[.@i], 1;
+			continue;
+		}
+		getunitdata .@gid, .@mob;
+		callfunc "F_Burst", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .HeatReach, .Heat, .Tick % 10 ? "" : "The air " +
+			"around a Molten Mass burns. Fight it from more than " + .HeatReach + " cells away, or be quick.";
+		if (!.Bellows)
+			continue;
+		getunitdata .Lord, .@him;
+		.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .@him[UMOB_X], .@him[UMOB_Y]);
+		if (.@far > .AnvilRange)
+			continue;
+		if (.@far > 2) {
+			if (.Tick % 2 == 0)
+				callsub S_Toward, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@him[UMOB_X], .@him[UMOB_Y], .@far;
+			continue;
+		}
+		if (.Now < .MassAt[.@i])
+			continue;
+		removemonster .@gid;
+		deletearray .Masses[.@i], 1;
+		deletearray .MassAt[.@i], 1;
+		.@full = .@him[UMOB_MAXHP];
+		.@fed = .@him[UMOB_HP] + .@full / 100 * .MassHeals;
+		.@fed = min(.@full, .@fed);
+		setunitdata .Lord, UMOB_HP, .@fed;
+		if (.Blade)	// what it takes to stop him stays what it was
+			.BladeHP += .@fed - .@him[UMOB_HP];
+		specialeffect EF_HEAL, AREA, .Lord;
+		mapannounce .Map$, "A Molten Mass has reached the Emberlord, and it's closed his wounds: " + .MassHeals + "% " +
+			"of his HP.", bc_map, 0xFFB060;
+	}
+	return;
+
+// S_Toward <monster>, <x>, <y>, <to x>, <to y>, <distance>: it goes up to 9 cells that way.
+S_Toward:
+	.@step = min(9, getarg(5) - 1);
+	.@x = getarg(1) + (getarg(3) - getarg(1)) * .@step / getarg(5);
+	.@y = getarg(2) + (getarg(4) - getarg(2)) * .@step / getarg(5);
+	if (checkcell(.Map$, .@x, .@y, cell_chkpass))
+		callfunc "F_WalkTo", getarg(0), .@x, .@y;
+	return;
+
+// OnBroken: somebody has broken up a Mass at .BrokeX and .BrokeY (F_ForgeKill), and there are three sprites again. They
+// give nothing if the Mass didn't (.BrokeCalled).
+OnBroken:
+	callsub S_Sprites, 3, .BrokeX, .BrokeY, .BrokeCalled ? 100 : 0, .CoolFor;
+	end;
+
+// S_Sprites <count>, <x>, <y>, <HP>, <seconds>: that many more sprites, which can't glow for that long. With <HP>, they
+// have that many percent of it and give nothing. .Extra[] keeps them, to clear them away when everybody has left.
+S_Sprites:
+	monster .Map$, getarg(1), getarg(2), "--ja--", 31375, getarg(0);
+	for (.@i = 0; .@i < getarg(0); .@i++)
+		.@new[.@i] = $@mobid[.@i];
+	for (.@i = getarraysize(.Extra) - 1; .@i >= 0; .@i--)
+		if (!callfunc("F_Alive", .Extra[.@i]))
+			deletearray .Extra[.@i], 1;
+	for (.@i = 0; .@i < getarg(0); .@i++) {
+		if (getarg(3))
+			callfunc "F_Lesser", .@new[.@i], getarg(3);
+		.Extra[getarraysize(.Extra)] = .@new[.@i];
+		.CoolAt = (.CoolAt + 1) % 24;
+		.Cool[.CoolAt] = .@new[.@i];
+		.CoolTill[.CoolAt] = gettimetick(2) + getarg(4);
+	}
+	return;
+
+// S_Called <x>, <y>: how many of those somebody called are alive within 30 cells of there.
+S_Called:
+	for (.@i = 0; .@i < getarraysize(.Extra); .@i++) {
+		if (!callfunc("F_Alive", .Extra[.@i]))
+			continue;
+		getunitdata .Extra[.@i], .@mob;
+		if (!.@mob[UMOB_EXPRATE] && distance(.@mob[UMOB_X], .@mob[UMOB_Y], getarg(0), getarg(1)) <= 30)
+			.@n++;
+	}
+	return .@n;
+
+// OnRing: player .RingFor has touched one of Bram's rings, and sprites come in for it.
+OnRing:
+	if (callsub(S_Called, 20, 97) + .Brood > .BroodMost)
+		end;
+	callsub S_Sprites, .Brood, 20, 97, 50, .CalledCool;
+	for (.@i = 0; .@i < .Brood; .@i++)
+		unitattack $@mobid[.@i], .RingFor;
+	end;
+
+//===== The Slag Wyrm ========================================
+// S_Wyrm: a second of her. Every .DiveEvery seconds she's gone into the heap for two, and comes up under somebody.
+S_Wyrm:
+	.@last = .Wyrm;
+	.Wyrm = callfunc("F_Boss", .Map$, 31411, .@last);
+	if (.Wyrm)
+		getunitdata .Wyrm, .@her;
+	if (.@her[UMOB_HP] <= 0) {
+		.Wyrm = .DiveAt = 0;
+		return;
+	}
+	if (.Wyrm != .@last) {
+		.DiveAt = .Under = .Cracked = 0;
+		setunitdata .Wyrm, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Wyrm, UMOB_SPEED, getmonsterinfo(31411, MOB_SPEED);
+	}
+	if (.Under) {
+		if (.Now < .Under)
+			return;
+		.Under = 0;
+		callfunc "F_BossRise", .Wyrm, .Map$, .RiseX, .RiseY, "#bfrise";
+		callfunc "F_Burst", .Map$, .RiseX, .RiseY, .DiveReach, .DiveHurt, "She comes up under you, slag and all. " +
+			"When the heap shakes, walk 3 cells from where you stand.";
+		if (callsub(S_Called, .HeapX, .HeapY) + .Brood <= .BroodMost)
+			callsub S_Sprites, .Brood, .RiseX, .RiseY, 60, .CalledCool;
+		.@aid = callfunc("F_Living", .Map$, .RiseX, .RiseY, 9);
+		if (.@aid)
+			unitattack .Wyrm, .@aid;
+		return;
+	}
+	if (distance(.@her[UMOB_X], .@her[UMOB_Y], .HeapX, .HeapY) > .HeapRange) {
+		unitstopattack .Wyrm;
+		unitwarp .Wyrm, .Map$, .HeapX, .HeapY;
+		.DiveAt = 0;
+		return;
+	}
+	if (!.Cracked && .@her[UMOB_HP] * 100 / .@her[UMOB_MAXHP] <= .ShellAt) {
+		.Cracked = true;
+		setunitdata .Wyrm, UMOB_DAMAGETAKEN, .ShellTakes;
+		setunitdata .Wyrm, UMOB_SPEED, getmonsterinfo(31411, MOB_SPEED) / 2;
+		specialeffect EF_GROUND_EXPLOSION, AREA, .Wyrm;
+		mapannounce .Map$, "The Slag Wyrm's shell has cracked. She takes " + (.ShellTakes - 100) + "% more damage, " +
+			"and she's twice as fast.", bc_map, 0xFFB060;
+	}
+	if (!.@her[UMOB_TARGETID]) {
+		.DiveAt = 0;
+		callsub S_Home, .Wyrm, .@her[UMOB_X], .@her[UMOB_Y], .HeapX, .HeapY;
+		return;
+	}
+	if (!.DiveAt)
+		.DiveAt = .Now + .DiveFirst;
+	if (.Now < .DiveAt)
+		return;
+	.@aid = callfunc("F_Living", .Map$, .@her[UMOB_X], .@her[UMOB_Y], 14);
+	if (!.@aid)
+		return;
+	.DiveAt = .Now + .DiveEvery;
+	getmapxy .@m$, .RiseX, .RiseY, BL_PC, .@aid;
+	movenpc "#bfrise", .RiseX, .RiseY;
+	specialeffect EF_LOCKON, AREA, "#bfrise";
+	unittalk .Wyrm, "Slag Wyrm : *dives into the heap*";
+	callfunc "F_BossHide", .Wyrm, .Map$, .HeapX, .HeapY;
+	.Under = .Now + 2;
+	return;
+
+//===== The Emberlord ========================================
+// S_Lord: a second of him. Sparks off the anvil every .SparkEvery seconds, the bellows from .BellowsAt percent of his
+// HP on, and the blade from .ForgeAt on. .Bellows is whether they're going, .Blade when it'll be done, and .Armed2
+// whether he has it.
+S_Lord:
+	.@last = .Lord;
+	.Lord = callfunc("F_Boss", .Map$, 31032, .@last);
+	if (.Lord)
+		getunitdata .Lord, .@him;
+	if (.@him[UMOB_HP] <= 0) {
+		if (.Blade)
+			callsub S_Cold;
+		.Lord = .Bellows = .Armed2 = .SparkAt = .SparkOn = 0;
+		return;
+	}
+	if (.Lord != .@last)
+		callsub S_Banked;
+	if (distance(.@him[UMOB_X], .@him[UMOB_Y], .AnvilX, .AnvilY) > .AnvilRange) {
+		unitstopattack .Lord;
+		unitwarp .Lord, .Map$, .AnvilX, .AnvilY;
+		return;
+	}
+	if (.Blade) {
+		callsub S_Forging, .@him[UMOB_HP], .@him[UMOB_MAXHP], .@him[UMOB_HITELEMENT];
+		return;
+	}
+	if (.SparkOn && .Now >= .SparkOn)
+		callsub S_Sparks;
+	if (!callfunc("F_Living", .Map$, .AnvilX, .AnvilY, .AnvilRange)) {
+		// Nobody has been there for a while
+		.Alone++;
+		if (.Alone == 10)
+			callsub S_Banked;
+		return;
+	}
+	.Alone = 0;
+	if (!.@him[UMOB_TARGETID]) {
+		callsub S_Home, .Lord, .@him[UMOB_X], .@him[UMOB_Y], .AnvilX, .AnvilY;
+		return;
+	}
+	.@percent = .@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP];
+	if (.@percent <= .ForgeAt && !.Armed2 && .Now >= .ForgeNext) {
+		callsub S_Forge, .@him[UMOB_HP];
+		return;
+	}
+	if (.@percent <= .BellowsAt && .Now >= .BellowsNext) {
+		.BellowsNext = .Now + .BellowsEvery;
+		if (!.Bellows)
+			mapannounce .Map$, "The Emberlord is at the bellows. Put out the sprites: a Molten Mass that gets to him " +
+				"heals him.", bc_map, 0xFF8040;
+		.Bellows = true;
+		if (callsub(S_Called, .AnvilX, .AnvilY) + .Blown <= .BlownMost)
+			callsub S_Sprites, .Blown, .AnvilX, .AnvilY, 50, .CalledCool;
+	}
+	if (!.SparkAt)
+		.SparkAt = .Now + .SparkFirst;
+	if (.Now < .SparkAt)
+		return;
+	.SparkAt = .Now + .SparkEvery;
+	.SparkOn = .Now + 2;
+	deletearray .SparkX;
+	deletearray .SparkY;
+	.SparkN = callfunc("F_MarkPlayers", .Map$, .@him[UMOB_X], .@him[UMOB_Y], 12, "#bfspark", .SparkX, .SparkY);
+	unittalk .Lord, "Emberlord : *strikes the anvil*";
+	return;
+
+// S_Banked: he's as he was before the fight: full HP when nobody's there, and no blade.
+S_Banked:
+	if (.Blade)
+		callsub S_Cold;
+	.Bellows = .Armed2 = .SparkAt = .SparkOn = .ForgeNext = .BellowsNext = .Alone = 0;
+	getunitdata .Lord, .@him;
+	setunitdata .Lord, UMOB_HP, .@him[UMOB_MAXHP];
+	setunitdata .Lord, UMOB_ATKMIN, getmonsterinfo(31032, MOB_ATKMIN);
+	setunitdata .Lord, UMOB_ATKMAX, getmonsterinfo(31032, MOB_ATKMAX);
+	return;
+
+// S_Sparks: they come down where people stood.
+S_Sparks:
+	.SparkOn = 0;
+	for (.@i = 0; .@i < .SparkN; .@i++) {
+		specialeffect EF_FIREPILLARBOMB, AREA, "#bfspark" + .@i;
+		callfunc "F_Burst", .Map$, .SparkX[.@i], .SparkY[.@i], 1, .SparkHurt, "White-hot, and as big as your fist. " +
+			"When he strikes the anvil, walk 2 cells from where you stand.";
+	}
+	return;
+
+// S_Forge <HP>: he puts a blade in the fire.
+S_Forge:
+	.Blade = .Now + .ForgeFor;
+	.BladeHP = getarg(0);
+	callfunc "F_BossHold", .Lord;
+	unitwarp .Lord, .Map$, .AnvilX, .AnvilY - 2;
+	donpcevent "#bfbar::OnForge";
+	mapannounce .Map$, "The Emberlord has put a blade in the fire. Stop him within " + .ForgeFor + " seconds: " +
+		$@ForgeStop + "% of his HP in damage, or one hit with Water.", bc_map, 0xFF6040;
+	return;
+
+// S_Forging <HP>, <Max HP>, <element>: a second of it. Enough damage stops him, and so does water.
+S_Forging:
+	.@wet = getarg(2) == Ele_Water && getarg(0) < .BladeHP;
+	if (.@wet || (.BladeHP - getarg(0)) * 100 >= getarg(1) * $@ForgeStop) {
+		callsub S_Cold;
+		.ForgeNext = .Now + .ForgeEvery;
+		specialeffect EF_WATER_SMOKE, AREA, .Lord;
+		mapannounce .Map$, .@wet ? "The blade hisses, and cracks from end to end. The Emberlord throws it away." :
+			"The Emberlord has dropped the blade. It's in two pieces.", bc_map, 0xFFE0A0;
+	} else if (.Now >= .Blade) {
+		callsub S_Cold;
+		.Armed2 = true;
+		setunitdata .Lord, UMOB_ATKMIN, getmonsterinfo(31032, MOB_ATKMIN) * .Armed / 100;
+		setunitdata .Lord, UMOB_ATKMAX, getmonsterinfo(31032, MOB_ATKMAX) * .Armed / 100;
+		specialeffect EF_POTION_BERSERK, AREA, .Lord;
+		mapannounce .Map$, "The blade is done, and the Emberlord has it. He hits " + (.Armed - 100) + "% harder from " +
+			"now on.", bc_map, 0xFF4020;
+	} else
+		return;
+	.@aid = callfunc("F_Living", .Map$, .AnvilX, .AnvilY, 12);
+	if (.@aid)
+		unitattack .Lord, .@aid;
+	return;
+
+// S_Cold: there's nothing in the fire any more.
+S_Cold:
+	.Blade = 0;
+	donpcevent "#bfbar::OnCold";
+	if (callfunc("F_Alive", .Lord))
+		setunitdata .Lord, UMOB_MODE, getmonsterinfo(31032, MOB_MODE);
+	return;
+}
+
+// F_ForgeKill <monster>, <x>, <y>, <account ids>, <count>: a Molten Mass breaks up into three sprites, a Magma Sprite
+// counts for No Fusion (94069, A4NoFusion) unless there's a Mass around, and the bosses' quests go on.
+function	script	F_ForgeKill	{
+	if (getarg(0) == 31819) {
+		getunitdata killedgid, .@mass;
+		set getvariableofnpc(.BrokeX, "BurningForge"), getarg(1);
+		set getvariableofnpc(.BrokeY, "BurningForge"), getarg(2);
+		set getvariableofnpc(.BrokeCalled, "BurningForge"), !.@mass[UMOB_EXPRATE];
+		donpcevent "BurningForge::OnBroken";
+		return;
+	}
+	if (getarg(0) == 31375) {
+		.@far = $@FusionFar;
+		.@n = getareaunits(BL_MOB, "a4_fire02", getarg(1) - .@far, getarg(2) - .@far, getarg(1) + .@far,
+			getarg(2) + .@far, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == 31819 && .@mob[UMOB_HP] > 0)
+				.@mass++;
+		}
+		if (!.@mass) {
+			callfunc "F_QuestCount", getarg(3), getarg(4), 94069, "A4NoFusion", $@FusionMost, "Sprites put out",
+				"Tell Bram (18, 100).", "F_DeepMarks";
+			return;
+		}
+		for (.@i = 0; .@i < getarg(4); .@i++) {
+			attachrid getelementofarray(getarg(3), .@i);
+			if (checkquest(94069) != 1 || A4NoFusion >= $@FusionMost || @fusiontold > gettimetick(2))
+				continue;
+			@fusiontold = gettimetick(2) + 20;
+			dispbottom "No Fusion: that one doesn't count, with a Molten Mass so close. Break it up first.", 0xFFB060;
+		}
+		return;
+	}
+	if (getarg(0) != 31411 && getarg(0) != 31032)
+		return;
+	for (.@i = 0; .@i < getarg(4); .@i++) {
+		attachrid getelementofarray(getarg(3), .@i);
+		if (getarg(0) == 31411 && checkquest(94065) == 1)
+			dispbottom "The Heap: under her, in the warm, there's half of a mold. Take it to Bram (18, 100).", 0xFFE0A0;
+		if (getarg(0) == 31032 && checkquest(94066) == 1)
+			dispbottom "The Smith-King: the other half of the mold was on his apron. Take it to Bram (18, 100).",
+				0xFFE0A0;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// Where the Wyrm comes up, where the anvil's sparks come down, and what lands along a line and where somebody stood
+// (act4_blows.txt)
+a4_fire02,1,1,0	script	#bfrise	HIDDEN_NPC,{
+	end;
+}
+a4_fire02,1,1,0	duplicate(#bfrise)	#bfspark0	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#bfspark1	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#bfspark2	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02line0	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02line1	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02line2	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot0	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot1	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot2	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot3	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot4	HIDDEN_NPC
+a4_fire02,1,1,0	duplicate(#bfrise)	#a4_fire02spot5	HIDDEN_NPC
+
+//===== The anvil and the heap ===============================
+// Both call their boss back if a quest wants it and it's dead: for the Emberlord that's the act's main quest (90303),
+// too. The bar over the anvil is how far along a blade is: it can't be stopped, so what it's over goes.
+a4_fire02,140,205,0	script	#bfbar	HIDDEN_NPC,{
+	end;
+
+OnForge:
+	enablenpc strnpcinfo(0);
+	progressbar_npc "0xFF8040", 15;
+	end;
+
+OnCold:
+	disablenpc strnpcinfo(0);
+	end;
+}
+a4_fire02,140,205,4	script	Great Anvil	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31032, 140, 202, (checkquest(94066) == 1 && checkquest(94066, HUNTING) != 2) ||
+		(checkquest(90303) == 1 && checkquest(90303, HUNTING) != 2),
+		"An anvil as big as a cart. It's still warm, and it's got a dent in it in the shape of a crown.",
+		"The Emberlord hears anybody who touches his anvil, wherever he is.", "Strike it";
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(94066) == 1 && checkquest(94066, HUNTING) != 2) || " +
+		"(checkquest(90303) == 1 && checkquest(90303, HUNTING) != 2)";
+	end;
+}
+a4_fire02,150,61,4	script	Warm Slag	4_BONFIRE,{
+	callfunc "F_CallBoss", 31411, 172, 40, checkquest(94065) == 1 && checkquest(94065, HUNTING) != 2,
+		"Slag, as high as a house. It's warmer in the middle than it has any right to be.",
+		"The Slag Wyrm comes up for anything warmer than she is.", "Rake up the coals";
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94065) == 1 && checkquest(94065, HUNTING) != 2";
+	end;
+}
+
+//===== Bram =================================================
+// The Crown's Forging goes on with him: Bram's Chains (94064, A4Links), The Heap (94065) and The Smith-King (94066). No
+// Fusion (94069) is his, and he makes things out of what the Deep's three big ones leave.
+a4_fire02,18,100,4	script	Bram	4_M_DST_CHILD,{
+	mes "[Bram]";
+	if (checkquest(94063) != 2) {
+		mes "I'm not to ^0000FFtalk^000000. I'm to pump.";
+		mes "^777777(Sister Ilse, in the mine one floor up, is following somebody who came through here. Finish The " +
+			"Special Load first.)^000000";
+		close;
+	}
+	if (checkquest(94064) == -1) {
+		mes "Are you from ^0000FFoutside^000000? You've got outside shoes. I'm Bram, I'm the 'prentice. I'm not to " +
+			"talk about the crown.";
+		mes "Nobody'd said anything about a crown, had they? Oh, ^0000FFno^000000.";
+		next;
+		mes "[Bram]";
+		mes "That's why he's got me on this. The master. So that I don't go and tell. It's three rings, in the wall. " +
+			"They're only cold-riveted. I could have them off myself, if I could ^0000FFreach^000000.";
+		mes "^777777(" + callfunc("F_PowerLine", 81, 84) + ")^000000";
+		next;
+		if (select("Hold still:Not now") == 2)
+			close;
+		A4Links = 0;
+		setquest 94064;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "[Bram]";
+		mes "The little ones come when there's ^0000FFhammering^000000. They think it's supper.";
+		mes "^777777(Break the chain off the three Wall Rings in this room. Magma Sprites come the first time you " +
+			"touch each one. Put them out, and then click it again: it takes 5 seconds, and a hit interrupts you. " +
+			"Three sprites within 2 cells of each other fuse into a Molten Mass.)^000000";
+		close;
+	}
+	if (checkquest(94064) == 1 && A4Links == 7) {
+		completequest 94064;
+		getexp 200000, 170000;
+		callfunc "F_DeepMarks";
+		mes "It's ^0000FFquiet^000000. I never knew it rattled.";
+		next;
+		mes "[Bram]";
+		mes "There was a gentleman. He had a nail and an old crown in a crate, and he put them on the anvil as if " +
+			"they were ^0000FFeggs^000000. The master hit them for three nights before they'd take a mark. I held " +
+			"the tongs.";
+		mes "It's the best thing we've ever made. I don't ^0000FFlike^000000 it.";
+		callsub S_Heap;
+	}
+	if (checkquest(94064) == 1) {
+		mes "That's " + callfunc("F_BitCount", A4Links) + " of them. Mind your ^0000FFfingers^000000, it jumps when " +
+			"it goes.";
+		mes "^777777(Click a Wall Ring, put out the sprites that come, and then click it again. It takes 5 seconds, " +
+			"and a hit interrupts you.)^000000";
+		close;
+	}
+	if (checkquest(94065) == -1) {
+		mes "I keep thinking about that ^0000FFmold^000000.";
+		callsub S_Heap;
+	}
+	if (checkquest(94065) == 1 && checkquest(94065, HUNTING) == 2) {
+		completequest 94065;
+		getexp 310000, 260000;
+		callfunc "F_DeepMarks";
+		mes "That's it! That's ^0000FFhalf^000000 of it. She's kept it lovely and warm.";
+		mes "^777777(Half a mold, baked hard. Around the inside of the band there are letters, back to front: OT " +
+			"RIEH.)^000000";
+		next;
+		mes "[Bram]";
+		mes "They always are, so that they come out the right way. ^0000FFHEIR TO^000000. I don't know to what. " +
+			"That'll be on the other half.";
+		mes "The master's got that. He wears it on his apron, so that nobody else can cast one.";
+		callsub S_Smith;
+	}
+	if (checkquest(94065) == 1) {
+		mes "She won't ^0000FFmean^000000 to squash you. She's just got no idea where she ends.";
+		mes "^777777(The Slag Wyrm is in the slag heap in the south, at (172, 40). If she isn't there, rake up the " +
+			"Warm Slag at (150, 61).)^000000";
+		close;
+	}
+	if (checkquest(94066) == -1) {
+		mes "He's still got the other half on his ^0000FFapron^000000.";
+		callsub S_Smith;
+	}
+	if (checkquest(94066) == 1 && checkquest(94066, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I've got something for you, but you've got no hands left. Make some room and come back.";
+			close;
+		}
+		completequest 94066;
+		getexp 450000, 380000;
+		callfunc "F_QuestReward", 94066, 80, 88;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 268435456, 600, "The Crown's Forging, in the forge";
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "^777777(Bram fits the two halves together, and holds them up to the fire so that you can read it " +
+			"through the cracks.)^000000";
+		mes "^0000FFHEIR TO ALL OF IT^000000.";
+		next;
+		mes "[Bram]";
+		mes "It's a clean pour. You can't see the join.";
+		mes "It doesn't ^0000FFfit^000000 him, you know. I had the calipers on him. It doesn't fit anybody. I've " +
+			"measured every head that ever came through here, and there's never been one that size. I told him so.";
+		next;
+		mes "[Bram]";
+		mes "He said he'd ^0000FFgrow into it^000000.";
+		next;
+		mes "[Bram]";
+		mes "Would you tell the Sister? She's over by the stair. She'd want to know, and I don't think I want to be " +
+			"the one who says it. ^777777(Sister Ilse is at (54, 36).)^000000";
+		close;
+	}
+	if (checkquest(94066) == 1) {
+		mes "When he puts something in the ^0000FFfire^000000, that's when you've got to hit him. Or get him wet. He " +
+			"can't abide wet.";
+		mes "^777777(The Emberlord is at his anvil in the north, at (140, 202). If he isn't there, strike the Great " +
+			"Anvil.)^000000";
+		close;
+	}
+	if (checkquest(94069) == 1 && A4NoFusion >= $@FusionMost) {
+		if (!checkweight(callfunc("F_QuestRoom", true), 1, 60023, 1)) {
+			mes "I've got two things for you, and you've got nowhere to put them. Make some room first.";
+			close;
+		}
+		callfunc "F_SideDone", 94069, "#HeathLegacy", 536870912, 100, "No Fusion";
+		getitem 60023, 1;	// Silver Key
+		callfunc "F_GetUnique", 61833;	// Bram's Tongs
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "All of them? And none of them went ^0000FFtogether^000000?";
+		mes "They look so pleased, just before. And then there's only the one, and it can't work out where the " +
+			"others have gone.";
+		next;
+		mes "[Bram]";
+		mes "You have my ^0000FFtongs^000000. They're the ones I held it with. I don't want to hold anything with " +
+			"them again. And there was a key, in the ash under the anvil. ^777777(The tongs are unidentified: a " +
+			"Magnifier shows their bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94069) == 1)
+		mes A4NoFusion + " of " + $@FusionMost + ". It's kinder ^0000FFbefore^000000. ^777777(A Magma Sprite counts " +
+			"while there's no Molten Mass within " + $@FusionFar + " cells of it. Nothing takes back what you " +
+			"have.)^000000";
+	else
+		mes "I don't know where to ^0000FFgo^000000. Nobody ever said what you do after. I'll just finish this.";
+	next;
+	switch (select(checkquest(94069) == -1 ? "Is something the matter?" : "", "Can you make something of this?",
+		"How do you make a crown?", "Nothing")) {
+	case 1:
+		mes "[Bram]";
+		mes "It's the ^0000FFlittle ones^000000. They only want to be near each other. But when three of them do it " +
+			"there's one great hot sad thing, and it can't come apart by itself.";
+		mes "If somebody put them out first, one at a time. Like candles.";
+		next;
+		if (select("I'll put them out:Not now") == 2)
+			close;
+		A4NoFusion = 0;
+		setquest 94069;
+		questinfo_refresh;
+		mes "[Bram]";
+		mes $@FusionMost + " would do. I'd sleep, after " + $@FusionMost + ".";
+		mes "^777777(Defeat " + $@FusionMost + " Magma Sprites on this floor while there's no Molten Mass within " +
+			$@FusionFar + " cells of them. One with a Mass close by doesn't count, and nothing takes back what you " +
+			"have. Your party's kills count.)^000000";
+		close;
+	case 2:
+		.@g = callfunc("F_TradeFor", "Bram", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Bram]";
+		mes "There. I did the edges twice. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	case 3:
+		mes "[Bram]";
+		mes "You measure the ^0000FFhead^000000. Then you make it a bit smaller, because they all think they're " +
+			"bigger than they are.";
+		mes "He didn't want it smaller.";
+		close;
+	}
+	close;
+
+// S_Heap: he sends the attached player to the slag heap.
+S_Heap:
+	next;
+	mes "[Bram]";
+	mes "When you've poured a thing you break the mold, so that there's only ever one. The gentleman stayed to " +
+		"watch. So I broke a ^0000FFpot^000000.";
+	mes "You don't break a mold. I put it in the heap. It's got writing in it, where only whoever's wearing it would " +
+		"ever know.";
+	next;
+	mes "[Bram]";
+	mes "Only something's gone and ^0000FFlain down^000000 on it since.";
+	next;
+	if (select("I'll get it back:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94065;
+	callfunc "F_DeepMarks";
+	questinfo_refresh;
+	mes "[Bram]";
+	mes "She's not ^0000FFbad^000000. She's only what we throw out. It was warm in there, and nobody told her she " +
+		"was a heap.";
+	mes "^777777(Defeat the Slag Wyrm in the slag heap in the south, at (172, 40). When she dives, walk 3 cells from " +
+		"where you stand.)^000000";
+	close;
+
+// S_Smith: he sends the attached player to the Emberlord.
+S_Smith:
+	next;
+	if (select("I'll get the other half:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94066;
+	callfunc "F_DeepMarks";
+	questinfo_refresh;
+	mes "[Bram]";
+	mes "He's not a ^0000FFking^000000, whatever he says. He made one, once, and it went to his head.";
+	mes "^777777(Defeat the Emberlord at his anvil in the north, at (140, 202). From 60% of his HP he works the " +
+		"bellows: put out the sprites. When he forges a blade, stop him within 15 seconds, with " + $@ForgeStop + "% " +
+		"of his HP in damage or one hit with Water.)^000000";
+	close;
+
+OnInit:
+	$@FusionMost = 30;
+	$@FusionFar = 14;
+	// The Colossus Gauntlets, the Wyrmscale Mantle and the Emberforged Hammer, then the Smith's Regalia set
+	setarray .Gear, 61834, 61835, 61836, 62093, 62094, 62095;
+	setarray .Recipe$, "60890 3 60160 30 60161 15", "60891 3 60161 30 60162 15", "60892 3 60162 30 60160 15",
+		"60892 1 60890 1 60889 40", "60892 1 60891 1 60889 40", "60890 1 60891 1 60889 40";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94063) == 2 && checkquest(94064) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94064) == 2 && checkquest(94065) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94065) == 2 && checkquest(94066) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94066) == 2 && checkquest(94069) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94064) == 1 && A4Links == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94065) == 1 && checkquest(94065, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94066) == 1 && checkquest(94066, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94069) == 1 && A4NoFusion >= 30";
+	end;
+}
+
+// The three rings Bram's chain goes through, for Bram's Chains (94064). A4Links has a bit for each.
+a4_fire02,10,104,4	script	Wall Ring#bf0	4_NPC_TRAP,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94064) != 1 || A4Links & .@bit) {
+		dispbottom checkquest(94064) == 1 ? "That one's off." : "A ring in the wall, and a chain through it. It goes " +
+			"to somebody's ankle.", 0xC0B0A0;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	getmapxy .@m$, .@rx, .@ry, BL_NPC;
+	if (distance(.@x, .@y, .@rx, .@ry) > 3) {
+		dispbottom "Come closer to get at the rivets.", 0xC0B0A0;
+		end;
+	}
+	if (!(@bfstirred & .@bit)) {
+		@bfstirred |= .@bit;
+		set getvariableofnpc(.RingFor, "BurningForge"), getcharid(3);
+		donpcevent "BurningForge::OnRing";
+		dispbottom "It rattles, and Magma Sprites come for it. Put them out, and then click the ring again.", 0xFFB060;
+		end;
+	}
+	progressbar "FF8040", 5;
+	if (A4Links & .@bit)
+		end;
+	A4Links |= .@bit;
+	specialeffect EF_HITLINE;
+	dispbottom "Bram's Chains: " + callfunc("F_BitCount", A4Links) + " of 3 rings." + (A4Links == 7 ? " He's loose. " +
+		"Talk to Bram (18, 100)." : ""), 0xFFE0A0;
+	callfunc "F_DeepMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94064) == 1 && !(A4Links & " + .@bit + ")";
+	end;
+}
+a4_fire02,10,92,4	duplicate(Wall Ring#bf0)	Wall Ring#bf1	4_NPC_TRAP
+a4_fire02,22,92,4	duplicate(Wall Ring#bf0)	Wall Ring#bf2	4_NPC_TRAP
+
+//===== Sister Ilse ==========================================
+a4_fire02,54,36,4	script	Sister Ilse#bf1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94063) != 2) {
+		mes "It's too hot to ^0000FFthink^000000 down here, dear. One thing at a time.";
+		mes "^777777(Sister Ilse is in the mine, one floor up. Finish The Special Load first.)^000000";
+		close;
+	}
+	if (checkquest(94064) != 2) {
+		mes "There's a ^0000FFboy^000000. Past the big vats, in the corner. Somebody's put him on a chain.";
+		mes "You go, dear. I'd only cry on him, and he'd rust. ^777777(Bram is at (18, 100), west of the casting " +
+			"floor.)^000000";
+		close;
+	}
+	if (checkquest(94066) != 2) {
+		mes "He says please and thank you. Who taught him ^0000FFthat^000000, down here? ^777777(Ask Bram, at (18, " +
+			"100), about the crown.)^000000";
+		close;
+	}
+	mes "^0000FFHeir to all of it^000000. Is that what it says?";
+	mes "And I thought he'd come to be ^0000FFpaid^000000.";
+	next;
+	mes "[Sister Ilse]";
+	mes "He's going to hand the King his bill, and the King can't pay it. There isn't that much anything. And then " +
+		"he'll be standing there, with a crown that says whose it all is now.";
+	next;
+	mes "[Sister Ilse]";
+	mes "And it weighs what it weighs, dear. All of them. Every one we've met. He's going to put that on his " +
+		"^0000FFhead^000000.";
+	mes "^777777(The Pale Throne is below the Pit of the Damned City, down the stairs from the pens.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94063) == 2 && checkquest(94064) == -1";
+	end;
+}
+
+// It opens once for each character (A4DeepBox: 2), and only while nobody's at the anvil.
+a4_fire02,147,222,4	script	Tool Chest	4_TREASURE_BOX,{
+	mes "[Tool Chest]";
+	if (A4DeepBox & 2) {
+		mes "Hammers, in order of size. There's a gap where the biggest one goes.";
+		close;
+	}
+	if (callfunc("F_Alive", callfunc("F_Boss", "a4_fire02", 31032))) {
+		mes "It isn't locked. But it ^0000FFcreaks^000000, and he's standing right there. ^777777(You can't open it " +
+			"while the Emberlord is at his anvil.)^000000";
+		close;
+	}
+	if (!checkweight(60023, 1, 60161, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4DeepBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60161, 10;	// Slag Ingot
+	mes "Hammers, a clean apron, and a ^0000FFsilver key^000000. At the bottom, wrapped in the apron, there's a very " +
+		"small crown made out of a bent nail. He must have been somebody's 'prentice, too.";
+	close;
+}

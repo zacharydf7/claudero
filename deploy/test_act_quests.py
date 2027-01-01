@@ -37,9 +37,10 @@ class ActQuestTests(unittest.TestCase):
         # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
         # address in Selvage is looked for in Evenfall (A6Address), and Harbard's order there is made at the mill (A6Hired and
         # A6Iron). Liv counts Tarry's seconds from A6Since, which the Ghostwriter sets when he finishes her quest.
-        # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors.
-        shared = {'A1Pilgrim', 'A4CityBox', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen',
-                  'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+        # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors, and A4DeepBox for each of the
+        # Burning Deep's, on two.
+        shared = {'A1Pilgrim', 'A4CityBox', 'A4DeepBox', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried',
+                  'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

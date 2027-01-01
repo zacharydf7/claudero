@@ -305,25 +305,24 @@ a4_dun03,117,53,48,5	monster	Chained Beast	31816,25,15000,30000
 a4_dun03,228,235,10,8	monster	Hell Warden	31371,20,20000,40000
 a4_dun03,138,146	boss_monster	Pit Champion	31409,1,1200000
 
-// Burning Deep (79-84), with the Emberlord every 5 minutes at the anvil of the second floor's great forge.
-// Every monster strikes with fire. Hellfire Mules breathe it, Forge Bulls stun and cast Magnum Break,
-// Slag Constructs guard against arrows and Magma Sprites cast Fire Bolt. The rarer Pyre Knights haunt
-// the first floor, and Ashbound Ronin, who cast Fire Ball, the second.
-a4_fire01,0,0	monster	Hellhound	31027,37
-a4_fire01,0,0	monster	Hellfire Mule	31372,33
-a4_fire01,0,0	monster	Forge Bull	31373,33
-a4_fire01,0,0	monster	Ember Skull	31025,23
-a4_fire01,0,0	monster	Pyre Knight	31376,4
-a4_fire02,0,0	monster	Cinder Fiend	31029,38
-a4_fire02,0,0	monster	Slag Construct	31374,34
-a4_fire02,0,0	monster	Magma Sprite	31375,31
-a4_fire02,0,0	monster	Hellhound	31027,23
-a4_fire02,0,0	monster	Ashbound Ronin	31377,4
-// A rare one on each floor respawns slowly: the Slagforged Colossus on the first every 10 minutes and the Magma
-// Matriarch on the second every 15.
-a4_fire01,0,0	boss_monster	Slagforged Colossus	31410,1,600000
-a4_fire02,0,0	boss_monster	Magma Matriarch	31411,1,900000
-a4_fire02,140,202,12,10	boss_monster	Emberlord	31032,1,300000
+// Burning Deep (79-84, #283). On the first floor, the mine, Hellhounds and Hellfire Mules all over, Forge Bulls at the
+// coal face and the sidings, Kiln Knights at the kilns, and the Slagforged Colossus in his pit. On the second, the
+// forge, Cinder Fiends and Magma Sprites all over, Slag Constructs on the casting floor, Ashbound Ronin in the two
+// halls in the east, the Slag Wyrm in the heap, and the Emberlord at his anvil. What they do is in burning_mine.txt and
+// burning_forge.txt.
+a4_fire01,0,0	monster	Hellhound	31027,45
+a4_fire01,0,0	monster	Hellfire Mule	31372,40
+a4_fire01,168,126,8,7	monster	Forge Bull	31373,12,15000,30000
+a4_fire01,212,44,9,7	monster	Forge Bull	31373,13,15000,30000
+a4_fire01,30,138,6,11	monster	Kiln Knight	31376,20,30000,60000
+a4_fire01,46,50	boss_monster	Slagforged Colossus	31410,1,600000
+a4_fire02,0,0	monster	Cinder Fiend	31029,45
+a4_fire02,0,0	monster	Magma Sprite	31375,40
+a4_fire02,68,88,18,18	monster	Slag Construct	31374,25,15000,30000
+a4_fire02,225,203,10,10	monster	Ashbound Ronin	31377,12,20000,40000
+a4_fire02,225,135,8,8	monster	Ashbound Ronin	31377,8,20000,40000
+a4_fire02,172,40	boss_monster	Slag Wyrm	31411,1,900000
+a4_fire02,140,202	boss_monster	Emberlord	31032,1,1200000
 
 // The Pale Throne (84-86): the act's boss every 5 to 7.5 minutes, before his throne.
 // Wailing Matrons strike with shadow and silence, Throne Guards strike with undeath and stun, and Grief

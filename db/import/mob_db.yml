@@ -4174,15 +4174,15 @@ Body:
       - Item: Ash_Bishop_Card
         Rate: 1
         StealProtected: true
-  # The Emberlord, Ifrit scaled down to the bottom of the Burning Deep: calls Hellhounds.
+  # The Emberlord, at the anvil at the bottom of the Burning Deep (npc/custom/burning_forge.txt).
   - Id: 31032
     AegisName: A4_EMBERLORD
     Name: Emberlord
     Level: 84
-    Hp: 96300
-    BaseExp: 4790
-    JobExp: 4150
-    Attack: 475
+    Hp: 660000
+    BaseExp: 19000
+    JobExp: 17800
+    Attack: 440
     Attack2: 120
     Defense: 106
     MagicDefense: 55
@@ -4207,14 +4207,23 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Emberlords_Hammer_Head
+        Rate: 10000
       - Item: Emberlords_Heart
         Rate: 250
       - Item: Elunium
-        Rate: 2500
+        Rate: 2000
       - Item: Oridecon
-        Rate: 2500
+        Rate: 1500
       - Item: Old_Blue_Box
-        Rate: 800
+        Rate: 600
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Magma_Spark
+        Rate: 3000
+      - Item: Emberlord_Card
+        Rate: 1
+        StealProtected: true
   # The Pale King, the act boss: the Lord of the Dead scaled down to the Pale Throne, with his knights.
   - Id: 31033
     AegisName: A4_PALE_KING
@@ -22627,10 +22636,9 @@ Body:
       - Item: Hell_Warden_Card
         Rate: 1
         StealProtected: true
-  # Burning Deep (npc/custom/act4.txt): its own monsters for levels 79 to 84, hellfire mules and forge bulls
-  # on the first floor and slag constructs and magma sprites on the second, with a rarer pyre knight and
-  # ashbound ronin (mob_avail.yml, mob_skill_db.txt), each with its own card. Hellhounds, Cinder Fiends and
-  # Ember Skulls stay.
+  # Burning Deep (npc/custom/act4.txt): its own monsters for levels 79 to 84, Hellfire Mules, Forge Bulls and Kiln
+  # Knights on the first floor and Slag Constructs, Magma Sprites and Ashbound Ronin on the second (mob_avail.yml,
+  # mob_skill_db.txt), each with its own card. Hellhounds and Cinder Fiends are older.
   - Id: 31372
     AegisName: A4_HELLFIRE_MULE
     Name: Hellfire Mule
@@ -22673,7 +22681,7 @@ Body:
       - Item: Jamadhar_
         Rate: 2
       - Item: Molten_Nail
-        Rate: 3000
+        Rate: 2200
       - Item: Hellfire_Mule_Card
         Rate: 1
         StealProtected: true
@@ -22744,15 +22752,15 @@ Body:
     Int: 8
     Dex: 101
     Luk: 24
-    AttackRange: 5
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
     Race: Formless
-    Element: Fire
+    Element: Earth
     ElementLevel: 2
     WalkSpeed: 200
-    AttackDelay: 576
+    AttackDelay: 1076
     AttackMotion: 720
     ClientAttackMotion: 336
     DamageMotion: 432
@@ -22769,7 +22777,7 @@ Body:
       - Item: Transparent_Plate04
         Rate: 50
       - Item: Slag_Ingot
-        Rate: 3000
+        Rate: 4000
       - Item: Slag_Construct_Card
         Rate: 1
         StealProtected: true
@@ -22817,15 +22825,15 @@ Body:
       - Item: Bomb_Wick
         Rate: 8
       - Item: Magma_Spark
-        Rate: 3000
+        Rate: 2000
       - Item: Magma_Sprite_Card
         Rate: 1
         StealProtected: true
       - Item: Magmaheart_Wand
         Rate: 5
   - Id: 31376
-    AegisName: A4_PYRE_KNIGHT
-    Name: Pyre Knight
+    AegisName: A4_KILN_KNIGHT
+    Name: Kiln Knight
     Level: 83
     Hp: 35500
     BaseExp: 1820
@@ -22840,7 +22848,7 @@ Body:
     Int: 22
     Dex: 94
     Luk: 24
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -22848,25 +22856,25 @@ Body:
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 145
-    AttackDelay: 576
+    AttackDelay: 1076
     AttackMotion: 432
     ClientAttackMotion: 288
     DamageMotion: 288
     Ai: 04
     Drops:
       - Item: Slayer_
-        Rate: 80
+        Rate: 16
       - Item: Two_Hand_Sword_
-        Rate: 20
+        Rate: 4
       - Item: Saber_
-        Rate: 20
+        Rate: 4
       - Item: Padded_Armor_
-        Rate: 10
+        Rate: 2
       - Item: Katzbalger
         Rate: 1
       - Item: Molten_Nail
         Rate: 1500
-      - Item: Pyre_Knight_Card
+      - Item: Kiln_Knight_Card
         Rate: 1
         StealProtected: true
   - Id: 31377
@@ -22901,15 +22909,15 @@ Body:
     Ai: 04
     Drops:
       - Item: Steel
-        Rate: 3000
+        Rate: 600
       - Item: Elunium
-        Rate: 500
+        Rate: 100
       - Item: Yggdrasilberry
-        Rate: 300
+        Rate: 60
       - Item: Assassin_Mask_
-        Rate: 50
+        Rate: 10
       - Item: Masamune
-        Rate: 2
+        Rate: 1
       - Item: Magma_Spark
         Rate: 1500
       - Item: Ashbound_Ronin_Card
@@ -24815,17 +24823,81 @@ Body:
         StealProtected: true
       - Item: Executioners_Axe
         Rate: 250
-  # The Burning Deep's rare monsters (npc/custom/act4.txt). The Slagforged Colossus strikes with fire, stuns and calls
-  # Forge Bulls at half HP; the Magma Matriarch strikes with fire, casts Fire Ball and calls Magma Sprites at half HP
-  # (mob_skill_db.txt).
+  # The Burning Deep's own (npc/custom/burning_mine.txt, #283): the ore cart on the rails, which three hits tip over,
+  # and how an empty one and a tipped one look.
+  - Id: 31817
+    AegisName: A4_ORE_CART
+    Name: Ore Cart
+    Level: 80
+    Hp: 3
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 110
+    Ai: 06
+    Modes:
+      CanMove: true
+      NoRandomWalk: true
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+      KnockBackImmune: true
+  - Id: 31818
+    AegisName: A4_EMPTY_CART
+    Name: Empty Cart
+    Level: 80
+  - Id: 30994
+    AegisName: A4_TIPPED_CART
+    Name: Tipped Cart
+    Level: 80
+  # What three Magma Sprites become when they touch (npc/custom/burning_forge.txt, #283).
+  - Id: 31819
+    AegisName: A4_MOLTEN_MASS
+    Name: Molten Mass
+    Level: 83
+    Hp: 70000
+    BaseExp: 2600
+    JobExp: 2280
+    Attack: 400
+    Attack2: 60
+    Defense: 96
+    MagicDefense: 36
+    Str: 92
+    Agi: 12
+    Vit: 88
+    Int: 34
+    Dex: 74
+    Luk: 10
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 250
+    AttackDelay: 1440
+    AttackMotion: 1080
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 04
+    Drops:
+      - Item: Molten_Mass_Card
+        Rate: 1
+        StealProtected: true
+  # The Burning Deep's bosses, besides the Emberlord: the Slagforged Colossus strikes with fire and stuns, and the Slag
+  # Wyrm strikes with fire and casts Fire Ball (mob_skill_db.txt). What else they do is in burning_mine.txt and
+  # burning_forge.txt.
   - Id: 31410
     AegisName: A4_SLAGFORGED_COLOSSUS
     Name: Slagforged Colossus
     Level: 83
-    Hp: 41400
-    BaseExp: 1460
-    JobExp: 2130
-    Attack: 280
+    Hp: 250000
+    BaseExp: 10800
+    JobExp: 9300
+    Attack: 285
     Attack2: 27
     Defense: 116
     MagicDefense: 39
@@ -24847,31 +24919,34 @@ Body:
     AttackMotion: 288
     ClientAttackMotion: 192
     DamageMotion: 360
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Slag_Core
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Iron
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Buckler_
-        Rate: 50
       - Item: Slag_Ingot
         Rate: 3000
       - Item: Slagforged_Colossus_Card
         Rate: 1
         StealProtected: true
       - Item: Slagforged_Bulwark
-        Rate: 100
+        Rate: 200
   - Id: 31411
-    AegisName: A4_MAGMA_MATRIARCH
-    Name: Magma Matriarch
+    AegisName: A4_SLAG_WYRM
+    Name: Slag Wyrm
     Level: 84
-    Hp: 42500
-    BaseExp: 1550
-    JobExp: 2190
-    Attack: 310
+    Hp: 260000
+    BaseExp: 11000
+    JobExp: 9500
+    Attack: 295
     Attack2: 120
     Defense: 96
     MagicDefense: 65
@@ -24893,23 +24968,26 @@ Body:
     AttackMotion: 1152
     ClientAttackMotion: 240
     DamageMotion: 576
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Wyrms_Slag_Scale
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Boody_Red
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Boots_
-        Rate: 50
       - Item: Magma_Spark
         Rate: 3000
-      - Item: Magma_Matriarch_Card
+      - Item: Slag_Wyrm_Card
         Rate: 1
         StealProtected: true
       - Item: Serpentfire_Bow
-        Rate: 100
+        Rate: 200
   # The Pale Throne's rare monster (npc/custom/act4.txt): the Pale Chamberlain strikes with shadow, drains blood and
   # calls Grief Shades at half HP (mob_skill_db.txt).
   - Id: 31412

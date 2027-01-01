@@ -928,7 +928,7 @@ Body:
     Sprite: DIMIK_4
   - Mob: A4_MAGMA_SPRITE
     Sprite: GAJOMART
-  - Mob: A4_PYRE_KNIGHT
+  - Mob: A4_KILN_KNIGHT
     Sprite: YGNIZEM
   - Mob: A4_ASHBOUND_RONIN
     Sprite: INCANTATION_SAMURAI
@@ -1014,10 +1014,12 @@ Body:
     Sprite: STANDING_SOUL
   - Mob: A4_CHAINED_BEAST
     Sprite: MH_SASQUATCH
-  # The Burning Deep's rare monsters (mob_db.yml).
+  # What its sprites fuse into, and its bosses but the Emberlord.
+  - Mob: A4_MOLTEN_MASS
+    Sprite: LAVA_GOLEM
   - Mob: A4_SLAGFORGED_COLOSSUS
     Sprite: ARCHDAM
-  - Mob: A4_MAGMA_MATRIARCH
+  - Mob: A4_SLAG_WYRM
     Sprite: BOITATA
   # The Pale Throne's rare monster (mob_db.yml).
   - Mob: A4_PALE_CHAMBERLAIN

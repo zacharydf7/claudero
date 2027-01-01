@@ -14215,6 +14215,68 @@ Body:
       bonus bBaseAtk,20;
       bonus2 bAddSize,Size_Medium,15;
       bonus2 bAddEff,Eff_Bleeding,500;
+  # The Burning Deep (npc/custom/burning_mine.txt and burning_forge.txt, #283)
+  - Id: 60889
+    AegisName: Spilled_Ore
+    Name: Spilled Ore
+    Type: Etc
+    Buy: 200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60890
+    AegisName: Slag_Core
+    Name: Slag Core
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60891
+    AegisName: Wyrms_Slag_Scale
+    Name: Wyrm's Slag Scale
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60892
+    AegisName: Emberlords_Hammer_Head
+    Name: Emberlord's Hammer Head
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 63595
+    AegisName: Molten_Mass_Card
+    Name: Molten Mass Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bMaxHPrate,3;
+      bonus2 bSubEle,Ele_Fire,12;
+  - Id: 63596
+    AegisName: Emberlord_Card
+    Name: Emberlord Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus bMatk,20;
+      bonus2 bAddEle,Ele_Fire,20;
+      bonus2 bMagicAddEle,Ele_Fire,20;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -19064,8 +19126,8 @@ Body:
       bonus bMatkRate,5;
       bonus bMaxSPrate,5;
   - Id: 63108
-    AegisName: Pyre_Knight_Card
-    Name: Pyre Knight Card
+    AegisName: Kiln_Knight_Card
+    Name: Kiln Knight Card
     Type: Card
     Buy: 16600
     Weight: 10
@@ -19805,8 +19867,8 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Stun,5000;
   - Id: 63157
-    AegisName: Magma_Matriarch_Card
-    Name: Magma Matriarch Card
+    AegisName: Slag_Wyrm_Card
+    Name: Slag Wyrm Card
     Type: Card
     Buy: 16800
     Weight: 10
@@ -42958,6 +43020,145 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61832
+    AegisName: Gritts_Pickaxe
+    Name: Gritt's Pickaxe
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,9;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61833
+    AegisName: Brams_Tongs
+    Name: Bram's Tongs
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,4; bonus bInt,3;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61834
+    AegisName: Colossus_Gauntlets
+    Name: Colossus Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,4; bonus bMaxHPrate,6;
+      bonus bAtkRate,5;
+      bonus3 bAutoSpellWhenHit,"BS_HAMMERFALL",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61835
+    AegisName: Wyrmscale_Mantle
+    Name: Wyrmscale Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      autobonus2 "{ bonus2 bSubSize,Size_All,25; }",100,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GROUND_EXPLOSION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61836
+    AegisName: Emberforged_Hammer
+    Name: Emberforged Hammer
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -45724,6 +45925,79 @@ Body:
       .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62090) && !isequipped(62091)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62093
+    AegisName: Smiths_Apron
+    Name: Smith's Apron
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62094
+    AegisName: Smiths_Mantle
+    Name: Smith's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62095
+    AegisName: Smiths_Boots
+    Name: Smith's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093) && !isequipped(62094)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -99175,6 +99449,342 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688324
+    AegisName: Gritts_Pickaxe_S4
+    Original: Gritts_Pickaxe
+    Name: Gritt's Pickaxe
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 500
+    Weight: 800
+    Attack: 140
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Novice: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,9;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688331
+    AegisName: Brams_Tongs_S1
+    Original: Brams_Tongs
+    Name: Bram's Tongs
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,4; bonus bInt,3;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688332
+    AegisName: Brams_Tongs_S2
+    Original: Brams_Tongs
+    Name: Bram's Tongs
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 82
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bDex,4; bonus bInt,3;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688341
+    AegisName: Colossus_Gauntlets_S1
+    Original: Colossus_Gauntlets
+    Name: Colossus Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,4; bonus bMaxHPrate,6;
+      bonus bAtkRate,5;
+      bonus3 bAutoSpellWhenHit,"BS_HAMMERFALL",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688342
+    AegisName: Colossus_Gauntlets_S2
+    Original: Colossus_Gauntlets
+    Name: Colossus Gauntlets
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 83
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,2;
+      bonus bStr,4; bonus bMaxHPrate,6;
+      bonus bAtkRate,5;
+      bonus3 bAutoSpellWhenHit,"BS_HAMMERFALL",5,80;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688351
+    AegisName: Wyrmscale_Mantle_S1
+    Original: Wyrmscale_Mantle
+    Name: Wyrmscale Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      autobonus2 "{ bonus2 bSubSize,Size_All,25; }",100,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GROUND_EXPLOSION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688352
+    AegisName: Wyrmscale_Mantle_S2
+    Original: Wyrmscale_Mantle
+    Name: Wyrmscale Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 84
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+      autobonus2 "{ bonus2 bSubSize,Size_All,25; }",100,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_GROUND_EXPLOSION; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688361
+    AegisName: Emberforged_Hammer_S1
+    Original: Emberforged_Hammer
+    Name: Emberforged Hammer
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688362
+    AegisName: Emberforged_Hammer_S2
+    Original: Emberforged_Hammer
+    Name: Emberforged Hammer
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688363
+    AegisName: Emberforged_Hammer_S3
+    Original: Emberforged_Hammer
+    Name: Emberforged Hammer
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688364
+    AegisName: Emberforged_Hammer_S4
+    Original: Emberforged_Hammer
+    Name: Emberforged Hammer
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 85
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,10; bonus bMatkRate,10;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      autobonus "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FIREHIT; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -105950,6 +106560,162 @@ Body:
       .@n = isequipped(62090) + isequipped(62091) + isequipped(62092);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62090) && !isequipped(62091)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62090,62092,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62090,62092,2)); bonus2 bSubEle,Ele_Fire,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62090,62092,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,15; bonus2 bMagicAddRace,RC_Demon,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690932
+    AegisName: Smiths_Apron_S2
+    Original: Smiths_Apron
+    Name: Smith's Apron
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690933
+    AegisName: Smiths_Apron_S3
+    Original: Smiths_Apron
+    Name: Smith's Apron
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690941
+    AegisName: Smiths_Mantle_S1
+    Original: Smiths_Mantle
+    Name: Smith's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690942
+    AegisName: Smiths_Mantle_S2
+    Original: Smiths_Mantle
+    Name: Smith's Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690951
+    AegisName: Smiths_Boots_S1
+    Original: Smiths_Boots
+    Name: Smith's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093) && !isequipped(62094)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690952
+    AegisName: Smiths_Boots_S2
+    Original: Smiths_Boots
+    Name: Smith's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62093) + isequipped(62094) + isequipped(62095);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62093) && !isequipped(62094)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62093,62095,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62093,62095,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62093,62095,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Fire,15; bonus2 bMagicAddEle,Ele_Fire,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -128200,9 +128966,9 @@ Body:
       bonus bMatkRate,6;
       bonus bMaxSPrate,6;
   - Id: 73108
-    AegisName: Foil_Pyre_Knight_Card
-    Name: Foil Pyre Knight Card
-    Original: Pyre_Knight_Card
+    AegisName: Foil_Kiln_Knight_Card
+    Name: Foil Kiln Knight Card
+    Original: Kiln_Knight_Card
     Type: Card
     Buy: 16600
     Weight: 10
@@ -129039,9 +129805,9 @@ Body:
       bonus bMaxHPrate,9;
       bonus2 bResEff,Eff_Stun,6000;
   - Id: 73157
-    AegisName: Foil_Magma_Matriarch_Card
-    Name: Foil Magma Matriarch Card
-    Original: Magma_Matriarch_Card
+    AegisName: Foil_Slag_Wyrm_Card
+    Name: Foil Slag Wyrm Card
+    Original: Slag_Wyrm_Card
     Type: Card
     Buy: 16800
     Weight: 10
@@ -135758,6 +136524,39 @@ Body:
       bonus bBaseAtk,24;
       bonus2 bAddSize,Size_Medium,18;
       bonus2 bAddEff,Eff_Bleeding,600;
+  - Id: 73595
+    AegisName: Foil_Molten_Mass_Card
+    Name: Foil Molten Mass Card
+    Original: Molten_Mass_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Fire,14;
+  - Id: 73596
+    AegisName: Foil_Emberlord_Card
+    Name: Foil Emberlord Card
+    Original: Emberlord_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus bMatk,24;
+      bonus2 bAddEle,Ele_Fire,24;
+      bonus2 bMagicAddEle,Ele_Fire,24;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -154705,9 +155504,9 @@ Body:
       bonus bMatkRate,7;
       bonus bMaxSPrate,7;
   - Id: 83108
-    AegisName: Elite_Pyre_Knight_Card
-    Name: Elite Pyre Knight Card
-    Original: Pyre_Knight_Card
+    AegisName: Elite_Kiln_Knight_Card
+    Name: Elite Kiln Knight Card
+    Original: Kiln_Knight_Card
     Type: Card
     Buy: 16600
     Weight: 10
@@ -155343,41 +156142,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83156
-    AegisName: Elite_Slagforged_Colossus_Card
-    Name: Elite Slagforged Colossus Card
-    Original: Slagforged_Colossus_Card
-    Type: Card
-    Buy: 16600
-    Weight: 10
-    Locations:
-      Left_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDef,4;
-      bonus2 bSubEle,Ele_Fire,28;
-      bonus bMaxHPrate,11;
-      bonus2 bResEff,Eff_Stun,7000;
-  - Id: 83157
-    AegisName: Elite_Magma_Matriarch_Card
-    Name: Elite Magma Matriarch Card
-    Original: Magma_Matriarch_Card
-    Type: Card
-    Buy: 16800
-    Weight: 10
-    Locations:
-      Shoes: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,11;
-      bonus bMaxSPrate,11;
-      bonus2 bSubEle,Ele_Fire,21;
-      bonus bAgi,5;
-      bonus bFlee,14;
   - Id: 83158
     AegisName: Elite_Pale_Chamberlain_Card
     Name: Elite Pale Chamberlain Card
@@ -160679,6 +161443,22 @@ Body:
       bonus bBaseAtk,28;
       bonus2 bAddSize,Size_Medium,21;
       bonus2 bAddEff,Eff_Bleeding,700;
+  - Id: 83595
+    AegisName: Elite_Molten_Mass_Card
+    Name: Elite Molten Mass Card
+    Original: Molten_Mass_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Fire,16;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

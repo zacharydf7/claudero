@@ -77,7 +77,8 @@ title_tbl = {
 	[1121] = "Namegiver",
 	[1122] = "Namekeeper's Aide",
 	[1123] = "Last Rites",
-	[1124] = "Unbeaten"
+	[1124] = "Unbeaten",
+	[1125] = "Rail Rider"
 }
 
 GetTitleString = function(titleID)

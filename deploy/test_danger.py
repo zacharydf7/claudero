@@ -6,9 +6,16 @@ import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
 
-_spec = importlib.util.spec_from_file_location('bestiary_build', Path(__file__).resolve().parent / 'bestiary/build.py')
-bestiary = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(bestiary)
+
+def _module(name, path):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parent / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+bestiary = _module('bestiary_build', 'bestiary/build.py')
+calculator = _module('calc_build', 'calc/build.py')
 
 ROOT = Path(__file__).resolve().parent.parent
 GUIDED_ATTACK = '172'
@@ -75,6 +82,10 @@ class DangerPassTests(unittest.TestCase):
                 with self.subTest(monster=mob, state=row[2]):
                     self.assertEqual(row[6], '0')
                     self.assertGreaterEqual(int(row[7]), 5000)
+
+    def test_attack_skills_should_be_known_to_the_calculator_when_a_field_monster_uses_them(self):
+        # It raises at one that isn't, and then the site's calculator keeps its old data
+        self.assertTrue(calculator.field_attacks())
 
 
 if __name__ == '__main__':

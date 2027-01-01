@@ -1,0 +1,1128 @@
+//===== The Burning Deep: the mine ===========================
+//= What happens on the Burning Deep's first floor (a4_fire01, act4.txt, #283), where the damned dig ore for the forge
+//= below:
+//= - The ore line: loaded carts that go around the mine all day. They knock down whoever stands on the rails, three
+//= hits
+//=   tip one over, and empty ones take passengers.
+//= - Hellhounds, who smell a player around a corner.
+//= - The Slagforged Colossus in the pit, and the points that send a cart down to him.
+//= - Sister Ilse and The Crown's Forging, parts 1 and 2 (94062 and 94063), and Gritt's Quota (94067) and Rail Rider
+//=   (94068).
+//= The second floor is in burning_forge.txt, and the monsters' big blows are in act4_blows.txt.
+//============================================================
+
+//===== The ore line =========================================
+// .X[] and .Y[] are its way points: 0 to 47 around the mine, and 48 to 53 down the spur into the pit, which leaves the
+// ring at .Fork. What's on the line goes from one to the next, and is on leg .At[] of it between that one and the next.
+// .Cart[], .At[], .To[], .Stood[] and .Back[] have one each for the loaded carts, and .WreckTill[] and .WreckAt[] for
+// where each has been tipped over. .Rider[] and the arrays after it have one each for the passengers.
+-	script	OreLine	-1,{
+OnInit:
+	.Map$ = "a4_fire01";
+	setarray .X, 132, 142, 152, 162, 173, 184, 193, 200, 206, 210, 212, 212, 211, 210, 208, 204, 199, 191, 183, 176,
+		168, 158, 149, 139, 128, 117, 107, 97, 87, 78, 71, 62, 56, 51, 48, 46, 45, 46, 48, 51, 56, 63, 70, 78, 89, 99,
+		109, 120, 92, 84, 77, 69, 61, 50;
+	setarray .Y, 87, 86, 84, 83, 83, 85, 89, 95, 101, 110, 119, 130, 140, 150, 161, 169, 177, 185, 191, 195, 198, 200,
+		203, 204, 205, 205, 204, 202, 200, 197, 193, 187, 179, 172, 164, 153, 143, 133, 123, 115, 106, 99, 94, 91, 88,
+		87, 86, 87, 81, 75, 69, 61, 56, 50;
+	.Ring = 48;
+	.Fork = 45;
+	.End = 53;
+	// The loaded carts: how many, for how many seconds one that's tipped over lies there, and how long after that the
+	// next one comes from the lift
+	.Carts = 4;
+	.LieFor = 20;
+	.NewIn = 30;
+	.Hurt = 15;	// percent of Max HP
+	.Shove = 3;
+	$@OreSpilled = 5;
+	// The Colossus: how close to the end of the spur he has to be for a cart to hit him, and for how many percent
+	.Pit = 6;
+	$@OreSmash = 5;
+	// The passengers: how many at once, the way points that are stops, and how much a hound there bites off, each of up
+	// to .Hounds
+	.Seats = 12;
+	setarray $@StopAt, 0, 12, 16, 25, 36;
+	setarray $@StopName$, "the lift", "the coal face", "the forge tunnel", "the sidings", "the kilns";
+	.Bite = 8;
+	.Hounds = 3;
+	// Four beats are a second
+	initnpctimer;
+	end;
+
+OnTimer250:
+	initnpctimer;
+	.Now = gettimetick(2);
+	for (.@r = 0; .@r < .Seats; .@r++)	// also of a map that's empty now, or whoever left it would stay a cart
+		if (.Rider[.@r])
+			callsub S_Rider, .@r;
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty == 20)	// a Fly Wing takes whoever uses it off the map for a moment
+			callsub S_Stop;
+		end;
+	}
+	.Empty = 0;
+	freeloop(1);
+	if (!.Running)
+		callsub S_Begin;
+	for (.@c = 0; .@c < .Carts; .@c++)
+		callsub S_Cart, .@c;
+	end;
+
+// S_Begin: somebody's here, and the carts are on their way again, spread out over the line.
+S_Begin:
+	.Running = true;
+	for (.@c = 0; .@c < .Carts; .@c++)
+		callsub S_NewCart, .@c, (.@c * .Ring / .Carts + 5) % .Ring;
+	return;
+
+// S_Stop: nobody's left to see them.
+S_Stop:
+	.Running = .Points = 0;
+	for (.@c = 0; .@c < .Carts; .@c++) {
+		if (callfunc("F_Alive", .Cart[.@c]))
+			removemonster .Cart[.@c];
+		if (.WreckTill[.@c])
+			callsub S_Clear, .@c;
+		.Cart[.@c] = .Back[.@c] = 0;
+	}
+	return;
+
+// S_NewCart <cart>, <way point>: a loaded cart is on the line there.
+S_NewCart:
+	.@c = getarg(0);
+	monster .Map$, .X[getarg(1)], .Y[getarg(1)], "--ja--", 31817, 1, "OreLine::OnTipped";
+	.Cart[.@c] = $@mobid[0];
+	// Or it would step aside for whatever stands on the rails
+	setunitdata $@mobid[0], UMOB_IGNORE_CELL_STACK_LIMIT, 1;
+	.At[.@c] = .To[.@c] = getarg(1);
+	.Back[.@c] = .Stood[.@c] = 0;
+	callsub S_Leg, .@c;
+	return;
+
+// S_Cart <cart>: a beat of it. One that stands still, because something was in its way or somebody has hit it, goes on
+// when it can.
+S_Cart:
+	.@c = getarg(0);
+	if (.WreckTill[.@c] && .Now >= .WreckTill[.@c])
+		callsub S_Clear, .@c;
+	if (!callfunc("F_Alive", .Cart[.@c])) {
+		if (!.Back[.@c])
+			.Back[.@c] = .Now + .NewIn;
+		if (.Now >= .Back[.@c] && !callsub(S_Taken, 0, .@c, false))
+			callsub S_NewCart, .@c, 0;
+		return;
+	}
+	getunitdata .Cart[.@c], .@cart;
+	.@spot = .@cart[UMOB_X] * 1000 + .@cart[UMOB_Y];
+	if (.@spot == .Stood[.@c])
+		callsub S_Leg, .@c;
+	else
+		callsub S_Ram, .@cart[UMOB_X], .@cart[UMOB_Y], .@cart[UMOB_LOOKDIR];
+	.Stood[.@c] = .@spot;
+	return;
+
+// S_Next <way point>: the one after it, for a loaded cart.
+S_Next:
+	if (getarg(0) == .Fork && .Points)
+		return .Ring;
+	return getarg(0) == .Ring - 1 ? 0 : getarg(0) + 1;
+
+// S_Leg <cart>: it goes on to the next way point, unless there's another one on the way. The rails spark two legs ahead
+// of it.
+S_Leg:
+	.@c = getarg(0);
+	.@from = .At[.@c];
+	if (.To[.@c] != .@from) {	// stopped on the way
+		unitstopwalk .Cart[.@c], USW_FORCE_STOP;
+		unitwalk .Cart[.@c], .X[.To[.@c]], .Y[.To[.@c]], "OreLine::OnLeg";
+		return;
+	}
+	if (callsub(S_Taken, .@from, .@c, false))
+		return;
+	.@to = callsub(S_Next, .@from);
+	if (.@to == .Ring) {
+		.Smash = .Points;
+		.Points = 0;
+	}
+	.To[.@c] = .@to;
+	unitwalk .Cart[.@c], .X[.@to], .Y[.@to], "OreLine::OnLeg";
+	if (.@to == .End)
+		return;
+	.@then = callsub(S_Next, .@to);
+	callsub S_Spark, .@to;
+	callsub S_Spark, .@then;
+	return;
+
+// S_Spark <way point>: the rails spark there, and whoever's standing on them hears it.
+S_Spark:
+	.@mark$ = "#bmrail" + getarg(0);
+	specialeffect EF_FIREHIT, AREA, .@mark$;
+	.@x = .X[getarg(0)];
+	.@y = .Y[getarg(0)];
+	.@n = getareaunits(BL_PC, .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		soundeffect "effect\\metalic.wav", 0;
+		if (@railtold <= .Now && inarray(.Rider, .@aids[.@i]) < 0) {
+			@railtold = .Now + 60;
+			dispbottom "The rails are sparking. There's an ore cart coming: stay off them.", 0xFFB060;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Taken <way point>, <cart>, <only tipped>: whether another cart is on the leg from there or the one after it, or
+// only one that's lying across the rails.
+S_Taken:
+	.@next = callsub(S_Next, getarg(0));
+	for (.@c = 0; .@c < .Carts; .@c++) {
+		if (.WreckTill[.@c]) {
+			if (.WreckAt[.@c] == getarg(0) || .WreckAt[.@c] == .@next)
+				return true;
+		}
+		if (getarg(2) || .@c == getarg(1))
+			continue;
+		if ((.At[.@c] == getarg(0) || .At[.@c] == .@next) && callfunc("F_Alive", .Cart[.@c]))
+			return true;
+	}
+	return false;
+
+// OnLeg: a loaded cart has got to its next way point.
+OnLeg:
+	.@c = inarray(.Cart, getattachedrid());
+	detachrid;
+	if (.@c < 0)
+		end;
+	.At[.@c] = .To[.@c];
+	if (.At[.@c] == .End)
+		callsub S_Smash, .@c;
+	else
+		callsub S_Leg, .@c;
+	end;
+
+// S_Ram <x>, <y>, <direction>: whoever is in the cart's way is thrown to the side they're on.
+S_Ram:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 1, getarg(1) - 1, getarg(0) + 1, getarg(1) + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (inarray(.Rider, .@aids[.@i]) >= 0)
+			continue;
+		attachrid .@aids[.@i];
+		if (Hp > 0 && @railrest <= .Now) {
+			@railrest = .Now + 4;
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			.@side = (callfunc("F_Dir", .@x - getarg(0), .@y - getarg(1)) - getarg(2) + 8) % 8;
+			specialeffect2 EF_BASH;
+			pushpc (getarg(2) + (.@side < 4 ? 2 : 6)) % 8, .Shove;
+			percentheal -callfunc("F_Marked", .Hurt), 0;
+			dispbottom "Half a ton of ore, at speed. When the rails spark, get off them.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+// S_Wreck <cart>, <x>, <y>, <direction>: it's on its side there, with its ore all over the rails.
+S_Wreck:
+	.@c = getarg(0);
+	.WreckTill[.@c] = .Now + .LieFor;
+	.WreckAt[.@c] = .At[.@c];
+	.Back[.@c] = .WreckTill[.@c] + .NewIn;
+	.Cart[.@c] = 0;
+	.Wrecks++;
+	.Order[.@c] = .Wrecks;
+	.@tipped$ = "Tipped Cart#bm" + .@c;
+	movenpc .@tipped$, getarg(1), getarg(2), getarg(3);
+	enablenpc .@tipped$;
+	specialeffect EF_DUST, AREA, .@tipped$;
+	makeitem 60889, $@OreSpilled, .Map$, getarg(1), getarg(2);
+	return;
+
+// S_Clear <cart>: the one that's been tipped over is gone.
+S_Clear:
+	.WreckTill[getarg(0)] = .WreckAt[getarg(0)] = 0;
+	disablenpc "Tipped Cart#bm" + getarg(0);
+	return;
+
+// OnTipped: somebody has tipped one over.
+OnTipped:
+	.@c = inarray(.Cart, killedgid);
+	if (.@c < 0)
+		end;
+	getunitdata killedgid, .@cart;
+	.Now = gettimetick(2);
+	soundeffectall "effect\\rl_h_mine.wav", 0, .Map$, .@cart[UMOB_X] - 14, .@cart[UMOB_Y] - 14, .@cart[UMOB_X] + 14,
+		.@cart[UMOB_Y] + 14;
+	callsub S_Wreck, .@c, .@cart[UMOB_X], .@cart[UMOB_Y], .@cart[UMOB_LOOKDIR];
+	questinfo_refresh;
+	end;
+
+// S_Smash <cart>: it has come to the end of the spur, and hits the Colossus if he's there. .Smash is who sent it.
+S_Smash:
+	.@c = getarg(0);
+	.@gid = .Cart[.@c];
+	getunitdata .@gid, .@cart;
+	callsub S_Wreck, .@c, .X[.End], .Y[.End], .@cart[UMOB_LOOKDIR];
+	removemonster .@gid;
+	.@boss = callfunc("F_Boss", .Map$, 31410);
+	if (!callfunc("F_Alive", .@boss))
+		return;
+	getunitdata .@boss, .@him;
+	if (distance(.@him[UMOB_X], .@him[UMOB_Y], .X[.End], .Y[.End]) > .Pit)
+		return;
+	if (!getvariableofnpc(.SlamAt, "BurningMine")) {	// nobody's fighting him, so he sees it coming
+		unittalk .@boss, "Slagforged Colossus : *stops the cart with one hand, and empties it*";
+		return;
+	}
+	if (!attachrid(.Smash))
+		return;
+	.@here = strcharinfo(3) == .Map$;
+	if (.@here) {
+		.@hit = .@him[UMOB_MAXHP] / 100 * $@OreSmash;
+		unitdamage .@boss, .@hit;
+		specialeffect EF_BASH, AREA, .@boss;
+		mapannounce .Map$, "The cart has hit the Slagforged Colossus: " + $@OreSmash + "% of his HP.", bc_map, 0xFFB060;
+	}
+	detachrid;
+	return;
+
+// OnPoints: the attached player has pulled the lever in the pit, and the next loaded cart at the fork comes down to it.
+OnPoints:
+	.Points = getcharid(3);
+	end;
+
+//===== The passengers =======================================
+// .RideAt[] is the way point somebody has come from, .RideTo[] the next, .RideLegs[] how far they've been, .RideSpot[]
+// where they were a beat ago, and .RideWait[] whether something's lying on the rails ahead.
+// OnBoard: the attached player gets in at stop @boardat.
+OnBoard:
+	.@aid = getcharid(3);
+	if (inarray(.Rider, .@aid) >= 0)
+		end;
+	for (.@r = 0; .@r < .Seats; .@r++)
+		if (!.Rider[.@r])
+			break;
+	if (.@r == .Seats) {
+		dispbottom "Every cart's taken. There'll be another one in a minute.", 0xFFB060;
+		end;
+	}
+	.@from = $@StopAt[@boardat];
+	.Rider[.@r] = .@aid;
+	.RideAt[.@r] = .RideTo[.@r] = .@from;
+	.RideLegs[.@r] = .RideSpot[.@r] = .RideWait[.@r] = 0;
+	disguise 31818;
+	sc_start SC_DORAM_WALKSPEED, 3000, 60;
+	unitwalk .@aid, .X[.@from], .Y[.@from], "OreLine::OnStop";
+	dispbottom "You're lying in the bottom of an ore cart. Walk anywhere to get off.", 0xC0E0FF;
+	if (checkquest(94068) == 1)
+		callsub S_Hounds, .@r, @boardat + 1;
+	end;
+
+// OnStop: a passenger has got to the next way point, or to wherever they've clicked.
+OnStop:
+	.@aid = getcharid(3);
+	.@r = inarray(.Rider, .@aid);
+	if (.@r < 0)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@to = .RideTo[.@r];
+	.@at = .RideAt[.@r];
+	if (distance(.@x, .@y, .X[.@to], .Y[.@to]) > 1) {
+		// Whoever stops where something stands already is moved aside by a cell, and goes on from there
+		if (distance(.@x, .@y, .X[.@at], .Y[.@at]) <= 2) {
+			callsub S_Ride, .@r;
+			end;
+		}
+		callsub S_Off, .@r, "You get off.";
+		end;
+	}
+	if (.@to != .@at)
+		.RideLegs[.@r]++;
+	.RideAt[.@r] = .@to;
+	.@stop = inarray($@StopAt, .@to);
+	if (.@stop >= 0 && .RideLegs[.@r])
+		callsub S_Passing, .@r, .@stop, .@x, .@y;
+	if (.Rider[.@r])
+		callsub S_Ride, .@r;
+	end;
+
+// S_Ride <seat>: the attached passenger goes on to the next way point, or waits for what's lying on the rails.
+S_Ride:
+	.@r = getarg(0);
+	.@from = .RideAt[.@r];
+	if (callsub(S_Taken, .@from, -1, true)) {
+		if (!.RideWait[.@r])
+			dispbottom "There's a cart on its side across the rails. You'll have to wait until it's cleared.", 0xC0E0FF;
+		.RideWait[.@r] = true;
+		return;
+	}
+	.RideWait[.@r] = 0;
+	.@to = (.@from + 1) % .Ring;
+	.RideTo[.@r] = .@to;
+	unitstopwalk .Rider[.@r], USW_FORCE_STOP;
+	sc_start SC_DORAM_WALKSPEED, 3000, 60;
+	unitwalk .Rider[.@r], .X[.@to], .Y[.@to], "OreLine::OnStop";
+	return;
+
+// S_Rider <seat>: a beat of a passenger. Whoever is no longer on the rails, because they've walked off, been knocked
+// off or died, has got off.
+S_Rider:
+	.@r = getarg(0);
+	if (!attachrid(.Rider[.@r])) {
+		.Rider[.@r] = 0;
+		callsub S_Hounds, .@r;
+		return;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@a = .RideAt[.@r];
+	.@b = .RideTo[.@r];
+	if (.@m$ != .Map$ || isdead())
+		callsub S_Off, .@r, "";
+	else if ((.RideLegs[.@r] || .RideWait[.@r]) && distance(.@x, .@y, .X[.@a], .Y[.@a]) + distance(.@x, .@y, .X[.@b], .Y[.@b]) >
+		distance(.X[.@a], .Y[.@a], .X[.@b], .Y[.@b]) + 4)
+		callsub S_Off, .@r, "You get off.";
+	else if (.RideWait[.@r])
+		callsub S_Ride, .@r;
+	else {
+		.@spot = .@x * 1000 + .@y;
+		if (.@spot == .RideSpot[.@r]) {	// something has stopped them on the way
+			unitstopwalk .Rider[.@r], USW_FORCE_STOP;
+			unitwalk .Rider[.@r], .X[.@b], .Y[.@b], "OreLine::OnStop";
+		}
+		.RideSpot[.@r] = .@spot;
+	}
+	detachrid;
+	return;
+
+// S_Passing <seat>, <stop>, <x>, <y>: the attached passenger passes a stop, where the hounds are waiting, but not for
+// them if it's another passenger's pair. Back where they got in, they've been all the way around.
+S_Passing:
+	.@r = getarg(0);
+	.@n = getareaunits(BL_MOB, .Map$, getarg(2) - 6, getarg(3) - 6, getarg(2) + 6, getarg(3) + 6, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@w = inarray(.Waiting, .@gids[.@i]);
+		if (.@mob[UMOB_MOBID] == 31027 && .@mob[UMOB_HP] > 0 && (.@w < 0 || .@w / 2 == .@r))
+			.@hounds++;
+	}
+	.@hounds = min(.Hounds, .@hounds + 0);
+	if (.@hounds) {
+		specialeffect2 EF_BASH;
+		percentheal -callfunc("F_Marked", .Bite * .@hounds), 0;
+		dispbottom callfunc("F_InsertPlural", .@hounds, "Hellhound") + " at " + $@StopName$[getarg(1)] + ", and you " +
+			"can't duck in a cart.", 0xFFAA66;
+		if (Hp <= 0)
+			return;
+	}
+	if (.RideLegs[.@r] < .Ring) {
+		.@next = (getarg(1) + 1) % getarraysize($@StopAt);
+		dispbottom "That was " + $@StopName$[getarg(1)] + ". Next: " + $@StopName$[.@next] + ".", 0xC0E0FF;
+		if (checkquest(94068) == 1)
+			callsub S_Hounds, .@r, .@next;
+		return;
+	}
+	if (checkquest(94068) == 1 && !A4Lap) {
+		A4Lap = true;
+		questinfo_refresh;
+		dispbottom "Rail Rider: all the way around! Tell Gritt (128, 108).", 0xFFE0A0;
+	}
+	callsub S_Off, .@r, "That's all the way around, and here's where you got in. You get off.";
+	return;
+
+// S_Hounds <seat>{, <stop>}: the hounds know where the rails go. Two wait at a stop for a passenger who's riding for
+// Gritt, and the two at that passenger's last one are gone.
+S_Hounds:
+	.@h = getarg(0) * 2;
+	for (.@i = 0; .@i < 2; .@i++)
+		if (callfunc("F_Alive", .Waiting[.@h + .@i]))
+			removemonster .Waiting[.@h + .@i];
+	if (getargcount() < 2)
+		return;
+	.@at = $@StopAt[getarg(1) % getarraysize($@StopAt)];
+	monster .Map$, .X[.@at], .Y[.@at], "--ja--", 31027, 2, "OreLine::OnHound";
+	for (.@i = 0; .@i < 2; .@i++) {
+		.Waiting[.@h + .@i] = $@mobid[.@i];
+		callfunc "F_Lesser", $@mobid[.@i], 40;
+	}
+	return;
+
+OnHound:
+	end;
+
+// S_Off <seat>, <text>: the attached passenger is on foot again, and no cart hits them for a moment.
+S_Off:
+	.@r = getarg(0);
+	.Rider[.@r] = .RideWait[.@r] = 0;
+	callsub S_Hounds, .@r;
+	undisguise;
+	sc_end SC_DORAM_WALKSPEED;
+	@railrest = .Now + 3;
+	if (getarg(1) != "")
+		dispbottom getarg(1) + (checkquest(94068) == 1 && !A4Lap ? " Gritt wants to hear about the whole way " +
+			"around, so that one doesn't count." : ""), 0xC0E0FF;
+	return;
+}
+
+// A tipped cart, one for each of the line's four: whatever it was carrying is chalked on its side, and five of those
+// are The Order Book (94062, A4Orders). @readcart keeps which ones the player has read.
+a4_fire01,1,1,4	script	Tipped Cart#bm0	30994,{
+	.@c = atoi(charat(strnpcinfo(2), 2));
+	.@order = getelementofarray(getvariableofnpc(.Order, "OreLine"), .@c);
+	.@lines = getarraysize($@DeepOrders$);
+	if (checkquest(94062) != 1 || A4Orders >= .@lines) {
+		mes "It's on its side, and there's ore all over the rails. Somebody has chalked an ^0000FForder^000000 on " +
+			"it: what it's for, and who's paying.";
+		mes "^777777" + $@DeepOrders$[.@order % (.@lines - 1)] + "^000000";
+		close;
+	}
+	if (@readcart[.@c] == .@order) {
+		dispbottom "You've read that one. Tip another.", 0xC0B0A0;
+		end;
+	}
+	@readcart[.@c] = .@order;
+	A4Orders++;
+	questinfo_refresh;
+	mes "Chalked on the side:";
+	mes "^0000FF" + $@DeepOrders$[A4Orders - 1] + "^000000";
+	mes "^777777(Orders read: " + A4Orders + " of " + .@lines + "." + (A4Orders == .@lines ? " Tell Sister Ilse " +
+		"(132, 72)." : "") + ")^000000";
+	if (A4Orders == .@lines)
+		callfunc "F_DeepMarks";
+	close;
+
+OnInit:
+	disablenpc strnpcinfo(0);
+	setarray $@DeepOrders$, "\"Chain, two hundred fathoms. For the King. On account.\"",
+		"\"Keys, one of every kind, on a ring. For the Turnkey. On account.\"",
+		"\"Mirror, silver, no glass in it. For the Duchess. On account.\"",
+		"\"Nails, coffin, nine gross. For the Bishop. On account. He's three years behind.\"",
+		"\"Crown, one, to measure. PAID IN ADVANCE. Too heavy for a cart: see the big one. B.\"";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94062) == 1 && A4Orders < 5";
+	end;
+}
+a4_fire01,1,1,4	duplicate(Tipped Cart#bm0)	Tipped Cart#bm1	30994
+a4_fire01,1,1,4	duplicate(Tipped Cart#bm0)	Tipped Cart#bm2	30994
+a4_fire01,1,1,4	duplicate(Tipped Cart#bm0)	Tipped Cart#bm3	30994
+
+// The empty carts, one at each stop.
+a4_fire01,130,90,4	script	Empty Cart#bm0	31818,{
+	.@stop = atoi(charat(strnpcinfo(2), 2));
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	getmapxy .@m$, .@cx, .@cy, BL_NPC;
+	if (distance(.@x, .@y, .@cx, .@cy) > 4) {
+		dispbottom "Come closer to get in.", 0xC0B0A0;
+		end;
+	}
+	mes "An empty cart, on its way around to be filled again. Nobody says you can't ^0000FFget in^000000.";
+	mes "^777777(It goes around the whole mine. This is " + $@StopName$[.@stop] + ", and the next stop is " +
+		$@StopName$[(.@stop + 1) % getarraysize($@StopAt)] + ". Walk anywhere to get off. Hellhounds near a stop " +
+		"bite as you pass.)^000000";
+	if (select("Get in:Not now") == 2)
+		close;
+	close2;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, .@cx, .@cy) > 4)
+		end;
+	@boardat = .@stop;
+	doevent "OreLine::OnBoard";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94068) == 1 && !A4Lap";
+	end;
+}
+a4_fire01,208,140,4	duplicate(Empty Cart#bm0)	Empty Cart#bm1	31818
+a4_fire01,201,180,4	duplicate(Empty Cart#bm0)	Empty Cart#bm2	31818
+a4_fire01,115,208,4	duplicate(Empty Cart#bm0)	Empty Cart#bm3	31818
+a4_fire01,48,142,4	duplicate(Empty Cart#bm0)	Empty Cart#bm4	31818
+
+// Where the rails spark ahead of a cart
+a4_fire01,132,87,0	script	#bmrail0	HIDDEN_NPC,{
+	end;
+}
+a4_fire01,142,86,0	duplicate(#bmrail0)	#bmrail1	HIDDEN_NPC
+a4_fire01,152,84,0	duplicate(#bmrail0)	#bmrail2	HIDDEN_NPC
+a4_fire01,162,83,0	duplicate(#bmrail0)	#bmrail3	HIDDEN_NPC
+a4_fire01,173,83,0	duplicate(#bmrail0)	#bmrail4	HIDDEN_NPC
+a4_fire01,184,85,0	duplicate(#bmrail0)	#bmrail5	HIDDEN_NPC
+a4_fire01,193,89,0	duplicate(#bmrail0)	#bmrail6	HIDDEN_NPC
+a4_fire01,200,95,0	duplicate(#bmrail0)	#bmrail7	HIDDEN_NPC
+a4_fire01,206,101,0	duplicate(#bmrail0)	#bmrail8	HIDDEN_NPC
+a4_fire01,210,110,0	duplicate(#bmrail0)	#bmrail9	HIDDEN_NPC
+a4_fire01,212,119,0	duplicate(#bmrail0)	#bmrail10	HIDDEN_NPC
+a4_fire01,212,130,0	duplicate(#bmrail0)	#bmrail11	HIDDEN_NPC
+a4_fire01,211,140,0	duplicate(#bmrail0)	#bmrail12	HIDDEN_NPC
+a4_fire01,210,150,0	duplicate(#bmrail0)	#bmrail13	HIDDEN_NPC
+a4_fire01,208,161,0	duplicate(#bmrail0)	#bmrail14	HIDDEN_NPC
+a4_fire01,204,169,0	duplicate(#bmrail0)	#bmrail15	HIDDEN_NPC
+a4_fire01,199,177,0	duplicate(#bmrail0)	#bmrail16	HIDDEN_NPC
+a4_fire01,191,185,0	duplicate(#bmrail0)	#bmrail17	HIDDEN_NPC
+a4_fire01,183,191,0	duplicate(#bmrail0)	#bmrail18	HIDDEN_NPC
+a4_fire01,176,195,0	duplicate(#bmrail0)	#bmrail19	HIDDEN_NPC
+a4_fire01,168,198,0	duplicate(#bmrail0)	#bmrail20	HIDDEN_NPC
+a4_fire01,158,200,0	duplicate(#bmrail0)	#bmrail21	HIDDEN_NPC
+a4_fire01,149,203,0	duplicate(#bmrail0)	#bmrail22	HIDDEN_NPC
+a4_fire01,139,204,0	duplicate(#bmrail0)	#bmrail23	HIDDEN_NPC
+a4_fire01,128,205,0	duplicate(#bmrail0)	#bmrail24	HIDDEN_NPC
+a4_fire01,117,205,0	duplicate(#bmrail0)	#bmrail25	HIDDEN_NPC
+a4_fire01,107,204,0	duplicate(#bmrail0)	#bmrail26	HIDDEN_NPC
+a4_fire01,97,202,0	duplicate(#bmrail0)	#bmrail27	HIDDEN_NPC
+a4_fire01,87,200,0	duplicate(#bmrail0)	#bmrail28	HIDDEN_NPC
+a4_fire01,78,197,0	duplicate(#bmrail0)	#bmrail29	HIDDEN_NPC
+a4_fire01,71,193,0	duplicate(#bmrail0)	#bmrail30	HIDDEN_NPC
+a4_fire01,62,187,0	duplicate(#bmrail0)	#bmrail31	HIDDEN_NPC
+a4_fire01,56,179,0	duplicate(#bmrail0)	#bmrail32	HIDDEN_NPC
+a4_fire01,51,172,0	duplicate(#bmrail0)	#bmrail33	HIDDEN_NPC
+a4_fire01,48,164,0	duplicate(#bmrail0)	#bmrail34	HIDDEN_NPC
+a4_fire01,46,153,0	duplicate(#bmrail0)	#bmrail35	HIDDEN_NPC
+a4_fire01,45,143,0	duplicate(#bmrail0)	#bmrail36	HIDDEN_NPC
+a4_fire01,46,133,0	duplicate(#bmrail0)	#bmrail37	HIDDEN_NPC
+a4_fire01,48,123,0	duplicate(#bmrail0)	#bmrail38	HIDDEN_NPC
+a4_fire01,51,115,0	duplicate(#bmrail0)	#bmrail39	HIDDEN_NPC
+a4_fire01,56,106,0	duplicate(#bmrail0)	#bmrail40	HIDDEN_NPC
+a4_fire01,63,99,0	duplicate(#bmrail0)	#bmrail41	HIDDEN_NPC
+a4_fire01,70,94,0	duplicate(#bmrail0)	#bmrail42	HIDDEN_NPC
+a4_fire01,78,91,0	duplicate(#bmrail0)	#bmrail43	HIDDEN_NPC
+a4_fire01,89,88,0	duplicate(#bmrail0)	#bmrail44	HIDDEN_NPC
+a4_fire01,99,87,0	duplicate(#bmrail0)	#bmrail45	HIDDEN_NPC
+a4_fire01,109,86,0	duplicate(#bmrail0)	#bmrail46	HIDDEN_NPC
+a4_fire01,120,87,0	duplicate(#bmrail0)	#bmrail47	HIDDEN_NPC
+a4_fire01,92,81,0	duplicate(#bmrail0)	#bmrail48	HIDDEN_NPC
+a4_fire01,84,75,0	duplicate(#bmrail0)	#bmrail49	HIDDEN_NPC
+a4_fire01,77,69,0	duplicate(#bmrail0)	#bmrail50	HIDDEN_NPC
+a4_fire01,69,61,0	duplicate(#bmrail0)	#bmrail51	HIDDEN_NPC
+a4_fire01,61,56,0	duplicate(#bmrail0)	#bmrail52	HIDDEN_NPC
+a4_fire01,50,50,0	duplicate(#bmrail0)	#bmrail53	HIDDEN_NPC
+
+//===== The hounds and the Colossus ==========================
+-	script	BurningMine	-1,{
+OnInit:
+	.Map$ = "a4_fire01";
+	// How near a Hellhound has to be to smell somebody, around corners and all, how often they sniff, and how many of
+	// them come after one player that way
+	.Smell = 14;
+	.SniffEvery = 3;
+	.Pack = 2;
+	// The Colossus: the pit, and how far from its middle he goes
+	.X = 46;
+	.Y = 50;
+	.Range = 24;
+	// His slam, and the cracks it leaves
+	.SlamFirst = 8;
+	.SlamEvery = 15;
+	.SlamReach = 4;
+	.SlamHurt = 16;
+	.Cracks = 3;
+	.CrackFor = 5;
+	.CrackHurt = 5;
+	// The length of rail he throws, from half his HP on
+	.TearAt = 50;
+	.TearFirst = 4;
+	.TearEvery = 20;
+	.TearFar = 18;
+	.TearHurt = 22;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.Now = gettimetick(2);
+	.Tick++;
+	callsub S_Colossus;
+	callsub S_Cracks;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player: the blows of what's near them, and the hounds that smell them.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@aid = getcharid(3);
+	.@sniff = .Tick % .SniffEvery == 0;
+	.@reach = .@sniff ? .Smell : 9;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - .@reach, .@y - .@reach, .@x + .@reach, .@y + .@reach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		callfunc "F_Blow", .@gids[.@i];
+		if (!.@sniff)
+			continue;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31027 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_TARGETID] == .@aid)
+			.@after++;
+		else if (!.@mob[UMOB_TARGETID])
+			.@idle[getarraysize(.@idle)] = .@gids[.@i];
+	}
+	for (.@i = 0; .@i < getarraysize(.@idle) && .@after < .Pack; .@i++) {
+		callfunc "F_WalkTo", .@idle[.@i], .@x, .@y;
+		unittalk .@idle[.@i], getunitname(.@idle[.@i]) + " : *sniffs*";
+		.@after++;
+	}
+	return;
+
+// S_Colossus: a second of him. He slams the ground every .SlamEvery seconds, and from .TearAt percent of his HP on he
+// throws a length of rail as well. .Doing is what he's about to do: 1 the slam, 2 the rail.
+S_Colossus:
+	.@last = .Boss;
+	.Boss = callfunc("F_Boss", .Map$, 31410, .@last);
+	if (.Boss)
+		getunitdata .Boss, .@him;
+	if (.@him[UMOB_HP] <= 0) {
+		.Boss = .Doing = 0;
+		return;
+	}
+	if (.Boss != .@last)
+		.Doing = .SlamAt = 0;
+	if (distance(.@him[UMOB_X], .@him[UMOB_Y], .X, .Y) > .Range) {
+		.Doing = .SlamAt = 0;
+		unitstopattack .Boss;
+		unitwarp .Boss, .Map$, .X, .Y;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(31410, MOB_MODE);
+		return;
+	}
+	if (.Doing) {
+		if (.Now < .DoAt)
+			return;
+		if (.Doing == 1)
+			callsub S_Slam, .@him[UMOB_X], .@him[UMOB_Y];
+		else
+			callfunc "F_Line", .Map$, .@him[UMOB_X], .@him[UMOB_Y], .ToX, .ToY, .TearHurt, "A length of rail, end " +
+				"over end. When he tears one up, step 2 cells out of its line.";
+		.Doing = 0;
+		setunitdata .Boss, UMOB_MODE, getmonsterinfo(31410, MOB_MODE);
+		.@aid = callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], 9);
+		if (.@aid)
+			unitattack .Boss, .@aid;
+		return;
+	}
+	if (!.@him[UMOB_TARGETID]) {
+		.SlamAt = 0;
+		if (.Tick % 4 == 0 && distance(.@him[UMOB_X], .@him[UMOB_Y], .X, .Y) > 5)
+			callfunc "F_WalkTo", .Boss, .X, .Y;
+		return;
+	}
+	if (!.SlamAt) {
+		.SlamAt = .Now + .SlamFirst;
+		.TearNext = .Now + .TearFirst;
+	}
+	if (.Now >= .SlamAt) {
+		.SlamAt = .Now + .SlamEvery;
+		.Doing = 1;
+		callfunc "F_BossHold", .Boss;
+		specialeffect EF_LOCKON, AREA, .Boss;
+		unittalk .Boss, "Slagforged Colossus : *lifts both fists*";
+	} else if (.@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP] <= .TearAt && .Now >= .TearNext && .SlamAt - .Now > 3) {
+		.@aid = callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], 12);
+		if (!.@aid)
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		.@dx = .@x - .@him[UMOB_X];
+		.@dy = .@y - .@him[UMOB_Y];
+		.@end = callfunc("F_LineMark", .Map$, .@him[UMOB_X], .@him[UMOB_Y], .@dx || .@dy ? .@dx : 1, .@dy, .TearFar,
+			"#bmtear");
+		.ToX = .@end / 1000;
+		.ToY = .@end % 1000;
+		.TearNext = .Now + .TearEvery;
+		.Doing = 2;
+		callfunc "F_BossHold", .Boss;
+		unittalk .Boss, "Slagforged Colossus : *tears up a length of rail*";
+	} else
+		return;
+	.DoAt = .Now + 2;
+	return;
+
+// S_Slam <x>, <y>: both fists, and the floor cracks around them.
+S_Slam:
+	specialeffect EF_MAGNUMBREAK, AREA, .Boss;
+	callfunc "F_Burst", .Map$, getarg(0), getarg(1), .SlamReach, .SlamHurt, "Two fists the size of carts. When he " +
+		"lifts them, get " + (.SlamReach + 1) + " cells away.";
+	.CrackTill = .Now + .CrackFor;
+	for (.@k = 0; .@k < .Cracks; .@k++) {
+		.@x = getarg(0) + rand(-5, 5);
+		.@y = getarg(1) + rand(-5, 5);
+		.CrackX[.@k] = checkcell(.Map$, .@x, .@y, cell_chkpass) ? .@x : getarg(0);
+		.CrackY[.@k] = checkcell(.Map$, .@x, .@y, cell_chkpass) ? .@y : getarg(1);
+		movenpc "#bmcrack" + .@k, .CrackX[.@k], .CrackY[.@k];
+	}
+	return;
+
+// S_Cracks: they glow, and burn whoever stands on them.
+S_Cracks:
+	if (.Now > .CrackTill)
+		return;
+	for (.@k = 0; .@k < .Cracks; .@k++) {
+		specialeffect EF_FIREPILLARBOMB, AREA, "#bmcrack" + .@k;
+		callfunc "F_Burst", .Map$, .CrackX[.@k], .CrackY[.@k], 1, .CrackHurt, "The floor's cracked, and there's fire " +
+			"in the cracks. Get off them.";
+	}
+	return;
+}
+
+// What the Colossus throws and leaves, and what lands along a line and where somebody stood (act4_blows.txt)
+a4_fire01,1,1,0	script	#bmcrack0	HIDDEN_NPC,{
+	end;
+}
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#bmcrack1	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#bmcrack2	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#bmtear0	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#bmtear1	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#bmtear2	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01line0	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01line1	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01line2	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot0	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot1	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot2	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot3	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot4	HIDDEN_NPC
+a4_fire01,1,1,0	duplicate(#bmcrack0)	#a4_fire01spot5	HIDDEN_NPC
+
+// The bell in the pit: it sends the next loaded cart down the spur, or calls the Colossus back to unload one if a quest
+// wants him and he's dead.
+a4_fire01,58,62,4	script	Signal Bell	30912,{
+	if (!callfunc("F_Alive", callfunc("F_Boss", "a4_fire01", 31410)))
+		callfunc "F_CallBoss", 31410, 46, 50, checkquest(94063) == 1 && checkquest(94063, HUNTING) != 2,
+			"The signal bell. One ring sends a cart down to the pit, and somebody big comes to unload it. He isn't " +
+			"here.",
+			"The Slagforged Colossus hasn't missed a load since he was made. If the bell rang, he'd come.",
+			"Ring for him";
+	.@away = getvariableofnpc(.Points, "OreLine");
+	if (.@away) {
+		dispbottom "There's a cart on its way down already. Stay off the rails.", 0xFFB060;
+		end;
+	}
+	soundeffectall "se-prtchbell_01.wav", 0, "a4_fire01", 30, 30, 90, 90;
+	mapannounce "a4_fire01", "The signal bell rings in the pit. The next loaded cart goes down to the Colossus.",
+		bc_map,
+		0xFFB060;
+	doevent "OreLine::OnPoints";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94063) == 1 && checkquest(94063, HUNTING) != 2";
+	end;
+}
+
+//===== Sister Ilse ==========================================
+// The Crown's Forging begins here, once she has the portrait (94056): The Order Book (94062) and The Special Load
+// (94063).
+a4_fire01,132,72,4	script	Sister Ilse#bm1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94056) != 2) {
+		mes "It's ^0000FFwarm^000000 down here. That's the first nice thing I've had to say in days. I'm not " +
+			"staying, dear, I only came to see what the noise was.";
+		mes "^777777(Sister Ilse is in the Court of the Damned City, one floor up. Finish The Duchess first.)^000000";
+		close;
+	}
+	if (checkquest(94062) == -1) {
+		mes "I had another look at that ^0000FFpicture^000000. There's a mark on the crown he's wearing. It's very " +
+			"small. A hammer, in a ring.";
+		mes "And it's on everything down here. The rails, the lift, my ^0000FFcup^000000.";
+		next;
+		mes "[Sister Ilse]";
+		mes "So this is where you'd come, if you wanted one made. There's a man in a side tunnel who digs, " +
+			"^0000FFGritt^000000, and he says every order is chalked on a cart, so that the forge knows what the " +
+			"ore's for.";
+		mes "He also says the carts don't stop for anybody.";
+		mes "^777777(" + callfunc("F_PowerLine", 80, 84) + ")^000000";
+		next;
+		if (select("I'll stop them:Not now") == 2)
+			close;
+		A4Orders = 0;
+		setquest 94062;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes "^0000FFFive^000000 should do. Hit one three times and it goes over, he says, and then you can read " +
+			"what's on it. Look both ways first.";
+		mes "^777777(Loaded carts go around the mine on the rails. The rails spark 2 seconds before one comes by: " +
+			"get off them. Three hits tip a cart over, at any level. Click it while it's lying there, and read the " +
+			"order. It's cleared away after 20 seconds.)^000000";
+		close;
+	}
+	if (checkquest(94062) == 1 && A4Orders >= getarraysize($@DeepOrders$)) {
+		completequest 94062;
+		getexp 190000, 160000;
+		mes "Read me the last one again.";
+		mes "^777777" + $@DeepOrders$[getarraysize($@DeepOrders$) - 1] + "^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "To ^0000FFmeasure^000000. Nobody's been measured for a crown in there since the King. And paid in " +
+			"advance. The King never paid for so much as a nail.";
+		mes "But it's only a crown, dear. What has he given them to make it out of, that it's too heavy for a cart?";
+		callsub S_Load;
+	}
+	if (checkquest(94062) == 1) {
+		mes "That's " + A4Orders + " of " + getarraysize($@DeepOrders$) + ". And you've got ^0000FFsoot^000000 on " +
+			"your nose. No, the other side.";
+		if (A4Orders)
+			mes "^777777The last one: " + $@DeepOrders$[A4Orders - 1] + "^000000";
+		mes "^777777(Stand beside the rails, and hit a loaded cart three times as it comes by. Then click it and " +
+			"read the order.)^000000";
+		close;
+	}
+	if (checkquest(94063) == -1) {
+		mes "It's still bothering me. Too ^0000FFheavy^000000 for a cart.";
+		callsub S_Load;
+	}
+	if (checkquest(94063) == 1 && checkquest(94063, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94063;
+		getexp 310000, 260000;
+		callfunc "F_QuestReward", 94063, 78, 86;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 33554432, 600, "The Crown's Forging, in the mine";
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "A ^0000FFcrate^000000? With nothing in it?";
+		mes "^777777(Straw, pressed flat in two places. One is the shape of a nail. The other is the shape of a " +
+			"crown, and not a big one. The waybill says: \"To be melted down into one new. Mind your backs. They've " +
+			"been getting heavier since the barrow. B.\")^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "So that's what the hatbox was for. He's had it all along: the first king's crown, and the nail that " +
+			"held it on. He's having them made into ^0000FFone^000000.";
+		mes "And it isn't the iron that's heavy, dear. It's what was done with it on.";
+		next;
+		mes "[Sister Ilse]";
+		mes "It'll be on the anvil by now. There's somebody down there. I can hear him when the hammers stop. He's " +
+			"got a ^0000FFchain^000000 on.";
+		mes "^777777(The way down to the forge is in the northeast, at (242, 241). The nearest stop for an empty " +
+			"cart is the forge tunnel.)^000000";
+		close;
+	}
+	if (checkquest(94063) == 1) {
+		mes "He's only doing what he was ^0000FFmade^000000 for. I keep telling myself that. It doesn't help when he " +
+			"lifts his arms up.";
+		mes "^777777(The Slagforged Colossus is in the pit, at (46, 50). If he isn't there, ring the Signal Bell at " +
+			"(58, 62). While you're fighting him, it sends a cart down, and one that hits him costs him " +
+			$@OreSmash + "% of his HP.)^000000";
+		close;
+	}
+	mes "I'll be right behind you. I'm just getting ^0000FFwarm^000000.";
+	mes "^777777(The way down to the forge is in the northeast, at (242, 241).)^000000";
+	close;
+
+// S_Load: she sends the attached player after the Colossus.
+S_Load:
+	next;
+	mes "[Sister Ilse]";
+	mes "Gritt says there's a ^0000FFbig one^000000, in the pit. They made him out of what was left over, to carry " +
+		"what the carts can't. Nobody has ever told him he can stop.";
+	next;
+	if (select("I'll see what he carried:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94063;
+	callfunc "F_DeepMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "He won't have thrown it away. He doesn't throw things ^0000FFaway^000000. He throws them at people.";
+	mes "^777777(Defeat the Slagforged Colossus in the pit, at (46, 50). When he lifts both fists, get 5 cells away. " +
+		"While you're fighting him, the Signal Bell at (58, 62) sends a cart down to him, and one that hits him " +
+		"costs him " + $@OreSmash + "% of his HP.)^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94056) == 2 && checkquest(94062) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94062) == 2 && checkquest(94063) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94062) == 1 && A4Orders >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94063) == 1 && checkquest(94063, HUNTING) == 2";
+	end;
+}
+
+//===== Gritt ================================================
+// He digs. Gritt's Quota (94067) and Rail Rider (94068) are his.
+a4_fire01,128,108,4	script	Gritt	4_M_EINMINER,{
+	mes "[Gritt]";
+	if (checkquest(94068) == 1 && A4Lap) {
+		callfunc "F_SideDone", 94068, "#HeathLegacy", 134217728, 100, "Rail Rider";
+		achievementcomplete 290026;	// the title "Rail Rider"
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "All the way around? Sitting ^0000FFdown^000000?";
+		mes "What's it like?";
+		next;
+		if (select("It's wonderful:It's mostly hounds") == 1) {
+			mes "[Gritt]";
+			mes "I ^0000FFknew^000000 it. Ninety years I've pushed those, and I knew it.";
+		} else {
+			mes "[Gritt]";
+			mes "Hounds. And then a bit without hounds, though. Between the sidings and the kilns. I've always " +
+				"thought that must be a ^0000FFnice^000000 bit.";
+		}
+		mes "^0000FFRail riders^000000, they used to call the lads who did it, before there were hounds. Nobody's " +
+			"had the name in my time.";
+		close;
+	}
+	if (checkquest(94067) == -1)
+		mes "Don't stand there. I mean, stand there if you like. I'm ^0000FFeleven carts^000000 behind, is all.";
+	else if (checkquest(94067) == 1) {
+		.@ore = callfunc("F_Have", 60889);
+		mes min(.@ore, .Quota) + " of " + .Quota + ". It's not a lot, put like that. It's a lot when you're " +
+			"^0000FFcarrying^000000 it.";
+	} else
+		mes "^0000FFTwelve^000000 carts behind. But I've had a sit-down.";
+	next;
+	switch (select(checkquest(94067) == -1 ? "Eleven carts behind what?" : checkquest(94067) == 1 ? "Here's your ore" :
+		"", checkquest(94068) == -1 ? "Does anybody ever ride in them?" : "", "The gentleman's order", "Nothing")) {
+	case 1:
+		if (checkquest(94067) == -1) {
+			mes "[Gritt]";
+			mes "The ^0000FFquota^000000. They told me I could go up in the lift when I'd met it. That was a hundred " +
+				"and ten carts ago.";
+			mes "I was eleven behind then, too. It goes up when I'm not looking.";
+			next;
+			mes "[Gritt]";
+			mes "There's ore all over the rails, when one of those goes over. Nobody counts that. If somebody were " +
+				"to bring me " + .Quota + " lumps, all at ^0000FFonce^000000, before they'd noticed...";
+			next;
+			if (select("I'll bring them:Not now") == 2)
+				close;
+			setquest 94067;
+			callfunc "F_DeepMarks";
+			questinfo_refresh;
+			mes "[Gritt]";
+			mes "You'd have to tip some over. I never said that.";
+			mes "^777777(Bring Gritt " + .Quota + " Spilled Ore. A loaded cart that's tipped over leaves " +
+				$@OreSpilled + ", for anybody to pick up. What's in your storage counts, too.)^000000";
+			close;
+		}
+		if (callfunc("F_Have", 60889) < .Quota) {
+			mes "[Gritt]";
+			mes "That's " + callfunc("F_Have", 60889) + ". I've got to have all " + .Quota + " ^0000FFat " +
+				"once^000000, or they'll put it up again.";
+			close;
+		}
+		callfunc "F_SideDone", 94067, "#HeathLegacy", 67108864, 100, "Gritt's Quota";
+		callfunc "F_Take", 60889, .Quota;
+		callfunc "F_GetUnique", 61832;	// Gritt's Pickaxe
+		getexp 220000, 185000;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "[Gritt]";
+		mes "That's it. That's... hold on, I'll count it. That's ^0000FFit^000000. I've met it.";
+		mes "^777777(Somewhere up the tunnel, a bell rings once.)^000000";
+		next;
+		mes "[Gritt]";
+		mes "It's gone up.";
+		next;
+		mes "[Gritt]";
+		mes "No, it's all right. There was a bit there, before the bell, when I was ^0000FFdone^000000. You don't " +
+			"know what that's like. I'm going to sit down and have it again.";
+		mes "Take the pick. I won't want it for a minute. ^777777(It's unidentified: a Magnifier shows its bonuses.)" +
+			"^000000";
+		close;
+	case 2:
+		mes "[Gritt]";
+		mes "The empties? I've pushed them for ninety years, and I've never once ^0000FFsat^000000 in one. I think " +
+			"about it. Going all the way around, and not pushing.";
+		mes "The hounds know where the rails go, mind. They wait at the stops.";
+		next;
+		if (select("I'll go all the way around:Not now") == 2)
+			close;
+		A4Lap = 0;
+		setquest 94068;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+		mes "[Gritt]";
+		mes "Then come and tell me. Don't get ^0000FFoff^000000, or you'll only know a piece of it.";
+		mes "^777777(Get into an Empty Cart at any of the five stops, and ride all the way around to where you got " +
+			"in. Two Hellhounds wait for you at each stop, and each bites for " + getvariableofnpc(.Bite, "OreLine") +
+			"% of your Max HP. Healing items work in the cart. So does having somebody clear the stops ahead of " +
+			"you.)^000000";
+		close;
+	case 3:
+		mes "[Gritt]";
+		mes "With the hatbox. He said good morning. ^0000FFNobody^000000 says good morning, there isn't one.";
+		mes "He asked what I'd do if I met the quota. I said, go up in the lift. He said, and then? I've been " +
+			"thinking about that ever since. I wish he hadn't.";
+		close;
+	}
+	close;
+
+OnInit:
+	.Quota = 30;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94067) == -1 || checkquest(94068) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94067) == 1 && F_Have(60889, 1) >= 30";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94068) == 1 && A4Lap";
+	end;
+}
+
+// It opens once for each character (A4DeepBox: 1).
+a4_fire01,84,240,4	script	Lunch Box	4_TREASURE_BOX,{
+	mes "[Lunch Box]";
+	if (A4DeepBox & 1) {
+		mes "Crusts. Somebody cut them off, very neatly.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60160, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4DeepBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60160, 10;	// Molten Nail
+	mes "A sandwich that's been waiting for a very long time, and under it what somebody was hiding: a ^0000FFbronze " +
+		"key^000000, and a pocketful of nails.";
+	close;
+}
+
+//===== The kills ============================================
+// F_DeepKill: a hook of killhook.txt, for the Burning Deep's two floors.
+function	script	F_DeepKill	{
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_fire02") {
+		callfunc "F_ForgeKill", getarg(0), getarg(1), getarg(2), getarg(4), getarg(5);
+		return;
+	}
+	if (.@m$ != "a4_fire01" || getarg(0) != 31410)
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(94063) == 1)
+			dispbottom "The Special Load: he was sitting on a crate, and it has a waybill on it. Show it to Sister " +
+				"Ilse (132, 72).", 0xFFE0A0;
+		callfunc "F_DeepMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_DeepMarks: marks what the attached player's quests want on the minimap of the floor they're on (726 to 737).
+function	script	F_DeepMarks	{
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_fire01") {
+		.@rails = checkquest(94062) == 1 && A4Orders < 5 || checkquest(94067) == 1 || checkquest(94068) == 1 && !A4Lap;
+		callfunc "F_SpotMarks", "Empty Cart#bm", 5, .@rails ? 31 : 0, 726, 0xFFB060;
+		viewpoint checkquest(94063) == 1 && checkquest(94063, HUNTING) != 2 ? 1 : 2, 46, 50, 731, 0xFF4444;
+	} else if (.@m$ == "a4_fire02") {
+		.@bram = checkquest(94063) == 2 && checkquest(94064) == -1;
+		callfunc "F_SpotMarks", "Wall Ring#bf", 3, checkquest(94064) == 1 ? 7 & ~A4Links : 0, 732, 0xFFE0A0;
+		viewpoint .@bram ? 1 : 2, 18, 100, 735, 0xFFE0A0;
+		viewpoint checkquest(94065) == 1 && checkquest(94065, HUNTING) != 2 ? 1 : 2, 172, 40, 736, 0xFF4444;
+		viewpoint (checkquest(94066) == 1 && checkquest(94066, HUNTING) != 2) ||
+			(checkquest(90303) == 1 && checkquest(90303, HUNTING) != 2) ? 1 : 2, 140, 202, 737, 0xFF4444;
+	}
+	return;
+}
+
+-	script	BurningDeepMarks	-1,{
+OnPCLoadMapEvent:
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_fire01" || .@m$ == "a4_fire02")
+		callfunc "F_DeepMarks";
+	end;
+}

@@ -1188,6 +1188,32 @@ Body:
     Title: The Last Dance
   - Id: 94061
     Title: By Proxy
+  # The Burning Deep (npc/custom/burning_mine.txt and burning_forge.txt)
+  - Id: 94062
+    Title: "The Crown's Forging: The Order Book"
+  - Id: 94063
+    Title: "The Crown's Forging: The Special Load"
+    Targets:
+      - Mob: A4_SLAGFORGED_COLOSSUS
+        Count: 1
+  - Id: 94064
+    Title: "The Crown's Forging: Bram's Chains"
+  - Id: 94065
+    Title: "The Crown's Forging: The Heap"
+    Targets:
+      - Mob: A4_SLAG_WYRM
+        Count: 1
+  - Id: 94066
+    Title: "The Crown's Forging: The Smith-King"
+    Targets:
+      - Mob: A4_EMBERLORD
+        Count: 1
+  - Id: 94067
+    Title: "Gritt's Quota"
+  - Id: 94068
+    Title: Rail Rider
+  - Id: 94069
+    Title: No Fusion
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores

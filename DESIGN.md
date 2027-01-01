@@ -2261,21 +2261,29 @@ to the next, so a new player always knows where to go and never has to look up a
   Damned Sellswords, the Gatechain Collar from the Gate Hounds, the Jester's Cap from the Hell's Jesters, the Ash
   Duelist's Dirk from the Ash Duelists, the Turnkey's Gauntlets from the Iron Turnkey, the Duchess's Painted Wand from
   the Painted Duchess and the Executioner's Axe from the Pit Champion.
-- The Burning Deep (levels 79 to 84) has monsters of its own beside the Hellhounds, Cinder Fiends and Ember Skulls, and
-  all of them have cards. Every monster in the Deep strikes with fire. On the first floor, Hellfire Mules breathe fire
-  and Forge Bulls stun and cast Magnum Break. On the second, Slag Constructs guard against arrows and Magma Sprites cast
-  Fire Bolt. Pyre Knights on the first floor and Ashbound Ronin on the second spawn in smaller numbers and drop the
-  Deep's chase cards. Ashbound Ronin cast Fire Ball. The
-  Hellhound, Cinder Fiend and Ember Skull cards make the Brimstone set, and the Ember Skulls in the Ashen Cathedral drop
-  their card and strike with fire too. The Lava Golems and Nightmare Terrors have left the Deep; they still walk the
-  rifts, so their cards keep a source. The Deep's monsters also drop Molten Nails, Slag Ingots and Magma Sparks,
-  which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows. A rare monster on each floor
-  respawns slowly: the Slagforged Colossus on the first every 10 minutes and the Magma Matriarch on the second
-  every 15. The Slagforged Colossus strikes with fire, stuns and calls Forge Bulls at half HP; the Magma Matriarch
-  strikes with fire, casts Fire Ball and calls Magma Sprites at half HP. Each has a card of its own. Six uniques drop
+- The Burning Deep (levels 79 to 84) is a mine with a forge under it. In the mine (F1, npc/custom/burning_mine.txt) four
+  loaded ore carts go around a ring of rails all day. They hit for 15% of Max HP and throw whoever is in the way aside,
+  and three hits tip one over at any level. Empty ones take passengers from stop to stop, past the Hellhounds.
+  Hellhounds smell a player around a corner. Hellfire Mules are everywhere too, Forge Bulls at the coal face and the
+  sidings, and Kiln Knights, who throw slag, at the kilns.
+- In the forge (F2, burning_forge.txt) Magma Sprites drift together, and three that touch fuse into a Molten Mass, which
+  burns whoever is near it and breaks up into three sprites again. Cinder Fiends are everywhere, Slag Constructs, who
+  are Earth, on the casting floor, and Ashbound Ronin in two halls in the east.
+- The Slagforged Colossus (10 minutes) slams the ground in his pit, and throws rails below half his HP. A bell sends a
+  loaded cart down to him, for 5% of his HP if he's fighting. The Slag Wyrm (15 minutes) dives into the slag heap and
+  comes up under somebody, with three sprites. Her shell cracks at half her HP. The Emberlord (20 minutes, level 84)
+  blows sprites out of the fire below 60% of his HP, and a Mass that gets to him heals him. Below 30% he forges a blade,
+  which one hit with Water stops. Each always leaves a piece, and Bram, the apprentice, makes the Colossus Gauntlets,
+  the Wyrmscale Mantle, the Emberforged Hammer and the Smith's Regalia set from them and from the ore off the carts.
+- Sister Ilse's quest there, The Crown's Forging, tells what B. had made: the first king's crown and the nail that held
+  it on, melted down into a new one. Around the inside it says HEIR TO ALL OF IT, and it fits nobody. A quest's boss can
+  be called for free next to his or her place.
+- Every monster in the Deep strikes with fire and has a card. The Hellhound, Cinder Fiend and Ember Skull cards make the
+  Brimstone set; the Ember Skulls are in the Ashen Cathedral. The Deep's monsters also drop Molten Nails, Slag Ingots
+  and Magma Sparks, which Arrow Crafting turns into 40 Fire Arrows, 30 Steel Arrows and 30 Stun Arrows. Six uniques drop
   only there: the Hellfire Horseshoes from the Hellfire Mules, the Bullhorn Lance from the Forge Bulls, the Slagplate
   Hauberk from the Slag Constructs, the Magmaheart Wand from the Magma Sprites, the Slagforged Bulwark from the
-  Slagforged Colossus and the Serpentfire Bow from the Magma Matriarch.
+  Slagforged Colossus and the Serpentfire Bow from the Slag Wyrm.
 - The Pale Throne (levels 84 to 86) has monsters of its own, each with a card. Wailing Matrons strike with shadow and
   silence, Throne Guards strike with undeath and stun, and Grief Shades strike as ghosts and curse. Despairs spawn in
   smaller numbers and drop the Throne's chase card; they strike as ghosts, cast Soul Strike and make their targets see

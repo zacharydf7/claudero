@@ -213,8 +213,8 @@ OnInit:
 	// a4_fire01: Molten Nail
 	setarray .Cost31410, 60160, 10;	// Slagforged Colossus
 	// a4_fire02: Slag Ingot, Magma Spark
-	setarray .Cost31411, 60161, 15;	// Magma Matriarch
-	setarray .Cost31032, 60162, 5;	// Emberlord
+	setarray .Cost31411, 60161, 10;	// Slag Wyrm
+	setarray .Cost31032, 60162, 15;	// Emberlord
 	// a4_dun04: Widow's Lace, Grief Mote
 	setarray .Cost31412, 60163, 15;	// Pale Chamberlain
 	setarray .Cost31033, 60165, 10;	// Pale King

@@ -2535,6 +2535,64 @@ QuestInfoList[94061] = {
 	Summary = "Damned City"
 }
 
+-- The Burning Deep (npc/custom/burning_mine.txt and burning_forge.txt)
+QuestInfoList[94062] = {
+	Title = "The Crown's Forging: The Order Book",
+	Description = {
+		"Read five orders off the ore carts on the Burning Deep's first floor. Loaded carts go around the mine on the rails, and the rails spark 2 seconds before one comes by. Three hits tip one over, at any level. Click it within 20 seconds, and read the order chalked on it. Then return to Sister Ilse (132, 72)."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94063] = {
+	Title = "The Crown's Forging: The Special Load",
+	Description = {
+		"Defeat the Slagforged Colossus in the pit (46, 50), in the southwest of the Burning Deep's first floor. When he lifts both fists, get 5 cells away. The Signal Bell (58, 62) calls him if he isn't there, and while you're fighting him, it sends a loaded cart down at him. Then return to Sister Ilse (132, 72)."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94064] = {
+	Title = "The Crown's Forging: Bram's Chains",
+	Description = {
+		"Break Bram's chain off the three Wall Rings in his room on the Burning Deep's second floor: (10, 104), (10, 92) and (22, 92). Magma Sprites come the first time you touch each one. Put them out, and then click it again: it takes 5 seconds, and a hit interrupts you. Then talk to Bram (18, 100)."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94065] = {
+	Title = "The Crown's Forging: The Heap",
+	Description = {
+		"Defeat the Slag Wyrm in the slag heap (172, 40), in the south of the Burning Deep's second floor. When she dives, walk 3 cells from where you stand. If she isn't there, rake up the Warm Slag (150, 61). Then bring Bram (18, 100) his half of the mold."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94066] = {
+	Title = "The Crown's Forging: The Smith-King",
+	Description = {
+		"Defeat the Emberlord at his anvil (140, 202), in the north of the Burning Deep's second floor. Put out the sprites when he works the bellows. When he forges a blade, stop him within 15 seconds, with 8% of his HP in damage or one hit with Water. If he isn't there, strike the Great Anvil. Then return to Bram (18, 100)."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94067] = {
+	Title = "Gritt's Quota",
+	Description = {
+		"Bring Gritt (128, 108), on the Burning Deep's first floor, 30 Spilled Ore. A loaded ore cart that's tipped over leaves 5, for anybody to pick up, and three hits tip one over. What's in your storage counts, too."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94068] = {
+	Title = "Rail Rider",
+	Description = {
+		"Get into an Empty Cart at any of the five stops on the Burning Deep's first floor, and ride all the way around the mine to where you got in. Hellhounds wait at the stops, and they bite. Then return to Gritt (128, 108)."
+	},
+	Summary = "Burning Deep"
+}
+QuestInfoList[94069] = {
+	Title = "No Fusion",
+	Description = {
+		"Defeat 30 Magma Sprites on the Burning Deep's second floor while there's no Molten Mass within 14 cells of them. Three sprites within 2 cells of each other glow for 2 seconds and then fuse into one. Nothing takes back what you have, and your party's kills count. Then return to Bram (18, 100)."
+	},
+	Summary = "Burning Deep"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",

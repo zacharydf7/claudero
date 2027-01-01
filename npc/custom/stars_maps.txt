@@ -424,19 +424,20 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[412], 285, 275, 190; setarray $@StarSpotY[412], 123, 55, 268; $@StarSpots[103] = 3;
 	$@StarMaps$[52] = "a4_fire01"; $@StarNames$[52] = "Burning Deep F1";
 	$@StarRegion[52] = 4; $@StarHunt[52] = 500; $@StarTier[52] = 3;
-	$@StarMobs$[52] = " 31027 31372 31373 31025 31376 ";
-	$@StarQuests$[52] = "90303"; $@StarQuestCount[52] = 1;
+	$@StarMobs$[52] = " 31027 31372 31373 31376 ";
+	$@StarBosses$[52] = " 31410 ";
+	$@StarQuests$[52] = "90303 94062 94063 94064 94065 94066 94067 94068 94069"; $@StarQuestCount[52] = 9;
 	$@StarChests[52] = 2;
-	setarray $@StarSpotX[416], 199, 46, 229, 67; setarray $@StarSpotY[416], 233, 37, 64, 189; $@StarSpots[104] = 4;
-	setarray $@StarSpotX[420], 89, 247, 37; setarray $@StarSpotY[420], 243, 223, 233; $@StarSpots[105] = 3;
+	setarray $@StarSpotX[416], 68, 223, 20, 232; setarray $@StarSpotY[416], 244, 42, 57, 222; $@StarSpots[104] = 4;
+	setarray $@StarSpotX[420], 152, 201, 35; setarray $@StarSpotY[420], 236, 238, 232; $@StarSpots[105] = 3;
 	$@StarMaps$[53] = "a4_fire02"; $@StarNames$[53] = "Burning Deep F2";
 	$@StarRegion[53] = 4; $@StarHunt[53] = 500; $@StarTier[53] = 3;
-	$@StarMobs$[53] = " 31029 31374 31375 31027 31377 ";
-	$@StarBosses$[53] = " 31032 ";
-	$@StarQuests$[53] = "90303"; $@StarQuestCount[53] = 1;
+	$@StarMobs$[53] = " 31029 31375 31374 31377 ";
+	$@StarBosses$[53] = " 31411 31032 ";
+	$@StarQuests$[53] = "90303 94062 94063 94064 94065 94066 94067 94068 94069"; $@StarQuestCount[53] = 9;
 	$@StarChests[53] = 2;
-	setarray $@StarSpotX[424], 228, 137, 43, 200; setarray $@StarSpotY[424], 203, 17, 166, 99; $@StarSpots[106] = 4;
-	setarray $@StarSpotX[428], 163, 237, 218; setarray $@StarSpotY[428], 233, 141, 165; $@StarSpots[107] = 3;
+	setarray $@StarSpotX[424], 232, 137, 55, 122; setarray $@StarSpotY[424], 184, 17, 155, 218; $@StarSpots[106] = 4;
+	setarray $@StarSpotX[428], 202, 210, 150; setarray $@StarSpotY[428], 220, 139, 234; $@StarSpots[107] = 3;
 	$@StarMaps$[54] = "a4_dun02"; $@StarNames$[54] = "Damned City F2";
 	$@StarRegion[54] = 4; $@StarHunt[54] = 500; $@StarTier[54] = 3;
 	$@StarMobs$[54] = " 31813 31368 31370 31814 ";
@@ -2453,6 +2454,14 @@ function	script	F_StarData	{
 	$@StarQuestName$[94059] = "Lost Paperwork";
 	$@StarQuestName$[94060] = "The Last Dance";
 	$@StarQuestName$[94061] = "By Proxy";
+	$@StarQuestName$[94062] = "The Crown's Forging: The Order Book";
+	$@StarQuestName$[94063] = "The Crown's Forging: The Special Load";
+	$@StarQuestName$[94064] = "The Crown's Forging: Bram's Chains";
+	$@StarQuestName$[94065] = "The Crown's Forging: The Heap";
+	$@StarQuestName$[94066] = "The Crown's Forging: The Smith-King";
+	$@StarQuestName$[94067] = "Gritt's Quota";
+	$@StarQuestName$[94068] = "Rail Rider";
+	$@StarQuestName$[94069] = "No Fusion";
 	$@StarQuestName$[95001] = "The Huntmaster's Stores";
 	$@StarQuestName$[95002] = "Buried on the Ridge";
 	$@StarQuestName$[95003] = "Rimesmith's Steel";
@@ -2580,10 +2589,10 @@ a4_abbey02,249,275,0	duplicate(StarChest)	Treasure Chest#a4_abbey02_0	1324,8,8
 a4_abbey02,133,271,0	duplicate(StarChest)	Treasure Chest#a4_abbey02_1	1324,8,8
 a4_dun01,236,25,0	duplicate(StarChest)	Treasure Chest#a4_dun01_0	1324,8,8
 a4_dun01,285,123,0	duplicate(StarChest)	Treasure Chest#a4_dun01_1	1324,8,8
-a4_fire01,199,233,0	duplicate(StarChest)	Treasure Chest#a4_fire01_0	1324,8,8
-a4_fire01,89,243,0	duplicate(StarChest)	Treasure Chest#a4_fire01_1	1324,8,8
-a4_fire02,228,203,0	duplicate(StarChest)	Treasure Chest#a4_fire02_0	1324,8,8
-a4_fire02,163,233,0	duplicate(StarChest)	Treasure Chest#a4_fire02_1	1324,8,8
+a4_fire01,68,244,0	duplicate(StarChest)	Treasure Chest#a4_fire01_0	1324,8,8
+a4_fire01,152,236,0	duplicate(StarChest)	Treasure Chest#a4_fire01_1	1324,8,8
+a4_fire02,232,184,0	duplicate(StarChest)	Treasure Chest#a4_fire02_0	1324,8,8
+a4_fire02,202,220,0	duplicate(StarChest)	Treasure Chest#a4_fire02_1	1324,8,8
 a4_dun02,61,250,0	duplicate(StarChest)	Treasure Chest#a4_dun02_0	1324,8,8
 a4_dun02,130,260,0	duplicate(StarChest)	Treasure Chest#a4_dun02_1	1324,8,8
 a4_dun03,36,31,0	duplicate(StarChest)	Treasure Chest#a4_dun03_0	1324,8,8
