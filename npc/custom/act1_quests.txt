@@ -9,7 +9,7 @@
 //============================================================
 
 a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
-	setarray .@quests, 90001, 90002, 90003, 90004;
+	setarray .@quests, 90001, 90002, 90003, 90006;
 	setarray .@names$, "The Road Out", "The Rotwood Den", "The Pack Leader", "Missing Pilgrims";
 	mes "[Camp Elder]";
 	callfunc "F_WordGuest", 0;	// Word of Mouth (last_anvil.txt)
@@ -20,7 +20,8 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 				mes "You're carrying too much to take your reward. Make some room and come back.";
 				close;
 			}
-			callsub S_Reward, .@q;
+			if (!callsub(S_Reward, .@q))
+				close;
 			completequest .@quests[.@q];
 			callfunc "F_WhereNext";
 			close;
@@ -45,7 +46,7 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 		.@task$ = .@next < getarraysize(.@quests) ? "Your task (" + .@names$[.@next] + ")" : "";
 		switch (select(.@task$ + ":About the camp:Getting around:Loot:Elites:Crafting and charms:Marks:Leave")) {
 		case 1:
-			callsub S_Task, .@next;
+			callsub S_Task, .@next, .@quests[.@next];
 			close;
 		case 2:
 			mes "[Camp Elder]";
@@ -148,21 +149,20 @@ a1_camp,80,98,4	script	Camp Elder	1_M_PAY_ELDER,{
 	}
 	end;
 
-// S_Task <index>: starts quest <index> or reminds the player of it. A callsub gets its own .@ variables, so the
-// quest's ID comes from its index: the act's quests are numbered from 90001 in order.
+// S_Task <index>, <quest>: starts the quest or reminds the player of it.
 S_Task:
 	.@q = getarg(0);
-	.@quest = 90001 + .@q;
+	.@quest = getarg(1);
 	.@started = checkquest(.@quest) == 1;
 	mes "[Camp Elder]";
 	switch (.@q) {
 	case 0:
 		mes "The road south of camp, Greenwood Road, is crawling with pests. Nothing that will kill you, but they've " +
-			"cut us off from the rest of the woods. Thin them out: 20 of them should do.";
+			"cut us off from the rest of the woods. Thin them out: 10 of them should do.";
 		break;
 	case 1:
 		mes "There's a cave west of Spore Hollow, the Rotwood Den, where something has been nesting, and more poison " +
-			"comes out of it every week. Clear it out, 50 of them, and I'll teach you something you can't learn " +
+			"comes out of it every week. Clear it out, 25 of them, and I'll teach you something you can't learn " +
 			"anywhere else.";
 		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
 		break;
@@ -200,7 +200,7 @@ S_Task:
 		mes "Good. Come back to me when it's done. The quest window (Alt+U) keeps count for you.";
 	return;
 
-// S_Reward <index>: rewards the player for finishing quest <index>.
+// S_Reward <index>: rewards the player for finishing quest <index>. Returns false if they'd rather think about it.
 S_Reward:
 	switch (getarg(0)) {
 	case 0:
@@ -220,12 +220,16 @@ S_Reward:
 		getitem 60002, 1;	// Growth Shard
 		break;
 	case 2:
-		mes "So she's beaten, and our hunter can rest. He'd want you to have this.";
+		mes "So she's beaten, and our hunter can rest. He'd want you to have one of these.";
+		if (!callfunc("F_QuestChoice", 90003, 1, 20)) {
+			mes "[Camp Elder]";
+			mes "Take your time. They've been in that chest for years.";
+			return false;
+		}
 		getexp 5000, 3500;
-		callfunc "F_QuestReward", 90003, 1, 20;
 		break;
 	}
-	return;
+	return true;
 
 // Each player sees a "?" over the Elder when a finished quest waits to be handed in, else a "!" when the next quest
 // waits to be picked up, with a yellow dot on the minimap. The first condition that holds is shown.
@@ -237,13 +241,12 @@ OnInit:
 		"(checkquest(90003) == 1 && checkquest(90003, HUNTING) == 2)";
 	questinfo QTYPE_QUEST, QMARK_YELLOW,
 		"checkquest(90001) == -1 || (checkquest(90001) == 2 && checkquest(90002) == -1) || " +
-		"(checkquest(90002) == 2 && checkquest(90003) == -1) || (checkquest(90003) == 2 && checkquest(90004) == -1)";
+		"(checkquest(90002) == 2 && checkquest(90003) == -1) || (checkquest(90003) == 2 && checkquest(90006) == -1)";
 	end;
 
 // Characters who had beaten the Moonlit Lady, or finished Beneath the Woods, the Elder's fourth quest before the
 // Moonlit Vigil (#203) took its place, keep the Lady's court and the next act: at login the Vigil counts as done for
-// them. Sister Avel starts the Vigil's second step as she finishes its first, so no one who has begun it since
-// passes this check. The login event can run before the quest log has loaded, when every quest reads -1 and a
+// them. The login event can run before the quest log has loaded, when every quest reads -1 and a
 // setquest would save over the log, so a character with no Road Out is left alone: everyone this is for has one.
 // The check runs once per character (A1VigilChecked), at its first login with its quest log loaded, so nobody who
 // reaches the court or the Lady later some other way, such as a Warp Portal, loses the Vigil to it.
@@ -254,9 +257,9 @@ OnPCLoginEvent:
 	if (checkquest(90001) == -1 || A1VigilChecked)
 		end;
 	A1VigilChecked = 1;
-	if (checkquest(90005) != -1 || (checkquest(90004) != 2 && !A2Open))
+	if (checkquest(90005) != -1 || checkquest(90006) != -1 || (checkquest(90004) != 2 && !A2Open))
 		end;
-	for (.@q = 90004; .@q <= 90012; .@q++) {
+	for (.@q = 90006; .@q <= 90012; .@q += 2) {
 		if (checkquest(.@q) == -1)
 			setquest .@q;
 		if (checkquest(.@q) == 1)

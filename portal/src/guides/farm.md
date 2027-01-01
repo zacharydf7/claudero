@@ -29,10 +29,10 @@ the farm gives 20% more base EXP and drops.
 
 ## A Bad Season
 
-Farmer Hale stands in the farmyard in the middle of the farm and has five tasks for you, one at a time: deliver three
-lunches, follow a trail of spilled grain, take a ledger from the gang's camp without being seen, find out what they've
-been feeding, and deal with it. They pay in Harvest Baskets, a piece of gear and Bronze Keys, and the last also gives an
-Album Page and, once for your account, 300 Legacy XP.
+Farmer Hale stands in the farmyard in the middle of the farm and has four tasks for you, one at a time: deliver three
+lunches and follow a trail of spilled grain, take a ledger from the gang's camp without being seen, find out what they've
+been feeding, and deal with it. They pay in Harvest Baskets, a piece of gear and Bronze Keys, and the last also gives the
+farmer's own unique hat, an Album Page and, once for your account, 300 Legacy XP.
 
 Sneaking into the camp is easier than it sounds. Stay three cells away from every cutpurse. If one notices you, back
 off. The third time, the ledger is locked away until you've left the camp.
@@ -51,11 +51,11 @@ ore, and sometimes his claw.
 ## Side quests
 
 - **Lost Ducklings:** Posy, at the foot of the pier, wants her five ducklings back. They're marked on your map. She made
-  you a hat.
-- **Straw Men:** Mabel, at the edge of the orchard, needs 10 Shells and 10 Clovers for three scarecrows, and someone to
+  you a hat, and there's a pet egg in it for you too.
+- **Straw Men:** Mabel, at the edge of the orchard, needs 5 Shells and 5 Clovers for three scarecrows, and someone to
   stand them up. She makes hats too.
-- **Whack-a-Mole:** the farmhand at the gate wants 10 moles beaten, each within 5 seconds of coming up. It pays his
-  Molehide Gloves (DEX +1, +3% damage against Brutes).
+- **Whack-a-Mole:** the farmhand at the gate wants 5 moles beaten, each within 5 seconds of coming up. It pays a costume:
+  his goggles.
 
-Lost Ducklings opens up once you've finished the Trail Warden's first two tasks on Greenwood Road or reached level 12,
-and the other two once you've delivered the lunches or reached level 8. The [Quests page](/quests) tracks them all.
+Lost Ducklings opens up once you've finished the Trail Warden's first task on Greenwood Road or reached level 12,
+and the other two once you've finished Farmer Hale's first task or reached level 8. The [Quests page](/quests) tracks them all.

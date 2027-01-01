@@ -427,3 +427,115 @@ achievement_tbl[290028] = {
 	reward = { title = 1127 },
 	score = 20
 }
+
+-- The title for Mossgate Gardens (npc/custom/mossgate.txt)
+achievement_tbl[290029] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Lap Leader",
+	content = {
+		summary = "Nobody was behind you. You checked.",
+		details = "Finish Once Around, Pip's race around Mossgate Gardens."
+	},
+	resource = { [1] = { text = "Win Pip's race around Mossgate Gardens" } },
+	reward = { title = 1128 },
+	score = 20
+}
+
+-- The title for Wolfrun Hills (npc/custom/wolfrun_hills.txt), for letting the wolf go
+achievement_tbl[290030] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Wolf Friend",
+	content = {
+		summary = "They counted you in.",
+		details = "Defeat the Pack Leader in the Wolfrun Hills, then pull the arrowhead and let her go."
+	},
+	resource = { [1] = { text = "Let the Pack Leader go" } },
+	reward = { title = 1129 },
+	score = 20
+}
+
+-- The title for Wolfrun Hills (npc/custom/wolfrun_hills.txt), for the wolf's pelt
+achievement_tbl[290031] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Wolfsbane",
+	content = {
+		summary = "The hills are quieter now.",
+		details = "Defeat the Pack Leader in the Wolfrun Hills, then take her pelt for the bounty."
+	},
+	resource = { [1] = { text = "Take the Pack Leader's pelt" } },
+	reward = { title = 1130 },
+	score = 20
+}
+
+-- The title for the Haunted Woods (npc/custom/haunted_woods.txt)
+achievement_tbl[290032] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Midnight Rider",
+	content = {
+		summary = "He had a horse. You had a head.",
+		details = "Finish Ride at Midnight, the stablehand's quest in the Haunted Woods."
+	},
+	resource = { [1] = { text = "Finish Ride at Midnight" } },
+	reward = { title = 1131 },
+	score = 20
+}
+
+-- The title for The Hermit's Riddles in the Moonlit Hollows (npc/custom/moonlit_hollows.txt)
+achievement_tbl[290033] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Morning Person",
+	content = {
+		summary = "Not to the moon. To the morning.",
+		details = "Finish The Hermit's Riddles in the Moonlit Hollows."
+	},
+	resource = { [1] = { text = "Finish The Hermit's Riddles" } },
+	reward = { title = 1132 },
+	score = 20
+}
+
+-- The title for the Hangman's Grove (npc/custom/hangmans_grove.txt), for the rope
+achievement_tbl[290034] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Hanging Judge",
+	content = {
+		summary = "You found a procedure.",
+		details = "Finish Dead to Rights in the Hangman's Grove, and give Magistrate Thale the rope."
+	},
+	resource = { [1] = { text = "Give Magistrate Thale the rope" } },
+	reward = { title = 1133 },
+	score = 20
+}
+
+-- The title for the Hangman's Grove (npc/custom/hangmans_grove.txt), for the names
+achievement_tbl[290035] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "The Witness",
+	content = {
+		summary = "Every name, out loud.",
+		details = "Finish Dead to Rights in the Hangman's Grove, and have Magistrate Thale read out the names."
+	},
+	resource = { [1] = { text = "Have Magistrate Thale read out the names" } },
+	reward = { title = 1134 },
+	score = 20
+}

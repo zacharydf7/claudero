@@ -64,8 +64,8 @@ class ItemUseTests(unittest.TestCase):
                       self.rows('sources', 60488))
 
     def test_written_file_should_list_quest_hand_ins_and_rewards_when_given_quest_items(self):
-        self.assertIn({'how': 'Quest', 'where': "Camp Cook, Hunter's Rest", 'name': 'Spoiled Rations', 'amount': 10},
-                      self.rows('uses', 6249))
+        self.assertIn({'how': 'Quest', 'where': 'Tam, Greenwood Road', 'name': 'Lucky Charm', 'amount': 3},
+                      self.rows('uses', 705))
         self.assertIn({'how': 'Quest', 'where': "Camp Elder, Hunter's Rest", 'name': 'The Road Out', 'amount': 10},
                       self.rows('sources', 60010))
 

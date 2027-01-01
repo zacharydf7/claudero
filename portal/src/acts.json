@@ -11,10 +11,10 @@
      "giver": "Camp Elder",
      "place": "Hunter's Rest",
      "area": "Greenwood Road",
-     "description": "The Camp Elder wants the road south of Hunter's Rest made safe. Defeat 20 monsters on Greenwood Road, then return to the Camp Elder.",
+     "description": "The Camp Elder wants the road south of Hunter's Rest made safe. Defeat 10 monsters on Greenwood Road, then return to the Camp Elder.",
      "targets": [
       {
-       "count": 20,
+       "count": 10,
        "map": "Greenwood Road"
       }
      ],
@@ -29,10 +29,10 @@
      "giver": "Camp Elder",
      "place": "Hunter's Rest",
      "area": "Rotwood Den",
-     "description": "Something has made a nest of the cave west of Spore Hollow. Defeat 50 monsters in the Rotwood Den, then return to the Camp Elder.",
+     "description": "Something has made a nest of the cave west of Spore Hollow. Defeat 25 monsters in the Rotwood Den, then return to the Camp Elder.",
      "targets": [
       {
-       "count": 50,
+       "count": 25,
        "map": "Rotwood Den"
       }
      ],
@@ -58,34 +58,25 @@
      "counters": []
     },
     {
-     "id": 90004,
+     "id": 90006,
      "title": "Missing Pilgrims",
      "kind": "main",
      "daily": null,
      "giver": "Camp Elder",
      "place": "Hunter's Rest",
      "area": "Moonlit Hollows",
-     "description": "Pilgrims who went down into the Moonlit Hollows, past the Haunted Woods, haven't come back. Talk to Sister Avel at Pilgrim's Rest, just inside the Hollows' entrance.",
-     "targets": [],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 90005,
-     "title": "Lights in the Water",
-     "kind": "main",
-     "daily": null,
-     "giver": "Sister Avel",
-     "place": "Moonlit Hollows F1",
-     "area": "Moonlit Hollows",
-     "description": "Sister Avel's missing pilgrims went down along the water of the Hollows' flooded cave. Defeat 30 Moon Jellies and 20 Mire Kappas, ask the Kappa Elder on his island in the kappas' pool about the pilgrims, then return to Sister Avel.",
+     "description": "Seven pilgrims went down into the Moonlit Hollows, past the Haunted Woods, and haven't come back. Sister Avel at Pilgrim's Rest, just inside the entrance, knows more. In the flooded cave, defeat 15 Moon Jellies, 10 Mire Kappas and the Giant Dragonfly, and ask the Kappa Elder, on his island in the kappas' pool, about the pilgrims. Then return to Sister Avel. When the Dragonfly's wings buzz louder, step aside.",
      "targets": [
       {
-       "count": 30,
+       "count": 1,
+       "mob": 31012
+      },
+      {
+       "count": 15,
        "mob": 31163
       },
       {
-       "count": 20,
+       "count": 10,
        "mob": 31010
       }
      ],
@@ -100,39 +91,25 @@
      ]
     },
     {
-     "id": 90006,
-     "title": "The Dragonfly",
-     "kind": "main",
-     "daily": null,
-     "giver": "Sister Avel",
-     "place": "Moonlit Hollows F1",
-     "area": "Moonlit Hollows",
-     "description": "A Giant Dragonfly hunts over the water of the flooded cave. Defeat it, stepping aside when its wings buzz louder, then return to Sister Avel.",
-     "targets": [
-      {
-       "count": 1,
-       "mob": 31012
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 90007,
+     "id": 90008,
      "title": "The Roll Call",
      "kind": "main",
      "daily": null,
      "giver": "Sister Avel",
      "place": "Moonlit Hollows F1",
      "area": "Moonlit Hollows",
-     "description": "The pilgrims' trail leads down to the sunken gaol. Defeat 30 Drowned Prisoners and 30 Chained Mourners, ask the Ghostly Clerk in the cell block about the pilgrims, then return to Sister Avel.",
+     "description": "The pilgrims were taken down into the Hollows' gaol. Defeat 15 Drowned Prisoners, 15 Chained Mourners and the Deadeye Warden, and ask the Ghostly Clerk, in the gaol's west, whether anyone wrote the pilgrims down. Then return to Sister Avel. When the Warden takes aim, get a wall between you.",
      "targets": [
       {
-       "count": 30,
+       "count": 1,
+       "mob": 31170
+      },
+      {
+       "count": 15,
        "mob": 31067
       },
       {
-       "count": 30,
+       "count": 15,
        "mob": 31071
       }
      ],
@@ -147,47 +124,6 @@
      ]
     },
     {
-     "id": 90008,
-     "title": "The Watch Post",
-     "kind": "main",
-     "daily": null,
-     "giver": "Sister Avel",
-     "place": "Moonlit Hollows F1",
-     "area": "Moonlit Hollows",
-     "description": "The Deadeye Warden watches over the gaol. Defeat it, breaking its line of sight when it takes aim, then return to Sister Avel.",
-     "targets": [
-      {
-       "count": 1,
-       "mob": 31170
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 90009,
-     "title": "The Moon Cult",
-     "kind": "main",
-     "daily": null,
-     "giver": "Sister Avel",
-     "place": "Moonlit Hollows F1",
-     "area": "Moonlit Hollows",
-     "description": "Defeat 40 Moon Acolytes in the moon shrine, then bring Sister Avel 10 Moonstone Chips from the Moonstone Sentinels.",
-     "targets": [
-      {
-       "count": 40,
-       "mob": 31070
-      }
-     ],
-     "items": [
-      [
-       60072,
-       10
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 90010,
      "title": "The Shrine Seal",
      "kind": "main",
@@ -195,32 +131,40 @@
      "giver": "Sister Avel",
      "place": "Moonlit Hollows F1",
      "area": "Moonlit Hollows",
-     "description": "The Crypt Warden carries the Shrine Seal, which opens the door to the Lady's court. Defeat it and take the seal.",
+     "description": "The Lady's court is sealed, and the Crypt Warden in the moon cult's shrine carries the seal. Defeat 20 Moon Acolytes and the Crypt Warden, and the door to the court opens for you.",
      "targets": [
       {
        "count": 1,
        "mob": 31172
+      },
+      {
+       "count": 20,
+       "mob": 31070
       }
      ],
      "items": [],
      "counters": []
     },
     {
-     "id": 90011,
-     "title": "The Court",
+     "id": 90012,
+     "title": "The Moonlit Lady",
      "kind": "main",
      "daily": null,
      "giver": "Sister Avel",
      "place": "Moonlit Hollows F1",
      "area": "Moonlit Hollows",
-     "description": "Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren by the tea house in the southwest, then return to Sister Avel.",
+     "description": "The Moonlit Lady keeps the pilgrims in her court, to dance for her forever. Find Brother Oren, who hides by the tea house in the court's southwest, and defeat 15 Moon Foxes, 10 Lady's Sworn and the Moonlit Lady. Then tell the ranger captain at Pilgrim's Rest. Sister Avel owes you a reward for the Shrine Seal.",
      "targets": [
       {
-       "count": 30,
+       "count": 1,
+       "mob": 31001
+      },
+      {
+       "count": 15,
        "mob": 31072
       },
       {
-       "count": 20,
+       "count": 10,
        "mob": 31169
       }
      ],
@@ -233,64 +177,6 @@
        "bits": false
       }
      ]
-    },
-    {
-     "id": 90012,
-     "title": "The Moonlit Lady",
-     "kind": "main",
-     "daily": null,
-     "giver": "Sister Avel",
-     "place": "Moonlit Hollows F1",
-     "area": "Moonlit Hollows",
-     "description": "Defeat the Moonlit Lady in her court, in the north-west of the fourth floor, then tell the ranger captain at Pilgrim's Rest.",
-     "targets": [
-      {
-       "count": 1,
-       "mob": 31001
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91001,
-     "title": "Spoiled Rations",
-     "kind": "side",
-     "daily": null,
-     "giver": "Camp Cook",
-     "place": "Hunter's Rest",
-     "area": "Greenwood Road",
-     "description": "The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets of Greenwood Road or the Brook Toads of Fallowfield Farms, off its west side.",
-     "targets": [],
-     "items": [
-      [
-       6249,
-       10
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91002,
-     "title": "The Herbalist's Satchel",
-     "kind": "side",
-     "daily": null,
-     "giver": "Herbalist",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "The Herbalist needs spores for his remedies. Bring him 20 Mushroom Spores and 10 Poison Spores from Spore Hollow and the Rotwood Den.",
-     "targets": [],
-     "items": [
-      [
-       921,
-       20
-      ],
-      [
-       7033,
-       10
-      ]
-     ],
-     "counters": []
     },
     {
      "id": 91003,
@@ -369,128 +255,6 @@
      "counters": []
     },
     {
-     "id": 91007,
-     "title": "The Fletcher's Order",
-     "kind": "side",
-     "daily": null,
-     "giver": "Fletcher",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Hangman's Grove, north of the Haunted Woods.",
-     "targets": [],
-     "items": [
-      [
-       920,
-       20
-      ],
-      [
-       948,
-       10
-      ],
-      [
-       907,
-       15
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91008,
-     "title": "The Lost Expedition",
-     "kind": "side",
-     "daily": null,
-     "giver": "Scholar",
-     "place": "Haunted Woods",
-     "area": "Moonlit Hollows",
-     "description": "An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Pages",
-       "count": 3,
-       "label": "pages",
-       "bits": true
-      }
-     ]
-    },
-    {
-     "id": 91009,
-     "title": "The Stolen Stash",
-     "kind": "side",
-     "daily": null,
-     "giver": "Forager",
-     "place": "Mossgate Gardens",
-     "area": "Mossgate Gardens",
-     "description": "Nutthieves raided the Forager's winter stash in Mossgate Gardens, past the southeast end of Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager.",
-     "targets": [],
-     "items": [
-      [
-       60044,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91010,
-     "title": "Lights Out",
-     "kind": "side",
-     "daily": null,
-     "giver": "Woodcutter",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, who keeps to the north-west of the hollow's middle, then return to the Woodcutter.",
-     "targets": [
-      {
-       "count": 15,
-       "mob": 31135
-      },
-      {
-       "count": 1,
-       "mob": 31142
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91011,
-     "title": "Cutpurses on the Road",
-     "kind": "side",
-     "daily": null,
-     "giver": "Peddler",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 of them at Fallowfield Farms, off the road's west side, then return to the Peddler.",
-     "targets": [
-      {
-       "count": 10,
-       "mob": 31124
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91012,
-     "title": "Silk for the Weaver",
-     "kind": "side",
-     "daily": null,
-     "giver": "Weaver",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 5 Briar Silk from the Briar Spiders.",
-     "targets": [],
-     "items": [
-      [
-       60040,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 91013,
      "title": "The Last Shift: Laid to Rest",
      "kind": "side",
@@ -498,10 +262,10 @@
      "giver": "Old Prospector",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it.",
+     "description": "The Old Prospector's crew never made it out of the Rotwood Den. Defeat 5 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it.",
      "targets": [
       {
-       "count": 10,
+       "count": 5,
        "mob": 31147
       },
       {
@@ -513,84 +277,24 @@
      "counters": []
     },
     {
-     "id": 91014,
-     "title": "Chitin for the Shieldwright",
-     "kind": "side",
-     "daily": null,
-     "giver": "Shieldwright",
-     "place": "Rotwood Den",
-     "area": "Rotwood Den",
-     "description": "The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants. His forge is at the top of the Old Dig, the western cave.",
-     "targets": [],
-     "items": [
-      [
-       60045,
-       12
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91015,
-     "title": "Poachers in the Hills",
-     "kind": "side",
-     "daily": null,
-     "giver": "Game Warden",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Poachers have moved into Wolfrun Hills. Defeat 4 Poachers, 6 Poacher Trappers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint.",
-     "targets": [
-      {
-       "count": 4,
-       "mob": 31158
-      },
-      {
-       "count": 1,
-       "mob": 31160
-      },
-      {
-       "count": 6,
-       "mob": 31551
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91016,
-     "title": "Mending the Cairns",
-     "kind": "side",
-     "daily": null,
-     "giver": "Stonecutter",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 4 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint.",
-     "targets": [],
-     "items": [
-      [
-       60048,
-       4
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 91017,
-     "title": "The Crypt Warden",
+     "title": "The Lost Expedition",
      "kind": "side",
      "daily": null,
      "giver": "Scholar",
      "place": "Haunted Woods",
-     "area": "Moonlit Hollows F3",
-     "description": "The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 20 to 30 minutes. Defeat it and return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods.",
-     "targets": [
-      {
-       "count": 1,
-       "mob": 31172
-      }
-     ],
+     "area": "Moonlit Hollows",
+     "description": "An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache. Then return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods.",
+     "targets": [],
      "items": [],
-     "counters": []
+     "counters": [
+      {
+       "var": "A1Pages",
+       "count": 3,
+       "label": "pages",
+       "bits": true
+      }
+     ]
     },
     {
      "id": 91018,
@@ -681,24 +385,6 @@
      "later": 6
     },
     {
-     "id": 91022,
-     "title": "First Steps: The Gate",
-     "kind": "side",
-     "daily": null,
-     "giver": "Trail Warden",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "Defeat 10 Dew Slimes by the camp's gate and along Greenwood Road, then return to the Trail Warden by the gate.",
-     "targets": [
-      {
-       "count": 10,
-       "mob": 31117
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
      "id": 91023,
      "title": "First Steps: One at a Time",
      "kind": "side",
@@ -706,29 +392,15 @@
      "giver": "Trail Warden",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Defeat 10 Hedge Piglets in the meadows in the south of Greenwood Road, then return to the Trail Warden. Their friends come to help, so fight one at a time.",
+     "description": "The Trail Warden at the camp's gate teaches new hunters their first steps. Defeat 5 Dew Slimes around the gate and 5 Hedge Piglets in the southern meadows, one at a time: hit one and the others nearby help it. Then return to him.",
      "targets": [
       {
-       "count": 10,
+       "count": 5,
        "mob": 31119
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91024,
-     "title": "First Steps: Elements",
-     "kind": "side",
-     "daily": null,
-     "giver": "Trail Warden",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "Defeat 10 Dust Moths in the flower fields in the middle of Greenwood Road, then return to the Trail Warden. They're Wind, so Earth hurts them most.",
-     "targets": [
+      },
       {
-       "count": 10,
-       "mob": 31120
+       "count": 5,
+       "mob": 31117
       }
      ],
      "items": [],
@@ -742,30 +414,17 @@
      "giver": "Trail Warden",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Bring the Trail Warden 5 Nettle Stingers from the Nettle Wasps around the hives, up the west side of Greenwood Road. He'll show you how to cure poison.",
-     "targets": [],
+     "description": "Every element has a weakness, and every poison has a cure. Defeat 5 Dust Moths in the flower fields in the middle of Greenwood Road, and bring the Trail Warden 3 Nettle Stingers from the wasps around the hives in the west. He shows you what to do about poison.",
+     "targets": [
+      {
+       "count": 5,
+       "mob": 31120
+      }
+     ],
      "items": [
       [
        60039,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91026,
-     "title": "First Steps: The Warden's Whistle",
-     "kind": "side",
-     "daily": null,
-     "giver": "Trail Warden",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "A Grove Monkey has run off with the Trail Warden's whistle. Get it back from the monkeys at the woodland's edge, in the north of Greenwood Road.",
-     "targets": [],
-     "items": [
-      [
-       60334,
-       1
+       3
       ]
      ],
      "counters": []
@@ -778,14 +437,19 @@
      "giver": "Trail Warden",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Defeat the Old Tusker in the meadow in the southeast of Greenwood Road, then return to the Trail Warden. When he paws the ground, step aside.",
+     "description": "A Grove Monkey in the north of Greenwood Road has the Trail Warden's whistle: get it back. And defeat the Old Tusker in the meadow in the southeast, stepping aside when he paws the ground. Then return to the Trail Warden.",
      "targets": [
       {
        "count": 1,
        "mob": 31129
       }
      ],
-     "items": [],
+     "items": [
+      [
+       60334,
+       1
+      ]
+     ],
      "counters": []
     },
     {
@@ -796,7 +460,7 @@
      "giver": "Trail Warden",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Defeat the Briar Matron in the thorns in the northeast of Greenwood Road, then return to the Trail Warden. Bring Green Herbs.",
+     "description": "Bring Green Herbs, and defeat the Briar Matron in the thorns in the northeast of Greenwood Road. Then return to the Trail Warden. He has his old boots for whoever beats her.",
      "targets": [
       {
        "count": 1,
@@ -814,10 +478,10 @@
      "giver": "Beekeeper",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Nettle Wasps have taken the Beekeeper's hives on Greenwood Road. Defeat 30 of them and smoke out the three marked hives, then return to her.",
+     "description": "Nettle Wasps have taken the Beekeeper's hives on Greenwood Road. Defeat 15 of them and smoke out the three marked hives, then return to her.",
      "targets": [
       {
-       "count": 30,
+       "count": 15,
        "mob": 31123
       }
      ],
@@ -832,42 +496,6 @@
      ]
     },
     {
-     "id": 91030,
-     "title": "Monkey Business",
-     "kind": "side",
-     "daily": null,
-     "giver": "Trinket Seller",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "The Grove Monkeys in the north of Greenwood Road stole the Trinket Seller's stock. Get back 5 Stolen Trinkets from them.",
-     "targets": [],
-     "items": [
-      [
-       60335,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91031,
-     "title": "Gourd Gathering",
-     "kind": "side",
-     "daily": null,
-     "giver": "Pumpkin Farmer",
-     "place": "Haunted Woods",
-     "area": "Haunted Woods",
-     "description": "Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance.",
-     "targets": [],
-     "items": [
-      [
-       60370,
-       15
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 91032,
      "title": "Lucky Charm",
      "kind": "side",
@@ -875,7 +503,7 @@
      "giver": "Tam",
      "place": "Greenwood Road",
      "area": "Greenwood Road",
-     "description": "Tam, by the camp's gate on Greenwood Road, wants to make you a charm. Catch 3 Lucky Hares and bring him 3 Clovers.",
+     "description": "Tam, by the camp's gate on Greenwood Road, wants a friend for his Lucky Hare. Catch 3 of them and bring him 3 Clovers, and one of her babies is yours.",
      "targets": [
       {
        "count": 3,
@@ -904,26 +532,6 @@
      "counters": []
     },
     {
-     "id": 91034,
-     "title": "The Tusker's Grudge",
-     "kind": "side",
-     "daily": null,
-     "giver": "Old Hunter",
-     "place": "Greenwood Road",
-     "area": "Greenwood Road",
-     "description": "Defeat the Old Tusker on Greenwood Road without his charge ever hitting you, then return to the Old Hunter. If the charge hits you, wait for him to come back.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Grudge",
-       "count": 1,
-       "label": "grudge",
-       "bits": false
-      }
-     ]
-    },
-    {
      "id": 91035,
      "title": "The Survey: Sleepy Spores",
      "kind": "side",
@@ -931,93 +539,36 @@
      "giver": "Mycologist",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first.",
+     "description": "Bring the Mycologist 8 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first. Then lie down in the Sleepy Hermit's ring of caps in the east and tell him what you dreamed.",
      "targets": [],
      "items": [
       [
        60347,
-       10
+       8
       ]
      ],
      "counters": []
     },
     {
-     "id": 91036,
-     "title": "The Survey: A Bad Bite",
+     "id": 91037,
+     "title": "The Survey: Bites and Screams",
      "kind": "side",
      "daily": null,
      "giver": "Mycologist",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "Defeat 15 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and throw off poison three times while you are there. Green Herbs cure it. Then return to the Mycologist.",
+     "description": "Defeat 8 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and 5 Shriekroots in the root tangle in the south, then return to the Mycologist. The roaches' bite is poison, and Green Herbs cure it. The Shriekroots' scream stuns, so let them scream before you step in.",
      "targets": [
       {
-       "count": 15,
+       "count": 5,
+       "mob": 31137
+      },
+      {
+       "count": 8,
        "mob": 31132
       }
      ],
      "items": [],
-     "counters": [
-      {
-       "var": "A1Cures",
-       "count": 3,
-       "label": "cures",
-       "bits": false
-      }
-     ]
-    },
-    {
-     "id": 91037,
-     "title": "The Survey: Let Them Scream",
-     "kind": "side",
-     "daily": null,
-     "giver": "Mycologist",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. Their scream stuns, so let them scream before you step in.",
-     "targets": [
-      {
-       "count": 10,
-       "mob": 31137
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91038,
-     "title": "The Survey: Hard Shells",
-     "kind": "side",
-     "daily": null,
-     "giver": "Mycologist",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Defeat 5 Pearl Snails in the spring in the middle of Spore Hollow, then return to the Mycologist. Magic slips right through their shells.",
-     "targets": [
-      {
-       "count": 5,
-       "mob": 31140
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91039,
-     "title": "The Survey: Out of the Dark",
-     "kind": "side",
-     "daily": null,
-     "giver": "Mycologist",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Bring the Mycologist 10 Bat Wings from the Hollow Bats in the west of Spore Hollow. They are Dark, so Holy hurts them most.",
-     "targets": [],
-     "items": [
-      [
-       7006,
-       10
-      ]
-     ],
      "counters": []
     },
     {
@@ -1028,15 +579,26 @@
      "giver": "Mycologist",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "Defeat the Bloodwing by the sinkhole in the west of Spore Hollow, then return to the Mycologist. When it screeches, step off your spot.",
+     "description": "Defeat 3 Pearl Snails in the spring in the middle of Spore Hollow and band 5 Hollow Bats in the west: get a kit from the Bat-Watcher there and use it beside them. Then defeat the Bloodwing by the sinkhole in the west, and return to the Mycologist. When it screeches, step off your spot.",
      "targets": [
       {
        "count": 1,
        "mob": 31141
+      },
+      {
+       "count": 3,
+       "mob": 31140
       }
      ],
      "items": [],
-     "counters": []
+     "counters": [
+      {
+       "var": "A1Bats",
+       "count": 5,
+       "label": "bats",
+       "bits": false
+      }
+     ]
     },
     {
      "id": 91041,
@@ -1064,7 +626,7 @@
      "giver": "Lamplighter",
      "place": "Spore Hollow",
      "area": "Spore Hollow",
-     "description": "Light the five dead lanterns along the paths of Spore Hollow with 4 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust.",
+     "description": "Light the five dead lanterns along the paths of Spore Hollow with 2 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust.",
      "targets": [],
      "items": [],
      "counters": [
@@ -1073,97 +635,6 @@
        "count": 5,
        "label": "lanterns",
        "bits": true
-      }
-     ]
-    },
-    {
-     "id": 91043,
-     "title": "Pearls of the Spring",
-     "kind": "side",
-     "daily": null,
-     "giver": "Nerina",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Defeat 10 Pearl Snails in the spring in the middle of Spore Hollow and bring Nerina 5 Pearl Shells.",
-     "targets": [
-      {
-       "count": 10,
-       "mob": 31140
-      }
-     ],
-     "items": [
-      [
-       60349,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91044,
-     "title": "Quiet, Please",
-     "kind": "side",
-     "daily": null,
-     "giver": "Wandering Bard",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. Their scream stuns, so let them scream before you step in.",
-     "targets": [
-      {
-       "count": 20,
-       "mob": 31137
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
-     "id": 91045,
-     "title": "Sweet Dreams",
-     "kind": "side",
-     "daily": null,
-     "giver": "Sleepy Hermit",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Bring the Sleepy Hermit in Spore Hollow 15 Spore Caps. Then let a Capspore put you to sleep, and tell him what you dreamed. They will not do it during a Glow Bloom.",
-     "targets": [],
-     "items": [
-      [
-       60347,
-       15
-      ]
-     ],
-     "counters": [
-      {
-       "var": "A1Dream",
-       "count": 2,
-       "label": "dream",
-       "bits": false
-      }
-     ]
-    },
-    {
-     "id": 91046,
-     "title": "Bat Census",
-     "kind": "side",
-     "daily": null,
-     "giver": "Bat-Watcher",
-     "place": "Spore Hollow",
-     "area": "Spore Hollow",
-     "description": "Get Hollow Bats in the west of Spore Hollow below 30% of their HP, then use the Banding Kit beside them. Band ten, defeat the Bloodwing, and return to the Bat-Watcher.",
-     "targets": [
-      {
-       "count": 1,
-       "mob": 31141
-      }
-     ],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Bats",
-       "count": 10,
-       "label": "bats",
-       "bits": false
       }
      ]
     },
@@ -1201,29 +672,6 @@
      "counters": []
     },
     {
-     "id": 91049,
-     "title": "The Woodsman's Axe",
-     "kind": "side",
-     "daily": null,
-     "giver": "Woodcutter's Ghost",
-     "place": "Haunted Woods",
-     "area": "Haunted Woods",
-     "description": "Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, around his cabin or in the Hangman's Grove. Then return to the woodcutter's ghost at his cabin in the west.",
-     "targets": [
-      {
-       "count": 20,
-       "mob": 31099
-      }
-     ],
-     "items": [
-      [
-       60369,
-       1
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 91050,
      "title": "Follow the Candles",
      "kind": "side",
@@ -1251,10 +699,10 @@
      "giver": "Ghost-Hunter",
      "place": "Haunted Woods",
      "area": "Haunted Woods",
-     "description": "Defeat 5 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite, but only once every Wisp it sheds is gone, and return to the ghost-hunter by the south entrance of the Haunted Woods.",
+     "description": "Defeat 3 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite with none of its Wisps left, and return to the ghost-hunter by the south entrance of the Haunted Woods.",
      "targets": [
       {
-       "count": 5,
+       "count": 3,
        "mob": 31109
       }
      ],
@@ -1275,24 +723,6 @@
      "counters": []
     },
     {
-     "id": 91053,
-     "title": "The Wolfrun Hunt: Thin and Desperate",
-     "kind": "side",
-     "daily": null,
-     "giver": "Ranger Captain",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 15 Hill Wolves, then return to her.",
-     "targets": [
-      {
-       "count": 15,
-       "mob": 31153
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
      "id": 91054,
      "title": "The Wolfrun Hunt: Snares",
      "kind": "side",
@@ -1300,15 +730,22 @@
      "giver": "Ranger Captain",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers and Poacher Trappers.",
-     "targets": [],
-     "items": [
-      [
-       60377,
-       10
-      ]
+     "description": "The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 8 Hill Wolves and break 6 poacher snares: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to her.",
+     "targets": [
+      {
+       "count": 8,
+       "mob": 31153
+      }
      ],
-     "counters": []
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Snares",
+       "count": 6,
+       "label": "snares",
+       "bits": false
+      }
+     ]
     },
     {
      "id": 91055,
@@ -1318,10 +755,10 @@
      "giver": "Ranger Captain",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "Defeat 10 Cairn Golems in the cairn fields in the south-west, and read the old cairn's inscription. Then return to the ranger captain.",
+     "description": "Defeat 5 Cairn Golems in the cairn fields in the south-west of Wolfrun Hills, rebuild the three fallen cairns, and read the old cairn's inscription. Your minimap marks them. Then return to the ranger captain.",
      "targets": [
       {
-       "count": 10,
+       "count": 5,
        "mob": 31159
       }
      ],
@@ -1365,24 +802,6 @@
      "counters": []
     },
     {
-     "id": 91058,
-     "title": "The Wolfrun Hunt: The Wolf Den",
-     "kind": "side",
-     "daily": null,
-     "giver": "Ranger Captain",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Fight through the wolf trails: defeat 20 Hill Wolves. Then return to the ranger captain.",
-     "targets": [
-      {
-       "count": 20,
-       "mob": 31153
-      }
-     ],
-     "items": [],
-     "counters": []
-    },
-    {
      "id": 91059,
      "title": "The Wolfrun Hunt: The Howling Crown",
      "kind": "side",
@@ -1401,26 +820,6 @@
      "counters": []
     },
     {
-     "id": 91060,
-     "title": "Snares and Snarls",
-     "kind": "side",
-     "daily": null,
-     "giver": "Ranger Scout",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Break 15 poacher snares in Wolfrun Hills: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to the ranger scout in the middle of the hills.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Snares",
-       "count": 15,
-       "label": "snares",
-       "bits": false
-      }
-     ]
-    },
-    {
      "id": 91061,
      "title": "The Lost Pups",
      "kind": "side",
@@ -1428,91 +827,17 @@
      "giver": "Wren",
      "place": "Wolfrun Hills",
      "area": "Wolfrun Hills",
-     "description": "Free 5 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost.",
+     "description": "Free 3 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost.",
      "targets": [],
      "items": [],
      "counters": [
       {
        "var": "A1Pups",
-       "count": 5,
+       "count": 3,
        "label": "pups",
        "bits": false
       }
      ]
-    },
-    {
-     "id": 91062,
-     "title": "Stones of the Fallen",
-     "kind": "side",
-     "daily": null,
-     "giver": "Stonecutter",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Rebuild the 5 fallen cairns in Wolfrun Hills, each with 3 Cairn Shards from the Cairn Golems. Then return to the Stonecutter at the outpost.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Cairns",
-       "count": 5,
-       "label": "cairns",
-       "bits": true
-      }
-     ]
-    },
-    {
-     "id": 91063,
-     "title": "Feathers on the Wind",
-     "kind": "side",
-     "daily": null,
-     "giver": "Fletcher",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Bring the Fletcher at the outpost 20 Crag Plumes from the Crag Condors.",
-     "targets": [],
-     "items": [
-      [
-       60050,
-       20
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91064,
-     "title": "A Bear's Winter",
-     "kind": "side",
-     "daily": null,
-     "giver": "Old Trapper",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Pull 5 Poacher's Arrows from Cave Bears, then defeat Old Greyback without its roar stunning you. Then return to the old trapper by the bear cave in the south of the hills.",
-     "targets": [],
-     "items": [
-      [
-       60383,
-       5
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91065,
-     "title": "The Chief's Ledger",
-     "kind": "side",
-     "daily": null,
-     "giver": "Game Warden",
-     "place": "Wolfrun Hills",
-     "area": "Wolfrun Hills",
-     "description": "Defeat the Poacher Chief 3 times and bring the Game Warden at the outpost the 3 pages torn from his ledger.",
-     "targets": [],
-     "items": [
-      [
-       60382,
-       3
-      ]
-     ],
-     "counters": []
     },
     {
      "id": 91066,
@@ -1522,7 +847,7 @@
      "giver": "Sister Avel",
      "place": "Moonlit Hollows F1",
      "area": "Moonlit Hollows",
-     "description": "Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 3 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest.",
+     "description": "Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 2 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest.",
      "targets": [],
      "items": [],
      "counters": [
@@ -1555,60 +880,6 @@
      ]
     },
     {
-     "id": 91068,
-     "title": "Names on the Wall",
-     "kind": "side",
-     "daily": null,
-     "giver": "Ghostly Clerk",
-     "place": "Moonlit Hollows F2",
-     "area": "Moonlit Hollows",
-     "description": "Bring 6 Rusted Name Plates from the Drowned Prisoners to the Ghostly Clerk on the Moonlit Hollows' second floor.",
-     "targets": [],
-     "items": [
-      [
-       60428,
-       6
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91069,
-     "title": "Strike Off the Chains",
-     "kind": "side",
-     "daily": null,
-     "giver": "Ghost Blacksmith",
-     "place": "Moonlit Hollows F2",
-     "area": "Moonlit Hollows",
-     "description": "Bring 20 Broken Shackles from the Chained Mourners to the Ghost Blacksmith on the Moonlit Hollows' second floor.",
-     "targets": [],
-     "items": [
-      [
-       60429,
-       20
-      ]
-     ],
-     "counters": []
-    },
-    {
-     "id": 91070,
-     "title": "Cut the Strings",
-     "kind": "side",
-     "daily": null,
-     "giver": "Grieving Puppeteer",
-     "place": "Moonlit Hollows F3",
-     "area": "Moonlit Hollows",
-     "description": "Collect 15 Funeral Strings and defeat a Moon-touched Funeral Puppet, then return to the Grieving Puppeteer on the Moonlit Hollows' third floor.",
-     "targets": [],
-     "items": [
-      [
-       60431,
-       15
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 91071,
      "title": "The Hermit's Riddles",
      "kind": "side",
@@ -1616,10 +887,10 @@
      "giver": "Old Hermit",
      "place": "Moonlit Hollows F3",
      "area": "Moonlit Hollows",
-     "description": "Defeat 10 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor.",
+     "description": "Defeat 5 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor.",
      "targets": [
       {
-       "count": 10,
+       "count": 5,
        "mob": 31171
       }
      ],
@@ -1634,12 +905,12 @@
      "giver": "Captain's Grave",
      "place": "Moonlit Hollows F4",
      "area": "Moonlit Hollows",
-     "description": "Lay 15 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor.",
+     "description": "Lay 8 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor.",
      "targets": [],
      "items": [
       [
        60436,
-       15
+       8
       ]
      ],
      "counters": []
@@ -1652,10 +923,10 @@
      "giver": "Lucid Dancer",
      "place": "Moonlit Hollows F4",
      "area": "Moonlit Hollows",
-     "description": "Defeat 20 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance.",
+     "description": "Defeat 10 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance.",
      "targets": [
       {
-       "count": 20,
+       "count": 10,
        "mob": 31168
       }
      ],
@@ -1683,14 +954,14 @@
      ]
     },
     {
-     "id": 91075,
-     "title": "The Last Shift: Roll Call",
+     "id": 91076,
+     "title": "The Last Shift: The Ledger",
      "kind": "side",
      "daily": null,
      "giver": "Mine Clerk",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Then return to the Mine Clerk.",
+     "description": "Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Work out from them in which order the crew was lost, and tell the Mine Clerk.",
      "targets": [],
      "items": [],
      "counters": [
@@ -1701,19 +972,6 @@
        "bits": true
       }
      ]
-    },
-    {
-     "id": 91076,
-     "title": "The Last Shift: The Ledger",
-     "kind": "side",
-     "daily": null,
-     "giver": "Mine Clerk",
-     "place": "Rotwood Den",
-     "area": "Rotwood Den",
-     "description": "Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there. Bram: I saw what took Odda. It carried her like a crumb. My lamp's going out. Odda: First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp. Pell: Tove's gone. I told the boy to run for the light. It's only the foreman and me now, and he keeps ringing. Tove: Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me. Wick: Pell stopped shouting behind me. I can see daylight. I should have gone when he told me to.",
-     "targets": [],
-     "items": [],
-     "counters": []
     },
     {
      "id": 91077,
@@ -1779,35 +1037,15 @@
      "giver": "Salve-Maker",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "Beat 15 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out.",
+     "description": "Beat 8 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out.",
      "targets": [],
      "items": [],
      "counters": [
       {
        "var": "A1Triage",
-       "count": 15,
+       "count": 8,
        "label": "triage",
        "bits": false
-      }
-     ]
-    },
-    {
-     "id": 91081,
-     "title": "A Bad Season: Late Lunch",
-     "kind": "side",
-     "daily": null,
-     "giver": "Farmer Hale",
-     "place": "Fallowfield Farms",
-     "area": "Fallowfield Farms",
-     "description": "Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then return to Farmer Hale in the farmyard.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Lunch",
-       "count": 3,
-       "label": "lunch",
-       "bits": true
       }
      ]
     },
@@ -1819,15 +1057,15 @@
      "giver": "Farmer Hale",
      "place": "Fallowfield Farms",
      "area": "Fallowfield Farms",
-     "description": "Follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends.",
+     "description": "Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends.",
      "targets": [],
      "items": [],
      "counters": [
       {
-       "var": "A1Grain",
-       "count": 5,
-       "label": "grain",
-       "bits": false
+       "var": "A1Lunch",
+       "count": 3,
+       "label": "lunch",
+       "bits": true
       }
      ]
     },
@@ -1897,7 +1135,7 @@
      "giver": "Mabel",
      "place": "Fallowfield Farms",
      "area": "Fallowfield Farms",
-     "description": "Bring Mabel 10 Shells from the orchard's Thornback Beetles and 10 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her.",
+     "description": "Bring Mabel 5 Shells from the orchard's Thornback Beetles and 5 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her.",
      "targets": [],
      "items": [],
      "counters": []
@@ -1910,35 +1148,15 @@
      "giver": "Farmhand",
      "place": "Fallowfield Farms",
      "area": "Fallowfield Farms",
-     "description": "Beat 10 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate.",
+     "description": "Beat 5 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate.",
      "targets": [],
      "items": [],
      "counters": [
       {
        "var": "A1Moles",
-       "count": 10,
+       "count": 5,
        "label": "moles",
        "bits": false
-      }
-     ]
-    },
-    {
-     "id": 91088,
-     "title": "The Gardener's Folly: The Long Way Around",
-     "kind": "side",
-     "daily": null,
-     "giver": "Groundskeeper Bryony",
-     "place": "Mossgate Gardens",
-     "area": "Mossgate Gardens",
-     "description": "See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Then return to Groundskeeper Bryony at the gatehouse in the northwest.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Sights",
-       "count": 4,
-       "label": "sights",
-       "bits": true
       }
      ]
     },
@@ -1950,15 +1168,15 @@
      "giver": "Groundskeeper Bryony",
      "place": "Mossgate Gardens",
      "area": "Mossgate Gardens",
-     "description": "Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it. Sunbell (Mosshopper): sun, dry, soft. Nutcup (Nutthief): shade, dry, soft. Deepbulb (Rootworm): shade, damp, soft. Snapvine (Bloomtrap): sun, damp, stony. Lurkfern (Root Lurker): shade, damp, stony.",
+     "description": "See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Bryony's window box at the gatehouse in the northwest is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to her. Her almanac says what each seed likes, and which monster carries it. Sunbell (Mosshopper): sun, dry, soft. Nutcup (Nutthief): shade, dry, soft. Deepbulb (Rootworm): shade, damp, soft. Snapvine (Bloomtrap): sun, damp, stony. Lurkfern (Root Lurker): shade, damp, stony.",
      "targets": [],
      "items": [],
      "counters": [
       {
-       "var": "A1Box",
-       "count": 1,
-       "label": "box",
-       "bits": false
+       "var": "A1Sights",
+       "count": 4,
+       "label": "sights",
+       "bits": true
       }
      ]
     },
@@ -2135,26 +1353,6 @@
      "counters": []
     },
     {
-     "id": 91099,
-     "title": "Gold in the Snow",
-     "kind": "side",
-     "daily": null,
-     "giver": "Gil",
-     "place": "Adderstone Gulch",
-     "area": "Adderstone Gulch",
-     "description": "Get Gil's pan, lantern and pick back from the Scrub Raccoons of Adderstone Gulch, then return to Gil in the west.",
-     "targets": [],
-     "items": [],
-     "counters": [
-      {
-       "var": "A1Lost",
-       "count": 3,
-       "label": "lost",
-       "bits": true
-      }
-     ]
-    },
-    {
      "id": 91100,
      "title": "Snake Study",
      "kind": "side",
@@ -2162,7 +1360,7 @@
      "giver": "Ivo",
      "place": "Adderstone Gulch",
      "area": "Adderstone Gulch",
-     "description": "Lead Rock Adders away from their spring until they stiffen in the cold, and defeat eight of them that way. Then return to Ivo by the Middle Spring in Adderstone Gulch.",
+     "description": "Defeat Rock Adders in Adderstone Gulch for eight of Ivo's notes. One that has stiffened in the cold, away from its spring, counts as two. Then return to Ivo by the Middle Spring.",
      "targets": [],
      "items": [],
      "counters": [
@@ -2284,7 +1482,7 @@
      "giver": "Nell",
      "place": "Mirefen",
      "area": "Mirefen",
-     "description": "Catch three Gloom Eels alive for Nell. Wear one down to 40% HP or less, then use her Eel Net near it. Then return to Nell on the Eel Walk in Mirefen.",
+     "description": "Catch three Gloom Eels alive for Nell: get close to one and use her Eel Net. Then return to Nell on the Eel Walk in Mirefen.",
      "targets": [],
      "items": [],
      "counters": [
@@ -2315,36 +1513,6 @@
        "bits": true
       }
      ]
-    },
-    {
-     "id": 91109,
-     "title": "The Shell Shrine",
-     "kind": "side",
-     "daily": null,
-     "giver": "Broken Shrine",
-     "place": "Mirefen",
-     "area": "Mirefen",
-     "description": "Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too.",
-     "targets": [],
-     "items": [
-      [
-       967,
-       6
-      ],
-      [
-       905,
-       15
-      ],
-      [
-       963,
-       6
-      ],
-      [
-       1023,
-       8
-      ]
-     ],
-     "counters": []
     },
     {
      "id": 91110,
@@ -2506,7 +1674,7 @@
      "giver": "Tansy",
      "place": "Hangman's Grove",
      "area": "Hangman's Grove",
-     "description": "Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 4 Decomposed Ropes and 5 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy.",
+     "description": "Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 2 Decomposed Ropes and 3 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy.",
      "targets": [],
      "items": [],
      "counters": []

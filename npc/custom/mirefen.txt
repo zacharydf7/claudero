@@ -2,7 +2,7 @@
 //= What happens in Mirefen (a1_fild08, act1.txt), a drowned village the Reedcutters hold (#212): the drums they run
 //= for; the Mirelights, which rise with the mist once enough monsters have been beaten (FenWatch below); Shrineback and
 //= Vashk; Fenwarden Mira's The Drowned Village (five tasks, with Old Toll's walk home and the choice at its end); and
-//= the side quests, Slippery Customers, Forwarding Address and The Shell Shrine. The quests' text is in
+//= the side quests, Slippery Customers and Forwarding Address. The quests' text is in
 //= deploy/client/quests.lua and their kill counts in db/import/quest_db.yml. deploy/acts/build.py reads the questinfo
 //= lines for the portal's Quests page.
 //============================================================
@@ -26,7 +26,7 @@ function	script	F_FenKill	{
 	return;
 }
 
-// F_EelNet: the attached player throws Nell's Eel Net (60518) at a tired Gloom Eel, one at 40% HP or less.
+// F_EelNet: the attached player throws Nell's Eel Net (60518) at a Gloom Eel, which catches one at any HP.
 function	script	F_EelNet	{
 	if (strcharinfo(3) != "a1_fild08" || checkquest(91107) != 1 || A1Eels >= 3) {
 		dispbottom "Nell's net. It smells of every eel there's ever been.", 0x88CCBB;
@@ -38,9 +38,6 @@ function	script	F_EelNet	{
 		getunitdata .@gids[.@i], .@eel;
 		if (.@eel[UMOB_MOBID] != 31164 || .@eel[UMOB_HP] <= 0)
 			continue;
-		.@seen = true;
-		if (.@eel[UMOB_HP] * 5 > .@eel[UMOB_MAXHP] * 2)
-			continue;
 		unitkill .@gids[.@i];
 		A1Eels++;
 		questinfo_refresh;
@@ -48,8 +45,7 @@ function	script	F_EelNet	{
 		dispbottom "Got it! It's furious. Eels in the net: " + A1Eels + " of 3.", 0x88CCBB;
 		return;
 	}
-	dispbottom .@seen ? "It wriggles straight out. Tire it out first: 40% HP or less." :
-		"There's no Gloom Eel close enough to throw it at.", 0x88CCBB;
+	dispbottom "There's no live Gloom Eel close enough to throw it at.", 0x88CCBB;
 	return;
 }
 
@@ -726,14 +722,16 @@ a1_fild08,52,229,4	script	Fenwarden Mira	4_F_NFLOSTGIRL,{
 	}
 	completequest .@quest;
 	if (.@step == 4 && A1Village == 1)
-		mes "Fishing. On the east side. With nets. You've agreed to this on my behalf. Well, Toll says he'd rather have " +
-			"noisy neighbors than none. Here, he wants you to have this. It's what he carved in the cage.";
+		mes "Fishing. On the east side. With nets. You've agreed to this on my behalf. Well, Toll says he'd rather " +
+			"have noisy neighbors than none. Here, they sent you the smallest drum. I'm told it's an honor. I'm told " +
+			"loudly.";
 	else
 		mes .Done$[.@step];
 	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
 		getitem 60517, 2;	// Waterlogged Chest
+		getitem 12210, 1;	// Bubble Gum
 		break;
 	case 1:
 		cloakoffnpcself "Old Toll#fen";
@@ -743,13 +741,13 @@ a1_fild08,52,229,4	script	Fenwarden Mira	4_F_NFLOSTGIRL,{
 		break;
 	case 2:
 		getitem 60022, 1;	// Bronze Key
-		getitem 60517, 2;
+		getitem 12208, 1;	// Battle Manual
 		break;
 	case 3:
 		getitem 60023, 1;	// Silver Key
 		break;
 	case 4:
-		getitem A1Village == 1 ? 60520 : 60521, 1;	// Toll's Reed Whistle or Mira's Fen Lantern
+		callfunc "F_GetUnique", 61849;	// Runner's Drum
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#FenLegacy", 1, 300, "The Drowned Village";
 		break;
@@ -802,8 +800,8 @@ OnInit:
 		"Is he all right? Good. He'll sulk for ten minutes and be back. Toll wanted the little bell off the shrine. " +
 			"He says it used to be how we called everybody in.",
 		"I heard the drums stop. I've been hearing them for so long that I'd put them down as weather.",
-		"Then they're gone, and it's ours, what there is of it. Take the lantern off the landing. I put it out every " +
-			"night in case of a second boat. I think that's done with now.";
+		"Then they're gone, and it's ours, what there is of it. They left one drum behind, a little one. Take it, " +
+			"will you? I can't have it in the house. I keep wanting to run.";
 	setarray .Exp, 3000, 3600, 4800, 8000, 3000;
 	setarray .Job, 2000, 2400, 3200, 5400, 2000;
 	setarray .Low, 20, 21, 22, 24, 21;
@@ -968,8 +966,7 @@ a1_fild08,289,206,4	script	Nell	4_F_SHABBY,{
 		getitem 60518, 1;	// Eel Net
 		setquest 91107;
 		mes "[Nell]";
-		mes "That's my good net. Wear one down first, not all the way, until it's under half and sulking. Then " +
-			"throw. Three'll do.";
+		mes "That's my good net. Get close to one and throw it. Don't hit them first, they sulk. Three'll do.";
 		close;
 	case 1:
 		if (A1Eels < 3) {
@@ -978,16 +975,15 @@ a1_fild08,289,206,4	script	Nell	4_F_SHABBY,{
 				getitem 60518, 1;
 				close;
 			}
-			mes "Tired, not dead. 40% or so, if you're the counting kind. Then use the net. You've got " + A1Eels +
-				" of 3.";
+			mes "Alive, mind. Get close, and use the net. You've got " + A1Eels + " of 3.";
 			close;
 		}
 		callfunc "F_SideDone", 91107, "#FenLegacy", 2, 100, "Slippery Customers";
 		if (countitem(60518))
 			delitem 60518, countitem(60518);
-		getitem 60519, 1;	// Nell's Gutting Knife
-		mes "Look at them go! That one bit you, didn't it? That's the good one. Take my knife, I'm not using it. " +
-			"They're pets now. Don't tell anybody.";
+		getitem 60900, 1;	// Costume Not an Eel
+		mes "Look at them go! That one bit you, didn't it? That's the good one. And what's this in the net? That's " +
+			"not an eel. It likes you, though. Keep it. And don't tell anybody, but mine are pets now.";
 		getexp 3400, 2200;
 		close;
 	default:
@@ -1072,56 +1068,10 @@ OnInit:
 a1_fild05,218,266,4	duplicate(Mailbox)	Mailbox#ml0	2_POSTBOX
 a1_fild06,117,286,4	duplicate(Mailbox)	Mailbox#ml1	2_POSTBOX
 a1_den,46,160,4	duplicate(Mailbox)	Mailbox#ml2	2_POSTBOX
-// The Shell Shrine (91109): a new shrine on the shore, made of what the fen gives.
+// What's left of the shrine that Shrineback carries.
 a1_fild08,300,66,4	script	Broken Shrine	1_JOURNEY_STONE_D,{
 	mes "[Broken Shrine]";
-	switch (checkquest(91109)) {
-	case -1:
-		mes "^777777A ring of flat stones on the shore, the right size for a small shrine, but the shrine's gone. " +
-			"Something with very large feet has walked away from here.^000000";
-		if (!callfunc("F_FenSide"))
-			close;
-		mes "\"Built by the children of Mirefen. Shell for the roof, reeds for the walls, scales for the bell-rope, " +
-			"and something to eat, so it stays.\"";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 25) + ")^000000";
-		next;
-		if (select("Build another:Leave it") == 2)
-			close;
-		setquest 91109;
-		mes "[Broken Shrine]";
-		// Falls through to what it needs.
-	case 1:
-		for (.@i = 0; .@i < 4; .@i++) {
-			.@have = callfunc("F_Have", .Need[.@i]);
-			.@many = .Many[.@i];
-			mes "- " + getitemname(.Need[.@i]) + " " + min(.@have, .@many) + " of " + .@many;
-			if (.@have >= .@many)
-				.@ready++;
-		}
-		if (.@ready < 4)
-			close;
-		next;
-		if (select("Build the shrine:Not now") == 2)
-			close;
-		mes "[Broken Shrine]";
-		callfunc "F_SideDone", 91109, "#FenLegacy", 8, 100, "The Shell Shrine";
-		getitem 60524, 1;	// Shrinekeeper's Mantle
-		for (.@i = 0; .@i < 4; .@i++)
-			callfunc "F_Take", .Need[.@i], .Many[.@i];
-		mes "^777777It leans a bit. By the time you've stood up, there's a folded cloak on the step that wasn't " +
-			"there before, and one of the fish is gone.^000000";
-		getexp 3600, 2400;
-		close;
-	default:
-		mes "^777777A small, crooked shrine. Somebody's left a frog on it. It seems to like it there.^000000";
-		close;
-	}
-
-OnInit:
-	setarray .Need, 967, 905, 963, 1023;
-	setarray .Many, 6, 15, 6, 8;
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91109) == -1 && F_FenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91109) == 1 && F_Have(967, 1) >= 6 && F_Have(905, 1) >= 15 && " +
-		"F_Have(963, 1) >= 6 && F_Have(1023, 1) >= 8";
-	end;
+	mes "^777777A ring of flat stones on the shore, the right size for a small shrine, but the shrine's gone. " +
+		"Something with very large feet has walked away from here.^000000";
+	close;
 }

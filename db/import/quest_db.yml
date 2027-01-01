@@ -51,19 +51,20 @@ Header:
 
 # The server's own quests use IDs from 90001; their client text is in deploy/client/quests.lua.
 Body:
-  # Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90004 to 90012, in moonlit_hollows.txt)
+  # Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90006 to 90012, in moonlit_hollows.txt). Rows with
+  # nothing but a title are quests that nobody gives anymore (QuestsGone in npc/custom/acts.txt)
   - Id: 90001
     Title: The Road Out
     Targets:
       - Id: 1
-        Count: 20
+        Count: 10
         Location: a1_fild01
         MapName: Greenwood Road
   - Id: 90002
     Title: The Rotwood Den
     Targets:
       - Id: 1
-        Count: 50
+        Count: 25
         Location: a1_den
         MapName: Rotwood Den
   - Id: 90003
@@ -75,60 +76,49 @@ Body:
     Title: Missing Pilgrims
   - Id: 90005
     Title: Lights in the Water
-    Targets:
-      - Mob: A1_MOON_JELLY
-        Count: 30
-      - Mob: A1_MIRE_KAPPA
-        Count: 20
   - Id: 90006
-    Title: The Dragonfly
+    Title: Missing Pilgrims
     Targets:
       - Mob: A1_GIANT_DRAGONFLY
         Count: 1
+      - Mob: A1_MOON_JELLY
+        Count: 15
+      - Mob: A1_MIRE_KAPPA
+        Count: 10
   - Id: 90007
     Title: The Roll Call
-    Targets:
-      - Mob: A1_DROWNED_PRISONER
-        Count: 30
-      - Mob: A1_CHAINED_MOURNER
-        Count: 30
   - Id: 90008
-    Title: The Watch Post
+    Title: The Roll Call
     Targets:
       - Mob: A1_DEADEYE_WARDEN
         Count: 1
+      - Mob: A1_DROWNED_PRISONER
+        Count: 15
+      - Mob: A1_CHAINED_MOURNER
+        Count: 15
   - Id: 90009
     Title: The Moon Cult
-    Targets:
-      - Mob: A1_MOON_ACOLYTE
-        Count: 40
   - Id: 90010
     Title: The Shrine Seal
     Targets:
       - Mob: A1_CRYPT_WARDEN
         Count: 1
+      - Mob: A1_MOON_ACOLYTE
+        Count: 20
   - Id: 90011
     Title: The Court
-    Targets:
-      - Mob: A1_MOON_FOX
-        Count: 30
-      - Mob: A1_LADYS_SWORN
-        Count: 20
   - Id: 90012
     Title: The Moonlit Lady
     Targets:
       - Mob: A1_MOONLIT_LADY
         Count: 1
+      - Mob: A1_MOON_FOX
+        Count: 15
+      - Mob: A1_LADYS_SWORN
+        Count: 10
   # Act 1's side quests (npc/custom/act1_side.txt). Quest drops come only while the quest is taken.
   - Id: 91001
     Title: Spoiled Rations
-    Drops:
-      - Mob: A1_HEDGE_PIGLET
-        Item: Savage_Meat
-        Rate: 3000
-      - Mob: A1_BROOK_TOAD
-        Item: Savage_Meat
-        Rate: 3000
   - Id: 91002
     Title: The Herbalist's Satchel
   - Id: 91003
@@ -152,62 +142,27 @@ Body:
     Title: The Lost Expedition
   - Id: 91009
     Title: The Stolen Stash
-    Drops:
-      - Mob: A1_NUTTHIEF
-        Item: Foragers_Pouch
-        Rate: 4000
   - Id: 91010
     Title: Lights Out
-    Targets:
-      - Mob: A1_GLOWFLY
-        Count: 15
-      - Mob: A1_GLOWFLY_QUEEN
-        Count: 1
   - Id: 91011
     Title: Cutpurses on the Road
-    Targets:
-      - Mob: A1_ROADSIDE_CUTPURSE
-        Count: 10
   - Id: 91012
     Title: Silk for the Weaver
   - Id: 91013
     Title: "The Last Shift: Laid to Rest"
     Targets:
       - Mob: A1_DEAD_DELVER
-        Count: 10
+        Count: 5
       - Mob: A1_DELVER_FOREMAN
         Count: 1
   - Id: 91014
     Title: Chitin for the Shieldwright
-    Drops:
-      - Mob: A1_BROOD_WORKER
-        Item: Brood_Chitin
-        Rate: 1000
-      - Mob: A1_BROOD_SOLDIER
-        Item: Brood_Chitin
-        Rate: 1500
-      - Mob: A1_BROOD_NURSE
-        Item: Brood_Chitin
-        Rate: 800
-      - Mob: A1_ROOT_LURKER
-        Item: Brood_Chitin
-        Rate: 800
   - Id: 91015
     Title: Poachers in the Hills
-    Targets:
-      - Mob: A1_POACHER
-        Count: 4
-      - Mob: A1_POACHER_CHIEF
-        Count: 1
-      - Mob: A1_POACHER_TRAPPER
-        Count: 6
   - Id: 91016
     Title: Mending the Cairns
   - Id: 91017
-    Title: The Crypt Warden
-    Targets:
-      - Mob: A1_CRYPT_WARDEN
-        Count: 1
+    Title: The Lost Expedition
   - Id: 91018
     Title: The Falling Star
     Targets:
@@ -224,32 +179,31 @@ Body:
   # Greenwood Road's (npc/custom/greenwood.txt): the Trail Warden's First Steps, 91022 to 91028, and its side quests
   - Id: 91022
     Title: "First Steps: The Gate"
-    Targets:
-      - Mob: A1_DEW_SLIME
-        Count: 10
   - Id: 91023
     Title: "First Steps: One at a Time"
     Targets:
       - Mob: A1_HEDGE_PIGLET
-        Count: 10
+        Count: 5
+      - Mob: A1_DEW_SLIME
+        Count: 5
   - Id: 91024
     Title: "First Steps: Elements"
-    Targets:
-      - Mob: A1_DUST_MOTH
-        Count: 10
   - Id: 91025
     Title: "First Steps: A Nasty Sting"
+    Targets:
+      - Mob: A1_DUST_MOTH
+        Count: 5
   - Id: 91026
     Title: "First Steps: The Warden's Whistle"
-    Drops:
-      - Mob: A1_GROVE_MONKEY
-        Item: Wardens_Whistle
-        Rate: 3000
   - Id: 91027
     Title: "First Steps: Stand Aside"
     Targets:
       - Mob: A1_OLD_TUSKER
         Count: 1
+    Drops:
+      - Mob: A1_GROVE_MONKEY
+        Item: Wardens_Whistle
+        Rate: 3000
   - Id: 91028
     Title: "First Steps: The Briar Matron"
     Targets:
@@ -259,13 +213,9 @@ Body:
     Title: Hive Trouble
     Targets:
       - Mob: A1_NETTLE_WASP
-        Count: 30
+        Count: 15
   - Id: 91030
     Title: Monkey Business
-    Drops:
-      - Mob: A1_GROVE_MONKEY
-        Item: Stolen_Trinket
-        Rate: 4000
   - Id: 91032
     Title: Lucky Charm
     Targets:
@@ -280,19 +230,15 @@ Body:
     Title: "The Survey: Sleepy Spores"
   - Id: 91036
     Title: "The Survey: A Bad Bite"
-    Targets:
-      - Mob: A1_ROT_ROACH
-        Count: 15
   - Id: 91037
-    Title: "The Survey: Let Them Scream"
+    Title: "The Survey: Bites and Screams"
     Targets:
       - Mob: A1_SHRIEKROOT
-        Count: 10
+        Count: 5
+      - Mob: A1_ROT_ROACH
+        Count: 8
   - Id: 91038
     Title: "The Survey: Hard Shells"
-    Targets:
-      - Mob: A1_PEARL_SNAIL
-        Count: 5
   - Id: 91039
     Title: "The Survey: Out of the Dark"
   - Id: 91040
@@ -300,6 +246,8 @@ Body:
     Targets:
       - Mob: A1_BLOODWING
         Count: 1
+      - Mob: A1_PEARL_SNAIL
+        Count: 3
   - Id: 91041
     Title: "The Survey: The Last Page"
     Targets:
@@ -309,21 +257,12 @@ Body:
     Title: Lights in the Dark
   - Id: 91043
     Title: Pearls of the Spring
-    Targets:
-      - Mob: A1_PEARL_SNAIL
-        Count: 10
   - Id: 91044
     Title: "Quiet, Please"
-    Targets:
-      - Mob: A1_SHRIEKROOT
-        Count: 20
   - Id: 91045
     Title: Sweet Dreams
   - Id: 91046
     Title: Bat Census
-    Targets:
-      - Mob: A1_BLOODWING
-        Count: 1
   - Id: 91047
     Title: Bloom Chaser
   # The Haunted Woods' (npc/custom/haunted_woods.txt)
@@ -331,36 +270,29 @@ Body:
     Title: The Weeping Mother
   - Id: 91049
     Title: "The Woodsman's Axe"
-    Targets:
-      - Mob: A1_WITHERED_WILLOW
-        Count: 20
-    Drops:
-      - Mob: A1_LOST_WOODSMAN
-        Item: Woodcutters_Axe
-        Rate: 500
   - Id: 91050
     Title: Follow the Candles
   - Id: 91051
     Title: Lantern Hunt
     Targets:
       - Mob: A1_LANTERN_GHOST
-        Count: 5
+        Count: 3
   - Id: 91052
     Title: Ride at Midnight
   # Wolfrun Hills' (npc/custom/wolfrun_hills.txt, #202): the ranger captain's Wolfrun Hunt, 91053 to 91059, and the
   # hills' side quests
   - Id: 91053
     Title: "The Wolfrun Hunt: Thin and Desperate"
-    Targets:
-      - Mob: A1_HILL_WOLF
-        Count: 15
   - Id: 91054
     Title: "The Wolfrun Hunt: Snares"
+    Targets:
+      - Mob: A1_HILL_WOLF
+        Count: 8
   - Id: 91055
     Title: "The Wolfrun Hunt: The Old Cairn"
     Targets:
       - Mob: A1_CAIRN_GOLEM
-        Count: 10
+        Count: 5
   - Id: 91056
     Title: "The Wolfrun Hunt: Greyback's Cave"
     Targets:
@@ -373,9 +305,6 @@ Body:
         Count: 1
   - Id: 91058
     Title: "The Wolfrun Hunt: The Wolf Den"
-    Targets:
-      - Mob: A1_HILL_WOLF
-        Count: 20
   - Id: 91059
     Title: "The Wolfrun Hunt: The Howling Crown"
     Targets:
@@ -389,22 +318,10 @@ Body:
     Title: Stones of the Fallen
   - Id: 91063
     Title: Feathers on the Wind
-    Drops:
-      - Mob: A1_CRAG_CONDOR
-        Item: Condor_Plume
-        Rate: 2000
   - Id: 91064
     Title: "A Bear's Winter"
-    Drops:
-      - Mob: A1_CAVE_BEAR
-        Item: Poachers_Arrow
-        Rate: 2500
   - Id: 91065
     Title: "The Chief's Ledger"
-    Drops:
-      - Mob: A1_POACHER_CHIEF
-        Item: Ledger_Page
-        Rate: 10000
   # The Moonlit Hollows' (npc/custom/moonlit_hollows.txt)
   - Id: 91066
     Title: Relight the Path
@@ -414,21 +331,13 @@ Body:
     Title: Names on the Wall
   - Id: 91069
     Title: Strike Off the Chains
-    Drops:
-      - Mob: A1_CHAINED_MOURNER
-        Item: Broken_Shackle
-        Rate: 2000
   - Id: 91070
     Title: Cut the Strings
-    Drops:
-      - Mob: A1_FUNERAL_PUPPET
-        Item: Funeral_String
-        Rate: 2000
   - Id: 91071
-    Title: "The Hermit's Riddles"
+    Title: The Hermit's Riddles
     Targets:
       - Mob: A1_MOON_HERMIT
-        Count: 10
+        Count: 5
   - Id: 91072
     Title: The Broken Oath
     Drops:
@@ -439,7 +348,7 @@ Body:
     Title: The Last Dance
     Targets:
       - Mob: A1_MASKED_DANCER
-        Count: 20
+        Count: 10
   - Id: 91074
     Title: Lost Ducklings
   # The Rotwood Den's (npc/custom/rotwood_den.txt, #208): the Mine Clerk's The Last Shift, 91075 to 91078 around the Old
@@ -576,13 +485,6 @@ Body:
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031
     Title: Gourd Gathering
-    Drops:
-      - Mob: A1_PUMPKIN_WRAITH
-        Item: Haunted_Gourd
-        Rate: 3000
-      - Mob: A1_JACK_LURKER
-        Item: Haunted_Gourd
-        Rate: 3000
   # Act 2's side quests (npc/custom/act2_side.txt).
   - Id: 92001
     Title: The Silted Well
@@ -1897,6 +1799,8 @@ Body:
     Title: "The One That Got Away: Kick"
   - Id: 97141
     Title: "The Burning Faith: The Plates"
+  - Id: 97142
+    Title: "Notes: The Crew's Tags"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

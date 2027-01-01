@@ -1,26 +1,20 @@
 //===== Act 1 side quests ====================================
 //= Optional quests around Hunter's Rest (act1.txt), once per character except the daily bounty, each paying a different
 //= mix of EXP, zeny, gear, shards and potions. Their text is in deploy/client/quests.lua, and the quest drops and the
-//= kill counts for Thief in the Den, Lights Out, Cutpurses on the Road, Poachers in the Hills, The Falling Star and
-//= Roots of Fire are in db/import/quest_db.yml.
+//= kill counts for Thief in the Den, The Falling Star and Roots of Fire are in db/import/quest_db.yml.
 //= The expedition's set item is once per account (F_QuestReward in acts.txt). The Herbalist, the Caravan Hand and the
 //= Fletcher wait by the waypoints in Spore Hollow, Greenwood Road and Wolfrun Hills, the Woodcutter stands by the
 //= Herbalist, the Forager by the waypoint in Mossgate Gardens, the Peddler by the track to Fallowfield Farms, the Weaver
-//= where Greenwood Road's Briar Spiders start, and the Game Warden and the Stonecutter by the Fletcher; the others are in
-//= Hunter's Rest or where their quest happens. Scout Ylva, by the scorched trail on Greenwood Road, speaks only to
-//= characters who have beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
+//= where Greenwood Road's Briar Spiders start, and the Game Warden by the Fletcher; the others are in Hunter's Rest or
+//= where their quest happens. Scout Ylva, by the scorched trail on Greenwood Road, speaks only to characters who have
+//= beaten Act 5, and so do Brandr and Scout Eir by the waypoints of Emberfall Road and Emberfall Hollow.
 //=
 //= Greenwood Road's own side quests are in greenwood.txt, and the Rotwood Den's others in rotwood_den.txt.
 //=
-//= Spoiled Rations (Camp Cook, Greenwood Road), The Herbalist's Satchel (Herbalist, Spore Hollow), The Stolen Stash
-//= (Forager, Mossgate Gardens), Lights Out (Woodcutter, Spore Hollow), The Lost Caravan (Caravan Hand, four field maps),
-//= Cutpurses on the Road (Peddler, Fallowfield Farms), Silk for the Weaver (Weaver, Greenwood Road), Thief in the Den
-//= (Salvager's Apprentice, Rotwood Den), Wanted: Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The
-//= Fletcher's Order (Fletcher, Wolfrun Hills and the Hangman's Grove), Poachers in the Hills (Game Warden, Wolfrun
-//= Hills), Mending the Cairns (Stonecutter, Wolfrun Hills), The Lost Expedition (Scholar, Moonlit Hollows), The
-//= Crypt Warden (Scholar, Moonlit Hollows F3), The Falling Star (Scout Ylva, Emberfall Road), Unfinished Business
-//= (Brandr, Emberfall Road), Roots of Fire (Scout Eir, Emberfall Hollow) and Where the Fire Fell (Scout Ylva,
-//= Emberfall Road and Hollow)
+//= The Lost Caravan (Caravan Hand, four field maps), Thief in the Den (Salvager's Apprentice, Rotwood Den), Wanted:
+//= Elites (Bounty Board, daily), Hold the Ward Fire (Haunted Woods), The Lost Expedition (Scholar, Moonlit Hollows),
+//= The Falling Star (Scout Ylva, Emberfall Road), Unfinished Business (Brandr, Emberfall Road), Roots of Fire (Scout
+//= Eir, Emberfall Hollow) and Where the Fire Fell (Scout Ylva, Emberfall Road and Hollow)
 //============================================================
 
 // F_SideGear <bonuses>{, <heaviest>{, <kind>{, <top>{, <option>}}}}: gives the attached player a random piece of gear
@@ -72,7 +66,8 @@ function	script	F_SideGear	{
 	return .@other && .@kind;
 }
 
-//===== Spoiled Rations ======================================
+//===== People of the camp and the road ======================
+// They gave quests until #345 made Act 1's fewer.
 
 a1_camp,100,88,3	script	Camp Cook	1_F_MERCHANT_01,{
 	if (select("Order a meal:Talk") == 1) {
@@ -80,173 +75,37 @@ a1_camp,100,88,3	script	Camp Cook	1_F_MERCHANT_01,{
 		end;
 	}
 	mes "[Camp Cook]";
-	switch (checkquest(91001)) {
-	case -1:
-		mes "Damp got into the stores and every scrap of meat went green. I've got hungry hunters and nothing to " +
-			"feed them.";
-		mes "The Hedge Piglets on Greenwood Road are meaty enough, and so are the Brook Toads by the lake at Fallowfield " +
-			"Farms. Bring me 10 good cuts?";
-		mes "^777777(" + callfunc("F_PowerLine", 3, 10) + ")^000000";
-		next;
-		if (select("I'll bring them:Not now") == 2)
-			close;
-		setquest 91001;
-		mes "[Camp Cook]";
-		mes "Bless you. Only fresh kills will do, mind you.";
-		close;
-	case 1:
-		if (F_Have(6249) < 10) {
-			mes "Ten cuts of Savage Meat from the piglets or the toads, dear. You have " + F_Have(6249) + " so far.";
-			close;
-		}
-		F_Take(6249, 10);	// Savage Meat
-		completequest 91001;
-		mes "Lovely! That'll keep the stew pot full for a week. Here are your wages, and something for the road.";
-		getexp 400, 250;
-		Zeny += 3000;
-		getitem 60010, 15;	// Health Potion
-		getitem 601, 5;	// Fly Wing
-		close;
-	default:
-		mes "Smell that? That's your meat in the pot. Thank you again.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91001) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91001) == 1 && F_Have(6249, 1) >= 10";
-	end;
+	mes "Smell that? Piglet from the road and toad from the farms. Don't tell the hunters which is which. They never " +
+		"ask, and that's how I know they're happy.";
+	close;
 }
-
-//===== The Herbalist's Satchel ==============================
 
 a1_fild02,367,213,6	script	Herbalist	2_M_ALCHE,{
 	mes "[Herbalist]";
-	switch (checkquest(91002)) {
-	case -1:
-		mes "Spores, my friend, are half the medicine in these woods. The trouble is fetching them without being " +
-			"poisoned.";
-		mes "Bring me 20 Mushroom Spores from around this hollow and 10 Poison Spores from the Rotwood Den, and " +
-			"I'll pay in remedies.";
-		mes "^777777(" + callfunc("F_PowerLine", 12, 18) + ")^000000";
-		next;
-		if (select("I'll gather them:Not now") == 2)
-			close;
-		setquest 91002;
-		mes "[Herbalist]";
-		mes "Splendid. Mind the purple ones.";
-		close;
-	case 1:
-		if (F_Have(921) < 20 || F_Have(7033) < 10) {
-			mes "20 Mushroom Spores and 10 Poison Spores. You have " + F_Have(921) + " and " + F_Have(7033) +
-				".";
-			close;
-		}
-		F_Take(921, 20);	// Mushroom Spore
-		F_Take(7033, 10);	// Poison Spore
-		completequest 91002;
-		mes "Perfect specimens! Take these, brewed this morning, and a couple of shards I've no use for.";
-		mes "^0000FF(You gain 2 stat points.)^000000";
-		callfunc "F_QuestPoints";
-		getexp 1200, 800;
-		Zeny += 1000;
-		getitem 60013, 10;	// Mana Potion
-		getitem 60002, 2;	// Growth Shard
-		close;
-	default:
-		mes "My satchel's full, thanks to you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91002) == -1 && Power >= 200";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91002) == 1 && F_Have(921, 1) >= 20 && F_Have(7033, 1) >= 10";
-	end;
+	mes "Spores, my friend, are half the medicine in these woods. The trouble is fetching them without being " +
+		"poisoned. Mind the purple ones.";
+	mes "The Mycologist is writing it all down. If you want to do these woods a favor, help with that survey.";
+	close;
 }
-
-//===== The Stolen Stash =====================================
 
 a1_fild06,49,239,4	script	Forager	4_F_HUGRANMA,{
 	mes "[Forager]";
-	switch (checkquest(91009)) {
-	case -1:
-		mes "Twenty winters I've stocked a stash in these gardens, and twenty winters nobody touched it. Then the " +
-			"Nutthieves found it.";
-		mes "They carried off my pouches, the lot of them. Get me back 5 " + getitemname(60044) + "es, dearie. " +
-			"The little thieves still have them.";
-		mes "^777777(" + callfunc("F_PowerLine", 13, 18) + ")^000000";
-		next;
-		if (select("I'll get them back:Not now") == 2)
-			close;
-		setquest 91009;
-		mes "[Forager]";
-		mes "Mind their teeth. They bite harder than they look.";
-		close;
-	case 1:
-		if (F_Have(60044) < 5) {
-			mes "5 " + getitemname(60044) + "es. You have " + F_Have(60044) + ".";
-			close;
-		}
-		// Every pouch, since Nutthieves keep dropping them until the quest is handed in.
-		F_Take(60044, F_Have(60044));	// Forager's Pouch
-		completequest 91009;
-		mes "My pouches! Still full, too. Here, for your trouble, and a box the thieves dropped on their way out. " +
-			"I never could get it open.";
-		getexp 1400, 900;
-		Zeny += 3000;
-		getitem 60010, 10;	// Health Potion
-		getitem 603, 1;	// Old Blue Box
-		close;
-	default:
-		mes "Not a Nutthief has come near my stash since. Word gets around.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91009) == -1 && Power >= 240";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91009) == 1 && F_Have(60044, 1) >= 5";
-	end;
+	mes "Twenty winters I've stocked a stash in these gardens, and then the Nutthieves found it. Now I've got two " +
+		"stashes, dearie, and I leave them the worse one.";
+	close;
 }
-
-//===== Lights Out ===========================================
 
 a1_fild02,358,199,6	script	Woodcutter	4_M_MIDDLE1,{
 	mes "[Woodcutter]";
-	switch (checkquest(91010)) {
-	case -1:
-		mes "Every dusk the Glowflies drift into our camp, and every dusk the whole crew nods off where they " +
-			"stand. We haven't felled a tree in a week.";
-		mes "Thin them out, 15 of them, and put out their queen. She's the big one, and she brings more of them " +
-			"wherever she goes. She keeps to the north-west of the hollow's middle.";
-		mes "^777777(" + callfunc("F_PowerLine", 16, 20) + ")^000000";
-		next;
-		if (select("I'll put them out:Not now") == 2)
-			close;
-		setquest 91010;
-		mes "[Woodcutter]";
-		mes "Don't stand still near them. That's how they get you.";
-		close;
-	case 1:
-		if (checkquest(91010, HUNTING) != 2) {
-			mes "The Glowflies are still coming. 15 of them, and the queen, north-west of the hollow's middle.";
-			close;
-		}
-		completequest 91010;
-		mes "Not a glow in the trees last night, and we were all wide awake. Here, the crew put this together for " +
+	if (checkquest(91041) == 2) {
+		mes "Not a glow in the trees last night, and we were all wide awake. The axes are ringing again, thanks to " +
 			"you.";
-		getexp 3000, 2000;
-		Zeny += 6000;
-		getitem 60022, 2;	// Bronze Key
-		close;
-	default:
-		mes "The axes are ringing again. Thanks to you.";
 		close;
 	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91010) == -1 && Power >= 300";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91010) == 1 && checkquest(91010, HUNTING) == 2";
-	end;
+	mes "Every dusk the Glowflies drift into our camp, and every dusk the whole crew nods off where they stand. We " +
+		"haven't felled a tree in a week.";
+	mes "It's their queen that brings them. The Mycologist wants her for that survey. Me, I just want to stay awake.";
+	close;
 }
 
 //===== The Lost Caravan =====================================
@@ -281,8 +140,11 @@ a1_fild01,47,65,2	script	Caravan Hand	4_M_03,{
 			close;
 		}
 		completequest 91003;
-		mes "All four! Take this. It was meant for the camp's best anyway.";
+		mes "All four! Take this. It was meant for the camp's best anyway. And let me show you how we load a wagon. " +
+			"Heavy at the bottom, light on top, and nothing that rattles.";
+		mes "^0000FF(You can carry 500 more weight, for good.)^000000";
 		callfunc "F_SideGear", 2;
+		recalculatestat;
 		getexp 1500, 1000;
 		Zeny += 5000;
 		getitem 611, 5;	// Magnifier
@@ -339,91 +201,18 @@ a1_fild02,60,338,4	duplicate(LostCrate)	Lost Crate#1	4_WOODBOX
 a1_fild03,226,276,4	duplicate(LostCrate)	Lost Crate#2	4_WOODBOX
 a1_fild04,300,320,4	duplicate(LostCrate)	Lost Crate#3	4_WOODBOX
 
-//===== Cutpurses on the Road ===============================
-
 a1_fild01,40,131,6	script	Peddler	1_M_MERCHANT,{
 	mes "[Peddler]";
-	switch (checkquest(91011)) {
-	case -1:
-		mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
-			"hedges and helped themselves.";
-		mes "They've holed up in the southern woods at Fallowfield Farms, down the track off the road's west side. " +
-			"Teach 10 of those Roadside Cutpurses a lesson, would you? I'll make it worth your while.";
-		mes "^777777(" + callfunc("F_PowerLine", 6, 10) + ")^000000";
-		next;
-		if (select("I'll deal with them:Not now") == 2)
-			close;
-		setquest 91011;
-		mes "[Peddler]";
-		mes "Watch your purse. They're quicker than they look.";
-		close;
-	case 1:
-		if (checkquest(91011, HUNTING) != 2) {
-			mes "The cutpurses are still at Fallowfield Farms. 10 of them, please.";
-			close;
-		}
-		completequest 91011;
-		mes "Not a single cutpurse on my way back! Here, from my takings, and a few potions from my stock.";
-		getexp 700, 450;
-		Zeny += 2000;
-		getitem 60010, 5;	// Health Potion
-		close;
-	default:
-		mes "Business is booming now that I keep what I earn.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91011) == -1 && Power >= 100";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91011) == 1 && checkquest(91011, HUNTING) == 2";
-	end;
+	mes "Third time this month! I'd barely left Hunter's Rest when a pack of cutpurses jumped out of the " +
+		"hedges and helped themselves. There's a board about them at the Spore Hollow end, if you're looking for work.";
+	close;
 }
-
-//===== Silk for the Weaver =================================
 
 a1_fild01,206,236,4	script	Weaver	4_F_01,{
 	mes "[Weaver]";
-	switch (checkquest(91012)) {
-	case -1:
-		mes "Briar Silk is the finest thread on the road. It never frays, never fades, and every hunter in camp " +
-			"wants a cloak of it.";
-		mes "The trouble is the spiders it comes from. Bring me 5 " + getitemname(60040) + " and you can have " +
-			"the best piece in my stock.";
-		mes "^777777(" + callfunc("F_PowerLine", 9, 12) + ")^000000";
-		next;
-		if (select("I'll bring the silk:Not now") == 2)
-			close;
-		setquest 91012;
-		mes "[Weaver]";
-		mes "Mind the Briar Spiders. They'll come at you before you see them.";
-		close;
-	case 1:
-		if (F_Have(60040) < 5) {
-			mes "5 " + getitemname(60040) + ". You have " + F_Have(60040) + ".";
-			close;
-		}
-		if (!callfunc("F_QuestRoom")) {
-			mes "You're carrying too much to take your reward. Make some room and come back.";
-			close;
-		}
-		F_Take(60040, 5);	// Briar Silk
-		completequest 91012;
-		mes "Lovely, every strand of it. Take this, and a Magnifier to see what it can do.";
-		callfunc "F_SideGear", 1;
-		getexp 900, 600;
-		Zeny += 1500;
-		getitem 611, 1;	// Magnifier
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	default:
-		mes "Half the camp wears my silk now. Thank you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91012) == -1 && Power >= 160";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91012) == 1 && F_Have(60040, 1) >= 5";
-	end;
+	mes "Briar Silk is the finest thread on the road. It never frays and never fades. The trouble is the spiders it " +
+		"comes from. They'll come at you before you see them.";
+	close;
 }
 
 //===== Thief in the Den =====================================
@@ -456,14 +245,19 @@ a1_den,42,160,4	script	Salvager's Apprentice	4_M_04,{
 			mes "Any luck? Look for his stashes around the den.";
 			close;
 		}
+		if (!checkweight(60897, 1)) {
+			mes "You've got it! But you can't carry anything else. Make some room and come back.";
+			close;
+		}
 		F_Take(6076, 1);	// Portable Toolbox
 		completequest 91004;
-		mes "The toolbox! Every last file and chisel. The master will never know, and you've earned a cut of his " +
-			"stock.";
+		mes "The toolbox! Every last file and chisel, and his mask is in here too. You have it. The master will " +
+			"never know, and you've earned a cut of his stock.";
 		getexp 1500, 1000;
 		Zeny += 5000;
 		getitem 60006, 3;	// Shard Dust
 		getitem 60001, 2;	// Awakening Shard
+		getitem 60897, 1;	// Costume Burglar's Mask
 		close;
 	default:
 		mes "The master still doesn't know. Let's keep it that way.";
@@ -863,241 +657,51 @@ OnInit:
 
 a1_fild04,200,200,4	duplicate(WaveEvent)	Ward Fire#a1	4_BONFIRE
 
-//===== The Fletcher's Order =================================
+//===== People of Wolfrun Hills ==============================
+// The Stonecutter's part of the Wolfrun Hunt is in wolfrun_hills.txt.
 
 a1_fild03,83,377,5	script	Fletcher	4_F_JOB_HUNTER,{
 	mes "[Fletcher]";
-	switch (checkquest(91007)) {
-	case -1:
-		mes "Every hunter in Hunter's Rest wants a new bow, and I'm out of everything. Claws for the nocks, hide for " +
-			"the grips, resin for the glue.";
-		mes "20 " + getitemname(920) + "s and 10 " + getitemname(948) + "s from these hills, and 15 " +
-			getitemname(907) + " from the Withered Willows and Hollow Elders in the Hangman's Grove, north of the " +
-			"Haunted Woods. I pay well.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 26) + ")^000000";
-		next;
-		if (select("I'll bring them:Not now") == 2)
-			close;
-		setquest 91007;
-		mes "[Fletcher]";
-		mes "Good hunting.";
+	mes "The best fletching in the land comes off the Crag Condors on the northern crags. Bring me their plumes, and " +
+		"I'll fletch you arrows like you've never shot.";
+	next;
+	if (select("Make arrows:Leave") == 2)
 		close;
-	case 1:
-		if (F_Have(920) < 20 || F_Have(948) < 10 || F_Have(907) < 15) {
-			mes "20 " + getitemname(920) + "s, 10 " + getitemname(948) + "s and 15 " + getitemname(907) + ". You " +
-				"have " + F_Have(920) + ", " + F_Have(948) + " and " + F_Have(907) + ".";
-			close;
-		}
-		F_Take(920, 20);	// Wolf Claw
-		F_Take(948, 10);	// Bear's Footskin
-		F_Take(907, 15);	// Resin
-		completequest 91007;
-		mes "That'll string a dozen bows. Here's your pay, and a Socket Shard. Put a slot in something you love.";
-		getexp 2500, 1800;
-		Zeny += 8000;
-		getitem 60008, 1;	// Socket Shard
+	if (callfunc("F_TradeFor", "Fletcher", .Gear, .Recipe$, 250) < 0)
 		close;
-	}
-	// Feathers on the Wind (#202)
-	switch (checkquest(91063)) {
-	case -1:
-		if (!callfunc("F_WolfSide")) {
-			mes "Half the camp's carrying my bows now. Thank you.";
-			close;
-		}
-		mes "Bows are only half of it. The best fletching in the land comes off the Crag Condors on the northern " +
-			"crags. Bring me 20 " + getitemname(60050) + "s and I'll fletch you arrows like you've never shot.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
-		next;
-		if (select("I'll bring the plumes:Not now") == 2)
-			close;
-		setquest 91063;
-		mes "[Fletcher]";
-		mes "They hit and hop back. Let them come to you.";
-		close;
-	case 1:
-		if (F_Have(60050) < 20) {
-			mes "20 " + getitemname(60050) + "s. You have " + F_Have(60050) + ".";
-			close;
-		}
-		callfunc "F_SideDone", 91063, "#WolfLegacy", 16, 100, "Feathers on the Wind";
-		F_Take(60050, 20);	// Crag Plume
-		mes "Feel the balance on these. Five hundred of them, and every one flies true.";
-		getexp 2800, 1800;
-		getitem 60399, 500;	// Plume-fletched Arrow
-		close;
-	default:
-		mes "Every archer in Hunter's Rest wants plume fletching now. I blame you.";
-		close;
-	}
+	getitem 60399, 250;	// Plume-fletched Arrow
+	mes "[Fletcher]";
+	mes "Feel the balance on these. Every one flies true.";
+	close;
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91007) == -1 && Power >= 360";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW,
-		"checkquest(91007) == 1 && F_Have(920, 1) >= 20 && F_Have(948, 1) >= 10 && F_Have(907, 1) >= 15";
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91007) == 2 && checkquest(91063) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91063) == 1 && F_Have(60050, 1) >= 20";
+	// Plume-fletched Arrows, 250 at a time, from Crag Plumes (60050)
+	setarray .Gear, 60399;
+	setarray .Recipe$, "60050 10";
 	end;
 }
-
-//===== Poachers in the Hills ================================
 
 a1_fild03,94,378,4	script	Game Warden	4_M_JOB_HUNTER,{
 	mes "[Game Warden]";
-	switch (checkquest(91015)) {
-	case -1:
-		mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the " +
-			"wolves finish off.";
-		mes "Run off 4 of their archers, 6 of their trappers and their chief. He drugs his blade, and he's the one who " +
-			"keeps them here. Their camp is in the south-east of the hills.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
-		next;
-		if (select("I'll run them off:Not now") == 2)
-			close;
-		setquest 91015;
-		mes "[Game Warden]";
-		mes "If the chief nicks you, keep moving. Sleep out there and you won't wake up.";
-		close;
-	case 1:
-		if (checkquest(91015, HUNTING) != 2) {
-			mes "I can still hear their snares snapping. 4 Poachers, 6 Poacher Trappers and the chief, all at their " +
-				"camp in the south-east.";
-			close;
-		}
-		completequest 91015;
-		mes "The hills are quiet again, or as quiet as they get. Take this. The poachers won't be needing it.";
-		getexp 3200, 2200;
-		Zeny += 6000;
-		getitem 60002, 2;	// Growth Shard
-		getitem 60011, 5;	// Medium Health Potion
+	if (checkquest(91057) == 2) {
+		mes "The hills are quiet again, or as quiet as they get. The deer are coming back. Mind the wolves, though. " +
+			"They're coming back too.";
 		close;
 	}
-	// The Chief's Ledger (#202): pages from the Poacher Chief while the quest is on (quest_db.yml)
-	switch (checkquest(91065)) {
-	case -1:
-		if (!callfunc("F_WolfSide")) {
-			mes "The deer are coming back. Mind the wolves, though. They're coming back too.";
-			close;
-		}
-		mes "The chief's back. They always come back. But he keeps a ledger: every pelt, every buyer. With that, I " +
-			"can shut down the people paying him.";
-		mes "He tears out a page whenever he's beaten, to keep it from us. Beat him 3 times and bring me the 3 pages.";
-		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
-		next;
-		if (select("I'll get the pages:Not now") == 2)
-			close;
-		setquest 91065;
-		mes "[Game Warden]";
-		mes "Mind his blade. It still puts people to sleep.";
-		close;
-	case 1:
-		if (F_Have(60382) < 3) {
-			mes "3 " + getitemname(60382) + "s. You have " + F_Have(60382) + ".";
-			close;
-		}
-		callfunc "F_SideDone", 91065, "#WolfLegacy", 64, 100, "The Chief's Ledger";
-		F_Take(60382, 3);	// Ledger Page
-		mes "Names, prices, places. This'll keep the magistrate busy for a year. Have his bandolier. He won't miss it.";
-		getexp 3400, 2200;
-		getitem 60390, 1;	// Poacher's Bandolier
-		close;
-	default:
-		mes "Three buyers arrested this week. The snares are drying up.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91015) == -1 && Power >= 360";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91015) == 1 && checkquest(91015, HUNTING) == 2";
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91015) == 2 && checkquest(91065) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91065) == 1 && F_Have(60382, 1) >= 3";
-	end;
-}
-
-//===== Mending the Cairns ===================================
-
-a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
-	mes "[Stonecutter]";
-	switch (checkquest(91016)) {
-	case -1:
-		mes "These cairns marked the safe ways through the hills. Now they've woken up and wander off on their own, " +
-			"and travelers walk straight into the wolves.";
-		mes "Bring me 4 " + getitemname(60048) + "s from the Cairn Golems, and I'll raise new markers that stay put.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
-		next;
-		if (select("I'll bring the stone:Not now") == 2)
-			close;
-		setquest 91016;
-		mes "[Stonecutter]";
-		mes "They're slow, but they hit like a rockslide. Don't stand still in front of one.";
-		close;
-	case 1:
-		if (F_Have(60048) < 4) {
-			mes "4 " + getitemname(60048) + "s. You have " + F_Have(60048) + ".";
-			close;
-		}
-		if (!callfunc("F_QuestRoom")) {
-			mes "You're carrying too much to take your reward. Make some room and come back.";
-			close;
-		}
-		F_Take(60048, 4);	// Cairn Shard
-		completequest 91016;
-		mes "Good stone, and it knows the way. Here, something a traveler left with me, and a Magnifier to go with it.";
-		callfunc "F_SideGear", 2;
-		getexp 2400, 1600;
-		Zeny += 3000;
-		getitem 611, 1;	// Magnifier
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	}
-	// Stones of the Fallen (#202): the fallen cairns are FallenCairn in wolfrun_hills.txt.
-	switch (checkquest(91062)) {
-	case -1:
-		if (!callfunc("F_WolfSide")) {
-			mes "Follow the new cairns and you'll never get lost in these hills.";
-			close;
-		}
-		mes "The new markers stand. But five of the old cairns, the ones raised over hunters who fell in these hills, " +
-			"have tumbled down.";
-		mes "Rebuild them, would you? Each one takes 3 " + getitemname(60048) + "s.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
-		next;
-		if (select("I'll rebuild them:Not now") == 2)
-			close;
-		setquest 91062;
-		mes "[Stonecutter]";
-		mes "Big stones at the bottom. Everybody forgets that.";
-		close;
-	case 1:
-		if (A1Cairns != 31) {
-			mes callfunc("F_BitCount", A1Cairns) + " of 5 rebuilt.";
-			close;
-		}
-		callfunc "F_SideDone", 91062, "#WolfLegacy", 8, 100, "Stones of the Fallen";
-		mes "Five cairns, standing straight. The fallen can rest. Here, I cut this from the leftover stone.";
-		getexp 3000, 2000;
-		getitem 60388, 1;	// Cairnstone Amulet
-		close;
-	default:
-		mes "I go out and check on them every week. Not one stone's moved.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91016) == -1 && Power >= 360";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91016) == 1 && F_Have(60048, 1) >= 4";
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91016) == 2 && checkquest(91062) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91062) == 1 && A1Cairns == 31";
-	end;
+	mes "Poachers have moved into the hills. They snare whatever walks by, and what they leave behind, the wolves " +
+		"finish off.";
+	mes "The Huntmaster's put a bounty on their chief. If the chief nicks you, keep moving. Sleep out there and you " +
+		"won't wake up.";
+	close;
 }
 
 //===== The Lost Expedition ==================================
 // A journal page on a fallen explorer on each of the Moonlit Hollows' first three floors (bits 0 to 2 of A1Pages, the
-// number after each explorer's #). The last page leads to the expedition's cache on the third floor.
+// number after each explorer's #). The last page leads to the expedition's cache on the third floor, which is bit 3.
 
 a1_fild04,372,292,2	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 	mes "[Scholar]";
-	switch (checkquest(91008)) {
+	switch (checkquest(91017)) {
 	case -1:
 		mes "Three of my colleagues went down into the Moonlit Hollows to map the old crypt. That was a month ago.";
 		mes "They kept a journal, a page a day. If you go down there, look for them, and for the pages. I need to " +
@@ -1106,62 +710,43 @@ a1_fild04,372,292,2	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 		next;
 		if (select("I'll look for them:Not now") == 2)
 			close;
-		setquest 91008;
+		setquest 91017;
 		mes "[Scholar]";
 		mes "Thank you. They'd have gone floor by floor, the first three at least.";
 		close;
 	case 1:
-		.@found = callfunc("F_BitCount", A1Pages);
+		.@found = callfunc("F_BitCount", A1Pages & 7);
 		if (.@found < 3) {
-			mes "You've found " + .@found + " of the 3 pages. Still to find: " + callfunc("F_PiecesLeft", 91008) +
-				".";
+			mes "You've found " + .@found + " of the 3 pages. Still to find: " + callfunc("F_PiecesLeft", 91017) + ".";
 			close;
 		}
-		mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
-		close;
-	}
-	// The Crypt Warden: the singing on the last journal page.
-	switch (checkquest(91017)) {
-	case -1:
-		mes "So that's how it ended. Thank you for bringing them home, in a way.";
-		mes "The last page mentions something singing. The crypt had a warden once. I think it still does, and "
-			+ "that it comes to the north-west halls of the third floor now and then.";
-		mes "^777777(" + callfunc("F_PowerLine", 30, 36) + ")^000000";
-		next;
-		if (select("I'll put it to rest:Not now") == 2)
-			close;
-		setquest 91017;
-		mes "[Scholar]";
-		mes "Be careful. If it's what I think, it doesn't come alone for long.";
-		close;
-	case 1:
-		if (checkquest(91017, HUNTING) != 2) {
-			mes "The warden comes to the north-west halls of the third floor every 20 to 30 minutes. Nobody has seen " +
-				"it leave.";
+		if (!(A1Pages & 8)) {
+			mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
 			close;
 		}
 		completequest 91017;
-		mes "Then the crypt is quiet, for now. Take these. They were meant for the expedition's next trip.";
+		mes "So that's how it ended. Thank you for bringing them home, in a way.";
+		mes "The singing on the last page is the Crypt Warden. The Vigil's people in the Hollows will want to hear " +
+			"about that. Take these. They were meant for the expedition's next trip.";
 		getexp 9000, 6000;
 		Zeny += 15000;
 		getitem 60023, 1;	// Silver Key
-		getitem 60002, 1;	// Growth Shard
+		getitem 60002, 2;	// Growth Shard
 		close;
 	default:
-		mes "The crypt is quiet, for now. Thank you, for them and for me.";
+		mes "I've had their names cut over the library door. Thank you, for them and for me.";
 		close;
 	}
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == -1 && Power >= 500";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91008) == 2 && checkquest(91017) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91017) == 1 && checkquest(91017, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91017) == -1 && Power >= 500";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91017) == 1 && A1Pages == 15";
 	end;
 }
 
 -	script	FallenExplorer	-1,{
 	.@bit = atoi(strnpcinfo(2));
-	if (checkquest(91008) != 1) {
+	if (checkquest(91017) != 1) {
 		mes "An explorer, dead for weeks, with an empty satchel.";
 		close;
 	}
@@ -1186,16 +771,16 @@ OnInit:
 			"cache where this floor's west hall turns north, in case we don't come back.\"^000000";
 		break;
 	}
-	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages) + " of 3.";
-	if (A1Pages != 7)
-		dispbottom "Still to find: " + callfunc("F_PiecesLeft", 91008) + ".";
+	dispbottom "Journal pages found: " + callfunc("F_BitCount", A1Pages & 7) + " of 3.";
+	if ((A1Pages & 7) != 7)
+		dispbottom "Still to find: " + callfunc("F_PiecesLeft", 91017) + ".";
 	close;
 
 OnInit:
 	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
 	if (strnpcinfo(2) != "")
 		questinfo QTYPE_CLICKME, QMARK_PURPLE,
-			"checkquest(91008) == 1 && !(A1Pages & " + (1 << atoi(strnpcinfo(2))) + ")";
+			"checkquest(91017) == 1 && !(A1Pages & " + (1 << atoi(strnpcinfo(2))) + ")";
 	end;
 }
 
@@ -1204,7 +789,7 @@ a1_dun02,106,94,4	duplicate(FallenExplorer)	Fallen Explorer#1	4_M_DSTMANDEAD
 a1_dun03,145,154,4	duplicate(FallenExplorer)	Fallen Explorer#2	4_M_DSTMANDEAD
 
 a1_dun03,54,255,4	script	Expedition Cache	4_WOODBOX,{
-	if (checkquest(91008) != 1 || A1Pages != 7) {
+	if (checkquest(91017) != 1 || A1Pages != 7) {
 		mes "A battered chest, locked tight and half hidden in the rubble.";
 		close;
 	}
@@ -1212,15 +797,17 @@ a1_dun03,54,255,4	script	Expedition Cache	4_WOODBOX,{
 		mes "You're carrying too much to take what's inside. Make some room and come back.";
 		close;
 	}
-	completequest 91008;
+	A1Pages |= 8;
+	questinfo_refresh;
 	mes "The key from the last explorer's satchel fits. Inside, wrapped in oilcloth, is the expedition's best find.";
-	callfunc "F_QuestReward", 91008, 25, 36, true;
+	callfunc "F_QuestReward", 91017, 25, 36, true;
 	getexp 6000, 4000;
 	Zeny += 10000;
+	dispbottom "The Lost Expedition: tell the Scholar at the Moonlit Hollows' entrance how it ended.", 0xFFE0A0;
 	close;
 
 OnInit:
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91008) == 1 && A1Pages == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91017) == 1 && A1Pages == 7";
 	end;
 }
 

@@ -542,6 +542,24 @@ function	script	F_SideDone	{
 	return;
 }
 
+// F_PetRoom <egg>{, <item>}: ends the dialog unless the attached player has room for the pet egg a quest gives, the Pet
+// Incubator that hatches it and <item>. Call it before F_SideDone.
+function	script	F_PetRoom	{
+	if (checkweight(getarg(0), 1, 643, 1, getarg(1, 643), 1))
+		return;
+	mes "You're carrying too much to take your reward. Make some room and come back.";
+	close;
+}
+
+// F_GivePet <egg>: gives the attached player a quest's pet egg and the Pet Incubator that hatches it.
+function	script	F_GivePet	{
+	getitem getarg(0), 1;
+	getitem 643, 1;	// Pet Incubator
+	mes "^777777(You get a " + getitemname(getarg(0)) + " and a Pet Incubator. Use the incubator, and the egg " +
+		"hatches into a pet.)^000000";
+	return;
+}
+
 // F_QuestCount <account ids>, <count>, <quest>, "<variable>", <most>, <name>, <what then>, "<marks>": one more for each
 // of them who has the quest. <marks> is the area's function that marks their minimap anew when they have all.
 function	script	F_QuestCount	{

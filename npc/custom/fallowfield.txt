@@ -1,7 +1,7 @@
 //===== Fallowfield Farms =====================================
 //= What happens on Fallowfield Farms (a1_fild05, act1.txt), the lakeside farm having a bad season (#209): moles that
 //= pop up underfoot, the Fattened elites, Rook and Furrow, and the Harvest Raid (FallowFarm below); Farmer Hale's A
-//= Bad Season (five tasks); and the farm's side quests, Posy's Lost Ducklings among them.
+//= Bad Season (four tasks); and the farm's side quests, Posy's Lost Ducklings among them.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
 //= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
@@ -42,10 +42,10 @@ function	script	F_FarmKill	{
 			if (++@farmbeat == $@FarmHelp)
 				dispbottom "That's " + $@FarmHelp + " raiders. Farmer Hale has seen you fight. Stay until the raid's " +
 					"over, and you'll get your share of whatever's still on the carts.", 0x99DD77;
-		} else if (checkquest(91087) == 1 && A1Moles < 10) {
+		} else if (checkquest(91087) == 1 && A1Moles < 5) {
 			A1Moles++;
 			questinfo_refresh;
-			dispbottom "Whack-a-Mole: " + A1Moles + " of 10.", 0x99DD77;
+			dispbottom "Whack-a-Mole: " + A1Moles + " of 5.", 0x99DD77;
 		}
 	}
 	return;
@@ -53,7 +53,7 @@ function	script	F_FarmKill	{
 
 // F_FarmSide: whether the attached player sees the farm's side quests yet.
 function	script	F_FarmSide	{
-	return checkquest(91081) == 2 || BaseLevel >= 8;
+	return checkquest(91082) == 2 || BaseLevel >= 8;
 }
 
 //===== The farm =============================================
@@ -592,7 +592,7 @@ a1_fild05,236,240,4	duplicate(HarvestCart)	Harvest Cart#ff3	4_WOODBOX
 
 a1_fild05,357,313,4	script	Farmhand	4_M_MIDDLE1,{
 	mes "[Farmhand]";
-	if (checkquest(91081) == 1 && !(A1Lunch & 1)) {
+	if (checkquest(91082) == 1 && !(A1Lunch & 1)) {
 		callfunc "F_FarmLunch", 0;
 		mes "Is that Hale's rye? Bless her. I've stood here since dawn, telling people not to come in.";
 		mes "Did you notice the moles yet? You will. They come up where you're walking.";
@@ -603,8 +603,8 @@ a1_fild05,357,313,4	script	Farmhand	4_M_MIDDLE1,{
 		if (callfunc("F_FarmSide")) {
 			mes "I had a system. See a molehill, hit it. Now they come up behind me, and by the time I've turned " +
 				"around they've dug in and settled down.";
-			mes "You've got to get them while they're still blinking. 10 moles, each inside 5 seconds of coming up. " +
-				"Do that, and I'll give you my good gloves.";
+			mes "You've got to get them while they're still blinking. 5 moles, each inside 5 seconds of coming up. " +
+				"Do that, and I'll give you my good goggles.";
 			mes "^777777(" + callfunc("F_PowerLine", 8, 11) + ")^000000";
 			next;
 			if (select("Easy:Not now") == 2)
@@ -616,18 +616,19 @@ a1_fild05,357,313,4	script	Farmhand	4_M_MIDDLE1,{
 		}
 		break;
 	case 1:
-		if (A1Moles < 10) {
-			mes A1Moles + " of 10. Inside 5 seconds, remember, and keep walking.";
+		if (A1Moles < 5) {
+			mes A1Moles + " of 5. Inside 5 seconds, remember, and keep walking.";
 			close;
 		}
-		if (!checkweight(60502, 1)) {
-			mes "You're carrying too much for the gloves. Make some room and come back.";
+		if (!checkweight(60895, 1)) {
+			mes "You're carrying too much for the goggles. Make some room and come back.";
 			close;
 		}
 		callfunc "F_SideDone", 91087, "#FarmLegacy", 2, 100, "Whack-a-Mole";
-		mes "Ten! I heard every one of them from here. The gloves are yours. Moleskin, so mind who you wave at.";
+		mes "Five! I heard every one of them from here. The goggles are yours. They keep the dirt out, and the moles " +
+			"can't look you in the eye.";
 		getexp 900, 500;
-		getitem 60502, 1;	// Molehide Gloves
+		getitem 60895, 1;	// Costume Molecatcher's Goggles
 		close;
 	}
 	mes "Welcome to Fallowfield, what's left of it. Farmer Hale's in the yard in the middle, if you're looking for " +
@@ -638,20 +639,20 @@ a1_fild05,357,313,4	script	Farmhand	4_M_MIDDLE1,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91087) == -1 && F_FarmSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91087) == 1 && A1Moles >= 10";
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 1)";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91087) == 1 && A1Moles >= 5";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && !(A1Lunch & 1)";
 	end;
 }
 
 //===== A Bad Season =========================================
-// Farmer Hale's five tasks: Late Lunch (91081, A1Lunch has a bit for each lunch delivered), The Trail of Grain (91082,
-// A1Grain counts the spills followed), In and Out (91083, A1Accounts once the ledger is in hand), Cooked Books
+// Farmer Hale's four tasks: The Trail of Grain (91082: A1Lunch has a bit for each lunch delivered, and once all three
+// are, A1Grain counts the spills followed), In and Out (91083, A1Accounts once the ledger is in hand), Cooked Books
 // (91084, A1Trough once the right trough is found) and Furrow (91085).
 a1_fild05,213,266,4	script	Farmer Hale	4_F_HUGRANMA,{
-	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	mes "[Farmer Hale]";
-	if (.@step == 5) {
+	if (.@step == 4) {
 		mes "First quiet week in a year. The gang still comes by every hour, at half past, but that's just " +
 			"exercise.";
 		mes "Beat 5 of them while a raid's on, and you'll get a basket for every cart that comes through it.";
@@ -671,23 +672,24 @@ a1_fild05,213,266,4	script	Farmer Hale	4_F_HUGRANMA,{
 	}
 	switch (.@step) {
 	case 0:
-		.@done = A1Lunch == 7;
+		.@done = A1Lunch == 7 && A1Grain == 5;
 		break;
 	case 1:
-		.@done = A1Grain == 5;
-		break;
-	case 2:
 		.@done = A1Accounts;
 		break;
-	case 3:
+	case 2:
 		.@done = A1Trough;
 		break;
 	default:
 		.@done = checkquest(.@quest, HUNTING) == 2;
 	}
 	if (!.@done) {
-		mes .Hint$[.@step];
-		if (!.@step)
+		if (!.@step && A1Lunch == 7)
+			mes "So that's where my grain went! The first spill is on the orchard road, west of here. Follow it, one " +
+				"spill to the next, and tell me where it ends.";
+		else
+			mes .Hint$[.@step];
+		if (!.@step && A1Lunch != 7)
 			mes "You've handed out " + callfunc("F_BitCount", A1Lunch) + " of 3.";
 		close;
 	}
@@ -700,18 +702,20 @@ a1_fild05,213,266,4	script	Farmer Hale	4_F_HUGRANMA,{
 	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
-	case 3:
-		getitem 60500, 1;	// Harvest Basket
-		break;
-	case 1:
-		getitem 60500, 2;
+		getitem 60500, 3;	// Harvest Basket
+		getitem 12210, 1;	// Bubble Gum
 		break;
 	case 2:
+		getitem 60500, 2;
+		getitem 12208, 1;	// Battle Manual
+		break;
+	case 1:
 		callfunc "F_SideGear", 1;
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		break;
-	case 4:
+	case 3:
+		callfunc "F_GetUnique", 61843;	// Hale's Good Straw Hat
 		getitem 60022, 2;	// Bronze Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#FarmLegacy", 1, 300, "A Bad Season";
@@ -720,12 +724,10 @@ a1_fild05,213,266,4	script	Farmer Hale	4_F_HUGRANMA,{
 	close;
 
 OnInit:
-	setarray .Quest, 91081, 91082, 91083, 91084, 91085;
+	setarray .Quest, 91082, 91083, 91084, 91085;
 	setarray .Offer$, "You'll want the story, I suppose. Short version: everything's gone wrong at once, and " +
 			"nobody's had lunch. Take these three pails around for me. One for the hand at the gate, one for Mabel " +
-			"in the orchard out west, one for Tobb on the island.",
-		"Fed people talk. Mabel says there's grain spilled by the old orchard road, a little every few yards. That's " +
-			"my grain, and sacks don't walk. Follow it for me and see where it goes.",
+			"in the orchard out west, one for Tobb on the island. And ask them about my grain. It's been walking off.",
 		"So they're down in the south woods. I know Rook. He writes everything down, and he keeps it in the " +
 			"strongbox by his tent. Get in there and bring me that ledger. Don't fight your way in. If they see you " +
 			"coming they'll hide it.",
@@ -737,47 +739,45 @@ OnInit:
 			"farm.";
 	setarray .Hint$, "Three lunches: the farmhand at the northeast gate, Mabel at the edge of the orchard in the " +
 			"west, and Tobb, at the far end of the island. The pier's south of the yard.",
-		"The first spill is on the orchard road, west of here. Follow it, one spill to the next.",
 		"Rook's strongbox is at the back of the camp, in the woods to the south. Keep three cells between you and " +
 		"any of them.",
 		"\"Not in sight of the water. No roof near it. Where the ground's already turned.\" One of the four troughs.",
 		"Furrow's under the big field in the south. When the ground shakes, don't be standing there.";
-	setarray .Done$, "All three? And Tobb ate his? Then you've earned the fourth pail. It's got pie in it.",
-		"The south woods, where the old road's shut. So that's where they sleep. Thank you. Take these, before " +
-			"somebody else does.",
+	setarray .Done$, "The south woods, where the old road's shut. So that's where they sleep. Thank you. Take these, " +
+			"before somebody else does. And everybody ate? Then you've earned the fourth pail. It's got pie in it.",
 		"Look at that handwriting. My mother would've wept. Here, this was in the barn, and you've got more use for " +
 			"it than I do.",
 		"Licked clean, was it? In the turned field. Oh, I know what lives under there.",
 		"You did it. You can hear it, can't you? Nothing. Not a thing digging. Take these keys, I've no idea what " +
-			"they open, but they were in his hole.";
-	setarray .Exp, 300, 450, 700, 700, 1500;
-	setarray .Job, 150, 250, 400, 400, 900;
-	setarray .Low, 2, 4, 6, 6, 9;
-	setarray .High, 5, 7, 9, 9, 13;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91081) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91081) == 2 && checkquest(91082) == -1";
+			"they open, but they were in his hole. And have my good hat. It's seen forty harvests, and it finds you " +
+			"a bite to eat.";
+	setarray .Exp, 750, 700, 700, 1500;
+	setarray .Job, 400, 400, 400, 900;
+	setarray .Low, 2, 6, 6, 9;
+	setarray .High, 7, 9, 9, 13;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91082) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91082) == 2 && checkquest(91083) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91083) == 2 && checkquest(91084) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91084) == 2 && checkquest(91085) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91081) == 1 && A1Lunch == 7";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91082) == 1 && A1Grain >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91082) == 1 && A1Lunch == 7 && A1Grain >= 5";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91083) == 1 && A1Accounts >= 1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91084) == 1 && A1Trough >= 1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91085) == 1 && checkquest(91085, HUNTING) == 2";
 	end;
 }
 
-// F_FarmLunch <bit>: hands over one of Late Lunch's pails.
+// F_FarmLunch <bit>: hands over one of the lunch pails. The last one puts the trail of grain on the map.
 function	script	F_FarmLunch	{
 	A1Lunch |= 1 << getarg(0);
 	questinfo_refresh;
-	dispbottom "Late Lunch: " + callfunc("F_BitCount", A1Lunch) + " of 3 lunches delivered.", 0x99DD77;
+	dispbottom "The Trail of Grain: " + callfunc("F_BitCount", A1Lunch) + " of 3 lunches delivered." + (A1Lunch == 7 ?
+		" Now the grain: the first spill is on the orchard road, in the west." : ""), 0x99DD77;
 	return;
 }
 
 a1_fild05,256,163,4	script	Tobb	4_M_SEAMAN,{
 	mes "[Tobb]";
-	if (checkquest(91081) == 1 && !(A1Lunch & 4)) {
+	if (checkquest(91082) == 1 && !(A1Lunch & 4)) {
 		callfunc "F_FarmLunch", 2;
 		mes "Lunch? What time is... Never mind. Set it down there, away from the bait. No, the other bait.";
 		mes "Quiet out here, isn't it? That's why I stay. The toads keep to the shore, and thieves can't swim.";
@@ -787,14 +787,14 @@ a1_fild05,256,163,4	script	Tobb	4_M_SEAMAN,{
 	close;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 4)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && !(A1Lunch & 4)";
 	end;
 }
 
 // The Trail of Grain. Each spill shows only once the one before it has been found.
 -	script	GrainSpill	-1,{
 	.@i = atoi(charat(strnpcinfo(2), 2));
-	if (checkquest(91082) != 1 || A1Grain != .@i) {
+	if (checkquest(91082) != 1 || A1Lunch != 7 || A1Grain != .@i) {
 		dispbottom "A few grains of wheat, trodden into the dirt.", 0x99DD77;
 		end;
 	}
@@ -810,7 +810,8 @@ OnInit:
 		"The spills get bigger. The sack's nearly empty, or they stopped caring. On toward the woods.",
 		"The last spill, and past it, smoke between the trees. That's a camp. Hale should hear about this.";
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && A1Grain == " + charat(strnpcinfo(2), 2);
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && A1Lunch == 7 && A1Grain == " +
+			charat(strnpcinfo(2), 2);
 	end;
 }
 a1_fild05,95,235,4	duplicate(GrainSpill)	Spilled Grain#ff0	CLEAR_NPC
@@ -903,8 +904,11 @@ a1_fild05,229,223,4	script	Posy	4_F_KID2,{
 			mes "Only " + .@n + " came home so far. There's five, remember? I marked the others on your map.";
 			close;
 		}
+		callfunc "F_PetRoom", 9005, 60338;
 		callfunc "F_SideDone", 91074, "#GreenLegacy", 8, 100, "Lost Ducklings";
 		mes "All five! I made you this. It's a duckling, so you can ALWAYS have one with you.";
+		mes "And this egg's for you too. It isn't a duck. We don't know what it is. Papa says to keep it warm.";
+		callfunc "F_GivePet", 9005;	// Picky Egg
 		getexp 800, 500;
 		getitem 60338, 1;	// Costume Duckling Hat
 		close;
@@ -947,7 +951,7 @@ a1_fild05,224,178,4	duplicate(Duckling#1)	Duckling#5	4_LOCKE
 // them.
 a1_fild05,46,208,6	script	Mabel	4_F_01,{
 	mes "[Mabel]";
-	if (checkquest(91081) == 1 && !(A1Lunch & 2)) {
+	if (checkquest(91082) == 1 && !(A1Lunch & 2)) {
 		callfunc "F_FarmLunch", 1;
 		mes "Oh, you're a love. Put it by the straw. Not on the straw, he's not finished.";
 		mes "Tell Hale there's grain all over the orchard road again. I'd sweep it up, but it isn't mine.";
@@ -961,7 +965,7 @@ a1_fild05,46,208,6	script	Mabel	4_F_01,{
 	case -1:
 		mes "The beetles have eaten my last three scarecrows, and they weren't even good ones. I need something they " +
 			"can't get their teeth into.";
-		mes "Bring me 10 " + getitemname(935) + " and 10 " + getitemname(705) + ". Shell for the ribs and clover for " +
+		mes "Bring me 5 " + getitemname(935) + " and 5 " + getitemname(705) + ". Shell for the ribs and clover for " +
 			"the smell. Beetles can't stand their own shells.";
 		mes "^777777(" + callfunc("F_PowerLine", 6, 9) + ")^000000";
 		next;
@@ -973,13 +977,13 @@ a1_fild05,46,208,6	script	Mabel	4_F_01,{
 		close;
 	case 1:
 		if (!A1Straw) {
-			if (F_Have(935) < 10 || F_Have(705) < 10) {
-				mes "10 " + getitemname(935) + ", you have " + F_Have(935) + ". 10 " + getitemname(705) + ", you " +
+			if (F_Have(935) < 5 || F_Have(705) < 5) {
+				mes "5 " + getitemname(935) + ", you have " + F_Have(935) + ". 5 " + getitemname(705) + ", you " +
 					"have " + F_Have(705) + ".";
 				close;
 			}
-			F_Take(935, 10);	// Shell
-			F_Take(705, 10);	// Clover
+			F_Take(935, 5);	// Shell
+			F_Take(705, 5);	// Clover
 			A1Straw = 8;
 			questinfo_refresh;
 			mes "Lovely. In goes the shell, round goes the twine... There. That's Bertram, that's Big Bertram, and " +
@@ -1008,8 +1012,8 @@ a1_fild05,46,208,6	script	Mabel	4_F_01,{
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91086) == -1 && F_FarmSide()";
 	questinfo QTYPE_QUEST2, QMARK_GREEN,
-		"checkquest(91086) == 1 && ((!A1Straw && F_Have(935, 1) >= 10 && F_Have(705, 1) >= 10) || A1Straw == 15)";
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91081) == 1 && !(A1Lunch & 2)";
+		"checkquest(91086) == 1 && ((!A1Straw && F_Have(935, 1) >= 5 && F_Have(705, 1) >= 5) || A1Straw == 15)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91082) == 1 && !(A1Lunch & 2)";
 	end;
 }
 

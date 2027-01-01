@@ -33,11 +33,11 @@ class ActQuestTests(unittest.TestCase):
         ids = {int(i) for i in re.findall(r'^  - Id: (\d+)$', db, re.M)}
         for act in range(1, acts.ACTS + 1):
             scripts = acts.npcs(act)
-            for qid in (i for i in [*acts.main_ids(act), *acts.side_ids(act)] if i in ids):
+            for qid in (i for i in [*acts.main_ids(act), *acts.side_ids(act)] if i in ids - {*acts.gone()}):
                 self.assertIsNotNone(acts.giver(scripts, act, qid), qid)
 
     def test_giver_should_name_the_npc_whose_marker_waits_for_the_quest_when_given_a_side_quest(self):
-        self.assertEqual(acts.giver(self.SCRIPTS, 1, 91001), ('Camp Cook', 'a1_camp'))
+        self.assertEqual(acts.giver(self.SCRIPTS, 1, 91003), ('Caravan Hand', 'a1_fild01'))
 
     def test_giver_should_name_the_npc_that_starts_the_quest_when_given_a_storys_later_part(self):
         scripts = acts.npcs(2)
@@ -49,10 +49,10 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual(acts.giver(acts.npcs(2), 2, 92006), ('Spring Stone', 'a2_fild04'))
 
     def test_fetch_items_should_read_each_item_the_hand_in_marker_checks_when_given_a_fetch_quest(self):
-        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91007), [[920, 20], [948, 10], [907, 15]])
+        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91019), [[60178, 10], [60401, 15]])
 
     def test_fetch_items_should_find_none_when_given_a_kill_quest(self):
-        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91011), [])
+        self.assertEqual(acts.fetch_items(self.SCRIPTS, 91073), [])
 
     def test_counters_should_count_the_hand_in_markers_bits_when_given_a_collection_quest(self):
         self.assertEqual(acts.counters(self.SCRIPTS, 1, 91003), [{'var': 'A1Crates', 'count': 4, 'label': 'crates',

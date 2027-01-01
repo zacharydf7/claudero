@@ -1,7 +1,7 @@
 //===== Spore Hollow =========================================
 //= What happens in Spore Hollow (a1_fild02, act1.txt), the second map with monsters (#200): its bosses' tricks, the
 //= spore clouds its elites leave, the Glow Bloom and the hollow's quiet moments (SporeHollow below), the Mycologist's
-//= Survey (seven tasks that teach status effects, elements and reading a fight), gear and Bloom Token trades, the
+//= Survey (four tasks that teach status effects, elements and reading a fight), gear and Bloom Token trades, the
 //= signposts and the hollow's side quests. The quests' text is in deploy/client/quests.lua and their kill counts in
 //= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //= The hollow is strange and lovely, never scary: none of its moments starts a fight.
@@ -71,10 +71,10 @@ function	script	F_BloomCount	{
 	return;
 }
 
-// F_BandBat (the Banding Kit, item_db.yml): for Bat Census, bands a Hollow Bat within 3 cells that's below 30% of its
-// HP. The bat heals and flies off.
+// F_BandBat (the Banding Kit, item_db.yml): for the Survey, bands a living Hollow Bat within 3 cells. The bat flies
+// off.
 function	script	F_BandBat	{
-	if (checkquest(91046) != 1 || A1Bats >= 10) {
+	if (checkquest(91040) != 1 || A1Bats >= 5) {
 		dispbottom "You don't have any more bats to band.", 0x66DDBB;
 		return;
 	}
@@ -82,21 +82,20 @@ function	script	F_BandBat	{
 	.@n = getareaunits(BL_MOB, .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		getunitdata .@gids[.@i], .@bat;
-		if (.@bat[UMOB_MOBID] != 31139 || .@bat[UMOB_HP] <= 0 || .@bat[UMOB_HP] * 10 >= .@bat[UMOB_MAXHP] * 3)
+		if (.@bat[UMOB_MOBID] != 31139 || .@bat[UMOB_HP] <= 0)
 			continue;
 		A1Bats++;
 		questinfo_refresh;
-		setunitdata .@gids[.@i], UMOB_HP, .@bat[UMOB_MAXHP];
 		do {
 			.@nx = rand(30, 155);
 			.@ny = rand(40, 340);
 		} while (!checkcell(.@m$, .@nx, .@ny, cell_chkpass));
 		unitwarp .@gids[.@i], .@m$, .@nx, .@ny;
 		specialeffect2 EF_BLESSING;
-		dispbottom "Click. The bat blinks at its new ring and flies off. " + A1Bats + " of 10 banded.", 0x66DDBB;
+		dispbottom "Click. The bat blinks at its new ring and flies off. " + A1Bats + " of 5 banded.", 0x66DDBB;
 		return;
 	}
-	dispbottom "No Hollow Bat here is tired enough. Bring one below 30% of its HP and stay within 3 cells.", 0x66DDBB;
+	dispbottom "There's no Hollow Bat within 3 cells of you.", 0x66DDBB;
 	return;
 }
 
@@ -358,48 +357,7 @@ OnPCLoadMapEvent:
 		@sporehollow = true;
 		addtimer rand(240, 420) * 1000, strnpcinfo(3) + "::OnMoment";
 	}
-// OnWatch: while one of the attached player's quests counts ailments, looks at them four times a second. The map's
-// loading and the quests' NPCs start it.
-OnWatch:
-	if (@hollowwatch)
-		end;
-	@hollowwatch = true;
-	while (strcharinfo(3) == .Map$ && (checkquest(91036) == 1 || checkquest(91045) == 1)) {
-		.@poison = getstatus(SC_POISON);
-		if (.@poisoned && !.@poison && Hp && checkquest(91036) == 1 && A1Cures < 3) {
-			A1Cures++;
-			questinfo_refresh;
-			dispbottom "The poison's gone. " + A1Cures + " of 3 for the Mycologist.", 0x66DDBB;
-		}
-		.@poisoned = .@poison;
-		if (checkquest(91045) == 1 && A1Dream == 1 && getstatus(SC_SLEEP)) {
-			A1Dream = 2;
-			questinfo_refresh;
-			callsub S_Dream;
-		}
-		sleep2 250;
-		if (!playerattached())
-			end;
-	}
-	@hollowwatch = false;
 	end;
-
-// S_Dream: the Sleepy Hermit's dream, for Sweet Dreams.
-S_Dream:
-	setarray .@dream$, "You're standing in the hollow, but the mushrooms are as tall as towers.",
-		"The Sleepy Hermit floats by on a Capspore, wearing your boots. \"These are very good boots,\" he says.",
-		"The Glowflies hum a song you knew when you were small. You remember every word.",
-		"\"Tell me how it ends,\" says the hermit, and somewhere a Shriekroot clears its throat...";
-	for (.@d = 0; .@d < getarraysize(.@dream$); .@d++) {
-		specialeffect2 EF_FLOWERLEAF;
-		announce .@dream$[.@d], bc_self, 0x66DDBB;
-		dispbottom .@dream$[.@d], 0x66DDBB;
-		sleep2 4000;
-		if (!playerattached())
-			end;
-	}
-	dispbottom "You wake with a start. Tell the Sleepy Hermit how it ended.", 0x66DDBB;
-	return;
 
 // OnMoment: one of the hollow's quiet moments for the attached player. The NPCs they show stay cloaked for everyone
 // else, and while one is busy with someone else, or there's no room for it, the moment is a spore drift instead.
@@ -654,7 +612,7 @@ a1_fild02,148,206,4	duplicate(Signpost#sh1)	Signpost#sh4	2_BOARD1
 a1_fild02,222,294,4	duplicate(Signpost#sh1)	Signpost#sh5	2_BOARD1
 
 //===== Mycologist ===========================================
-// The Mycologist's Survey (quests 91035 to 91041), gear from the hollow's materials, and what Bloom Tokens trade for.
+// The Mycologist's Survey (.Quest), gear from the hollow's materials, and what Bloom Tokens trade for.
 a1_fild02,362,214,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 	mes "[Mycologist]";
 	mes "Mind where you step, please. I'm counting them.";
@@ -668,7 +626,7 @@ a1_fild02,362,214,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 		// The Lamplighter and the Sleepy Hermit each teach the Mycologist to get by on half.
 		if (checkquest(91042) == 2)
 			.@recipe$[2] = "60041 13 60352 5";
-		if (checkquest(91045) == 2)
+		if (checkquest(91035) == 2)
 			.@recipe$[0] = "60347 13";
 		.@g = callfunc("F_TradeFor", "Mycologist", .Gear, .@recipe$);
 		if (.@g < 0)
@@ -689,14 +647,14 @@ a1_fild02,362,214,4	script	Mycologist	4_M_FAIRYSCHOLAR,{
 	close;
 
 S_Survey:
-	while (.@step < 7 && checkquest(91035 + .@step) == 2)
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	mes "[Mycologist]";
-	if (.@step == 7) {
+	if (.@step == 4) {
 		mes "The survey's finished, and half of it is in your handwriting. I've put your name on the cover.";
 		return;
 	}
-	.@quest = 91035 + .@step;
+	.@quest = .Quest[.@step];
 	if (checkquest(.@quest) == -1) {
 		if (!.@step)
 			mes "I'm writing the first proper survey of this hollow, and I could use someone who can run.";
@@ -705,73 +663,88 @@ S_Survey:
 		if (select("I'll do it:Not now") == 2)
 			return;
 		setquest .@quest;
+		if (.@step == 1)
+			callsub S_Taste;
 		mes "[Mycologist]";
 		mes .Hint$[.@step];
-		close2;
-		doevent "SporeHollow::OnWatch";	// keeps the player attached
-		end;
+		return;
 	}
 	switch (.@step) {
 	case 0:
-		.@done = F_Have(60347) >= 10;
+		.@done = F_Have(60347) >= 8 && A1Dream >= 3;
 		break;
-	case 1:
-		.@done = checkquest(91036, HUNTING) == 2 && A1Cures >= 3;
-		break;
-	case 4:
-		.@done = F_Have(7006) >= 10;
+	case 2:
+		.@done = checkquest(.@quest, HUNTING) == 2 && A1Bats >= 5;
 		break;
 	default:
 		.@done = checkquest(.@quest, HUNTING) == 2;
 	}
 	if (!.@done) {
 		mes .Hint$[.@step];
-		if (.@step == 1)
-			mes "You've thrown off poison " + A1Cures + " of 3 times.";
+		if (.@step == 0)
+			mes F_Have(60347) + " of 8 caps, and the dream is " + (A1Dream >= 3 ? "in my notes." : "still missing.");
+		if (.@step == 2)
+			mes A1Bats + " of 5 bats are banded.";
 		return;
 	}
 	if (!callfunc("F_QuestRoom")) {
 		mes "You're carrying too much to take your reward. Make some room and come back.";
 		return;
 	}
-	if (.@step == 3) {
-		mes "Five shells, hardly a scratch on you. Take some converters. Which element would you like?";
+	if (!.@step)
+		callfunc "F_PetRoom", 9012, 60479;
+	if (.@step == 2) {
+		mes "Shells, bands and the Bloodwing, all in one trip! Take some converters too. Which element would you like?";
 		next;
 		.@element = select("Fire:Water:Earth:Wind") - 1;
 		mes "[Mycologist]";
 	}
 	completequest .@quest;
 	mes .Done$[.@step];
-	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
-		F_Take(60347, 10);	// Spore Cap
+		F_Take(60347, 8);	// Spore Cap
 		getitem 60479, 5;	// Wakeful Tonic
+		callfunc "F_GivePet", 9012;	// Spore Egg
 		break;
 	case 1:
-		getitem 60357, 1;	// Surveyor's Pin
+		callfunc "F_SideGear", 1;
 		break;
 	case 2:
-		getitem 60358, 1;	// Surveyor's Gloves
-		break;
-	case 3:
+		F_Take(60356, F_Have(60356));	// Banding Kit
+		callfunc "F_SideGear", 2, false, 1;
 		getitem .Converter[.@element], 10;
 		break;
-	case 4:
-		F_Take(7006, 10);	// Bat Wing
-		getitem 523, 10;	// Holy Water
-		break;
-	case 5:
-		callfunc "F_SideGear", 2, false, 1;
-		getitem 611, 1;	// Magnifier
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		break;
-	case 6:
+	case 3:
+		callfunc "F_GetUnique", 61845;	// Glowfly Queen's Mantle
 		getitem 60023, 1;	// Silver Chest Key
 		getitem $@AlbBook[0], 1;	// Album Page
+		if (checkquest(91002) != 2)	// whose points they were before #345 (F_QuestPoints)
+			mes "^0000FF(You get 2 stat points.)^000000";
+		callfunc "F_QuestPoints";
 		callfunc "F_AreaLegacy", "#HollowLegacy", 1, 500, "the Mycologist's Survey";
 		break;
 	}
+	getexp .Exp[.@step], .Job[.@step];
+	if (.@step == 1 || .@step == 2) {
+		getitem 611, 1;	// Magnifier
+		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
+	}
+	return;
+
+// S_Taste: the Survey's second part starts with a taste of Rot Roach.
+S_Taste:
+	mes "[Mycologist]";
+	mes "First, the roaches' bite. Hold out your tongue. This is off one of their teeth.";
+	next;
+	sc_start SC_POISON, 60000, 0, 10000, SCSTART_NOAVOID;
+	mes "^777777It tastes like a wet coin. Then everything turns a little green.^000000";
+	next;
+	sc_end SC_POISON;
+	mes "[Mycologist]";
+	mes "And now a Green Herb. Chew. Better? It works on any poison in these woods, so keep a few on you.";
+	getitem 511, 10;	// Green Herb
+	next;
 	return;
 
 // S_Tokens: trades Bloom Tokens for a Silver Chest Key or the Costume Glowcap Hat.
@@ -800,38 +773,38 @@ S_Tokens:
 	return;
 
 OnInit:
-	setarray .Offer$, "Let's start with caps. The Capspores by the entrance puff when they're struck, and the puff puts "
-			+ "you to sleep. Bring me 10 Spore Caps, and stay awake if you can.",
-		"Next, the rotting logs. Rot Roaches bite, and the bite is poison. Beat 15 of them, and throw off the poison three "
-			+ "times while you're at it. Green Herbs help.",
-		"Now something that doesn't move. A Shriekroot screams when you come within three paces, then needs ten seconds to "
-			+ "breathe in again. Beat 10. The scream stuns, so let them get it over with before you step in.",
-		"The spring in the middle of the hollow is full of Pearl Snails. Their shells turn a sword like a wall, but magic "
-			+ "goes right through. Beat 5.",
-		"The bats in the west are Dark, the first thing in these woods that is. Holy hurts them most. Bring me 10 Bat "
-			+ "Wings.",
-		"There's a bat down by the sinkhole with a wingspan longer than my tent. The Bloodwing screeches, and a second later "
-			+ "it lands where you were standing. So don't be standing there.",
-		"Last page. The Glowfly Queen sits in her grotto in the northwest. She puts out the lights when she's hurt, and at "
-			+ "the end she gathers them all in and lets go. Get out of the circle when she does.";
-	setarray .Hint$, "10 Spore Caps, from the Capspores around the entrance. Wakeful Tonics help.",
-		"15 Rot Roaches, among the rotting logs in the north and the southeast. When they run, wait. They come back.",
-		"10 Shriekroots, in the root tangle south of the spring. Step close to set one off, back out before the "
-			+ "scream lands, then go in while it catches its breath.",
-		"5 Pearl Snails, in the spring in the middle of the hollow.",
-		"10 Bat Wings, from the Hollow Bats in the west.",
-		"The Bloodwing, by the sinkhole in the west. It's back about 10 minutes after someone beats it.",
+	setarray .Quest, 91035, 91037, 91040, 91041;
+	setarray .Offer$, "Let's start with caps. The Capspores by the entrance puff when they're struck, and the puff " +
+			"puts you to sleep. Bring me 8 Spore Caps. And I need one dream for my notes. The hermit in the east has " +
+			"built a ring of caps that puts anyone to sleep but him.",
+		"Next, what bites and what screams. Rot Roaches bite, and the bite is poison. Beat 8 of them. Then the " +
+			"Shriekroots: one screams when you come within three paces, then needs ten seconds to breathe in again. " +
+			"Beat 5.",
+		"Three things at once now. Pearl Snails in the spring: a sword hardly scratches their shells, but magic goes " +
+			"right through. Hollow Bats in the west: the Bat-Watcher will lend you his kit to band 5. And by the " +
+			"sinkhole there's a bat with a wingspan longer than my tent, the Bloodwing.",
+		"Last page. The Glowfly Queen sits in her grotto in the northwest. Her Glowflies drift all over these woods " +
+			"at dusk, and the woodcutters fall asleep on their feet. She puts out the lights when she's hurt, and at " +
+			"the end she gathers them all in and lets go. Get out of the circle when she does.";
+	setarray .Hint$, "8 Spore Caps, from the Capspores around the entrance. Wakeful Tonics help. And lie down in the " +
+			"Sleepy Hermit's ring of caps, in the east. Tell him what you dreamed, he'll want to know.",
+		"8 Rot Roaches, among the rotting logs in the north and the southeast, and 5 Shriekroots, in the root tangle " +
+			"south of the spring. Step close to set one off, back out before the scream lands, then go in while it " +
+			"catches its breath.",
+		"3 Pearl Snails in the spring, 5 Hollow Bats banded with the Bat-Watcher's kit in the west, and the " +
+			"Bloodwing by the sinkhole. It screeches, and a second later it lands where you were standing. It's back " +
+			"about 10 minutes after someone beats it.",
 		"The Glowfly Queen, in her grotto in the northwest. She's back about half an hour after someone beats her.";
-	setarray .Done$, "Ten caps, and you're still on your feet! Take these potions. One sip wakes you from anything.",
-		"You look terrible. Wonderful! Wear this pin. The next bite won't take as easily.",
-		"And your ears still work? These gloves are for people who do things from a distance, which is clearly you.",
-		"One pot of this on your weapon and it takes on the element for a while.",
-		"Thank you. Here's Holy Water, for the next time you go that way after dark. It's always after dark there.",
+	setarray .Done$, "Eight caps, and you're still on your feet! And the hermit's snoring. I can hear him from here. " +
+			"Take these tonics. One sip wakes you from anything. And one of your eight isn't a cap at all. It's an " +
+			"egg, and it's looking at you.",
+		"You look terrible. Wonderful! And your ears still work? Here, somebody left this in the roots. They won't " +
+			"be back for it.",
 		"You stepped aside. They always forget to step aside! I found this near the sinkhole, and it isn't my size.",
-		"You've seen her? The dark, the light, all of it? Sit down and tell me everything. No, first take this, before "
-			+ "I forget.";
-	setarray .Exp, 800, 1000, 1200, 1400, 1600, 2000, 3000;
-	setarray .Job, 500, 650, 800, 900, 1100, 1400, 2000;
+		"You've seen her? The dark, the light, all of it? Sit down and tell me everything. No, first take this. She " +
+			"shed it, and it still hums.";
+	setarray .Exp, 2200, 2200, 5000, 3600;
+	setarray .Job, 1400, 1450, 3400, 2400;
 	setarray .Converter, 12114, 12115, 12116, 12117;
 	// Each piece and its materials, as "<item> <count>" pairs: Bat Wing (7006), Glowdust (60041), Shriekroot Fiber
 	// (60042), Spore Cap (60347), Roach Shell (60348), Pearl Shell (60349), Bloodwing Fang (60350), Queen's Lumen (60351)
@@ -840,18 +813,12 @@ OnInit:
 	setarray .Recipe$, "60347 25", "60348 30", "60041 25 60352 10", "60042 20", "60349 10 60041 10", "7006 30 60350 1",
 		"60351 1 60352 20";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91035) == -1 && BaseLevel >= 10";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91035) == 2 && checkquest(91036) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91036) == 2 && checkquest(91037) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91037) == 2 && checkquest(91038) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91038) == 2 && checkquest(91039) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91039) == 2 && checkquest(91040) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91035) == 2 && checkquest(91037) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91037) == 2 && checkquest(91040) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91040) == 2 && checkquest(91041) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91035) == 1 && F_Have(60347, 1) >= 10";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91036) == 1 && A1Cures >= 3 && checkquest(91036, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91035) == 1 && F_Have(60347, 1) >= 8 && A1Dream >= 3";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91037) == 1 && checkquest(91037, HUNTING) == 2";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91038) == 1 && checkquest(91038, HUNTING) == 2";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91039) == 1 && F_Have(7006, 1) >= 10";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91040) == 1 && checkquest(91040, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91040) == 1 && A1Bats >= 5 && checkquest(91040, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91041) == 1 && checkquest(91041, HUNTING) == 2";
 	end;
 }
@@ -859,12 +826,11 @@ OnInit:
 -	shop	Mycologist#tonic	-1,60479:-1
 
 //===== Side quests ==========================================
-// Six quests about the hollow's monsters and quirks, offered once a character has done the first two pages of the
-// Mycologist's Survey, or is past them at level 16.
+// Offered once a character has done the first two parts of the Mycologist's Survey, or is past them at level 16.
 
 // F_HollowSide: whether the attached player sees the hollow's side quests yet.
 function	script	F_HollowSide	{
-	return checkquest(91036) == 2 || BaseLevel >= 16;
+	return checkquest(91037) == 2 || BaseLevel >= 16;
 }
 
 // Lights in the Dark. A1Lanterns has a bit for each lantern the character has lit. Once one character has finished the
@@ -898,8 +864,8 @@ a1_fild02,350,214,4	script	Lamplighter#sh	4_M_OILMAN,{
 				"damp gets in it.";
 		else
 			mes "Five lanterns on these paths, and not one of them burning. Oil's no good, the damp gets in it.";
-		mes "Glowdust, though! Glowdust never goes out. 4 pinches in each lantern, 20 in all. The Glowflies are covered " +
-			"in it.";
+		mes "Glowdust, though! Glowdust never goes out. 2 pinches in each lantern, 10 in all. The Glowflies are " +
+			"covered in it.";
 		mes "^777777(" + callfunc("F_PowerLine", 12, 16) + ")^000000";
 		next;
 		if (select("I'll light them:Not now") == 2)
@@ -911,7 +877,7 @@ a1_fild02,350,214,4	script	Lamplighter#sh	4_M_OILMAN,{
 		close;
 	case 1:
 		if (A1Lanterns != 31) {
-			mes callfunc("F_BitCount", A1Lanterns) + " of 5 lit. Each one takes 4 " + getitemname(60041) + ".";
+			mes callfunc("F_BitCount", A1Lanterns) + " of 5 lit. Each one takes 2 " + getitemname(60041) + ".";
 			close;
 		}
 		callfunc "F_SideDone", 91042, "#HollowLegacy", 2, 100, "Lights in the Dark";
@@ -919,6 +885,7 @@ a1_fild02,350,214,4	script	Lamplighter#sh	4_M_OILMAN,{
 			"takes. Ask for one, and it'll cost you half.";
 		getexp 1600, 1100;
 		getitem 60010, 10;	// Health Potion
+		getitem 12210, 1;	// Bubble Gum
 		close;
 	default:
 		mes "They're still burning. I check every night. Every evening. You know what I mean.";
@@ -937,12 +904,13 @@ OnInit:
 		dispbottom "An old lantern, cold and full of damp.", 0x66DDBB;
 		end;
 	}
-	if (F_Have(60041) < 4) {
-		dispbottom "It takes 4 " + getitemname(60041) + " to light a lantern. You have " + F_Have(60041) + ".", 0xFFAA66;
+	if (F_Have(60041) < 2) {
+		dispbottom "It takes 2 " + getitemname(60041) + " to light a lantern. You have " + F_Have(60041) + ".",
+			0xFFAA66;
 		end;
 	}
 	progressbar "FFDD33", 3;
-	F_Take(60041, 4);	// Glowdust
+	F_Take(60041, 2);	// Glowdust
 	A1Lanterns |= 1 << .@bit;
 	questinfo_refresh;
 	callfunc "F_HollowLanterns";
@@ -976,210 +944,132 @@ a1_fild02,194,200,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh2	4_ENERGY_YELLOW
 a1_fild02,164,230,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh3	4_ENERGY_YELLOW
 a1_fild02,296,104,4	duplicate(Lit Lantern#sh0)	Lit Lantern#sh4	4_ENERGY_YELLOW
 
-// Pearls of the Spring
 a1_fild02,222,183,6	script	Nerina	4_F_KID2,{
 	mes "[Nerina]";
-	if (checkquest(91043) == -1 && !callfunc("F_HollowSide")) {
-		mes "Shh! You'll scare the snails. The Mycologist can tell you how to walk in here.";
-		close;
-	}
-	switch (checkquest(91043)) {
-	case -1:
-		mes "Mama dives for pearls in the sea. I'm too little for the sea, so I dive here. But the snails keep CLOSING.";
-		mes "Can you beat 10 of them and bring me 5 of their inside shells? Swords just go clonk. Try magic!";
-		mes "^777777(" + callfunc("F_PowerLine", 14, 18) + ")^000000";
-		next;
-		if (select("I'll get your shells:Not now") == 2)
-			close;
-		setquest 91043;
-		mes "[Nerina]";
-		mes "They're all around the spring. They're not fast!";
-		close;
-	case 1:
-		if (checkquest(91043, HUNTING) != 2 || F_Have(60349) < 5) {
-			mes "10 snails and 5 " + getitemname(60349) + "s. You have " + F_Have(60349) + " shells.";
-			close;
-		}
-		callfunc "F_SideDone", 91043, "#HollowLegacy", 4, 100, "Pearls of the Spring";
-		F_Take(60349, 5);	// Pearl Shell
-		mes "They're so SHINY. I made you a ring out of the best one. If you hold it up to your ear you can hear the spring.";
-		getexp 2000, 1300;
-		getitem 60363, 1;	// Pearlshell Ring
-		close;
-	default:
-		mes "I held my breath for twenty-two whole seconds today!";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91043) == -1 && F_HollowSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN,
-		"checkquest(91043) == 1 && F_Have(60349, 1) >= 5 && checkquest(91043, HUNTING) == 2";
-	end;
+	mes "Mama dives for pearls in the sea. I'm too little for the sea, so I dive here. But the snails keep CLOSING.";
+	mes "I held my breath for twenty-two whole seconds today!";
+	close;
 }
 
-// Quiet, Please
 a1_fild02,222,138,4	script	Wandering Bard#sh	1_M_BARD,{
 	mes "[Wandering Bard]";
-	if (checkquest(91044) == -1 && !callfunc("F_HollowSide")) {
-		mes "What? Sorry? I can't hear a thing in here. Try the Mycologist, by the entrance!";
+	mes "I came here for the quiet. The QUIET! Every time I reach the high note, a Shriekroot joins in. And it's flat.";
+	if (checkquest(91037) != 2)
 		close;
-	}
-	switch (checkquest(91044)) {
-	case -1:
-		mes "I came here for the quiet. The QUIET! Every time I reach the high note, a Shriekroot joins in. And it's flat.";
-		mes "Beat 20 of them for me, and mind the screaming. It goes right through your head, and then you just stand " +
-			"there.";
-		mes "^777777(" + callfunc("F_PowerLine", 14, 18) + ")^000000";
-		next;
-		if (select("I'll quiet them down:Not now") == 2)
-			close;
-		setquest 91044;
-		mes "[Wandering Bard]";
-		mes "Let them scream first, then step in. It's all in the timing. Everything is.";
-		close;
-	case 1:
-		if (checkquest(91044, HUNTING) != 2) {
-			mes "Still flat. 20 Shriekroots, please. I can hear every one you've missed.";
-			close;
-		}
-		callfunc "F_SideDone", 91044, "#HollowLegacy", 8, 100, "Quiet, Please";
-		mes "Listen. Nothing! Now, where was I...";
-		next;
-		specialeffect EF_MAGNIFICAT;
-		soundeffect "se-prtchbell_01.wav", 0;
-		mes "[Wandering Bard]";
-		mes "^0055AA~ Down in the hollow where the small lights go,^000000";
-		mes "^0055AA~ nothing is louder than the things that grow.^000000";
-		mes "I'm keeping that last line. Here, I won't need these earplugs anymore.";
-		getexp 2200, 1400;
-		getitem 60362, 1;	// Root Earplugs
-		close;
-	default:
-		mes "I've written four verses since you cleared the place out. Two of them are about you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91044) == -1 && F_HollowSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91044) == 1 && checkquest(91044, HUNTING) == 2";
-	end;
+	mes "But one or two fewer of them since you came. Listen...";
+	next;
+	specialeffect EF_MAGNIFICAT;
+	mes "[Wandering Bard]";
+	mes "^0055AA~ Down in the hollow where the small lights go,^000000";
+	mes "^0055AA~ nothing is louder than the things that grow.^000000";
+	mes "I'm keeping that last line.";
+	close;
 }
 
-// Sweet Dreams. A1Dream is 1 once the hermit has the caps and 2 once the player has slept in the hollow (SporeHollow's
-// OnWatch).
+// The Survey's dream. A1Dream is 2 once the player has slept in the Sleepy Hermit's ring of caps and 3 once they've
+// told him what they dreamed.
 a1_fild02,280,268,4	script	Sleepy Hermit	4_M_EINOLD,{
 	mes "[Sleepy Hermit]";
-	if (checkquest(91045) == -1 && !callfunc("F_HollowSide")) {
-		mes "Not now. I'm trying to sleep. Go and bother the Mycologist.";
-		close;
-	}
-	switch (checkquest(91045)) {
-	case -1:
-		mes "Eleven nights. Eleven! I moved into this log for the peace, and I haven't closed my eyes since.";
-		mes "The Capspores knock everyone else out in a blink. Bring me 15 of their caps for a pillow. Then there's one " +
-			"more thing, and it's a little strange.";
-		mes "^777777(" + callfunc("F_PowerLine", 12, 16) + ")^000000";
-		next;
-		if (select("I'll bring the caps:Not now") == 2)
-			close;
-		setquest 91045;
-		mes "[Sleepy Hermit]";
-		mes "15 Spore Caps. The soft ones.";
-		close2;
-		doevent "SporeHollow::OnWatch";	// keeps the player attached
-		end;
-	case 1:
-		if (!A1Dream) {
-			if (F_Have(60347) < 15) {
-				mes "15 " + getitemname(60347) + "s. You have " + F_Have(60347) + ". I'll be here. Awake.";
-				close;
-			}
-			F_Take(60347, 15);	// Spore Cap
-			A1Dream = 1;
-			mes "Oh, that's soft. Now the strange part. I've forgotten what dreaming is like. I need somebody to go first.";
-			mes "Let a Capspore put you to sleep, then come and tell me what you saw. They won't do it during a Glow Bloom.";
-			close;
-		}
-		if (A1Dream == 1) {
-			mes "Go on, fight a Capspore up close and let it puff. I'll wait. I'm very good at waiting.";
-			close;
-		}
-		callfunc "F_SideDone", 91045, "#HollowLegacy", 16, 100, "Sweet Dreams";
-		mes "I was in it? And I had your boots? ...How did it end?";
-		next;
-		mes "[Sleepy Hermit]";
-		mes "Zzz...";
-		mes "^777777(He's asleep before you finish. His spare nightcap is hanging on a root with your name pinned to it, " +
-			"next to a note for the Mycologist about making masks from half the caps.)^000000";
-		getexp 1800, 1200;
-		getitem 60355, 1;	// Costume Dreamcap
-		close;
-	default:
+	if (checkquest(91035) == 2 || A1Dream >= 3) {
 		mes "Zzz... very good boots... zzz...";
 		close;
 	}
+	if (checkquest(91035) == -1) {
+		mes "Not now. I'm trying to sleep. Go and bother the Mycologist.";
+		close;
+	}
+	if (A1Dream < 2) {
+		mes "Eleven nights. Eleven! I moved into this log for the peace, and I haven't closed my eyes since.";
+		mes "I built that ring out of the caps that knock everyone else out in a blink. Nothing. I've forgotten what " +
+			"dreaming is like. Lie down in it, would you, and tell me what you see?";
+		close;
+	}
+	if (!checkweight(60355, 1)) {
+		mes "You've got something for me, and I've got something for you. Make some room for it first.";
+		close;
+	}
+	A1Dream = 3;
+	questinfo_refresh;
+	mes "I was in it? And I had your boots? ...How did it end?";
+	next;
+	mes "[Sleepy Hermit]";
+	mes "Zzz...";
+	mes "^777777(He's asleep before you finish. His spare nightcap is hanging on a root with your name pinned to it, " +
+		"next to a note for the Mycologist about making masks from half the caps.)^000000";
+	getitem 60355, 1;	// Costume Dreamcap
+	close;
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91045) == -1 && F_HollowSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91045) == 1 && F_Have(60347, 1) >= 15 && A1Dream == 0";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91045) == 1 && A1Dream == 2";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91035) == 1 && A1Dream == 2";
 	end;
 }
 
-// Bat Census. F_BandBat counts the bats in A1Bats.
-a1_fild02,142,178,4	script	Bat-Watcher	4_M_LGTMAN,{
-	mes "[Bat-Watcher]";
-	if (checkquest(91046) == -1 && !callfunc("F_HollowSide")) {
-		mes "Mushrooms, mushrooms, mushrooms. That's all the Mycologist ever talks about. Go and get it over with, then " +
-			"come and see something with wings.";
-		close;
+a1_fild02,283,265,4	script	Ring of Caps#sh	1085,{
+	if (checkquest(91035) != 1 || A1Dream >= 2) {
+		dispbottom "A ring of spore caps, with a dent in the middle the size of a hermit.", 0x66DDBB;
+		end;
 	}
-	switch (checkquest(91046)) {
-	case -1:
-		mes "The Mycologist's writing a survey? So am I. Mine has bats in it.";
-		mes "Take my Banding Kit. Get a Hollow Bat below 30% of its HP, then use the kit beside it. Ten bats " +
-			"banded, and then the big one. It took my best hat.";
-		mes "^777777(" + callfunc("F_PowerLine", 16, 20) + ")^000000";
-		next;
-		if (select("I'll count your bats:Not now") == 2)
-			close;
-		if (!checkweight(60356, 1)) {
-			mes "[Bat-Watcher]";
-			mes "You can't carry the kit. Make some room first.";
-			close;
-		}
-		setquest 91046;
-		getitem 60356, 1;	// Banding Kit
-		mes "[Bat-Watcher]";
-		mes "Gently! They're smaller than they sound.";
-		close;
-	case 1:
-		if (A1Bats < 10 && !F_Have(60356) && checkweight(60356, 1)) {
-			getitem 60356, 1;	// Banding Kit
-			mes "You LOST the kit? Here's my other one. There isn't a third.";
-			close;
-		}
-		if (A1Bats < 10 || checkquest(91046, HUNTING) != 2) {
-			mes A1Bats + " of 10 banded, and the Bloodwing " + (checkquest(91046, HUNTING) == 2 ? "is dealt with." :
-				"is still out there.");
-			close;
-		}
-		callfunc "F_SideDone", 91046, "#HollowLegacy", 32, 100, "Bat Census";
-		F_Take(60356, F_Have(60356));	// Banding Kit
-		mes "Ten bands, ten bats, and one very sorry Bloodwing. Let's see the MUSHROOMS do that. Here, take this cape. " +
-			"It's made from wings they'd shed. Probably shed.";
-		getexp 2600, 1700;
-		getitem 60364, 1;	// Batwing Cape
-		close;
-	default:
-		mes "Number seven came back last night. I knew him by the ring.";
-		close;
+	if (@dreaming)
+		end;
+	dispbottom "You lie down in the ring. The caps are softer than they look.", 0x66DDBB;
+	progressbar "66DDBB", 3;
+	@dreaming = true;
+	setarray .@dream$, "You're standing in the hollow, but the mushrooms are as tall as towers.",
+		"The Sleepy Hermit floats by on a Capspore, wearing your boots. \"These are very good boots,\" he says.",
+		"The Glowflies hum a song you knew when you were small. You remember every word.",
+		"\"Tell me how it ends,\" says the hermit, and somewhere a Shriekroot clears its throat...";
+	for (.@d = 0; .@d < getarraysize(.@dream$); .@d++) {
+		specialeffect2 EF_FLOWERLEAF;
+		announce .@dream$[.@d], bc_self, 0x66DDBB;
+		dispbottom .@dream$[.@d], 0x66DDBB;
+		sleep2 4000;
+		if (!playerattached())
+			end;
 	}
+	@dreaming = false;
+	A1Dream = 2;
+	questinfo_refresh;
+	dispbottom "You wake with a start. Tell the Sleepy Hermit how it ended.", 0x66DDBB;
+	end;
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91046) == -1 && F_HollowSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91046) == 1 && A1Bats >= 10 && checkquest(91046, HUNTING) == 2";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91035) == 1 && A1Dream < 2";
+	end;
+}
+
+// The Survey's bats. F_BandBat counts them in A1Bats.
+a1_fild02,142,178,4	script	Bat-Watcher	4_M_LGTMAN,{
+	mes "[Bat-Watcher]";
+	if (checkquest(91040) == 2) {
+		mes "Number three came back last night. I knew him by the ring.";
+		close;
+	}
+	if (checkquest(91040) == -1) {
+		mes "Mushrooms, mushrooms, mushrooms. That's all the Mycologist ever talks about. The day there's a chapter " +
+			"with wings in it, come and see me.";
+		close;
+	}
+	if (A1Bats >= 5) {
+		mes "Five bands, five bats. Let's see the MUSHROOMS do that. Did you get my hat back from the big one?";
+		close;
+	}
+	if (F_Have(60356)) {
+		mes A1Bats + " of 5 banded. Get within 3 cells of one and use the kit. Gently! They're smaller than they " +
+			"sound.";
+		close;
+	}
+	if (!checkweight(60356, 1)) {
+		mes "You can't carry the kit. Make some room first.";
+		close;
+	}
+	getitem 60356, 1;	// Banding Kit
+	questinfo_refresh;
+	mes "A chapter with wings! Take my Banding Kit. Get within 3 cells of a Hollow Bat and use it. Five bats, and " +
+		"then the big one. It took my best hat.";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91040) == 1 && A1Bats < 5 && !F_Have(60356, 1)";
 	end;
 }
 
@@ -1259,6 +1149,7 @@ a1_fild02,222,334,4	script	Painter	4_F_02,{
 		mes "There. Twelve. That's the one, and it's yours. I've had it hung in the Market Square. Look for it " +
 			"next time you're there.";
 		getexp 2400, 1600;
+		getitem 12208, 1;	// Battle Manual
 		close;
 	default:
 		mes "Now I'm trying to paint the Shriekroots. They won't stop posing.";

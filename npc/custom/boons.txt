@@ -1,9 +1,9 @@
 //===== Quest boons ==========================================
-//= Permanent rewards from one side quest in each act, like Diablo 2's Lam Esen's Tome and Golden Bird: The
-//= Herbalist's Satchel (Act 1) gives 2 stat points, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns (Act 3) 5
-//= stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1.
-//= OnPCStatCalcEvent applies the Max HP, Max SP and all-stats bonuses of the finished quests, so they last through job
-//= changes and rebirth.
+//= Permanent rewards from side quests in each act, like Diablo 2's Lam Esen's Tome and Golden Bird: The Survey (Act 1)
+//= gives 2 stat points and The Lost Caravan 500 more weight, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns
+//= (Act 3) 5 stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1.
+//= OnPCStatCalcEvent applies the weight, Max HP, Max SP and all-stats bonuses of the finished quests, so they last
+//= through job changes and rebirth.
 //= QuestStatPoints holds the stat points already given: F_QuestPoints adds whatever the finished quests owe beyond
 //= that, just after login (so characters who finished a quest before it gave points get them) and when a quest is
 //= handed in. It also counts the 48 stat points a reborn character gets (rebirth.txt).
@@ -14,7 +14,9 @@
 
 // callfunc "F_QuestPoints": gives the stat points the attached character's finished quests and rebirth owe it.
 function	script	F_QuestPoints	{
-	.@due = 2 * (checkquest(91002) == 2) + 5 * (checkquest(93008) == 2) + 48 * callfunc("F_Reborn");
+	// The Herbalist's Satchel (91002) gave The Survey's points until #345, and nobody gets both.
+	.@due = 2 * (checkquest(91041) == 2) + 2 * (checkquest(91002) == 2 && checkquest(91041) != 2) +
+		5 * (checkquest(93008) == 2) + 48 * callfunc("F_Reborn");
 	if (.@due > QuestStatPoints) {
 		StatusPoint += .@due - QuestStatPoints;
 		QuestStatPoints = .@due;
@@ -67,11 +69,13 @@ OnQuestCheck:
 	callfunc "F_QuestPoints";
 	callfunc "F_ActSkillPoints";
 	callfunc "F_FeatureQuests";
-	if (checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)
+	if (checkquest(91003) == 2 || checkquest(92001) == 2 || checkquest(94007) == 2 || checkquest(95008) == 2)
 		recalculatestat;
 	end;
 
 OnPCStatCalcEvent:
+	if (checkquest(91003) == 2)
+		bonus bAddMaxWeight, 5000;
 	if (checkquest(92001) == 2)
 		bonus bMaxHPrate, 3;
 	if (checkquest(94007) == 2)

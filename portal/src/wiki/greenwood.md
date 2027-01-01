@@ -1,22 +1,23 @@
 # Greenwood Road
-Updated: 2026-12-30
+Updated: 2027-01-01
 Maps: a1_fild01
 
-The road out of Hunter's Rest, step by step: First Steps, every side quest, the Old Tusker and the Briar Matron. Where the crate and
-the chest are stays hidden until you click.
+The road out of Hunter's Rest, step by step: First Steps, every side quest, the Old Tusker and the Briar Matron. Where the
+crate and the chest are stays hidden until you click.
 
 :::fold The short version
 - Go at level 1 to 12. The farther you are from the gate, the harder it gets.
-- Take **First Steps** from the Trail Warden at 37, 64. Its seven tasks take you all over the road and give you gear on the way.
-- After its first two tasks, or at level 12, five more quests open up. Take them all before you head north.
+- Take **First Steps** from the Trail Warden at 37, 64. Its four tasks take you all over the road. The first three each
+  give you gear, and the last gives you a unique pair of boots.
+- After its first task, or at level 12, three more quests open up. Take them all before you head north.
 - Ask the Roadside Tinker at 74, 84 for gear made from what you pick up.
 - Bring Green Herbs for the wasps and for the Briar Matron.
 :::
 
 ## Getting there
 
-Leave Hunter's Rest by the south gate, at 80, 24. You come in on the west side of the road, at 21, 70, and there's a Waypoint right
-by the gate.
+Leave Hunter's Rest by the south gate, at 80, 24. You come in on the west side of the road, at 21, 70, and there's a
+Waypoint right by the gate.
 
 | Where to | The way |
 | --- | --- |
@@ -27,48 +28,44 @@ by the gate.
 
 ## The Road Out
 
-The first part of Act 1's story, from the Camp Elder in Hunter's Rest. Defeat any 20 monsters on the road and go back to him.
-The Dew Slimes just inside the gate are the quickest to beat. You get 10 Health Potions, 5 Fly Wings, 2 Butterfly Wings and 2 Awakening
-Shards.
+The first part of Act 1's story, from the Camp Elder in Hunter's Rest. Defeat any 10 monsters on the road and go back to
+him. The Dew Slimes just inside the gate are the quickest to beat. You get 10 Health Potions, 5 Fly Wings, 2 Butterfly Wings
+and 2 Awakening Shards.
 
 ## First Steps
 
-The Trail Warden is at 37, 64, just inside the gate. He gives the seven tasks one at a time. You can do other quests in between.
+The Trail Warden is at 37, 64, just inside the gate. He gives the four tasks one at a time. You can do other quests in between.
 
-### Part 1: The Gate
+### Part 1: One at a Time
 
-Defeat 10 Dew Slimes. They're all around the gate. You get 10 Health Potions.
+1. Defeat 5 Dew Slimes. They're all around the gate.
+2. Defeat 5 Hedge Piglets in the meadows in the south, around 158, 72. When you hit one, the others near it join in, so
+   start with one at the edge.
 
-### Part 2: One at a Time
+You get a piece of gear, a Magnifier and 10 Health Potions.
 
-Defeat 10 Hedge Piglets in the meadows in the south, around 158, 72. When you hit one, the others near it join in, so start with
-one at the edge. You get a piece of gear and a Magnifier.
+### Part 2: A Nasty Sting
 
-### Part 3: Elements
+1. Defeat 5 Dust Moths in the flower fields in the middle, around 120, 158. They're Wind, so Earth hurts them most.
+2. Go up the west side to the hives, around 52, 148. Collect 3 Nettle Stingers from the Nettle Wasps.
+3. Take them to the Trail Warden. He poisons you on purpose, and gives you a Green Herb.
+4. Use the Green Herb, then talk to him again.
 
-Defeat 10 Dust Moths in the flower fields in the middle, around 120, 158. They're Wind, so Earth hurts them most. You get two
-of each Elemental Converter. Each one gives your weapon an element for a while.
+You get a piece of gear, a Magnifier, two of each Elemental Converter and 5 more Green Herbs. A converter gives your weapon
+an element for a while.
 
-### Part 4: A Nasty Sting
+### Part 3: Stand Aside
 
-1. Go up the west side to the hives, around 52, 148. Collect 5 Nettle Stingers from the Nettle Wasps.
-2. Take them to the Trail Warden. He poisons you on purpose, and gives you a Green Herb.
-3. Use the Green Herb, then talk to him again.
+1. Defeat Grove Monkeys in the north, around 150, 236, until one drops the Warden's Whistle.
+2. Defeat [the Old Tusker](#old-tusker).
 
-You get a piece of gear, a Magnifier and 5 more Green Herbs.
+You get a weapon, a Magnifier and 10 Fly Wings.
 
-### Part 5: The Warden's Whistle
+### Part 4: The Briar Matron
 
-Defeat Grove Monkeys in the north, around 150, 236, until one drops the Warden's Whistle. You get 10 Fly Wings.
-
-### Part 6: Stand Aside
-
-Defeat [the Old Tusker](#old-tusker). You get a weapon and a Magnifier.
-
-### Part 7: The Briar Matron
-
-Defeat [the Briar Matron](#briar-matron). You get a Bronze Key, an Album Page and, once for your account, 500 Legacy XP.
-Keep the key for the chest on this map.
+Defeat [the Briar Matron](#briar-matron). You get the unique **Warden's Walking Boots**, a Bronze Key, an Album Page and,
+once for your account, 500 Legacy XP. Each kill in the boots makes you walk 25% faster for 5 seconds. Keep the key for the
+chest on this map.
 
 ## Old Tusker
 
@@ -94,28 +91,24 @@ Bring Green Herbs. She always drops Briar Silk, and sometimes a Bronze Key.
 
 ## Side quests
 
-The first five open up after the first two parts of First Steps, or at level 12. Each of them gives 100 Legacy XP too, once for
-your account.
+Hive Trouble, Lucky Charm and the Roadside Gang open up after the first part of First Steps, or at level 12. Each of them
+gives 100 Legacy XP too, once for your account.
 
 ### Hive Trouble
 
 The Beekeeper is at 76, 198.
 
-1. Defeat 30 Nettle Wasps. Hit one, and the whole swarm comes.
+1. Defeat 15 Nettle Wasps. Hit one, and the whole swarm comes.
 2. Smoke out the three hives at 52, 148, at 78, 180 and at 56, 200. Click one and wait 3 seconds. Two wasps come out and go for
    you.
 
 The other hives on the west side don't count, but their wasps do. You get a Costume Beekeeper's Veil and 10 Honey.
 
-### Monkey Business
-
-The Trinket Seller is at 143, 240. Collect 5 Stolen Trinkets from the Grove Monkeys around him and farther north. You get the
-Peddler's Pack.
-
 ### Lucky Charm
 
 Tam is at 66, 90, near the gate. Defeat 3 Lucky Hares and bring him 3 Clovers, which the hares and the Dew Slimes drop. The
-hares are all over the meadows, and they run from you, so a ranged attack helps. You get the Lucky Locket.
+hares are all over the meadows, and they run from you, so a ranged attack helps. You get a pet: a Lunatic Egg and the Pet
+Incubator that hatches it.
 
 ### Wanted: The Roadside Gang
 
@@ -129,27 +122,13 @@ minimap:
 Walk up to each one. Three Highwaymen jump you, and you have 2 minutes to beat all three. If they get away, walk away and come
 back. The ambushes that happen by themselves on this road count too. You get 5,000 zeny and a Costume Highwayman's Bandana.
 
-### The Tusker's Grudge
+### The Old Hunter's grudge
 
-The Old Hunter is at 86, 86. Defeat the Old Tusker without being hit by his charge even once. If it hits you, that boar doesn't
-count anymore, so leave him or finish him and wait for the next. His ordinary bites don't matter.
+This one isn't in your quest log. The Old Hunter is at 86, 86. Defeat the Old Tusker without being hit by his charge even
+once, and tell the old man about it. If the charge hits you, that boar doesn't count anymore, so leave him or finish him and
+wait for the next. His ordinary bites don't matter.
 
 You get a Tusker's Tusk, and the Tinker makes you the Tusk Pendant for 5 Piglet Bristles from then on, without a tusk.
-
-### Spoiled Rations
-
-The Camp Cook in Hunter's Rest wants 10 Savage Meat. Once you have the quest, the Hedge Piglets here drop it, and so do the Brook
-Toads at Fallowfield Farms. You get 15 Health Potions, 5 Fly Wings and 3,000 zeny.
-
-### Cutpurses on the Road
-
-The Peddler is at 40, 131. Defeat 10 Roadside Cutpurses in the southern woods at Fallowfield Farms, down the track at 21, 126. You get 5
-Health Potions and 2,000 zeny.
-
-### Silk for the Weaver
-
-The Weaver is at 206, 236. Bring her 5 Briar Silk from the Briar Spiders in the northeast. The Briar Matron always drops one. You get
-a piece of gear, a Magnifier and 1,500 zeny.
 
 ## The Roadside Tinker
 

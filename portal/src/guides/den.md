@@ -52,10 +52,10 @@ ambered.
 
 ## The Last Shift
 
-The Mine Clerk, by the way in from Spore Hollow, wants to know what happened to the last crew. There are five tasks,
-one at a time: find their tags, work out the order they were lost in, lay them and their foreman to rest for the Old
-Prospector, blow the breach shut and beat the Brood Queen. They pay in potions, converters, gear and a Silver Chest Key,
-and the last also gives an Album Page and, once for your account, 500 Legacy XP.
+The Mine Clerk, by the way in from Spore Hollow, wants to know what happened to the last crew. There are four tasks,
+one at a time: find their tags and work out the order they were lost in, lay them and their foreman to rest for the Old
+Prospector, blow the breach shut and beat the Brood Queen. They pay in potions, converters, gear and keys, and the last
+also gives a unique pair of goggles, an Album Page and, once for your account, 500 Legacy XP.
 
 ## The bosses
 
@@ -73,10 +73,10 @@ Dead Delvers.
 ## Side quests
 
 - **The Thieving Worker:** the Miner's Ghost in the first tunnel says a worker stole his wedding ring. Whom you give it
-  to decides whether you get the Delver's Band (+3% damage against Insects) or the Prospector's Band (+3% against
-  Undead).
-- **Triage:** the Salve-Maker, by the back way out, wants 15 Brood Nurses beaten before they start healing anyone. After
+  to is up to you. It pays a costume, Wick's Bandana.
+- **Triage:** the Salve-Maker, by the back way out, wants 8 Brood Nurses beaten before they start healing anyone. After
   that she makes Brood Salve, which heals and cures Poison, from Nurse Nectar.
-- **Chitin for the Shieldwright** and the Salvager's Apprentice's **Thief in the Den** pay in gear and shards.
+- **Thief in the Den:** the Salvager's Apprentice, next to the way in, wants a stolen toolbox back. It pays in shards.
 
-The first two open up once you've found the crew's tags or reached level 16. The [Quests page](/quests) tracks them all.
+The first two open up once you've balanced the Mine Clerk's ledger or reached level 16. The [Quests page](/quests) tracks
+them all.

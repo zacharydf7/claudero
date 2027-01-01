@@ -41,8 +41,10 @@ HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M
 # Side quests that every act's copy of one script gives, by their number within the act's side quests: that script,
 # whose copy for act <N> has a name ending in #a<N>.
 SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
-# Givers who share one script with other NPCs, so that its marker can't tell which of them it is
-GIVERS = {94019: ('Sexton Mabry', 'a4_fild01'), 94021: ('Sexton Mabry', 'a4_fild01'), 94031: ('Keeper Isaura', 'a4_fild02'),
+# Givers who share one script with other NPCs, so that its marker can't tell which of them it is, and the
+# giver of the Vigil's last step, which starts with the last kill of the one before
+GIVERS = {90012: ('Sister Avel', 'a1_dun01'),
+          94019: ('Sexton Mabry', 'a4_fild01'), 94021: ('Sexton Mabry', 'a4_fild01'), 94031: ('Keeper Isaura', 'a4_fild02'),
           94038: ('Purser', 'a4_shore'), 94039: ('Namekeeper Ottilie', 'a4_shore'),
           99023: ('Harbard', 'a6_morrow'), 99024: ('Winkle', 'a6_sea')}
 DAILY = 5
@@ -312,6 +314,13 @@ def quest(data, scripts, act, qid, kind):
             **({'later': written_later()[1][qid]} if qid in written_later()[1] and not day_variable(act, qid) else {})}
 
 
+def gone():
+    """The quests that nobody gives anymore, each with the one it's a part of now, or 0 (QuestsGone in acts.txt)."""
+    text = (ROOT / 'npc/custom/acts.txt').read_text(encoding='utf-8')
+    calls = [[int(n) for n in call.split(',')] for call in re.findall(r'callsub S_Gone, ([\d,\s]+);', text)]
+    return {quest: into for into, *quests in calls for quest in quests}
+
+
 def render():
     """acts.json's text, as the scripts and quest data make it now."""
     data = quest_data()
@@ -319,7 +328,7 @@ def render():
     for act in range(1, ACTS + 1):
         scripts = npcs(act)
         quests = [quest(data, scripts, act, qid, kind) for kind, ids in (('main', main_ids(act)), ('side', [*side_ids(act), *FEATURES.get(act, ())]))
-                  for qid in ids if qid in data[0]]
+                  for qid in ids if qid in data[0] and qid not in gone()]
         acts.append({'act': act, 'quests': quests, 'respawns': respawns(f'a{act}_', data[2])})
     return json.dumps({'acts': acts, 'later': written_later()[0]}, indent=1, ensure_ascii=False) + '\n'
 

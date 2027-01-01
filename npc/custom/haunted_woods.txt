@@ -302,6 +302,7 @@ S_Candles:
 		mes "Nowhere? Every one of them led nowhere? Then the light isn't going somewhere. It's looking for someone.";
 		mes "That's how the lantern burns, then. I can make the Lantern of the Lost for half what it took before.";
 		getexp 2000, 1400;
+		getitem 12210, 1;	// Bubble Gum
 		return;
 	default:
 		mes "They're still looking for someone. It isn't you. Probably.";
@@ -859,17 +860,17 @@ OnInit:
 }
 
 //===== Side quests ==========================================
-// Six quests from the few souls left in the woods, living or not, each about one of its monsters or scares. Each
+// Four quests from the few souls left in the woods, living or not, each about one of its monsters or scares. Each
 // character can do each one once, and the first time on the account gives Legacy XP (F_SideDone). #WoodsLegacy keeps
-// which ones have: 1 The Weeping Mother, 2 The Woodsman's Axe, 4 Follow the Candles, 8 Lantern Hunt, 16 Ride at
-// Midnight and 32 Gourd Gathering. Once the Weeping Mother has her child's keepsakes back, the lost girl stops
+// which ones have: 1 The Weeping Mother, 4 Follow the Candles, 8 Lantern Hunt and 16 Ride at Midnight (2 and 32 were
+// quests until #345). Once the Weeping Mother has her child's keepsakes back, the lost girl stops
 // appearing to anyone on the account (WoodsScares' S_LostGirl).
 // The quests' text is in deploy/client/quests.lua, and their kill counts and quest drops in db/import/quest_db.yml.
 
 // F_WoodsKill (a kill hook, killhook.txt): what the side quests ask of a kill, for each party member on the map who
-// has the quest. A Weeping Maiden has a 5% chance to give back one of the child's keepsakes still missing (The
+// has the quest. A Weeping Maiden has a 20% chance to give back one of the child's keepsakes still missing (The
 // Weeping Mother). A quest drop can't do it: quest_db.yml keeps one drop for each monster. A1WoodsHunt keeps the
-// other two, a bit each: 1 for a Possessed elite beaten after every Wisp it shed (Lantern Hunt), and 2 for the
+// other two, a bit each: 1 for a Possessed elite beaten with none of its Wisps left (Lantern Hunt), and 2 for the
 // Headless Horseman beaten during a Witching Hour, or after the bell called him (Ride at Midnight). Whoever pulled the
 // rope gets the credit too. A third bit, 4, says the character has pulled it.
 function	script	F_WoodsKill	{
@@ -885,14 +886,18 @@ function	script	F_WoodsKill	{
 	} else if (.@mob == 31113 && getvariableofnpc(.Active, "WitchingHour"))
 		.@bit = 2;
 	if (getarg(3) == 1) {
-		getunitdata killedgid, .@unit;
-		if (.@unit[UMOB_EXORCISED])
-			.@bit = 1;
+		.@bit = 1;
+		.@n = getmapunits(BL_MOB, "a1_fild04", .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@unit;
+			if (.@unit[UMOB_MOBID] == 31102 && .@unit[UMOB_MASTERAID] == killedgid)
+				.@bit = 0;
+		}
 	}
 	if (!.@bit && .@mob != 31106)
 		return;
 	.@quest = (.@bit == 2 ? 91052 : 91051);
-	setarray .@text$, "", "Not one of its Wisps got away. The ghost-hunter will want to hear about it.",
+	setarray .@text$, "", "Not one Wisp got away. The ghost-hunter will want to hear about it.",
 		"The Horseman falls while the bells toll. The stablehand will want to hear about it.";
 	setarray .@kept, 60366, 60367, 60368;
 	for (.@i = 0; .@i < getarraysize(.@aids); .@i++) {
@@ -903,7 +908,7 @@ function	script	F_WoodsKill	{
 			questinfo_refresh;
 			dispbottom .@text$[.@bit], 0xB0A0FF;
 		}
-		if (.@mob == 31106 && checkquest(91048) == 1 && !A1Keepsakes && rand(100) < 5) {
+		if (.@mob == 31106 && checkquest(91048) == 1 && !A1Keepsakes && rand(100) < 20) {
 			.@next = 0;
 			for (.@k = 2; .@k >= 0; .@k--) {
 				if (!F_Have(.@kept[.@k]))
@@ -946,15 +951,16 @@ a1_fild04,222,170,4	script	Weeping Mother	1170,{
 			mes "The doll, the shoe and the ribbon. Lay them at the little grave by the chapel, where she sleeps.";
 			close;
 		}
+		callfunc "F_PetRoom", 9020;
 		callfunc "F_SideDone", 91048, "#WoodsLegacy", 1, 100, "The Weeping Mother";
 		setarray .@kept, 60366, 60367, 60368;
 		for (.@i = 0; .@i < 3; .@i++)
 			F_Take(.@kept[.@i], F_Have(.@kept[.@i]));
 		mes "I heard her. Just now, I heard her laugh. She's not lost anymore.";
-		mes "Take my veil. I don't need to mourn now. And the little girl who cries in these woods... you won't see " +
-			"her again.";
+		mes "The little girl who cries in these woods... you won't see her again. But one of the others has nobody, " +
+			"and she likes you. Would you let her walk with you?";
+		callfunc "F_GivePet", 9020;	// Sohee Egg
 		getexp 2400, 1600;
-		getitem 60371, 1;	// Mother's Veil
 		close;
 	default:
 		mes "Shh. She's sleeping.";
@@ -994,50 +1000,12 @@ OnInit:
 	end;
 }
 
-// The Woodsman's Axe. The axe is a quest drop from the Lost Woodsmen.
 a1_fild04,95,150,4	script	Woodcutter's Ghost	4_M_DIEMAN,{
 	mes "[Woodcutter's Ghost]";
-	switch (checkquest(91049)) {
-	case -1:
-		mes "I cut wood in this forest for forty years. Then one night the forest cut back.";
-		mes "The willows came right up to my door. And one of those poor lost men out there has my axe. He doesn't even " +
-			"know what it's for.";
-		next;
-		mes "[Woodcutter's Ghost]";
-		mes "Get my axe back from the Lost Woodsmen, and clear 20 of those Withered Willows, here or up north where " +
-			"they come from. They stand still like any tree. Until you're close.";
-		mes "^777777(" + callfunc("F_PowerLine", 18, 22) + ")^000000";
-		next;
-		if (select("I'll do it:Not now") == 2)
-			close;
-		setquest 91049;
-		mes "[Woodcutter's Ghost]";
-		mes "Fire works on willows. I wish I'd known that.";
-		close;
-	case 1:
-		if (!F_Have(60369) || checkquest(91049, HUNTING) != 2) {
-			mes "My axe, and 20 willows. " + (F_Have(60369) ? "You have the axe." : "One of the Lost Woodsmen still has " +
-				"the axe.");
-			close;
-		}
-		callfunc "F_SideDone", 91049, "#WoodsLegacy", 2, 100, "The Woodsman's Axe";
-		F_Take(60369, F_Have(60369));	// Woodcutter's Axe
-		mes "That's her. That's my axe. I can't hold it anymore. My hands go right through.";
-		mes "Leave her by the woodpile, where she belongs. I had the smith make a hatchet to match, years ago. It's " +
-			"under the pile. Take that. It's no use to me now.";
-		getexp 1800, 1200;
-		getitem 60372, 1;	// Woodsman's Hatchet
-		close;
-	default:
-		mes "Hear that? No creaking. First quiet night in years.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91049) == -1";
-	questinfo QTYPE_QUEST2, QMARK_GREEN,
-		"checkquest(91049) == 1 && F_Have(60369, 1) >= 1 && checkquest(91049, HUNTING) == 2";
-	end;
+	mes "I cut wood in this forest for forty years. Then one night the forest cut back.";
+	mes "The willows came right up to my door. They stand still like any tree. Until you're close. Fire works on " +
+		"them. I wish I'd known that.";
+	close;
 }
 
 // Lantern Hunt. The Lantern Ghosts count in quest_db.yml, and the Possessed elite in F_WoodsKill.
@@ -1046,11 +1014,11 @@ a1_fild04,173,33,4	script	Ghost-Hunter	4_F_JOB_HUNTER,{
 	switch (checkquest(91051)) {
 	case -1:
 		mes "You're going in? Then make yourself useful.";
-		mes "The Lantern Ghosts in the deep woods run the moment they're hurt. Catch 5 of them before they get away.";
+		mes "The Lantern Ghosts in the deep woods run the moment they're hurt. Catch 3 of them before they get away.";
 		next;
 		mes "[Ghost-Hunter]";
-		mes "Then the hard part. A Possessed elite sheds Wisps as it weakens. Put down every Wisp first, then the elite. " +
-			"Let one Wisp live and it doesn't count.";
+		mes "Then the hard part. A Possessed elite sheds Wisps as it weakens. Put down every Wisp first, then the " +
+			"elite, or finish it before it can shed one. Let one Wisp live and it doesn't count.";
 		mes "^777777(" + callfunc("F_PowerLine", 26, 30) + ")^000000";
 		next;
 		if (select("I'll hunt them:Not now") == 2)
@@ -1061,8 +1029,8 @@ a1_fild04,173,33,4	script	Ghost-Hunter	4_F_JOB_HUNTER,{
 		close;
 	case 1:
 		if (checkquest(91051, HUNTING) != 2 || !(A1WoodsHunt & 1)) {
-			mes "5 Lantern Ghosts, " + (checkquest(91051, HUNTING) == 2 ? "done" : "not yet") + ". A Possessed elite " +
-				"after all its Wisps, " + (A1WoodsHunt & 1 ? "done" : "not yet") + ".";
+			mes "3 Lantern Ghosts, " + (checkquest(91051, HUNTING) == 2 ? "done" : "not yet") + ". A Possessed elite " +
+				"with no Wisps left, " + (A1WoodsHunt & 1 ? "done" : "not yet") + ".";
 			close;
 		}
 		callfunc "F_SideDone", 91051, "#WoodsLegacy", 8, 100, "Lantern Hunt";
@@ -1144,9 +1112,12 @@ a1_fild04,284,356,4	script	Stablehand	4_M_KID1,{
 		}
 		callfunc "F_SideDone", 91052, "#WoodsLegacy", 16, 100, "Ride at Midnight";
 		mes "You did? With the bells tolling and everything? Then I can go back.";
-		mes "This came off his boot when he rode past me. It still feels like it's moving. You take it.";
+		mes "He dropped this when he rode past me. I think it's... I think it's supposed to be his head. It fits, if " +
+			"you scoop it out. You take it.";
 		getexp 3200, 2200;
-		getitem 60373, 1;	// Rider's Spur
+		getitem 60375, 1;	// Costume Carved Pumpkin
+		getitem 60023, 1;	// Silver Chest Key
+		achievementcomplete 290032;	// Midnight Rider
 		close;
 	default:
 		mes "I'm going back. Tomorrow. Probably tomorrow.";
@@ -1159,46 +1130,12 @@ OnInit:
 	end;
 }
 
-// Gourd Gathering. The gourds are quest drops from the Pumpkin Wraiths and Jack-o'-Lurkers.
 a1_fild04,357,299,4	script	Pumpkin Farmer	4_M_MIDDLE1,{
 	mes "[Pumpkin Farmer]";
-	switch (checkquest(91031)) {
-	case -1:
-		mes "Best pumpkin patch for miles, this was. Then one night they got up and walked into the woods.";
-		mes "Now they float around out there with fire in their faces, cackling. I want my gourds back.";
-		next;
-		mes "[Pumpkin Farmer]";
-		mes "15 Haunted Gourds, from the Pumpkin Wraiths and the Jack-o'-Lurkers. They giggle when you pick them up. " +
-			"Ignore that.";
-		mes "^777777(" + callfunc("F_PowerLine", 23, 27) + ")^000000";
-		next;
-		if (select("I'll bring them:Not now") == 2)
-			close;
-		setquest 91031;
-		mes "[Pumpkin Farmer]";
-		mes "And don't stand near the Jack-o'-Lurkers when they light their fires.";
-		close;
-	case 1:
-		if (F_Have(60370) < 15) {
-			mes "15 Haunted Gourds. You have " + F_Have(60370) + ".";
-			close;
-		}
-		callfunc "F_SideDone", 91031, "#WoodsLegacy", 32, 100, "Gourd Gathering";
-		F_Take(60370, F_Have(60370));	// Haunted Gourd
-		mes "That's the lot. They've stopped giggling, mostly.";
-		mes "I carved the best one for you. Go on, put it on. Everyone in the woods is wearing one this year.";
-		getexp 2200, 1500;
-		getitem 60375, 1;	// Costume Carved Pumpkin
-		close;
-	default:
-		mes "I'm growing squash next year. Squash don't walk.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91031) == -1";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91031) == 1 && F_Have(60370, 1) >= 15";
-	end;
+	mes "Best pumpkin patch for miles, this was. Then one night they got up and walked into the woods. Now they " +
+		"float around out there with fire in their faces, cackling.";
+	mes "I'm growing squash next year. Squash don't walk.";
+	close;
 }
 
 //===== Props ================================================

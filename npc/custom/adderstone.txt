@@ -2,7 +2,7 @@
 //= What happens in Adderstone Gulch (a1_fild07, act1.txt), a frozen canyon off Wolfrun Hills (#211): Chill, and the
 //= springs and fires that clear it; the adders that stiffen away from their springs; the Whiteout, when embers have to
 //= be carried out to snowed-in travelers (GulchFrost below); Whiteface and Rimecoil; Mountaineer Kessa's The Cooling
-//= Springs (four tasks) and her guest book; and the side quests, Gold in the Snow, Snake Study and The Lost Rope Team.
+//= Springs (four tasks) and her guest book; and the side quests, Snake Study and The Lost Rope Team.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
 //= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
@@ -56,8 +56,8 @@ function	script	F_Ember	{
 	return;
 }
 
-// F_GulchKill (a kill hook, killhook.txt): a stiff Rock Adder counts for Snake Study, Scrub Raccoons have Gil's lost
-// things, and Whiteface has one of the rope team's tokens.
+// F_GulchKill (a kill hook, killhook.txt): Rock Adders count for Snake Study, a stiff one twice, and Whiteface has one
+// of the rope team's tokens.
 function	script	F_GulchKill	{
 	if (strcharinfo(3) != "a1_fild07")
 		return;
@@ -65,20 +65,21 @@ function	script	F_GulchKill	{
 	.@stiff = getd("$@GulchCold" + killedgid) >= $@GulchStiffens;
 	if (.@mob == 31155)
 		setd "$@GulchCold" + killedgid, 0;
-	if (.@mob != 31155 && .@mob != 31156 && .@mob != 31560)
+	if (.@mob != 31155 && .@mob != 31560)
 		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
 		switch (.@mob) {
 		case 31155:
-			if (!.@stiff || checkquest(91100) != 1 || A1Adders >= 8)
+			if (checkquest(91100) != 1 || A1Adders >= 8)
 				break;
-			A1Adders++;
+			A1Adders += 1 + .@stiff;
+			if (A1Adders > 8)
+				A1Adders = 8;
 			questinfo_refresh;
-			dispbottom "Snake Study: " + A1Adders + " of 8 stiff adders.", 0x99CCFF;
-			break;
-		case 31156:
-			callfunc "F_GulchDig";
+			dispbottom "Snake Study: " + A1Adders + " of 8 notes." + (.@stiff ? " It was stiff with cold, so that's " +
+				"two." :
+				""), 0x99CCFF;
 			break;
 		case 31560:
 			if (checkquest(91101) != 1 || A1Rope & 1)
@@ -87,25 +88,6 @@ function	script	F_GulchKill	{
 			break;
 		}
 	}
-	return;
-}
-
-// F_GulchDig: the attached player beat a Scrub Raccoon, which may have one of Gil's three lost things (A1Lost has a bit
-// for each). The 15th raccoon in a row without one always does.
-function	script	F_GulchDig	{
-	if (checkquest(91099) != 1 || A1Lost == 7)
-		return;
-	@gulchdigs++;
-	if (rand(100) >= 10 && @gulchdigs < 15)
-		return;
-	@gulchdigs = 0;
-	while (A1Lost & 1 << .@bit)
-		.@bit++;
-	A1Lost |= 1 << .@bit;
-	questinfo_refresh;
-	setarray .@lost$, "pan. There's a hole in it", "lantern. There's still oil in it", "pick. It was digging with it";
-	dispbottom "The raccoon had Gil's " + .@lost$[.@bit] + ". " + callfunc("F_BitCount", A1Lost) + " of 3 found.",
-		0x99CCFF;
 	return;
 }
 
@@ -764,6 +746,7 @@ a1_fild07,110,72,4	script	Mountaineer Kessa	4_F_NFLOSTGIRL,{
 	switch (.@step) {
 	case 0:
 		getitem 60511, 5;	// Salted Cocoa
+		getitem 12210, 1;	// Bubble Gum
 		break;
 	case 1:
 		callfunc "F_SideGear", 1;
@@ -772,9 +755,10 @@ a1_fild07,110,72,4	script	Mountaineer Kessa	4_F_NFLOSTGIRL,{
 		break;
 	case 2:
 		getitem 60022, 1;	// Bronze Key
-		getitem 60511, 5;
+		getitem 12208, 1;	// Battle Manual
 		break;
 	case 3:
+		callfunc "F_GetUnique", 61848;	// Kessa's Soup Kettle
 		getitem 60023, 1;	// Silver Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#GulchLegacy", 1, 300, "The Cooling Springs";
@@ -831,7 +815,8 @@ OnInit:
 		"You didn't have to be rude to him. Well, you did. He'll be back on his ridge by supper. What's that he " +
 			"dropped?",
 		"I heard it from here. It went crack, all the way up the gulch, and then every spring let go at once. You " +
-			"should've seen the steam. I couldn't, it was too thick. Take these. You've got a bunk here for life.";
+			"should've seen the steam. I couldn't, it was too thick. Take my old soup kettle. It's the only thing in " +
+			"this hut that never froze. And you've got a bunk here for life.";
 	setarray .Exp, 3000, 3200, 4500, 7500;
 	setarray .Job, 2000, 2100, 3000, 5000;
 	setarray .Low, 17, 18, 20, 21;
@@ -886,50 +871,14 @@ function	script	F_GulchSide	{
 	return checkquest(91095) == 2 || BaseLevel >= 19;
 }
 
-// Gold in the Snow (91099): the Scrub Raccoons have Gil's pan, lantern and pick (F_GulchDig).
 a1_fild07,45,95,4	script	Gil	4_M_DWARF,{
 	mes "[Gil]";
-	switch (checkquest(91099)) {
-	case -1:
-		if (!callfunc("F_GulchSide")) {
-			mes "There's gold in this gulch. I've been here nineteen years. I'm this close.";
-			close;
-		}
-		mes "Robbed! By raccoons! I put my things down to look at a rock, and it was a nice rock, and when I turned " +
-			"back around they had my pan, my lantern and my pick. They were DIGGING with it.";
-		mes "Get them back for me, will you? Any raccoon might have them. They pass them along.";
-		mes "^777777(" + callfunc("F_PowerLine", 18, 22) + ")^000000";
-		next;
-		if (select("I'll get them back:Not now") == 2)
-			close;
-		setquest 91099;
-		mes "[Gil]";
-		mes "Good! And if they've found any gold, you didn't hear me say any of this.";
-		close;
-	case 1:
-		if (A1Lost != 7) {
-			mes "Three things: a pan, a lantern and a pick. You've found " + callfunc("F_BitCount", A1Lost) + ". " +
-				"They're out there laughing at me. Listen.";
-			close;
-		}
-		callfunc "F_SideDone", 91099, "#GulchLegacy", 2, 100, "Gold in the Snow";
-		mes "My pan! My lantern! My... no, you keep the pick. That raccoon's worn a groove in the handle, and it " +
-			"doesn't fit my hand anymore. There was gold in the pan, by the way. Just a speck. Nineteen years!";
-		getexp 3000, 2000;
-		getitem 60512, 1;	// Gil's Prospector Pick
-		close;
-	default:
-		mes "They're finding more than I am. I've started following them around.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91099) == -1 && F_GulchSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91099) == 1 && A1Lost == 7";
-	end;
+	mes "There's gold in this gulch. I've been here nineteen years. I'm this close.";
+	mes "The raccoons are closer. They've got my old pan. I've started following them around.";
+	close;
 }
 
-// Snake Study (91100): Rock Adders beaten while they're stiff with cold (A1Adders).
+// Snake Study (91100): Rock Adders beaten, one that's stiff with cold counting as two (A1Adders).
 a1_fild07,156,108,4	script	Ivo	4_M_POORSCHOLAR,{
 	mes "[Ivo]";
 	switch (checkquest(91100)) {
@@ -941,26 +890,29 @@ a1_fild07,156,108,4	script	Ivo	4_M_POORSCHOLAR,{
 		mes "Why would a snake live in the snow? That's the question. That's my whole thesis. They keep to the " +
 			"springs, you see, and I believe that away from one they simply stop. I've tried to test it. I'm not a " +
 			"fast runner.";
-		mes "Lead them away from their spring, until they stiffen, and then, well. Eight should do.";
+		mes "Bring me notes on the adders, one for each you beat. Eight should do. And if you can lead one away from " +
+			"its spring until it stiffens, that's worth two.";
 		mes "^777777(" + callfunc("F_PowerLine", 19, 23) + ")^000000";
 		next;
 		if (select("I'll test it:Not now") == 2)
 			close;
 		setquest 91100;
 		mes "[Ivo]";
-		mes "Hit one, then walk. It'll follow. Keep going until you can't see the spring, and give it ten seconds.";
+		mes "To test the cold, hit one, then walk. It'll follow. Keep going until you can't see the spring, and give " +
+			"it ten seconds. Or don't bother, and I'll have a great many notes on how they bask.";
 		close;
 	case 1:
 		if (A1Adders < 8) {
-			mes "Hit one, lead it well away from the spring, and wait for it to stiffen. " + A1Adders + " of 8 so " +
-				"far. I'm writing it all down.";
+			mes A1Adders + " of 8 notes so far. I'm writing it all down. One that stiffens away from its spring is " +
+				"worth two.";
 			close;
 		}
 		callfunc "F_SideDone", 91100, "#GulchLegacy", 4, 100, "Snake Study";
-		mes "Eight out of eight! Ten seconds, every time! Do you know what this means? Neither do I yet, but it's " +
-			"going to be a very thick book. The adders won't miss these.";
+		mes "Eight notes! Do you know what this means? Neither do I yet, but it's going to be a very thick book. Oh, " +
+			"and this one's been asleep on my hat since Tuesday. It's stuffed. I think. It suits you better.";
 		getexp 3200, 2100;
-		getitem 60513, 1;	// Adderskin Boots
+		getitem 60899, 1;	// Costume Coiled Adder
+		getitem 12210, 1;	// Bubble Gum
 		close;
 	default:
 		mes "Chapter one. \"It was cold.\" I think it sets the scene.";
@@ -994,12 +946,13 @@ a1_fild07,152,264,4	script	Climbers' Cairn	1_JOURNEY_STONE_D,{
 		// Falls through to what's scratched below.
 	case 1:
 		if (A1Rope == 15) {
+			callfunc "F_PetRoom", 9015, 60023;
 			callfunc "F_SideDone", 91101, "#GulchLegacy", 8, 100, "The Lost Rope Team";
 			mes "^777777You hang the four tokens on the four hooks. There's a loose stone underneath, and a tin box " +
-				"behind it. \"For whoever brings us home. Have one on us.\"^000000";
+				"behind it. \"For whoever brings us home. Our raccoon comes with it. She's very clean.\"^000000";
+			callfunc "F_GivePet", 9015;	// Green Apple's Smokie Egg
 			getexp 3400, 2200;
 			getitem 60023, 1;	// Silver Key
-			getitem 60511, 5;	// Salted Cocoa
 			close;
 		}
 		mes "^777777Four lines are scratched underneath, in four different hands:^000000";

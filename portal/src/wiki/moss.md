@@ -1,5 +1,5 @@
 # Mossgate Gardens
-Updated: 2026-12-26
+Updated: 2027-01-01
 Maps: a1_fild06
 
 The noble's garden, step by step: The Gardener's Folly, how to work out the five beds, both bosses, Once Around and the other
@@ -7,7 +7,7 @@ side quests. The answers to Bryony's riddles and the chest stay hidden until you
 
 :::fold The short version
 - Go at level 13 to 17.
-- Take **The Gardener's Folly** from Groundskeeper Bryony at 112, 286. She has five tasks, from level 11.
+- Take **The Gardener's Folly** from Groundskeeper Bryony at 112, 286. She has four tasks, from level 11.
 - Every monster here sheds a seed of its own. Carry one of each before you look at the beds.
 - Fill all five beds and the garden blooms for 15 minutes: more EXP, more drops, and the Thornmother.
 - The garden is a ring, so if you keep walking you come back to where you started.
@@ -78,33 +78,25 @@ Every bloom you planted a bed for counts:
 
 ## The Gardener's Folly
 
-Groundskeeper Bryony is at the gatehouse, at 112, 286. The five tasks come one at a time.
+Groundskeeper Bryony is at the gatehouse, at 112, 286. The four tasks come one at a time.
 
-### Part 1: The Long Way Around
+### Part 1: Green Thumb
 
-See four places. Click each one, except the greenhouse: there you only have to walk up to the door.
+1. See four places. Click each one, except the greenhouse: there you only have to walk up to the door. They're the Bridge
+   Plaque at 206, 140, the Lady's Statue at 230, 108, the greenhouse at 297, 99 and the Sundial at 332, 265.
+2. Plant the right seed in the Window Box next to Bryony, at 116, 288. It's in the shade and the soil is dry.
 
-1. The Bridge Plaque, at 206, 140
-2. The Lady's Statue, at 230, 108
-3. The greenhouse, at 297, 99
-4. The Sundial, at 332, 265
-
-You get 5 Herbal Teas.
-
-### Part 2: Green Thumb
-
-Plant the right seed in the Window Box next to Bryony, at 116, 288. It's in the shade and the soil is dry. You get a piece of gear
-for your class and a Magnifier.
+You get a piece of gear for your class, a Magnifier and 5 Herbal Teas.
 
 :::spoiler Which seed
 A Nutcup. The Nutthieves in the north meadow shed them.
 :::
 
-### Part 3: The Hoarder
+### Part 2: The Hoarder
 
 Defeat [the Hoarder](#the-hoarder). You get a Bronze Key.
 
-### Part 4: The Journal
+### Part 3: The Journal
 
 1. Walk up to the greenhouse door at 297, 99 and read the gardener's journal. Its clues stay in your quest log.
 2. Tell Bryony which seed he started from. A wrong answer costs nothing.
@@ -115,15 +107,16 @@ You get a Bronze Key.
 A Snapvine. He put it in the sun, by the pond, on top of an old wall: sun, damp and stony.
 :::
 
-### Part 5: Full Bloom
+### Part 4: Full Bloom
 
-Bring all five beds into bloom and defeat [the Thornmother](#thornmother). You get a Silver Key, an Album Page and, once for
-your account, 300 Legacy XP.
+Bring all five beds into bloom and defeat [the Thornmother](#thornmother). You get the unique **Bryony's Five-Petal
+Brooch**, a Silver Key, an Album Page and, once for your account, 300 Legacy XP. Each kill opens one of the brooch's petals
+for 20 seconds, and each open petal gives ATK and MATK +2%.
 
 ## The Hoarder
 
-He's among the trees in the north meadow, around 185, 310, and comes back 10 minutes after he falls. He's level 17 and Earth, so use
-Fire.
+He's among the trees in the north meadow, around 185, 310, and comes back 10 minutes after he falls. He's level 17 and
+Earth, so use Fire.
 
 1. Every 12 seconds he shakes the tree, and five marks appear around you. Step off them within a second. Each one that hits you
    takes 7% of your Max HP.
@@ -133,12 +126,14 @@ He always drops a Hoarder's Stash Bag. The stash spills 5 Acorns and 3 Health Po
 
 ## Thornmother
 
-She comes up at 262, 90 when the garden blooms, and leaves when it wilts. She's level 18 and Earth, so use Fire. She never moves.
+She comes up at 262, 90 when the garden blooms, and leaves when it wilts. She's level 18 and Earth, so use Fire. She never
+moves.
 
-1. Every 12 seconds a mark appears under somebody near her. Step off it within 2 seconds, or the vines take 8% of your Max HP and
-   hold you.
+1. Every 12 seconds a mark appears under somebody near her. Step off it within 2 seconds, or the vines take 8% of your Max
+   HP and hold you.
 2. At 60% HP she grows four Bloomtraps around her. They can't move either, so back off to where only one or two reach you.
-3. Below 30% HP she swells every 10 seconds. Get 5 cells away within 2 seconds. Her pollen takes 12% of your Max HP and poisons you.
+3. Below 30% HP she swells every 10 seconds. Get 5 cells away within 2 seconds. Her pollen takes 12% of your Max HP and
+   poisons you.
 
 If you fight from a distance, you only have to watch for the vines.
 
@@ -148,7 +143,7 @@ She always drops a Thornmother's Seedpod, with Herbal Teas in it.
 
 ### Once Around
 
-Pip is at 133, 137. It opens up after The Long Way Around, or at level 14. Touch nine flags in order, then run back to the tenth, next
+Pip is at 133, 137. It opens up after Green Thumb, or at level 14. Touch nine flags in order, then run back to the tenth, next
 to Pip, all within 160 seconds. The next flag is marked on your map.
 
 1. 100, 200
@@ -162,19 +157,14 @@ to Pip, all within 160 seconds. The next flag is marked on your map.
 9. 208, 136
 10. 137, 135, next to Pip
 
-You only have to come within 9 cells of a flag, or 5 for the last one, so cut the corners. Don't stop to fight. You get Pip's Lap Boots (AGI +1, FLEE +3) and,
-once for your account, 100 Legacy XP.
-
-### The Stolen Stash
-
-The Forager is at 49, 239, next to the Waypoint. Bring 5 Forager's Pouches from the Nutthieves. You get 10 Health Potions, an Old Blue
-Box and 3,000 zeny.
+You only have to come within 9 cells of a flag, or 5 for the last one, so cut the corners. Don't stop to fight. You get the
+title Lap Leader, a Bubble Gum and, once for your account, 100 Legacy XP.
 
 ### Flowers for the Lady
 
-Talk to the Lady's Statue at 230, 108 and promise her the flowers. You can do that at any time, but you can only cut them while the
-garden is in bloom. Then click all five beds, and bring her the flowers. If you run out of time, the ones you've cut still count at
-the next bloom. You get the Lady's Locket (INT +1, Max SP +3%) and, once for your account, 100 Legacy XP.
+Talk to the Lady's Statue at 230, 108 and promise her the flowers. You can do that at any time, but you can only cut them
+while the garden is in bloom. Then click all five beds, and bring her the flowers. If you run out of time, the ones you've
+cut still count at the next bloom. You get the Costume Lady's Garland and, once for your account, 100 Legacy XP.
 
 ## What's hidden here
 

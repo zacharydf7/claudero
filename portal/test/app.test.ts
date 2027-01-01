@@ -180,7 +180,7 @@ const JOURNAL: JournalData = {
     { id: 1063, kind: "rare", maps: [] }, { id: 1004, kind: "normal", maps: ["a1_den"] },
     { id: 1031, kind: "normal", maps: [], group: "ventures" }] },
   stars: { ...GAME_JOURNAL.stars, maps: [{ map: "a1_fild01", name: "Greenwood Road", region: 1, hunt: 500, chests: 1,
-    monsters: [1002], bosses: [1063], quests: [91001, 91002] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
+    monsters: [1002], bosses: [1063], quests: [91003, 91004] }, { map: "a1_fild02", name: "Spore Hollow", region: 1, hunt: 500, chests: 0,
     monsters: [], bosses: [], quests: [] }, { map: "xm_toy01", name: "Toy Factory F1", region: 6, hunt: 500, chests: 0,
     monsters: [], bosses: [], quests: [] }, { map: "a1_ember01", name: "Emberfall Road", region: 7, hunt: 500, chests: 0,
     monsters: [], bosses: [], quests: [] }, { map: "a2_glass01", name: "Glassrain Flats", region: 8, hunt: 500, chests: 0,
@@ -4694,12 +4694,12 @@ test("journal_ShouldListTheAccountsRecentProgress_WhenGivenBestiaryEvents", asyn
 
 test("journal_ShouldShowEarnedStarsAndTheirDropBonus_WhenGivenStarProgress", async () => {
   const { get, signIn, store } = setup();
-  store.journals.set(2000000, { ...journalRecord([], [new Set([91001])]),
+  store.journals.set(2000000, { ...journalRecord([], [new Set([91003])]),
     stars: new Map([["a1_fild01", { kills: 500, elites: 3, chests: 1, got: 0b101 }]]) });
   const body = await (await get("/journal?tab=stars", await signIn())).text();
   assert.match(body, /aria-label="2 of 6 stars"/);
   assert.match(body, /Chronicler<\/span>\s*<span class="muted">1 \/ 2<\/span>/);
-  assert.match(body, /<summary>Quests left: 1<\/summary>The Herbalist&#39;s Satchel</);
+  assert.match(body, /<summary>Quests left: 1<\/summary>Thief in the Den</);
   assert.match(body, /Elite Slayer<\/span>\s*<span class="muted">3 \/ 10<\/span>/);
   assert.match(body, /Hunter<\/span>\s*<span class="muted">Earned<\/span>/);
   assert.match(body, /\+8% drops on this map/);

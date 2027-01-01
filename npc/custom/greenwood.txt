@@ -1,7 +1,7 @@
 //===== Greenwood Road ========================================
 //= What happens on Greenwood Road (a1_fild01, act1.txt), the first map with monsters (#199): its monsters' tricks, the
 //= Highwayman Ambushes and the friendly moments (GreenRoad below), the Trail Warden's First Steps
-//= (seven short tasks that teach the game), the Roadside Tinker's starter gear, the signposts, the Wishing Flower and
+//= (four short tasks that teach the game), the Roadside Tinker's starter gear, the signposts, the Wishing Flower and
 //= the road's side quests. The quests' text is in deploy/client/quests.lua and their kill counts and quest drops in
 //= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //= The road stays bright and friendly: nothing here but the ambushes ever starts a fight.
@@ -9,8 +9,8 @@
 
 // F_GreenKill (a kill hook, killhook.txt): the road's kill tricks. A Dew Slime splits into two Dew Droplets 10% of the
 // time, a Grove Monkey drops a bonus Clover 10% of the time, and an Overgrown elite drops three. It also records an Old
-// Tusker beaten without being hit by its charge, for The Tusker's Grudge. On any map, it explains the account's first
-// card from the road's or the farm's monsters, once it's in the bag.
+// Tusker beaten without being hit by its charge, for the Old Hunter (A1Grudge). On any map, it explains the account's
+// first card from the road's or the farm's monsters, once it's in the bag.
 function	script	F_GreenKill	{
 	if (!(#FirstTimes & 1)) {
 		// The cards of the road's and the farm's monsters
@@ -35,7 +35,7 @@ function	script	F_GreenKill	{
 	if (.@mob == 31129) {
 		for (.@i = 0; .@i < getarg(5); .@i++) {
 			attachrid getelementofarray(getarg(4), .@i);
-			if (checkquest(91034) == 1 && @tuskerhit != getvariableofnpc(.TuskerLife, "GreenRoad")) {
+			if (!A1Grudge && checkquest(91034) != 2 && @tuskerhit != getvariableofnpc(.TuskerLife, "GreenRoad")) {
 				A1Grudge = 1;
 				questinfo_refresh;
 				dispbottom "The Old Tusker's charge never touched you. The Old Hunter will want to hear about this.", 0x99DD77;
@@ -442,17 +442,17 @@ OnInit:
 a1_fild01,1,1,4	duplicate(Traveler#gw1)	Traveler#gw2	4_F_NOVICE
 
 //===== First Steps ==========================================
-// The Trail Warden's seven tasks (quests 91022 to 91028), each a small lesson with a useful reward. Nothing waits for
-// them: they're there for whoever wants them.
+// The Trail Warden's four tasks (91023, 91025, 91027 and 91028), each a small lesson with a useful reward. Nothing
+// waits for them: they're there for whoever wants them.
 a1_fild01,37,64,6	script	Trail Warden	4_M_JOB_HUNTER,{
-	while (.@step < 7 && checkquest(91022 + .@step) == 2)
+	while (.@step < 4 && checkquest(.Steps[.@step]) == 2)
 		.@step++;
 	mes "[Trail Warden]";
-	if (.@step == 7) {
-		mes "Seven lessons, seven for seven. I've nothing left to teach you. The rest of the woods will.";
+	if (.@step == 4) {
+		mes "Four lessons, four for four. I've nothing left to teach you. The rest of the woods will.";
 		close;
 	}
-	.@quest = 91022 + .@step;
+	.@quest = .Steps[.@step];
 	if (checkquest(.@quest) == -1) {
 		if (!.@step)
 			mes "First time out? Good. I walk everyone through their first steps, one at a time.";
@@ -465,12 +465,13 @@ a1_fild01,37,64,6	script	Trail Warden	4_M_JOB_HUNTER,{
 		mes .Hint$[.@step];
 		close;
 	}
-	if (.@step == 3) {
-		if (!GreenVenom && F_Have(60039) >= 5) {
-			F_Take(60039, 5);	// Nettle Stinger
+	.@done = checkquest(.@quest, HUNTING) == 2;
+	if (.@step == 1 && .@done) {
+		if (!GreenVenom && F_Have(60039) >= 3) {
+			F_Take(60039, 3);	// Nettle Stinger
 			GreenVenom = 1;
-			mes "Good, five of them. Now hold out your hand. No, the other one...";
-			sc_start SC_POISON, 60000, 0;
+			mes "Good, three of them. Now hold out your hand. No, the other one...";
+			sc_start SC_POISON, 60000, 0, 10000, SCSTART_NOAVOID;
 			getitem 511, 1;	// Green Herb
 			mes "That's what a wasp does to you. While you're poisoned, your HP drains and doesn't come back.";
 			mes "Eat this Green Herb to cure it, then talk to me again.";
@@ -481,10 +482,8 @@ a1_fild01,37,64,6	script	Trail Warden	4_M_JOB_HUNTER,{
 			mes "You're still green around the edges. Use the Green Herb in your bag first.";
 			close;
 		}
-	} else if (.@step == 4)
-		.@done = F_Have(60334) > 0;
-	else
-		.@done = checkquest(.@quest, HUNTING) == 2;
+	} else if (.@step == 2 && F_Have(60334) < 1)
+		.@done = false;
 	if (!.@done) {
 		mes .Hint$[.@step];
 		close;
@@ -495,91 +494,77 @@ a1_fild01,37,64,6	script	Trail Warden	4_M_JOB_HUNTER,{
 	}
 	completequest .@quest;
 	mes .Done$[.@step];
-	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
+		callfunc "F_SideGear", 1, false, 2;
 		getitem 60010, 10;	// Health Potion
 		break;
 	case 1:
 		callfunc "F_SideGear", 1, false, 2;
-		break;
-	case 2:
 		for (.@item = 12114; .@item <= 12117; .@item++)
 			getitem .@item, 2;	// the four Elemental Converters
-		break;
-	case 3:
-		callfunc "F_SideGear", 1, false, 2;
 		getitem 511, 5;	// Green Herb
 		break;
-	case 4:
+	case 2:
+		callfunc "F_SideGear", 2, false, 1;
 		F_Take(60334, F_Have(60334));	// Warden's Whistle
 		getitem 601, 10;	// Fly Wing
 		break;
-	case 5:
-		callfunc "F_SideGear", 2, false, 1;
-		break;
-	case 6:
+	case 3:
+		callfunc "F_GetUnique", 61842;	// Warden's Walking Boots
 		getitem 60022, 1;	// Bronze Chest Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#GreenLegacy", 1, 500, "the Trail Warden's First Steps";
 		break;
 	}
-	if (.@step == 1 || .@step == 3 || .@step == 5) {
+	getexp .Exp[.@step], .Job[.@step];
+	if (.@step < 3) {
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 	}
 	close;
 
 OnInit:
-	setarray .Offer$, "Start small. Those Dew Slimes by the gate are soft and slow. Beat 10 of them, and pick up what they "
-			+ "drop. Everything's worth something to someone.",
-		"Next, Hedge Piglets. Hit one and its friends come running, so pull one at a time from the edge of the herd. 10 of "
-			+ "them.",
-		"Every monster has an element, and every element has a weakness. The Dust Moths in the flower fields are Wind, so "
-			+ "Earth hurts them most. Beat 10 however you like, and I'll give you something to try it with.",
-		"Nettle Wasps sting, and the sting is poison. They nest around the hives up the road's west side. Bring me 5 of "
-			+ "their stingers and I'll show you what to do about it.",
-		"Grove Monkeys grab whatever's lying on the ground and run. One of them has my whistle. They live at the "
-			+ "woodland's edge, up north. Get it back?",
-		"Now something bigger. The Old Tusker roams the meadow in the southeast, along the road. When he stops and paws the "
-			+ "ground he's about to charge where you're standing, so step aside.",
-		"One left. The Briar Matron nests in the thorns in the northeast. She webs the ground and calls her brood, more of "
-			+ "them once she's hurt. Bring potions and Green Herbs, or a friend.";
-	setarray .Hint$, "10 Dew Slimes. They're all around the gate and along the road.",
-		"10 Hedge Piglets, in the southern meadows. One at a time.",
-		"10 Dust Moths, in the flower fields in the middle of the map.",
-		"5 " + getitemname(60039) + "s, from the wasps around the hives, up the west side of the map.",
-		"My whistle. A Grove Monkey up north has it.",
-		"The Old Tusker, in the meadow in the southeast. He's back about 10 minutes after someone beats him. Step aside "
-			+ "when he paws the ground!",
+	setarray .Steps, 91023, 91025, 91027, 91028;
+	setarray .Offer$, "Start small. Those Dew Slimes by the gate are soft and slow: beat 5 of them. Then 5 Hedge " +
+			"Piglets. Hit one and its friends come running, so pull one at a time from the edge of the herd.",
+		"Every monster has an element, and every element has a weakness. The Dust Moths in the flower fields are " +
+			"Wind, so Earth hurts them most. Beat 5 however you like, and I'll give you something to try it with. " +
+			"And bring me 3 stingers from the Nettle Wasps around the hives. I'll show you what to do about poison.",
+		"Grove Monkeys grab whatever's lying on the ground and run, and one of them has my whistle. They live at the " +
+			"woodland's edge, up north. And the Old Tusker roams the meadow in the southeast. When he stops and paws " +
+			"the ground he's about to charge where you're standing, so step aside. Beat him, and bring me my whistle.",
+		"One left. The Briar Matron nests in the thorns in the northeast. She webs the ground and calls her brood, " +
+			"more of them once she's hurt. Bring potions and Green Herbs, or a friend.";
+	setarray .Hint$, "5 Dew Slimes, around the gate and along the road, and 5 Hedge Piglets, in the southern " +
+			"meadows. One at a time.",
+		"5 Dust Moths, in the flower fields in the middle of the map, and 3 " + getitemname(60039) + "s, from the " +
+			"wasps around the hives, up the west side.",
+		"My whistle, which a Grove Monkey up north has, and the Old Tusker, in the meadow in the southeast. He's " +
+			"back about 10 minutes after someone beats him. Step aside when he paws the ground!",
 		"The Briar Matron, in the thorns in the northeast. She's back about half an hour after someone beats her.";
-	setarray .Done$, "There, you're a hunter now. Take these, and drink one before you need it, not after.",
-		"Not one bite mark on you. Well, hardly any. Here, put this on.",
-		"These are converters. Use one and your weapon takes on its element for a while. Try Fire on the piglets and Wind on "
-			+ "the slimes.",
-		"And that's all there is to poison: carry Green Herbs and don't panic. Take some, and something sturdier to wear.",
-		"My whistle! Covered in... never mind. Here, some Fly Wings. One takes you somewhere else on the map in a hurry, "
-			+ "which is handy when a fight goes wrong.",
-		"You watched, you waited, and you stepped aside. That's most of what there is to fighting the big ones. Here's a "
-			+ "weapon to go with it.",
-		"The Matron herself! That was the last lesson. Take this key, since every map hides a chest, and this page for your "
-			+ "Card Album. Good hunting.";
-	setarray .Exp, 100, 200, 300, 400, 600, 900, 1500;
-	setarray .Job, 60, 120, 200, 250, 400, 600, 1000;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91022) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91022) == 2 && checkquest(91023) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91023) == 2 && checkquest(91024) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91024) == 2 && checkquest(91025) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91025) == 2 && checkquest(91026) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91026) == 2 && checkquest(91027) == -1";
+	setarray .Done$, "There, you're a hunter now, and there's not one bite mark on you. Well, hardly any. Put this " +
+			"on. And drink one of these before you need it, not after.",
+		"And that's all there is to poison: carry Green Herbs and don't panic. These other ones are converters. Use " +
+			"one and your weapon takes on its element for a while. Try Fire on the piglets and Wind on the slimes.",
+		"My whistle! Covered in... never mind. And you watched, you waited, and you stepped aside. That's most of " +
+			"what there is to fighting the big ones. Here's a weapon to go with it, and some Fly Wings for when a " +
+			"fight goes wrong.",
+		"The Matron herself! That was the last lesson. I walked this road for thirty years in these boots, and " +
+			"they've got another thirty in them. Take them. And this key, since every map hides a chest, and a page " +
+			"for your Card Album. Good hunting.";
+	setarray .Exp, 300, 700, 1500, 1500;
+	setarray .Job, 180, 450, 1000, 1000;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91023) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91023) == 2 && checkquest(91025) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91025) == 2 && checkquest(91027) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91027) == 2 && checkquest(91028) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91022) == 1 && checkquest(91022, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91023) == 1 && checkquest(91023, HUNTING) == 2";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91024) == 1 && checkquest(91024, HUNTING) == 2";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91025) == 1 && F_Have(60039, 1) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(91025) == 1 && F_Have(60039, 1) >= 3 && checkquest(91025, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91025) == 1 && GreenVenom";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91026) == 1 && F_Have(60334, 1) >= 1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91027) == 1 && checkquest(91027, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(91027) == 1 && F_Have(60334, 1) >= 1 && checkquest(91027, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91028) == 1 && checkquest(91028, HUNTING) == 2";
 	end;
 }
@@ -630,8 +615,8 @@ a1_fild01,74,84,4	script	Roadside Tinker	4_M_DWARF,{
 	mes "Don't sell those stingers and bristles to just anyone! Bring them to me and I'll make you something to wear.";
 	next;
 	copyarray .@recipe$, .Recipe$, getarraysize(.Recipe$);
-	// The Tusker's Grudge: the Old Hunter's word halves the Tusk Pendant's bristles and saves its tusk.
-	if (checkquest(91034) == 2)
+	// The Old Hunter's word halves the Tusk Pendant's bristles and saves its tusk.
+	if (A1Grudge == 2 || checkquest(91034) == 2)
 		.@recipe$[4] = "60331 5";
 	.@g = callfunc("F_TradeFor", "Roadside Tinker", .Gear, .@recipe$);
 	if (.@g < 0)
@@ -653,8 +638,8 @@ OnInit:
 }
 
 //===== Side quests ==========================================
-// Five quests about the road's monsters and quirks, offered once a character has done the first two of First Steps, or is
-// past them at level 12. Each gives 100 Legacy XP the first time on the account.
+// Three quests about the road's monsters and quirks, offered once a character has done the first of First Steps, or is
+// past it at level 12. Each gives 100 Legacy XP the first time on the account.
 
 // F_GreenSide: whether the attached player sees the road's side quests yet.
 function	script	F_GreenSide	{
@@ -671,7 +656,7 @@ a1_fild01,76,198,4	script	Beekeeper	4_F_HUGRANMA,{
 	switch (checkquest(91029)) {
 	case -1:
 		mes "I kept bees here for thirty years. Then the Nettle Wasps moved into my hives, and my bees moved out.";
-		mes "Thin them out, 30 of them, and smoke out the three hives I've marked. Stand back when you do. They " +
+		mes "Thin them out, 15 of them, and smoke out the three hives I've marked. Stand back when you do. They " +
 			"don't like it.";
 		mes "^777777(" + callfunc("F_PowerLine", 8, 10) + ")^000000";
 		next;
@@ -683,7 +668,7 @@ a1_fild01,76,198,4	script	Beekeeper	4_F_HUGRANMA,{
 		close;
 	case 1:
 		if (checkquest(91029, HUNTING) != 2 || A1Hives != 7) {
-			mes "30 wasps and three hives, dearie. You've smoked out " + callfunc("F_BitCount", A1Hives) + " so far.";
+			mes "15 wasps and three hives, dearie. You've smoked out " + callfunc("F_BitCount", A1Hives) + " so far.";
 			close;
 		}
 		callfunc "F_SideDone", 91029, "#GreenLegacy", 2, 100, "Hive Trouble";
@@ -737,46 +722,12 @@ a1_fild01,82,222,4	duplicate(WaspHive)	Wasp Hive#gw4	1008
 a1_fild01,56,232,4	duplicate(WaspHive)	Wasp Hive#gw5	1008
 a1_fild01,74,250,4	duplicate(WaspHive)	Wasp Hive#gw6	1008
 
-// Monkey Business
 a1_fild01,143,240,4	script	Trinket Seller	1_M_MERCHANT,{
 	mes "[Trinket Seller]";
-	if (checkquest(91030) == -1 && !callfunc("F_GreenSide")) {
-		mes "Keep your bags shut up here, friend. The Trail Warden at the camp's gate can tell you why.";
-		close;
-	}
-	switch (checkquest(91030)) {
-	case -1:
-		mes "I put my pack down for one minute. One! Now half the monkeys in these woods are wearing my stock.";
-		mes "5 trinkets, that's all I need back. Chase down the Grove Monkeys and shake them out.";
-		mes "^777777(" + callfunc("F_PowerLine", 9, 12) + ")^000000";
-		next;
-		if (select("I'll get them back:Not now") == 2)
-			close;
-		setquest 91030;
-		mes "[Trinket Seller]";
-		mes "The one in the earrings is the worst of them.";
-		close;
-	case 1:
-		if (F_Have(60335) < 5) {
-			mes "5 trinkets. You have " + F_Have(60335) + " so far.";
-			close;
-		}
-		callfunc "F_SideDone", 91030, "#GreenLegacy", 4, 100, "Monkey Business";
-		// Every trinket, since the monkeys keep dropping them until the quest is handed in.
-		F_Take(60335, F_Have(60335));	// Stolen Trinket
-		mes "Bite marks on every one. I'll call it rustic. Here, take my old pack, since I'm getting one with a lock.";
-		getexp 1200, 800;
-		getitem 60345, 1;	// Peddler's Pack
-		close;
-	default:
-		mes "Rustic charms! Hand-carved! Barely chewed!";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91030) == -1 && F_GreenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91030) == 1 && F_Have(60335, 1) >= 5";
-	end;
+	mes "Keep your bags shut up here, friend. I put my pack down for one minute. One! Now half the monkeys in these " +
+		"woods are wearing my stock.";
+	mes "The one in the earrings is the worst of them.";
+	close;
 }
 
 // Lucky Charm
@@ -788,8 +739,9 @@ a1_fild01,66,90,4	script	Tam	4_M_KID1,{
 	}
 	switch (checkquest(91032)) {
 	case -1:
-		mes "Have you seen the Lucky Hares? They never fight, they just RUN. I've been trying to catch one all summer.";
-		mes "If you catch 3 and bring me 3 Clovers, I'll make you a charm. My gran taught me how.";
+		mes "Have you seen the Lucky Hares? They never fight, they just RUN. I've been trying to catch one all " +
+			"summer, so mine has a friend.";
+		mes "If you catch 3 and bring me 3 Clovers, you can have one of her babies. She's got SO many.";
 		mes "^777777(" + callfunc("F_PowerLine", 8, 11) + ")^000000";
 		next;
 		if (select("I'll catch them:Not now") == 2)
@@ -800,14 +752,16 @@ a1_fild01,66,90,4	script	Tam	4_M_KID1,{
 		close;
 	case 1:
 		if (checkquest(91032, HUNTING) != 2 || F_Have(705) < 3) {
-			mes "3 Lucky Hares and 3 Clovers. I'm not making it without the Clovers!";
+			mes "3 Lucky Hares and 3 Clovers. They won't come out without the Clovers!";
 			close;
 		}
+		callfunc "F_PetRoom", 9004;
 		callfunc "F_SideDone", 91032, "#GreenLegacy", 16, 100, "Lucky Charm";
 		F_Take(705, 3);	// Clover
-		mes "You CAUGHT them? Okay, hold still... there. Gran says it only works if somebody gives it to you.";
+		mes "You CAUGHT them? Okay, hold out your arms... there. She's called Button. She likes carrots, and being " +
+			"carried.";
+		callfunc "F_GivePet", 9004;	// Lunatic Egg
 		getexp 900, 600;
-		getitem 60346, 1;	// Lucky Locket
 		close;
 	default:
 		mes "I almost got one yesterday. It looked at me first, though.";
@@ -886,49 +840,37 @@ OnInit:
 	end;
 }
 
-// The Tusker's Grudge. F_GreenKill sets A1Grudge when the Old Tusker falls without its charge having hit the player.
+// The Old Hunter wants to see the Old Tusker beaten without its charge ever touching anybody. F_GreenKill sets A1Grudge
+// when a player has done it, and he makes it 2 once he's given them the tusk.
 a1_fild01,86,86,6	script	Old Hunter	4_M_HUOLDARMY,{
 	mes "[Old Hunter]";
-	if (checkquest(91034) == -1 && !callfunc("F_GreenSide")) {
-		mes "Hm? Off with you. Come back when the Trail Warden says you can tell one end of a boar from the other.";
-		close;
-	}
-	switch (checkquest(91034)) {
-	case -1:
-		mes "See this limp? The Old Tusker gave me that, the year my beard was still brown. He charged and I stood there.";
-		mes "I want to see it done right, once. Bring him down without that charge ever touching you.";
-		mes "^777777(" + callfunc("F_PowerLine", 12, 14) + ")^000000";
-		next;
-		if (select("I'll do it right:Not now") == 2)
-			close;
-		setquest 91034;
-		mes "[Old Hunter]";
-		mes "He stops. He paws the ground. Then he comes straight at where you WERE. If he clips you, wait for him to " +
-			"come back and start over.";
-		close;
-	case 1:
-		if (A1Grudge < 1) {
-			mes "Not yet. I'll know when you've done it. He stops, he paws, you step aside. That's all there is to it.";
-			close;
-		}
-		callfunc "F_SideDone", 91034, "#GreenLegacy", 64, 100, "The Tusker's Grudge";
-		mes "Never touched you? Ha! Then I'll tell you the rest of it.";
-		next;
-		mes "[Old Hunter]";
-		mes "His scars are mine. I'd a spear in my hand that day and I got him across the flank as he went by. He's " +
-			"come back to this meadow every year since, and so have I.";
-		mes "I think we were both waiting for somebody to finish it. Here, the tusk he left in me. Tell the Tinker I " +
-			"sent you, and he'll make you a pendant for half the bristles and no tusk at all.";
-		getexp 1500, 1000;
-		getitem 60332, 1;	// Tusker's Tusk
-		close;
-	default:
+	if (A1Grudge == 2 || checkquest(91034) == 2) {
 		mes "He'll be back. So will I.";
 		close;
 	}
+	mes "See this limp? The Old Tusker gave me that, the year my beard was still brown. He charged and I stood there.";
+	if (!A1Grudge) {
+		mes "I want to see it done right, once: brought down without that charge ever touching you. He stops. He " +
+			"paws the ground. Then he comes straight at where you WERE.";
+		close;
+	}
+	next;
+	mes "[Old Hunter]";
+	mes "Never touched you? Ha! Then I'll tell you the rest of it. His scars are mine. I'd a spear in my hand that " +
+		"day and I got him across the flank as he went by. He's come back to this meadow every year since, and so " +
+		"have I.";
+	if (!checkweight(60332, 1)) {
+		mes "I've something for you, but you've no room for it. Come back.";
+		close;
+	}
+	mes "I think we were both waiting for somebody to finish it. Here, the tusk he left in me. Tell the Tinker I " +
+		"sent you, and he'll make you a pendant for half the bristles and no tusk at all.";
+	A1Grudge = 2;
+	getexp 1500, 1000;
+	getitem 60332, 1;	// Tusker's Tusk
+	close;
 
 OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91034) == -1 && F_GreenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91034) == 1 && A1Grudge >= 1";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "A1Grudge == 1 && checkquest(91034) != 2";
 	end;
 }

@@ -30,8 +30,31 @@ class ActQuestTests(unittest.TestCase):
             ids = acts_build.main_ids(act)
             self.assertEqual({i for i in self.ids if i in ids}, set(ids[:count]))
 
+    def test_gone_quests_should_become_live_ones_when_a_quest_log_still_holds_them(self):
+        # QuestsGone (acts.txt) works through them at login. A quest log can't load a quest without a row, and S_Pays
+        # looks each of its quests up in the list: one that isn't there would end the script.
+        gone = acts_build.gone()
+        self.assertGreater(len(gone), 40)
+        scripts = '\n'.join(path.read_text(encoding='utf-8') for path in (ROOT / 'npc/custom').glob('*.txt'))
+        for quest, into in gone.items():
+            with self.subTest(quest):
+                self.assertIn(quest, self.ids)
+                self.assertNotRegex(scripts, rf'checkquest\({quest}\) == -1')
+                self.assertIn(into, {0, *self.ids} - {*gone})
+        pays = re.search(r'callsub S_Pays, ([\d,\s]+);', scripts)[1].split(',')
+        self.assertLessEqual({int(quest) for quest in pays[::2]}, {*gone})
+
+    def test_merged_quests_should_keep_their_old_target_first_when_kills_are_already_counted(self):
+        # A character's kills are saved by the target's place in the quest's row, not by its monster.
+        firsts = {90006: 'A1_GIANT_DRAGONFLY', 90008: 'A1_DEADEYE_WARDEN', 90010: 'A1_CRYPT_WARDEN',
+                  90012: 'A1_MOONLIT_LADY', 91023: 'A1_HEDGE_PIGLET', 91037: 'A1_SHRIEKROOT', 91040: 'A1_BLOODWING'}
+        db = (ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8')
+        self.assertEqual({quest: re.search(rf'- Id: {quest}\n.*\n    Targets:\n      - Mob: (\w+)', db)[1]
+                          for quest in firsts}, firsts)
+
     def test_quest_variables_should_belong_to_one_script_when_given_custom_scripts(self):
-        # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's, and
+        # A1Pilgrim, A4Open, A3Buyer and A3Done carry a character from one script's part of a quest to the other's.
+        # QuestsGone (acts.txt) sets A1Seal and A1Pages for characters who were between two steps that are one now.
         # A2Vex counts what Vex Calloway owes a character all over Act 2. A6Signed and A6Carried go with Toggle's form,
         # which she hands out in Selvage, to the gods and things on the Long Desk. She also starts and ends What Did He
         # Lose? in Folio, and A6Seen, A6Took and A6Button are about the things that lie around Underfoot. Nearly There's
@@ -41,9 +64,9 @@ class ActQuestTests(unittest.TestCase):
         # of the Burning Deep's, on two. The Pale Throne's quests are given in one script (pale_court.txt), and the
         # court counts for them in another (pale_throne.txt: A4Calls and A4Defied). Their last parts end in the
         # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages).
-        shared = {'A1Pilgrim', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir', 'A4Wages', 'A4Open',
-                  'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address',
-                  'A6Hired', 'A6Iron', 'A6Since'}
+        shared = {'A1Pages', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir',
+                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took',
+                  'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

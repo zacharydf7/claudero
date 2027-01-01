@@ -142,8 +142,8 @@ And once you've finished **Hired Hand**, in the Hammermill, one more:
 
 And once you've finished **The World at Knee Height**, in the Small Country, one more:
 
-- **Dumplings on a stick:** scenery that you throw in the Small Country goes 12 cells instead of 9, and stays 30 seconds instead of
-  20. Takes 5 Bolted Flour and 5 Painted Splinter.
+- **Dumplings on a stick:** scenery that you throw in the Small Country goes 12 cells instead of 9, and stays 30 seconds
+  instead of 20. Takes 5 Bolted Flour and 5 Painted Splinter.
 
 And once you've finished **Unfinished**, in the Smithy, one more:
 
@@ -152,8 +152,8 @@ And once you've finished **Unfinished**, in the Smithy, one more:
 
 And once you've finished **Word of Mouth**, one more:
 
-- **Supper leftovers:** the great hammer on the Last Anvil takes 20% of your Max HP instead of 40%, and doesn't leave you Struck.
-  Takes 5 Last Straw and 5 Bolted Flour.
+- **Supper leftovers:** the great hammer on the Last Anvil takes 20% of your Max HP instead of 40%, and doesn't leave you
+  Struck. Takes 5 Last Straw and 5 Bolted Flour.
 
 Meals stack with the Cash Shop's stat foods, resist potions, Battle Manuals and Bubble Gum. Every meal but the
 warding broth lasts through death. Eating a meal again while it's working starts its hour over, but the cook won't
@@ -240,10 +240,10 @@ way into Selvage itself only opens at level 200, for a fourth class.
   maps. Finishing Act 5 counts as beating the Valkyrie Queen, so it also opens the six areas from Emberfall to
   the Forge's Heart. They're for level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let
   you in before level 185.
-- **What lasts:** the act's skill point and its permanent reward come with the quests. That's The Herbalist's Satchel's 2 stat
-  points for Act 1, The Silted Well's extra 3% Max HP for Act 2, The Drowned Hymns' 5 stat points for Act 3, The Lantern
-  Road's extra 3% Max SP for Act 4, or The Allfather's Questions' extra point in every stat for Act 5. A character that
-  hasn't reached its second class yet gets the skill point when it does.
+- **What lasts:** the act's skill point and its permanent rewards come with the quests. That's The Survey's 2 stat points
+  and The Lost Caravan's extra 500 weight for Act 1, The Silted Well's extra 3% Max HP for Act 2, The Drowned Hymns' 5 stat
+  points for Act 3, The Lantern Road's extra 3% Max SP for Act 4, or The Allfather's Questions' extra point in every stat
+  for Act 5. A character that hasn't reached its second class yet gets the skill point when it does.
 - **What you don't get:** the experience, zeny, items and titles that the quests pay. Act 3's title
   Paper Trail is lost too if you're still missing one of the Open Ledger's six seals from before the Tyrant's Throne,
   because you can't find those anymore.

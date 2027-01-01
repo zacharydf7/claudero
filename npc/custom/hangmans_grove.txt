@@ -389,32 +389,29 @@ a1_fild09,222,188,4	script	Magistrate Thale	4_M_NFDEADMAN2,{
 		default:
 			close;
 		}
-		setarray .@id, 60022, 60526;	// Bronze Chest Key, Thale's Chain of Office
-		setarray .@amount, 2, 1;
-		if (.@verdict == 2)
-			.@id[1] = 60527;	// The Names, Read Out
 		mes "[Magistrate Thale]";
-		if (!checkweight2(.@id, .@amount)) {
+		if (!callfunc("F_QuestRoom")) {
 			mes "You can't sentence anybody with your arms that full. Put something down first.";
 			close;
 		}
 		completequest 91118;
 		A1Verdict = .@verdict;
-		for (.@i = 0; .@i < 2; .@i++)
-			getitem .@id[.@i], .@amount[.@i];
+		callfunc "F_GetUnique", 61850;	// Thale's Cast-off Robe
+		getitem 60022, 2;	// Bronze Chest Key
+		achievementcomplete 290033 + .@verdict;	// Hanging Judge or The Witness
 		getexp 6800, 4400;
 		callfunc "F_AreaLegacy", "#GroveLegacy", 1, 300, "Dead to Rights";
 		if (.@verdict == 1) {
 			mes "You can't. There's a procedure. There have to be witnesses, there has to be a...";
 			mes "^777777He looks at the trees. They're all facing this way.^000000";
-			mes "^777777It doesn't take long. The chain comes off over his head, and it's yours.^000000";
+			mes "^777777It doesn't take long. The robe stays behind on the grass, and it's yours.^000000";
 			close2;
 			callsub S_Gone;
 			end;
 		}
 		mes "All of them? Out loud? There are... I don't recall how many there are.";
 		mes "^777777That's the first true thing he's said. He opens the book at the beginning, and clears his " +
-			"throat. The last page comes loose, and he holds it out to you without looking.^000000";
+			"throat. Then he stops, takes off his robe, and holds it out to you. He reads better without it.^000000";
 		close;
 	}
 	if (checkquest(91114) == -1) {
@@ -448,7 +445,7 @@ a1_fild09,222,188,4	script	Magistrate Thale	4_M_NFDEADMAN2,{
 		}
 		completequest 91114;
 		getexp 3400, 2200;
-		getitem 502, 5;	// Orange Potion
+		getitem 12210, 1;	// Bubble Gum
 		mes "They all say they didn't do it? They would. Every one of them was seen at it, by a man of excellent " +
 			"character.";
 		next;
@@ -606,11 +603,12 @@ S_Done:
 	}
 	completequest .Quest[getarg(0)];
 	getexp 3400, 2200;
-	getitem getarg(0) == 2 ? 60022 : 502, getarg(0) == 2 ? 1 : 5;	// Bronze Chest Key or Orange Potion
+	getitem .Pay[getarg(0)], 1;
 	return;
 
 OnInit:
 	setarray .Quest, 91115, 91116, 91117, 91118;
+	setarray .Pay, 12208, 60022, 60023;	// Battle Manual, Bronze Key, Silver Key
 	setarray .Low, 0, 27, 28, 0;
 	setarray .High, 0, 28, 30, 28;
 	setarray .Offer$[1], "The trees used to be the crowd, you know. They came to watch, and they never went home. " +
@@ -731,8 +729,8 @@ a1_fild09,128,104,4	script	Tansy	4_NFWISP,{
 			"sit under one, somebody in it starts crying.";
 		next;
 		mes "[Tansy]";
-		mes "There must be one with nobody in it. Find that one, and put a swing on it. 4 " +
-			getitemname(7218) + "s, and 5 " + getitemname(60525) + "s for the seat.";
+		mes "There must be one with nobody in it. Find that one, and put a swing on it. 2 " +
+			getitemname(7218) + "s, and 3 " + getitemname(60525) + "s for the seat.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 27) + ")^000000";
 		next;
 		if (select("I'll find it:Not now") == 2)
@@ -744,15 +742,15 @@ a1_fild09,128,104,4	script	Tansy	4_NFWISP,{
 		close;
 	case 1:
 		if (!A1Swing) {
-			mes "4 " + getitemname(7218) + "s and 5 " + getitemname(60525) + "s. You've got " + F_Have(7218) + " and " +
+			mes "2 " + getitemname(7218) + "s and 3 " + getitemname(60525) + "s. You've got " + F_Have(7218) + " and " +
 				F_Have(60525) + ". And look at the tree properly first. Look at what's on it.";
 			close;
 		}
 		callfunc "F_SideDone", 91119, "#GroveLegacy", 2, 100, "A Tree With Nobody In It";
 		mes "It goes up! It goes UP! And nobody minds!";
-		mes "This was in my pocket when I had pockets. It's the knot my dad taught me. It doesn't come undone.";
+		mes "My friend wants to see where you go. She's a light too. She's very good at sitting on hats.";
 		getexp 3400, 2200;
-		getitem 60528, 1;	// Tansy's Good Knot
+		getitem 60901, 1;	// Costume Tansy's Friend
 		close;
 	default:
 		mes "Higher!";
@@ -781,8 +779,8 @@ OnInit:
 	if (select("Hang the swing here:Leave it") == 2)
 		close;
 	mes "[Dead Tree]";
-	if (F_Have(7218) < 4 || F_Have(60525) < 5) {
-		mes "^777777A swing takes 4 " + getitemname(7218) + "s and 5 " + getitemname(60525) + "s.^000000";
+	if (F_Have(7218) < 2 || F_Have(60525) < 3) {
+		mes "^777777A swing takes 2 " + getitemname(7218) + "s and 3 " + getitemname(60525) + "s.^000000";
 		close;
 	}
 	if (.@k != 2) {
@@ -791,8 +789,8 @@ OnInit:
 			"your hand back out. There's somebody in this one.^000000";
 		close;
 	}
-	F_Take(7218, 4);
-	F_Take(60525, 5);
+	F_Take(7218, 2);
+	F_Take(60525, 3);
 	A1Swing = true;
 	callfunc "F_ClueNotes", 97006, false;
 	questinfo_refresh;
@@ -848,7 +846,7 @@ a1_fild09,378,203,4	script	Barnaby Strix, Esq.	1320,{
 		mes "Take my eyeglass. I only wore it so that they'd take me seriously. It didn't work, but you've got the " +
 			"face for it.";
 		getexp 3400, 2200;
-		getitem 60529, 1;	// Counsel's Eyeglass
+		getitem 60902, 1;	// Costume Counsel's Eyeglass
 		close;
 	default:
 		mes checkquest(91118) == 2 ? "A verdict against the bench! Unheard of! I shall be dining out on this. Mice, " +

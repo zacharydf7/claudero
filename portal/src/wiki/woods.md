@@ -1,13 +1,14 @@
 # Haunted Woods
-Updated: 2026-12-27
+Updated: 2027-01-01
 Maps: a1_fild04
 
-The dark woods full of the restless dead, step by step: the seven quests, the Witching Hour, the Headless Horseman and the Hollow
+The dark woods full of the restless dead, step by step: the five quests, the Witching Hour, the Headless Horseman and the Hollow
 King. Where the crate and the chest are stays hidden until you click.
 
 :::fold The short version
 - Go at level 18 to 28. The deep woods in the middle and the graveyard in the southeast are the hardest parts.
-- Six quests are open from the start, from people near the four entrances and in the woods. The seventh is the ward fire in the middle.
+- Four quests are open from the start, from people near the entrances and in the woods. The fifth is the ward fire in the
+  middle.
 - Bring Holy or Fire for the undead. Attacks without an element (Neutral) do half damage to Night Mares and only a quarter to
   Lantern Ghosts.
 - You don't have to wait for the Headless Horseman: the bell rope at 289, 317 calls him, once you have Ride at Midnight.
@@ -38,59 +39,47 @@ Lost Woodsmen and Wisps are everywhere, and Ghost Wolves run in packs of five al
 
 ## Quests
 
-The first six each give 100 Legacy XP too, once for your account.
+The first four each give 100 Legacy XP too, once for your account.
 
 ### The Weeping Mother
 
 She's at 222, 170, by the chapel.
 
-1. Defeat Weeping Maidens at the pond, around 72, 334, until you have her child's doll, red shoe and hair ribbon. Each Maiden has a 5%
-   chance to drop the next one you're missing.
+1. Defeat Weeping Maidens at the pond, around 72, 334, until you have her child's doll, red shoe and hair ribbon. Each
+   Maiden has a 20% chance to drop the next one you're missing.
 2. Lay all three on the Small Grave, at 226, 174, and talk to her again.
 
-You get the Mother's Veil (5% less damage from Dark attacks, MDEF +2). From then on the crying girl, one of the
+You get a pet: a Sohee Egg and the Pet Incubator that hatches it. From then on the crying girl, one of the
 [tricks the woods play](#what-finds-you), stops showing up for anybody on your account.
-
-### The Woodsman's Axe
-
-The Woodcutter's Ghost is at 95, 150.
-
-1. Defeat Lost Woodsmen until one drops the Woodcutter's Axe. It's a 5% chance.
-2. Defeat 20 Withered Willows. There are only eight here, around his cabin, and they come back within 15 seconds. The Hangman's Grove
-   has more. Use Fire.
-
-You get the Woodsman's Hatchet (10% more damage against Plants).
 
 ### Follow the Candles
 
-The Woods Hermit is at 42, 220. Walk up to each of five places, at 60, 230, at 92, 226, at 80, 204, at 80, 148 and at 80, 106.
-Five candles light in a line. Walk to the last one within 16 seconds. If you're too slow, step away, wait half a minute and come back.
+The Woods Hermit is at 42, 220. Walk up to each of five places, at 60, 230, at 92, 226, at 80, 204, at 80, 148 and at 80,
+106. Five candles light in a line. Walk to the last one within 16 seconds. If you're too slow, step away, wait half a minute
+and come back.
 
-From then on he makes the Lantern of the Lost for half of what it took.
+You get a Bubble Gum, and from then on he makes the Lantern of the Lost for half of what it took.
 
 ### Lantern Hunt
 
 The Ghost-Hunter is at 173, 33.
 
-1. Defeat 5 Lantern Ghosts in the deep woods, around 150, 222 or 252, 222. They teleport away once they're hurt, so hit them hard and
-   fast.
-2. Defeat one elite the right way. Every elite here is Possessed and sheds a Wisp each time it loses a quarter of its HP. Stop, defeat
-   every Wisp, and only then the elite. If a Wisp is still alive when the elite falls, try again with another one.
+1. Defeat 3 Lantern Ghosts in the deep woods, around 150, 222 or 252, 222. They teleport away once they're hurt, so hit them
+   hard and fast.
+2. Defeat one elite the right way. Every elite here is Possessed and sheds a Wisp each time it loses a quarter of its HP.
+   Stop, defeat every Wisp, and only then the elite. If a Wisp is still alive when the elite falls, try again with another
+   one. An elite you defeat so fast that it sheds no Wisp at all counts too.
 
-You get a Costume Ghost-Hunter's Coat and 10 Holy Water. An elite beaten that way drops an extra piece of gear every time, quest or not.
+You get a Costume Ghost-Hunter's Coat and 10 Holy Water. An elite beaten that way drops an extra piece of gear every time,
+quest or not.
 
 ### Ride at Midnight
 
-The Stablehand is at 284, 356. Pull the Bell Rope, at 289, 317, and defeat [the Headless Horseman](#headless-horseman) it calls. If you
-fall, he stays for 10 minutes. Click the rope to see him on your minimap, or pull it after that to call a new one.
-Beating him during a Witching Hour counts too.
+The Stablehand is at 284, 356. Pull the Bell Rope, at 289, 317, and defeat [the Headless Horseman](#headless-horseman) it
+calls. If you fall, he stays for 10 minutes. Click the rope to see him on your minimap, or pull it after that to call a new
+one. Beating him during a Witching Hour counts too.
 
-You get the Rider's Spur (AGI +1, and you're 3% faster in these woods). Only the first Horseman you call drops anything.
-
-### Gourd Gathering
-
-The Pumpkin Farmer is at 357, 299. Bring 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers in the patch next to him. You
-get a Costume Carved Pumpkin.
+You get a Costume Carved Pumpkin, a Silver Key and the title Midnight Rider. Only the first Horseman you call drops anything.
 
 ### Hold the Ward Fire
 
@@ -109,8 +98,8 @@ Click the fire once more when it's over. You get a piece of gear for your class 
 
 ## Headless Horseman
 
-He rides a long loop through the whole woods and comes back 30 to 45 minutes after he falls. Everybody in the woods gets a message when
-he does. He's level 30 and Undead, so use Holy or Fire.
+He rides a long loop through the whole woods and comes back 30 to 45 minutes after he falls. Everybody in the woods gets a
+message when he does. He's level 30 and Undead, so use Holy or Fire.
 
 1. He's fast, and he hits with critical slashes and Dark attacks.
 2. Every 30 seconds he calls two Ghost Wolves, unless two of his are still alive.
@@ -120,15 +109,16 @@ His rarest drop is the Horseman's Lantern.
 
 ## Hollow King
 
-He's the strongest boss in the woods, in the ruined chapel around 204, 152. He comes back 30 to 45 minutes after he falls, with a message for
-everybody in the woods. He's level 38, Dark and has 100,000 HP, so use Holy and bring friends if you're near his level.
+He's the strongest boss in the woods, in the ruined chapel around 204, 152. He comes back 30 to 45 minutes after he falls,
+with a message for everybody in the woods. He's level 38, Dark and has 100,000 HP, so use Holy and bring friends if you're
+near his level.
 
 1. **The whole fight** he throws Dark Strikes from a distance and calls two Lost Woodsmen every 30 seconds, unless two of his
    are still alive. Spirit Wards from the hermit take 10% off his Dark damage.
-2. **At 60% HP** everybody near him goes blind for 10 seconds. A Hanging Tree and three Wisps come up next to him, and from then on he
-   curses everybody around him. A Witchlight Candle keeps you from going blind if you light it before.
-3. **Below 25% HP** he flickers to another spot in the chapel every 6 seconds, and calls the Horseman to his side if he's riding.
-   Defeat the Horseman first and the King fights this part alone.
+2. **At 60% HP** everybody near him goes blind for 10 seconds. A Hanging Tree and three Wisps come up next to him, and from
+   then on he curses everybody around him. A Witchlight Candle keeps you from going blind if you light it before.
+3. **Below 25% HP** he flickers to another spot in the chapel every 6 seconds, and calls the Horseman to his side if he's
+   riding. Defeat the Horseman first and the King fights this part alone.
 
 He always drops a Hollow Crown Shard and a Gold Key, and often a second and a third shard. The shards go into the
 [hermit's gear](#the-woods-hermits-gear).
@@ -137,15 +127,16 @@ He always drops a Hollow Crown Shard and a Gold Key, and often a second and a th
 
 It starts every two hours, at even hours UTC, and lasts 20 minutes. Everybody in the woods gets a warning 5 minutes before.
 
-You can start one yourself: the Woods Hermit rings the bells for 20 Ectoplasm and 5 Wisp Essence. He does it once between two regular
-ones, and not in the last 27 minutes before the next.
+You can start one yourself: the Woods Hermit rings the bells for 20 Ectoplasm and 5 Wisp Essence. He does it once between
+two regular ones, and not in the last 27 minutes before the next.
 
 - Monsters give 25% more base EXP and drop their items 25% more often.
 - Many more monsters are out, among them Pumpkin Wraiths in packs of five and guests from the Hangman's Grove.
-- Every 50 monsters you defeat in the same Witching Hour give you a Witching Hour Token. The hermit trades 5 for a Silver Key, or 20
-  for a Costume Witch's Hat.
-- **The procession:** eight Mourning Spirits walk the Horseman's loop, marked on your minimap. Defeat all eight, and a Spirit Chest comes
-  up where the last one fell, for 3 minutes. Everybody can open it once: a piece of gear with bonuses, 5 Ectoplasm and 2 Wisp Essence.
+- Every 50 monsters you defeat in the same Witching Hour give you a Witching Hour Token. The hermit trades 5 for a Silver
+  Key, or 20 for a Costume Witch's Hat.
+- **The procession:** eight Mourning Spirits walk the Horseman's loop, marked on your minimap. Defeat all eight, and a
+  Spirit Chest comes up where the last one fell, for 3 minutes. Everybody can open it once: a piece of gear with bonuses, 5
+  Ectoplasm and 2 Wisp Essence.
 
 ## The Woods Hermit's gear
 
@@ -162,17 +153,18 @@ Grave Moss comes from the Grave Spores: in the Hangman's Grove, or here during a
 
 ## What finds you
 
-Every 3 to 6 minutes the woods plays a trick on you, and every minute during the Witching Hour. Three of them do more than scare you:
+Every 3 to 6 minutes the woods plays a trick on you, and every minute during the Witching Hour. Three of them do more than
+scare you:
 
 - **The crying girl:** walk up to her and she turns into a Weeping Maiden. That's one more chance at a keepsake.
 - **An old chest:** it bites. It's a Hungry Chest.
-- **Candles in a line:** follow them. One time in five there's a cache at the end, with 3 Ectoplasm, two supplies and sometimes a Bronze
-  Key. While you have Follow the Candles they count for the quest, but never lead to a cache.
+- **Candles in a line:** follow them. One time in five there's a cache at the end, with 3 Ectoplasm, two supplies and
+  sometimes a Bronze Key. While you have Follow the Candles they count for the quest, but never lead to a cache.
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
-crate is empty.
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the
+quest, the crate is empty.
 
 :::spoiler The Lost Caravan's crate
 At 300, 320, in the pumpkin patch, by a broken wagon. Three Lost Woodsmen may jump you when you open it.

@@ -48,16 +48,15 @@ sometimes her Vine.
 
 ## The Gardener's Folly
 
-Groundskeeper Bryony has five tasks for level 11 and up. You'll see the garden's sights, plant her window box, beat the
-Hoarder, work out what the old gardener was growing, and beat the Thornmother.
+Groundskeeper Bryony has four tasks for level 11 and up. You'll see the garden's sights and plant her window box, beat the
+Hoarder, work out what the old gardener was growing, and beat the Thornmother. The last one pays a unique brooch.
 
 ## Side quests
 
-- **Once Around:** Pip, by the bridge, wants to know how fast you can run around the garden. Touch nine flags in order
-  and get back within 160 seconds, and you get Pip's Lap Boots (AGI +1, FLEE +3). The fastest time on the server stays
-  up for everyone to beat.
-- **The Stolen Stash:** the Forager, by the waypoint, wants 5 of her pouches back from the Nutthieves.
+- **Once Around:** Pip, by the bridge, wants to know how fast you can run around the garden. Touch nine flags in order and
+  get back within 160 seconds, and you get the title Lap Leader and his brother's Bubble Gum. The fastest time on the server
+  stays up for everyone to beat.
 - **Flowers for the Lady:** promise the Lady's statue in the south one flower from each of the five beds. You can only
-  cut them while the garden's in bloom. It pays the Lady's Locket (INT +1, Max SP +3%).
+  cut them while the garden's in bloom. It pays a costume, the Lady's Garland.
 
-Once Around opens up once you've seen the sights for Bryony or reached level 14. The [Quests page](/quests) tracks them all.
+Once Around opens up once you've done Bryony's first task or reached level 14. The [Quests page](/quests) tracks them all.

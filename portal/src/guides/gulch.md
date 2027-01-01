@@ -61,11 +61,9 @@ the crevasses, and find out what drove Whiteface out of his hollow.
 
 ## Side quests
 
-- **Gold in the Snow:** Gil, by the West Spring, lost his pan, lantern and pick to the raccoons. Get them back and he'll
-  give you his Prospector Pick, a mace.
-- **Snake Study:** Ivo, by the Middle Spring, wants eight Rock Adders beaten while they're stiff with cold. He pays with
-  Adderskin Boots (AGI +1, Poison resistance).
+- **Snake Study:** Ivo, by the Middle Spring, wants eight notes on the Rock Adders, one for each you beat. One that's stiff
+  with cold counts as two. He pays with a costume, the Coiled Adder.
 - **The Lost Rope Team:** the Climbers' Cairn, at the top of the gulch, has four empty hooks and four clues. Bring the
-  tokens home for a Silver Key.
+  tokens home for a Silver Key and the team's pet raccoon.
 
 These open up once you've carried the fire for Kessa or reached level 19. The [Quests page](/quests) tracks them all.

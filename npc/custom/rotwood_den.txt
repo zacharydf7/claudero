@@ -2,7 +2,7 @@
 //= What happens in the Rotwood Den (a1_den, act1.txt), the ant nest that swallowed an old mine (#208): egg sacs that
 //= hatch when they're left alone, nurses that heal the brood, workers carrying loot, the Broodcaller elites, the
 //= Delver Foreman's cave-ins, the Brood Queen's three phases and the shift bell (RotwoodDen below); the Mine Clerk's
-//= The Last Shift (four tasks around the Old Prospector's Laid to Rest), the Shieldwright's forge, and the den's side
+//= The Last Shift (three tasks around the Old Prospector's Laid to Rest), the Shieldwright's forge, and the den's side
 //= quests. Thief in the Den is in act1_side.txt.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
 //= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
@@ -62,13 +62,13 @@ function	script	F_DenKill	{
 				dispbottom "Among the crumbs the worker dropped is a wedding ring. There are names inside the band: " +
 					"\"Harl and Ines\".", 0xE0B060;
 			}
-		} else if (checkquest(91080) == 1 && A1Triage < 15) {
+		} else if (checkquest(91080) == 1 && A1Triage < 8) {
 			if (.@healed) {
 				dispbottom "Triage: that nurse had already started a heal, so it doesn't count.", 0xFFAA66;
 			} else {
 				A1Triage++;
 				questinfo_refresh;
-				dispbottom "Triage: " + A1Triage + " of 15 nurses beaten before they started healing.", 0xE0B060;
+				dispbottom "Triage: " + A1Triage + " of 8 nurses beaten before they started healing.", 0xE0B060;
 			}
 		}
 	}
@@ -77,7 +77,7 @@ function	script	F_DenKill	{
 
 // F_DenSide: whether the attached player sees the den's side quests yet.
 function	script	F_DenSide	{
-	return checkquest(91075) == 2 || BaseLevel >= 16;
+	return checkquest(91076) == 2 || BaseLevel >= 16;
 }
 
 //===== The den ==============================================
@@ -746,18 +746,18 @@ OnInit:
 }
 
 //===== The Last Shift =======================================
-// The Mine Clerk's five tasks: Roll Call (91075, A1Tags has a bit for each crew tag found), The Shift Ledger (91076,
-// the order the crew was lost in), the Old Prospector's Laid to Rest (91013, below), Fire in the Hole (91077, A1Charges
+// The Mine Clerk's four tasks: The Ledger (91076, A1Tags has a bit for each crew tag found, and then she asks for the
+// order the crew was lost in), the Old Prospector's Laid to Rest (91013, below), Fire in the Hole (91077, A1Charges
 // has a bit for each charge set) and The Queen Below (91078).
 a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
 	mes "[Mine Clerk]";
 	mes "Seven went down on the last shift, counting the foreman, and one came back. I've had the ledger open on " +
 		"that page ever since.";
 	next;
-	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	mes "[Mine Clerk]";
-	if (.@step == 5) {
+	if (.@step == 4) {
 		mes "Every name has a line through it now, and the page is turned. Thank you.";
 		close;
 	}
@@ -781,9 +781,9 @@ a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
 	}
 	switch (.@step) {
 	case 0:
-		.@done = A1Tags == 31;
-		break;
-	case 1:
+		if (A1Tags != 31)
+			break;
+		callfunc "F_ClueNotes", 97142, true;	// for whoever read the tags before the notes were kept
 		mes "Let's balance the page, then. Who did we lose first?";
 		next;
 		.@done = callsub(S_Ledger);
@@ -793,7 +793,7 @@ a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
 			close;
 		}
 		break;
-	case 3:
+	case 2:
 		.@done = A1Charges == 7;
 		break;
 	default:
@@ -810,21 +810,23 @@ a1_den,60,132,4	script	Mine Clerk	4_F_EINWOMAN,{
 		close;
 	}
 	completequest .@quest;
+	if (!.@step)
+		callfunc "F_ClueNotes", 97142, false;
 	mes .Done$[.@step];
 	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
-		getitem 60011, 10;	// Medium Health Potion
-		break;
-	case 1:
+		getitem 60022, 1;	// Bronze Chest Key
+		getitem 12210, 1;	// Bubble Gum
 		getitem 12114, 10;	// Elemental Converter (Fire)
 		break;
-	case 3:
+	case 2:
 		callfunc "F_SideGear", 2;
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		break;
-	case 4:
+	case 3:
+		callfunc "F_GetUnique", 61846;	// Blasting Foreman's Goggles
 		getitem 60023, 1;	// Silver Chest Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#DenLegacy", 1, 500, "The Last Shift";
@@ -852,11 +854,11 @@ S_Ledger:
 	return .@right;
 
 OnInit:
-	setarray .Quest, 91075, 91076, 91013, 91077, 91078;
+	setarray .Quest, 91076, 91013, 91077, 91078;
 	setarray .Offer$, "Nobody ever told me what happened to them, and I can't close a page on \"nobody knows\". " +
-			"Every miner wears a brass tag. Find the crew's five, and bring me what's scratched on them.",
-		"They were writing to whoever came after, so we can put them in order: who went first, who was left. Read " +
-			"the tags again if you need to, then we'll balance the page together.",
+			"Every miner wears a brass tag. Find the crew's five, and read what's scratched on them. They were " +
+			"writing to whoever came after, so we can put them in order: who went first, who was left. Then we'll " +
+			"balance the page together.",
 		"",
 		"The crew was going to seal the breach. They packed three charges into the walls, at the east end of " +
 			"the Old Dig, at the west mouth of the hatchery and in the east tunnel, and never got to set them. It's " +
@@ -864,28 +866,26 @@ OnInit:
 		"The nest's shut in with whatever's still inside, and that means her. As long as the Queen lives, she'll dig " +
 			"her way out again. She lays in the far northeast of the hatchery.";
 	setarray .Hint$, "Five brass tags: in the first tunnel, the Old Dig, the north gallery, on the way to the " +
-			"blooms in the Rot Garden, and above the back way out.",
-		"Come and talk to me when you know the order.",
+			"blooms in the Rot Garden, and above the back way out. You can read each one again until we've " +
+			"got the order.",
 		"",
 		"Three charges, in any order. What you've set stays set. Just be ready for the brood each time.",
 		"The Brood Queen, in the northeast of the hatchery. Break her eggs before they hatch, and beat the nurses " +
 		"first.";
-	setarray .Done$, "Bram, Odda, Pell, Tove. And Wick. He was fifteen. Take these, they were for the crew.",
-		"Odda, Bram, Tove, Pell, Wick. It balances. And it was the nest that took them, not the mine. Take " +
-			"these converters. The brood hates fire.",
+	setarray .Done$, "Odda, Bram, Tove, Pell, Wick. He was fifteen. It balances. And it was the nest that took them, " +
+			"not the mine. Take these converters. The brood hates fire.",
 		"",
 		"I felt that through the floor! That's the breach shut. This was in Tove's locker, and she'd want it used.",
-		"Then that's the shift over. There's a key that goes with this page. I won't need it now.";
-	setarray .Exp, 1400, 1500, 0, 2600, 4200;
-	setarray .Job, 950, 1000, 0, 1750, 2800;
-	setarray .Low, 15, 15, 0, 17, 20;
-	setarray .High, 19, 19, 0, 21, 24;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91075) == -1 && BaseLevel >= 13";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91075) == 2 && checkquest(91076) == -1";
+		"Then that's the shift over. There's a key that goes with this page. I won't need it now. And the " +
+			"foreman's goggles. He'd want them to see daylight.";
+	setarray .Exp, 2900, 0, 2600, 4200;
+	setarray .Job, 1950, 0, 1750, 2800;
+	setarray .Low, 15, 0, 17, 20;
+	setarray .High, 19, 0, 21, 24;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91076) == -1 && BaseLevel >= 13";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91076) == 2 && checkquest(91013) == 2 && checkquest(91077) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91077) == 2 && checkquest(91078) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91075) == 1 && A1Tags == 31";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91076) == 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91076) == 1 && A1Tags == 31";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91077) == 1 && A1Charges == 7";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91078) == 1 && checkquest(91078, HUNTING) == 2";
 	end;
@@ -894,15 +894,16 @@ OnInit:
 // The crew's tags, each where its miner was lost. They can be read again until the ledger balances.
 -	script	CrewTag	-1,{
 	.@bit = atoi(charat(strnpcinfo(2), 2));
-	if (checkquest(91075) != 1 && checkquest(91076) != 1) {
+	if (checkquest(91076) != 1) {
 		dispbottom "A miner's bones, half buried. Someone set a lamp beside them.", 0xE0B060;
 		end;
 	}
-	if (checkquest(91075) == 1 && !(A1Tags & 1 << .@bit)) {
+	if (!(A1Tags & 1 << .@bit)) {
 		progressbar "E0B060", 2;
 		A1Tags |= 1 << .@bit;
 		questinfo_refresh;
 	}
+	callfunc "F_ClueNotes", 97142, A1Tags == 31;
 	mes "A brass tag: ^0055AA" + .Name$[.@bit] + "^000000. Words are scratched on the back.";
 	mes "\"" + .Note$[.@bit] + "\"";
 	close;
@@ -914,11 +915,10 @@ OnInit:
 		"Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.",
 		"First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.",
 		"I saw what took Odda. It carried her like a crumb. My lamp's going out.";
-	// A mark over each one still to find, and over all of them while The Ledger (91076) needs them read again (the
-	// template itself has no place on a map)
+	// A mark over each one still to read (the template itself has no place on a map)
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91075) == 1 && !(A1Tags & " +
-			(1 << atoi(charat(strnpcinfo(2), 2))) + ") || checkquest(91076) == 1";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91076) == 1 && !(A1Tags & " +
+			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
 a1_den,36,153,4	duplicate(CrewTag)	Crew Tag#rd0	4_SKULL_MUD
@@ -974,7 +974,7 @@ a1_den,53,31,4	script	Crew Memorial#rd	MOB_TOMB,{
 	close;
 }
 
-// Laid to Rest, the third part of The Last Shift, which anyone can take without the first two. He also takes back the
+// Laid to Rest, the second part of The Last Shift, which anyone can take without the first. He also takes back the
 // ring of The Thieving Worker, which was his.
 a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
 	mes "[Old Prospector]";
@@ -988,9 +988,10 @@ a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
 			F_Take(60487, F_Have(60487));	// Engraved Ring
 			A1Ring = 2;
 			mes "Wick had it? The boy... He was always looking at it. I'd told him he'd have one of his own someday.";
-			mes "Tell him I'm not angry. No. I'll go up and tell him myself. Here, take this. It got me out of there.";
+			mes "Tell him I'm not angry. No. I'll go up and tell him myself. Here, this was his. He left it on my " +
+				"peg, and it ought to see some daylight.";
 			getexp 2200, 1450;
-			getitem 60499, 1;	// Prospector's Band
+			getitem 60898, 1;	// Costume Wick's Bandana
 			close;
 		}
 		mes "[Old Prospector]";
@@ -999,7 +1000,7 @@ a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
 	case -1:
 		mes "My crew went down after the ore under these roots, and on the last shift we broke through into the " +
 			"nest. I'm the only one who made it back.";
-		mes "They still walk down there with their lamps lit, them and everyone the mine took before. Put 10 to " +
+		mes "They still walk down there with their lamps lit, them and everyone the mine took before. Put 5 to " +
 			"rest, and the foreman too. He won't stop digging until someone stops him, right here in the Old Dig.";
 		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
@@ -1011,7 +1012,7 @@ a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
 		close;
 	case 1:
 		if (checkquest(91013, HUNTING) != 2) {
-			mes "Their lamps are still burning. 10 of them, and the foreman, all around the Old Dig.";
+			mes "Their lamps are still burning. 5 of them, and the foreman, all around the Old Dig.";
 			close;
 		}
 		completequest 91013;
@@ -1022,7 +1023,7 @@ a1_den,48,30,6	script	Old Prospector	4_M_EINMINER,{
 		getexp 2500, 1700;
 		Zeny += 5000;
 		getitem 60011, 5;	// Medium Health Potion
-		getitem 60014, 3;	// Medium Mana Potion
+		getitem 12208, 1;	// Battle Manual
 		close;
 	default:
 		mes "The tunnels are quiet now. I can almost sleep.";
@@ -1041,25 +1042,9 @@ OnInit:
 // set in Swarm Amber.
 a1_den,44,102,4	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 	mes "[Shieldwright]";
-	if (checkquest(91014) == 1 && F_Have(60045) >= 12) {
-		if (!callfunc("F_QuestRoom")) {
-			mes "You're carrying too much to take your reward. Make some room and come back.";
-			close;
-		}
-		F_Take(60045, 12);	// Brood Chitin
-		completequest 91014;
-		mes "Good plates, hardly cracked. Take this from my last batch, and a Magnifier to see what it can do.";
-		callfunc "F_SideGear", 2;
-		getexp 1800, 1200;
-		Zeny += 2500;
-		getitem 611, 1;	// Magnifier
-		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
-		close;
-	}
 	mes "The old mine forge still draws. Bring me what the den gives you, and I'll make something of it.";
 	next;
-	.@help$ = checkquest(91014) == 2 ? "" : "Need a hand?";
-	switch (select("Make something:Set a piece in amber:" + .@help$ + ":Leave")) {
+	switch (select("Make something:Set a piece in amber:Leave")) {
 	case 1:
 		.@g = callfunc("F_TradeFor", "Shieldwright", .Gear, .Recipe$);
 		if (.@g < 0)
@@ -1081,23 +1066,6 @@ a1_den,44,102,4	script	Shieldwright	4_M_JOB_BLACKSMITH,{
 			mes "Warm to the touch, isn't it? The ants won't know what to make of you." +
 				(.@set == 2 ? " It's in your bag." : "");
 		break;
-	case 3:
-		mes "[Shieldwright]";
-		if (checkquest(91014) == 1) {
-			mes "12 " + getitemname(60045) + ". You have " + F_Have(60045) + ".";
-			break;
-		}
-		mes "Brood chitin is lighter than iron and turns a blade just as well. I came all the way out here for it, " +
-			"and I'm not going any deeper myself.";
-		mes "Bring me 12 " + getitemname(60045) + " from the ants, and I'll pay you in something better than coin.";
-		mes "^777777(" + callfunc("F_PowerLine", 15, 20) + ")^000000";
-		next;
-		if (select("I'll bring the chitin:Not now") == 2)
-			break;
-		setquest 91014;
-		mes "[Shieldwright]";
-		mes "Mind the soldiers. When one of them fights, the rest come running.";
-		break;
 	}
 	close;
 
@@ -1110,13 +1078,11 @@ OnInit:
 	// Each set piece and its amber version
 	setarray .Base, 60490, 60491, 60492;
 	setarray .Ambered, 60493, 60494, 60495;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91014) == -1 && Power >= 260";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91014) == 1 && F_Have(60045, 1) >= 12";
 	end;
 }
 
 //===== Side quests ==========================================
-// Two quests about the brood, offered once a character has found the crew's tags or reached level 16.
+// Two quests about the brood, offered once a character has balanced the crew's ledger or reached level 16.
 
 // The Thieving Worker. A laden Brood Worker may carry the ring (F_DenKill). Wick, the crew's boy, claims it; the names
 // inside are the Old Prospector's and his wife's. A1Ring keeps who got it: 1 for Wick, 2 for the Old Prospector.
@@ -1160,9 +1126,10 @@ a1_den,40,148,4	script	Miner's Ghost#rd	4_GHOST_STAND,{
 		callfunc "F_SideDone", 91079, "#DenLegacy", 2, 100, "The Thieving Worker";
 		F_Take(60487, F_Have(60487));	// Engraved Ring
 		A1Ring = 1;
-		mes "It's warm. I'd forgotten warm. Take mine, then. It's only brass, but the ants never liked it.";
+		mes "It's warm. I'd forgotten warm. Take my bandana, then. It's only linen, but it's what you're supposed to " +
+			"wear down here. When you're dead, I mean.";
 		getexp 2200, 1450;
-		getitem 60498, 1;	// Delver's Band
+		getitem 60898, 1;	// Costume Wick's Bandana
 		close;
 	default:
 		if (A1Ring == 2)
@@ -1216,7 +1183,7 @@ S_Triage:
 	case -1:
 		mes "Have you watched a Brood Nurse work? One breath, and the ant's back on its feet. I want what's in the " +
 			"gland.";
-		mes "But once she starts on a heal, it's empty. Get to 15 nurses before that. Pick one whose friends aren't " +
+		mes "But once she starts on a heal, it's empty. Get to 8 nurses before that. Pick one whose friends aren't " +
 			"hurt, or be quick.";
 		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
@@ -1227,8 +1194,8 @@ S_Triage:
 		mes "They're all up in the hatchery. Leave the wounded alone until the nurse is down.";
 		return;
 	case 1:
-		if (A1Triage < 15) {
-			mes A1Triage + " of 15. Only the ones who haven't started healing.";
+		if (A1Triage < 8) {
+			mes A1Triage + " of 8. Only the ones who haven't started healing.";
 			return;
 		}
 		callfunc "F_SideDone", 91080, "#DenLegacy", 4, 100, "Triage";
@@ -1236,6 +1203,7 @@ S_Triage:
 			"bring me Nurse Nectar whenever you want more.";
 		getexp 2400, 1600;
 		getitem 60488, 15;	// Brood Salve
+		getitem 60022, 1;	// Bronze Chest Key
 		return;
 	default:
 		mes "Brood Salve. It smells like the inside of an ant, because it is.";
@@ -1247,7 +1215,7 @@ OnInit:
 	setarray .Gear, 60488;
 	setarray .Recipe$, "60481 3";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91080) == -1 && F_DenSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91080) == 1 && A1Triage >= 15";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91080) == 1 && A1Triage >= 8";
 	end;
 }
 -	shop	Salve-Maker#shop	-1,511:-1,506:-1,60010:50,60011:550

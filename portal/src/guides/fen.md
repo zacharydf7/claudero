@@ -47,16 +47,15 @@ those first.
 ## The Drowned Village
 
 Fenwarden Mira, on the west bank, has five tasks for level 18 and up. You'll find out who's living in the village, bring
-an old friend of hers home, and decide who the place belongs to. What she gives you at the end depends on your answer.
+an old friend of hers home, and decide who the place belongs to. At the end she gives you a unique drum that makes
+your whole party faster.
 
 ## Side quests
 
-- **Slippery Customers:** Nell, at the far bend of the Eel Walk, wants three Gloom Eels alive. Wear one down to 40% HP or
-  less, then use her net. She pays with her Gutting Knife, a dagger.
+- **Slippery Customers:** Nell, at the far bend of the Eel Walk, wants three Gloom Eels alive. Get close to one and use
+  her net. She pays with a costume that is definitely not an eel.
 - **Forwarding Address:** Old Toll has three letters left to deliver, in Fallowfield Farms, Mossgate Gardens and the
   Rotwood Den. You get a Silver Key and two Waterlogged Chests. He'll ask you once you've walked him home for Mira.
-- **The Shell Shrine:** the ring of stones on the southeast shore needs 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8
-  Fish Tails. You get the Shrinekeeper's Mantle (VIT +1, MDEF +2, Water resistance).
 
-Slippery Customers and The Shell Shrine open up once you've listened at the doors for Mira or reached level 21. The
+Slippery Customers opens up once you've listened at the doors for Mira or reached level 21. The
 [Quests page](/quests) tracks them all.

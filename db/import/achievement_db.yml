@@ -208,3 +208,39 @@ Body:
     Rewards:
       TitleId: 1127
     Score: 20
+  # The titles of Act 1's quests (#345)
+  - Id: 290029
+    Name: Lap Leader
+    Rewards:
+      TitleId: 1128
+    Score: 20
+  - Id: 290030
+    Name: Wolf Friend
+    Rewards:
+      TitleId: 1129
+    Score: 20
+  - Id: 290031
+    Name: Wolfsbane
+    Rewards:
+      TitleId: 1130
+    Score: 20
+  - Id: 290032
+    Name: Midnight Rider
+    Rewards:
+      TitleId: 1131
+    Score: 20
+  - Id: 290033
+    Name: Morning Person
+    Rewards:
+      TitleId: 1132
+    Score: 20
+  - Id: 290034
+    Name: Hanging Judge
+    Rewards:
+      TitleId: 1133
+    Score: 20
+  - Id: 290035
+    Name: The Witness
+    Rewards:
+      TitleId: 1134
+    Score: 20

@@ -508,13 +508,19 @@ to the next, so a new player always knows where to go and never has to look up a
 - @act shows how far a player has come in the act they're in, or in the act they name: its waypoints, its map stars,
   the monsters of its areas that live in no other act's areas (discovered and mastered), its act quests and its side
   quests, with an overall percentage complete.
-- One side quest in each act gives a permanent reward on top of its own, like Diablo 2's Lam Esen's Tome and Golden
-  Bird: The Herbalist's Satchel (Act 1) 2 stat points, The Silted Well (Act 2) Max HP +3%, The Drowned Hymns (Act 3)
-  5 stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all stats +1. They last
-  through job changes and rebirth. A character who finished one of these quests before it had a permanent reward
-  gets the reward at its next login (npc/custom/boons.txt). The act quests' skill points last too: rebirth and the
-  Baby change take them with the rest, and they come back with the second class (or an expanded Baby class such as
-  Baby Taekwon).
+- Act 1 has 79 quests instead of 124 (#345): steps that belonged together are one quest, and hand-ins that only asked
+  for a pile of loot are gone, though their people stayed. Kill counts are about half what they were. Each area's story
+  ends with one unique of its own (61842 to 61850) in place of some forty fixed pieces, and the small quests pay
+  costumes, titles, pets with their incubator, keys and manuals. A quest that was merged or dropped pays what it still
+  owed at the next login (QuestsGone in npc/custom/acts.txt). No quest asks for a monster that's hurt but
+  alive, or for a status only a monster can give, so all of them work the same at level 20 and at 275.
+- A side quest in each act gives a permanent reward on top of its own, like Diablo 2's Lam Esen's Tome and Golden
+  Bird: The Survey (Act 1) 2 stat points, The Lost Caravan (Act 1) 500 more weight, The Silted Well (Act 2) Max HP +3%,
+  The Drowned Hymns (Act 3) 5 stat points, The Lantern Road (Act 4) Max SP +3% and The Allfather's Questions (Act 5) all
+  stats +1. They last through job changes and rebirth. A character who finished one of these quests before it had a
+  permanent reward gets the reward at its next login (npc/custom/boons.txt). The act quests' skill points last too:
+  rebirth and the Baby change take them with the rest, and they come back with the second class (or an expanded Baby
+  class such as Baby Taekwon).
 - Fetch quests, recipe NPCs and a few trades count the items in Kafra storage and lockers too, so players don't
   have to carry materials around: the side quests, the Hatter, the Camp Cook, the Woods Hermit and
   Santa's Workshop Elf, the maps' treasure chests (#186), the trades of the Woods Hermit, Santa and the Star Atlas,
@@ -607,10 +613,10 @@ to the next, so a new player always knows where to go and never has to look up a
   uniques drop only there: the Greenwood Bow from the monkeys, Lucky Hare's Foot, the Tuskhide Guard from the Old Tusker
   and Matron's Silk Shawl from the Briar Matron. Greenwood Twigs, Nettle Stingers and Briar Silk turn into arrows with
   Arrow Crafting.
-- The road's people and events are in npc/custom/greenwood.txt. The Trail Warden by the gate gives First Steps, seven
+- The road's people and events are in npc/custom/greenwood.txt. The Trail Warden by the gate gives First Steps, four
   optional tasks that each teach something and end at the Briar Matron. The Roadside Tinker makes six pieces of starter
-  gear from the road's materials, each with one random bonus. Five side quests about the road's monsters open after the
-  second First Step, or at level 12, and signposts give tips. Three Highwaymen (Roadside Cutpurses) ambush each player
+  gear from the road's materials, each with one random bonus. Three side quests about the road's monsters open after the
+  first First Step, or at level 12, and signposts give tips. Three Highwaymen (Roadside Cutpurses) ambush each player
   every 20 to 30 minutes, and steal a few zeny that beating them gives back with a bonus. Every 4 to 7 minutes a player
   gets a friendly moment instead: travelers, a signpost's tip, or rarely a rainbow with 5% more drops. The Wishing
   Flower, out in the quiet east, gives 2% more EXP for 5 minutes for 10 zeny, once an hour. For Wanted: The
@@ -628,8 +634,8 @@ to the next, so a new player always knows where to go and never has to look up a
   tires, stays up, swipes faster and calls moles.
   At half past every hour the cutpurses raid the farmyard's four carts for 10 minutes, take a sack each and run. Whoever
   beats five gets a Harvest Basket for each cart that still has a sack, and a Bronze Key if none was lost. Farmer Hale's
-  A Bad Season is five tasks: deliver three lunches, follow a trail of spilled grain, steal Rook's ledger without being
-  seen, work out from it which trough he feeds something from, and beat Furrow. The side quests are Posy's Lost
+  A Bad Season is four tasks: deliver three lunches and follow a trail of spilled grain, steal Rook's ledger without
+  being seen, work out from it which trough he feeds something from, and beat Furrow. The side quests are Posy's Lost
   Ducklings, for the Costume Duckling Hat, scarecrows to build and stand up for Mabel, and moles to beat within 5
   seconds of coming up. The farm has no craftsman and no token shop: everything it gives, it gives outright. Four
   uniques drop only there: the Thornback Shell from its beetles, the Cutpurse's Knife from its cutpurses, Rook's Pepper
@@ -647,9 +653,9 @@ to the next, so a new player always knows where to go and never has to look up a
   Mossy Pebbles turn into arrows with Arrow Crafting. Five uniques drop only there: the Sporecap Hat from the Capspores,
   the Shriekroot Staff from the Shriekroots, the Hollow Pearl from the Pearl Snails, the Bloodwing Cloak from the
   Bloodwing and the Glowsilk Robe from the Glowfly Queen.
-- The hollow's people and events are in npc/custom/spore_hollow.txt. The Mycologist's Survey is seven optional tasks on
+- The hollow's people and events are in npc/custom/spore_hollow.txt. The Mycologist's Survey is four optional tasks on
   resistances, distance, elements and reading a warning, ending at the Queen. The Mycologist also makes seven pieces of
-  gear from the hollow's materials, mostly resistances. Six side quests open after the second survey task, or at level
+  gear from the hollow's materials, mostly resistances. Two side quests open after the second survey task, or at level
   16. Every hour, on the hour, the Glow Bloom lights the hollow for 15 minutes: Glowcap patches to pick, 20% more base
   EXP and drops, half as many Glowflies again and no Sleep, with 1 to 3 Bloom Tokens for every 5 patches picked and
   one for 50 monsters beaten. Every 4 to 7
@@ -668,11 +674,11 @@ to the next, so a new player always knows where to go and never has to look up a
   back to the north meadow every 10 minutes, showers nuts and heals from a stash at half HP until someone breaks it.
   There's no token shop. Whoever planted a bed gets tea for the bloom, and counts blooms: the first opens a way between
   the greenhouse and the gatehouse, the third gives a costume, and the fifth a Silver Key and an Album Page.
-  Groundskeeper Bryony's The Gardener's Folly is five tasks: see the garden's four sights, plant a window box, beat the
-  Hoarder, answer a riddle from the old gardener's journal, and beat the Thornmother. The side quests are Pip's timed
-  run around the ring, with a record for the whole server, flowers for the Lady's statue, and the Forager's stolen
-  stash. The Nutcracker drops only from Nutthieves, the Hoarder's Cheek Pouch from the Hoarder and the Thornmother's
-  Vine from the Thornmother. Its south road leads on to Wolfrun Hills.
+  Groundskeeper Bryony's The Gardener's Folly is four tasks: see the garden's four sights and plant a window box, beat
+  the Hoarder, answer a riddle from the old gardener's journal, and beat the Thornmother. The side quests are Pip's
+  timed run around the ring, with a record for the whole server, and flowers for the Lady's statue. The Nutcracker drops
+  only from Nutthieves, the Hoarder's Cheek Pouch from the Hoarder and the Thornmother's Vine from the Thornmother. Its
+  south road leads on to Wolfrun Hills.
 - Rotwood Den (levels 15 to 20), between Spore Hollow and Wolfrun Hills, is an ant nest that swallowed an old mine, and
   ringing the miners' shift bell still wakes it (#208, npc/custom/rotwood_den.txt). Brood Workers carry food along every
   tunnel, and six at a time are laden and drop it. The rest keep to their own part of the den: Brood Soldiers, which
@@ -688,7 +694,7 @@ to the next, so a new player always knows where to go and never has to look up a
   waves for Swarm Amber; until 15 minutes after the ring the den gives 20% more EXP and drops and has 8 more egg sacs.
   The Shieldwright's forge in the Old Dig makes the Delver's set (Insect damage), the Foreman's Pick and the Broodplate
   Shield from the den's materials, and sets a worn piece of the set in Swarm Amber, its better version. The Mine Clerk's
-  The Last Shift is five tasks: find the lost crew's tags, work out from them the order the crew was lost in, lay the
+  The Last Shift is four tasks: find the lost crew's tags and work out from them the order they were lost in, lay the
   crew and the foreman to rest, set three charges and beat the Queen. Two side quests come after its
   first task: a stolen wedding ring, with a choice of whom to give it back to, and nurses to beat before they heal.
   Every monster has a card of its own, the boss included. The den's monsters also drop Brood Chitin and Lamp Oil, which
@@ -709,16 +715,16 @@ to the next, so a new player always knows where to go and never has to look up a
   Cave Bears at half HP. The hills' boss, the Pack Leader, is the old matriarch driven mad by a poacher's arrowhead. She
   comes to the Howling Crown, a ring of standing stones in the north-east, every 15 to 20 minutes, pounces a second
   after she crouches and howls for wolves; at 65% HP she leaps to a ledge out of reach and sends three waves of stronger
-  wolves, and below 30% she fights faster and her bites bleed. Each character beats her once to decide her fate: Mercy
-  gives the Moonfang Pendant, Bounty the Pack Leader's Mantle. At half past every hour, a Moonrise Hunt brings 6 more
+  wolves, and below 30% she fights faster and her bites bleed. Each character beats her once to decide her fate, and
+  gets a title for it. At half past every hour, a Moonrise Hunt brings 6 more
   Trappers and 2 more Poachers, two running packs of eight wolves, pup cages and snare lines for up to 4 Moon Tokens,
   and 20% more base EXP and drops for 20 minutes. Each player gets a moment every 4 to 7 minutes: a howl, a trapped pup,
-  a hidden snare, a warm cairn stone or a passing shepherd. The ranger captain's Wolfrun Hunt (seven tasks) ends with
+  a hidden snare, a warm cairn stone or a passing shepherd. The ranger captain's Wolfrun Hunt (five tasks) ends with
   the Pack Leader, the Quartermaster makes eight pieces of gear from the hills' materials and trades Moon Tokens, and
-  there are six side quests. The regular and rare monsters each have a card of their own, and the Pack Leader has hers.
-  The hills' monsters drop Cairn Shards, Bear Sinew, Crag Plumes, Hill Wolf Fangs and Snare Wire; Arrow Crafting turns
-  the first three into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from the
-  Hill Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
+  Wren wants three wolf pups freed. The regular and rare monsters each have a card of their own, and the Pack Leader has
+  hers. The hills' monsters drop Cairn Shards, Bear Sinew, Crag Plumes, Hill Wolf Fangs and Snare Wire; Arrow Crafting
+  turns the first three into Steel, Stun and Sharp Arrows. Six uniques drop only there: the Forest Hunter's Recurve from
+  the Hill Wolves, the Waymarker Buckler from the Cairn Golems, the Updraft Mantle from the Crag Condors, the Poacher's
   Skinner from the Poacher Chief, the Greyback Hide from Old Greyback and Ulle's Cap from the Pack Leader.
 - Adderstone Gulch (levels 16 to 21), off a trail in the hills' west, is a frozen canyon whose hot springs are the only
   warmth, and they're going cold (#211, npc/custom/adderstone.txt). Snow Hares, which bolt when hit, and Scrub Raccoons,
@@ -736,7 +742,7 @@ to the next, so a new player always knows where to go and never has to look up a
   hits him, except within 6 cells of a burning fire pit: players light the hollow's three pits and draw him to them,
   while his breath freezes a line and puts out the pits near it, and icicles fall below 40% HP. Kessa's The Cooling
   Springs is four tasks: carry embers to the four braziers, follow a trail of frost, and beat Whiteface and Rimecoil.
-  The side quests are Gil's lost tools (gather), Ivo's stiff adders (a hunt with a condition) and a lost rope team's
+  The side quests are Ivo's adders (a hunt where a stiff one counts twice) and a lost rope team's
   tokens (a search with clues). Whiteface's Mantle drops only from Whiteface and Rimecoil's Fang from Rimecoil.
 - Memory Rifts (npc/custom/rifts.txt): as the act maps get monsters of their own, the classic ones live on in the rifts.
   Each camp has one, opened by the camp's instance guide, leading onto copies of the official maps, a set for each act,
@@ -781,14 +787,12 @@ to the next, so a new player always knows where to go and never has to look up a
   doubles its Ghost and Undead monsters and sends a procession of Mourning Spirits along the Horseman's loop; the last
   spirit to fall leaves a Spirit Chest. During it, monsters give 25% more base EXP and drop items 25% more often, and
   every 50 kills earn a token that the hermit trades for a Silver Chest Key or a costume Witch's Hat. Graves, a broken
-  wagon and the old chapel's ruins in the King's clearing dress the map. Six side quests (#201) end some of the woods'
+  wagon and the old chapel's ruins in the King's clearing dress the map. Four side quests (#201) end some of the woods'
   ghost stories: the Weeping Mother by the chapel wants her child's keepsakes from the Weeping Maidens (and the lost
-  girl stops appearing to that account), a woodcutter's ghost wants his axe back and the willows cleared from his
-  cabin, the hermit asks players to follow the candles from five marked places (the Lantern of the Lost then costs
-  half), a ghost-hunter at the south entrance wants five Lantern Ghosts and a Possessed elite beaten after all its
-  Wisps, a stablehand at the north entrance wants the Horseman beaten while the bells toll, in a Witching Hour or when
-  the player pulls the old bell rope (the Rider's Spur is faster in the woods only), and a farmer at the east entrance
-  wants 15 gourds back from the Pumpkin Wraiths and Jack-o'-Lurkers.
+  girl stops appearing to that account), the hermit asks players to follow the candles from five marked places (the
+  Lantern of the Lost then costs half), a ghost-hunter at the south entrance wants three Lantern Ghosts and a Possessed
+  elite beaten with none of its Wisps left, and a stablehand at the north entrance wants the Horseman beaten while the
+  bells toll, in a Witching Hour or when the player pulls the old bell rope.
 - The Moonlit Hollows' first floor (levels 22 to 26, #203), a flooded cave past the Haunted Woods, has five monsters of
   its own: Moon Jellies, which slow their prey; Silt Crabs, which hide in the silt until a Moon Jelly dies within 5
   cells of them; Ink Squids, which blind; Mire Kappas, which curse and every 15 seconds of a fight stop to bow for 3
@@ -814,8 +818,8 @@ to the next, so a new player always knows where to go and never has to look up a
   15 to 20 minutes, only fights whoever starts it. He sweeps everything 3 to 6 cells from him, so the way out is in;
   below 40% HP he then stabs at his feet, and he sends Reedcutters to the drums himself. Fenwarden Mira's The Drowned
   Village is five tasks: listen at three doors, walk Old Toll home from his cage, beat Shrineback and Vashk, and decide
-  whether the Reedcutters stay (Toll's Reed Whistle) or go (Mira's Fen Lantern). The side quests are Nell's live eels (a
-  capture with a net), Toll's undelivered letters (a delivery over three maps) and the Shell Shrine (a build). Shrine
+  whether the Reedcutters stay or go. The side quests are Nell's live eels (a capture with a net) and Toll's
+  undelivered letters (a delivery over three maps). Shrine
   Roof drops only from Shrineback and Vashk's Reach from Vashk. It has the Fenstalker album set (Stun resistance).
 - The Hangman's Grove (levels 18 to 29, #201, npc/custom/hangmans_grove.txt), off the Haunted Woods' north by the pond,
   is a village that hanged people until the trees got used to it. Withered Willows and Shroud Moths are everywhere,
@@ -832,10 +836,10 @@ to the next, so a new player always knows where to go and never has to look up a
   leaves him helpless for 8 seconds, taking half as much damage again; a wrong guess hurts everyone nearby and shuffles
   them. Wat Tolley's and Magistrate Thale's Dead to Rights is five tasks: hear three of the hanged, find what's wrong
   with the court's ledger, walk the condemned's last walk past the trees, beat the Hangman, and give a
-  verdict on the magistrate, who hanged them all on his own word: the rope (Thale's Chain of Office) or reading out
-  every name (The Names, Read Out). The side quests are Tansy's swing, on the one tree of three that nobody was hanged
-  from, and the five exhibits of Barnaby Strix, an owl and counsel for the defense. The Black Hood drops only from the
-  Hangman. It has the Gallowsbreaker album set.
+  verdict on the magistrate, who hanged them all on his own word: the rope or reading out every name, each with its
+  title. The side quests are Tansy's swing, on the one tree of three that nobody was hanged from, and the five exhibits
+  of Barnaby Strix, an owl and counsel for the defense. The Black Hood drops only from the Hangman. It has the
+  Gallowsbreaker album set.
 - Below it, the Moonlit Hollows' drowned crypt (F2 and F3, levels 28 to 32) holds the dead of an old moon-worshipping
   court and their keepers: Tomb Hoppers that curse; Chained Mourners that curse and knock their prey back with Spear
   Stab; Drowned Prisoners that help their own kind, slow their prey and cast Quagmire; Funeral Puppets that cast Soul
@@ -867,17 +871,15 @@ to the next, so a new player always knows where to go and never has to look up a
   guardians also drop a trophy (60%, 90% and always), and 3 trophies and 3 Moon Shards make its accessory: the Dragonwing
   Brooch, Deadeye Charm and Warden's Seal. The Giant Dragonfly has its own card now (AGI +8, ASPD +8% on a garment), and
   Ink Sacs replace Squid Ink in its tomb, Moon Fox Tails replace Nine Tails in the Hatter's Foxtail and Kitsune Mask.
-- The Hollows have two side quests on each floor (#203, 91066 to 91073, 100 Legacy XP each through #HollowsLegacy):
-  Relight the Path (Sister Avel at Pilgrim's Rest: five Dead Lanterns along the F1 water at 3 Jelly Glows each, the last
-  showing a cache with a Bronze Chest Key; the Grotto Lantern), Mind Your Manners (the Kappa Elder on his island: the
-  polite greeting, then 3 Mire Kappas beaten mid-bow; the Kappa's Dish, a shield), Names on the Wall (a ghostly clerk on
-  F2: 6 Rusted Name Plates read aloud; the gaol's story and a Silver Chest Key), Strike Off the Chains (a ghost
-  blacksmith on F2: 20 Broken Shackles; the Mourner's Shackle), Cut the Strings (a grieving puppeteer on F3: 15 Funeral
-  Strings and a Moon-touched Funeral Puppet; the Puppeteer's Spool), The Hermit's Riddles (an old hermit in an F3 side
-  chamber: three riddles answered by the floor's four Moon Statues, Cracked Bell and Censer, then 10 Moon Hermits; the
-  Hermit's Prayer Beads), The Broken Oath (the Sworn captain's grave on F4: 15 Oath Ribbons; the title Captain's Oath,
-  achievement 290002, and an hour of +3% damage against Dark monsters) and The Last Dance (a lucid Masked Dancer on F4:
-  20 Masked Dancers, then five random dance steps repeated in order; a Costume Dancer's Fan and a Silver Chest Key).
+- The Hollows have five side quests (#203, 91066 to 91073, 100 Legacy XP each through #HollowsLegacy): Relight the Path
+  (Sister Avel at Pilgrim's Rest: five Dead Lanterns along the F1 water at 2 Jelly Glows each, the last showing a cache
+  with a Bronze Chest Key), Mind Your Manners (the Kappa Elder on his island: the polite greeting, then 3 Mire Kappas
+  beaten mid-bow), The Hermit's Riddles (an old hermit in an F3 side chamber: three riddles answered by the floor's four
+  Moon Statues, Cracked Bell and Censer, then 5 Moon Hermits; the title Morning Person), The Broken Oath (the Sworn
+  captain's grave on F4: 8 Oath Ribbons; the title Captain's Oath, achievement 290002, and an hour of +3% damage
+  against Dark monsters) and The Last Dance (a lucid Masked Dancer on F4: 10 Masked Dancers, then five random dance
+  steps repeated in order; a Costume Dancer's Fan and a Silver Chest Key). The ghost blacksmith on F2 and the grieving
+  puppeteer on F3 make the Mourner's Shackle and the Puppeteer's Spool from their dead's shackles and strings.
 - The Moonlit Lady (#203) is level 38 with 90,000 HP and comes every 20 to 25 minutes, with four Lady's Sworn (her only
   summon now). Each Sworn within 9 cells turns aside 15% of the damage she takes, up to 60% (moonlit_hollows.txt heals
   it back each second). Below 60% HP she goes immune on her dais and lights four Moon Lanterns (2,000 HP, no experience
@@ -891,16 +893,16 @@ to the next, so a new player always knows where to go and never has to look up a
   makes the Foxmoon Brooch from 5 of them and 5 Moon Shards. A character's first kill gives the title Moonbreaker
   (achievement 290003) and, once per account, 2,500 Legacy XP.
 - The Moonlit Vigil (#203, quests 90004 to 90012) took the place of Beneath the Woods, the Camp Elder's Lady quest.
-  The Elder's Missing Pilgrims sends the player to Sister Avel at Pilgrim's Rest, who gives the next steps and takes
-  them back: 30 Moon Jellies and 20 Mire Kappas and the satchel the Kappa Elder found (A1Satchel), the Giant
-  Dragonfly, 30 Drowned Prisoners and 30 Chained Mourners and the Ghostly Clerk's roll (A1Ledger), the Deadeye
-  Warden, 40 Moon Acolytes and 10 Moonstone Chips, the Crypt Warden, and 30 Moon Foxes and 20 Lady's Sworn and
-  Brother Oren by the court's tea house (A1Pilgrim). Beating the Crypt Warden on its step takes its Shrine Seal
-  (F_HollowsKill), which finishes the step and starts the next, and F_ActLocked keeps F4's door and waypoint shut
-  until then. The ranger captain at Pilgrim's Rest takes the last step, the Lady, with the Elder's old reward. Steps
-  3, 5 and 7 each give a unique from monsters of levels 20 to 40, a Silver Key and potions; Avel gives step 7's with
-  step 8's. Once found, Oren stands by Pilgrim's Rest's waypoint, cloaked for everyone else. Characters who had
-  beaten the Lady or finished Beneath the Woods get the Vigil done at their next login (the Camp Elder).
+  The Elder's Missing Pilgrims sends the player to Sister Avel at Pilgrim's Rest, who takes it back and gives the next:
+  one quest a floor (#345). F1 is 15 Moon Jellies, 10 Mire Kappas, the satchel the Kappa Elder found (A1Satchel) and the
+  Giant Dragonfly; F2 is 15 Drowned Prisoners, 15 Chained Mourners, the Ghostly Clerk's roll (A1Ledger) and the Deadeye
+  Warden; F3 is 20 Moon Acolytes and the Crypt Warden; and F4 is 15 Moon Foxes, 10 Lady's Sworn, Brother Oren by the
+  court's tea house (A1Pilgrim) and the Lady. Finishing F3's takes the Crypt Warden's Shrine Seal (F_HollowsKill) and
+  starts F4's, and F_ActLocked keeps F4's door and waypoint shut until then. The ranger captain at Pilgrim's Rest takes
+  the last. Each gives a choice of three pieces from monsters of levels 20 to 40, and Avel's three a Silver Key and
+  potions too; she keeps F3's (A1Seal) until the player comes by. Once found, Oren stands by Pilgrim's Rest's waypoint,
+  cloaked for everyone else. Characters who had beaten the Lady or finished Beneath the Woods get the Vigil done at
+  their next login (the Camp Elder).
 - The Lady's Procession (#203) crosses F3 every even hour and the first time each character comes down to F3
   (A1Procession): the Lady's Herald, an NPC, walks from the west halls to the Shrine Door in about 5 minutes with 6
   Masked Dancers and 4 Lady's Sworn that fight only when attacked. Breaking the escort before she gets there drops a
@@ -1337,22 +1339,13 @@ to the next, so a new player always knows where to go and never has to look up a
   counts their kills. A quest's unique or set item comes once per account, so new characters can't farm it. A "!" over
   an NPC, with a yellow dot on the minimap, marks a quest to pick up or a place to act on one, and a "?" marks a
   finished quest to hand in.
-- Act 1's side quests (npc/custom/act1_side.txt) give the act more to do between the Elder's quests, each with a
-  different objective and a different reward: meat for the Camp Cook (zeny and potions), spores for the Herbalist (Mana
-  Potions and shards), pouches the Nutthieves stole from the Forager (Health Potions and an Old Blue Box), the Glowflies
-  and their queen for the Woodcutter (Bronze Keys), four lost caravan crates across the fields, some guarded (gear with
-  bonuses), the cutpurses robbing the Peddler on Greenwood Road (zeny and potions), Briar Silk for the Weaver (gear), a
-  thief hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first time, then
-  shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), bow materials for the
-  Fletcher (a Socket Shard), the poachers in Wolfrun Hills and their chief for the Game Warden (EXP, zeny, shards and
-  potions), Cairn Shards for the Stonecutter (gear), an expedition's journal pages in the Moonlit Hollows for the
-  Scholar (a set item, once per account) and then the crypt's boss for the same Scholar (EXP, zeny, a Silver Key and a
-  shard). Each is once per character except the bounty, and the later acts will get their own, harder and better paid.
-  The Herbalist, the Caravan Hand and the Fletcher don't wait in Hunter's Rest: they stand by the waypoints in Spore
-  Hollow, Greenwood Road and Wolfrun Hills, with the Woodcutter beside the Herbalist, the Peddler by the track to
-  Fallowfield Farms and the Weaver where the Briar Spiders start, so the fields feel lived in. The Forager waits at
-  Mossgate Gardens' waypoint, near the Nutthieves. The Game Warden and the Stonecutter stand beside the Fletcher in
-  Wolfrun Hills.
+- Act 1's first side quests (npc/custom/act1_side.txt) give the act more to do between the Elder's quests, each with a
+  different objective and a different reward: four lost caravan crates across the fields, some guarded (500 more weight
+  for good), a thief hiding in the Rotwood Den (Shard Dust and shards), a daily bounty on five elites (EXP the first
+  time, then shards), three waves and a Grave Warden at a ward fire in the Haunted Woods (better gear), and an
+  expedition's journal pages in the Moonlit Hollows for the Scholar (a set item, once per account). The later acts got
+  their own, harder and better paid. The people whose hand-ins went with #345 still stand where they did, by the
+  waypoints and where their materials drop, so the fields feel lived in, and the Fletcher makes arrows from Crag Plumes.
 - Quests that send players looking for things (crates, journal pages, cairns, stones, lanterns and the like) mark each
   one still to find, overhead and in purple on the minimap, while the quest is active, so a search means walking to the
   marks, not combing whole maps. Where the right spot is one of several, or the spots must be used in the right order,

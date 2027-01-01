@@ -151,8 +151,9 @@ function	script	F_UnderBryony	{
 		callfunc "F_Page", .@who$, "I'm just getting my coat. You go on ahead.", 1;
 		close;
 	}
-	callfunc "F_Page", .@who$, .@part > 1 ? "Have you been to see Fennel?" : checkquest(91088) == -1 ? "If you're here " +
-		"about the seeds, you're the first who's asked." : "You again. Good. You've got legs, and I've got a delivery.", 1;
+	callfunc "F_Page", .@who$, .@part > 1 ? "Have you been to see Fennel?" : checkquest(91089) == -1 ? "If you're " +
+		"here about the seeds, you're the first who's asked." : "You again. Good. You've got legs, and I've got a " +
+		"delivery.", 1;
 	switch (select("The seeds for the under-gardener", "The garden", "Nothing today")) {
 	case 2:
 		next;

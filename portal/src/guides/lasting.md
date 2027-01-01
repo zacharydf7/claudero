@@ -1,6 +1,6 @@
 # Lasting bonuses
 
-Four kinds of reward stay with you for good: full training in your first class, one side quest in each act, rebirth,
+Four kinds of reward stay with you for good: full training in your first class, a side quest or two in each act, rebirth,
 and Honors for endgame feats.
 
 ## How they add up
@@ -31,10 +31,11 @@ Characters that changed class at job level 50 before full training existed get i
 
 ## Side quests
 
-One side quest in each act leaves a lasting reward on the character that finishes it. Stat points from these quests
-come back after rebirth, and the other rewards last through job changes and rebirth.
+Every act has a side quest that leaves a lasting reward on the character that finishes it, and Act 1 has two. Stat points
+from these quests come back after rebirth, and the other rewards last through job changes and rebirth.
 
-- **The Herbalist's Satchel** (the Herbalist in Spore Hollow, Act 1): 2 stat points.
+- **The Lost Caravan** (the Caravan Hand on Greenwood Road, Act 1): Weight limit +500.
+- **The Survey: The Last Page** (the Mycologist in Spore Hollow, Act 1): 2 stat points.
 - **The Silted Well** (the Well Digger in the Sunscorch Flats, Act 2): Max HP +3%.
 - **The Drowned Hymns** (the Pilgrim on the Drowned Isle, Act 3): 5 stat points.
 - **The Lantern Road** (the Lamplighter in Lanternhold, Act 4): Max SP +3%.

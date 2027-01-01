@@ -7852,6 +7852,75 @@ showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;''', exclusive=Tru
          'autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",'
          '100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";'),
     ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)], exclusive=True, look=7754),
+    # The ends of Act 1's stories, one for each area (#345): the Trail Warden, Farmer Hale, Groundskeeper Bryony, the
+    # Mycologist, the Mine Clerk, the Ranger Captain, Mountaineer Kessa, Fenwarden Mira and Magistrate Thale give them.
+    Unique(61842, "Warden's Walking Boots", 2401, 8, [], 'Broken in over thirty years on the same road.', [
+        ('AGI +2, FLEE +5', 'bonus bAgi,2; bonus bFlee,5;'),
+        ('Each kill makes you walk 25% faster for 5 seconds', None),
+    ], [(4, 5, 10), (1, 150, 300), (22, 10, 20)],
+        kill='bonus_script "{ bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;', exclusive=True, look=2405),
+    Unique(61843, "Hale's Good Straw Hat", 2220, 10, [], 'Her other hat is for work.', [
+        ('VIT +2, DEX +1', 'bonus bVit,2; bonus bDex,1;'),
+        ('Each kill has a 15% chance to turn up something to eat: you and your party nearby recover 6% HP and 4% SP',
+         None),
+    ], [(1, 150, 300), (5, 5, 10), (244, 20, 30)],
+        kill='''if (rand(100) < 15) {
+	.@n = callfunc("F_UniqueAllies", 7, .@ally);
+	for (.@i = 0; .@i < .@n; .@i++)
+		percentheal 6, 4, .@ally[.@i];
+}''', exclusive=True, look=5062),
+    Unique(61844, "Bryony's Five-Petal Brooch", 2611, 12, [], 'Every one of the five gardens gave it a petal.', [
+        ('All stats +1', 'bonus bAllStats,1;'),
+        ('Each kill opens a petal for 20 seconds, up to five: ATK +2% and MATK +2% for each',
+         'bonus bAtkRate,2*@charge61844; bonus bMatkRate,2*@charge61844;'),
+    ], [(8, 5, 10), (24, 4, 8), (18, 10, 20)],
+        kill='callfunc "F_UniqueCharge", 61844, 5, 20, "Petals";', exclusive=True, look=2605),
+    Unique(61845, "Glowfly Queen's Mantle", 2305, 15, [], 'It is asleep. Mostly.', [
+        ('INT +2, MDEF +3', 'bonus bInt,2; bonus bMdef,3;'),
+        ('Immune to Sleep', 'bonus2 bResEff,Eff_Sleep,10000;'),
+        ('Attacks have an 8% chance to put the target to sleep', 'bonus2 bAddEff,Eff_Sleep,800;'),
+    ], [(1, 150, 300), (6, 5, 10), (21, 4, 7)], exclusive=True, look=2307),
+    Unique(61846, "Blasting Foreman's Goggles", 2203, 18, [], 'He counted three, and then he looked.', [
+        ('DEX +2, HIT +5', 'bonus bDex,2; bonus bHit,5;'),
+        ('Each kill has a 12% chance to set off a charge: Earth Spike Lv 5 on up to 4 monsters nearby', None),
+    ], [(7, 5, 10), (18, 10, 20), (5, 5, 10)],
+        kill='if (rand(100) < 12)\n\tcallfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 4, killedgid;',
+        exclusive=True, look=2224),
+    Unique(61847, 'Cloak of the Ninth Wolf', 2501, 22, [], 'The pack counts eight. It always counted eight.', [
+        ('AGI +3, ATK +3%, MATK +3%', 'bonus bAgi,3; bonus bAtkRate,3; bonus bMatkRate,3;'),
+        ('Each kill has a 15% chance to call a wolf to fight for you for 20 seconds (1 at a time)', None),
+    ], [(4, 5, 10), (22, 15, 30), (1, 150, 300)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@ninthwolf", 1, 1013, 20000;', exclusive=True,
+        look=2503),
+    Unique(61848, "Kessa's Soup Kettle", 2220, 24, [],
+           'The only thing in the hut that never froze. Take the soup out first.', [
+        ('VIT +3, damage taken from Water attacks -5%', 'bonus bVit,3; bonus2 bSubEle,Ele_Water,5;'),
+        ('Immune to Freeze', 'bonus2 bResEff,Eff_Freeze,10000;'),
+        ('When hit, 15% chance to freeze the attacker', 'bonus2 bAddEffWhenHit,Eff_Freeze,1500;'),
+    ], [(5, 5, 10), (1, 200, 400), (21, 6, 9)], exclusive=True, look=5291),
+    Unique(61849, "Runner's Drum", 2613, 26, [], 'Hit it, and everybody remembers somewhere they have to be.', [
+        ('AGI +3, INT +2', 'bonus bAgi,3; bonus bInt,2;'),
+        ('Every fifth kill beats the drum: for 10 seconds you and your party nearby attack 10% faster and take 15% '
+         'less time to cast', None),
+    ], [(4, 5, 10), (6, 5, 10), (2, 60, 120)],
+        kill='''@runnersdrum = (@runnersdrum + 1) % 5;
+if (!@runnersdrum) {
+	.@n = callfunc("F_UniqueAllies", 9, .@ally);
+	for (.@i = 0; .@i < .@n; .@i++)
+		bonus_script "{ bonus bAspdRate,10; bonus bVariableCastrate,-15; }", 10, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+	showscript "Boom!", getcharid(3);
+}''', exclusive=True, look=410000),
+    Unique(61850, "Thale's Cast-off Robe", 2501, 28, [], 'It sat in judgment for thirty years. It would rather not.', [
+        ('INT +3, Max HP +4%', 'bonus bInt,3; bonus bMaxHPrate,4;'),
+        ('When hit below 30% HP, damage taken -30% for 5 seconds, at most once in 30 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 5, 10), (1, 200, 400), (22, 10, 20)],
+        event='''if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @castoff) {
+	@castoff = gettimetick(2) + 30;
+	bonus_script "{ bonus2 bSubSize,Size_All,30; }", 5, 1|8|1024, 1;
+	specialeffect2 EF_GUARD;
+	showscript "Not today.", getcharid(3);
+}''', exclusive=True, look=2321),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

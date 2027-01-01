@@ -5,10 +5,10 @@ and an event every hour.
 
 ## The Wolfrun Hunt
 
-The ranger captain at the outpost by the waypoint, in the north-west of the hills, has seven tasks for you, one at a
-time. They take you through every part of the hills: the wolves' slopes, the poachers' camp, the old cairns, the bears'
-bowl and finally the Howling Crown. They pay in potions, converters, Oridecon, Silver Chest Keys and gear. The last
-gives a Silver Chest Key, an Album Page and, once for your account, 1,000 Legacy XP. None of it is required.
+The ranger captain at the outpost by the waypoint, in the north-west of the hills, has five tasks for you, one at a
+time. They take you through every part of the hills: the wolves' slopes, the old cairns, the bears' bowl, the poachers'
+camp and finally the Howling Crown. They pay in gear, converters, Oridecon and Silver Chest Keys. The last gives a
+unique cloak, a Silver Chest Key, an Album Page and, once for your account, 1,000 Legacy XP. None of it is required.
 
 ## Monsters
 
@@ -44,8 +44,7 @@ every 15 to 20 minutes. She fights in three phases:
 - Below 30% HP she attacks faster, and her bites make you bleed.
 
 The first time you beat her, she lies down at the heart of the Crown. Go to her and decide her fate: pull the
-arrowhead and let her go for the Moonfang Pendant, or take her pelt for the bounty and get the Pack Leader's Mantle.
-Each character decides once.
+arrowhead and let her go, or take her pelt for the bounty. Each character decides once, and gets a title for it.
 
 ## The Moonrise Hunt
 
@@ -79,6 +78,6 @@ Every few minutes something happens just for you: a howl from the Crown, a wolf 
 of your own, a passing shepherd with a tip, or an old cairn stone warm from the sun. Free the pup for 5% more FLEE, or
 touch the stone for VIT +2, each for 5 minutes.
 
-Six side quests open up once you've finished the first two tasks of the Wolfrun Hunt or reached level 20. Three come
-from the Fletcher, the Game Warden and the Stonecutter at the outpost, once you've done their first quests. The
-[Quests page](/quests) tracks them all. They pay in gear, arrows and a pet, and in Legacy XP once for your account.
+Once you've finished the first task of the Wolfrun Hunt or reached level 20, Wren at the outpost has a side quest for
+you: free three wolf pups, and one of them is yours to keep as a pet. The Fletcher at the outpost makes 250
+Plume-fletched Arrows from 10 Crag Plumes for anyone who asks. The [Quests page](/quests) tracks everything you've done.

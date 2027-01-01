@@ -4,10 +4,10 @@ The first road out of Hunter's Rest: lessons for new hunters, starter gear and f
 
 ## First Steps
 
-The Trail Warden stands just inside the road's camp gate. He gives seven short tasks, one at a time, from your first Dew
+The Trail Warden stands just inside the road's camp gate. He gives four short tasks, one at a time, from your first Dew
 Slimes to the Briar Matron. Each teaches something, such as fighting one monster at a time, elements or curing poison,
-and pays in potions, gear or Fly Wings. The last gives a Bronze Chest Key, an Album Page and, once for your account, 500
-Legacy XP. None of it is required.
+and the first three pay in gear. The last gives the Warden's own unique boots, a Bronze Chest Key, an Album Page and,
+once for your account, 500 Legacy XP. None of it is required.
 
 ## Monsters
 
@@ -27,17 +27,19 @@ twice the usual elite chance of a unique.
 
 The track on the west side leads to Fallowfield Farms, for levels 2 to 9: Clover Grubs, Brook Toads, Thornback Beetles,
 Burrow Moles and the Roadside Cutpurses. Posy, at the foot of the farm's pier, has lost her five ducklings somewhere on
-the farm. Find them all for her Lost Ducklings quest and she sews you a Costume Duckling Hat.
+the farm. Find them all for her Lost Ducklings quest and she gives you a Costume Duckling Hat and a pet egg.
 
 ## The Roadside Tinker
 
-The Tinker, a little way up the road from the gate, makes six pieces of gear from the road's materials, each with one random bonus:
+The Tinker, a little way up the road from the gate, makes six pieces of gear from the road's materials, each with one random
+bonus:
 
 - **Wayfarer's Cap:** 20 Clovers and 10 Dewdrop Gel.
 - **Bristle Boots:** 30 Piglet Bristles and 5 Monkey Tails.
 - **Mothwing Cloak:** 25 Moth Dust.
 - **Stinger Dagger:** 20 Nettle Stingers and 5 Moth Dust.
-- **Tusk Pendant:** a Tusker's Tusk and 10 Piglet Bristles.
+- **Tusk Pendant:** a Tusker's Tusk and 10 Piglet Bristles. Beat the Old Tusker without being hit by his charge and
+  tell the Old Hunter near the gate: he talks the Tinker down to 5 Piglet Bristles and no tusk.
 - **Briar Shawl:** 2 Briar Silk and 20 Nettle Stingers.
 
 The Tinker's menu, like every crafter's and the Hatter's, adds "(made before)" to gear your account has already had made.
@@ -54,6 +56,6 @@ you're wearing it.
 
 ## Side quests
 
-Five side quests open up along the road, and a sixth at Fallowfield Farms, once you've finished the Trail Warden's
-first two tasks or reached level 12. The [Quests page](/quests) tracks them all. They pay in gear, costumes and 100
+Three side quests open up along the road, and one more at Fallowfield Farms, once you've finished the Trail Warden's
+first task or reached level 12. The [Quests page](/quests) tracks them all. They pay in costumes, a pet, zeny and 100
 Legacy XP each, once for your account.

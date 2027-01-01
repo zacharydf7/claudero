@@ -2,8 +2,8 @@
 //= What happens in Mossgate Gardens (a1_fild06, act1.txt), a noble's garden gone wild (#210): the five garden beds,
 //= which bloom together once each has the seed that suits it, and the Thornmother that wakes when they do (MossGarden
 //= below); the Hoarder and his stash; the Nutthieves' thieving and the Thornclad elites; Groundskeeper Bryony's The
-//= Gardener's Folly (five tasks); the way through the greenhouse; and the side quests, Once Around and Flowers for the
-//= Lady. The Forager's Stolen Stash is in act1_side.txt.
+//= Gardener's Folly (four tasks); the way through the greenhouse; and the side quests, Once Around and Flowers for the
+//= Lady.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
 //= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
@@ -44,7 +44,7 @@ function	script	F_MossKill	{
 
 // F_MossSide: whether the attached player sees the garden's side quests yet.
 function	script	F_MossSide	{
-	return checkquest(91088) == 2 || BaseLevel >= 14;
+	return checkquest(91089) == 2 || BaseLevel >= 14;
 }
 
 // F_MossClues <seed>, <hidden trait>: what a bed made for that seed looks like, leaving one trait out.
@@ -513,15 +513,15 @@ a1_fild06,312,190,4	duplicate(GardenBed)	Garden Bed#mg3	4_EP18_HALFFLOWER
 a1_fild06,108,146,4	duplicate(GardenBed)	Garden Bed#mg4	4_EP18_HALFFLOWER
 
 //===== The Gardener's Folly =================================
-// Groundskeeper Bryony's five tasks: The Long Way Around (91088, A1Sights has a bit for each place seen), Green Thumb
-// (91089, A1Box once the window box is in flower), The Hoarder (91090), The Journal (91091, A1Journal once it's read)
+// Groundskeeper Bryony's four tasks: Green Thumb (91089, A1Sights has a bit for each of the garden's sights seen,
+// A1Box is set once the window box is in flower), The Hoarder (91090), The Journal (91091, A1Journal once it's read)
 // and Full Bloom (91092).
 a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
-	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
+	while (.@step < 4 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	callfunc "F_UnderBryony";
 	mes "[Groundskeeper Bryony]";
-	if (.@step == 5) {
+	if (.@step == 4) {
 		mes "She'll be back, you know. Cut her down to the root and she only sulks. But the beds are blooming, and " +
 			"I haven't said that in thirty years.";
 		next;
@@ -532,7 +532,7 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 		mes .Offer$[.@step];
 		mes "^777777(" + callfunc("F_PowerLine", .Low[.@step], .High[.@step]) + ")^000000";
 		next;
-		.@menu = select("I'll do it:" + (.@step > 1 ? "What do the seeds like?" : "") + ":Not now");
+		.@menu = select("I'll do it:" + (.@step ? "What do the seeds like?" : "") + ":Not now");
 		if (.@menu == 3)
 			close;
 		if (.@menu == 2)
@@ -544,12 +544,9 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 	}
 	switch (.@step) {
 	case 0:
-		.@done = A1Sights == 15;
+		.@done = A1Sights == 15 && A1Box;
 		break;
-	case 1:
-		.@done = A1Box;
-		break;
-	case 3:
+	case 2:
 		if (A1Journal) {
 			callfunc "F_ClueNotes", 97001, true;	// for anyone who read it before the notes were kept
 			mes "You read it? Then you know what he fed it, and what he let it drink. What did he start from? Which " +
@@ -577,8 +574,10 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 	if (!.@done) {
 		mes .Hint$[.@step];
 		if (!.@step)
-			mes "You've seen " + callfunc("F_BitCount", A1Sights) + " of 4.";
-		if (.@step == 1 || .@step == 4) {
+			mes "You've seen " + callfunc("F_BitCount", A1Sights) + " of 4" + (A1Box ? ", and my window box is in " +
+				"flower." :
+				", and my window box is still empty.");
+		if (.@step == 0 || .@step == 3) {
 			next;
 			callsub S_Almanac;
 		}
@@ -589,24 +588,23 @@ a1_fild06,112,286,4	script	Groundskeeper Bryony	4_F_GON,{
 		close;
 	}
 	completequest .@quest;
-	if (.@step == 3)
+	if (.@step == 2)
 		callfunc "F_ClueNotes", 97001, false;
 	mes .Done$[.@step];
 	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
 		getitem 60505, 5;	// Herbal Tea
-		break;
-	case 1:
 		callfunc "F_SideGear", 1;
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		break;
+	case 1:
 	case 2:
-	case 3:
 		getitem 60022, 1;	// Bronze Key
 		break;
-	case 4:
+	case 3:
+		callfunc "F_GetUnique", 61844;	// Bryony's Five-Petal Brooch
 		getitem 60023, 1;	// Silver Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#MossLegacy", 1, 300, "The Gardener's Folly";
@@ -628,13 +626,12 @@ S_Almanac:
 	close;
 
 OnInit:
-	setarray .Quest, 91088, 91089, 91090, 91091, 91092;
+	setarray .Quest, 91089, 91090, 91091, 91092;
 	setarray .Offer$, "Visitors! Forgive the state of it. The family left thirty years ago and I've been one pair of " +
 			"hands ever since. If you want to help, you'd better see it first. All of it. It goes in a ring, so you " +
-			"can't get lost.",
-		"So. You've seen what's left. It isn't dead, it's badly planted. Every seed in this garden wants its own " +
-			"kind of bed, and nobody's asked them in years. Try one for me. There's a window box beside me that's " +
-			"been empty since spring.",
+			"can't get lost. It isn't dead, it's badly planted. Every seed here wants its own kind of bed, and " +
+			"nobody's asked them in years. Try one for me while you're out there. There's a window box beside me " +
+			"that's been empty since spring.",
 		"The old gardener's greenhouse is in the southeast, and I haven't been inside since he left. The key was on " +
 			"a hook by the door. Then one morning there was an acorn on the hook. The biggest Nutthief you've ever " +
 			"seen has the key. We call him the Hoarder.",
@@ -644,42 +641,38 @@ OnInit:
 			"what's under the big bed, and it wakes when the garden does. I can't have the one without the other. " +
 			"So let's have both.";
 	setarray .Hint$, "Four things to see: the bridge, the Lady's statue in the south, the greenhouse in the " +
-			"southeast, and the sundial out in the northeast.",
-		"The window box is in the gatehouse's shade, and the soil's bone dry. Find the seed that likes that. The " +
-			"garden's monsters pick them up in their fur.",
+			"southeast, and the sundial out in the northeast. And the window box is in the gatehouse's shade, and " +
+			"the soil's bone dry. Find the seed that likes that. The garden's monsters pick them up in their fur.",
 		"The Hoarder keeps to the trees in the north meadow. If he starts eating, break his stash, or you'll be " +
 			"there all day.",
 		"The greenhouse is in the southeast. The journal should be just inside the door.",
 		"Bring all five beds into bloom, and she'll come up in the southeast meadow. Then cut her down. She can't " +
 			"follow you, so move when the ground does.";
-	setarray .Done$, "And you came back! Most people say they'll come back. Here, tea. I grow it in the only bed " +
-			"that does what it's told.",
-		"A Nutcup, in flower, in my window. I'd forgotten they were red. That's all there is to it: look at the bed, " +
-			"think of the seed. Take this, it was the under-gardener's.",
+	setarray .Done$, "And you came back! Most people say they'll come back. And a Nutcup, in flower, in my window. " +
+			"I'd forgotten they were red. That's all there is to it: look at the bed, think of the seed. Here, tea, " +
+			"from the only bed that does what it's told. And take this, it was the under-gardener's.",
 		"That's it. That's the key. You have no idea how long I've been looking at that acorn.",
 		"Sun, water and stones. A Snapvine. A little weed you'd pull up without looking. Oh, the old fool.",
 		"I watched it from the gatehouse steps. All five. The whole ring was gold. The Lady would've had the band " +
-			"playing. Take these, they were hers.";
-	setarray .Exp, 900, 1100, 1700, 1300, 3200;
-	setarray .Job, 600, 750, 1150, 900, 2200;
-	setarray .Low, 12, 13, 16, 14, 17;
-	setarray .High, 16, 17, 20, 18, 22;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91088) == -1 && BaseLevel >= 11";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91088) == 2 && checkquest(91089) == -1";
+			"playing. Take these, they were hers. The brooch has five petals, one for each bed.";
+	setarray .Exp, 2000, 1700, 1300, 3200;
+	setarray .Job, 1350, 1150, 900, 2200;
+	setarray .Low, 12, 16, 14, 17;
+	setarray .High, 17, 20, 18, 22;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91089) == -1 && BaseLevel >= 11";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91089) == 2 && checkquest(91090) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91090) == 2 && checkquest(91091) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91091) == 2 && checkquest(91092) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91088) == 1 && A1Sights == 15";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91089) == 1 && A1Box >= 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91089) == 1 && A1Sights == 15 && A1Box >= 1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91090) == 1 && checkquest(91090, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91091) == 1 && A1Journal >= 1";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91092) == 1 && checkquest(91092, HUNTING) == 2";
 	end;
 }
 
-// F_MossSeen <bit>, <text>: one of The Long Way Around's four places.
+// F_MossSeen <bit>, <text>: one of Green Thumb's four sights.
 function	script	F_MossSeen	{
-	if (checkquest(91088) == 1 && !(A1Sights & 1 << getarg(0))) {
+	if (checkquest(91089) == 1 && !(A1Sights & 1 << getarg(0))) {
 		A1Sights |= 1 << getarg(0);
 		questinfo_refresh;
 		dispbottom getarg(1) + " (" + callfunc("F_BitCount", A1Sights) + " of 4)", 0x99DD77;
@@ -694,7 +687,7 @@ a1_fild06,206,140,4	script	Bridge Plaque	CLEAR_NPC,{
 	end;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 1)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91089) == 1 && !(A1Sights & 1)";
 	end;
 }
 
@@ -704,7 +697,7 @@ a1_fild06,332,265,4	script	Sundial	1_JOURNEY_STONE_D,{
 	end;
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 8)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91089) == 1 && !(A1Sights & 8)";
 	end;
 }
 
@@ -779,7 +772,7 @@ OnTouch:
 
 OnInit:
 	if (strnpcinfo(2) == "mg0") {
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 4)";
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91089) == 1 && !(A1Sights & 4)";
 		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91091) == 1 && !A1Journal";
 	}
 	end;
@@ -808,15 +801,12 @@ a1_fild06,133,137,4	script	Pip	4_M_KID1,{
 		close;
 	}
 	if (checkquest(91093) == 1 && A1Lap && A1Lap <= $@MossPar) {
-		if (!checkweight(60508, 1)) {
-			mes "You don't have room for the boots. Make some and come back.";
-			close;
-		}
 		callfunc "F_SideDone", 91093, "#MossLegacy", 2, 100, "Once Around";
-		mes A1Lap + " seconds! You're nearly as fast as me. These were my brother's. They're lucky. He's not " +
-			"allowed to run anymore, but that wasn't the boots.";
+		mes A1Lap + " seconds! You're nearly as fast as me. That makes you Lap Leader. My brother was Lap Leader, " +
+			"but he's not allowed to run anymore. And you get his bubble gum.";
 		getexp 1500, 1000;
-		getitem 60508, 1;	// Pip's Lap Boots
+		getitem 12210, 1;	// Bubble Gum
+		achievementcomplete 290029;	// Lap Leader
 		close;
 	}
 	if ($MossLap)
@@ -924,15 +914,15 @@ a1_fild06,230,108,4	script	Lady's Statue	4_F_08_STATUE,{
 				"flowers.^000000";
 			close;
 		}
-		if (!checkweight(60507, 1)) {
+		if (!checkweight(60896, 1)) {
 			mes "^777777There's something in her hands, but you don't have room to carry it.^000000";
 			close;
 		}
 		callfunc "F_SideDone", 91094, "#MossLegacy", 4, 100, "Flowers for the Lady";
 		mes "^777777You lay the flowers in her hands. They fit exactly. Underneath, where the stone has worn " +
-			"through, there's a locket. It's warm.^000000";
+			"through, lies a garland from some other spring, dry as paper and still bright.^000000";
 		getexp 1500, 1000;
-		getitem 60507, 1;	// Lady's Locket
+		getitem 60896, 1;	// Costume Lady's Garland
 		close;
 	default:
 		mes "^777777The flowers in her hands haven't wilted.^000000";
@@ -940,7 +930,7 @@ a1_fild06,230,108,4	script	Lady's Statue	4_F_08_STATUE,{
 	}
 
 OnInit:
-	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91088) == 1 && !(A1Sights & 2)";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91089) == 1 && !(A1Sights & 2)";
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91094) == -1 && A1Gardens >= 1";
 	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91094) == 1 && A1Flowers == 31";
 	end;

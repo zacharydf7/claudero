@@ -16,8 +16,8 @@ Moonlit Lady's court at the bottom.
   hiding there.
 - **Silt Crabs** bury themselves in the silt and wait unseen. Kill a Moon Jelly next to them to bring them out.
 - **Ink Squids** squirt blinding ink.
-- **Mire Kappas** curse. Every 15 seconds of a fight, a kappa stops to bow for 3 seconds. Hit it while it bows and the
-  water spills from the dish on its head: it fights at half attack for 10 seconds.
+- **Mire Kappas** curse. Three seconds into a fight, and every 15 seconds after that, a kappa stops to bow for 3 seconds.
+  Hit it while it bows and the water spills from the dish on its head: it fights at half attack for 10 seconds.
 - **Fen Drakes** strike with water that splashes onto everyone around you, and spit frost from range.
 - **Tomb Hoppers** curse. **Chained Mourners** curse too, and their chains knock you back.
 - **Drowned Prisoners** slow you and leave mud that holds you back.
@@ -82,21 +82,17 @@ Act 1's last main quest. Once you've finished The Pack Leader, the Camp Elder se
 Rest: seven pilgrims went down into the Hollows this month, and none came back. Her vigil takes you down all four
 floors one step at a time, and the [Quests page](/quests) tracks every step.
 
-- **Missing Pilgrims:** talk to Sister Avel.
-- **Lights in the Water:** beat 30 Moon Jellies and 20 Mire Kappas, and ask the Kappa Elder about the pilgrims.
-- **The Dragonfly:** beat the Giant Dragonfly.
-- **The Roll Call:** beat 30 Drowned Prisoners and 30 Chained Mourners, and ask the Ghostly Clerk about the pilgrims.
-- **The Watch Post:** beat the Deadeye Warden.
-- **The Moon Cult:** beat 40 Moon Acolytes, and bring Avel 10 Moonstone Chips.
-- **The Shrine Seal:** beat the Crypt Warden and take its Shrine Seal. The door to the Lady's court, and its
-  waypoint, open only for characters who have taken it.
-- **The Court:** beat 30 Moon Foxes and 20 Lady's Sworn, and find Brother Oren, hiding by the tea house in the
-  court's southwest.
-- **The Moonlit Lady:** beat her, then tell the ranger captain at Pilgrim's Rest.
+- **Missing Pilgrims:** beat 15 Moon Jellies, 10 Mire Kappas and the Giant Dragonfly, and ask the Kappa Elder about the
+  pilgrims.
+- **The Roll Call:** beat 15 Drowned Prisoners, 15 Chained Mourners and the Deadeye Warden, and ask the Ghostly Clerk about
+  the pilgrims.
+- **The Shrine Seal:** beat 20 Moon Acolytes and the Crypt Warden, and take its Shrine Seal. The door to the Lady's
+  court, and its waypoint, open only for characters who have taken it.
+- **The Moonlit Lady:** find Brother Oren, hiding by the tea house in the court's southwest, and beat 15 Moon Foxes, 10
+  Lady's Sworn and the Lady herself. Then tell the ranger captain at Pilgrim's Rest.
 
-The Dragonfly, The Watch Post and The Shrine Seal each give a unique (once per account), a Silver Chest Key and
-potions. Avel hands over The Shrine Seal's rewards when you finish The Court. The ranger captain gives the
-finale's reward: a unique, an Ascension Shard and a Turmoil Shard.
+Each of the four lets you choose one of three uniques, once for your account. The first three also
+pay a Silver Chest Key and potions, and the ranger captain adds an Ascension Shard and a Turmoil Shard for the finale.
 
 ## Side quests
 
@@ -104,22 +100,20 @@ Each one can be done once on each character, and the first time on your account 
 [Quests page](/quests) tracks them all.
 
 - **Relight the Path**, from Sister Avel at Pilgrim's Rest: light the five dead lanterns along the water of the
-  flooded cave with 3 Jelly Glows each. The last one shows a pilgrims' cache with a Bronze Chest Key, and Avel gives
-  the Grotto Lantern (HIT +5, 20% resistance to Blind).
+  flooded cave with 2 Jelly Glows each. The last one shows a pilgrims' cache with a Bronze Chest Key, and Avel gives a
+  costume, the Pilgrim's Lantern.
 - **Mind Your Manners**, from the Kappa Elder on his island in the kappas' pool: greet him politely, then beat 3 Mire
-  Kappas while they bow, for the Kappa's Dish (a shield: +5% damage against Mire Kappas, 5% less damage from Water).
-- **Names on the Wall**, from the Ghostly Clerk in the gaol's cell block: bring 6 Rusted Name Plates from the Drowned
-  Prisoners and read them aloud, for the gaol's story and a Silver Chest Key.
-- **Strike Off the Chains**, from the Ghost Blacksmith in the gaol: bring 20 Broken Shackles from the Chained Mourners,
-  for the Mourner's Shackle (VIT +1, +5% damage against Undead monsters).
-- **Cut the Strings**, from the Grieving Puppeteer in the crypt: bring 15 Funeral Strings and beat a Moon-touched
-  Funeral Puppet, for the Puppeteer's Spool (DEX +2, 3% faster casting).
+  Kappas while they bow, for a costume, the Kappa's Water Lily.
 - **The Hermit's Riddles**, from the Old Hermit in a side chamber of the crypt: answer his three riddles, whose answers
-  are somewhere on the same floor, then beat 10 Moon Hermits, for the Hermit's Prayer Beads (INT +1, +3% Holy magic).
-- **The Broken Oath**, at the captain's grave in the Lady's court: lay 15 Oath Ribbons from the Lady's Sworn on it, for
-  the title Captain's Oath and an hour of +3% damage against Dark monsters.
-- **The Last Dance**, from the Lucid Dancer in the court, a Masked Dancer who still remembers who she was: beat 20
+  are somewhere on the same floor, then beat 5 Moon Hermits, for a Silver Chest Key and the title Morning Person.
+- **The Broken Oath**, at the captain's grave in the Lady's court: lay 8 Oath Ribbons from the Lady's Sworn on it, for
+  the title Captain's Oath, a Battle Manual and an hour of +3% damage against Dark monsters.
+- **The Last Dance**, from the Lucid Dancer in the court, a Masked Dancer who still remembers who she was: beat 10
   Masked Dancers, then follow her five steps, for a Costume Dancer's Fan and a Silver Chest Key.
+
+The Ghost Blacksmith in the gaol makes the Mourner's Shackle (VIT +1, +5% damage against Undead monsters) from 20 Broken
+Shackles, and the Grieving Puppeteer in the crypt the Puppeteer's Spool (DEX +2, 3% faster casting) from 15 Funeral
+Strings.
 
 ## The Lady's Procession
 

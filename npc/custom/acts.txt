@@ -160,7 +160,7 @@ function	script	F_PiecesLeft	{
 		setarray .@at$, "the north-east of Greenwood Road", "the north-west of Spore Hollow",
 			"the north-east of Wolfrun Hills", "the north-east of the Haunted Woods";
 		break;
-	case 91008:	// The Lost Expedition
+	case 91017:	// The Lost Expedition
 		.@bits = A1Pages;
 		setarray .@at$, "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3";
 		break;
@@ -305,6 +305,112 @@ function	script	F_MainQuest	{
 
 function	script	F_SideQuest	{
 	return ((getarg(0) > 5 ? 93 : 90) + getarg(0)) * 1000 + getarg(1);
+}
+
+// QuestsGone: Act 1's quests that nobody gives anymore (#345), each with the quest it's a part of now, or 0.
+// quest_db.yml keeps their rows, since a character's quest log can't load a quest without one. At login one that's
+// still open turns into the quest it became. If that one is done, or there is none, it's paid and done, with the item
+// it used to give.
+-	script	QuestsGone	-1,{
+OnInit:
+	deletearray $@QuestGone;
+	deletearray $@QuestInto;
+	deletearray $@QuestPays;
+	callsub S_Gone, 90006, 90004, 90005;
+	callsub S_Gone, 90008, 90007;
+	callsub S_Gone, 90010, 90009;
+	callsub S_Gone, 90012, 90011;
+	callsub S_Gone, 91017, 91008;
+	callsub S_Gone, 91023, 91022;
+	callsub S_Gone, 91025, 91024;
+	callsub S_Gone, 91027, 91026;
+	callsub S_Gone, 91037, 91036;
+	callsub S_Gone, 91040, 91038, 91039;
+	callsub S_Gone, 91054, 91053;
+	callsub S_Gone, 91059, 91058;
+	callsub S_Gone, 91076, 91075;
+	callsub S_Gone, 91082, 91081;
+	callsub S_Gone, 91089, 91088;
+	// 91010, 91034, 91045, 91046, 91060, 91062 and 91064 are a part of a longer story now, but they could be taken
+	// before it had come that far, so they're paid.
+	callsub S_Gone, 0, 91001, 91002, 91007, 91009, 91010, 91011, 91012, 91014, 91015, 91016, 91030, 91031, 91034, 91043,
+		91044, 91045, 91046, 91049, 91060, 91062, 91063, 91064, 91065, 91068, 91069, 91070, 91099, 91109;
+	callsub S_Pays, 91007, 60008, 91009, 603, 91010, 60022, 91030, 60345, 91031, 60375, 91034, 60332, 91043, 60363,
+		91044, 60362, 91045, 60355, 91046, 60364, 91049, 60372, 91060, 60387, 91062, 60388, 91064, 60389, 91065, 60390,
+		91068, 60023, 91069, 60464, 91070, 60465, 91099, 60512, 91109, 60524;
+	// What those quests had players carry: it's bound to them, and nothing takes it back anymore.
+	setarray .Carried, 60044, 60335, 60369, 60370, 60382, 60383;
+	end;
+
+// S_Gone <quest>, <gone>...: the quests that are a part of <quest> now, or that are gone if it's 0
+S_Gone:
+	for (.@i = 1; .@i < getargcount(); .@i++) {
+		$@QuestInto[getarraysize($@QuestGone)] = getarg(0);
+		$@QuestGone[getarraysize($@QuestGone)] = getarg(.@i);
+	}
+	return;
+
+// S_Pays <quest>, <item>...: those of them that gave an item of their own, and the item
+S_Pays:
+	for (.@i = 0; .@i < getargcount(); .@i += 2)
+		$@QuestPays[inarray($@QuestGone, getarg(.@i))] = getarg(.@i + 1);
+	return;
+
+// The quest log comes in after the login event.
+OnPCLoginEvent:
+	addtimer 3000, strnpcinfo(3) + "::OnCheck";
+	end;
+
+OnCheck:
+	// Sister Avel offered what came after Lights in the Water (90005) and The Court (90011) in a second talk. The
+	// Shrine Seal's reward came with The Court.
+	if (checkquest(90005) == 2 && checkquest(90006) == -1)
+		setquest 90006;
+	if (checkquest(90011) == 1)
+		A1Seal = 1;
+	if (checkquest(90011) == 2 && checkquest(90012) == -1)
+		setquest 90012;
+	// The Lost Expedition (91008) ended at the cache, and what's left of it is to tell the Scholar.
+	if (checkquest(91008) == 2) {
+		A1Pages = 15;
+		if (checkquest(91017) == -1)
+			setquest 91017;
+	}
+	if (#QuestReward[91008])
+		#QuestReward[91017] = 1;
+	for (.@i = 0; .@i < getarraysize($@QuestGone); .@i++) {
+		.@quest = $@QuestGone[.@i];
+		if (checkquest(.@quest) != 1)
+			continue;
+		.@into = $@QuestInto[.@i];
+		if (.@into && checkquest(.@into ? .@into : .@quest) != 2) {
+			erasequest .@quest;
+			if (checkquest(.@into) == -1)
+				setquest .@into;
+			dispbottom "One of your quests is now part of " + $@StarQuestName$[.@into] + ".", 0xFFE070;
+			continue;
+		}
+		if (!checkweight(60001, 3, 60002, 2, $@QuestPays[.@i] ? $@QuestPays[.@i] : 60001, 1)) {
+			dispbottom "One of your quests has been retired. Make some room, then log in again to get its reward.",
+				0xFFE070;
+			end;
+		}
+		completequest .@quest;
+		callfunc "F_QuestPoints";	// The Herbalist's Satchel (91002)
+		getexp BaseLevel * 200, BaseLevel * 120;
+		getitem 60001, 3;	// Awakening Shard
+		getitem 60002, 2;	// Growth Shard
+		if ($@QuestPays[.@i])
+			getitem $@QuestPays[.@i], 1;
+		dispbottom "One of your quests has been retired, so you've been given its reward.", 0xFFE070;
+	}
+	for (.@i = 0; .@i < getarraysize(.Carried); .@i++) {
+		if (countitem(.Carried[.@i]))
+			delitem .Carried[.@i], countitem(.Carried[.@i]);
+	}
+	if (checkquest(91040) != 1 && countitem(60356))
+		delitem 60356, countitem(60356);	// Banding Kit
+	end;
 }
 
 // F_ActName <act>: "Act 1", or "the Unmade" for the region after the acts.
@@ -637,8 +743,8 @@ function	script	F_QuestRoom	{
 
 OnInit:
 	bindatcmd "act", strnpcinfo(3) + "::OnCommand";
-	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
-	// against db/import/quest_db.yml.
+	// How many main and side quests each act has, numbered from 1 (F_MainQuest), those that are gone (QuestsGone)
+	// included. deploy/test_act_quests.py checks them against db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4, 29;
 	setarray .Side[1], 120, 70, 75, 77, 30, 24;
 	end;
@@ -697,22 +803,32 @@ OnCommand:
 		.@seen += .@tier > 0;
 		.@mastered += .@tier >= 3;
 	}
-	for (.@q = 1; .@q <= .Main[.@act]; .@q++)
-		.@main += checkquest(callfunc("F_MainQuest", .@act, .@q)) == 2;
+	for (.@q = 1; .@q <= .Main[.@act]; .@q++) {
+		.@quest = callfunc("F_MainQuest", .@act, .@q);
+		if (inarray($@QuestGone, .@quest) >= 0)
+			continue;
+		.@mains++;
+		.@main += checkquest(.@quest) == 2;
+	}
 	// Side quest 5 is the daily bounty, which the Bounty Board erases and sets again for each new bounty; it counts as
 	// done once the first one is handed in. So do Act 2's 16, the Oasis board's three (mirage_oasis.txt), 24, the Wyrm
 	// Bounty (sunscorch.txt), and 34, the Canyon Cull (canyon.txt).
-	for (.@q = 1; .@q <= .Side[.@act]; .@q++)
-		.@side += checkquest(callfunc("F_SideQuest", .@act, .@q)) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay") ||
+	for (.@q = 1; .@q <= .Side[.@act]; .@q++) {
+		.@quest = callfunc("F_SideQuest", .@act, .@q);
+		if (inarray($@QuestGone, .@quest) >= 0)
+			continue;
+		.@sides++;
+		.@side += checkquest(.@quest) == 2 || .@q == 5 && getd("A" + .@act + "BountyDay") ||
 			.@act == 2 && (.@q == 16 && A2OasisDone || .@q == 24 && A2WyrmDay || .@q == 34 && A2CullDay);
+	}
 	.@done = .@wp + .@got + .@seen + .@main + .@side;
-	.@all = .@wps + .@stars + .@mobs + .Main[.@act] + .Side[.@act];
+	.@all = .@wps + .@stars + .@mobs + .@mains + .@sides;
 	mes .@act > 5 ? "[The Unmade]" : "[Act " + .@act + "]";
 	mes "Waypoints: " + .@wp + " of " + .@wps;
 	mes "Map stars: " + .@got + " of " + .@stars;
 	mes "Monsters only in this act: " + .@seen + " of " + .@mobs + " discovered, " + .@mastered + " mastered";
-	mes "Act quests: " + .@main + " of " + .Main[.@act];
-	mes "Side quests: " + .@side + " of " + .Side[.@act];
+	mes "Act quests: " + .@main + " of " + .@mains;
+	mes "Side quests: " + .@side + " of " + .@sides;
 	mes "In all: " + (.@done * 100 / .@all) + "%";
 	close;
 }

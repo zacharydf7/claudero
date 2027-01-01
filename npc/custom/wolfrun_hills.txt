@@ -1,15 +1,15 @@
 //===== Wolfrun Hills ========================================
 //= What happens in Wolfrun Hills (a1_fild03, act1.txt), the hills of wolves and poachers (#202): its bosses' tricks,
 //= the Alpha elites, the Moonrise Hunt and the hills' moments (WolfrunHills below), the ranger captain's Wolfrun Hunt
-//= (seven tasks that end with the Pack Leader), the Quartermaster's gear and Moon Token trades, and the hills' side
-//= quests. The Fletcher's, Game Warden's and Stonecutter's follow-ups are with their first quests in act1_side.txt.
+//= (five tasks that end with the Pack Leader), the Quartermaster's gear and Moon Token trades, and the hills' side
+//= quests.
 //= The quests' text is in deploy/client/quests.lua and their kill counts in db/import/quest_db.yml.
 //= deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
 //============================================================
 
 // F_WolfKill (a kill hook, killhook.txt): an Alpha elite drops three Hill Wolf Fangs; the Poacher Chief's fall opens
-// his camp's pup cages for 10 minutes; Old Greyback's counts for A Bear's Winter for whoever its roar never caught; and
-// the Pack Leader's leaves her at the heart of the Howling Crown for everyone there who hasn't yet decided her fate.
+// his camp's pup cages for 10 minutes; and the Pack Leader's leaves her at the heart of the Howling Crown for everyone
+// there who hasn't yet decided her fate.
 function	script	F_WolfKill	{
 	if (strcharinfo(3) != "a1_fild03")
 		return;
@@ -21,18 +21,11 @@ function	script	F_WolfKill	{
 		mapannounce "a1_fild03", "The Poacher Chief has fallen, and his keys with him. The pup cages at his camp hang open!",
 			bc_map, 0xDDCC88;
 	}
-	if (.@mob != 31161 && .@mob != 31002)
+	if (.@mob != 31002)
 		return;
 	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		if (.@mob == 31161) {
-			if (checkquest(91064) == 1 && !A1BearDone && F_Have(60383) >= 5 && A1Roared != $@WolfGrey) {
-				A1BearDone = true;
-				questinfo_refresh;
-				dispbottom "Old Greyback is down, and its roar never caught you. The old trapper will want to hear it.",
-					0xDDCC88;
-			}
-		} else if (!WolfChoice) {
+		if (!WolfChoice) {
 			WolfPackDown = true;
 			cloakoffnpcself "Wounded Matriarch#wh";
 			dispbottom "The Pack Leader drags herself to the heart of the Howling Crown and lies down. Go to her.",
@@ -47,23 +40,23 @@ function	script	F_WolfSide	{
 	return checkquest(91054) == 2 || BaseLevel >= 20;
 }
 
-// F_WolfSnare: counts a broken snare for Snares and Snarls.
+// F_WolfSnare: counts a broken snare for the Wolfrun Hunt's first part.
 function	script	F_WolfSnare	{
-	if (checkquest(91060) != 1 || A1Snares >= 15)
+	if (checkquest(91054) != 1 || A1Snares >= 6)
 		return;
 	A1Snares++;
 	questinfo_refresh;
-	dispbottom "Snares and Snarls: " + A1Snares + " of 15 snares broken.", 0xDDCC88;
+	dispbottom "Snares: " + A1Snares + " of 6 broken.", 0xDDCC88;
 	return;
 }
 
 // F_WolfPup: counts a freed pup for The Lost Pups.
 function	script	F_WolfPup	{
-	if (checkquest(91061) != 1 || A1Pups >= 5)
+	if (checkquest(91061) != 1 || A1Pups >= 3)
 		return;
 	A1Pups++;
 	questinfo_refresh;
-	dispbottom "The Lost Pups: " + A1Pups + " of 5 freed.", 0xDDCC88;
+	dispbottom "The Lost Pups: " + A1Pups + " of 3 freed.", 0xDDCC88;
 	return;
 }
 
@@ -221,9 +214,7 @@ S_Chief:
 	return;
 
 // S_Greyback: every .RoarEvery seconds of a fight Old Greyback rears up, and two seconds later roars, stunning
-// everyone within 3 cells for a second. Below half HP it calls two Cave Bears, once. A spawned Greyback keeps its GID
-// when it respawns, so each life gets its own mark, $@WolfGrey (a time stamp taken as each life starts): A1Roared keeps the
-// mark of the last one whose roar caught the player, for A Bear's Winter.
+// everyone within 3 cells for a second. Below half HP it calls two Cave Bears, once.
 S_Greyback:
 	.@last = .Grey;
 	.Grey = callfunc("F_Boss", .Map$, 31161);
@@ -231,7 +222,6 @@ S_Greyback:
 		return;
 	getunitdata .Grey, .@grey;
 	if (.Grey != .@last || .@grey[UMOB_HP] <= 0) {
-		$@WolfGrey = gettimetick(2);
 		.Roar = 0;
 		.RoarAt = 0;
 		.GreyCalled = false;
@@ -246,7 +236,6 @@ S_Greyback:
 		for (.@i = 0; .@i < .@n; .@i++) {
 			attachrid .@aids[.@i];
 			if (Hp) {
-				A1Roared = $@WolfGrey;
 				specialeffect2 EF_BASH;
 				sc_start SC_STUN, 1000, 0, 10000, SCSTART_NOTICKDEF;
 				dispbottom "Old Greyback's roar knocks the wind out of you. Back off when it rears up.", 0xFFAA66;
@@ -624,7 +613,7 @@ S_Pup:
 	return;
 
 // S_Snare: a hidden snare holds the attached player for 2 seconds, and now and then its trapper comes to check it. It
-// counts as a broken snare for Snares and Snarls.
+// counts as a broken snare for the hunt's first task (F_WolfSnare).
 S_Snare:
 	specialeffect2 EF_BIND_TRAP1;
 	sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
@@ -724,8 +713,8 @@ OnInit:
 
 //===== The Howling Crown ====================================
 // The Pack Leader's ring of standing stones, and the old matriarch herself once she's beaten. Each character decides
-// her fate once: Mercy pulls the poacher's arrowhead that drove her mad (the Moonfang Pendant), Bounty sells her pelt
-// (Pack Leader's Mantle). WolfChoice keeps the choice, 1 or 2.
+// her fate once: mercy pulls the poacher's arrowhead that drove her mad, and the bounty is for her pelt. Each gives its
+// own title. WolfChoice keeps the choice, 1 or 2.
 a1_fild03,225,262,4	script	Howling Crown	2_BOARD1,{
 	mes "[Howling Crown]";
 	mes "The wolves of these hills have gathered at these stones for longer than anyone remembers. Their leader " +
@@ -748,33 +737,21 @@ a1_fild03,232,262,4	script	Wounded Matriarch#wh	31002,{
 		"black around it. This is what drove her mad.";
 	mes "The ranger captain posted a bounty on her pelt.";
 	next;
-	switch (select("Pull the arrowhead and let her go:Take her pelt for the bounty:Leave her for now")) {
-	case 1:
-		.@gear = 60385;	// Moonfang Pendant
-		break;
-	case 2:
-		.@gear = 60386;	// Pack Leader's Mantle
-		break;
-	default:
+	.@choice = select("Pull the arrowhead and let her go:Take her pelt for the bounty:Leave her for now");
+	if (.@choice == 3)
 		close;
-	}
-	if (!checkweight(.@gear, 1)) {
-		mes "^777777(You can't carry anything more. Make some room first.)^000000";
-		close;
-	}
-	WolfChoice = (.@gear == 60385) ? 1 : 2;
+	WolfChoice = .@choice;
 	WolfPackDown = false;
 	questinfo_refresh;
 	cloakonnpcself strnpcinfo(0);
-	getitem .@gear, 1;
+	achievementcomplete 290029 + WolfChoice;	// Wolf Friend or Wolfsbane
 	mes "[Wounded Matriarch]";
 	if (WolfChoice == 1) {
 		specialeffect2 EF_HEAL;
-		mes "The arrowhead comes out clean. She lies still a long moment, then stands, looks at you, and walks out of " +
-			"the Crown. You keep the arrowhead. It's still sharp.";
+		mes "The arrowhead comes out clean. She lies still a long moment, then stands, looks at you, and walks out " +
+			"of the Crown. She doesn't look back.";
 	} else
-		mes "It's quick. The ranger captain will pay for the pelt, and you'll have it back as a mantle, cured and " +
-			"lined. The hills will need a new leader.";
+		mes "It's quick. The ranger captain will pay for the pelt. The hills will need a new leader.";
 	close;
 
 OnInit:
@@ -808,7 +785,7 @@ OnInit:
 
 OnInit:
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91061) == 1 && A1Pups < 5 && " +
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91061) == 1 && A1Pups < 3 && " +
 			"$@WolfCampOpen >= gettimetick(2) && !(WolfCage == $@WolfCampOpen && WolfCaged & " +
 			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
@@ -817,10 +794,10 @@ a1_fild03,214,126,4	duplicate(PupCage)	Pup Cage#wh0	4_DESERTWOLF_B
 a1_fild03,222,118,4	duplicate(PupCage)	Pup Cage#wh1	4_DESERTWOLF_B
 a1_fild03,230,126,4	duplicate(PupCage)	Pup Cage#wh2	4_DESERTWOLF_B
 
-// Snares along the poachers' trails. A character on Snares and Snarls can break each once an hour (A1SnareAt).
+// Snares along the poachers' trails. A character on the Hunt's first part can break each once an hour (A1SnareAt).
 -	script	PoacherSnare	-1,{
 	.@i = atoi(charat(strnpcinfo(2), 3));
-	if (checkquest(91060) != 1) {
+	if (checkquest(91054) != 1) {
 		dispbottom "A poacher's snare, set across the trail.", 0xDDCC88;
 		end;
 	}
@@ -836,7 +813,7 @@ a1_fild03,230,126,4	duplicate(PupCage)	Pup Cage#wh2	4_DESERTWOLF_B
 
 OnInit:
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91060) == 1 && A1Snares < 15 && " +
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91054) == 1 && A1Snares < 6 && " +
 			"A1SnareAt[" + charat(strnpcinfo(2), 3) + "] <= gettimetick(2)";
 	end;
 }
@@ -899,20 +876,20 @@ a1_fild03,190,330,4	duplicate(MoonCage)	Snare Line#wh8	4_ROPEPILE
 a1_fild03,235,140,4	duplicate(MoonCage)	Snare Line#wh9	4_ROPEPILE
 
 //===== The Wolfrun Hunt =====================================
-// The ranger captain's seven tasks (quests 91053 to 91059), which end with the Pack Leader. A1Inscription, A1Den and
-// A1Strongbox keep the places the third, fourth and fifth ask the player to visit.
+// The ranger captain's five tasks (.Quest), which end with the Pack Leader. A1Snares counts the first's snares, and
+// A1Cairns, A1Inscription, A1Den and A1Strongbox keep the places the next three ask the player to visit.
 a1_fild03,86,368,4	script	Ranger Captain	4_F_RANGER,{
 	mes "[Ranger Captain]";
 	mes "Keep your voice down. The wolves hear everything up here.";
 	next;
-	while (.@step < 7 && checkquest(91053 + .@step) == 2)
+	while (.@step < 5 && checkquest(.Quest[.@step]) == 2)
 		.@step++;
 	mes "[Ranger Captain]";
-	if (.@step == 7) {
+	if (.@step == 5) {
 		mes "The hills have a new balance, and you set it. The rangers won't forget it.";
 		close;
 	}
-	.@quest = 91053 + .@step;
+	.@quest = .Quest[.@step];
 	if (checkquest(.@quest) == -1) {
 		if (!.@step)
 			mes "The wolves used to keep to the high ground. This year they're coming down on travelers, and I want " +
@@ -927,28 +904,32 @@ a1_fild03,86,368,4	script	Ranger Captain	4_F_RANGER,{
 		mes .Hint$[.@step];
 		close;
 	}
+	.@done = checkquest(.@quest, HUNTING) == 2;
 	switch (.@step) {
+	case 0:
+		.@done &= A1Snares >= 6;
+		break;
 	case 1:
-		.@done = F_Have(60377) >= 10;
+		.@done &= A1Inscription && (A1Cairns & 7) == 7;
 		break;
 	case 2:
-		.@done = checkquest(.@quest, HUNTING) == 2 && A1Inscription;
+		.@done &= A1Den;
 		break;
 	case 3:
-		.@done = checkquest(.@quest, HUNTING) == 2 && A1Den;
+		.@done &= A1Strongbox;
 		break;
 	case 4:
-		.@done = checkquest(.@quest, HUNTING) == 2 && A1Strongbox;
+		.@done &= WolfChoice > 0;
 		break;
-	case 6:
-		.@done = checkquest(.@quest, HUNTING) == 2 && WolfChoice;
-		break;
-	default:
-		.@done = checkquest(.@quest, HUNTING) == 2;
 	}
 	if (!.@done) {
 		mes .Hint$[.@step];
-		if (.@step == 6 && checkquest(.@quest, HUNTING) == 2)
+		if (.@step == 0)
+			mes "You've broken " + A1Snares + " of 6 snares.";
+		if (.@step == 1)
+			mes "The inscription's " + (A1Inscription ? "read" : "still waiting") + ", and " +
+				callfunc("F_BitCount", A1Cairns & 7) + " of 3 cairns are standing again.";
+		if (.@step == 4 && checkquest(.@quest, HUNTING) == 2)
 			mes "She's beaten. Now go to her, in the middle of the Crown, and decide.";
 		close;
 	}
@@ -958,89 +939,84 @@ a1_fild03,86,368,4	script	Ranger Captain	4_F_RANGER,{
 	}
 	completequest .@quest;
 	mes .Done$[.@step];
-	if (.@step == 6)
+	if (.@step == 4)
 		mes (WolfChoice == 1) ? "You let her go. Good. The pack will follow her somewhere quieter." :
 			"The bounty's yours, as promised. The pack will scatter for a while, then find a new leader.";
-	getexp .Exp[.@step], .Job[.@step];
 	switch (.@step) {
 	case 0:
-		getitem 60011, 10;	// Medium Health Potion
-		break;
-	case 1:
-		F_Take(60377, 10);	// Snare Wire
 		callfunc "F_SideGear", 2;
 		getitem 611, 1;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		break;
-	case 2:
+	case 1:
 		getitem 12114, 10;	// Elemental Converter (Fire)
+		getitem 12210, 1;	// Bubble Gum
+		break;
+	case 2:
+		getitem 984, 1;	// Oridecon
+		getitem 12208, 1;	// Battle Manual
 		break;
 	case 3:
-		getitem 984, 1;	// Oridecon
-		break;
-	case 4:
 		getitem 60023, 1;	// Silver Chest Key
 		break;
-	case 5:
-		getitem 60012, 5;	// Large Health Potion
-		break;
-	case 6:
+	case 4:
+		callfunc "F_GetUnique", 61847;	// Cloak of the Ninth Wolf
 		getitem 60023, 1;	// Silver Chest Key
 		getitem $@AlbBook[0], 1;	// Album Page
 		callfunc "F_AreaLegacy", "#WolfLegacy", 1, 1000, "the Wolfrun Hunt";
 		break;
 	}
+	getexp .Exp[.@step], .Job[.@step];
 	close;
 
 OnInit:
-	setarray .Offer$, "Start with the wolves themselves. Thin 15 of them out on the western slopes and tell me what " +
-			"you see.",
-		"They're thin because something's taking their prey. Snares, all over the hills. Bring me 10 Snare Wires off " +
-			"the Poachers and their Trappers, so I can show the warden.",
-		"The old cairns in the south-west were the hunters' markers. Now the stone's walking around on its own. " +
-			"Beat 10 Cairn Golems, and read the inscription on the old cairn among them. I want to know what it says.",
+	setarray .Quest, 91054, 91055, 91056, 91057, 91059;
+	setarray .Offer$, "Thin 8 of them out on the western slopes, and look at them while you're at it. I think " +
+			"something's taking their prey. My scout's found snares on every trail in these hills. Break 6 of those " +
+			"for me.",
+		"The old cairns in the south-west were the hunters' markers. Now the stone's walking around on its own, and " +
+			"three of the cairns are down. Beat 5 Cairn Golems, put the three back up, and read the inscription on " +
+			"the oldest one. I want to know what it says.",
 		"Old Greyback dens in the bowl to the south. It's been dragging something back to its cave. Beat it, and search " +
 			"the den by the pines.",
 		"Time we dealt with the man behind the snares. The Poacher Chief camps in the south-east. Beat him and search " +
 			"the strongbox in his tent.",
-		"The pack's gathering for her now. 20 Hill Wolves along the trails to the Howling Crown, and mind the Alphas.",
 		"The Pack Leader. She comes to the standing stones in the north-east, the Howling Crown, every quarter of an " +
 			"hour or so. Beat her, then decide what to do with her. I'll back you either way.";
-	setarray .Hint$, "15 Hill Wolves, on the western slopes and in the middle of the hills.",
-		"10 Snare Wires, from the Poachers and Poacher Trappers at their camp in the south-east.",
-		"10 Cairn Golems, in the cairn fields in the south-west, and the old cairn's inscription among them.",
-		"Old Greyback, in the bears' bowl in the south, and its den by the pines.",
+	setarray .Hint$, "8 Hill Wolves, on the western slopes and in the middle of the hills, and 6 snares. Most of " +
+			"them are along the trails between the middle of the hills and the poachers' camp. The hidden ones " +
+			"will find you.",
+		"5 Cairn Golems, in the cairn fields in the south-west, three fallen cairns to rebuild, and the old cairn's " +
+			"inscription.",
+		"Old Greyback, in the bears' bowl in the south, and its den by the pines. When it rears up, get away " +
+			"from it before it roars.",
 		"The Poacher Chief, at his camp in the south-east, and the strongbox in his tent.",
-		"20 Hill Wolves.",
 		"The Pack Leader, at the Howling Crown in the north-east. When she leaps to the ledge, fight her wolves until " +
 			"she comes back down.";
-	setarray .Done$, "Thin as rakes, aren't they? They're starving. Take these, you'll need them.",
-		"Wire like this costs more than a pelt's worth. Someone's paying them well. Here, something a traveler left " +
-			"with me, and a Magnifier to go with it.",
+	setarray .Done$, "Thin as rakes, aren't they? They're starving, and wire like this costs more than a pelt's " +
+			"worth. Someone's paying the poachers well. Here, something a traveler left with me, and a Magnifier to " +
+			"go with it.",
 		"\"Here the pack keeps the hills, and the hills keep the pack.\" Huh. Somebody knew. Take some converters.",
 		"Snares. A whole cave full of broken snares, and bones. Greyback's been tearing them out for years. Take this " +
 			"ore, it was in the pile.",
 		"The ledger says he sold the pups and kept the pelts. And this: \"Shot the old she-wolf, lost the arrow.\" That's " +
 			"why she's mad. Take the key from his strongbox.",
-		"That's the last of them that'll come between you and her.",
-		"It's done.";
-	setarray .Exp, 2000, 2400, 2800, 3200, 3600, 4000, 6000;
-	setarray .Job, 1300, 1550, 1800, 2100, 2350, 2600, 4000;
-	setarray .Low, 20, 20, 20, 21, 22, 23, 24;
-	setarray .High, 22, 22, 24, 24, 24, 26, 28;
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91053) == -1 && BaseLevel >= 18";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91053) == 2 && checkquest(91054) == -1";
+		"It's done. This cloak's been on a hook in my tent for years. It never lets anybody near it but wolves. Try " +
+		"it on.";
+	setarray .Exp, 4400, 4300, 5000, 3600, 8000;
+	setarray .Job, 2850, 2800, 3300, 2350, 5300;
+	setarray .Low, 20, 20, 21, 22, 24;
+	setarray .High, 22, 24, 24, 24, 28;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91054) == -1 && BaseLevel >= 18";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91054) == 2 && checkquest(91055) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91055) == 2 && checkquest(91056) == -1";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91056) == 2 && checkquest(91057) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91057) == 2 && checkquest(91058) == -1";
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91058) == 2 && checkquest(91059) == -1";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91053) == 1 && checkquest(91053, HUNTING) == 2";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91054) == 1 && F_Have(60377, 1) >= 10";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91055) == 1 && checkquest(91055, HUNTING) == 2 && A1Inscription";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91057) == 2 && checkquest(91059) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91054) == 1 && A1Snares >= 6 && checkquest(91054, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(91055) == 1 && A1Inscription && (A1Cairns & 7) == 7 && checkquest(91055, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91056) == 1 && checkquest(91056, HUNTING) == 2 && A1Den";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91057) == 1 && checkquest(91057, HUNTING) == 2 && A1Strongbox";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91058) == 1 && checkquest(91058, HUNTING) == 2";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91059) == 1 && checkquest(91059, HUNTING) == 2 && WolfChoice";
 	end;
 }
@@ -1153,50 +1129,42 @@ OnInit:
 }
 
 //===== Side quests ==========================================
-// Six quests about the hills' wolves and poachers, offered once a character has done the Wolfrun Hunt's first two
-// tasks, or is past them at level 20. Three are the Fletcher's, the Game Warden's and the Stonecutter's follow-ups, in
-// act1_side.txt.
+// Wren's pups, offered once a character has done the Wolfrun Hunt's first task, or is past it at level 20, and the
+// people who know the hills.
 
-// Snares and Snarls. F_WolfSnare counts the snares in A1Snares.
 a1_fild03,151,199,4	script	Ranger Scout	4_M_ARCHER,{
 	mes "[Ranger Scout]";
-	if (checkquest(91060) == -1 && !callfunc("F_WolfSide")) {
-		mes "Can't talk, I'm counting snares. Ask the captain at the outpost what's going on.";
-		close;
-	}
-	switch (checkquest(91060)) {
-	case -1:
-		mes "The poachers string snares across every trail in these hills. Wolves, deer, people, it doesn't matter " +
-			"to a snare.";
-		mes "Break 15 of them for me. Some are along the trails between here and their camp, some you'll find with " +
-			"your ankle, and on a Moonrise Hunt they string whole lines of them.";
-		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
-		next;
-		if (select("I'll break them:Not now") == 2)
-			close;
-		setquest 91060;
-		mes "[Ranger Scout]";
-		mes "Watch where you put your feet.";
-		close;
-	case 1:
-		if (A1Snares < 15) {
-			mes A1Snares + " of 15 snares broken.";
-			close;
-		}
-		callfunc "F_SideDone", 91060, "#WolfLegacy", 2, 100, "Snares and Snarls";
-		mes "Fifteen! The deer will throw you a parade. Take these boots. They don't snap twigs.";
-		getexp 2800, 1800;
-		getitem 60387, 1;	// Ranger's Boots
-		close;
-	default:
+	if (checkquest(91054) == 2) {
 		mes "Fewer snares every day. They're running out of wire.";
 		close;
 	}
+	mes "The poachers string snares across every trail in these hills. Wolves, deer, people, it doesn't matter to a " +
+		"snare.";
+	mes "Some are along the trails between here and their camp, some you'll find with your ankle, and on a Moonrise " +
+		"Hunt they string whole lines of them. Watch where you put your feet.";
+	close;
+}
 
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91060) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91060) == 1 && A1Snares >= 15";
-	end;
+a1_fild03,96,372,4	script	Stonecutter	4_M_DWARF,{
+	mes "[Stonecutter]";
+	if (checkquest(91055) == 2) {
+		mes "Three cairns, standing straight. The fallen can rest. I go out and check on them every week, and not " +
+			"one stone's moved.";
+		close;
+	}
+	mes "These cairns marked the safe ways through the hills. Now they've woken up and wander off on their own, and " +
+		"the ones raised over hunters who fell here have tumbled down.";
+	mes "If you ever put one back up: big stones at the bottom. Everybody forgets that.";
+	close;
+}
+
+a1_fild03,150,95,4	script	Old Trapper	4_M_DEWOLDMAN,{
+	mes "[Old Trapper]";
+	mes "I trapped these hills for thirty years. Then one winter I found a bear in one of my snares, half dead, and " +
+		"I let it go. That was Old Greyback. I haven't set a snare since.";
+	mes checkquest(91056) == 2 ? "It came down to the stream yesterday. Looked right at me. I think it remembers." :
+		"It rears up before it roars. When it stands, you run.";
+	close;
 }
 
 // The Lost Pups. F_WolfPup counts the pups in A1Pups.
@@ -1209,8 +1177,8 @@ a1_fild03,80,373,6	script	Wren	4_F_KID3,{
 	switch (checkquest(91061)) {
 	case -1:
 		mes "The poachers catch wolf pups and sell them. I heard one crying in the grass and I couldn't reach it.";
-		mes "Can you free 5 of them? Sometimes they're stuck in snares, and the poachers keep cages at their camp. The " +
-			"captain says the cages open when the chief goes down.";
+		mes "Can you free 3 of them? Sometimes they're stuck in snares, and the poachers keep cages at their camp. " +
+			"The captain says the cages open when the chief goes down.";
 		mes "^777777(" + callfunc("F_PowerLine", 20, 24) + ")^000000";
 		next;
 		if (select("I'll find them:Not now") == 2)
@@ -1220,15 +1188,16 @@ a1_fild03,80,373,6	script	Wren	4_F_KID3,{
 		mes "Be gentle! They bite when they're scared.";
 		close;
 	case 1:
-		if (A1Pups < 5) {
-			mes A1Pups + " of 5 pups. Are they okay? Were they fluffy?";
+		if (A1Pups < 3) {
+			mes A1Pups + " of 3 pups. Are they okay? Were they fluffy?";
 			close;
 		}
+		callfunc "F_PetRoom", 9010;
 		callfunc "F_SideDone", 91061, "#WolfLegacy", 4, 100, "The Lost Pups";
-		mes "FIVE! One of them followed you back, look! He was too little to keep up with the others. He likes you.";
-		mes "^777777(Wren hands you a wolf pup's egg. Hatch it to keep him as a pet.)^000000";
+		mes "THREE! And one of them followed you back, look! He was too little to keep up with the others. He likes " +
+			"you.";
+		callfunc "F_GivePet", 9010;	// Baby Desert Wolf Egg
 		getexp 3000, 2000;
-		getitem 9010, 1;	// Baby Desert Wolf egg
 		close;
 	default:
 		mes "I hear them howling at night now. Mama says that means they're happy.";
@@ -1237,85 +1206,32 @@ a1_fild03,80,373,6	script	Wren	4_F_KID3,{
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91061) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91061) == 1 && A1Pups >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91061) == 1 && A1Pups >= 3";
 	end;
 }
 
-// Stones of the Fallen: the Stonecutter's fallen cairns (A1Cairns has a bit for each one rebuilt).
+// The Hunt's second part: the fallen cairns (A1Cairns has a bit for each one rebuilt).
 -	script	FallenCairn	-1,{
 	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
-	if (checkquest(91062) != 1 || A1Cairns & .@bit) {
+	if (checkquest(91055) != 1 || A1Cairns & .@bit) {
 		dispbottom (A1Cairns & .@bit) ? "The cairn stands tall again." : "A tumbled heap of stones that was a cairn once.",
 			0xDDCC88;
 		end;
 	}
-	if (F_Have(60048) < 3) {
-		dispbottom "It takes 3 " + getitemname(60048) + "s to rebuild a cairn. You have " + F_Have(60048) + ".", 0xFFAA66;
-		end;
-	}
-	progressbar "DDCC88", 3;
-	F_Take(60048, 3);	// Cairn Shard
+	progressbar "DDCC88", 4;
 	A1Cairns |= .@bit;
 	questinfo_refresh;
-	dispbottom "Stone by stone, the cairn rises again. " + callfunc("F_BitCount", A1Cairns) + " of 5 rebuilt.", 0xDDCC88;
+	dispbottom "Stone by stone, the cairn rises again. " + callfunc("F_BitCount", A1Cairns & 7) + " of 3 rebuilt.",
+		0xDDCC88;
 	end;
 
 OnInit:
 	// A mark over each one still to rebuild (the template itself has no place on a map)
 	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91062) == 1 && !(A1Cairns & " +
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91055) == 1 && !(A1Cairns & " +
 			(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
 	end;
 }
 a1_fild03,60,130,4	duplicate(FallenCairn)	Fallen Cairn#wh0	4_BRICKPILE
 a1_fild03,140,160,4	duplicate(FallenCairn)	Fallen Cairn#wh1	4_BRICKPILE
 a1_fild03,99,251,4	duplicate(FallenCairn)	Fallen Cairn#wh2	4_BRICKPILE
-a1_fild03,175,311,4	duplicate(FallenCairn)	Fallen Cairn#wh3	4_BRICKPILE
-a1_fild03,239,139,4	duplicate(FallenCairn)	Fallen Cairn#wh4	4_BRICKPILE
-
-// A Bear's Winter: Poacher's Arrows from the Cave Bears (quest_db.yml), then Old Greyback without its roar catching
-// the player (A1BearDone, set by F_WolfKill).
-a1_fild03,150,95,4	script	Old Trapper	4_M_DEWOLDMAN,{
-	mes "[Old Trapper]";
-	if (checkquest(91064) == -1 && !callfunc("F_WolfSide")) {
-		mes "Hm. Go and see the captain first. Then we'll talk about bears.";
-		close;
-	}
-	switch (checkquest(91064)) {
-	case -1:
-		mes "I trapped these hills for thirty years. Then one winter I found a bear in one of my snares, half dead, " +
-			"and I let it go. That was Old Greyback. I haven't set a snare since.";
-		mes "The poachers shoot the bears now. Pull 5 of their arrows out of the Cave Bears, so they heal clean. Then " +
-			"beat Greyback without letting its roar catch you. Show it you're quicker than any poacher.";
-		mes "^777777(" + callfunc("F_PowerLine", 22, 26) + ")^000000";
-		next;
-		if (select("I'll do it:Not now") == 2)
-			close;
-		setquest 91064;
-		mes "[Old Trapper]";
-		mes "It rears up before it roars. When it stands, you run.";
-		close;
-	case 1:
-		if (F_Have(60383) < 5 || !A1BearDone) {
-			mes "5 " + getitemname(60383) + "s, and Greyback beaten without its roar catching you. You have " +
-				F_Have(60383) + " arrows" + (A1BearDone ? ", and Greyback's done." : ".");
-			if (F_Have(60383) < 5)
-				mes "Get the arrows first. Greyback only counts after.";
-			close;
-		}
-		callfunc "F_SideDone", 91064, "#WolfLegacy", 32, 100, "A Bear's Winter";
-		F_Take(60383, 5);	// Poacher's Arrow
-		mes "Never touched you? Ha! Old Greyback's met its match. Here, my old vest. I won't be needing it.";
-		getexp 3600, 2400;
-		getitem 60389, 1;	// Trapper's Bearhide Vest
-		close;
-	default:
-		mes "Greyback came down to the stream yesterday. Looked right at me. I think it remembers.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91064) == -1 && F_WolfSide()";
-	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91064) == 1 && F_Have(60383, 1) >= 5 && A1BearDone";
-	end;
-}

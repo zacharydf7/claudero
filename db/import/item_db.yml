@@ -14265,6 +14265,97 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Costumes from Act 1's quests (#345)
+  - Id: 60895
+    AegisName: C_Molecatchers_Goggles
+    Name: "Costume Molecatcher's Goggles"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 10
+  - Id: 60896
+    AegisName: C_Ladys_Garland
+    Name: "Costume Lady's Garland"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 5
+  - Id: 60897
+    AegisName: C_Burglars_Mask
+    Name: "Costume Burglar's Mask"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 50
+  - Id: 60898
+    AegisName: C_Wicks_Bandana
+    Name: "Costume Wick's Bandana"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 61
+  - Id: 60899
+    AegisName: C_Coiled_Adder
+    Name: "Costume Coiled Adder"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 1258
+  - Id: 60900
+    AegisName: C_Not_an_Eel
+    Name: "Costume Not an Eel"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 844
+  - Id: 60901
+    AegisName: C_Tansys_Friend
+    Name: "Costume Tansy's Friend"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 631
+  - Id: 60902
+    AegisName: C_Counsels_Eyeglass
+    Name: "Costume Counsel's Eyeglass"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 807
+  - Id: 60903
+    AegisName: C_Pilgrims_Lantern
+    Name: "Costume Pilgrim's Lantern"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Mid: true
+    ArmorLevel: 1
+    View: 2378
+  - Id: 60904
+    AegisName: C_Kappas_Water_Lily
+    Name: "Costume Kappa's Water Lily"
+    Type: Armor
+    Weight: 0
+    Locations:
+      Costume_Head_Top: true
+    ArmorLevel: 1
+    View: 312
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -43348,6 +43439,185 @@ Body:
       bonus bAllStats,3;
       bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Dark,5;
       autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61842
+    AegisName: Wardens_Walking_Boots
+    Name: Warden's Walking Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 8
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61843
+    AegisName: Hales_Good_Straw_Hat
+    Name: Hale's Good Straw Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 146
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61844
+    AegisName: Bryonys_Five_Petal_Brooch
+    Name: Bryony's Five-Petal Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bAtkRate,2*@charge61844; bonus bMatkRate,2*@charge61844;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61845
+    AegisName: Glowfly_Queens_Mantle
+    Name: Glowfly Queen's Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 25
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMdef,3;
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEff,Eff_Sleep,800;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61846
+    AegisName: Blasting_Foremans_Goggles
+    Name: Blasting Foreman's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 18
+    Refineable: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bHit,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61847
+    AegisName: Cloak_of_the_Ninth_Wolf
+    Name: Cloak of the Ninth Wolf
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bAtkRate,3; bonus bMatkRate,3;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61848
+    AegisName: Kessas_Soup_Kettle
+    Name: Kessa's Soup Kettle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 318
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus2 bSubEle,Ele_Water,5;
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus2 bAddEffWhenHit,Eff_Freeze,1500;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61849
+    AegisName: Runners_Drum
+    Name: Runner's Drum
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Refineable: true
+    View: 1823
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61850
+    AegisName: Thales_Cast_off_Robe
+    Name: Thale's Cast-off Robe
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bMaxHPrate,4;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61850; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -100460,6 +100730,423 @@ Body:
       bonus bAllStats,3;
       bonus2 bAddEle,Ele_Undead,5; bonus2 bAddEle,Ele_Dark,5; bonus2 bMagicAddEle,Ele_Undead,5; bonus2 bMagicAddEle,Ele_Dark,5;
       autobonus2 "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; bonus bNoKnockback; }",100,8000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_BLESSING; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688421
+    AegisName: Wardens_Walking_Boots_S1
+    Original: Wardens_Walking_Boots
+    Name: Warden's Walking Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 8
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688422
+    AegisName: Wardens_Walking_Boots_S2
+    Original: Wardens_Walking_Boots
+    Name: Warden's Walking Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 8
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 8
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,2; bonus bFlee,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688431
+    AegisName: Hales_Good_Straw_Hat_S1
+    Original: Hales_Good_Straw_Hat
+    Name: Hale's Good Straw Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 146
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688432
+    AegisName: Hales_Good_Straw_Hat_S2
+    Original: Hales_Good_Straw_Hat
+    Name: Hale's Good Straw Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 146
+    EquipLevelMin: 10
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2; bonus bDex,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688441
+    AegisName: Bryonys_Five_Petal_Brooch_S1
+    Original: Bryonys_Five_Petal_Brooch
+    Name: Bryony's Five-Petal Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bAtkRate,2*@charge61844; bonus bMatkRate,2*@charge61844;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688442
+    AegisName: Bryonys_Five_Petal_Brooch_S2
+    Original: Bryonys_Five_Petal_Brooch
+    Name: Bryony's Five-Petal Brooch
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 12
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAllStats,1;
+      bonus bAtkRate,2*@charge61844; bonus bMatkRate,2*@charge61844;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688451
+    AegisName: Glowfly_Queens_Mantle_S1
+    Original: Glowfly_Queens_Mantle
+    Name: Glowfly Queen's Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 25
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMdef,3;
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEff,Eff_Sleep,800;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688452
+    AegisName: Glowfly_Queens_Mantle_S2
+    Original: Glowfly_Queens_Mantle
+    Name: Glowfly Queen's Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 25
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMdef,3;
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEff,Eff_Sleep,800;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688453
+    AegisName: Glowfly_Queens_Mantle_S3
+    Original: Glowfly_Queens_Mantle
+    Name: Glowfly Queen's Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 25
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 15
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2; bonus bMdef,3;
+      bonus2 bResEff,Eff_Sleep,10000;
+      bonus2 bAddEff,Eff_Sleep,800;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688461
+    AegisName: Blasting_Foremans_Goggles_S1
+    Original: Blasting_Foremans_Goggles
+    Name: Blasting Foreman's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 18
+    Refineable: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bHit,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688462
+    AegisName: Blasting_Foremans_Goggles_S2
+    Original: Blasting_Foremans_Goggles
+    Name: Blasting Foreman's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 18
+    Refineable: true
+    Defense: 4
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,2; bonus bHit,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688471
+    AegisName: Cloak_of_the_Ninth_Wolf_S1
+    Original: Cloak_of_the_Ninth_Wolf
+    Name: Cloak of the Ninth Wolf
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bAtkRate,3; bonus bMatkRate,3;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688472
+    AegisName: Cloak_of_the_Ninth_Wolf_S2
+    Original: Cloak_of_the_Ninth_Wolf
+    Name: Cloak of the Ninth Wolf
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 22
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bAtkRate,3; bonus bMatkRate,3;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688481
+    AegisName: Kessas_Soup_Kettle_S1
+    Original: Kessas_Soup_Kettle
+    Name: Kessa's Soup Kettle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 318
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus2 bSubEle,Ele_Water,5;
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus2 bAddEffWhenHit,Eff_Freeze,1500;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688482
+    AegisName: Kessas_Soup_Kettle_S2
+    Original: Kessas_Soup_Kettle
+    Name: Kessa's Soup Kettle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 4
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 318
+    EquipLevelMin: 24
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus2 bSubEle,Ele_Water,5;
+      bonus2 bResEff,Eff_Freeze,10000;
+      bonus2 bAddEffWhenHit,Eff_Freeze,1500;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688491
+    AegisName: Runners_Drum_S1
+    Original: Runners_Drum
+    Name: Runner's Drum
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Refineable: true
+    View: 1823
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688492
+    AegisName: Runners_Drum_S2
+    Original: Runners_Drum
+    Name: Runner's Drum
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 26
+    Refineable: true
+    View: 1823
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,2;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688501
+    AegisName: Thales_Cast_off_Robe_S1
+    Original: Thales_Cast_off_Robe
+    Name: Thale's Cast-off Robe
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bMaxHPrate,4;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61850; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688502
+    AegisName: Thales_Cast_off_Robe_S2
+    Original: Thales_Cast_off_Robe
+    Name: Thale's Cast-off Robe
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 10
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 28
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bMaxHPrate,4;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61850; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";

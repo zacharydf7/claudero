@@ -1,5 +1,5 @@
 # Wolfrun Hills
-Updated: 2026-12-27
+Updated: 2027-01-01
 Maps: a1_fild03
 
 The hills of wolves and poachers, step by step: the Wolfrun Hunt, every side quest, the Moonrise Hunt, the Poacher Chief, Old
@@ -7,9 +7,9 @@ Greyback and the Pack Leader. What each choice gives, and where the crate and th
 
 :::fold The short version
 - Go at level 20 to 26.
-- Take the **Wolfrun Hunt** from the Ranger Captain at 86, 368. It leads you through every part of the hills.
+- Take **The Wolfrun Hunt** from the Ranger Captain at 86, 368. It leads you through every part of the hills.
 - Hill Wolves fight as a pack. Pull one, and the rest come running.
-- After her first two tasks, or at level 20, six more quests open up.
+- After her first task, or at level 20, Wren has a quest for you that ends with a pet.
 - Be here at half past the hour. The Moonrise Hunt lasts 20 minutes and gives you more EXP, drops and Moon Tokens.
 :::
 
@@ -28,48 +28,45 @@ next to the Waypoint at 90, 374, and the way from [Spore Hollow](/wiki/hollow) a
 
 ## The Wolfrun Hunt
 
-The Ranger Captain is at 86, 368. The seven tasks come one at a time.
+The Ranger Captain is at 86, 368, and has work for you from level 18. The five tasks come one at a time.
 
-### Part 1: Thin and Desperate
+### Part 1: Snares
 
-Defeat 15 Hill Wolves. They're all over the middle of the hills and on the western slopes. You get 10 Medium Health Potions.
+1. Defeat 8 Hill Wolves. They're all over the middle of the hills and on the western slopes.
+2. Break 6 snares. Six are along the trails: at 170, 188, at 150, 175, at 185, 178, at 120, 225, at 198, 228 and at 95, 160.
+   Your minimap marks them, and you can break each of them once an hour. Every hidden snare that catches you counts too, and
+   so does every snare line you cut in a Moonrise Hunt.
 
-### Part 2: Snares
+You get a piece of gear for your class and a Magnifier.
 
-Bring 10 Snare Wires from the Poachers and Poacher Trappers at their camp, around 220, 122. You get a piece of gear for your class
-and a Magnifier.
+### Part 2: The Old Cairn
 
-### Part 3: The Old Cairn
+1. Defeat 5 Cairn Golems around 82, 125.
+2. Rebuild the three fallen cairns, at 60, 130, at 140, 160 and at 99, 251. Click one and wait 4 seconds.
+3. Read the Old Cairn among the golems, at 76, 128.
 
-1. Defeat 10 Cairn Golems around 82, 125.
-2. Read the Old Cairn among them, at 76, 128.
+You get 10 Elemental Converters (Fire) and a Bubble Gum. The Hill Wolves, the Cave Bears, Old Greyback and the Pack Leader
+are all Earth, so use the converters there.
 
-You get 10 Elemental Converters (Fire). The Hill Wolves, the Cave Bears, Old Greyback and the Pack Leader are all
-Earth, so use them there.
-
-### Part 4: Greyback's Cave
+### Part 3: Greyback's Cave
 
 1. Defeat [Old Greyback](#old-greyback).
 2. Search its den, at 128, 42.
 
-You get an Oridecon.
+You get an Oridecon and a Battle Manual.
 
-### Part 5: The Chief's Bounty
+### Part 4: The Chief's Bounty
 
 1. Defeat [the Poacher Chief](#poacher-chief).
 2. Open the strongbox in his tent, at 226, 128.
 
 You get a Silver Key.
 
-### Part 6: The Wolf Den
+### Part 5: The Howling Crown
 
-Defeat 20 Hill Wolves. The ones on the way to the standing stones count, so do it while you go there. You get 5 Large Health
-Potions.
-
-### Part 7: The Howling Crown
-
-Defeat [the Pack Leader](#pack-leader), then go to her and decide what becomes of her. You get a Silver Key, an Album Page
-and, once for your account, 1,000 Legacy XP.
+Defeat [the Pack Leader](#pack-leader), then go to her and decide what becomes of her. You get the unique **Cloak of the
+Ninth Wolf**, a Silver Key, an Album Page and, once for your account, 1,000 Legacy XP. In the cloak, each kill has a 15%
+chance to call a wolf that fights for you for 20 seconds.
 
 ## Poacher Chief
 
@@ -84,7 +81,8 @@ He always drops a Chief's Hunting Horn. For 10 minutes after he falls, everybody
 
 ## Old Greyback
 
-It's in the bears' bowl in the south, around 136, 50, and comes back 15 minutes after it falls. It's level 24 and Earth, so use Fire.
+It's in the bears' bowl in the south, around 136, 50, and comes back 15 minutes after it falls. It's level 24 and Earth, so
+use Fire.
 
 1. Every 15 seconds it rears up on its hind legs. Get 4 cells away within 2 seconds, or its roar stuns you.
 2. Below half its HP it calls two Cave Bears.
@@ -94,8 +92,8 @@ It always drops a Greyback Claw.
 
 ## Pack Leader
 
-She's at the Howling Crown, the ring of standing stones in the northeast, around 230, 258. She comes back 15 to 20 minutes after she
-falls. She's level 26 and Earth, so use Fire.
+She's at the Howling Crown, the ring of standing stones in the northeast, around 230, 258. She comes back 15 to 20 minutes
+after she falls. She's level 26 and Earth, so use Fire.
 
 1. **At first** she howls for three Hill Wolves every 20 seconds, unless three of hers are still alive. Every 12 seconds she
    crouches: move two steps within a second, or she lands on you and takes 20% of your Max HP.
@@ -112,10 +110,7 @@ The Camp Elder in Hunter's Rest wants her beaten too, for the story quest **The 
 After your first win she lies at the heart of the Crown, at 232, 262. Each character decides once.
 
 :::spoiler What each choice gives
-| What you do | What you get |
-| --- | --- |
-| Pull out the arrowhead and let her go | **Moonfang Pendant**: 5% more damage against Demi-Humans, 5% less damage from Brutes |
-| Take her pelt for the bounty | **Pack Leader's Mantle**: 5% more damage against Brutes, Max HP +3% |
+Pull out the arrowhead and let her go, and you get the title Wolf Friend. Take her pelt for the bounty, and it's Wolfsbane.
 :::
 
 The hunt pays the same either way.
@@ -125,7 +120,8 @@ The hunt pays the same either way.
 It starts every hour, at half past, and lasts 20 minutes.
 
 - Monsters give 20% more base EXP and drop their items 20% more often.
-- Eight more poachers are out, at the camp and on the trail northwest of it, and two packs of eight wolves run through the hills.
+- Eight more poachers are out, at the camp and on the trail northwest of it, and two packs of eight wolves run through the
+  hills.
 - Five pup cages and ten snare lines come up, always at the same spots.
 
 Clear one kind, whichever is closer to you:
@@ -136,74 +132,20 @@ Clear one kind, whichever is closer to you:
 | All 5 | All 10 | 1 more |
 
 - **Pup cages:** at 218, 130, at 240, 150, at 168, 180, at 128, 62 and at 80, 300.
-- **Snare lines:** at 205, 124, at 235, 140, at 160, 190, at 140, 225, at 100, 230, at 75, 280, at 45, 195, at 110, 140, at 150, 80 and
-  at 190, 330.
+- **Snare lines:** at 205, 124, at 235, 140, at 160, 190, at 140, 225, at 100, 230, at 75, 280, at 45, 195, at 110, 140, at
+  150, 80 and at 190, 330.
 
 The Quartermaster takes 5 tokens for a Silver Key, or 20 for a Costume Wolf Pup Hat.
 
 ## Side quests
 
-The first six open up after the first two parts of the hunt, or at level 20. Each of them gives 100 Legacy XP too, once for your
-account. The other three are there from the start, and three of the six come from the same people.
-
-### Snares and Snarls
-
-The Ranger Scout is at 151, 199. Break 15 snares:
-
-- Six are along the trails: at 170, 188, at 150, 175, at 185, 178, at 120, 225, at 198, 228 and at 95, 160. You can break each
-  of them once an hour.
-- Every snare line you cut in a Moonrise Hunt counts, and there are ten of them.
-- So does every hidden snare that catches you.
-
-You get the Ranger's Boots (AGI +1, FLEE +5).
-
 ### The Lost Pups
 
-Wren is at 80, 373. Free 5 pups. Defeat [the Poacher Chief](#poacher-chief) and open the three cages at his camp, at 214, 126, at
-222, 118 and at 230, 126. Do it again when he's back, or open two cages during a Moonrise Hunt. You get a Baby Desert Wolf's egg,
-which hatches into a pet.
+Wren is at 80, 373. She has this one for you after the first part of the hunt, or at level 20. Free 3 pups. Defeat [the
+Poacher Chief](#poacher-chief) and open the three cages at his camp, at 214, 126, at 222, 118 and at 230, 126. The cages of
+a Moonrise Hunt count too, and so do the trapped pups you come across.
 
-### Stones of the Fallen
-
-It's the Stonecutter's second quest, after [Mending the Cairns](#mending-the-cairns). Bring 15 Cairn Shards from the Cairn Golems
-and rebuild five cairns with 3 each: at 60, 130, at 140, 160, at 99, 251, at 175, 311 and at 239, 139. You get the Cairnstone Amulet
-(VIT +2).
-
-### Feathers on the Wind
-
-It's the Fletcher's second quest, after [the Fletcher's Order](#the-fletchers-order). Bring 20 Crag Plumes from the Crag Condors, on
-the crags around 190, 340 or the ridge around 245, 157. You get 500 Plume-fletched Arrows.
-
-### A Bear's Winter
-
-The Old Trapper is at 150, 95.
-
-1. Collect 5 Poacher's Arrows from the Cave Bears. Have all five before you go on.
-2. Defeat [Old Greyback](#old-greyback) without its roar catching you once. When it rears up, run. If it catches you, try again
-   with the next one.
-
-You get the Trapper's Bearhide Vest (Max HP +5%, 5% less damage from Brutes).
-
-### The Chief's Ledger
-
-It's the Game Warden's second quest, after [Poachers in the Hills](#poachers-in-the-hills). Defeat [the Poacher
-Chief](#poacher-chief) three times. He drops a Ledger Page each time. You get the Poacher's Bandolier, which lets you carry 150 more
-weight.
-
-### The Fletcher's Order
-
-The Fletcher is at 83, 377. Bring 20 Wolf Claws and 10 Bear's Footskins from these hills, and 15 Resin from the Withered Willows and
-Hollow Elders in the Hangman's Grove. You get a Socket Shard and 8,000 zeny.
-
-### Poachers in the Hills
-
-The Game Warden is at 94, 378. Defeat 4 Poachers, 6 Poacher Trappers and [the Poacher Chief](#poacher-chief). You get 2 Growth
-Shards, 5 Medium Health Potions and 6,000 zeny.
-
-### Mending the Cairns
-
-The Stonecutter is at 96, 372. Bring 4 Cairn Shards from the Cairn Golems. You get a piece of gear for your class, a Magnifier and
-3,000 zeny.
+You get a pet: a Baby Desert Wolf's egg and the Pet Incubator that hatches it. Once for your account, there's 100 Legacy XP too.
 
 ## The Quartermaster's gear
 
@@ -222,22 +164,24 @@ He's at 97, 365.
 
 ## What finds you
 
-Every 4 to 7 minutes something happens near you that only you can see. Two are worth stopping for, and you have a minute to click:
+Every 4 to 7 minutes something happens near you that only you can see. Two are worth stopping for, and you have a minute to
+click:
 
 - **A Trapped Pup** gives you 5% more FLEE for 5 minutes and counts for The Lost Pups.
 - **A Cairnstone** gives you VIT +2 for 5 minutes, once an hour.
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
-crate is empty.
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the
+quest, the crate is empty.
 
 :::spoiler The Lost Caravan's crate
-At 226, 276, at the north end of the Howling Crown. Three Hill Wolves may jump you when you open it, and the Pack Leader is close.
+At 226, 276, at the north end of the Howling Crown. Three Hill Wolves may jump you when you open it, and the Pack Leader is
+close.
 :::
 
 :::spoiler The Treasure Chest
-At 108, 72, at 156, 387 (near the way to Mossgate Gardens), at 213, 208 (by the pond in the east) or at 19, 181.
+At 102, 70, at 188, 351 (in the north), at 250, 130 (east of the poachers' camp) or at 52, 231.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

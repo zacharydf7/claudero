@@ -50,15 +50,13 @@ He drops the Black Hood, a garment for dodging, and nobody else does.
 
 Magistrate Thale, in the middle of the village, wants the dead to stop complaining. There are five tasks: hear them
 out, read his ledger, walk the last walk past the trees to the gallows, beat the Hangman, and decide what happens to the
-magistrate. Your verdict also decides your reward:
-
-- **The rope:** Thale's Chain of Office, with STR +1, VIT +1 and 5% more damage against Demihuman monsters.
-- **The book:** The Names, Read Out, with INT +1, DEX +1 and 20% resistance to Curse.
+magistrate. Your verdict also decides your title. Either way his robe is yours: a unique garment that shields you when
+you're hurt.
 
 ## Side quests
 
 - **A Tree With Nobody In It**, from Tansy in the southwest: hang a swing on the one tree that nobody was ever hanged
-  from. There are three to choose from, so look at them properly. It takes 4 Decomposed Ropes and 5 Shroud Scraps, and
-  gives Tansy's Good Knot (AGI +1, VIT +1, 5% less damage from Shadow attacks).
+  from. There are three to choose from, so look at them properly. It takes 2 Decomposed Ropes and 3 Shroud Scraps, and
+  pays with a costume, Tansy's Friend.
 - **Exhibits**, from Barnaby Strix, Esq., in the far east: find the five exhibits hidden around the edges of the grove,
-  for Counsel's Eyeglass (INT +1, DEX +1, 5% more damage against Demon monsters).
+  for a costume, Counsel's Eyeglass.

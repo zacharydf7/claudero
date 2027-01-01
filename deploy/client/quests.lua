@@ -1,17 +1,17 @@
 -- The server's own quests (db/import/quest_db.yml), appended to the translation's quest list by deploy/build-patch.py.
 
--- Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90004 to 90012, in moonlit_hollows.txt)
+-- Act 1 (npc/custom/act1_quests.txt; the Moonlit Vigil, 90006 to 90012, in moonlit_hollows.txt)
 QuestInfoList[90001] = {
 	Title = "The Road Out",
 	Description = {
-		"The Camp Elder wants the road south of Hunter's Rest made safe. Defeat 20 monsters on Greenwood Road, then return to the Camp Elder."
+		"The Camp Elder wants the road south of Hunter's Rest made safe. Defeat 10 monsters on Greenwood Road, then return to the Camp Elder."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[90002] = {
 	Title = "The Rotwood Den",
 	Description = {
-		"Something has made a nest of the cave west of Spore Hollow. Defeat 50 monsters in the Rotwood Den, then return to the Camp Elder."
+		"Something has made a nest of the cave west of Spore Hollow. Defeat 25 monsters in the Rotwood Den, then return to the Camp Elder."
 	},
 	Summary = "Rotwood Den"
 }
@@ -22,85 +22,36 @@ QuestInfoList[90003] = {
 	},
 	Summary = "Wolfrun Hills"
 }
-QuestInfoList[90004] = {
+QuestInfoList[90006] = {
 	Title = "Missing Pilgrims",
 	Description = {
-		"Pilgrims who went down into the Moonlit Hollows, past the Haunted Woods, haven't come back. Talk to Sister Avel at Pilgrim's Rest, just inside the Hollows' entrance."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[90005] = {
-	Title = "Lights in the Water",
-	Description = {
-		"Sister Avel's missing pilgrims went down along the water of the Hollows' flooded cave. Defeat 30 Moon Jellies and 20 Mire Kappas, ask the Kappa Elder on his island in the kappas' pool about the pilgrims, then return to Sister Avel."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[90006] = {
-	Title = "The Dragonfly",
-	Description = {
-		"A Giant Dragonfly hunts over the water of the flooded cave. Defeat it, stepping aside when its wings buzz louder, then return to Sister Avel."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[90007] = {
-	Title = "The Roll Call",
-	Description = {
-		"The pilgrims' trail leads down to the sunken gaol. Defeat 30 Drowned Prisoners and 30 Chained Mourners, ask the Ghostly Clerk in the cell block about the pilgrims, then return to Sister Avel."
+		"Seven pilgrims went down into the Moonlit Hollows, past the Haunted Woods, and haven't come back. Sister Avel at Pilgrim's Rest, just inside the entrance, knows more. In the flooded cave, defeat 15 Moon Jellies, 10 Mire Kappas and the Giant Dragonfly, and ask the Kappa Elder, on his island in the kappas' pool, about the pilgrims. Then return to Sister Avel. When the Dragonfly's wings buzz louder, step aside."
 	},
 	Summary = "Moonlit Hollows"
 }
 QuestInfoList[90008] = {
-	Title = "The Watch Post",
+	Title = "The Roll Call",
 	Description = {
-		"The Deadeye Warden watches over the gaol. Defeat it, breaking its line of sight when it takes aim, then return to Sister Avel."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[90009] = {
-	Title = "The Moon Cult",
-	Description = {
-		"Defeat 40 Moon Acolytes in the moon shrine, then bring Sister Avel 10 Moonstone Chips from the Moonstone Sentinels."
+		"The pilgrims were taken down into the Hollows' gaol. Defeat 15 Drowned Prisoners, 15 Chained Mourners and the Deadeye Warden, and ask the Ghostly Clerk, in the gaol's west, whether anyone wrote the pilgrims down. Then return to Sister Avel. When the Warden takes aim, get a wall between you."
 	},
 	Summary = "Moonlit Hollows"
 }
 QuestInfoList[90010] = {
 	Title = "The Shrine Seal",
 	Description = {
-		"The Crypt Warden carries the Shrine Seal, which opens the door to the Lady's court. Defeat it and take the seal."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[90011] = {
-	Title = "The Court",
-	Description = {
-		"Defeat 30 Moon Foxes and 20 Lady's Sworn in the Lady's court, find Brother Oren by the tea house in the southwest, then return to Sister Avel."
+		"The Lady's court is sealed, and the Crypt Warden in the moon cult's shrine carries the seal. Defeat 20 Moon Acolytes and the Crypt Warden, and the door to the court opens for you."
 	},
 	Summary = "Moonlit Hollows"
 }
 QuestInfoList[90012] = {
 	Title = "The Moonlit Lady",
 	Description = {
-		"Defeat the Moonlit Lady in her court, in the north-west of the fourth floor, then tell the ranger captain at Pilgrim's Rest."
+		"The Moonlit Lady keeps the pilgrims in her court, to dance for her forever. Find Brother Oren, who hides by the tea house in the court's southwest, and defeat 15 Moon Foxes, 10 Lady's Sworn and the Moonlit Lady. Then tell the ranger captain at Pilgrim's Rest. Sister Avel owes you a reward for the Shrine Seal."
 	},
 	Summary = "Moonlit Hollows"
 }
 
 -- Act 1's side quests (npc/custom/act1_side.txt)
-QuestInfoList[91001] = {
-	Title = "Spoiled Rations",
-	Description = {
-		"The Camp Cook's rations have spoiled. Bring her 10 Savage Meat from the Hedge Piglets of Greenwood Road or the Brook Toads of Fallowfield Farms, off its west side."
-	},
-	Summary = "Greenwood Road"
-}
-QuestInfoList[91002] = {
-	Title = "The Herbalist's Satchel",
-	Description = {
-		"The Herbalist needs spores for his remedies. Bring him 20 Mushroom Spores and 10 Poison Spores from Spore Hollow and the Rotwood Den."
-	},
-	Summary = "Spore Hollow"
-}
 QuestInfoList[91003] = {
 	Title = "The Lost Caravan",
 	Description = {
@@ -129,26 +80,12 @@ QuestInfoList[91006] = {
 	},
 	Summary = "Haunted Woods"
 }
-QuestInfoList[91007] = {
-	Title = "The Fletcher's Order",
-	Description = {
-		"The Fletcher needs bow materials. Bring her 20 Wolf Claws, 10 Bear's Footskins and 15 Resin from Wolfrun Hills and the Hangman's Grove, north of the Haunted Woods."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91008] = {
+QuestInfoList[91017] = {
 	Title = "The Lost Expedition",
 	Description = {
-		"An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache."
+		"An expedition into the Moonlit Hollows never came back. Find the journal pages on its three fallen explorers, one on each of the first three floors, and follow the last page to the expedition's cache. Then return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods."
 	},
 	Summary = "Moonlit Hollows"
-}
-QuestInfoList[91017] = {
-	Title = "The Crypt Warden",
-	Description = {
-		"The expedition's last journal page tells of something singing deep in the crypt. The Scholar thinks it is the crypt's warden, which comes to the north-west halls of the Moonlit Hollows' third floor every 20 to 30 minutes. Defeat it and return to the Scholar at the Moonlit Hollows' entrance in the Haunted Woods."
-	},
-	Summary = "Moonlit Hollows F3"
 }
 QuestInfoList[91018] = {
 	Title = "The Falling Star",
@@ -179,73 +116,45 @@ QuestInfoList[91021] = {
 	Summary = "Emberfall"
 }
 -- Greenwood Road's (npc/custom/greenwood.txt)
-QuestInfoList[91022] = {
-	Title = "First Steps: The Gate",
-	Description = {
-		"Defeat 10 Dew Slimes by the camp's gate and along Greenwood Road, then return to the Trail Warden by the gate."
-	},
-	Summary = "Greenwood Road"
-}
 QuestInfoList[91023] = {
 	Title = "First Steps: One at a Time",
 	Description = {
-		"Defeat 10 Hedge Piglets in the meadows in the south of Greenwood Road, then return to the Trail Warden. Their friends come to help, so fight one at a time."
-	},
-	Summary = "Greenwood Road"
-}
-QuestInfoList[91024] = {
-	Title = "First Steps: Elements",
-	Description = {
-		"Defeat 10 Dust Moths in the flower fields in the middle of Greenwood Road, then return to the Trail Warden. They're Wind, so Earth hurts them most."
+		"The Trail Warden at the camp's gate teaches new hunters their first steps. Defeat 5 Dew Slimes around the gate and 5 Hedge Piglets in the southern meadows, one at a time: hit one and the others nearby help it. Then return to him."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91025] = {
 	Title = "First Steps: A Nasty Sting",
 	Description = {
-		"Bring the Trail Warden 5 Nettle Stingers from the Nettle Wasps around the hives, up the west side of Greenwood Road. He'll show you how to cure poison."
-	},
-	Summary = "Greenwood Road"
-}
-QuestInfoList[91026] = {
-	Title = "First Steps: The Warden's Whistle",
-	Description = {
-		"A Grove Monkey has run off with the Trail Warden's whistle. Get it back from the monkeys at the woodland's edge, in the north of Greenwood Road."
+		"Every element has a weakness, and every poison has a cure. Defeat 5 Dust Moths in the flower fields in the middle of Greenwood Road, and bring the Trail Warden 3 Nettle Stingers from the wasps around the hives in the west. He shows you what to do about poison."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91027] = {
 	Title = "First Steps: Stand Aside",
 	Description = {
-		"Defeat the Old Tusker in the meadow in the southeast of Greenwood Road, then return to the Trail Warden. When he paws the ground, step aside."
+		"A Grove Monkey in the north of Greenwood Road has the Trail Warden's whistle: get it back. And defeat the Old Tusker in the meadow in the southeast, stepping aside when he paws the ground. Then return to the Trail Warden."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91028] = {
 	Title = "First Steps: The Briar Matron",
 	Description = {
-		"Defeat the Briar Matron in the thorns in the northeast of Greenwood Road, then return to the Trail Warden. Bring Green Herbs."
+		"Bring Green Herbs, and defeat the Briar Matron in the thorns in the northeast of Greenwood Road. Then return to the Trail Warden. He has his old boots for whoever beats her."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91029] = {
 	Title = "Hive Trouble",
 	Description = {
-		"Nettle Wasps have taken the Beekeeper's hives on Greenwood Road. Defeat 30 of them and smoke out the three marked hives, then return to her."
-	},
-	Summary = "Greenwood Road"
-}
-QuestInfoList[91030] = {
-	Title = "Monkey Business",
-	Description = {
-		"The Grove Monkeys in the north of Greenwood Road stole the Trinket Seller's stock. Get back 5 Stolen Trinkets from them."
+		"Nettle Wasps have taken the Beekeeper's hives on Greenwood Road. Defeat 15 of them and smoke out the three marked hives, then return to her."
 	},
 	Summary = "Greenwood Road"
 }
 QuestInfoList[91032] = {
 	Title = "Lucky Charm",
 	Description = {
-		"Tam, by the camp's gate on Greenwood Road, wants to make you a charm. Catch 3 Lucky Hares and bring him 3 Clovers."
+		"Tam, by the camp's gate on Greenwood Road, wants a friend for his Lucky Hare. Catch 3 of them and bring him 3 Clovers, and one of her babies is yours."
 	},
 	Summary = "Greenwood Road"
 }
@@ -256,53 +165,25 @@ QuestInfoList[91033] = {
 	},
 	Summary = "Greenwood Road"
 }
-QuestInfoList[91034] = {
-	Title = "The Tusker's Grudge",
-	Description = {
-		"Defeat the Old Tusker on Greenwood Road without his charge ever hitting you, then return to the Old Hunter. If the charge hits you, wait for him to come back."
-	},
-	Summary = "Greenwood Road"
-}
 -- Spore Hollow's (npc/custom/spore_hollow.txt)
 QuestInfoList[91035] = {
 	Title = "The Survey: Sleepy Spores",
 	Description = {
-		"Bring the Mycologist 10 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91036] = {
-	Title = "The Survey: A Bad Bite",
-	Description = {
-		"Defeat 15 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and throw off poison three times while you are there. Green Herbs cure it. Then return to the Mycologist."
+		"Bring the Mycologist 8 Spore Caps from the Capspores around the entrance of Spore Hollow. Their puff puts you to sleep, so drink a Wakeful Tonic first. Then lie down in the Sleepy Hermit's ring of caps in the east and tell him what you dreamed."
 	},
 	Summary = "Spore Hollow"
 }
 QuestInfoList[91037] = {
-	Title = "The Survey: Let Them Scream",
+	Title = "The Survey: Bites and Screams",
 	Description = {
-		"Defeat 10 Shriekroots in the root tangle in the south of Spore Hollow, then return to the Mycologist. Their scream stuns, so let them scream before you step in."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91038] = {
-	Title = "The Survey: Hard Shells",
-	Description = {
-		"Defeat 5 Pearl Snails in the spring in the middle of Spore Hollow, then return to the Mycologist. Magic slips right through their shells."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91039] = {
-	Title = "The Survey: Out of the Dark",
-	Description = {
-		"Bring the Mycologist 10 Bat Wings from the Hollow Bats in the west of Spore Hollow. They are Dark, so Holy hurts them most."
+		"Defeat 8 Rot Roaches among the rotting logs of Spore Hollow, in the north and the southeast, and 5 Shriekroots in the root tangle in the south, then return to the Mycologist. The roaches' bite is poison, and Green Herbs cure it. The Shriekroots' scream stuns, so let them scream before you step in."
 	},
 	Summary = "Spore Hollow"
 }
 QuestInfoList[91040] = {
 	Title = "The Survey: The Bloodwing",
 	Description = {
-		"Defeat the Bloodwing by the sinkhole in the west of Spore Hollow, then return to the Mycologist. When it screeches, step off your spot."
+		"Defeat 3 Pearl Snails in the spring in the middle of Spore Hollow and band 5 Hollow Bats in the west: get a kit from the Bat-Watcher there and use it beside them. Then defeat the Bloodwing by the sinkhole in the west, and return to the Mycologist. When it screeches, step off your spot."
 	},
 	Summary = "Spore Hollow"
 }
@@ -316,35 +197,7 @@ QuestInfoList[91041] = {
 QuestInfoList[91042] = {
 	Title = "Lights in the Dark",
 	Description = {
-		"Light the five dead lanterns along the paths of Spore Hollow with 4 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91043] = {
-	Title = "Pearls of the Spring",
-	Description = {
-		"Defeat 10 Pearl Snails in the spring in the middle of Spore Hollow and bring Nerina 5 Pearl Shells."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91044] = {
-	Title = "Quiet, Please",
-	Description = {
-		"Defeat 20 Shriekroots in the south of Spore Hollow, then return to the Wandering Bard. Their scream stuns, so let them scream before you step in."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91045] = {
-	Title = "Sweet Dreams",
-	Description = {
-		"Bring the Sleepy Hermit in Spore Hollow 15 Spore Caps. Then let a Capspore put you to sleep, and tell him what you dreamed. They will not do it during a Glow Bloom."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91046] = {
-	Title = "Bat Census",
-	Description = {
-		"Get Hollow Bats in the west of Spore Hollow below 30% of their HP, then use the Banding Kit beside them. Band ten, defeat the Bloodwing, and return to the Bat-Watcher."
+		"Light the five dead lanterns along the paths of Spore Hollow with 2 Glowdust each, then return to the Lamplighter by the entrance. Glowflies drop Glowdust."
 	},
 	Summary = "Spore Hollow"
 }
@@ -363,13 +216,6 @@ QuestInfoList[91048] = {
 	},
 	Summary = "Haunted Woods"
 }
-QuestInfoList[91049] = {
-	Title = "The Woodsman's Axe",
-	Description = {
-		"Take the woodcutter's axe back from the Lost Woodsmen of the Haunted Woods and cut down 20 Withered Willows, around his cabin or in the Hangman's Grove. Then return to the woodcutter's ghost at his cabin in the west."
-	},
-	Summary = "Haunted Woods"
-}
 QuestInfoList[91050] = {
 	Title = "Follow the Candles",
 	Description = {
@@ -380,7 +226,7 @@ QuestInfoList[91050] = {
 QuestInfoList[91051] = {
 	Title = "Lantern Hunt",
 	Description = {
-		"Defeat 5 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite, but only once every Wisp it sheds is gone, and return to the ghost-hunter by the south entrance of the Haunted Woods."
+		"Defeat 3 Lantern Ghosts in the deep woods before they flee. Then defeat a Possessed elite with none of its Wisps left, and return to the ghost-hunter by the south entrance of the Haunted Woods."
 	},
 	Summary = "Haunted Woods"
 }
@@ -391,31 +237,17 @@ QuestInfoList[91052] = {
 	},
 	Summary = "Haunted Woods"
 }
-QuestInfoList[91031] = {
-	Title = "Gourd Gathering",
-	Description = {
-		"Collect 15 Haunted Gourds from the Pumpkin Wraiths and Jack-o'-Lurkers of the Haunted Woods, and bring them to the pumpkin farmer by the east entrance."
-	},
-	Summary = "Haunted Woods"
-}
-QuestInfoList[91053] = {
-	Title = "The Wolfrun Hunt: Thin and Desperate",
-	Description = {
-		"The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 15 Hill Wolves, then return to her."
-	},
-	Summary = "Wolfrun Hills"
-}
 QuestInfoList[91054] = {
 	Title = "The Wolfrun Hunt: Snares",
 	Description = {
-		"Someone has been trapping the hills. Bring the ranger captain 10 Snare Wires from the Poachers and Poacher Trappers."
+		"The ranger captain at the outpost in the north-west of Wolfrun Hills wants to know why the wolves have turned on travelers. Defeat 8 Hill Wolves and break 6 poacher snares: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to her."
 	},
 	Summary = "Wolfrun Hills"
 }
 QuestInfoList[91055] = {
 	Title = "The Wolfrun Hunt: The Old Cairn",
 	Description = {
-		"Defeat 10 Cairn Golems in the cairn fields in the south-west, and read the old cairn's inscription. Then return to the ranger captain."
+		"Defeat 5 Cairn Golems in the cairn fields in the south-west of Wolfrun Hills, rebuild the three fallen cairns, and read the old cairn's inscription. Your minimap marks them. Then return to the ranger captain."
 	},
 	Summary = "Wolfrun Hills"
 }
@@ -433,13 +265,6 @@ QuestInfoList[91057] = {
 	},
 	Summary = "Wolfrun Hills"
 }
-QuestInfoList[91058] = {
-	Title = "The Wolfrun Hunt: The Wolf Den",
-	Description = {
-		"Fight through the wolf trails: defeat 20 Hill Wolves. Then return to the ranger captain."
-	},
-	Summary = "Wolfrun Hills"
-}
 QuestInfoList[91059] = {
 	Title = "The Wolfrun Hunt: The Howling Crown",
 	Description = {
@@ -447,52 +272,17 @@ QuestInfoList[91059] = {
 	},
 	Summary = "Wolfrun Hills"
 }
-QuestInfoList[91060] = {
-	Title = "Snares and Snarls",
-	Description = {
-		"Break 15 poacher snares in Wolfrun Hills: the ones set along the trails between the middle of the hills and the poacher camp, the hidden ones that catch you as you walk, or the snare lines of a Moonrise Hunt. Then return to the ranger scout in the middle of the hills."
-	},
-	Summary = "Wolfrun Hills"
-}
 QuestInfoList[91061] = {
 	Title = "The Lost Pups",
 	Description = {
-		"Free 5 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91062] = {
-	Title = "Stones of the Fallen",
-	Description = {
-		"Rebuild the 5 fallen cairns in Wolfrun Hills, each with 3 Cairn Shards from the Cairn Golems. Then return to the Stonecutter at the outpost."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91063] = {
-	Title = "Feathers on the Wind",
-	Description = {
-		"Bring the Fletcher at the outpost 20 Crag Plumes from the Crag Condors."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91064] = {
-	Title = "A Bear's Winter",
-	Description = {
-		"Pull 5 Poacher's Arrows from Cave Bears, then defeat Old Greyback without its roar stunning you. Then return to the old trapper by the bear cave in the south of the hills."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91065] = {
-	Title = "The Chief's Ledger",
-	Description = {
-		"Defeat the Poacher Chief 3 times and bring the Game Warden at the outpost the 3 pages torn from his ledger."
+		"Free 3 wolf pups in Wolfrun Hills: from the snares you come across, the cages at the poacher camp once you've beaten the Poacher Chief, or the cages of a Moonrise Hunt. Then return to Wren at the outpost."
 	},
 	Summary = "Wolfrun Hills"
 }
 QuestInfoList[91066] = {
 	Title = "Relight the Path",
 	Description = {
-		"Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 3 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest."
+		"Light the 5 Dead Lanterns along the water of the Moonlit Hollows' first floor with 2 Jelly Glows each, then return to Sister Avel at Pilgrim's Rest."
 	},
 	Summary = "Moonlit Hollows"
 }
@@ -503,45 +293,24 @@ QuestInfoList[91067] = {
 	},
 	Summary = "Moonlit Hollows"
 }
-QuestInfoList[91068] = {
-	Title = "Names on the Wall",
-	Description = {
-		"Bring 6 Rusted Name Plates from the Drowned Prisoners to the Ghostly Clerk on the Moonlit Hollows' second floor."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[91069] = {
-	Title = "Strike Off the Chains",
-	Description = {
-		"Bring 20 Broken Shackles from the Chained Mourners to the Ghost Blacksmith on the Moonlit Hollows' second floor."
-	},
-	Summary = "Moonlit Hollows"
-}
-QuestInfoList[91070] = {
-	Title = "Cut the Strings",
-	Description = {
-		"Collect 15 Funeral Strings and defeat a Moon-touched Funeral Puppet, then return to the Grieving Puppeteer on the Moonlit Hollows' third floor."
-	},
-	Summary = "Moonlit Hollows"
-}
 QuestInfoList[91071] = {
 	Title = "The Hermit's Riddles",
 	Description = {
-		"Defeat 10 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor."
+		"Defeat 5 Moon Hermits, then return to the Old Hermit in his side chamber on the Moonlit Hollows' third floor."
 	},
 	Summary = "Moonlit Hollows"
 }
 QuestInfoList[91072] = {
 	Title = "The Broken Oath",
 	Description = {
-		"Lay 15 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor."
+		"Lay 8 Oath Ribbons from the Lady's Sworn on the captain's grave on the Moonlit Hollows' fourth floor."
 	},
 	Summary = "Moonlit Hollows"
 }
 QuestInfoList[91073] = {
 	Title = "The Last Dance",
 	Description = {
-		"Defeat 20 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance."
+		"Defeat 10 Masked Dancers, then return to the Lucid Dancer on the Moonlit Hollows' fourth floor and follow her dance."
 	},
 	Summary = "Moonlit Hollows"
 }
@@ -552,22 +321,10 @@ QuestInfoList[91074] = {
 	},
 	Summary = "Fallowfield Farms"
 }
-QuestInfoList[91075] = {
-	Title = "The Last Shift: Roll Call",
-	Description = {
-		"Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Then return to the Mine Clerk."
-	},
-	Summary = "Rotwood Den"
-}
 QuestInfoList[91076] = {
 	Title = "The Last Shift: The Ledger",
 	Description = {
-		"Tell the Mine Clerk the order the five miners were lost in. The words on their tags say who was still there.",
-		"Bram: I saw what took Odda. It carried her like a crumb. My lamp's going out.",
-		"Odda: First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.",
-		"Pell: Tove's gone. I told the boy to run for the light. It's only the foreman and me now, and he keeps ringing.",
-		"Tove: Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.",
-		"Wick: Pell stopped shouting behind me. I can see daylight. I should have gone when he told me to."
+		"Find the brass tags of the five miners lost on the last shift, in the Rotwood Den's first tunnel, the Old Dig, the north gallery, on the way to the Corpse Blooms in the Rot Garden, and above the back way out. Work out from them in which order the crew was lost, and tell the Mine Clerk."
 	},
 	Summary = "Rotwood Den"
 }
@@ -595,21 +352,14 @@ QuestInfoList[91079] = {
 QuestInfoList[91080] = {
 	Title = "Triage",
 	Description = {
-		"Beat 15 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out."
+		"Beat 8 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out."
 	},
 	Summary = "Rotwood Den"
-}
-QuestInfoList[91081] = {
-	Title = "A Bad Season: Late Lunch",
-	Description = {
-		"Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then return to Farmer Hale in the farmyard."
-	},
-	Summary = "Fallowfield Farms"
 }
 QuestInfoList[91082] = {
 	Title = "A Bad Season: The Trail of Grain",
 	Description = {
-		"Follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends."
+		"Take Farmer Hale's lunches to the farmhand at Fallowfield Farms' gate, Mabel at the edge of the orchard in the west and Tobb on the island, past the pier. Then follow the spilled grain from the orchard road south across the farm, one spill to the next, and tell Farmer Hale where it ends."
 	},
 	Summary = "Fallowfield Farms"
 }
@@ -637,28 +387,21 @@ QuestInfoList[91085] = {
 QuestInfoList[91086] = {
 	Title = "Straw Men",
 	Description = {
-		"Bring Mabel 10 Shells from the orchard's Thornback Beetles and 10 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her."
+		"Bring Mabel 5 Shells from the orchard's Thornback Beetles and 5 Clovers from the Clover Grubs. Then stand her three scarecrows on their posts in the orchard and return to her."
 	},
 	Summary = "Fallowfield Farms"
 }
 QuestInfoList[91087] = {
 	Title = "Whack-a-Mole",
 	Description = {
-		"Beat 10 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate."
+		"Beat 5 Burrow Moles, each within 5 seconds of popping up under you. They only come up while you're walking. Then return to the farmhand at the gate."
 	},
 	Summary = "Fallowfield Farms"
-}
-QuestInfoList[91088] = {
-	Title = "The Gardener's Folly: The Long Way Around",
-	Description = {
-		"See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Then return to Groundskeeper Bryony at the gatehouse in the northwest."
-	},
-	Summary = "Mossgate Gardens"
 }
 QuestInfoList[91089] = {
 	Title = "The Gardener's Folly: Green Thumb",
 	Description = {
-		"Bryony's window box is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to Groundskeeper Bryony. Her almanac says what each seed likes, and which monster carries it.",
+		"See the four sights of Mossgate Gardens: the bridge, the Lady's statue in the south, the greenhouse in the southeast and the sundial in the northeast. Bryony's window box at the gatehouse in the northwest is in the shade, and its soil is dry. Get a seed that likes that from one of the garden's monsters and plant it, then return to her. Her almanac says what each seed likes, and which monster carries it.",
 		"Sunbell (Mosshopper): sun, dry, soft.",
 		"Nutcup (Nutthief): shade, dry, soft.",
 		"Deepbulb (Rootworm): shade, damp, soft.",
@@ -740,17 +483,10 @@ QuestInfoList[91098] = {
 	},
 	Summary = "Adderstone Gulch"
 }
-QuestInfoList[91099] = {
-	Title = "Gold in the Snow",
-	Description = {
-		"Get Gil's pan, lantern and pick back from the Scrub Raccoons of Adderstone Gulch, then return to Gil in the west."
-	},
-	Summary = "Adderstone Gulch"
-}
 QuestInfoList[91100] = {
 	Title = "Snake Study",
 	Description = {
-		"Lead Rock Adders away from their spring until they stiffen in the cold, and defeat eight of them that way. Then return to Ivo by the Middle Spring in Adderstone Gulch."
+		"Defeat Rock Adders in Adderstone Gulch for eight of Ivo's notes. One that has stiffened in the cold, away from its spring, counts as two. Then return to Ivo by the Middle Spring."
 	},
 	Summary = "Adderstone Gulch"
 }
@@ -799,7 +535,7 @@ QuestInfoList[91106] = {
 QuestInfoList[91107] = {
 	Title = "Slippery Customers",
 	Description = {
-		"Catch three Gloom Eels alive for Nell. Wear one down to 40% HP or less, then use her Eel Net near it. Then return to Nell on the Eel Walk in Mirefen."
+		"Catch three Gloom Eels alive for Nell: get close to one and use her Eel Net. Then return to Nell on the Eel Walk in Mirefen."
 	},
 	Summary = "Mirefen"
 }
@@ -807,13 +543,6 @@ QuestInfoList[91108] = {
 	Title = "Forwarding Address",
 	Description = {
 		"Deliver Old Toll's three letters to the mailboxes at the farmhouse in Fallowfield Farms, the gatehouse in Mossgate Gardens and the top of the Rotwood Den. Then return to Old Toll in Mirefen."
-	},
-	Summary = "Mirefen"
-}
-QuestInfoList[91109] = {
-	Title = "The Shell Shrine",
-	Description = {
-		"Bring 6 Turtle Shells, 15 Stems, 6 Sharp Scales and 8 Fish Tails to the broken shrine on the southeast shore of Mirefen, and build another. Items in your Kafra storage count too."
 	},
 	Summary = "Mirefen"
 }
@@ -883,7 +612,7 @@ QuestInfoList[91118] = {
 QuestInfoList[91119] = {
 	Title = "A Tree With Nobody In It",
 	Description = {
-		"Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 4 Decomposed Ropes and 5 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy."
+		"Find a tree in the southwest of the Hangman's Grove that nobody was ever hanged from. Tansy knows of three: one southwest of her, one down south by the water, and one just east. Look at what's on each, then hang a swing on the right one with 2 Decomposed Ropes and 3 Shroud Scraps. Items in your Kafra storage count too. Then return to Tansy."
 	},
 	Summary = "Hangman's Grove"
 }
@@ -894,61 +623,12 @@ QuestInfoList[91120] = {
 	},
 	Summary = "Hangman's Grove"
 }
-QuestInfoList[91009] = {
-	Title = "The Stolen Stash",
-	Description = {
-		"Nutthieves raided the Forager's winter stash in Mossgate Gardens, past the southeast end of Spore Hollow. Take back 5 Forager's Pouches from them and return to the Forager."
-	},
-	Summary = "Mossgate Gardens"
-}
-QuestInfoList[91010] = {
-	Title = "Lights Out",
-	Description = {
-		"Glowflies keep putting the woodcutters in Spore Hollow to sleep. Defeat 15 Glowflies and the Glowfly Queen, who keeps to the north-west of the hollow's middle, then return to the Woodcutter."
-	},
-	Summary = "Spore Hollow"
-}
-QuestInfoList[91011] = {
-	Title = "Cutpurses on the Road",
-	Description = {
-		"Roadside Cutpurses keep robbing the Peddler on Greenwood Road. Defeat 10 of them at Fallowfield Farms, off the road's west side, then return to the Peddler."
-	},
-	Summary = "Greenwood Road"
-}
-QuestInfoList[91012] = {
-	Title = "Silk for the Weaver",
-	Description = {
-		"The Weaver on Greenwood Road needs Briar Silk for her cloaks. Bring her 5 Briar Silk from the Briar Spiders."
-	},
-	Summary = "Greenwood Road"
-}
 QuestInfoList[91013] = {
 	Title = "The Last Shift: Laid to Rest",
 	Description = {
-		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 10 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it."
+		"The Old Prospector's crew never made it out of the Rotwood Den. Defeat 5 Dead Delvers and the Delver Foreman in the Old Dig, the den's western cave, then return to the Old Prospector by the crew's memorial at the bottom of it."
 	},
 	Summary = "Rotwood Den"
-}
-QuestInfoList[91014] = {
-	Title = "Chitin for the Shieldwright",
-	Description = {
-		"The Shieldwright in the Rotwood Den makes shields of brood chitin. Bring him 12 Brood Chitin from the den's ants. His forge is at the top of the Old Dig, the western cave."
-	},
-	Summary = "Rotwood Den"
-}
-QuestInfoList[91015] = {
-	Title = "Poachers in the Hills",
-	Description = {
-		"Poachers have moved into Wolfrun Hills. Defeat 4 Poachers, 6 Poacher Trappers and the Poacher Chief, who keeps to their camp in the south-east of the hills, then return to the Game Warden by the hills' waypoint."
-	},
-	Summary = "Wolfrun Hills"
-}
-QuestInfoList[91016] = {
-	Title = "Mending the Cairns",
-	Description = {
-		"The cairns that marked the safe ways through Wolfrun Hills have woken and wandered off. Bring 4 Cairn Shards from the Cairn Golems to the Stonecutter by the hills' waypoint."
-	},
-	Summary = "Wolfrun Hills"
 }
 
 -- Act 2's side quests (npc/custom/act2_side.txt)
@@ -4584,6 +4264,18 @@ QuestInfoList[97141] = {
 		"- Under the Smith's: \"There's nothing under the plate. In the dust on the cushion is the shape of something as long as a finger, and quite thin.\""
 	},
 	Summary = "Ashen Cathedral"
+}
+QuestInfoList[97142] = {
+	Title = "Notes: The Crew's Tags",
+	Description = {
+		"What the five miners scratched on their tags. Each says who was still there.",
+		"- Wick: \"Pell stopped shouting behind me. I can see daylight. I should have gone when he told me to.\"",
+		"- Pell: \"Tove's gone. I told the boy to run for the light. It's only the foreman and me now, and he keeps ringing.\"",
+		"- Tove: \"Three of us left, and the foreman. He says dig on. I can hear them in the wall, right beside me.\"",
+		"- Odda: \"First bell. We broke through, and it's hollow behind. Something's humming. I'm going in with the lamp.\"",
+		"- Bram: \"I saw what took Odda. It carried her like a crumb. My lamp's going out.\""
+	},
+	Summary = "Rotwood Den"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

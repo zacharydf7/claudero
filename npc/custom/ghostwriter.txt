@@ -42,7 +42,7 @@ function	script	F_PartRest	{
 			.@quest = callfunc("F_MainQuest", .@act, .@i);
 		else
 			.@quest = callfunc("F_SideQuest", .@act, .@i - .@mains);
-		if (inarray(getvariableofnpc(.Leaves, "Ghostwriter#a1"), .@quest) >= 0)
+		if (inarray(getvariableofnpc(.Leaves, "Ghostwriter#a1"), .@quest) >= 0 || inarray($@QuestGone, .@quest) >= 0)
 			continue;
 		.@count++;
 		if (checkquest(.@quest) != 2)
@@ -219,8 +219,8 @@ OnInit:
 		copyarray .Leaves[getarraysize(.Leaves)], getd(".Quests" + .@part), getarraysize(getd(".Quests" + .@part));
 	setarray .SkillQuest[1], 90002, 90101, 90201, 90302, 90402;
 	// What the act's side quest gives for good (boons.txt)
-	setarray .Boon$[1], "your stat points", "your extra 3% Max HP", "your stat points", "your extra 3% Max SP",
-		"your extra point in every stat";
+	setarray .Boon$[1], "your stat points, plus the extra weight", "your extra 3% Max HP", "your stat points",
+		"your extra 3% Max SP", "your extra point in every stat";
 	// What a part's quests leave up to the player: the variable that keeps it, what it is for the first way it can go,
 	// and what he says that is. One that's kept without a choice says nothing. Acts 4 and 5 have none.
 	setarray .Settles1$, "WolfChoice", "A1Verdict", "A1Village", "A1Ring", "A1Pilgrim", "A1Lamps";
@@ -261,7 +261,7 @@ OnInit:
 	setarray .To15, 1;
 	setarray .Says15$, "you called Harbard the Allfather, to his face";
 	// The quest log's notes on clues (F_ClueNotes), which only their own quests would take away
-	setarray .Notes1, 97001, 97006;
+	setarray .Notes1, 97001, 97006, 97142;
 	setarray .Notes2, 97026, 97027, 97028, 97029, 97030, 97031, 97032, 97033, 97034, 97035, 97037, 97038;
 	setarray .Notes3, 97003, 97040, 97041, 97042, 97043, 97044, 97045, 97046, 97047, 97048, 97051, 97052, 97053, 97054,
 		97055, 97056, 97059, 97060, 97063;
@@ -280,7 +280,7 @@ OnInit:
 		97115, 97116, 97117, 97118, 97119, 97120;
 	setarray .Notes15, 97121, 97122, 97123, 97124, 97125, 97126, 97127, 97128, 97129, 97130, 97131, 97132;
 	// The bound items that its quests ask for, which nobody else would take. Only Acts 1 and 2 have any.
-	setarray .Items1, 60044, 60334, 60335, 60366, 60367, 60368, 60369, 60370, 60382, 60383, 60487;
+	setarray .Items1, 60334, 60356, 60366, 60367, 60368, 60487;
 	setarray .Items2, 60618;
 	end;
 }

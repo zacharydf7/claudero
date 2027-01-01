@@ -1149,6 +1149,42 @@ OnNPCKillEvent:
 			specialeffect2 EF_SPHERE;
 		}
 	}
+	// Warden's Walking Boots
+	if (isequipped(61842)) {
+		bonus_script "{ " + callfunc("F_Grows", 61842) + "bonus bSpeedAddRate,25; }", 5, 1|8|1024, 1;
+	}
+	// Hale's Good Straw Hat
+	if (isequipped(61843)) {
+		if (rand(100) < 15) {
+			.@n = callfunc("F_UniqueAllies", 7, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				percentheal 6, 4, .@ally[.@i];
+		}
+	}
+	// Bryony's Five-Petal Brooch
+	if (isequipped(61844)) {
+		callfunc "F_UniqueCharge", 61844, 5, 20, "Petals";
+	}
+	// Blasting Foreman's Goggles
+	if (isequipped(61846)) {
+		if (rand(100) < 12)
+			callfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 4, killedgid;
+	}
+	// Cloak of the Ninth Wolf
+	if (isequipped(61847)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueSummon", "@ninthwolf", 1, 1013, 20000;
+	}
+	// Runner's Drum
+	if (isequipped(61849)) {
+		@runnersdrum = (@runnersdrum + 1) % 5;
+		if (!@runnersdrum) {
+			.@n = callfunc("F_UniqueAllies", 9, .@ally);
+			for (.@i = 0; .@i < .@n; .@i++)
+				bonus_script "{ " + callfunc("F_Grows", 61849) + "bonus bAspdRate,10; bonus bVariableCastrate,-15; }", 10, 1|8|1024, 1, EFST_BLANK, .@ally[.@i];
+			showscript "Boom!", getcharid(3);
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2579,6 +2615,15 @@ OnInit:
 	.Rolls$[61839] = "6 12 24 18 60 120 2 160 320";
 	.Rolls$[61840] = "3 12 24 5 12 24 17 60 120";
 	.Rolls$[61841] = "3 12 24 6 12 24 1 900 1800";
+	.Rolls$[61842] = "4 5 10 1 150 300 22 10 20";
+	.Rolls$[61843] = "1 150 300 5 5 10 244 20 30";
+	.Rolls$[61844] = "8 5 10 24 4 8 18 10 20";
+	.Rolls$[61845] = "1 150 300 6 5 10 21 4 7";
+	.Rolls$[61846] = "7 5 10 18 10 20 5 5 10";
+	.Rolls$[61847] = "4 5 10 22 15 30 1 150 300";
+	.Rolls$[61848] = "5 5 10 1 200 400 21 6 9";
+	.Rolls$[61849] = "4 5 10 6 5 10 2 60 120";
+	.Rolls$[61850] = "5 5 10 1 200 400 22 10 20";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5770,6 +5815,16 @@ function	script	F_UniqueEvent	{
 		setarray .@name$, "Dark", "Ghost", "Fire", "Water";
 		bonus_script "{ " + callfunc("F_Grows", 61830) + ".@e = " + .@ele$[@masquerade] + "; bonus2 bAddEle,.@e,20; bonus2 bMagicAddEle,.@e,20; }", 8, 1|8|1024, 1;
 		showscript .@name$[@masquerade] + " mask", getcharid(3), SELF;
+		break;
+	case 61850:	// Thale's Cast-off Robe
+		if (@uniquecast)
+			break;
+		if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @castoff) {
+			@castoff = gettimetick(2) + 30;
+			bonus_script "{ " + callfunc("F_Grows", 61850) + "bonus2 bSubSize,Size_All,30; }", 5, 1|8|1024, 1;
+			specialeffect2 EF_GUARD;
+			showscript "Not today.", getcharid(3);
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

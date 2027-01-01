@@ -53103,6 +53103,60 @@
    "tier": 4
   },
   {
+   "id": 61842,
+   "name": "Warden's Walking Boots",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61843,
+   "name": "Hale's Good Straw Hat",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61844,
+   "name": "Bryony's Five-Petal Brooch",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61845,
+   "name": "Glowfly Queen's Mantle",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61846,
+   "name": "Blasting Foreman's Goggles",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61847,
+   "name": "Cloak of the Ninth Wolf",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61848,
+   "name": "Kessa's Soup Kettle",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61849,
+   "name": "Runner's Drum",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
+   "id": 61850,
+   "name": "Thale's Cast-off Robe",
+   "kind": "unique",
+   "tier": 1
+  },
+  {
    "id": 62001,
    "name": "Wanderer's Hat",
    "kind": "set",

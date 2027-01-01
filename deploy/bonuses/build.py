@@ -47,7 +47,8 @@ def honors(script):
 
 
 # The bonuses boons.txt's OnPCStatCalcEvent gives for a finished quest, by bonus type.
-BOON_TEXT = {'bMaxHPrate': 'Max HP +{}%', 'bMaxSPrate': 'Max SP +{}%', 'bAllStats': 'All stats +{}'}
+BOON_TEXT = {'bAddMaxWeight': 'Weight limit +{}', 'bMaxHPrate': 'Max HP +{}%', 'bMaxSPrate': 'Max SP +{}%',
+             'bAllStats': 'All stats +{}'}
 
 
 def boons(script, quests):
@@ -57,7 +58,9 @@ def boons(script, quests):
     calc = re.findall(r'checkquest\((\d+)\) == 2\)\s+bonus (\w+), (\d+);', script.split('OnPCStatCalcEvent:')[1])
     points = re.findall(r'(\d+) \* \(checkquest\((\d+)\) == 2\)',
                         re.search(r'function\tscript\tF_QuestPoints\t\{(.*?)\n\}', script, re.S)[1])
-    return ([{'quest': int(q), 'title': titles[int(q)], 'reward': BOON_TEXT[kind].format(v)} for q, kind, v in calc]
+    # bAddMaxWeight counts in tenths
+    return ([{'quest': int(q), 'title': titles[int(q)],
+              'reward': BOON_TEXT[kind].format(int(v) // 10 if kind == 'bAddMaxWeight' else v)} for q, kind, v in calc]
             + [{'quest': int(q), 'title': titles[int(q)], 'reward': f'{n} stat points'} for n, q in points])
 
 

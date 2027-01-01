@@ -1,9 +1,9 @@
 # Adderstone Gulch
-Updated: 2026-12-26
+Updated: 2027-01-01
 Maps: a1_fild07
 
-The frozen canyon, step by step: The Cooling Springs, where to warm up, the Whiteout and its twelve travelers, Whiteface, Rimecoil
-and the side quests. The rope team's tokens and the chest stay hidden until you click.
+The frozen canyon, step by step: The Cooling Springs, where to warm up, the Whiteout and its twelve travelers, Whiteface,
+Rimecoil and the side quests. The rope team's tokens and the chest stay hidden until you click.
 
 :::fold The short version
 - Go at level 16 to 21, with a Wind weapon if you have one.
@@ -15,13 +15,13 @@ and the side quests. The rope team's tokens and the chest stay hidden until you 
 
 ## Getting there
 
-There's one way in and out: from the west side of [Wolfrun Hills](/wiki/hills), at 50, 124. You arrive in the southwest, at 69, 28, next
-to the Waypoint at 72, 36. The way back is at 69, 23.
+There's one way in and out: from the west side of [Wolfrun Hills](/wiki/hills), at 50, 124. You arrive in the southwest, at
+69, 28, next to the Waypoint at 72, 36. The way back is at 69, 23.
 
 ## Keeping warm
 
-Each stack of Chill slows you by 6%, and you can have five. They last a minute, and every new one starts the minute over. You get them
-from Frost Wisps, elites, both bosses and the Whiteout.
+Each stack of Chill slows you by 6%, and you can have five. They last a minute, and every new one starts the minute over.
+You get them from Frost Wisps, elites, both bosses and the Whiteout.
 
 All of them go away at once when you're within 7 cells of:
 
@@ -35,8 +35,8 @@ A burning fire works too, from 4 cells away. Anywhere else, drink a Salted Cocoa
 
 ### Embers
 
-Click Kessa's Stove at 113, 74 and you get an ember that burns for 30 seconds. Each brazier you light burns for 10 minutes and gives
-you a new ember. You can take one from any fire that's already burning, too.
+Click Kessa's Stove at 113, 74 and you get an ember that burns for 30 seconds. Each brazier you light burns for 10 minutes
+and gives you a new ember. You can take one from any fire that's already burning, too.
 
 ## The Cooling Springs
 
@@ -44,49 +44,53 @@ Mountaineer Kessa is at 110, 72. The four tasks come one at a time.
 
 ### Part 1: Carry the Fire
 
-Take an ember from the stove and light all four braziers. In this order, you never have to carry an ember for longer than it lasts:
+Take an ember from the stove and light all four braziers. In this order, you never have to carry an ember for longer than it
+lasts:
 
 1. 104, 142, up the north ravine
 2. 167, 178, on the climb above it
 3. 140, 250, at the top of the gulch
 4. 196, 120, by the crevasses. Go back to 167, 178 for a new ember first.
 
-If your ember goes out, any brazier that's still burning gives you another. You get 5 Salted Cocoas.
+If your ember goes out, any brazier that's still burning gives you another. You get 5 Salted Cocoas and a Bubble Gum.
 
 ### Part 2: The Frost Trail
 
-Follow five marks in the east, in this order: 207, 114, then 226, 116, then 244, 122, then 252, 140 and 250, 164. The next one is on
-your map. Each gives you a stack of Chill, so warm up at the Middle Spring before you start. You get a piece of gear for your class and
-a Magnifier.
+Follow five marks in the east, in this order: 207, 114, then 226, 116, then 244, 122, then 252, 140 and 250, 164. The next
+one is on your map. Each gives you a stack of Chill, so warm up at the Middle Spring before you start. You get a piece of
+gear for your class and a Magnifier.
 
 ### Part 3: Whiteface
 
-Defeat [Whiteface](#whiteface). You get a Bronze Key and 5 Salted Cocoas.
+Defeat [Whiteface](#whiteface). You get a Bronze Key and a Battle Manual.
 
 ### Part 4: Rimecoil
 
-Defeat [Rimecoil](#rimecoil). You get a Silver Key, an Album Page and, once for your account, 300 Legacy XP.
+Defeat [Rimecoil](#rimecoil). You get the unique **Kessa's Soup Kettle**, a Silver Key, an Album Page and, once for your
+account, 300 Legacy XP. With the kettle on your head nothing can freeze you, and whoever hits you has a 15% chance to
+freeze.
 
 ## Whiteface
 
-He's on the ridge in the northeast, around 250, 242, and comes back 10 minutes after he falls. He's level 22 and Water, so use Wind.
+He's on the ridge in the northeast, around 250, 242, and comes back 10 minutes after he falls. He's level 22 and Water, so
+use Wind.
 
-1. Every 14 seconds he scoops up snow and marks the spot where you stand. Step off it within 2 seconds. The snowball takes 10% of your
-   Max HP, stuns you and gives you two stacks of Chill.
+1. Every 14 seconds he scoops up snow and marks the spot where you stand. Step off it within 2 seconds. The snowball takes
+   10% of your Max HP, stuns you and gives you two stacks of Chill.
 2. At half his HP he calls two Ridge Apes.
 
 He always drops Whiteface's Handful, which has Salted Cocoas in it.
 
 ## Rimecoil
 
-It's in the hollow in the southeast, around 222, 72, and comes back 15 to 20 minutes after it falls. It's level 23 and Water, so use
-Wind.
+It's in the hollow in the southeast, around 222, 72, and comes back 15 to 20 minutes after it falls. It's level 23 and
+Water, so use Wind.
 
 1. **Light a fire pit first.** They're at 212, 66, at 230, 70 and at 221, 84. Each takes 3 seconds to light, and you
    don't need an ember.
 2. Keep Rimecoil within 6 cells of a burning pit. Its ice slides off there. Anywhere else, only 15% of your damage gets through.
-3. Every 13 seconds it draws breath. Get out of the line between you and it within 2 seconds, or you lose 9% of your Max HP. The breath
-   puts out fire pits in its way, so stand where the line misses them.
+3. Every 13 seconds it draws breath. Get out of the line between you and it within 2 seconds, or you lose 9% of your Max HP.
+   The breath puts out fire pits in its way, so stand where the line misses them.
 4. Below 40% HP, three icicles come down around you every 9 seconds. Step off the marks within a second.
 
 Light a second pit before you need it. If one goes out, lead it to the other.
@@ -102,8 +106,8 @@ It starts at a quarter to every hour and lasts 10 minutes.
 - The braziers blow out, and 15 more Frost Wisps come.
 - Five travelers are stuck in the snow. They look like snowmen, and they're on your map.
 
-To thaw one, click it with an ember that's still burning. Everybody nearby gets a Salted Cocoa and the traveler's name for their page of
-Kessa's guest book. Light the braziers on your way, so you always have a new ember close by.
+To thaw one, click it with an ember that's still burning. Everybody nearby gets a Salted Cocoa and the traveler's name for
+their page of Kessa's guest book. Light the braziers on your way, so you always have a new ember close by.
 
 There are twelve travelers, and each Whiteout catches five of them, so you need at least three Whiteouts to meet them all. Each
 traveler can be at any of these places:
@@ -129,27 +133,23 @@ Kessa rewards you as your page fills up:
 
 They open up after Carry the Fire, or at level 19. Each of them gives 100 Legacy XP too, once for your account.
 
-### Gold in the Snow
-
-Gil is at 45, 95, by the West Spring. Defeat Scrub Raccoons until you have his pan, his lantern and his pick. One in ten has
-something, and after 14 in a row with nothing, the next one always does. You get Gil's Prospector Pick, a mace with STR +1, LUK +1 and 5% more damage against
-Earth.
-
 ### Snake Study
 
-Ivo is at 156, 108, by the Middle Spring. Defeat 8 Rock Adders while they're stiff:
+Ivo is at 156, 108, by the Middle Spring. He wants eight notes on the Rock Adders. Each adder you defeat is one note, and
+one that's stiff with cold counts as two:
 
 1. Hit one at a spring.
 2. Walk away until it's more than 24 cells from any spring. It follows you.
 3. Wait 10 seconds. It stiffens and can hardly crawl.
 4. Defeat it there.
 
-You get the Adderskin Boots (10% less damage from Poison attacks, 30% resistance to Poison, AGI +1).
+You get a Costume Coiled Adder and a Bubble Gum.
 
 ### The Lost Rope Team
 
-The Climbers' Cairn is at 152, 264, at the top of the gulch. Find four tokens. The cairn has a line about each climber, and nothing is
-marked on your map, because that's the puzzle. You get a Silver Key and 5 Salted Cocoas.
+The Climbers' Cairn is at 152, 264, at the top of the gulch. Find four tokens. The cairn has a line about each climber, and
+nothing is marked on your map, because that's the puzzle. You get a Silver Key and a pet: the team's raccoon, a Smokie Egg
+with the Pet Incubator that hatches it.
 
 :::spoiler Where the tokens are
 - **Hedy** looked at the ice walls: the Glint in the Ice at 259, 144.

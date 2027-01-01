@@ -1,22 +1,23 @@
 # Spore Hollow
-Updated: 2026-12-27
+Updated: 2027-01-01
 Maps: a1_fild02
 
-The glowing hollow past Greenwood Road, step by step: the Mycologist's Survey, every side quest, the Glow Bloom, the Bloodwing and
-the Glowfly Queen. Where the crate and the chest are stays hidden until you click.
+The glowing hollow past Greenwood Road, step by step: the Mycologist's Survey, every side quest, the Glow Bloom, the
+Bloodwing and the Glowfly Queen. Where the crate and the chest are stays hidden until you click.
 
 :::fold The short version
 - Go at level 12 to 18. It gets harder the farther west you go.
-- Take the **Mycologist's Survey** at 362, 214, right by the entrance. Its seven tasks pay in gear, potions and converters.
-- After its first two tasks, or at level 16, six more quests open up around the map.
+- Take the **Mycologist's Survey** at 362, 214, right by the entrance. Its four tasks pay in gear, a pet, 2 stat points and
+  a unique piece of armor.
+- After its first two tasks, or at level 16, two more quests open up around the map.
 - Drink a Wakeful Tonic before you fight Capspores or any elite. The Mycologist sells them.
 - Be here on the hour. The Glow Bloom lasts 15 minutes and gives you more EXP and drops.
 :::
 
 ## Getting there
 
-Take the east end of [Greenwood Road](/wiki/greenwood). You come in on the east side, at 381, 201, next to a Waypoint. Once you know
-the way, the north gate at 333, 361 is a shortcut from Hunter's Rest.
+Take the east end of [Greenwood Road](/wiki/greenwood). You come in on the east side, at 381, 201, next to a Waypoint. Once
+you know the way, the north gate at 333, 361 is a shortcut from Hunter's Rest.
 
 | Where to | The way |
 | --- | --- |
@@ -28,48 +29,49 @@ the way, the north gate at 333, 361 is a shortcut from Hunter's Rest.
 
 ## The Mycologist's Survey
 
-The Mycologist is at 362, 214. The seven tasks come one at a time, and your quest log calls them **The Survey**.
+The Mycologist is at 362, 214, and has work for you from level 10. The four tasks come one at a time, and your quest log
+calls them **The Survey**.
 
 ### Part 1: Sleepy Spores
 
-Bring 10 Spore Caps from the Capspores around the entrance. A Capspore that's hit up close may put you to sleep for 3 seconds, so
-shoot it or drink a Wakeful Tonic. You get 5 Wakeful Tonics.
+1. Bring 8 Spore Caps from the Capspores around the entrance. A Capspore that's hit up close may put you to sleep for 3
+   seconds, so shoot it or drink a Wakeful Tonic.
+2. Lie down in the Ring of Caps at 283, 265. Click it and wait until you wake up.
+3. Tell the Sleepy Hermit next to it, at 280, 268, what you dreamed. He gives you a Costume Dreamcap.
 
-### Part 2: A Bad Bite
+You get 5 Wakeful Tonics and a pet: a Spore Egg and the Pet Incubator that hatches it. From then on the Mycologist makes the
+Sporeguard Mask for 13 Spore Caps.
 
-Defeat 15 Rot Roaches among the logs, around 255, 255, and get rid of the poison 3 times. Let one bite you, then use a Green
-Herb. It also counts when the poison wears off. You get the Surveyor's Pin.
+### Part 2: Bites and Screams
 
-### Part 3: Let Them Scream
+The Mycologist gives you a taste of the Rot Roaches' poison, and 10 Green Herbs to cure it.
 
-Defeat 10 Shriekroots around 215, 130. Their scream stuns everyone close by.
+1. Defeat 8 Rot Roaches among the logs, around 255, 255.
+2. Defeat 5 Shriekroots around 215, 130. Their scream stuns everyone close by. Step within 3 cells of one, then back out at
+   once. It screams, and now it needs ten seconds before it can scream again, so go in and defeat it. If you have a ranged
+   attack, stay out of its reach and you never hear it.
 
-1. Step within 3 cells of one, then back out at once.
-2. It screams. Now it needs ten seconds before it can scream again.
-3. Go in and defeat it.
+You get a piece of gear and a Magnifier.
 
-If you have a ranged attack, stay out of its reach and you never hear it. You get the Surveyor's Gloves.
+### Part 3: The Bloodwing
 
-### Part 4: Hard Shells
+1. Defeat 3 Pearl Snails in the spring, around 235, 195. Weapons hardly hurt them, but magic does.
+2. Get the Banding Kit from the Bat-Watcher at 142, 178. Stay within 3 cells of a Hollow Bat and use the kit from your bag.
+   The bat can be unhurt, and flies away with its band. Do this 5 times.
+3. Defeat [the Bloodwing](#bloodwing).
 
-Defeat 5 Pearl Snails in the spring, around 235, 195. Weapons hardly hurt them, but magic does. You get 10 Elemental
-Converters of the element you pick.
+You get a weapon, a Magnifier and 10 Elemental Converters of the element you pick.
 
-### Part 5: Out of the Dark
+### Part 4: The Last Page
 
-Bring 10 Bat Wings from the Hollow Bats in the west. They're Dark, so Holy hurts them most. You get 10 Holy Water.
-
-### Part 6: The Bloodwing
-
-Defeat [the Bloodwing](#bloodwing). You get a weapon and a Magnifier.
-
-### Part 7: The Last Page
-
-Defeat [the Glowfly Queen](#glowfly-queen). You get a Silver Key, an Album Page and, once for your account, 500 Legacy XP.
+Defeat [the Glowfly Queen](#glowfly-queen). You get the unique **Glowfly Queen's Mantle**, 2 stat points, a Silver Key, an
+Album Page and, once for your account, 500 Legacy XP. In the mantle, nothing can put you to sleep, and your attacks have an 8%
+chance to put your target to sleep.
 
 ## Bloodwing
 
-It circles the sinkhole in the west, around 115, 165, and comes back 10 minutes after it falls. It's level 18 and Dark, so use Holy.
+It circles the sinkhole in the west, around 115, 165, and comes back 10 minutes after it falls. It's level 18 and Dark, so
+use Holy.
 
 Every 15 seconds it screeches, and a mark appears where you stand. A second later it dives there and takes 25% of your Max HP
 from everybody within a cell. Take two steps in any direction.
@@ -78,8 +80,8 @@ It always drops a Bloodwing Fang.
 
 ## Glowfly Queen
 
-She's in the grotto in the northwest, around 165, 260, and comes back 22 to 30 minutes after she falls. She's level 20 and Wind, so
-use Earth.
+She's in the grotto in the northwest, around 165, 260, and comes back 22 to 30 minutes after she falls. She's level 20 and
+Wind, so use Earth.
 
 1. She calls four Glowflies every 20 seconds, unless two or more from the last time are still alive. Leave two alive and
    she calls no more.
@@ -102,64 +104,25 @@ The Mycologist takes 5 tokens for a Silver Key, or 20 for a Costume Glowcap Hat.
 
 ## Side quests
 
-The first six open up after the first two parts of the survey, or at level 16. Each of them gives Legacy XP too, once for your
-account: 500 for Bloom Chaser, and 100 for each of the others.
+Both open up after the first two parts of the survey, or at level 16. They give Legacy XP too, once for your account: 100
+for Lights in the Dark and 500 for Bloom Chaser.
 
 ### Lights in the Dark
 
 The Lamplighter is at 350, 214.
 
-1. Collect 20 Glowdust from the Glowflies in the north.
-2. Light the five lanterns with 4 Glowdust each: at 302, 210, at 312, 298, at 194, 200, at 164, 230 and at 296, 104. Click one and
-   wait 3 seconds.
+1. Collect 10 Glowdust from the Glowflies in the north.
+2. Light the five lanterns with 2 Glowdust each: at 302, 210, at 312, 298, at 194, 200, at 164, 230 and at 296, 104. Click
+   one and wait 3 seconds.
 
-You get 10 Health Potions, and the Mycologist makes the Glowdust Lantern for about half the price from then on.
-
-### Pearls of the Spring
-
-Nerina is at 222, 183, by the spring. Defeat 10 Pearl Snails and bring her 5 Pearl Shells. You get the Pearlshell Ring.
-
-### Quiet, Please
-
-The Wandering Bard is at 222, 138. Defeat 20 Shriekroots, the same way as for the survey. If you take both at once, every Shriekroot counts for both. You get the Root Earplugs.
-
-### Sweet Dreams
-
-The Sleepy Hermit is at 280, 268.
-
-1. Bring him 15 Spore Caps.
-2. Fight a Capspore up close until it puts you to sleep. It doesn't work during a Glow Bloom or after a Wakeful Tonic.
-3. Go back to him.
-
-You get a Costume Dreamcap, and the Mycologist makes the Sporeguard Mask for 13 Spore Caps from then on.
-
-### Bat Census
-
-The Bat-Watcher is at 142, 178, and gives you a Banding Kit.
-
-1. Bring a Hollow Bat below 30% of its HP. Weak attacks help, because a dead bat doesn't count.
-2. Stay within 3 cells and use the kit from your bag. The bat heals and flies away. Do this 10 times.
-3. Defeat [the Bloodwing](#bloodwing).
-
-You get the Batwing Cape.
+You get 10 Health Potions and a Bubble Gum, and the Mycologist makes the Glowdust Lantern for about half the price from then on.
 
 ### Bloom Chaser
 
-The Painter is at 222, 334. Sit down by three patches of Glowcaps, at 170, 258, at 222, 242 and at 258, 270: click one and wait 4
-seconds without being hit. You don't need a Glow Bloom for it.
+The Painter is at 222, 334. Sit down by three patches of Glowcaps, at 170, 258, at 222, 242 and at 258, 270: click one and
+wait 4 seconds without being hit. You don't need a Glow Bloom for it.
 
-A painting goes up in the Market Square that only accounts that did this can see.
-
-### The Herbalist's Satchel
-
-The Herbalist is at 367, 213, by the entrance. Bring him 20 Mushroom Spores from the Capspores here and 10 Poison Spores, from [the
-Rotwood Den](/wiki/den) or the Briar Spiders on [Greenwood Road](/wiki/greenwood). You get 2 stat points, 10 Mana Potions, 2 Growth
-Shards and 1,000 zeny.
-
-### Lights Out
-
-The Woodcutter is at 358, 199. Defeat 15 Glowflies and [the Glowfly Queen](#glowfly-queen). You get 2 Bronze Keys and 6,000
-zeny.
+You get a Battle Manual, and a painting goes up in the Market Square that only accounts that did this can see.
 
 ## The Mycologist's gear
 
@@ -175,8 +138,8 @@ zeny.
 
 ## What's hidden here
 
-The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the quest, the
-crate is empty.
+The crate is for **The Lost Caravan**, from the Caravan Hand on [Greenwood Road](/wiki/greenwood), at 47, 65. Without the
+quest, the crate is empty.
 
 :::spoiler The Lost Caravan's crate
 At 60, 338, in the northwest. Three Capspores may jump you when you open it.

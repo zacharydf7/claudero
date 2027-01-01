@@ -1,7 +1,7 @@
 # The Haunted Woods
 
 The dark, foggy woods between Wolfrun Hills, Greenwood Road and the Moonlit Hollows, for levels 18 to 28: the restless
-dead, two bosses, a Witching Hour and six ghost stories to finish.
+dead, two bosses, a Witching Hour and four ghost stories to finish.
 
 A path by the pond in the northwest leads on to the [Hangman's Grove](/guide/grove).
 
@@ -60,16 +60,11 @@ Each one can be done once on each character, and the first time on your account 
 [Quests page](/quests) tracks them all.
 
 - **The Weeping Mother**, by the chapel: find her child's three keepsakes on the Weeping Maidens and lay them at the
-  small grave. She gives the Mother's Veil (MDEF +2, 5% less damage from Dark attacks), and the crying girl stops
-  appearing to anyone on your account.
-- **The Woodsman's Axe**, from a ghost at his cabin in the west: take his axe back from the Lost Woodsmen and cut down
-  20 Withered Willows, around his cabin or in the Hangman's Grove, for the Woodsman's Hatchet (+10% damage against Plants).
+  small grave. She gives you a pet, a Sohee Egg, and the crying girl stops appearing to anyone on your account.
 - **Follow the Candles**, from the hermit: your minimap marks five places where candles light when you walk up. Follow
   each path to its end within 16 seconds. Afterward his Lantern of the Lost costs half.
-- **Lantern Hunt**, from a ghost-hunter by the south entrance: beat 5 Lantern Ghosts, then a Possessed elite after all
+- **Lantern Hunt**, from a ghost-hunter by the south entrance: beat 3 Lantern Ghosts, then a Possessed elite after all
   of its Wisps, for a Costume Ghost-Hunter's Coat and 10 Holy Water.
 - **Ride at Midnight**, from a stablehand by the north entrance: pull the old bell rope south of him and beat the
-  Headless Horseman it calls, or beat him during a Witching Hour, for the Rider's Spur (AGI +1, and 3% faster in the
-  Haunted Woods). Only the first Horseman you call drops anything.
-- **Gourd Gathering**, from a farmer by the east entrance: bring 15 Haunted Gourds from the Pumpkin Wraiths and
-  Jack-o'-Lurkers, for a Costume Carved Pumpkin.
+  Headless Horseman it calls, or beat him during a Witching Hour, for a Costume Carved Pumpkin, a Silver Chest Key
+  and the title Midnight Rider. Only the first Horseman you call drops anything.
