@@ -3440,6 +3440,7 @@ static bool intif_parse_StorageReceived(int32 fd)
 		if (type == TABLE_STORAGE) {
 			pc_setreg2(sd, STORAGE_QUIET_VAR, 0); // Custom (#150): so a script may ask again
 			pc_setreg2(sd, STORAGE_LOADING_VAR, 0);
+			storage_dropsecond(*sd);
 		}
 		return false;
 	}
@@ -3453,10 +3454,20 @@ static bool intif_parse_StorageReceived(int32 fd)
 		case TABLE_STORAGE:
 			if (p->stor_id == 0)
 				stor = &sd->storage;
+			else if (p->state.second) { // Custom (#341): for storage_loadsecond, unless it was let go of meanwhile
+				if (sd->secondStorage != nullptr && sd->secondStorage->stor_id == p->stor_id
+					&& !sd->secondStorage->state.second && !sd->secondStorage->dirty && RFIFOW(fd, 2) - 10 == sz_stor)
+					memcpy(sd->secondStorage.get(), p, sz_stor);
+				return true;
+			}
 			else {
 				stor = &sd->premiumStorage;
-				if (pc_readreg2(sd, STORAGE_LOADING_VAR) == p->stor_id)
+				int64 window = pc_readreg2(sd, STORAGE_LOADING_VAR);
+
+				if (window == p->stor_id)
 					pc_setreg2(sd, STORAGE_LOADING_VAR, 0); // Custom: the window's storage arrived
+				else if (window) // Custom (#341): a script's, from before the player opened another one
+					return true;
 			}
 			break;
 		case TABLE_CART:
@@ -3568,9 +3579,13 @@ static void intif_parse_StorageSaved(int32 fd)
 					if( RFIFOB( fd, 8 ) ){
 						// ShowInfo("Storage %d has been saved (AID: %d).\n", RFIFOL(fd, 2), RFIFOB(fd, 8) );
 
-						if( sd ){
+						// Custom (#341): the other premium storage a script saved doesn't count for this one.
+						if( sd && sd->premiumStorage.stor_id == RFIFOB( fd, 8 ) ){
 							stor = &sd->premiumStorage;
 						}
+						if (sd && sd->secondStorage != nullptr && sd->secondStorage->stor_id == RFIFOB(fd, 8)
+							&& sd->secondStorage->dirty && !sd->secondStorage->state.second)
+							sd->secondStorage.reset(); // storage_dropsecond
 					}else{
 						// ShowInfo("Storage has been saved (AID: %d).\n", RFIFOL(fd, 2));
 

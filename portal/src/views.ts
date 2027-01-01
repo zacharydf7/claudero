@@ -295,7 +295,28 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .items a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px;
     border: 1px solid var(--line); color: inherit; text-decoration: none; }
   .items a:hover { border-color: var(--accent); }
-  .items a > span:not(.db-icon) { position: absolute; right: 2px; bottom: 0; font-size: .7rem; font-weight: 600; }
+  .items a > span:not(.db-icon), .items label > span:not(.db-icon) { position: absolute; right: 2px; bottom: 0;
+    font-size: .7rem; font-weight: 600; }
+  .items label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin: 0;
+    border-radius: 6px; border: 1px solid var(--line); user-select: none; }
+  .items label:hover { border-color: var(--accent); }
+  .items label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0;
+    cursor: pointer; }
+  .sides .items label input { cursor: grab; }
+  .items label:has(:checked) { border-color: var(--accent); background: var(--soft); }
+  .items label:has(:focus-visible) { outline: 2px solid var(--accent); }
+  .items .stays { opacity: .5; }
+  .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+  .side { border: 1px solid var(--line); border-radius: 8px; padding: .25rem .75rem .75rem; min-height: 12rem; }
+  .side.over { border-color: var(--accent); background: var(--soft); }
+  .move-form { margin-top: .75rem; }
+  .move-form label { margin: 0; font-weight: 400; }
+  .move-form input[type="number"] { width: 7rem; }
+  .move-form [hidden] { display: none; }
+  .move-bar { position: sticky; bottom: 0; padding: .6rem 0; background: var(--card); border-top: 1px solid var(--line); }
+  .ticks .part { display: none; margin: .25rem 0 0; font-weight: 400; }
+  .ticks tr:has(input[name="stack"]:checked) .part { display: block; }
+  .ticks .part input { width: 6rem; }
   mark { background: var(--soft); color: inherit; border-radius: 2px; }
   .countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
   .error { color: var(--down); font-weight: 600; } .notice { color: var(--up); font-weight: 600; }
@@ -612,7 +633,8 @@ export function layout(serverName: string, title: string, userid: string | null,
   // Board items live under /issues.
   const section = path.startsWith("/issues/") ? "/board" : path.startsWith("/database/") ? "/database"
     : path.startsWith("/guide/") ? "/guide" : path.startsWith("/wiki/") ? "/wiki"
-    : path.startsWith("/characters/") || path.startsWith("/lootfilters") || path === "/storage" ? "/characters" : path;
+    : path.startsWith("/characters/") || path.startsWith("/lootfilters") || path.startsWith("/storage") ? "/characters"
+    : path;
   const own = NAV.find((item) => item.href === path);
   const within = NAV.find((item) => item.href === section);
   const here = (href: string) => section === href || within?.parent === href;

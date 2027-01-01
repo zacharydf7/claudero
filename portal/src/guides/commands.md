@@ -57,6 +57,13 @@ Every command the server adds for players, in one place. Type them in the chat b
   The [Storage page](/storage) on this site lists everything your account owns in Kafra storage, your lockers, and each
   character's bag and cart, with where each item is and what a shop would pay for it. You can search by name, effect,
   rolled bonus or card, filter and sort the list, and save the searches you use often.
+  You can also move items there. Tick the ones you want, move everything a search finds, or show two places side by side
+  and drag items across. The game makes the move within seconds while one of your characters is in the game, or the next
+  time you log in to it. Moving something into or out of a bag or cart needs that character to be in a town or camp.
+  Until then the move is listed as waiting, with the reason, and you can take it back. "Undo" returns a finished move's
+  items to where they came from.
+  To keep an item out when you move everything at once, open its details and lock that copy or every copy you have. You
+  can still move a locked item by itself. `@stash` ignores locks for now, so it still puts locked items away.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
   equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
   one that already holds the same item, if it has room, or else the first with room. The locker you started with is

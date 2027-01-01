@@ -320,6 +320,7 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
 		storage_guild_storagesave(sd->status.account_id, sd->status.guild_id, flag);
 	if (sd->premiumStorage.dirty)
 		storage_premiumStorage_save(sd);
+	storage_dropsecond(*sd, true); // Custom (#341)
 
 	if (flag&CSAVE_QUITTING)
 		sd->state.storage_flag = 0; //Force close it.

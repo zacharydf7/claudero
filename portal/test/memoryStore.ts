@@ -2,14 +2,20 @@ import { md5Hex } from "../src/auth.ts";
 import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack,
-  Listing, Locker, LootFilter, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale,
-  SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
+  ItemStack, Listing, Locker, LootFilter, NewMove, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer,
+  RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
+  WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
 import { journalRecord, type AccountVariable, type JournalRecord } from "../src/journal.ts";
 import { FIRST_LOCKER, FIRST_LOCKER_KINDS, LAST_LOCKER, LOCKER_MOST } from "../src/lockers.ts";
+
+/** A place's stacks as the database gives them, each with its row and key. */
+const rows = (stacks: ItemStack[]) => stacks.map((stack, i): ItemStack => ({ rowId: i + 1, key: [stack.itemId,
+  Number(stack.identified), stack.refine, Number(stack.broken), stack.step, 0, 0, stack.uniqueId, ...stack.cards,
+  ...stack.options.flat()].join(":"), ...stack }));
 
 /** An in-memory Store for tests. */
 export class MemoryStore implements Store {
@@ -59,6 +65,9 @@ export class MemoryStore implements Store {
   carts = new Map<number, ItemStack[]>();
   /** Items in accounts' storage, by account id. */
   storages = new Map<number, ItemStack[]>();
+  /** Accounts' moves, oldest first, and the items they locked. */
+  itemMoves: (ItemMove & { accountId: number })[] = [];
+  locks: (ItemLock & { accountId: number })[] = [];
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
   /** Every account's loot filters, and the one each character that has picked one uses, by character id. */
@@ -234,6 +243,38 @@ export class MemoryStore implements Store {
     this.searches.set(accountId, (await this.savedSearches(accountId)).filter((saved) => saved.name !== name));
   }
 
+  async addMoves(accountId: number, moves: NewMove[]) {
+    for (const move of moves) {
+      this.itemMoves.push({ ...move, accountId, id: this.itemMoves.length + 1, createdAt: new Date(0), doneAt: null,
+        waits: 0 });
+    }
+  }
+
+  async moves(accountId: number, limit: number) {
+    const own = this.itemMoves.filter((move) => move.accountId === accountId).toReversed();
+    const latest = own.filter(({ doneAt }) => doneAt).slice(0, limit);
+    return own.filter((move) => !move.doneAt || latest.includes(move));
+  }
+
+  async cancelMove(accountId: number, id: number) {
+    const move = this.itemMoves.find((one) => one.accountId === accountId && one.id === id && !one.doneAt);
+    if (!move) return false;
+    move.lines = move.lines.filter(({ moved }) => moved !== null);
+    move.doneAt = new Date();
+    if (!move.lines.length) this.itemMoves = this.itemMoves.filter((one) => one !== move);
+    return true;
+  }
+
+  async itemLocks(accountId: number) {
+    return this.locks.filter((lock) => lock.accountId === accountId);
+  }
+
+  async setItemLock(accountId: number, { itemId, copy }: ItemLock, locked: boolean) {
+    this.locks = this.locks.filter((lock) => lock.accountId !== accountId || lock.itemId !== itemId
+      || lock.copy !== copy);
+    if (locked) this.locks.push({ accountId, itemId, copy });
+  }
+
   async riftFavorites(accountId: number) {
     return this.favorites.get(accountId) ?? [];
   }
@@ -271,7 +312,7 @@ export class MemoryStore implements Store {
 
   async characterItems(accountId: number, charId: number, where: "inventory" | "cart") {
     if (!this.characters.some((c) => c.accountId === accountId && c.charId === charId)) return [];
-    return (where === "cart" ? this.carts : this.inventories).get(charId) ?? [];
+    return rows((where === "cart" ? this.carts : this.inventories).get(charId) ?? []);
   }
 
   async refineFails(uniqueIds: string[]) {
@@ -283,7 +324,7 @@ export class MemoryStore implements Store {
   }
 
   async storageItems(accountId: number, storage = 0) {
-    return (storage ? this.storageTabs.get(accountId)?.[storage - 1] : this.storages.get(accountId)) ?? [];
+    return rows((storage ? this.storageTabs.get(accountId)?.[storage - 1] : this.storages.get(accountId)) ?? []);
   }
 
   async accountLockers(accountId: number) {

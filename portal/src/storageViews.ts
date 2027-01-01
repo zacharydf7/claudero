@@ -1,7 +1,7 @@
 // The Storage page (#341): everything an account owns in one list, with its places, search, filters and saved searches.
-// A locker's tab also has its settings.
+// movesViews.ts has what moves items. A locker's tab also has its settings.
 
-import { html } from "hono/html";
+import { html, raw } from "hono/html";
 import {
   accountTabs, buyCard, lockerCard, lockerRequestText, optionText, slotCards, stackCell, stackIcon,
 } from "./accountViews.ts";
@@ -9,8 +9,13 @@ import { wornName } from "./craftingViews.ts";
 import { type Database, effectPattern } from "./database.ts";
 import { itemIcon, marked, option, pager } from "./databaseViews.ts";
 import { GARDEN_CHEST, nextLocker } from "./lockers.ts";
+import { canMove, stackName } from "./moves.ts";
 import {
-  type Found, hasRank, type Held, isNarrowed, KINDS, PER_PAGE, pickAddress, type Place, SEARCHED, SORTS, SPOTS, STATES,
+  besideChoice, details, itemPanel, latestMoves, moveBar, type MovesView, type NoRoom, noRoom, SCRIPT, sideBySide,
+  stacks, tick,
+} from "./movesViews.ts";
+import {
+  type Found, hasRank, type Held, isNarrowed, KINDS, PER_PAGE, pickAddress, SEARCHED, SORTS, SPOTS, STATES,
   storagePick, type StoragePick,
 } from "./storage.ts";
 import type { AccountCharacter, Locker, SavedSearch, WebRequest } from "./store.ts";
@@ -18,17 +23,15 @@ import { UNIQUE_TIERS } from "./uniques.ts";
 import { count, requestLog } from "./views.ts";
 
 /** What the Storage page shows. */
-export interface StorageView {
+export interface StorageView extends MovesView {
   /** The page's address, whose tab is a place's id, "" for every place or "new" for buying a locker. */
   pick: StoragePick;
-  places: Place[];
   /** Everything in them, and what the pick finds. */
   held: Held[];
   found: Found[];
   saved: SavedSearch[];
   lockers: Locker[];
   marks: number;
-  characters: AccountCharacter[];
   /** The character to raise a rank with, if the account has any. */
   chosen: AccountCharacter | null;
   /** An item's rank, for one that has ranks. */
@@ -36,11 +39,13 @@ export interface StorageView {
   /** The locker changes sent to the game, and whether it's applying each one now. */
   requests: WebRequest[];
   applying: (request: WebRequest) => boolean;
-  /** Why the change just sent was refused. */
+  /** Why the change just sent was refused, or the move that needs more room than there is. */
   error: string | null;
+  short: NoRoom | null;
+  /** Seconds after which the page reloads, while a change is settling, or 0. */
+  reloadSeconds: number;
 }
 
-const stacks = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
 const worth = (held: Held[]) => held.reduce((sum, { price, stack }) => sum + price * stack.amount, 0);
 
 /** How full a place is, as "412 / 600" with a bar that turns amber near the end and red at it. */
@@ -73,6 +78,7 @@ function searchForm({ pick, characters }: StorageView) {
     inputmode="numeric" aria-label="${label}" size="8" style="width: auto;">`;
   return html`<form method="get" action="/storage">
     ${pick.tab ? html`<input type="hidden" name="tab" value="${pick.tab}">` : ""}
+    ${pick.beside ? html`<input type="hidden" name="beside" value="${pick.beside}">` : ""}
     <div class="row"><input name="q" value="${pick.search}" aria-label="Search"
       placeholder="Part of a name, or whole words from an effect" style="flex: 1; width: auto; min-width: 12rem;">
       ${choose("in", "Where to look", "", SEARCHED, pick.searched)}
@@ -88,10 +94,10 @@ function searchForm({ pick, characters }: StorageView) {
       <label style="margin: 0; font-weight: 400;">Sells for ${zeny("from", "The least it sells for", pick.from)} to ${
         zeny("to", "The most it sells for", pick.to)} zeny each</label>
       ${choose("sort", "Order", "", SORTS, pick.sort)}
-      ${choose("view", "View", "", [{ value: "", label: "As a list" }, { value: "grid", label: "As icons" }],
-        pick.grid ? "grid" : "")}
+      ${pick.beside ? "" : choose("view", "View", "", [{ value: "", label: "As a list" },
+        { value: "grid", label: "As icons" }], pick.grid ? "grid" : "")}
       ${isNarrowed(pick) ? html`<a href="${pickAddress({ ...storagePick(() => undefined), tab: pick.tab,
-        sort: pick.sort, grid: pick.grid })}">Clear</a>` : ""}
+        sort: pick.sort, grid: pick.grid, beside: pick.beside })}">Clear</a>` : ""}
     </div>
   </form>`;
 }
@@ -112,26 +118,35 @@ function savedSearches({ pick, saved }: StorageView) {
 }
 
 /** What sets a stack apart besides what's on the item, such as "worn, favorite". */
-const marks = ({ stack }: Held) => [stack.equip && "worn", stack.favorite && "favorite", stack.rental && "rented"]
-  .filter(Boolean).join(", ");
+const marks = ({ stack, locked, moving }: Held) => [stack.equip && "worn", stack.favorite && "favorite",
+  stack.rental && "rented", locked && "locked", moving && "on its way"].filter(Boolean).join(", ");
 
 const price = ({ price: each, stack }: Held) => !each ? "nothing"
   : stack.amount > 1 ? `${count(each)} each, ${count(each * stack.amount)} in all` : count(each);
 
+/** A stack's rank and, when the account has another copy, the link to raise it, for an item that has ranks. */
+function ranks({ chosen, rank }: StorageView, { item, original, duplicate }: Held) {
+  if (!hasRank(item)) return "";
+  const own = rank(original);
+  return html`${own ? html` <span class="badge">Rank ${own}</span>` : ""}${duplicate && chosen
+    ? html` <a class="muted" href="/uniques/rank?char=${chosen.charId}&item=${original}">Raise its rank</a>` : ""}`;
+}
+
 function list(view: StorageView, database: Database, shown: Found[]) {
-  const { pick, chosen, rank } = view, pattern = effectPattern(pick.search);
-  const ranks = ({ item, original, duplicate }: Held) => {
-    if (!hasRank(item)) return "";
-    const own = rank(original);
-    return html`${own ? html` <span class="badge">Rank ${own}</span>` : ""}${duplicate && chosen
-      ? html` <a class="muted" href="/uniques/rank?char=${chosen.charId}&item=${original}">Raise its rank</a>` : ""}`;
-  };
-  return html`<table class="data"><thead><tr><th></th><th>Item</th>${pick.tab ? "" : html`<th>Where</th>`}<th>Amount</th>
-    <th>Sells for</th></tr></thead><tbody>${shown.map(({ one, lines }) => html`<tr>${stackIcon(database, one.stack)}
-      <td>${stackCell(database, one.stack)}${ranks(one)}${marks(one) ? html` <span class="muted">(${marks(one)})</span>`
-        : ""}${pattern ? lines.map((line) => html`<div class="muted">${marked(line, pattern)}</div>`) : ""}</td>
+  const { pick } = view, pattern = effectPattern(pick.search);
+  const part = (one: Held) => (canMove(one) && one.stack.amount > 1 ? html`<label class="part">Move <input type="number"
+    form="move" name="amount-${stackName(one)}" min="1" max="${one.stack.amount}" value="${one.stack.amount}"></label>`
+    : "");
+  return html`<table class="data ticks"><thead><tr><th><input type="checkbox" form="move" data-every hidden
+    aria-label="Tick everything on this page"></th><th></th><th>Item</th>${pick.tab ? "" : html`<th>Where</th>`}
+    <th>Amount</th><th>Sells for</th><th></th></tr></thead><tbody>${shown.map(({ one, lines }) => html`<tr>
+      <td>${tick(database, pick, one, "move")}</td>${stackIcon(database, one.stack)}
+      <td>${stackCell(database, one.stack)}${ranks(view, one)}${marks(one)
+        ? html` <span class="muted">(${marks(one)})</span>` : ""}${pattern ? lines.map((line) =>
+        html`<div class="muted">${marked(line, pattern)}</div>`) : ""}</td>
       ${pick.tab ? "" : html`<td><a href="${pickAddress(pick, { tab: one.place.id })}">${one.place.name}</a></td>`}
-      <td>${count(one.stack.amount)}</td><td>${price(one)}</td></tr>`)}</tbody></table>`;
+      <td>${count(one.stack.amount)}${part(one)}</td><td>${price(one)}</td><td><a href="${details(pick, one)}"
+        aria-label="Details of ${wornName(database, one.stack)}">Details</a></td></tr>`)}</tbody></table>`;
 }
 
 /** What an icon's tooltip says about its stack besides its name and where it is, a line each: what the list shows. */
@@ -144,19 +159,26 @@ function tooltip(database: Database, { one, lines }: Found) {
     ...stack.ancient ? [`Ancient: ${optionText(database, ...stack.ancient)}`] : [], ...lines, `Sells for ${price(one)}`];
 }
 
-const icons = (database: Database, shown: Found[]) => html`<div class="items">${shown.map((found) => {
+/** A stack as an icon with its amount or refine: a box to tick for the form with the ID `form` or, for one that has to
+ * stay, a link to its details. */
+function icon(database: Database, pick: StoragePick, found: Found, form: string) {
   const { stack, item, place } = found.one;
   const name = `${wornName(database, stack)}${stack.amount > 1 ? ` ×${count(stack.amount)}` : ""}, ${place.name}`;
   const corner = stack.amount > 1 ? count(stack.amount) : stack.refine ? `+${stack.refine}` : "";
-  return html`<a href="/database/items/${stack.itemId}" aria-label="${name}"
-    title="${[name, ...tooltip(database, found)].join("\n")}">${item ? itemIcon(item) : ""}${
-    corner ? html`<span>${corner}</span>` : ""}</a>`;
-})}</div>`;
+  const title = [name, ...tooltip(database, found)].join("\n");
+  const picture = html`${item ? itemIcon(item) : ""}${corner ? html`<span>${corner}</span>` : ""}`;
+  return canMove(found.one) ? html`<label${pick.beside ? raw(` draggable="true"`) : ""} title="${title}">${
+    tick(database, pick, found.one, form)}${picture}</label>`
+    : html`<a class="stays" href="${details(pick, found.one)}" aria-label="${name}" title="${title}">${picture}</a>`;
+}
 
 /** What the pick finds in the open place, or in all of them. */
 function results(view: StorageView, database: Database) {
   const { places, held, found } = view;
-  const place = places.find(({ id }) => id === view.pick.tab);
+  const place = places.find(({ id }) => id === view.pick.tab), beside = places.find(({ id }) => id === view.pick.beside);
+  if (place && beside) {
+    return sideBySide(database, view.pick, [place, beside], found, (one, form) => icon(database, view.pick, one, form));
+  }
   const there = place ? held.filter((one) => one.place === place) : held;
   const nothing = there.length ? `Nothing in ${place?.name ?? "your storage, lockers, bags or carts"} matches.`
     : place ? `${place.name} is empty.` : "You don't have any items yet.";
@@ -164,15 +186,18 @@ function results(view: StorageView, database: Database) {
   const pages = Math.ceil(found.length / PER_PAGE), pick = { ...view.pick, page: Math.min(view.pick.page, pages) };
   const links = pager(pick.page, pages, (page) => pickAddress(pick, { page }));
   const shown = found.slice((pick.page - 1) * PER_PAGE, pick.page * PER_PAGE);
+  const icons = html`<div class="items">${shown.map((one) => icon(database, pick, one, "move"))}</div>`;
   return html`<p class="muted">${isNarrowed(pick)
     ? `${count(found.length)} of ${stacks(there.length)} ${found.length === 1 ? "matches" : "match"}`
     : stacks(there.length)}. A shop would pay ${count(worth(found.map(({ one }) => one)))} zeny for ${found.length === 1
-    ? "it" : "them"}.</p>${links}${pick.grid ? icons(database, shown) : list(view, database, shown)}${links}`;
+    ? "it" : "them"}.</p>${links}${pick.grid ? icons : list(view, database, shown)}${links}${
+    moveBar(pick, places, found)}`;
 }
 
 export function storagePage(view: StorageView, database: Database) {
-  const { pick, lockers, characters } = view;
+  const { pick, places, held, lockers, characters } = view;
   const locker = lockers.find(({ id }) => String(id) === pick.tab);
+  const one = held.find((each) => stackName(each) === pick.item);
   const waiting = (request: WebRequest) => (request.charId
     ? `Waiting for ${characters.find((ch) => ch.charId === request.charId)?.name ?? "that character"} to log in.`
     : "Waiting for one of your characters to log in.");
@@ -181,9 +206,11 @@ export function storagePage(view: StorageView, database: Database) {
     ${accountTabs("storage")}
     ${placeLinks(view)}
   </div>
-  ${view.error || view.requests.length ? html`<div class="card" id="requests">${view.error
-    ? html`<p class="error">${view.error}</p>` : ""}${requestLog("Locker changes", view.requests,
-      (request) => lockerRequestText(view, request), view.applying, waiting, "/storage/cancel")}</div>` : ""}
+  ${view.error || view.short || view.requests.length || view.moves.length ? html`<div class="card" id="requests">${
+    view.error ? html`<p class="error">${view.error}</p>` : ""}${view.short ? noRoom(view.short) : ""}${
+    latestMoves(database, view)}${requestLog("Locker changes", view.requests, (request) =>
+    lockerRequestText(view, request), view.applying, waiting, "/storage/cancel")}</div>` : ""}
+  ${one ? itemPanel(database, pick, places, held, one, ranks(view, one)) : ""}
   ${pick.tab === "new" ? buyCard(view) : html`${locker && locker.id !== GARDEN_CHEST ? lockerCard(view, locker) : ""}
   <div class="card">
     ${locker?.id === GARDEN_CHEST ? html`<p class="muted">Your <a href="/journal?tab=almanac&view=garden">garden's</a>
@@ -191,8 +218,16 @@ export function storagePage(view: StorageView, database: Database) {
       recipes, trades and Restock count them where they are.</p>` : ""}
     ${searchForm(view)}
     ${savedSearches(view)}
+    ${pick.tab ? besideChoice(pick, places) : ""}
     ${results(view, database)}
+    <script>${raw(SCRIPT)}</script>
     ${characters.some(({ online }) => online) ? html`<p class="muted">The game saves an online character's bag and cart
       every few minutes, so the newest changes can be missing.</p>` : ""}
-  </div>`}`;
+  </div>`}
+  ${view.reloadSeconds ? html`<script>${raw(`setInterval(() => {
+    // Not while somebody is ticking items or filling in a field.
+    if (!document.querySelector('input[name="stack"]:checked') && !document.activeElement.matches("input, select")) {
+      location.reload();
+    }
+  }, ${view.reloadSeconds * 1000});`)}</script>` : ""}`;
 }

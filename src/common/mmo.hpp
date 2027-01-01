@@ -453,6 +453,7 @@ enum e_storage_mode {
 	STOR_MODE_GET = 0x1,
 	STOR_MODE_PUT = 0x2,
 	STOR_MODE_ALL = 0x3,
+	STOR_MODE_SECOND = 0x4, // Custom (#341): for map_session_data::secondStorage
 };
 
 struct s_storage {
@@ -467,6 +468,7 @@ struct s_storage {
 	struct {
 		unsigned get : 1;
 		unsigned put : 1;
+		unsigned second : 1; // Custom (#341): asked for with STOR_MODE_SECOND
 	} state;
 	union { // Max for inventory, storage, cart, and guild storage are 818 each without changing this struct and struct item [2016/08/14]
 		struct item items_inventory[MAX_INVENTORY];

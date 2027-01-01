@@ -4,10 +4,10 @@ import type { Attachment, NewFile } from "./files.ts";
 import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
-  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemStack, Listing,
-  Locker, LootFilter, OnlineCharacter, MonsterRecord, OwnParagonCharacter, ParagonCharacter, RankEvent, RespawnTimer,
-  RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress, WaystoneRecord,
-  WebRequest,
+  Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
+  ItemStack, Listing, Locker, LootFilter, MonsterRecord, MoveLine, NewMove, OnlineCharacter, OwnParagonCharacter,
+  ParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale, SavedSearch, ServerCounts, Store, Streak,
+  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
@@ -71,6 +71,13 @@ const SCHEMA = [
     address VARCHAR(500) NOT NULL,
     PRIMARY KEY (account_id, name)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // The items each account locked there, with copy '' for every copy of one.
+  `CREATE TABLE IF NOT EXISTS portal_item_lock (
+    account_id INT UNSIGNED NOT NULL,
+    item_id INT UNSIGNED NOT NULL,
+    copy VARCHAR(255) NOT NULL DEFAULT '',
+    PRIMARY KEY (account_id, item_id, copy)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
 export interface DbConfig {
@@ -90,6 +97,9 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv): DbConfig {
     database: env.DB_NAME ?? "ragnarok",
   };
 }
+
+/** The skill's ID. */
+const MC_PUSHCART = 39;
 
 // The bits of `char`.option the game sets while a character rides (src/map/status.hpp): a Peco Peco or a gryphon, a
 // dragon in any of its colors, a warg or a Mado Gear.
@@ -172,6 +182,13 @@ const toItemStack = (row: RowDataPacket): ItemStack => ({
   locks: row.option_parm0 & 15,
   moved: (row.option_parm0 >> 4) - 1,
 });
+
+/** A row of a bag's, cart's or storage's table as the game's movestored takes it. */
+export const stackKey = (row: Record<string, unknown>) => [row.nameid, row.identify, row.refine, row.attribute,
+  row.enchantgrade, row.expire_time, row.bound, row.unique_text, row.card0, row.card1, row.card2, row.card3,
+  ...[0, 1, 2, 3, 4].flatMap((i) => [row[`option_id${i}`], row[`option_val${i}`], row[`option_parm${i}`]])].join(":");
+
+const toHeldStack = (row: RowDataPacket): ItemStack => ({ ...toItemStack(row), rowId: row.id, key: stackKey(row) });
 
 // A listing with its seller's name and stall sign, in the columns toItemStack reads; consign has no equip, attribute,
 // expire_time or unique_id, since only unequipped, unbroken, lasting items are listed and a bought one gets a new ID.
@@ -454,6 +471,56 @@ export class MariaDbStore implements Store {
     await this.pool.query("DELETE FROM portal_saved_search WHERE account_id = ? AND name = ?", [accountId, name]);
   }
 
+  // npc/custom/moves.txt creates web_move and web_move_item and makes the moves.
+  async addMoves(accountId: number, moves: NewMove[]): Promise<void> {
+    await this.transaction(async (connection) => {
+      for (const { charId, undoes, lines } of moves) {
+        const [{ insertId }] = await connection.query<mysql.ResultSetHeader>(
+          "INSERT INTO web_move (account_id, char_id, undoes) VALUES (?, ?, ?)", [accountId, charId, undoes]);
+        await connection.query("INSERT INTO web_move_item (move, line, `from`, `to`, stack, amount) VALUES ?",
+          [lines.map(({ from, to, stack, amount }, i) => [insertId, i, from, to, stack, amount])]);
+      }
+    });
+  }
+
+  async moves(accountId: number, limit: number): Promise<ItemMove[]> {
+    const ofAccount = "SELECT id, char_id, undoes, created, waits, done FROM web_move WHERE account_id = ?";
+    const [rows] = await this.pool.query<RowDataPacket[]>(`(${ofAccount} AND state = 0) UNION `
+      + `(${ofAccount} AND state = 1 ORDER BY id DESC LIMIT ?) ORDER BY id DESC`, [accountId, accountId, limit]);
+    if (!rows.length) return [];
+    const [items] = await this.pool.query<RowDataPacket[]>("SELECT move, `from`, `to`, stack, amount, moved, reason "
+      + "FROM web_move_item WHERE move IN (?) ORDER BY move, line", [rows.map(({ id }) => id)]);
+    const lines = Map.groupBy(items, ({ move }) => move);
+    return rows.map((row) => ({ id: row.id, charId: row.char_id, undoes: row.undoes, createdAt: row.created,
+      waits: row.waits, doneAt: row.done, lines: (lines.get(row.id) ?? []).map((line): MoveLine => ({ from: line.from,
+        to: line.to, stack: line.stack, amount: line.amount, moved: line.moved, reason: line.reason })) }));
+  }
+
+  async cancelMove(accountId: number, id: number): Promise<boolean> {
+    return this.transaction(async (connection) => {
+      const [moves] = await connection.query<RowDataPacket[]>(
+        "SELECT id FROM web_move WHERE account_id = ? AND id = ? AND state = 0 FOR UPDATE", [accountId, id]);
+      if (!moves.length) return false;
+      await connection.query("DELETE FROM web_move_item WHERE move = ? AND moved IS NULL", [id]);
+      const [[{ left }]] = await connection.query<RowDataPacket[]>(
+        "SELECT COUNT(*) AS `left` FROM web_move_item WHERE move = ?", [id]);
+      await connection.query(left ? "UPDATE web_move SET state = 1, done = NOW() WHERE id = ?"
+        : "DELETE FROM web_move WHERE id = ?", [id]);
+      return true;
+    });
+  }
+
+  async itemLocks(accountId: number): Promise<ItemLock[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT item_id, copy FROM portal_item_lock "
+      + "WHERE account_id = ?", [accountId]);
+    return rows.map((row) => ({ itemId: row.item_id, copy: row.copy }));
+  }
+
+  async setItemLock(accountId: number, { itemId, copy }: ItemLock, locked: boolean): Promise<void> {
+    await this.pool.query(locked ? "REPLACE INTO portal_item_lock (account_id, item_id, copy) VALUES (?, ?, ?)"
+      : "DELETE FROM portal_item_lock WHERE account_id = ? AND item_id = ? AND copy = ?", [accountId, itemId, copy]);
+  }
+
   // npc/custom/rift_search.txt creates rift_favorite and changes it as well.
   async riftFavorites(accountId: number): Promise<string[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
@@ -521,7 +588,8 @@ export class MariaDbStore implements Store {
 
   async accountCharacters(accountId: number): Promise<AccountCharacter[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
-      "SELECT c.*, r.value AS power, p.value AS play_minutes, j.value AS change_level, s.value AS strokes "
+      "SELECT c.*, r.value AS power, p.value AS play_minutes, j.value AS change_level, s.value AS strokes, "
+      + `EXISTS (SELECT 1 FROM skill k WHERE k.char_id = c.char_id AND k.id = ${MC_PUSHCART}) AS pushcart `
       + "FROM `char` c "
       + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
       + "LEFT JOIN char_reg_num p ON p.char_id = c.char_id AND p.`key` = 'PlayMinutes' AND p.`index` = 0 "
@@ -535,7 +603,7 @@ export class MariaDbStore implements Store {
       traits: [row.pow, row.sta, row.wis, row.spl, row.con, row.crt], maxHp: row.max_hp, maxSp: row.max_sp,
       statusPoints: row.status_point, traitPoints: row.trait_point, skillPoints: row.skill_point,
       changeLevel: Number(row.change_level ?? 0), strokes: Number(row.strokes ?? 0),
-      bagSlots: row.inventory_slots, playMinutes: Number(row.play_minutes ?? 0),
+      bagSlots: row.inventory_slots, pushcart: row.pushcart === 1, playMinutes: Number(row.play_minutes ?? 0),
       baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
         riding: (row.option & MOUNTED_OPTIONS) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
@@ -548,7 +616,7 @@ export class MariaDbStore implements Store {
       + "i "
       + "JOIN `char` c ON c.char_id = i.char_id WHERE i.char_id = ? AND c.account_id = ? ORDER BY i.id",
       [charId, accountId]);
-    return rows.map(toItemStack);
+    return rows.map(toHeldStack);
   }
 
   async refineFails(uniqueIds: string[]): Promise<Map<string, number>> {
@@ -570,7 +638,7 @@ export class MariaDbStore implements Store {
     const table = STORAGE_TABLES[storage];
     const [rows] = await this.pool.query<RowDataPacket[]>(
       `SELECT *, CAST(unique_id AS CHAR) AS unique_text FROM ${table} WHERE account_id = ? ORDER BY id`, [accountId]);
-    return rows.map(toItemStack);
+    return rows.map(toHeldStack);
   }
 
   async accountLockers(accountId: number): Promise<Locker[]> {

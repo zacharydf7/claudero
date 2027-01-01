@@ -178,6 +178,8 @@ export interface AccountCharacter {
   strokes: number;
   /** How many stacks fit in its bag. */
   bagSlots: number;
+  /** Whether it has learned Pushcart, which a cart takes. */
+  pushcart: boolean;
   /** Minutes of active play that npc/custom/playtime.txt has counted, or 0. */
   playMinutes: number;
   /** The EXP earned toward the next base and job level. */
@@ -245,6 +247,10 @@ export interface ItemStack {
   locks: number;
   /** Which of its bonuses the Artisan moved in from another item, 0 for the first; -1 for none. */
   moved: number;
+  /** For a stack in one of the account's own places: its row in that place's table, and everything that sets it apart
+   * from other stacks, as the game's movestored takes it. */
+  rowId?: number;
+  key?: string;
 }
 
 /** An item on sale at the Market Square's Consignment Clerk (npc/custom/consign.txt). Its stack's amount is how many
@@ -300,6 +306,29 @@ export interface Locker {
 
 /** A search saved on the Storage page: its name and the page's address with it (pickAddress in storage.ts). */
 export interface SavedSearch { name: string; address: string }
+
+/** A stack in a move: `from` and `to` are its places' numbers (placeNumber in moves.ts), `stack` its key. The game fills
+ * in how many moved, null until it has, and why the rest didn't (e_storage_move in src/map/storage.hpp, without the
+ * minus), or 0. */
+export interface MoveLine {
+  from: number; to: number; stack: string; amount: number; moved: number | null; reason: number;
+}
+
+/** A move from the Storage page (npc/custom/moves.txt): the character whose bag or cart it's about, or 0, and the move it
+ * takes back, or 0. */
+export interface NewMove { charId: number; undoes: number; lines: MoveLine[] }
+export interface ItemMove extends NewMove {
+  id: number;
+  createdAt: Date;
+  /** When the game finished it, or null while it waits. */
+  doneAt: Date | null;
+  /** What a character who's online still waits for: 1 for a town or camp, 2 for an open window, 3 for a locker that
+   * didn't load, 4 for an open dialog, or 0. */
+  waits: number;
+}
+
+/** An item the account locked on the Storage page: every copy of it, or with `copy` (copyName in moves.ts), that one. */
+export interface ItemLock { itemId: number; copy: string }
 
 /** A quest in a character's quest log: 1 while under way, 2 once handed in, and the kills each target has counted. */
 export interface CharacterQuest {
@@ -384,6 +413,13 @@ export interface Store {
   /** Saves a search's address under a name, in place of the one with that name. */
   saveSearch(accountId: number, name: string, address: string): Promise<void>;
   deleteSearch(accountId: number, name: string): Promise<void>;
+  addMoves(accountId: number, moves: NewMove[]): Promise<void>;
+  /** The account's waiting moves and its latest `limit` others, newest first. */
+  moves(accountId: number, limit: number): Promise<ItemMove[]>;
+  /** Takes back a move that's still waiting, or what's left of it once some has moved, and returns whether it did. */
+  cancelMove(accountId: number, id: number): Promise<boolean>;
+  itemLocks(accountId: number): Promise<ItemLock[]>;
+  setItemLock(accountId: number, lock: ItemLock, locked: boolean): Promise<void>;
   /** The rift maps the account marked as favorites, on the site or in the game, in the order it marked them. */
   riftFavorites(accountId: number): Promise<string[]>;
   /** Marks a rift map as the account's favorite, or takes the mark off; marking a marked one changes nothing. */

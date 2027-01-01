@@ -27,7 +27,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/locke
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import { loadYourPage } from "../src/yourPage.ts";
-import { ancientOf } from "../src/mariadb.ts";
+import { ancientOf, stackKey } from "../src/mariadb.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
@@ -2695,7 +2695,7 @@ test("recordsAndParagon_ShouldRedirectToLogin_WhenNotSignedIn", async () => {
 const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99, jobLevel: 70, zeny: 1234567,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5],
   traits: [0, 0, 0, 0, 0, 0], maxHp: 5000, maxSp: 1200, statusPoints: 3, traitPoints: 0, skillPoints: 0,
-  changeLevel: 0, strokes: 0, bagSlots: 100, playMinutes: 3192, baseExp: 0, jobExp: 0,
+  changeLevel: 0, strokes: 0, bagSlots: 100, pushcart: false, playMinutes: 3192, baseExp: 0, jobExp: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
@@ -3174,6 +3174,13 @@ test("character_ShouldReturnNotFound_WhenTheCharacterIsAnotherAccounts", async (
   assert.equal((await get("/characters/150000", await signIn())).status, 404);
 });
 
+test("storage_ShouldListAnEmptyCart_WhenTheCharacterKnowsPushcart", async () => {
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, pushcart: true }];
+  assert.match(await (await get("/storage", await signIn())).text(),
+    /href="\/storage\?tab=cart-150000">Suyin&#39;s cart<[^]*0 \/ 100</);
+});
+
 test("storage_ShouldListEverythingWithItsPlace_WhenGivenNoTab", async () => {
   const { get, signIn, store } = setup();
   store.characters = [{ ...CHARACTER, accountId: 2000000 }];
@@ -3221,8 +3228,8 @@ test("storage_ShouldShowIconsWithATooltip_WhenAskedForThem", async (t) => {
     { ...STACK, itemId: 1201, refine: 7, broken: true, cards: [4001, 0, 0, 0] }]);
   const cookie = await signIn();
   const body = await (await get("/storage?view=grid", cookie)).text();
-  assert.match(body, /<a href="\/database\/items\/909" aria-label="Jellopy ×12, Kafra storage"\s+title="Jellopy ×12, /);
-  assert.match(body, /Kafra storage\nSells for 3 each, 36 in all">[^]*<span>12<\/span><\/a>/);
+  assert.match(body, /<label title="Jellopy ×12, Kafra storage\nSells for 3 each, 36 in all"><input type="checkbox"/);
+  assert.match(body, /data-details="\/storage\?view=grid&amp;item=0\.1#item"[^]*<span>12<\/span><\/label>/);
   // What the list shows is in the tooltip, so stacks of one item can be told apart.
   assert.match(body,
     /title="\+7 Knife, Kafra storage\nWith Poring Card\nBroken\nSells for [^"]*">[^]*<span>\+7<\/span>/);
@@ -3288,11 +3295,147 @@ test("storage_ShouldKeepASearchUnderItsName_WhenTheAccountSavesIt", async () => 
   assert.equal((await post("/storage/saved", { name: "Search 3", address: "/storage?q=b" }, cookie)).status, 302);
 });
 
+/** A signed-in player with 300 Jellopies and two Knives in Kafra storage and an empty Gear Locker. */
+async function mover() {
+  const { get, post, signIn, store } = setup(), cookie = await signIn();
+  store.characters = [{ ...CHARACTER, accountId: 2000000, online: false }];
+  store.storages.set(2000000, [{ ...STACK, amount: 300 }, { ...STACK, itemId: 1201, uniqueId: "7" },
+    { ...STACK, itemId: 1201, uniqueId: "8" }]);
+  return { store, get: async (path: string) => (await get(path, cookie)).text(),
+    post: (path: string, fields: Record<string, string>) => post(path, fields, cookie) };
+}
+
+test("storageMove_ShouldSendWhatIsTicked_WhenItFits", async () => {
+  const { store, get, post } = await mover();
+  const list = await get("/storage?tab=0");
+  assert.match(list, /name="stack" value="0\.1" form="move" data-amount="300"/);
+  assert.match(list, /name="amount-0\.1" min="1" max="300" value="300"/);
+  const sent = await post("/storage/move", { stack: "0.1", "amount-0.1": "50", to: "4", address: "/storage?tab=0" });
+  assert.equal(sent.headers.get("location"), "/storage?tab=0#requests");
+  assert.deepEqual(store.itemMoves[0].lines.map(({ from, to, amount, moved }) => [from, to, amount, moved]),
+    [[0, 4, 50, null]]);
+  const waiting = await get("/storage?tab=0");
+  assert.match(waiting, /Jellopy ×50 from Kafra storage to Gear Locker<[^>]*><span class="muted">Waiting for one of/);
+  // It can't be sent twice.
+  assert.match(waiting, /\(on its way\)/);
+  assert.equal((await post("/storage/move", { stack: "0.1", to: "4" })).status, 400);
+  // More than there are is all there are.
+  await post("/storage/move", { stack: "0.2", amount: "9", to: "4" });
+  assert.equal(store.itemMoves[1].lines[0].amount, 1);
+});
+
+test("storageMove_ShouldOfferWhatFits_WhenThePlaceIsTooFull", async () => {
+  const { store, post } = await mover();
+  store.lockers.set(2000000, [{ id: 5, name: "Potions", slots: 1, kinds: 1 }]);
+  const refused = await post("/storage/move", { all: "1", to: "5", address: "/storage?tab=0" });
+  assert.equal(refused.status, 400);
+  const body = await refused.text();
+  assert.match(body, /These need 3 free slots in Potions, and it has 1\./);
+  assert.match(body, /name="stack" value="0\.3">[^]*name="fitting" value="1">Move as many as fit</);
+  assert.equal(store.itemMoves.length, 0);
+  await post("/storage/move", { all: "1", to: "5", address: "/storage?tab=0", fitting: "1" });
+  assert.equal(store.itemMoves[0].lines.length, 1);
+});
+
+test("storageMove_ShouldLeaveLockedItems_WhenEverythingMoves", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/lock", { stack: "0.2", copies: "this", address: "/storage?tab=0" });
+  assert.deepEqual(await store.itemLocks(2000000), [{ accountId: 2000000, itemId: 1201, copy: "#7" }]);
+  const body = await get("/storage?tab=0&item=0.2");
+  assert.match(body, /This copy is locked\.[^]*>Unlock</);
+  assert.match(body, /Move all 2<\/button><span class="muted">1 locked item stays</);
+  await post("/storage/move", { all: "1", to: "4", address: "/storage?tab=0" });
+  assert.deepEqual(store.itemMoves[0].lines.map(({ stack }) => stack.split(":")[0]), ["909", "1201"]);
+  // One by itself can still go.
+  await post("/storage/move", { stack: "0.2", to: "4" });
+  assert.equal(store.itemMoves.length, 2);
+  await post("/storage/lock", { stack: "0.2", copies: "" });
+  assert.deepEqual(await store.itemLocks(2000000), []);
+});
+
+test("storageMove_ShouldBeTakenBack_WhenTheGameHasNotStarted", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/move", { stack: "0.1", to: "4" });
+  assert.match(await get("/storage"), /action="\/storage\/move\/cancel"/);
+  assert.equal((await post("/storage/move/cancel", { move: "1" })).status, 302);
+  assert.equal(store.itemMoves.length, 0);
+  // While somebody is online the game makes it at once, unless it has to wait.
+  store.characters[0].online = true;
+  await post("/storage/move", { stack: "0.1", to: "bag-150000" });
+  assert.equal((await post("/storage/move/cancel", { move: "1" })).status, 400);
+  store.itemMoves[0].waits = 1;
+  assert.match(await get("/storage"), /Waiting for Suyin to be in a town or camp\./);
+  assert.equal((await post("/storage/move/cancel", { move: "1" })).status, 302);
+});
+
+test("storageMove_ShouldKeepWhatMoved_WhenTheRestIsTakenBack", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/move", { all: "1", to: "4", address: "/storage?tab=0" });
+  store.itemMoves[0].lines[1].moved = 1;
+  await post("/storage/move/cancel", { move: "1" });
+  assert.deepEqual(store.itemMoves[0].lines.map(({ moved }) => moved), [1]);
+  assert.match(await get("/storage"), /Knife from Kafra storage to Gear Locker[^]*Moved\.[^]*>Undo</);
+});
+
+test("storageMove_ShouldReloadThePage_WhenTheGameIsMakingIt", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/move", { stack: "0.1", to: "4" });
+  assert.doesNotMatch(await get("/storage"), /location\.reload/);
+  store.characters[0].online = true;
+  assert.match(await get("/storage"), /location\.reload/);
+});
+
+test("storageMove_ShouldBeUndoneOnce_WhenItIsDone", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/move", { all: "1", to: "4", address: "/storage?tab=0" });
+  const [move] = store.itemMoves;
+  move.doneAt = new Date();
+  move.lines = move.lines.map((line, i) => ({ ...line, moved: i ? line.amount : 0, reason: i ? 0 : 3 }));
+  const all = await get("/storage/moves");
+  assert.match(all, /3 stacks from Kafra storage to Gear Locker</);
+  assert.match(all, /2 of 3 stacks moved in full\. Jellopy ×300 didn&#39;t fit\./);
+  assert.match(all, />Undo</);
+  assert.match(all, /class="band-title">Characters</);
+  await post("/storage/move/undo", { move: "1" });
+  assert.deepEqual(store.itemMoves[1].lines.map(({ from, to, amount }) => [from, to, amount]), [[4, 0, 1], [4, 0, 1]]);
+  assert.match(await get("/storage"), /Undo: 2 stacks from Gear Locker to Kafra storage[^]*Undo sent/);
+  assert.equal((await post("/storage/move/undo", { move: "1" })).status, 400);
+  // An undo that moved nothing can be tried again.
+  store.itemMoves[1].doneAt = new Date();
+  store.itemMoves[1].lines = store.itemMoves[1].lines.map((line) => ({ ...line, moved: 0, reason: 3 }));
+  assert.equal((await post("/storage/move/undo", { move: "1" })).status, 302);
+});
+
+test("storageMove_ShouldMoveAllOfTheOtherPlace_WhenTwoAreSideBySide", async () => {
+  const { store, post } = await mover();
+  store.storageTabs.set(2000000, [[], [], [], [STACK]]);
+  for (const to of ["4", "0"]) await post("/storage/move", { all: "1", to, address: "/storage?tab=0&beside=4" });
+  assert.deepEqual(store.itemMoves.map(({ lines }) => [lines.length, lines[0].from, lines[0].to]),
+    [[3, 0, 4], [1, 4, 0]]);
+});
+
+test("storage_ShouldShowTwoPlaces_WhenOneIsPutBesideTheOther", async () => {
+  const { get } = await mover();
+  const body = await get("/storage?tab=0&beside=4&kind=gear");
+  assert.match(body, /<section class="side" aria-label="Kafra storage">[^]*form="move-0"[^]*aria-label="Gear Locker">/);
+  assert.equal(body.match(/<label draggable="true"/g)?.length, 2);
+  // Beside itself or a place that isn't there, there's only the list.
+  for (const beside of ["0", "77"]) assert.doesNotMatch(await get(`/storage?tab=0&beside=${beside}`), /class="side"/);
+});
+
 test("storage_ShouldShowTheExtraBonus_WhenAUniqueIsAncient", async () => {
   const { get, signIn, store } = setup();
   store.storages.set(2000000, [{ ...STACK, itemId: 1201, options: [[1, 5]], ancient: [3, 9] }]);
   const body = await (await get("/storage", await signIn())).text();
   assert.match(body, /<ul class="options"><li>[^<]+<\/li><li>Ancient: [^<]*9[^<]*<\/li><\/ul>/);
+});
+
+test("stackKey_ShouldTellEveryFieldApart_WhenGivenARow", () => {
+  const options = Object.fromEntries([0, 1, 2, 3, 4].flatMap((i) => [[`option_id${i}`, 10 + i],
+    [`option_val${i}`, i ? 20 + i : -7], [`option_parm${i}`, i ? 30 + i : -1]]));
+  assert.equal(stackKey({ nameid: 1201, identify: 1, refine: 7, attribute: 0, enchantgrade: 2, expire_time: 0, bound: 1,
+    unique_text: "18446744073709551615", card0: 4001, card1: 0, card2: 0, card3: 5, ...options }),
+  "1201:1:7:0:2:0:1:18446744073709551615:4001:0:0:5:10:-7:-1:11:21:31:12:22:32:13:23:33:14:24:34");
 });
 
 test("ancientOf_ShouldReadTheBonusFromTheLastFourParams_WhenTheyHoldOne", () => {

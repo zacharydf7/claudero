@@ -1228,6 +1228,7 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode) {
 		return 0;
 	}
 
+	storage_dropsecond(*sd); // Custom (#341): it may be the same storage
 	if (sd->premiumStorage.stor_id != num) {
 		// Custom (#150): a script may have filled the storage in memory (storage_stashitem); save it before another
 		// replaces it. A window opened by the player wins over a load for a script still on its way.
@@ -1256,17 +1257,56 @@ bool storage_premiumStorage_load(map_session_data *sd, uint8 num, uint8 mode) {
 bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num) {
 	int64 loading = pc_readreg2(&sd, STORAGE_QUIET_VAR);
 
+	if (pc_readreg2(&sd, STORAGE_LOADING_VAR)) // the player is opening a window, and this would fill it
+		return false;
 	if (sd.premiumStorage.stor_id == num && !loading) {
 		storage_premiumStorage_size(sd);
 		return true;
 	}
 	if (loading == num)
 		return false;
+	storage_dropsecond(sd); // it may be the same storage
 	if (sd.premiumStorage.dirty)
 		storage_premiumStorage_save(&sd);
 	if (intif_storage_request(&sd, TABLE_STORAGE, num, STOR_MODE_ALL))
 		pc_setreg2(&sd, STORAGE_QUIET_VAR, num);
 	return false;
+}
+
+/**
+ * Custom (#341): loads another premium storage for a script next to the one storage_premiumStorage_loadquiet loaded, so
+ * items can go from one to the other in one step. Call that one first: loading a storage lets go of the second.
+ * @param sd Player who has the storage
+ * @param num Storage number, another one than premiumStorage's
+ * @return true when the storage is loaded; otherwise asks the char server for it, once, and returns false
+ **/
+bool storage_loadsecond(map_session_data& sd, uint8 num) {
+	if (sd.secondStorage != nullptr && sd.secondStorage->stor_id == num && !sd.secondStorage->dirty)
+		return sd.secondStorage->state.second;
+	storage_dropsecond(sd);
+	if (sd.secondStorage != nullptr) // the char server hasn't saved it yet
+		return false;
+	if (intif_storage_request(&sd, TABLE_STORAGE, num, STOR_MODE_ALL | STOR_MODE_SECOND)) {
+		sd.secondStorage = std::make_unique<s_storage>();
+		sd.secondStorage->stor_id = num;
+	}
+	return false;
+}
+
+/**
+ * Custom (#341): lets go of the player's second premium storage. One that a script changed is saved first, and stays,
+ * closed to scripts, until the char server answers (intif_parse_StorageSaved). If no answer comes, chrif_save sends it
+ * again later; nothing else does, since the first answer opens the storage and a later copy would undo what came after.
+ * @param sd Player who has the storage
+ * @param again Whether to send it even if it's already on its way
+ **/
+void storage_dropsecond(map_session_data& sd, bool again) {
+	if (sd.secondStorage == nullptr)
+		return;
+	if (!sd.secondStorage->dirty)
+		sd.secondStorage.reset();
+	else if ((sd.secondStorage->state.second || again) && intif_storage_save(&sd, sd.secondStorage.get()))
+		sd.secondStorage->state.second = 0;
 }
 
 /**
@@ -1394,6 +1434,50 @@ int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid
 		moved += take;
 	}
 	return moved;
+}
+
+/**
+ * Custom (#341): moves up to an amount of a stack from one of the player's places, their bag, cart or a storage, to
+ * another, without opening a window (movestored). A stack that's worn, set for the gear switch or a favorite stays, and
+ * so does a hatched pet's egg. Call storage_canstash first.
+ * @param sd Player
+ * @param wanted The stack, with everything that sets it apart
+ * @param amount Most to move
+ * @param from, to The two places
+ * @return how many moved, or an e_storage_move
+ **/
+int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage& to) {
+	item* items = from.u.items_storage; // the union has every kind's items at the same place
+	bool bag = from.type == TABLE_INVENTORY;
+	int32 size = bag ? MAX_INVENTORY : from.type == TABLE_CART ? MAX_CART : MAX_STORAGE, i;
+
+	// Only the bag's rows say what's worn or a favorite: the char server doesn't fill those fields in for a storage.
+	ARR_FIND(0, size, i, compare_item(&items[i], &wanted) && items[i].enchantgrade == wanted.enchantgrade
+		&& memcmp(items[i].option, wanted.option, sizeof(wanted.option)) == 0
+		&& !(bag && (items[i].equip || items[i].equipSwitch || items[i].favorite)) && !itemdb_ishatched_egg(&items[i]));
+	if (i == size || amount < 1)
+		return STORAGE_MOVE_GONE;
+	amount = std::min(amount, static_cast<int32>(items[i].amount));
+	if ((from.type == TABLE_CART || to.type == TABLE_CART) && !pc_iscarton(&sd))
+		return STORAGE_MOVE_NOCART;
+
+	if (to.type == TABLE_INVENTORY || to.type == TABLE_CART) {
+		e_additem_result result = to.type == TABLE_CART ? pc_cart_additem(&sd, &items[i], amount, LOG_TYPE_STORAGE)
+			: pc_additem(&sd, &items[i], amount, LOG_TYPE_STORAGE);
+
+		if (result != ADDITEM_SUCCESS)
+			return result == ADDITEM_OVERWEIGHT ? STORAGE_MOVE_HEAVY
+				: result == ADDITEM_INVALID ? STORAGE_MOVE_REFUSED : STORAGE_MOVE_FULL;
+	} else if (int32 failed = storage_additem(&sd, &to, &items[i], amount, false); failed != 0)
+		return failed == 1 ? STORAGE_MOVE_REFUSED : STORAGE_MOVE_FULL;
+
+	if (bag)
+		pc_delitem(&sd, i, amount, 0, 4, LOG_TYPE_STORAGE);
+	else if (from.type == TABLE_CART)
+		pc_cart_delitem(&sd, i, amount, 0, LOG_TYPE_STORAGE);
+	else
+		storage_delitem(&sd, &from, i, amount);
+	return amount;
 }
 
 /**

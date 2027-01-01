@@ -2448,6 +2448,13 @@ in depth; a few starting points:
   portal can't change a character the map server holds, so it adds a row to web_request, and
   npc/custom/webrequests.txt applies it within seconds (or at the character's next login), checks it as @paragon
   would, and saves the character with savechar so the page shows the change at once.
+- The portal's Storage page (#341) lists everything the account owns and moves it between Kafra storage, lockers, the
+  Garden Chest (out only), bags and carts. A move has a queue of its own, web_move and web_move_item, because a locker
+  takes a moment to load and one move can be hundreds of stacks. npc/custom/moves.txt makes it with the movestored script
+  command, which takes a stack by everything that sets it apart, so the copy that was picked is the one that moves. For a
+  move between two lockers, loadstorage loads the second one next to the first. Bags and carts need a town or camp. A
+  move that has to wait says why on the page, and undoing one is a new move the other way. Locks (portal_item_lock) are
+  the site's own: they keep items out of the moves that take everything a search finds.
 - The portal's character page (#123) draws the character as the select screen does and shows its stats and skill
   trees. Through web_request too, it raises stats and skills as the status and skill windows do (the custom skillup
   script command spends a skill point only where the skill tree allows) and resets them at the Job Master's price.

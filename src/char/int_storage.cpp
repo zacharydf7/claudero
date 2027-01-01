@@ -477,6 +477,7 @@ bool mapif_parse_StorageLoad(int32 fd) {
 	mode = RFIFOB(fd, 12);
 	stor.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
 	stor.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
+	stor.state.second = (mode&STOR_MODE_SECOND) ? 1 : 0; // Custom (#341)
 
 	mapif_storage_data_loaded(fd, aid, type, &stor, res);
 	return true;

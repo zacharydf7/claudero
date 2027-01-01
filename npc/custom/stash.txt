@@ -42,11 +42,22 @@ OnRestock:
 // storage, trade or shop window is open, or -2 when the player left town meanwhile, unless anywhere is 1: they can use
 // the bag and move while it waits.
 function	script	F_StashLoad	{
+	callfunc "F_LockerTurn";
 	for (.@t = 0; .@t < 30 && !loadstorage(getarg(0)); .@t++)
 		sleep2 100;
+	@lockerTurn = 0;
 	if (!getarg(1, 0) && !getmapflag(strcharinfo(3), MF_TOWN))
 		return -2;
 	return loadstorage(getarg(0));
+}
+
+// F_LockerTurn: waits while another script loads a locker for the attached player, since each would replace the other's,
+// and then keeps others waiting until @lockerTurn is 0 again, or for five seconds.
+function	script	F_LockerTurn	{
+	while (@lockerTurn >= gettimetick(2))
+		sleep2 100;
+	@lockerTurn = gettimetick(2) + 5;
+	return;
 }
 
 // F_QuickStash: puts away the attached player's bag and returns a message for the player. Each item goes to a locker

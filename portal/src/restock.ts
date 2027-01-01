@@ -4,7 +4,7 @@ import { LOCKER_GEAR, LOCKER_HOLDS, stackKind, takesMoreOf } from "./lockers.ts"
 import type { ItemStack, RestockEntry } from "./store.ts";
 
 /** The item types that don't stack, which Restock lists leave out, as npc/custom/stash.txt does. */
-const UNSTACKABLE = new Set(["Armor", "Weapon", "Petegg", "Petarmor", "ShadowGear"]);
+const UNSTACKABLE = new Set(["armor", "weapon", "petegg", "petarmor", "shadowgear"]);
 /** The most items a Restock list holds: as many as fit in a bag. */
 export const MAX_RESTOCK = 100;
 /** The most of one item a Restock list keeps, the size of a full stack in the bag. */
@@ -13,7 +13,7 @@ export const MAX_RESTOCK_AMOUNT = 30000;
 /** Whether a Restock list can keep the item: one the database knows that stacks. */
 export function restockable(database: Database, itemId: number) {
   const item = database.item.get(itemId);
-  return !!item && !UNSTACKABLE.has(item.type);
+  return !!item && !UNSTACKABLE.has(item.type.toLowerCase());
 }
 
 /** The stackable items in a bag with how many of each it holds, by item ID: what the game's "Set my Restock list to

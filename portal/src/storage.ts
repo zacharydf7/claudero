@@ -1,5 +1,5 @@
 // Everything an account owns, wherever it is, for the Storage page (#341): its places, and the search, filters and
-// sorting that find something in them. It only looks: the game is what moves items.
+// sorting that find something in them. moves.ts moves it.
 
 import { optionText, slotCards } from "./accountViews.ts";
 import { canWear } from "./calc/benchmark.ts";
@@ -9,7 +9,8 @@ import { type CraftingData, itemTier } from "./crafting.ts";
 import { type Database, type DbItem, effectPattern, plainLine } from "./database.ts";
 import { type Choice, headline, isGear, ITEM_TYPES, SLOTS } from "./databaseSearch.ts";
 import { LOCKER_KINDS, stackKind } from "./lockers.ts";
-import type { AccountCharacter, ItemStack } from "./store.ts";
+import { isMoving, lockOf } from "./moves.ts";
+import type { AccountCharacter, ItemLock, ItemMove, ItemStack } from "./store.ts";
 
 /** A place that holds items. Its `id` is its name in the page's address: a storage id (0 for Kafra storage, 4 to 9 for
  * the lockers and 10 for the Garden Chest), or bag- or cart- and a character's id. */
@@ -38,6 +39,11 @@ export interface Held {
   tier: number;
   /** Whether the account has another stack of it somewhere. */
   duplicate: boolean;
+  /** Whether the account locked every copy of it or just this one, which keeps it out of moves of everything a search
+   * finds. */
+  locked: "every" | "this" | "";
+  /** Whether a move that hasn't been made yet takes it from there. */
+  moving: boolean;
 }
 
 /** How many stacks fit in Kafra storage and in a cart (MAX_STORAGE and MAX_CART in src/common/mmo.hpp). */
@@ -59,13 +65,15 @@ const tierOf = (crafting: CraftingData, db: Database, item: DbItem | undefined, 
   Number(/^Tier (\d+)/.exec(headline(item))?.[1] ?? 0)
     || (item && isGear(item) ? itemTier(crafting, db, original, step) : 0);
 
-/** Every stack in `places`. */
-export function heldStacks(crafting: CraftingData, db: Database, places: Place[]): Held[] {
+/** Every stack in `places`, given what the account locked and its waiting moves. */
+export function heldStacks(crafting: CraftingData, db: Database, places: Place[], locks: ItemLock[] = [],
+  waiting: ItemMove[] = []): Held[] {
   const originals = new Map(crafting.originals);
   const held = places.flatMap((place) => place.items.map((stack) => {
     const item = db.item.get(stack.itemId), original = rankItem(originals.get(stack.itemId) ?? stack.itemId);
     return { place, stack, item, original, price: item?.sell ?? 0,
-      tier: tierOf(crafting, db, item, original, stack.step), duplicate: false };
+      tier: tierOf(crafting, db, item, original, stack.step), duplicate: false, locked: lockOf(locks, original, stack),
+      moving: isMoving(waiting, place, stack) };
   }));
   for (const alike of Map.groupBy(held, ({ original }) => original).values()) {
     if (alike.length > 1) for (const one of alike) one.duplicate = true;
@@ -96,6 +104,7 @@ export const STATES: Choice<Held>[] = [
   { value: "duplicate", label: "Duplicates", keeps: ({ duplicate }) => duplicate },
   { value: "worn", label: "Worn", keeps: ({ stack }) => stack.equip > 0 },
   { value: "favorite", label: "Favorites", keeps: ({ stack }) => stack.favorite },
+  { value: "locked", label: "Locked", keeps: ({ locked }) => locked !== "" },
   { value: "carded", label: "Gear with cards", keeps: ({ stack }) => slotCards(stack).length > 0 },
   { value: "uncarded", label: "Gear without cards",
     keeps: ({ item, stack }) => !!item && isGear(item) && !slotCards(stack).length },
@@ -143,6 +152,10 @@ export interface StoragePick {
   to: number | null;
   sort: string;
   grid: boolean;
+  /** The place shown beside `tab`, or "" for none. */
+  beside: string;
+  /** The stack whose details are open (stackName in moves.ts), or "". */
+  item: string;
   /** From 1. */
   page: number;
 }
@@ -159,16 +172,18 @@ export function storagePick(query: (name: string) => string | undefined): Storag
     searched: search && among(SEARCHED, query("in")), kind: among(KINDS, query("kind")),
     slot: among(SPOTS, query("slot")), tier: whole(query("tier")) ?? 0, state: among(STATES, query("state")),
     wearer: whole(query("wearer")) ?? 0, from: whole(query("from")), to: whole(query("to")),
-    sort: among(SORTS, query("sort")), grid: query("view") === "grid", page: Math.max(1, whole(query("page")) ?? 1) };
+    sort: among(SORTS, query("sort")), grid: query("view") === "grid", beside: query("beside") ?? "",
+    item: query("item") ?? "", page: Math.max(1, whole(query("page")) ?? 1) };
 }
 
-/** The address of a pick with some of it changed. A changed pick starts at its first page. */
+/** The address of a pick with some of it changed. A changed pick starts at its first page, with no details open. */
 export function pickAddress(pick: StoragePick, change: Partial<StoragePick> = {}) {
-  const to = { ...pick, page: 1, ...change };
+  const to = { ...pick, page: 1, item: "", ...change };
   const query = new URLSearchParams();
   const values: [string, string | number | null][] = [["tab", to.tab], ["q", to.search], ["in", to.searched],
     ["kind", to.kind], ["slot", to.slot], ["tier", to.tier], ["state", to.state], ["wearer", to.wearer],
-    ["sort", to.sort], ["view", to.grid ? "grid" : ""], ["page", to.page > 1 ? to.page : ""]];
+    ["sort", to.sort], ["view", to.grid ? "grid" : ""], ["beside", to.beside], ["item", to.item],
+    ["page", to.page > 1 ? to.page : ""]];
   for (const [key, value] of values) if (value) query.set(key, String(value));
   if (to.from !== null) query.set("from", String(to.from));
   if (to.to !== null) query.set("to", String(to.to));
@@ -176,7 +191,8 @@ export function pickAddress(pick: StoragePick, change: Partial<StoragePick> = {}
 }
 
 /** Whether the pick leaves anything out besides other places. */
-export const isNarrowed = (pick: StoragePick) => pickAddress(pick, { tab: "", sort: "", grid: false }) !== "/storage";
+export const isNarrowed = (pick: StoragePick) => pickAddress(pick, { tab: "", sort: "", grid: false, beside: "" })
+  !== "/storage";
 
 /** The lines of a stack's description that a search in effects finds, or null when neither they nor the stack's own
  * bonuses have it. */

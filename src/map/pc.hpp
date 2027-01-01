@@ -511,6 +511,9 @@ public:
 
 	// Item Storages
 	struct s_storage storage, premiumStorage;
+	// Custom (#341): a premium storage next to that one, while a script moves items between the two (movestored). Its
+	// state.second is set from its arrival until it's sent off to be saved.
+	std::unique_ptr<s_storage> secondStorage;
 	struct s_storage inventory;
 	struct s_storage cart;
 

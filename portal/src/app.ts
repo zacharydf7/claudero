@@ -76,6 +76,10 @@ import {
   CART_SLOTS, findStacks, heldStacks, KAFRA_SLOTS, pickAddress, type Place, SAVED_MOST, storagePick,
 } from "./storage.ts";
 import { storagePage } from "./storageViews.ts";
+import {
+  canMove, copyName, isBeingMade, isUndone, LATEST_MOVES, PAST_MOVES, type Picked, planMove, stackName, undoOf,
+} from "./moves.ts";
+import { movesPage, type NoRoom } from "./movesViews.ts";
 import type { LooksData } from "./looks.ts";
 import { EQUIP_BITS } from "./calc/character.ts";
 import type { Runs } from "./calc/runs.ts";
@@ -629,8 +633,8 @@ export function createApp(options: AppOptions): Hono<Env> {
   });
 
   // A request the game hasn't applied yet, or applied too recently to have saved.
-  const settling = (r: WebRequest) => r.state === "pending"
-    || (r.doneAt !== null && now() - r.doneAt.getTime() / 1000 < SAVING_SECONDS);
+  const justDone = (at: Date | null) => at !== null && now() - at.getTime() / 1000 < SAVING_SECONDS;
+  const settling = (r: WebRequest) => r.state === "pending" || justDone(r.doneAt);
 
   // The account's characters at Paragon, its latest Paragon requests and Marks, and the online characters with a
   // request waiting or one just done: their boards change once the game applies and saves it.
@@ -1376,31 +1380,137 @@ export function createApp(options: AppOptions): Hono<Env> {
   const applyingFor = (characters: AccountCharacter[]) => (r: WebRequest) =>
     characters.some((ch) => ch.online && (!r.charId || ch.charId === r.charId));
 
-  // The Storage page as its address asks (storagePick), or at the tab `tab`. After a refused locker change it shows the
-  // game's `error`; while a change is settling, the page reloads until the game has saved it.
-  const showStorage = async (c: Context<Env>, tab?: string, error: string | null = null) => {
+  /** The account's places with everything in them, its lockers, characters and locks, and its waiting moves with the
+   * latest others. */
+  const loadStorage = async (accountId: number) => {
+    const [lockers, characters, moves, locks] = await Promise.all([store.accountLockers(accountId),
+      store.accountCharacters(accountId), store.moves(accountId, LATEST_MOVES), store.itemLocks(accountId)]);
+    const places = await accountPlaces(accountId, characters, lockers);
+    return { lockers, characters, moves, places, held: heldStacks(crafting, database, places, locks,
+      moves.filter(({ doneAt }) => !doneAt)) };
+  };
+
+  // The Storage page as its address asks (storagePick), or for `asked`, or at the tab `tab`. After a refused change it
+  // shows the `error` or how much room a move is `short` of; while a change is settling, the page reloads until the game
+  // has saved it.
+  const showStorage = async (c: Context<Env>, tab?: string, error: string | null = null,
+    asked = storagePick((name) => c.req.query(name)), short: NoRoom | null = null) => {
     const { accountId } = me(c);
-    const [lockers, all, characters, marks, saved, { ranks }] = await Promise.all([
-      store.accountLockers(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountCharacters(accountId),
-      store.accountMarks(accountId), store.savedSearches(accountId), uniqueRanks(accountId)]);
-    const asked = storagePick((name) => c.req.query(name));
-    // A saved search can name a character that's gone.
+    const [{ lockers, characters, moves, places: all, held }, sent, marks, saved, { ranks }] = await Promise.all([
+      loadStorage(accountId), store.webRequests(accountId, REQUESTS_READ), store.accountMarks(accountId),
+      store.savedSearches(accountId), uniqueRanks(accountId)]);
+    const isPlace = (id: string) => all.some((place) => place.id === id);
+    // A saved search can name a character that's gone, and a place beside itself or none is only in the way.
     const pick = { ...asked, tab: tab ?? asked.tab,
       wearer: characters.some((ch) => ch.charId === asked.wearer) ? asked.wearer : 0 };
-    // An empty cart is only in the way, unless it's the one asked for: most characters don't have one.
-    const places = (await accountPlaces(accountId, characters, lockers)).filter(({ id, kind, used }) =>
-      kind !== "cart" || used || id === pick.tab);
-    if (pick.tab && pick.tab !== "new" && !places.some(({ id }) => id === pick.tab)) return notFound(c);
-    const held = heldStacks(crafting, database, places);
-    const requests = all.filter((r) => LOCKER_REQUESTS.includes(r.kind));
+    if (!isPlace(pick.beside) || pick.beside === pick.tab || !isPlace(pick.tab)) pick.beside = "";
+    if (pick.tab && pick.tab !== "new" && !isPlace(pick.tab)) return notFound(c);
+    // So is an empty cart, unless it's asked for or the character can have one.
+    const places = all.filter(({ id, kind, used, charId }) => kind !== "cart" || used || id === pick.tab
+      || id === pick.beside || characters.some((ch) => ch.charId === charId && ch.pushcart));
+    const requests = sent.filter((r) => LOCKER_REQUESTS.includes(r.kind));
     const applying = applyingFor(characters);
-    const reload = !error && requests.some((r) => applying(r) && settling(r)) ? PENDING_REFRESH_SECONDS : 0;
-    return page(c, "Storage", storagePage({ pick, places, held, found: findStacks(database, held, pick, characters),
-      saved, lockers, marks, characters, chosen: chosenCharacter(c, characters),
-      rank: (id) => uniqueRank(crafting, ranks, id), requests, applying, error }, database), error ? 400 : 200, reload);
+    const reload = !error && !short && (requests.some((r) => applying(r) && settling(r))
+      || moves.some((move) => isBeingMade(move, characters) || justDone(move.doneAt))) ? PENDING_REFRESH_SECONDS : 0;
+    const found = pick.beside ? [pick.tab, pick.beside].flatMap((id) =>
+      findStacks(database, held, { ...pick, tab: id }, characters)) : findStacks(database, held, pick, characters);
+    return page(c, "Storage", storagePage({ pick, places, held, found, saved, lockers, marks, characters, moves,
+      chosen: chosenCharacter(c, characters), rank: (id) => uniqueRank(crafting, ranks, id), requests, applying, error,
+      short, reloadSeconds: reload }, database), error || short ? 400 : 200, reload);
   };
 
   app.get("/storage", (c) => showStorage(c));
+
+  /** The pick in the `address` a form of the Storage page sends along. */
+  const pickFrom = (address: unknown) => {
+    const asked = new URLSearchParams(String(address ?? "").split("?")[1]);
+    return storagePick((key) => asked.get(key) ?? undefined);
+  };
+
+  // Moves what's ticked (`stack`, as stackName names it, with how many in `amount-<stack>` or, for a single one,
+  // `amount`), or `all` the search in `address` finds that isn't locked, to the place `to`. The game makes it.
+  app.post("/storage/move", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody({ all: true });
+    const pick = pickFrom(form.address), address = pickAddress(pick, { page: pick.page, item: pick.item });
+    const refuse = (error: string | null, short: NoRoom | null = null) => showStorage(c, undefined, error, pick, short);
+    const { places, held, moves, characters } = await loadStorage(accountId);
+    const target = places.find(({ id }) => id === form.to);
+    if (!target) return refuse("Pick a place to move them to.");
+    if (moves.filter(({ doneAt }) => !doneAt).length >= MAX_PENDING) {
+      return refuse(`You have ${MAX_PENDING} moves waiting for the game. Take some back, or try again once they're `
+        + "made.");
+    }
+    const names = [form.stack ?? []].flat().map(String), byName = new Map(held.map((one) => [stackName(one), one]));
+    // With two places side by side, all of the one that isn't the target.
+    const all = pick.beside && target.id === pick.tab ? { ...pick, tab: pick.beside } : pick;
+    const picked: Picked[] = form.all
+      ? findStacks(database, held, all, characters).filter(({ one }) => canMove(one) && !one.locked
+        && one.place.id !== target.id).map(({ one }) => ({ one, amount: one.stack.amount }))
+      : names.flatMap((name) => {
+        const one = byName.get(name);
+        const amount = wholeNumber(form[`amount-${name}`] ?? (names.length === 1 ? form.amount : undefined));
+        return one && canMove(one) ? [{ one, amount: Math.min(amount || one.stack.amount, one.stack.amount) }] : [];
+      });
+    if (names.length && !form.all && picked.length < names.length) {
+      return refuse(`${names.length === 1 ? "That item isn't" : "Some of those items aren't"} there anymore or can't be `
+        + "moved right now, so nothing was moved. Choose again from what's below.");
+    }
+    const plan = planMove(database, picked, target, !!form.fitting);
+    if (typeof plan === "string") return refuse(plan);
+    if (plan.needs > plan.free && !form.fitting) {
+      return refuse(null, { target, needs: plan.needs, free: plan.free, address,
+        stacks: picked.map(({ one, amount }) => [stackName(one), amount]) });
+    }
+    if (!plan.moves.length) return refuse(`${target.name} is full.`);
+    await store.addMoves(accountId, plan.moves);
+    return c.redirect(`${address}#requests`);
+  });
+
+  app.get("/storage/moves", async (c) => {
+    const { accountId } = me(c);
+    const [{ places, characters }, moves] = await Promise.all([loadStorage(accountId),
+      store.moves(accountId, PAST_MOVES)]);
+    return page(c, "Your moves", movesPage(database, { moves, places, characters }));
+  });
+
+  // Takes back a waiting move, unless the game is already making it.
+  app.post("/storage/move/cancel", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).move);
+    const [moves, characters] = await Promise.all([store.moves(accountId, 0), store.accountCharacters(accountId)]);
+    const move = moves.find((one) => one.id === id);
+    if (move && isBeingMade(move, characters)) {
+      return showStorage(c, "", "The game is already making that move. You can undo it once it's done.");
+    }
+    if (!move || !await store.cancelMove(accountId, move.id)) {
+      return showStorage(c, "", "That move isn't waiting anymore. Reload the page to see how it went.");
+    }
+    return c.redirect("/storage#requests");
+  });
+
+  // Sends what a finished move moved back to where it came from.
+  app.post("/storage/move/undo", async (c) => {
+    const { accountId } = me(c);
+    const id = wholeNumber((await c.req.parseBody()).move), moves = await store.moves(accountId, PAST_MOVES);
+    const move = moves.find((one) => one.id === id && one.doneAt), back = move && undoOf(move);
+    if (!back || isUndone(move, moves)) {
+      return showStorage(c, "", "That move can't be undone, or already has been.");
+    }
+    await store.addMoves(accountId, [back]);
+    return c.redirect("/storage#requests");
+  });
+
+  // Locks a stack's item: `copies` is "every" for all of them, "this" for the one copy or "" to unlock it.
+  app.post("/storage/lock", async (c) => {
+    const { accountId } = me(c);
+    const form = await c.req.parseBody(), pick = pickFrom(form.address);
+    const one = (await loadStorage(accountId)).held.find((held) => stackName(held) === form.stack);
+    if (!one) return showStorage(c, undefined, "That item isn't there anymore.", { ...pick, item: "" });
+    const lock = { itemId: one.original, copy: (form.copies || one.locked) === "this" ? copyName(one.stack) : "" };
+    await store.setItemLock(accountId, lock, !!form.copies);
+    return c.redirect(`${pickAddress(pick, { page: pick.page, item: pick.item })}#item`);
+  });
 
   // Saves a search on the Storage page under a name, in place of the one that had it.
   app.post("/storage/saved", async (c) => {
@@ -1408,8 +1518,7 @@ export function createApp(options: AppOptions): Hono<Env> {
     const { name, address } = await c.req.parseBody();
     const label = String(name ?? "").trim();
     if (!label || label.length > 40) return showStorage(c, "", "Give the search a name of up to 40 letters.");
-    const asked = new URLSearchParams(String(address ?? "").split("?")[1]);
-    const to = pickAddress(storagePick((key) => asked.get(key) ?? undefined));
+    const to = pickAddress(pickFrom(address));
     if (to.length > 500) return showStorage(c, "", "That search is too long to save.");
     const saved = await store.savedSearches(accountId);
     if (saved.length >= SAVED_MOST && !saved.some((one) => one.name === label)) {

@@ -1,0 +1,144 @@
+//===== Moves ================================================
+//= Moves items between an account's storages, bags and carts for the website's Storage page (#341). As with web requests
+//= (webrequests.txt), the site can't touch what the map server holds in memory: it adds a row to web_move, with the
+//= stacks in web_move_item, and this NPC moves them within seconds, or once a character logs in. It has its own queue,
+//= because loading a locker takes a moment and a move can be hundreds of stacks. The site adds both in one transaction.
+//= web_move:      a move of one account. char_id is the character whose bag or cart it's about, or 0 for any of them.
+//=                state is 0 while it waits and 1 once it's done. waits is why a character who's online still waits: 1
+//=                for a town or camp, which bags and carts need, 2 for an open storage, trade or shop, 3 for a storage
+//=                that didn't load, 4 for an open dialog. undoes is the move it takes back.
+//= web_move_item: its stacks: from and to are the places (-2 a bag, -1 a cart, or a storage's ID), stack is what
+//=                movestored takes, moved is how many moved, and reason, for the rest, an e_storage_move without its
+//=                minus.
+//============================================================
+
+-	script	Moves	-1,{
+	end;
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS `web_move` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
+		+ "`account_id` INT UNSIGNED NOT NULL, `char_id` INT UNSIGNED NOT NULL, "
+		+ "`undoes` INT UNSIGNED NOT NULL DEFAULT 0, `created` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, "
+		+ "`state` TINYINT NOT NULL DEFAULT 0, "
+		+ "`waits` TINYINT NOT NULL DEFAULT 0, `done` TIMESTAMP NULL, KEY `pending` (`state`, `account_id`)) "
+		+ "ENGINE=InnoDB";
+	query_sql "CREATE TABLE IF NOT EXISTS `web_move_item` (`move` INT UNSIGNED NOT NULL, "
+		+ "`line` SMALLINT UNSIGNED NOT NULL, `from` TINYINT NOT NULL, `to` TINYINT NOT NULL, "
+		+ "`stack` VARCHAR(255) NOT NULL, `amount` INT NOT NULL, `moved` INT NULL, "
+		+ "`reason` TINYINT NOT NULL DEFAULT 0, PRIMARY KEY (`move`, `line`)) ENGINE=InnoDB";
+	query_sql "DELETE m, i FROM `web_move` m LEFT JOIN `web_move_item` i ON i.`move` = m.`id` "
+		+ "WHERE m.`created` < NOW() - INTERVAL 30 DAY";
+	initnpctimer;
+	end;
+
+OnTimer2000:
+	initnpctimer;	// first, so an error further down can't stop the moves for good
+	.@n = query_sql("SELECT DISTINCT m.`account_id`, c.`char_id` FROM `web_move` m JOIN `char` c "
+		+ "ON c.`account_id` = m.`account_id` AND (m.`char_id` = 0 OR c.`char_id` = m.`char_id`) "
+		+ "WHERE m.`state` = 0 AND c.`online` = 1 LIMIT 50", .@aid, .@cid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (isloggedin(.@aid[.@i], .@cid[.@i]) && attachrid(.@aid[.@i])) {
+			// As an event of the player's own, so it can wait for a locker to load. While they have a dialog open it
+			// stays in a short queue, which more of them would fill.
+			if (@moving < gettimetick(2)) {
+				if (@moveSent < gettimetick(2) - 600) {
+					@moveSent = gettimetick(2);
+					addtimer 1, strnpcinfo(3) + "::OnMove";
+				} else
+					query_sql "UPDATE `web_move` SET `waits` = 4 WHERE `state` = 0 AND `account_id` = " + .@aid[.@i]
+						+ " AND `char_id` IN (0, " + .@cid[.@i] + ")";
+			}
+			detachrid;
+		}
+	}
+	end;
+
+OnMove:
+	freeloop(1);	// a move can be hundreds of stacks
+	@moveSent = 0;
+	@moving = gettimetick(2) + 120;	// until it's through, unless something ends it
+	.@n = query_sql("SELECT `id`, `char_id`, `waits` FROM `web_move` WHERE `state` = 0 AND `account_id` = " + getcharid(3)
+		+ " AND `char_id` IN (0, " + getcharid(0) + ") ORDER BY `id`", .@id, .@char, .@waits);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@now = callfunc("F_Move", .@id[.@i], .@char[.@i]);
+		if (.@now && .@now != .@waits[.@i])
+			query_sql "UPDATE `web_move` SET `waits` = " + .@now + " WHERE `id` = " + .@id[.@i];
+	}
+	@moving = 0;
+	end;
+}
+
+// F_Move <move>, <character>: makes a waiting move of the attached player's, or what's left of it, one pair of places
+// after the other. Returns 0 once it's done, or why it has to wait (web_move's waits).
+function	script	F_Move	{
+	.@n = query_sql("SELECT `from`, `to` FROM `web_move_item` WHERE `move` = " + getarg(0) + " AND `moved` IS NULL "
+		+ "GROUP BY `from`, `to` ORDER BY MIN(`line`)", .@from, .@to);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getarg(1) && !getmapflag(strcharinfo(3), MF_TOWN))
+			return 1;
+		.@ready = callfunc("F_MoveLoad", .@from[.@i], .@to[.@i]);
+		if (.@ready == 1 && getarg(1) && !getmapflag(strcharinfo(3), MF_TOWN))
+			.@ready = -2;	// they left while it loaded
+		if (.@ready == 1)
+			.@ready = callfunc("F_MovePair", getarg(0), .@from[.@i], .@to[.@i]);
+		if (.@ready == -1)	// nothing to save, and this comes back every two seconds while the window is open
+			return 2;
+		savestorage;	// also lets go of the second locker
+		if (.@ready != 1)
+			return .@ready == -2 ? 1 : 3;
+	}
+	query_sql "UPDATE `web_move` SET `state` = 1, `done` = NOW() WHERE `id` = " + getarg(0);
+	query_sql "SELECT COUNT(*), SUM(`reason` = 0) FROM `web_move_item` WHERE `move` = " + getarg(0), .@all, .@moved;
+	if (.@all && .@moved == .@all)
+		dispbottom "Your move on the website is done: " + .@all + (.@all == 1 ? " stack." : " stacks.");
+	else if (.@all)
+		dispbottom "Your move on the website is done: " + .@moved + " of " + .@all + (.@all == 1 ? " stack" : " stacks")
+			+ " moved in full. The Storage page says why.";
+	return 0;
+}
+
+// F_MoveLoad <from>, <to>: loads the lockers among two places for movestored, waiting for the char server. Returns 1 once
+// they're loaded, 0 when it didn't answer, or -1 while a storage, trade or shop window is open.
+function	script	F_MoveLoad	{
+	callfunc "F_LockerTurn";
+	for (.@t = 0; .@t < 30 && !.@ready; .@t++) {
+		if (.@t)
+			sleep2 100;
+		.@ready = loadstorage(0);	// whether their items are here yet, which takes a moment after logging in
+		if (.@ready == 1 && getarg(1) > 0)
+			.@ready = loadstorage(getarg(1));
+		if (.@ready == 1 && getarg(0) > 0)
+			.@ready = loadstorage(getarg(0), getarg(1) > 0);
+	}
+	@lockerTurn = 0;
+	return .@ready;
+}
+
+// F_MovePair <move>, <from>, <to>: moves the stacks of a move that go from one place to another, which F_MoveLoad has
+// loaded, and saves how each one went. Returns 1, or -1 when a storage, trade or shop window is open.
+function	script	F_MovePair	{
+	.@these$ = " WHERE `move` = " + getarg(0) + " AND `from` = " + getarg(1) + " AND `to` = " + getarg(2)
+		+ " AND `moved` IS NULL";
+	.@n = query_sql("SELECT `line`, `stack`, `amount` FROM `web_move_item`" + .@these$ + " ORDER BY `line`", .@line,
+		.@stack$, .@amount);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@did[.@i] = movestored(.@stack$[.@i], .@amount[.@i], getarg(1), getarg(2));
+		if (!.@did[.@i])
+			return -1;	// nothing can open a window while this runs, so it's the first and nothing has moved
+	}
+	// A query for each reason, one for each stack that had fewer than asked for, and one for all the rest.
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@why = -.@did[.@i];
+		if (.@why > 0)
+			.@lines$[.@why] = .@lines$[.@why] + "," + .@line[.@i];
+		else if (.@did[.@i] < .@amount[.@i])
+			query_sql "UPDATE `web_move_item` SET `moved` = " + .@did[.@i] + ", `reason` = 1 WHERE `move` = " + getarg(0)
+				+ " AND `line` = " + .@line[.@i];
+	}
+	for (.@why = 1; .@why < getarraysize(.@lines$); .@why++)
+		if (.@lines$[.@why] != "")
+			query_sql "UPDATE `web_move_item` SET `moved` = 0, `reason` = " + .@why + " WHERE `move` = " + getarg(0)
+				+ " AND `line` IN (" + substr(.@lines$[.@why], 1, getstrlen(.@lines$[.@why]) - 1) + ")";
+	query_sql "UPDATE `web_move_item` SET `moved` = `amount`" + .@these$;
+	return 1;
+}

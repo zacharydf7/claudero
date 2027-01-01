@@ -5,7 +5,8 @@ import { MAX_RESTOCK, restockChange, restockChoices, restockPurchases } from "..
 
 const item = (id: number, name: string, type: string) => ({ id, name, type, weight: 1, description: [] });
 const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), item(601, "Fly Wing", "Delayconsume"),
-  item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon"), item(60010, "Health Potion", "Healing")],
+  item(717, "Blue Gemstone", "Etc"), item(1201, "Knife", "Weapon"), item(9125, "Little Egg", "PetEgg"),
+  item(60010, "Health Potion", "Healing")],
   monsters: [], maps: [], options: {}, mapNames: {}, acts: [], bandRifts: [], riftWeekly: 10 });
 const STACK = { itemId: 501, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
@@ -32,8 +33,10 @@ test("restockChange_ShouldAddTheItemOrChangeItsAmount_WhenGivenAdd", () => {
 });
 
 test("restockChange_ShouldRefuse_WhenGivenAddForGearOrAZeroAmount", () => {
-  assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "1201", amount: "1" }) as string,
-    /Only items that stack/);
+  for (const gear of ["1201", "9125"]) {
+    assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: gear, amount: "1" }) as string,
+      /Only items that stack/);
+  }
   assert.match(restockChange(DATABASE, LIST, [], "Suyin", { do: "add", item: "717", amount: "0" }) as string,
     /whole numbers/);
 });

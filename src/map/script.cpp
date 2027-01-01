@@ -13,6 +13,7 @@
 #include <cmath>
 #include <csetjmp>
 #include <cstdlib> // atoi, strtol, strtoll, exit
+#include <sstream>
 #include <unordered_set>
 
 #ifdef PCRE_SUPPORT
@@ -26394,9 +26395,12 @@ BUILDIN_FUNC(openstorage2) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
-// Custom (#150): loadstorage(<storage id>); loads one of the attached player's storages from
+// Custom (#150): loadstorage(<storage id>{, <second>}); loads one of the attached player's storages from
 // conf/import/inter_server.yml without opening its window, for storeitem. Returns 1 once it's loaded, 0 while it's on
-// its way from the char server (call it again after a sleep2), or -1 while a storage, trade or shop window is open.
+// its way from the char server (call it again after a sleep2), or -1 while a storage, trade or shop window is open. If
+// <second> is 1, it's loaded next to the one the last loadstorage loaded, for movestored (#341). Kafra storage (0) comes
+// with the character, so it's loaded once the rest of the character is. None is while a second one is being saved, or the
+// script's next savestorage would send that one again, over what may have changed in its table.
 BUILDIN_FUNC(loadstorage) {
 	map_session_data* sd;
 
@@ -26405,21 +26409,39 @@ BUILDIN_FUNC(loadstorage) {
 
 	int32 stor_id = script_getnum(st, 2);
 
-	if (stor_id == 0 || !storage_exists(stor_id)) {
+	if (stor_id != 0 && !storage_exists(stor_id)) {
 		ShowError("buildin_loadstorage: Invalid storage_id '%d'!\n", stor_id);
 		return SCRIPT_CMD_FAILURE;
 	}
-	script_pushint(st, !storage_canstash(*sd) ? -1 : storage_premiumStorage_loadquiet(*sd, stor_id));
+
+	bool second = script_hasdata(st, 3) && script_getnum(st, 3) != 0;
+
+	if (second && sd->premiumStorage.stor_id == stor_id) {
+		ShowError("buildin_loadstorage: Storage '%d' can't be the second one, since it's the first.\n", stor_id);
+		return SCRIPT_CMD_FAILURE;
+	}
+	if (!storage_canstash(*sd)) {
+		storage_dropsecond(*sd); // nothing else would while the window stays open
+		script_pushint(st, -1);
+	} else if (!sd->state.pc_loaded || (sd->secondStorage != nullptr && sd->secondStorage->dirty
+		&& !sd->secondStorage->state.second))
+		script_pushint(st, 0);
+	else if (stor_id == 0)
+		script_pushint(st, 1);
+	else
+		script_pushint(st, second ? storage_loadsecond(*sd, stor_id) : storage_premiumStorage_loadquiet(*sd, stor_id));
 	return SCRIPT_CMD_SUCCESS;
 }
 
 // Custom (#150): the attached player's Kafra storage (id 0) or, once loadstorage has loaded it, another storage, for
-// storeitem and restockitem; nullptr, with an error naming the command, when it isn't loaded.
+// storeitem and the commands like it; nullptr, with an error naming the command, when it isn't loaded.
 static s_storage* script_stashstorage(map_session_data* sd, int32 stor_id, const char* command) {
 	if (stor_id == 0)
 		return &sd->storage;
 	if (sd->premiumStorage.stor_id == stor_id && !pc_readreg2(sd, STORAGE_QUIET_VAR))
 		return &sd->premiumStorage;
+	if (sd->secondStorage != nullptr && sd->secondStorage->stor_id == stor_id && sd->secondStorage->state.second)
+		return sd->secondStorage.get();
 	ShowError("buildin_%s: Storage '%d' isn't loaded; call loadstorage first.\n", command, stor_id);
 	return nullptr;
 }
@@ -26483,9 +26505,11 @@ BUILDIN_FUNC(getshopprice) {
 }
 
 // Custom: whether hand-ins may use the player's lockers: not while a storage, trade or shop window is open
-// (storage_canstash), nor while a storage is loading, which could bring back a copy older than its table.
+// (storage_canstash), nor while a storage is loading, which could bring back a copy older than its table, nor while a
+// second one is there (#341), whose save could write over what changed in its table.
 static bool script_lockerusable(map_session_data* sd) {
-	return storage_canstash(*sd) && !pc_readreg2(sd, STORAGE_QUIET_VAR) && !pc_readreg2(sd, STORAGE_LOADING_VAR);
+	return storage_canstash(*sd) && !pc_readreg2(sd, STORAGE_QUIET_VAR) && !pc_readreg2(sd, STORAGE_LOADING_VAR)
+		&& sd->secondStorage == nullptr;
 }
 
 // Custom: lockercountitem(<item id>, <storage id>); how many plain copies of the item (the ones lockerdelitem takes)
@@ -26629,8 +26653,63 @@ BUILDIN_FUNC(delstoreditem) {
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// Custom (#341): movestored("<stack>", <amount>, <from>, <to>); moves up to that many of a stack from one of the
+// attached player's places to another, without opening a window: their bag (-2), cart (-1), Kafra storage (0) or a
+// storage that loadstorage loaded. <stack> is how the site names a stack (stackKey in portal/src/mariadb.ts), numbers
+// joined with ":": its item ID, whether it's identified, refine, whether it's broken, grade, expiry, bound type, unique
+// ID, cards, and each bonus's ID, value and param. Returns how many moved, 0 while a storage, trade or shop window is
+// open, or, when nothing moved, an e_storage_move. Call savestorage after the last one.
+BUILDIN_FUNC(movestored) {
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	int32 from_id = script_getnum(st, 4), to_id = script_getnum(st, 5);
+	auto place = [sd](int32 id) {
+		return id == -2 ? &sd->inventory : id == -1 ? &sd->cart : script_stashstorage(sd, id, "movestored");
+	};
+	s_storage* from = place(from_id);
+	s_storage* to = place(to_id);
+
+	if (from == nullptr || to == nullptr || from == to)
+		return SCRIPT_CMD_FAILURE;
+
+	std::vector<uint64> parts;
+	std::istringstream text(script_getstr(st, 2));
+
+	for (std::string part; std::getline(text, part, ':');)
+		parts.push_back(strtoull(part.c_str(), nullptr, 10));
+	if (parts.size() != 8 + MAX_SLOTS + 3 * MAX_ITEM_RDM_OPT) {
+		ShowError("buildin_movestored: Not a stack: '%s'.\n", script_getstr(st, 2));
+		script_pushint(st, STORAGE_MOVE_GONE);
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	item wanted = {};
+	size_t next = 0;
+
+	wanted.nameid = static_cast<t_itemid>(parts[next++]);
+	wanted.identify = static_cast<char>(parts[next++]);
+	wanted.refine = static_cast<char>(parts[next++]);
+	wanted.attribute = static_cast<char>(parts[next++]);
+	wanted.enchantgrade = static_cast<uint8>(parts[next++]);
+	wanted.expire_time = static_cast<uint32>(parts[next++]);
+	wanted.bound = static_cast<char>(parts[next++]);
+	wanted.unique_id = parts[next++];
+	for (int32 i = 0; i < MAX_SLOTS; i++) // no reference to a packed field
+		wanted.card[i] = static_cast<t_itemid>(parts[next++]);
+	for (s_item_randomoption& option : wanted.option) {
+		option.id = static_cast<int16>(parts[next++]);
+		option.value = static_cast<int16>(parts[next++]);
+		option.param = static_cast<char>(parts[next++]);
+	}
+	script_pushint(st, !storage_canstash(*sd) ? 0 : storage_moveitem(*sd, wanted, script_getnum(st, 3), *from, *to));
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom (#150): savestorage; saves the attached player's bag, cart and storages together, as closing a storage window
-// does, after storeitem or restockitem.
+// does, after storeitem or restockitem, and lets go of the second storage loadstorage loaded (#341).
 BUILDIN_FUNC(savestorage) {
 	map_session_data* sd;
 
@@ -30176,7 +30255,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(needed_trait_point, "ii?"),
 	BUILDIN_DEF(jobcanentermap,"s?"),
 	BUILDIN_DEF(openstorage2,"i??"),
-	BUILDIN_DEF(loadstorage,"i"),
+	BUILDIN_DEF(loadstorage,"i?"),
 	BUILDIN_DEF(storeitem,"iii"),
 	BUILDIN_DEF(restockitem,"ii?"),
 	BUILDIN_DEF(getshopprice,"si"),
@@ -30189,6 +30268,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(wornrank,"i??"),
 	BUILDIN_DEF(getstoredlist,"i"),
 	BUILDIN_DEF(delstoreditem,"iii"),
+	BUILDIN_DEF(movestored,"siii"),
 	BUILDIN_DEF(savestorage,""),
 	BUILDIN_DEF(unloadnpc, "s"),
 	BUILDIN_DEF(duplicate, "ssii?????"),

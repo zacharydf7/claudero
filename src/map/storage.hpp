@@ -24,6 +24,15 @@ enum e_storage_add {
 	STORAGE_ADD_INVALID,
 };
 
+/// Custom (#341): why storage_moveitem moved nothing. npc/custom/moves.txt saves it, and the site puts it in words.
+enum e_storage_move : int32 {
+	STORAGE_MOVE_GONE = -1, // the stack isn't there, or it can't leave
+	STORAGE_MOVE_REFUSED = -2, // the item can't go there
+	STORAGE_MOVE_FULL = -3,
+	STORAGE_MOVE_HEAVY = -4,
+	STORAGE_MOVE_NOCART = -5, // the character has no cart on
+};
+
 /// Guild storage flags
 enum e_guild_storage_flags : uint8 {
 	GSTORAGE_OPEN = 0,
@@ -108,6 +117,10 @@ void storage_premiumStorage_quit(map_session_data *sd);
 // Custom (#150): Quick Stash and Restock (npc/custom/stash.txt)
 bool storage_premiumStorage_loadquiet(map_session_data& sd, uint8 num);
 bool storage_canstash(const map_session_data& sd);
+// Custom (#341): moving items for the site (npc/custom/moves.txt)
+bool storage_loadsecond(map_session_data& sd, uint8 num);
+void storage_dropsecond(map_session_data& sd, bool again = false);
+int32 storage_moveitem(map_session_data& sd, item& wanted, int32 amount, s_storage& from, s_storage& to);
 bool storage_stashitem(map_session_data& sd, s_storage& stor, int32 index, int32 amount);
 int32 storage_restockitem(map_session_data& sd, s_storage& stor, t_itemid nameid, int32 amount);
 int32 storage_countplain(const s_storage& stor, t_itemid nameid); // Custom: hand-ins

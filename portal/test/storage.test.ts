@@ -70,10 +70,12 @@ test("findStacks_ShouldSortAsAsked_WhenGivenAnOrder", () => {
 
 test("storagePick_ShouldComeBackTheSame_WhenItsAddressIsReadAgain", () => {
   const pick: StoragePick = { tab: "bag-150000", search: "a & b", searched: "effects", kind: "card", slot: "armor",
-    tier: 5, state: "refine-10", wearer: 150001, from: 0, to: 20000, sort: "worth", grid: true, page: 3 };
-  assert.deepEqual(ask(pickAddress(pick, { page: 3 }).split("?")[1]), pick);
-  // Anything else starts at the first page.
-  assert.equal(ask(pickAddress(pick, { sort: "" }).split("?")[1]).page, 1);
+    tier: 5, state: "refine-10", wearer: 150001, from: 0, to: 20000, sort: "worth", grid: true, beside: "4",
+    item: "bag-150000.7", page: 3 };
+  assert.deepEqual(ask(pickAddress(pick, { page: 3, item: pick.item }).split("?")[1]), pick);
+  // Anything else starts at the first page, with no details open.
+  const changed = ask(pickAddress(pick, { sort: "" }).split("?")[1]);
+  assert.deepEqual([changed.page, changed.item], [1, ""]);
   assert.equal(pickAddress(ask("kind=nonsense&in=x&tier=abc&page=0&from=-5&sort=toString")), "/storage");
 });
 
