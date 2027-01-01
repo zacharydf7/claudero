@@ -164,6 +164,13 @@ def unguarded_indexes(text):
             if re.search(rf"(?<![$@.'\w]){re.escape(index[1])} (?:> 0 )?&&|!{re.escape(index[1])} \|\|", condition)]
 
 
+def busy_checks(text):
+    """The subroutines called on the right of && or || that do something, and don't only look: both sides always run."""
+    called = re.findall(r'(?:&&|\|\|)\s+!?callsub\((\w+)', re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text))
+    return [name for name in called for body in re.findall(rf'^{name}:\n(.*?)(?=^\w+:|\Z)', text, re.M | re.S)
+            if re.search(r'^\t+(?:areamonster|callfunc|callsub|monster|movenpc|setd|setunitdata|unit\w+) ', body, re.M)]
+
+
 def stale_bonuses(text):
     """The bonus scripts that read a variable and replace themselves (flag 1024) without a recalculatestat right after
     them. The same text again only moves the timer, so the variable's new value wouldn't count."""
@@ -418,6 +425,17 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_guard_an_index_in_its_own_condition_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(unguarded_indexes(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_busy_checks_should_find_only_what_acts_when_given_subroutines(self):
+        subs = 'S_Call:\n\tmonster .Map$, 1, 1, "--ja--", 1002, 1;\n\treturn true;\n\nS_Look:\n\treturn .Up;\n'
+        self.assertEqual(busy_checks('\tif (.@n < 3 && callsub(S_Call, 1))\n\t\tend;\n' + subs), ['S_Call'])
+        self.assertEqual(busy_checks('\tif (.@n < 3 &&\n\t\t!callsub(S_Call, 1))\n\t\tend;\n' + subs), ['S_Call'])
+        self.assertEqual(busy_checks('\tif (.@n < 3 && callsub(S_Look))\n\t\tend;\n' + subs), [])
+        self.assertEqual(busy_checks('\tif (callsub(S_Call, 1) && .@n)\n\t\tend;\n' + subs), [])
+
+    def test_scripts_should_not_act_on_the_right_of_a_condition_when_loaded(self):
+        for path in SCRIPTS:
+            self.assertEqual(busy_checks(path.read_text(encoding='utf-8')), [], path.name)
 
     def test_functions_should_have_names_of_their_own_when_every_script_is_loaded(self):
         names = [name for path in SCRIPTS

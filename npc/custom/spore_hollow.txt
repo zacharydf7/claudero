@@ -450,7 +450,9 @@ S_Drift:
 
 // S_Ring: a fairy ring. Stepping inside within a minute gives a small blessing for 3 minutes, once an hour.
 S_Ring:
-	if (gettimetick(2) < HollowRing || !callsub(S_Show, "Fairy Ring", 4, 8, 60)) {
+	if (gettimetick(2) >= HollowRing)
+		.@shown = callsub(S_Show, "Fairy Ring", 4, 8, 60);
+	if (!.@shown) {
 		callsub S_Drift;
 		return;
 	}

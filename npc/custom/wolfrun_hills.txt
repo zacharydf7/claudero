@@ -640,7 +640,9 @@ S_Snare:
 
 // S_Cairn: an old cairn stone, warm in the sun. Touching it within a minute gives VIT +2 for 5 minutes, once an hour.
 S_Cairn:
-	if (gettimetick(2) < WolfCairnAt || !callsub(S_Show, "Cairnstone", 3, 6, 60)) {
+	if (gettimetick(2) >= WolfCairnAt)
+		.@shown = callsub(S_Show, "Cairnstone", 3, 6, 60);
+	if (!.@shown) {
 		callsub S_Howl;
 		return;
 	}
