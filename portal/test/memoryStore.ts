@@ -3,9 +3,9 @@ import type { Attachment, NewFile } from "../src/files.ts";
 import type { Comment, Issue, Kind, Status } from "../src/issues.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
-  ItemStack, Listing, Locker, LootFilter, NewMove, OnlineCharacter, OwnParagonCharacter, RankEvent, RespawnTimer,
-  RestockEntry, Sale, SavedSearch, SellChoice, ServerCounts, Store, Streak, VentureRecord, WaystoneProgress,
-  WaystoneRecord, WebRequest,
+  ItemStack, ItemTag, Listing, Locker, LootFilter, NewMove, OnlineCharacter, OwnParagonCharacter, RankEvent,
+  RespawnTimer, RestockEntry, Sale, SavedSearch, SellChoice, ServerCounts, SortRow, SortRule, Store, Streak, Tag,
+  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "../src/store.ts";
 import { monsterRecord } from "../src/drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "../src/garden.ts";
@@ -70,6 +70,10 @@ export class MemoryStore implements Store {
   locks: (ItemLock & { accountId: number })[] = [];
   junkLists = new Map<number, number[]>();
   sellChoices = new Map<number, SellChoice>();
+  tagLists = new Map<number, Tag[]>();
+  tagged = new Map<number, ItemTag[]>();
+  rules = new Map<number, SortRule[]>();
+  sortRows = new Map<number, SortRow[]>();
   /** Characters' Restock lists, by character id. */
   restocks = new Map<number, RestockEntry[]>();
   /** Every account's loot filters, and the one each character that has picked one uses, by character id. */
@@ -298,6 +302,56 @@ export class MemoryStore implements Store {
     this.locks = this.locks.filter((lock) => lock.accountId !== accountId || lock.itemId !== itemId
       || lock.copy !== copy);
     if (locked) this.locks.push({ accountId, itemId, copy });
+  }
+
+  async tags(accountId: number) {
+    return (this.tagLists.get(accountId) ?? []).toSorted((a, b) => a.name.localeCompare(b.name));
+  }
+
+  async itemTags(accountId: number) {
+    return this.tagged.get(accountId) ?? [];
+  }
+
+  async addTag(accountId: number, name: string, color: number) {
+    const tags = this.tagLists.get(accountId) ?? [], id = Math.max(0, ...tags.map((tag) => tag.id)) + 1;
+    this.tagLists.set(accountId, [...tags, { id, name, color }]);
+    return id;
+  }
+
+  async changeTag(accountId: number, tag: Tag) {
+    this.tagLists.set(accountId, this.tagLists.get(accountId)!.map((one) => (one.id === tag.id ? tag : one)));
+  }
+
+  async deleteTag(accountId: number, id: number) {
+    this.tagLists.set(accountId, (await this.tags(accountId)).filter((tag) => tag.id !== id));
+    this.tagged.set(accountId, (await this.itemTags(accountId)).filter(({ tagId }) => tagId !== id));
+  }
+
+  async setItemTag(accountId: number, tagId: number, items: ItemLock[], tagged: boolean) {
+    const others = (await this.itemTags(accountId)).filter((one) => one.tagId !== tagId
+      || !items.some(({ itemId, copy }) => one.itemId === itemId && one.copy === copy));
+    this.tagged.set(accountId, tagged ? [...others, ...items.map((item) => ({ ...item, tagId }))] : others);
+  }
+
+  async sortRules(accountId: number) {
+    return this.rules.get(accountId) ?? [];
+  }
+
+  async setSortRules(accountId: number, rules: SortRule[]) {
+    this.rules.set(accountId, rules);
+  }
+
+  async setSortRows(accountId: number, rows: SortRow[], itemIds?: number[]) {
+    const others = itemIds ? (this.sortRows.get(accountId) ?? []).filter(({ itemId }) => !itemIds.includes(itemId)) : [];
+    this.sortRows.set(accountId, [...others, ...rows]);
+  }
+
+  async sortPlaces(accountId: number, itemIds: number[]) {
+    return (this.sortRows.get(accountId) ?? []).filter(({ itemId }) => itemIds.includes(itemId));
+  }
+
+  async sortingAccounts() {
+    return [...new Set([...this.rules.keys(), ...this.locks.map(({ accountId }) => accountId)])];
   }
 
   async riftFavorites(accountId: number) {

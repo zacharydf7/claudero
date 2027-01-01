@@ -243,8 +243,9 @@ export interface ItemStack {
   favorite: boolean;
   /** A rental, which expires. */
   rental: boolean;
-  /** Bound to somebody, for a stack in one of the account's own places. Shops don't buy it. */
-  bound?: boolean;
+  /** How it's bound, for a stack in one of the account's own places: 0 if it isn't, 1 to the account, or more to a guild,
+   * party or character. Shops don't buy what's bound. */
+  bound?: number;
   /** How many bonus locks the Artificer has put on it. */
   locks: number;
   /** Which of its bonuses the Artisan moved in from another item, 0 for the first; -1 for none. */
@@ -338,6 +339,18 @@ export interface SellChoice { bank: boolean; above: number }
 
 /** An item the account locked on the Storage page: every copy of it, or with `copy` (copyName in moves.ts), that one. */
 export interface ItemLock { itemId: number; copy: string }
+
+/** A tag of an account's own, in one of TAG_COLORS (sorting.ts), and an item that has it, as ItemLock names it. */
+export interface Tag { id: number; name: string; color: number }
+export interface ItemTag extends ItemLock { tagId: number }
+
+/** Where the account wants what a search of its Storage page finds (`address`, which names it): a storage's ID. */
+export interface SortRule { address: string; place: number }
+
+/** What an account's rules, locks and tags come to for one item, as Quick Stash reads it (F_QuickStash in
+ * npc/custom/stash.txt): the storage it belongs in, or STAYS (lockers.ts) when it's locked. `step` is 1 for gear that was
+ * re-forged, and `copy` names the only copy it's for, as in ItemLock. */
+export interface SortRow { itemId: number; step: number; copy: string; place: number }
 
 /** A quest in a character's quest log: 1 while under way, 2 once handed in, and the kills each target has counted. */
 export interface CharacterQuest {
@@ -438,6 +451,26 @@ export interface Store {
   setSellChoice(accountId: number, choice: SellChoice): Promise<void>;
   itemLocks(accountId: number): Promise<ItemLock[]>;
   setItemLock(accountId: number, lock: ItemLock, locked: boolean): Promise<void>;
+  /** The account's tags, by name, and which items have them. */
+  tags(accountId: number): Promise<Tag[]>;
+  itemTags(accountId: number): Promise<ItemTag[]>;
+  /** Makes a tag and returns its ID. */
+  addTag(accountId: number, name: string, color: number): Promise<number>;
+  changeTag(accountId: number, tag: Tag): Promise<void>;
+  /** Deletes a tag and takes it off everything. */
+  deleteTag(accountId: number, id: number): Promise<void>;
+  /** Puts a tag on items or takes it off. */
+  setItemTag(accountId: number, tagId: number, items: ItemLock[], tagged: boolean): Promise<void>;
+  /** The account's sort rules, in the order they go by. */
+  sortRules(accountId: number): Promise<SortRule[]>;
+  /** Replaces the account's sort rules. */
+  setSortRules(accountId: number, rules: SortRule[]): Promise<void>;
+  /** Replaces what Quick Stash goes by for the account, or only the rows of `itemIds`. */
+  setSortRows(accountId: number, rows: SortRow[], itemIds?: number[]): Promise<void>;
+  /** Where those of the items that have a row for Quick Stash, or any copy of them, belong. */
+  sortPlaces(accountId: number, itemIds: number[]): Promise<{ itemId: number; place: number }[]>;
+  /** The accounts with a sort rule or a lock. */
+  sortingAccounts(): Promise<number[]>;
   /** The rift maps the account marked as favorites, on the site or in the game, in the order it marked them. */
   riftFavorites(accountId: number): Promise<string[]>;
   /** Marks a rift map as the account's favorite, or takes the mark off; marking a marked one changes nothing. */

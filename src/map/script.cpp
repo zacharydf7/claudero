@@ -26695,6 +26695,33 @@ static bool script_readstack(const char* stack, item& wanted, const char* comman
 	return true;
 }
 
+// Custom (#341): stackname(<inventory index>); how the site names the item there when it means only that copy (copyName
+// in portal/src/moves.ts): "#" and its unique ID or, without one, its stack as script_readstack reads it.
+BUILDIN_FUNC(stackname) {
+	map_session_data* sd;
+	int32 index = script_getnum(st, 2);
+
+	if (!script_rid2sd(sd) || index < 0 || index >= MAX_INVENTORY)
+		return SCRIPT_CMD_FAILURE;
+
+	const item& it = sd->inventory.u.items_inventory[index];
+	std::ostringstream name;
+
+	if (it.unique_id != 0)
+		name << '#' << it.unique_id;
+	else {
+		// The plus signs print a char as a number.
+		name << it.nameid << ':' << +it.identify << ':' << +it.refine << ':' << +it.attribute << ':' << +it.enchantgrade
+			<< ':' << it.expire_time << ':' << +it.bound << ':' << it.unique_id;
+		for (int32 i = 0; i < MAX_SLOTS; i++)
+			name << ':' << it.card[i];
+		for (const s_item_randomoption& option : it.option)
+			name << ':' << option.id << ':' << option.value << ':' << +option.param;
+	}
+	script_pushstrcopy(st, name.str().c_str());
+	return SCRIPT_CMD_SUCCESS;
+}
+
 // Custom (#341): movestored("<stack>", <amount>, <from>, <to>); moves up to that many of a stack (script_readstack) from
 // one of the attached player's places to another, without opening a window: their bag (-2), cart (-1), Kafra storage (0)
 // or a storage that loadstorage loaded. With -3 for <to> they're deleted. Returns how many moved, 0 while a storage,
@@ -30301,6 +30328,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(wornrank,"i??"),
 	BUILDIN_DEF(getstoredlist,"i"),
 	BUILDIN_DEF(delstoreditem,"iii"),
+	BUILDIN_DEF(stackname,"i"),
 	BUILDIN_DEF(movestored,"siii"),
 	BUILDIN_DEF(sellprice,"s"),
 	BUILDIN_DEF(savestorage,""),

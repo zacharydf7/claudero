@@ -40,6 +40,13 @@ class LockerTests(unittest.TestCase):
             self.assertEqual(re.search(r'export const %s = (\d+);' % here, page)[1],
                              re.search(r'#define %s (\d+)' % there, server)[1])
 
+    def test_uniques_should_have_the_same_ids_when_given_the_script_and_lockers_ts(self):
+        page = (ROOT / 'portal/src/lockers.ts').read_text(encoding='utf-8')
+        here = re.findall(r'original >= (\d+) && original < (\d+)', page)
+
+        self.assertEqual(here, re.findall(r'\.@base >= (\d+) && \.@base < (\d+)', self.SCRIPT))
+        self.assertTrue(here)
+
     def test_first_locker_should_start_with_what_the_site_shows_when_given_the_script_and_lockers_ts(self):
         id = self.setting('LockerFirst')
         kinds = re.search(r'if \(!#LockerSlots%d\) \{\n\t\t#LockerSlots%d = \$@LockerMost;\n\t\t#LockerTakes%d = ([^;]+);'

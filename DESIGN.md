@@ -535,12 +535,13 @@ to the next, so a new player always knows where to go and never has to look up a
   locker whose rules take its kind (one that already holds the same item, if it has room, or else the first with room,
   #247; the first locker comes last), and everything else to Kafra storage. It leaves equipped gear, favorites and the
   items on the character's Restock list, up to their amounts (#226), and as @stash items (or that Kafra's second option)
-  all other gear too, but not Waystones. The Forager's Harness's courier, which runs in the
-  field, also leaves chest keys, and supplies and Restock items no locker takes. Restock (@restock, or a camp Kafra)
-  tops each Restock item back up to its amount from the lockers that take its kind, then Kafra storage, and with the
-  character's opt-in setting buys what's still short from the server's own shops ($@RestockShop$ in stash.txt) and, for
-  the ammo the account has unlocked, the Armory (#239). Players set the list in game from what they carry, or item by
-  item on their character's portal page (npc/custom/stash.txt).
+  all other gear too, but not Waystones. The rules and locks an account made on the site come before all that (#341).
+  The Forager's Harness's courier, which runs in the field, also leaves chest keys, and supplies and Restock items no
+  locker takes. Restock (@restock, or a camp Kafra) tops each Restock item back up to its amount from the lockers that
+  take its kind or that a rule puts it in, then Kafra storage, and with the character's opt-in setting buys what's still
+  short from the server's own shops ($@RestockShop$ in stash.txt) and, for the ammo the account has unlocked, the Armory
+  (#239). Players set the list in game from what they carry, or item by item on their character's portal page
+  (npc/custom/stash.txt).
 - Homunculus: client-patch/AI/AI.lua is our own script for what it does by itself. (The client's own left it standing for
   good: it asked for each walk only once, attacked NPCs with a monster's look forever, and didn't hunt as a Homunculus
   S.) While its owner stands, it walks around them and hunts what's within 12 cells of them, about as far as the client

@@ -25,6 +25,10 @@ export const stackName = ({ place, stack }: Held) => `${place.id}.${stack.rowId}
  * it apart. */
 export const copyName = ({ uniqueId, key }: ItemStack) => (uniqueId !== "0" ? `#${uniqueId}` : key ?? "");
 
+/** Whether what the account set for an item, on every copy or just one, is on a stack of the item `original`. */
+export const isOn = ({ itemId, copy }: ItemLock, original: number, stack: ItemStack) =>
+  itemId === original && (!copy || copy === copyName(stack));
+
 /** What's locked, for a stack of the item `original`: every copy of it, just this one, or neither. */
 export function lockOf(locks: ItemLock[], original: number, stack: ItemStack): Held["locked"] {
   const copies = locks.filter(({ itemId }) => itemId === original).map(({ copy }) => copy);
@@ -39,8 +43,15 @@ export const isMoving = (waiting: ItemMove[], place: Place, stack: ItemStack) =>
 /** Whether a stack can go somewhere else: not while it's worn, a favorite or already on its way. */
 export const canMove = ({ stack, moving }: Held) => !stack.equip && !stack.favorite && !moving;
 
+/** Whether a storage takes a stack at all, as storage_additem (src/map/storage.cpp) has it. */
+export const canStore = ({ item, stack }: Held) => !item?.noStorage && (stack.bound ?? 0) <= 1;
+
 /** A stack somebody picked and how many of it to move. */
 export interface Picked { one: Held; amount: number }
+
+/** Whether a stack joins another of its kind in a place instead of taking a slot, given the keys of what's `there`. */
+export const joinsAnother = (db: Database, stack: ItemStack, there: { has(key?: string): boolean }) =>
+  restockable(db, stack.itemId) && !stack.rental && there.has(stack.key);
 
 /** What a move takes: the moves for the game, one for each character whose bag or cart it's about, and how many free
  * slots its stacks need, of how many. */
@@ -63,7 +74,7 @@ export function planMove(db: Database, picked: Picked[], target: Place, fitting:
   const byCharacter = new Map<number, NewLine[]>();
   let needs = 0;
   for (const { one: { place, stack }, amount } of going) {
-    const joins = restockable(db, stack.itemId) && !stack.rental && there.has(stack.key);
+    const joins = joinsAnother(db, stack, there);
     if (!joins) needs++;
     if (!joins && needs > free && fitting) continue;
     there.add(stack.key);

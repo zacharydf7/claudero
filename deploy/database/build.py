@@ -308,6 +308,8 @@ def main():
             entry['locations'] = [where for where, on in item['Locations'].items() if on]
         if item.get('Refineable'):
             entry['refineable'] = True
+        if (item.get('Trade') or {}).get('NoStorage'):
+            entry['noStorage'] = True
         entry['description'] = [line for line in lines if not line.startswith(TABLE_LINES)]
         if resource:
             look = first_resource.setdefault(resource, item_id)

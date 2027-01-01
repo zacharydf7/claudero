@@ -20,6 +20,8 @@ export type DbItem = {
   weight: number;
   locations?: string[];
   refineable?: true;
+  /** No storage takes it. */
+  noStorage?: true;
   /** The client's description, with its ^RRGGBB color codes. */
   description: string[];
   /** The item whose icon (and picture) it shows, under /img. */

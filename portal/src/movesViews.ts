@@ -11,8 +11,11 @@ import {
   canMove, isBeingMade, isBuyback, isSale, isUndone, LATEST_MOVES, lineResult, lineText, moveText, moveZeny, PAST_MOVES,
   stackName, undoOf, waitsFor,
 } from "./moves.ts";
-import { type Found, hasRank, type Held, isNarrowed, pickAddress, type Place, type StoragePick } from "./storage.ts";
-import type { AccountCharacter, ItemMove } from "./store.ts";
+import { tagLabel } from "./sortingViews.ts";
+import {
+  type Found, hasRank, type Held, isNarrowed, pickAddress, type Place, type StoragePick, tagsOn,
+} from "./storage.ts";
+import type { AccountCharacter, ItemMove, Tag } from "./store.ts";
 import { count, time } from "./views.ts";
 
 export const stacks = (n: number) => `${count(n)} ${n === 1 ? "stack" : "stacks"}`;
@@ -62,12 +65,14 @@ function moveAll(found: Found[], pick: StoragePick) {
 const sellButton = (text: string, all = false) => html`<button type="submit" formaction="/storage/sell" formnovalidate${
   all ? raw(` name="all" value="1" class="pick"`) : ""}>${text}</button>`;
 
-/** The bar under what the pick found that moves or sells what's ticked, or all of it. */
+/** The bar under what the pick found that moves, sells or tags what's ticked, or moves or sells all of it. */
 export const moveBar = (pick: StoragePick, places: Place[], found: Found[]) => html`<form method="post"
   action="/storage/move" id="move" class="row move-form move-bar">${comeBack(pick)}
-  ${ticked("Tick what you want to move or sell.", pick.grid)}${placeChoice(places, pick.tab)}
+  ${ticked("Tick what you want to move, sell or tag.", pick.grid)}${placeChoice(places, pick.tab)}
   <button type="submit">Move</button>${moveAll(found, pick)}<span class="muted">or</span>${sellButton("Sell")}${
-    openStacks(found).open ? sellButton(isNarrowed(pick) ? "Sell all that match" : "Sell all", true) : ""}</form>`;
+    openStacks(found).open ? sellButton(isNarrowed(pick) ? "Sell all that match" : "Sell all", true) : ""}
+  <span class="muted">or</span>${tagField()}<button type="submit" formaction="/storage/tag" formnovalidate>Tag</button>
+  </form>`;
 
 /** One of two places side by side: what the pick finds in it as icons to tick or to drag to the `other` one. */
 function side(database: Database, pick: StoragePick, place: Place, other: Place, found: Found[],
@@ -103,9 +108,27 @@ export function besideChoice(pick: StoragePick, places: Place[]) {
     <button type="submit" class="pick">Show both</button></form>`;
 }
 
+/** The field for a tag's name, which suggests the account's tags (tagList). */
+const tagField = (required = false) => html`<input name="name" list="tags" maxlength="24" placeholder="A tag, new or old"
+  aria-label="Tag" style="width: 10rem;"${required ? raw(" required") : ""}>`;
+
+/** An item's tags, each with a button that takes it off, and the form that adds one. */
+function tagForms(pick: StoragePick, tags: Tag[], one: Held) {
+  const own = tagsOn(tags, one);
+  const tag = (copies: string, text: string) => html`<button type="submit" name="copies" value="${copies}"
+    class="pick">${text}</button>`;
+  const form = (fields: unknown) => html`<form method="post" action="/storage/tag" class="row move-form">${
+    comeBack(pick)}<input type="hidden" name="stack" value="${stackName(one)}">${fields}</form>`;
+  return html`${own.length ? form(html`<span>Tagged</span>${own.map((its) => html`<span>${tagLabel(its)} <button
+    type="submit" name="off" value="${its.id}" class="link" aria-label="Remove the tag ${its.name}">Remove</button>
+    </span>`)}`) : ""}${form(html`${tagField(true)}${hasRank(one.item)
+    ? html`${tag("this", "Tag this copy")}${tag("every", "Tag every copy")}`
+    : html`${tag("every", "Tag every copy")}${tag("this", "Tag this one")}`}`)}`;
+}
+
 /** A stack's details: where the account has more of it, and what to do with it. `more` links to what else is about it. */
 export function itemPanel(database: Database, pick: StoragePick, places: Place[], held: Held[], one: Held,
-  more: unknown) {
+  tags: Tag[], more: unknown) {
   const { stack, place, price, original, locked } = one, name = wornName(database, stack);
   const alike = held.filter((other) => other.original === original);
   const inPlaces = [...Map.groupBy(alike, (other) => other.place)].map(([{ id, name: where }, of], i) => html`${i ? ", "
@@ -137,6 +160,7 @@ export function itemPanel(database: Database, pick: StoragePick, places: Place[]
       <span class="muted">You can't sell a locked item here. "Move all" and ticking a whole page or range skip it, but
         you can still tick it yourself to move it, or move it from here.</span>
     </form>
+    ${tagForms(pick, tags, one)}
     ${price || one.junk ? html`<form method="post" action="/storage/junk" class="row move-form">${comeBack(pick)}
       <input type="hidden" name="item" value="${original}">${one.junk ? html`<span>It's on your <a
         href="/storage/selling#junk">junk list</a>.</span><button type="submit" class="pick">Take it off the
@@ -274,6 +298,12 @@ export const SCRIPT = `(() => {
       else dragged.requestSubmit();
     });
   }
+  // Enter in the field for a tag tags what's ticked. By itself it would press Move, the form's first button.
+  document.querySelector(".move-bar [name=name]")?.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    event.target.nextElementSibling.click();
+  });
   const ticks = document.querySelectorAll('input[name="stack"][type="checkbox"]');
   for (const form of new Set([...ticks].map((box) => box.form))) renew(form);
 })();`;

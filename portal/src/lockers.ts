@@ -1,4 +1,6 @@
 // The lockers of npc/custom/lockers.txt (#150), which deploy/test_lockers.py checks these against.
+import type { DbItem } from "./database.ts";
+import { isCostume } from "./databaseSearch.ts";
 import type { AccountCharacter, Locker, WebRequest } from "./store.ts";
 
 /** The lockers' storage ids ($@LockerFirst to $@LockerLast). Every account starts with the first (#291) and buys the
@@ -19,6 +21,8 @@ export const LOCKER_KINDS = ["Consumables", "Ammo", "Cards", "Crafting materials
   "Uniques, sets and mythics", "Costumes", "Waystones", "Anything it already holds"];
 /** The last of LOCKER_KINDS, which isn't a kind of item: a locker with it takes whatever it already holds. */
 export const LOCKER_HOLDS = LOCKER_KINDS.length - 1;
+/** In a SortRow, the place of something locked, which stays where it is. */
+export const STAYS = -2;
 /** The first of LOCKER_KINDS that is gear ($@LockerGear). The kinds before it are of items that stack. */
 export const LOCKER_GEAR = 7;
 /** The crafting materials ($@LockerCraft), the valuables ($@LockerValuable) and the keys, tokens and relics
@@ -42,6 +46,16 @@ export function stackKind(id: number, type: string | undefined) {
   if (type === "Ammo") return 1;
   if (type === "Card") return 2;
   return CRAFT.has(id) ? 3 : VALUABLES.has(id) ? 5 : TOKENS.has(id) ? 6 : 4;
+}
+
+/** Which of LOCKER_KINDS any item is, by index, as F_LockerKind says. `original` is the item it was made from, for a copy
+ * with more card slots. */
+export function lockerKind(item: DbItem | undefined, original: number) {
+  const type = item?.type.toLowerCase() ?? "";
+  if (!item || !["weapon", "armor", "shadowgear", "petarmor"].includes(type)) return stackKind(original, item?.type);
+  if (/^Waystone \(Tier \d+\)$/.test(item.name)) return 12;
+  if ((original >= 61000 && original < 63000) || (original >= 66000 && original < 67000)) return 10;
+  return isCostume(item) ? 11 : type === "shadowgear" ? 9 : type === "weapon" ? 7 : 8;
 }
 
 /** Whether a locker with the rules `kinds` takes items of `kind` when it already holds them. */

@@ -25,7 +25,7 @@ const HELD = heldStacks(CRAFTING, REAL, [place("0", [{ ...STACK, amount: 300 }, 
     { ...STACK, itemId: KNIFE, broken: true }, { ...STACK, itemId: ROD }, { ...STACK, itemId: RED_POTION, amount: 5 },
     { ...STACK, itemId: BOOTS, options: [[3, 9]], favorite: true }, { ...STACK, itemId: SHARD, amount: 40 }])]);
 const EVERY = heldStacks(CRAFTING, REAL, [place("0", REAL.items.map((item) => ({ ...STACK, itemId: item.id })))]);
-const found = (address: string) => findStacks(REAL, HELD, ask(address), [wizard]).map(({ one }) => one);
+const found = (address: string) => findStacks(REAL, HELD, ask(address), [wizard], []).map(({ one }) => one);
 const ids = (address: string) => found(address).map(({ stack }) => stack.itemId);
 
 test("findStacks_ShouldKeepWhatEachFilterSays_WhenGivenOne", () => {
@@ -52,7 +52,8 @@ test("findStacks_ShouldLookWhereTheSearchSays_WhenGivenAWord", () => {
   // The card itself, and the knife with one in it.
   assert.deepEqual(ids("q=poring&in=cards").toSorted((a, b) => a - b), [KNIFE, PORING_CARD]);
   assert.deepEqual(ids("q=hundred spear&in=effects"), [LANCE]);
-  assert.equal(findStacks(REAL, HELD, ask("q=hundred spear&in=effects"), [])[0].lines[0], "Hundred Spear damage +40%");
+  assert.equal(findStacks(REAL, HELD, ask("q=hundred spear&in=effects"), [], [])[0].lines[0],
+    "Hundred Spear damage +40%");
   // A bonus a copy rolled or an Ancient one has counts too, though its description doesn't have it.
   assert.deepEqual(ids("q=STR&in=effects&kind=masterwork"), [BOOTS]);
 });
@@ -70,8 +71,8 @@ test("findStacks_ShouldSortAsAsked_WhenGivenAnOrder", () => {
 
 test("storagePick_ShouldComeBackTheSame_WhenItsAddressIsReadAgain", () => {
   const pick: StoragePick = { tab: "bag-150000", search: "a & b", searched: "effects", kind: "card", slot: "armor",
-    tier: 5, state: "refine-10", wearer: 150001, from: 0, to: 20000, sort: "worth", grid: true, beside: "4",
-    item: "bag-150000.7", page: 3 };
+    tier: 5, set: "Hemlock", act: 2, tag: 7, build: "cart-cannon", state: "refine-10", wearer: 150001, from: 0,
+    to: 20000, sort: "worth", grid: true, beside: "4", item: "bag-150000.7", page: 3 };
   assert.deepEqual(ask(pickAddress(pick, { page: 3, item: pick.item }).split("?")[1]), pick);
   // Anything else starts at the first page, with no details open.
   const changed = ask(pickAddress(pick, { sort: "" }).split("?")[1]);
@@ -80,7 +81,7 @@ test("storagePick_ShouldComeBackTheSame_WhenItsAddressIsReadAgain", () => {
 });
 
 test("findStacks_ShouldTellTheKindsApart_WhenGivenEveryItem", () => {
-  const of = (kind: string) => new Set(findStacks(REAL, EVERY, ask(`kind=${kind}`), []).map(({ one }) =>
+  const of = (kind: string) => new Set(findStacks(REAL, EVERY, ask(`kind=${kind}`), [], []).map(({ one }) =>
     one.stack.itemId));
   const loot = of("monster"), eaten = of("consumable");
   // A Fly Wing is a consumable, though the database spells its type another way than most, and pets have a kind.
@@ -96,7 +97,7 @@ test("heldStacks_ShouldGiveACostumeNoTier_WhenThePlaceHasOne", () => {
   const costume = REAL.items.find((item) => item.locations?.[0] === "Costume_Head_Top")!;
   const stacks = heldStacks(CRAFTING, REAL, [place("0", [{ ...STACK, itemId: costume.id }])]);
   assert.equal(stacks[0].tier, 0);
-  assert.deepEqual(findStacks(REAL, stacks, ask("state=uncarded"), []), []);
+  assert.deepEqual(findStacks(REAL, stacks, ask("state=uncarded"), [], []), []);
 });
 
 test("hasRank_ShouldTellWhatRanks_WhenGivenAnItem", () => {

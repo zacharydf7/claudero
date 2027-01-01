@@ -7,7 +7,9 @@ it ("Used for") and where it comes from besides the monsters' drop lists ("Obtai
   jobs (crafting.txt, refiner.txt, marks.txt), the Armory, the Camp Cooks, the card album, Christmas, the Woods Hermit,
   Soulfall's Ferryman, the Mirage Oasis's Ayla, Map Stars' keys and chests, the Star Atlas's Waystone work, @magnify,
   the NPC shops, loot.txt's extra monster loot and the branches;
-- db/import/item_cash.yml: the Cash Shop.
+- db/import/item_cash.yml: the Cash Shop;
+- db/re/skill_db.yml, produce_db.txt and pet_db.yml, db/create_arrow_db.yml and portal/src/skills.json: what players'
+  skills cost, what players brew, forge, cook and make arrows from, and what pets eat and evolve with.
 Random rewards (what chests, Ventures, delves and boxes hold, and quests' random uniques and gear) aren't
 lists of items, so they're left out.
 
@@ -420,21 +422,100 @@ def album(tables):
 
 
 def crafters(tables, names):
-    """What each NPC makes with F_TradeFor (fetch.txt), its .Gear at its .Recipe$ prices and its .Goods at its .Price$
-    ones, and the work of one that calls F_WornWork, which turns a worn piece into a better version for so many of a
-    material."""
+    """What each NPC makes with F_TradeFor (fetch.txt), its .Gear or another of its lists at its .Recipe$ prices and its
+    .Goods at its .Price$ ones, and the work of one that calls F_WornWork, which turns a worn piece into a better version
+    for so many of a material."""
     files = [Path(script).name for script in loaded_scripts() if script.startswith('npc/custom/')]
     for map_name, name, _, body in acts_build.script_npcs(files):
         how, where = name.split('#')[0], place_name(names, map_name)
-        trades = re.findall(r'"F_TradeFor", "[^"]*", \.(Gear|Goods), [.@\w]+\$(?:, (\d+))?\)', body)
-        for made, amount in trades:
-            for gear, recipe in zip(array(body, made), array(body, 'Recipe$' if made == 'Gear' else 'Price$')):
+        trades = re.findall(r'"F_TradeFor", "[^"]*", \.(@?\w+), \.(@?\w+\$)(?:, (\d+))?\)', body)
+        for made, prices, amount in trades:
+            # An NPC that opens its .Gear step by step offers what's open as .@gear, and one whose prices change copies
+            # its .Recipe$ first.
+            made = 'Gear' if made == '@gear' else made
+            if f'setarray .{prices},' not in body:
+                prices = 'Recipe$'
+            if f'setarray .{made},' not in body or f'setarray .{prices},' not in body:
+                continue
+            for gear, recipe in zip(array(body, made), array(body, prices)):
                 tables.trade(how, where, pairs(recipe, ' '), gear, amount=int(amount or 1))
         if not trades:
             continue
         if work := re.search(r'"F_WornWork", "[^"]*", \.(\w+), \.(\w+), (\d+), (\d+)\)', body):
             for base, better in zip(array(body, work[1]), array(body, work[2])):
                 tables.trade(how, where, [[base, 1], [int(work[3]), int(work[4])]], better)
+
+
+def listed(names, most=3):
+    """The first few of some names, without repeats, and how many more there are."""
+    names = list(dict.fromkeys(names))
+    shown, more = names[:most], len(names) - most
+    if more > 0:
+        return f'{", ".join(shown)} and {more} more'
+    return ' and '.join([', '.join(shown[:-1]), shown[-1]] if shown[1:] else shown)
+
+
+def hand_ins(tables, names):
+    """What an NPC or a place takes outside quests, recipes and the trades above."""
+    for item, how, map_name, amount, note in (
+            (60470, 'Fox-Sealed Door', 'a1_dun04', 1, None),
+            (60525, 'The Gallows', 'a1_fild09', 3, 'with 5 Decomposed Ropes, to call the Hangman'),
+            (60640, 'Captain Rourke', 'a2_fild04', 1, 'bait for what lives in the oasis'),
+            (60718, 'Font', 'a3_dun02', 1, 'to clean it'),
+            (60723, 'Egg', 'a6_roots', 10, 'for the quest Something in Here'),
+            (60724, "Root's End", 'a6_roots', 3, 'with 3 Bent Stitches, to tie it'),
+            (60725, "Root's End", 'a6_roots', 3, 'with 3 Loose Strands, to tie it')):
+        tables.uses[item].append(row(how, place_name(names, map_name), amount=amount, note=note))
+    hall, tove = bodies('proving_hall.txt')['ProvingHall'], bodies('loose_roots.txt')['Ropemaker Tove#a6']
+    for item, cost in zip(array(hall, 'ShopItem'), array(hall, 'ShopCost')):
+        tables.trade('Goll', place_name(names, 'a6_prove'), [[60810, cost]], item)
+    tables.trade('Ropemaker Tove', place_name(names, 'a6_camp'), [[60726, 1]], 60728,
+                 amount=int(re.search(r'\.Stones = (\d+);', tove)[1]))
+
+
+def gravestones(tables):
+    """What summons each monster at its gravestone (tombs.txt), and one without a gravestone in the Reckoning Ring
+    (reckoning.txt)."""
+    mobs, ring = acts_build.bestiary.monsters(), bodies('reckoning.txt')['Reckoning']
+    times = int(re.search(r'\.CostMult = (\d+);', ring)[1])
+    for body, how, where, many in ((bodies('tombs.txt')['TombSummon'], 'Gravestone', 'Where it fell', 1),
+                                   (ring, 'Reckoner', 'The Reckoning Ring', times)):
+        for mob, cost in re.findall(r'setarray \.Cost(\d+), ([\d, ]+);', body):
+            for item, amount in pairs(cost):
+                tables.uses[item].append(row(how, where, name=mobs[int(mob)]['Name'], amount=amount * many,
+                                             note='to call it back'))
+
+
+def players_own(tables):
+    """What players use up by themselves: their skills' costs, what they brew, forge, cook and make arrows from, and their
+    pets' food and what those need to evolve."""
+    items, ids = hunt.item_table()
+    skills = json.loads((SRC / 'skills.json').read_text(encoding='utf-8'))['skills']
+    mobs = {mob['AegisName']: mob['Name'] for path in ('db/re/mob_db.yml', 'db/import/mob_db.yml')
+            for mob in hunt.load(path) if 'AegisName' in mob and 'Name' in mob}
+    uses = defaultdict(lambda: defaultdict(list))   # {item ID: {what uses it: [names]}}
+    for skill in hunt.load('db/re/skill_db.yml'):
+        if name := skills.get(str(skill['Id'])):
+            for cost in skill.get('Requires', {}).get('ItemCost', []):
+                uses[ids[cost['Item']]]['Skills'].append(name)
+    for line in (ROOT / 'db/re/produce_db.txt').read_text(encoding='utf-8').splitlines():
+        if re.match(r'\d+,', line):
+            _, made, level, skill, _, *materials = [int(n) for n in line.split('//')[0].split(',') if n.strip()]
+            # Without a skill it's for a cooking kit, except level 30: nothing gives the kit for that.
+            how = skills.get(str(skill), 'Cooking kits' if level < 30 else None)
+            for material in materials[::2] if how else []:
+                uses[material][how].append(items[made]['Name'])
+    for entry in hunt.load('db/create_arrow_db.yml') + hunt.load('db/import/create_arrow_db.yml'):
+        uses[ids[entry['Source']]][skills['147']] += [items[ids[made['Item']]]['Name'] for made in entry['Make']]
+    for pet in hunt.load('db/re/pet_db.yml'):
+        if 'FoodItem' in pet:
+            uses[ids[pet['FoodItem']]]['Pet food'].append(mobs[pet['Mob']])
+        for form in pet.get('Evolution', []):
+            for needed in form['ItemRequirements']:
+                uses[ids[needed['Item']]]['Pet evolution'].append(mobs[form['Target']])
+    for item, hows in uses.items():
+        for how, names in hows.items():
+            tables.uses[item].append(row(how, 'Anywhere', name=listed(names)))
 
 
 def woods_hermit(tables, names):
@@ -700,6 +781,9 @@ def render():
     meals(tables)
     album(tables)
     crafters(tables, names)
+    hand_ins(tables, names)
+    gravestones(tables)
+    players_own(tables)
     woods_hermit(tables, names)
     soulfall_ferryman(tables, names)
     ayla(tables, names)

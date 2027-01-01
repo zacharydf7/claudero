@@ -1,6 +1,6 @@
 import type { Database, DbItem } from "./database.ts";
 import type { ItemUses } from "./items.ts";
-import { LOCKER_GEAR, LOCKER_HOLDS, stackKind, takesMoreOf } from "./lockers.ts";
+import { stackKind, STAYS, takesMoreOf } from "./lockers.ts";
 import type { ItemStack, RestockEntry } from "./store.ts";
 
 /** The item types that don't stack, which Restock lists leave out, as npc/custom/stash.txt does. */
@@ -43,15 +43,14 @@ export function restockPurchases(database: Database, uses: ItemUses, list: Resto
   });
 }
 
-/** The bits of LOCKER_KINDS that let a locker take items that stack. */
-export const RESTOCK_KINDS = (1 << LOCKER_GEAR) - 1 | 1 << LOCKER_HOLDS;
-
 /** The stacks Restock can take from, as F_Restock (npc/custom/stash.txt) does: Kafra storage, and in each of
- * `lockers` the items that stack of the kinds its rules take. */
+ * `lockers` the items that stack of the kinds it takes, and those that are locked or belong there by the account's
+ * sort rules (`places`). */
 export function restockSources(database: Database, storage: ItemStack[],
-  lockers: { kinds: number; stored: ItemStack[] }[]) {
-  return [...storage, ...lockers.flatMap((locker) => locker.stored.filter((stack) => restockable(database, stack.itemId)
-    && takesMoreOf(locker.kinds, stackKind(stack.itemId, database.item.get(stack.itemId)?.type))))];
+  lockers: { id: number; kinds: number; stored: ItemStack[] }[], places: { itemId: number; place: number }[]) {
+  return [...storage, ...lockers.flatMap(({ id, kinds, stored }) => stored.filter(({ itemId }) =>
+    restockable(database, itemId) && (places.some((one) => one.itemId === itemId && [id, STAYS].includes(one.place))
+      || takesMoreOf(kinds, stackKind(itemId, database.item.get(itemId)?.type)))))];
 }
 
 /** The items the Restock card offers to add: the stackable ones in the bag or in `storage`, the stacks Restock can take

@@ -28,6 +28,7 @@ import { loadRuns } from "./calc/runs.ts";
 import { loadParagon } from "./paragon.ts";
 import { tcpProbe } from "./probe.ts";
 import { loadSkills } from "./skills.ts";
+import { saveSortRows } from "./sorting.ts";
 import { updatesReader } from "./updates.ts";
 import { loadWiki } from "./wiki.ts";
 
@@ -49,7 +50,7 @@ for (let attempt = 1; ; attempt++) {
 }
 
 const database = loadDatabase(), garden = loadGarden(), journal = loadJournal();
-const uniques = loadUniques(), obtainable = loadObtainable();
+const uniques = loadUniques(), obtainable = loadObtainable(), crafting = loadCrafting(), builds = loadBuildGuides();
 const app = createApp({
   store,
   probe: tcpProbe(process.env),
@@ -68,7 +69,7 @@ const app = createApp({
   acts: loadActs(),
   events: loadEvents(),
   obtainable,
-  crafting: loadCrafting(),
+  crafting,
   bonuses: loadBonuses(),
   skills: loadSkills(),
   looks: loadLooks(),
@@ -79,11 +80,16 @@ const app = createApp({
   runs: loadRuns(),
   guides: loadGuides(),
   wiki: loadWiki(garden, database, journal.bestiary, uniques, obtainable),
-  builds: loadBuildGuides(),
+  builds,
   serverName: process.env.SERVER_NAME || "EvermoreRO",
   secret,
   publicOrigin: process.env.PUBLIC_ORIGIN || undefined,
 });
+
+// A rule can find other items than it did before this version.
+for (const accountId of await store.sortingAccounts()) {
+  await saveSortRows(store, crafting, database, builds, accountId);
+}
 
 const port = Number(process.env.PORT ?? 3000);
 serve({ fetch: app.fetch, port }, () => console.log(`Portal listening on port ${port}`));

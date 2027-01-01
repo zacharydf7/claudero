@@ -23,7 +23,7 @@ import { loadRifts } from "../src/rifts.ts";
 import { loadRoot } from "../src/root.ts";
 import { journalRecord, loadJournal, type JournalData } from "../src/journal.ts";
 import { FRONT_MONSTERS } from "../src/journalViews.ts";
-import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind } from "../src/lockers.ts";
+import { LOCKER_GEAR, LOCKER_HOLDS, LOCKER_KINDS, stackKind, STAYS } from "../src/lockers.ts";
 import { loadLooks } from "../src/looks.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import { loadYourPage } from "../src/yourPage.ts";
@@ -31,6 +31,7 @@ import { ancientOf, stackKey } from "../src/mariadb.ts";
 import type { RelicInstance } from "../src/relics.ts";
 import { riftState, weekOf } from "../src/rifts.ts";
 import { DATABASE_RESULTS } from "../src/databaseViews.ts";
+import { TAGS_MOST } from "../src/sorting.ts";
 import { PER_PAGE, SAVED_MOST } from "../src/storage.ts";
 import type { UniqueData } from "../src/uniques.ts";
 import { Obtainable } from "../src/obtainable.ts";
@@ -3412,6 +3413,110 @@ test("storageMove_ShouldMoveAllOfTheOtherPlace_WhenTwoAreSideBySide", async () =
   for (const to of ["4", "0"]) await post("/storage/move", { all: "1", to, address: "/storage?tab=0&beside=4" });
   assert.deepEqual(store.itemMoves.map(({ lines }) => [lines.length, lines[0].from, lines[0].to]),
     [[3, 0, 4], [1, 4, 0]]);
+});
+
+test("storageTag_ShouldTagOneCopyOrAllOfThem_WhenGivenAName", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/tag", { stack: "0.1", name: " for my  Acolyte ", address: "/storage?tab=0" });
+  const sent = await post("/storage/tag", { stack: "0.2", name: "FOR MY ACOLYTE", copies: "this",
+    address: "/storage?tab=0&item=0.2" });
+  assert.equal(sent.headers.get("location"), "/storage?tab=0&item=0.2#item");
+  assert.deepEqual(await store.tags(2000000), [{ id: 1, name: "for my Acolyte", color: 1 }]);
+  assert.deepEqual(await store.itemTags(2000000),
+    [{ itemId: 909, copy: "", tagId: 1 }, { itemId: 1201, copy: "#7", tagId: 1 }]);
+  const list = await get("/storage?tag=1");
+  assert.match(list, /class="tag tag-1">for my Acolyte</);
+  assert.match(list, /value="1" selected>Tagged for my Acolyte</);
+  assert.match(await get("/storage?tab=0&item=0.2"), /aria-label="Remove the tag for my Acolyte"/);
+  await post("/storage/tag", { stack: "0.2", off: "1" });
+  assert.deepEqual((await store.itemTags(2000000)).map(({ itemId }) => itemId), [909]);
+  for (const fields of [{ stack: "0.1", name: " " }, { stack: "0.1", name: "x".repeat(25) },
+    { stack: "0.9", name: "keep" }, { name: "keep" }]) {
+    assert.equal((await post("/storage/tag", fields as Record<string, string>)).status, 400);
+  }
+  for (let n = 0; n < TAGS_MOST - 1; n++) await store.addTag(2000000, `Tag ${n}`, 0);
+  assert.equal((await post("/storage/tag", { stack: "0.1", name: "One more" })).status, 400);
+  assert.equal((await post("/storage/tag", { stack: "0.1", name: "Tag 3" })).status, 302);
+});
+
+test("storageRules_ShouldTellQuickStashWhatTheyComeTo_WhenTheyChange", async () => {
+  const { store, get, post } = await mover();
+  const places = () => store.sortRows.get(2000000)!.filter(({ itemId, step }) => (itemId === 909 || itemId === 1201)
+    && !step).map(({ itemId, copy, place }) => [itemId, copy, place]);
+  assert.match(await get("/storage?kind=weapon"), /action="\/storage\/rule"/);
+  assert.doesNotMatch(await get("/storage?state=worn"), /action="\/storage\/rule"/);
+  await post("/storage/rule", { address: "/storage?tab=0&kind=weapon&sort=worth", to: "4" });
+  await post("/storage/rule", { address: "/storage?q=e", to: "0" });
+  assert.deepEqual(await store.sortRules(2000000),
+    [{ address: "/storage?kind=weapon", place: 4 }, { address: "/storage?q=e", place: 0 }]);
+  assert.deepEqual(places(), [[909, "", 0], [1201, "", 4]]);
+  // The first rule that fits decides, and the same search again only gets another place.
+  await post("/storage/rules", { rule: "/storage?q=e", do: "up" });
+  assert.deepEqual(places(), [[909, "", 0], [1201, "", 0]]);
+  await post("/storage/rule", { address: "/storage?q=e", to: "4" });
+  await post("/storage/rules", { rule: "/storage?kind=weapon", do: "place", to: "0" });
+  assert.deepEqual((await store.sortRules(2000000)).map(({ place }) => place), [4, 0]);
+  assert.match(await get("/storage/sorting"), /<td>1<\/td><td><a href="\/storage\?q=e">[^]*<td>3<\/td>[^]*<td>0<\/td>/);
+  // A lock counts for more than a rule.
+  await post("/storage/lock", { stack: "0.2", copies: "this" });
+  assert.deepEqual(places(), [[909, "", 4], [1201, "", 4], [1201, "#7", STAYS]]);
+  await post("/storage/rules", { rule: "/storage?q=e", do: "delete" });
+  assert.deepEqual(places(), [[1201, "", 0], [1201, "#7", STAYS]]);
+  for (const fields of [{ address: "/storage?kind=weapon", to: "14" }, { address: "/storage?kind=weapon", to: "9" },
+    { address: "/storage?kind=weapon" }, { address: "/storage?state=worn", to: "0" }, { address: "/storage", to: "0" }]) {
+    assert.equal((await post("/storage/rule", fields as Record<string, string>)).status, 400, fields.address);
+  }
+  assert.equal((await post("/storage/rules", { rule: "/storage?q=gone", do: "up" })).status, 400);
+});
+
+test("storageTags_ShouldTakeTheirRulesAlong_WhenDeleted", async () => {
+  const { store, get, post } = await mover();
+  await post("/storage/tag", { stack: "0.1", name: "junk" });
+  await post("/storage/tag", { stack: "0.2", name: "keep" });
+  assert.deepEqual((await store.itemTags(2000000)).map(({ itemId, copy }) => [itemId, copy]), [[909, ""], [1201, "#7"]]);
+  await post("/storage/rule", { address: "/storage?tag=1", to: "4" });
+  assert.match(await get("/storage/sorting"), />tagged junk</);
+  await post("/storage/tags", { tag: "1", do: "save", name: "Bake-Off", color: "3" });
+  const page = await get("/storage/sorting");
+  assert.match(page, />tagged Bake-Off</);
+  assert.match(page, /class="tag tag-3">Bake-Off</);
+  assert.equal((await post("/storage/tags", { tag: "1", do: "save", name: "KEEP", color: "3" })).status, 400);
+  await post("/storage/tags", { tag: "1", do: "delete" });
+  assert.deepEqual([await store.sortRules(2000000), (await store.tags(2000000)).map(({ name }) => name),
+    store.sortRows.get(2000000)], [[], ["keep"], []]);
+});
+
+test("storageSorting_ShouldMoveWhatThePreviewShowed_WhenNothingChangedSince", async () => {
+  const { store, get, post } = await mover();
+  store.inventories.set(150000, [{ ...STACK, amount: 7 }, { ...STACK, itemId: 1201, uniqueId: "9", equip: 2 }]);
+  await post("/storage/rule", { address: "/storage?q=jellopy", to: "4" });
+  await post("/storage/rule", { address: "/storage?kind=weapon", to: "0" });
+  const plan = (page: string) => page.match(/name="plan"\s+value="(\w+)"/)![1];
+  const preview = await get("/storage/sorting?preview=1");
+  assert.match(preview, /1 stack to Gear Locker</);
+  assert.match(preview, /<td>300<\/td>\s*<td>Kafra storage<\/td><td>&quot;jellopy&quot; in the name</);
+  const withBags = await get("/storage/sorting?preview=1&bags=1");
+  assert.match(withBags, /2 stacks to Gear Locker</);
+  // A plan for something else is shown again instead of moving anything.
+  const refused = await post("/storage/sorting/go", { what: "sort", bags: "1", plan: plan(preview) });
+  assert.equal(refused.status, 400);
+  assert.match(await refused.text(), /changed since[^]*2 stacks to Gear Locker</);
+  assert.equal(store.itemMoves.length, 0);
+  assert.equal((await post("/storage/sorting/go", { what: "sort", bags: "1", plan: plan(withBags) })).status, 302);
+  assert.deepEqual(store.itemMoves.map(({ charId, lines }) => [charId, lines.map(({ from, to, amount }) =>
+    [from, to, amount])]), [[0, [[0, 4, 300]]], [150000, [[-2, 4, 7]]]]);
+  // What's on its way isn't moved again.
+  assert.match(await get("/storage/sorting?preview=1&bags=1"), /There's nothing to move right now\./);
+});
+
+test("storageCleanup_ShouldGatherAStack_WhenItIsInTwoPlaces", async () => {
+  const { store, get, post } = await mover();
+  store.storageTabs.set(2000000, [[], [], [], [{ ...STACK, amount: 400 }]]);
+  const page = await get("/storage/cleanup"), plan = page.match(/name="plan"\s+value="(\w+)"/)![1];
+  assert.match(page, /1 stack to Gear Locker<[^]*Jellopy[^]*<td>Kafra storage<\/td>/);
+  assert.match(page, />Kafra storage<\/a><\/td><td>3 of 600<\/td><td>1 stack could join others/);
+  await post("/storage/sorting/go", { what: "gather", plan });
+  assert.deepEqual(store.itemMoves[0].lines.map(({ from, to, amount }) => [from, to, amount]), [[0, 4, 300]]);
 });
 
 /** mover, with a price for what it has: 3 zeny for a Jellopy and 50 for a Knife. */

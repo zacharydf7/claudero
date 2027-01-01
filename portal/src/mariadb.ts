@@ -5,9 +5,9 @@ import type { Comment, Issue, Kind, Status } from "./issues.ts";
 import { GM_GROUP } from "./auth.ts";
 import type {
   Account, AccountCharacter, ActProgress, Author, BestiaryEvent, CharacterQuest, ItemHolding, ItemLock, ItemMove,
-  ItemStack, Listing, Locker, LootFilter, MonsterRecord, MoveLine, NewMove, OnlineCharacter, OwnParagonCharacter,
-  ParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale, SavedSearch, SellChoice, ServerCounts, Store, Streak,
-  VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
+  ItemStack, ItemTag, Listing, Locker, LootFilter, MonsterRecord, MoveLine, NewMove, OnlineCharacter,
+  OwnParagonCharacter, ParagonCharacter, RankEvent, RespawnTimer, RestockEntry, Sale, SavedSearch, SellChoice,
+  ServerCounts, SortRow, SortRule, Store, Streak, Tag, VentureRecord, WaystoneProgress, WaystoneRecord, WebRequest,
 } from "./store.ts";
 import { monsterRecord } from "./drops.ts";
 import type { GardenGate, GardenRecord, SlateLine } from "./garden.ts";
@@ -83,6 +83,38 @@ const SCHEMA = [
     account_id INT UNSIGNED NOT NULL,
     item_id INT UNSIGNED NOT NULL,
     PRIMARY KEY (account_id, item_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // Each account's own tags, and the items or copies that have them, named as in portal_item_lock.
+  `CREATE TABLE IF NOT EXISTS portal_tag (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    account_id INT UNSIGNED NOT NULL,
+    name VARCHAR(24) NOT NULL,
+    color TINYINT UNSIGNED NOT NULL,
+    KEY account_id (account_id)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS portal_item_tag (
+    account_id INT UNSIGNED NOT NULL,
+    tag_id INT UNSIGNED NOT NULL,
+    item_id INT UNSIGNED NOT NULL,
+    copy VARCHAR(255) NOT NULL DEFAULT '',
+    PRIMARY KEY (account_id, tag_id, item_id, copy)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // Each account's rules for where its items belong, in order, and what they come to for each item (SortRow in
+  // store.ts), which npc/custom/stash.txt reads.
+  `CREATE TABLE IF NOT EXISTS portal_sort_rule (
+    account_id INT UNSIGNED NOT NULL,
+    position TINYINT UNSIGNED NOT NULL,
+    address VARCHAR(500) NOT NULL,
+    place TINYINT NOT NULL,
+    PRIMARY KEY (account_id, position)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS portal_sort (
+    account_id INT UNSIGNED NOT NULL,
+    item_id INT UNSIGNED NOT NULL,
+    step TINYINT NOT NULL,
+    copy VARCHAR(255) NOT NULL DEFAULT '',
+    place TINYINT NOT NULL,
+    PRIMARY KEY (account_id, item_id, step, copy)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   // How each account likes to sell (SellChoice in store.ts).
   `CREATE TABLE IF NOT EXISTS portal_sell_choice (
@@ -204,7 +236,7 @@ export const stackKey = (row: Record<string, unknown>) => [row.nameid, row.ident
 /** An account's moves, for MariaDbStore's queries to narrow. */
 const ACCOUNT_MOVES = "SELECT id, char_id, undoes, bank, created, waits, done FROM web_move WHERE account_id = ?";
 
-const toHeldStack = (row: RowDataPacket): ItemStack => ({ ...toItemStack(row), bound: !!row.bound, rowId: row.id,
+const toHeldStack = (row: RowDataPacket): ItemStack => ({ ...toItemStack(row), bound: row.bound, rowId: row.id,
   key: stackKey(row) });
 
 // A listing with its seller's name and stall sign, in the columns toItemStack reads; consign has no equip, attribute,
@@ -573,6 +605,80 @@ export class MariaDbStore implements Store {
   async setItemLock(accountId: number, { itemId, copy }: ItemLock, locked: boolean): Promise<void> {
     await this.pool.query(locked ? "REPLACE INTO portal_item_lock (account_id, item_id, copy) VALUES (?, ?, ?)"
       : "DELETE FROM portal_item_lock WHERE account_id = ? AND item_id = ? AND copy = ?", [accountId, itemId, copy]);
+  }
+
+  async tags(accountId: number): Promise<Tag[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>(
+      "SELECT id, name, color FROM portal_tag WHERE account_id = ? ORDER BY name", [accountId]);
+    return rows.map(({ id, name, color }) => ({ id, name, color }));
+  }
+
+  async itemTags(accountId: number): Promise<ItemTag[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT tag_id, item_id, copy FROM portal_item_tag "
+      + "WHERE account_id = ?", [accountId]);
+    return rows.map((row) => ({ tagId: row.tag_id, itemId: row.item_id, copy: row.copy }));
+  }
+
+  async addTag(accountId: number, name: string, color: number): Promise<number> {
+    const [result] = await this.pool.query<mysql.ResultSetHeader>(
+      "INSERT INTO portal_tag (account_id, name, color) VALUES (?, ?, ?)", [accountId, name, color]);
+    return result.insertId;
+  }
+
+  async changeTag(accountId: number, { id, name, color }: Tag): Promise<void> {
+    await this.pool.query("UPDATE portal_tag SET name = ?, color = ? WHERE account_id = ? AND id = ?",
+      [name, color, accountId, id]);
+  }
+
+  async deleteTag(accountId: number, id: number): Promise<void> {
+    await this.pool.query("DELETE FROM portal_item_tag WHERE account_id = ? AND tag_id = ?", [accountId, id]);
+    await this.pool.query("DELETE FROM portal_tag WHERE account_id = ? AND id = ?", [accountId, id]);
+  }
+
+  async setItemTag(accountId: number, tagId: number, items: ItemLock[], tagged: boolean): Promise<void> {
+    if (!items.length) return;
+    await (tagged ? this.pool.query("REPLACE INTO portal_item_tag (account_id, tag_id, item_id, copy) VALUES ?",
+      [items.map(({ itemId, copy }) => [accountId, tagId, itemId, copy])])
+      : this.pool.query("DELETE FROM portal_item_tag WHERE account_id = ? AND tag_id = ? AND (item_id, copy) IN (?)",
+        [accountId, tagId, items.map(({ itemId, copy }) => [itemId, copy])]));
+  }
+
+  async sortRules(accountId: number): Promise<SortRule[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT address, place FROM portal_sort_rule "
+      + "WHERE account_id = ? ORDER BY position", [accountId]);
+    return rows.map(({ address, place }) => ({ address, place }));
+  }
+
+  async setSortRules(accountId: number, rules: SortRule[]): Promise<void> {
+    await this.replaceRows("portal_sort_rule (account_id, position, address, place)", accountId,
+      rules.map(({ address, place }, i) => [accountId, i, address, place]));
+  }
+
+  async setSortRows(accountId: number, rows: SortRow[], itemIds?: number[]): Promise<void> {
+    await this.replaceRows("portal_sort (account_id, item_id, step, copy, place)", accountId,
+      rows.map(({ itemId, step, copy, place }) => [accountId, itemId, step, copy, place]), itemIds);
+  }
+
+  async sortPlaces(accountId: number, itemIds: number[]): Promise<{ itemId: number; place: number }[]> {
+    if (!itemIds.length) return [];
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT DISTINCT item_id, place FROM portal_sort "
+      + "WHERE account_id = ? AND item_id IN (?)", [accountId, itemIds]);
+    return rows.map((row) => ({ itemId: row.item_id, place: row.place }));
+  }
+
+  /** Replaces all of an account's rows in a table of its own, given as "<name> (<columns>)", or those of `itemIds`. */
+  private async replaceRows(table: string, accountId: number, rows: unknown[][], itemIds?: number[]): Promise<void> {
+    await this.transaction(async (connection) => {
+      await connection.query(`DELETE FROM ${table.split(" ")[0]} WHERE account_id = ?${
+        itemIds ? " AND item_id IN (?)" : ""}`, [accountId, itemIds]);
+      if (rows.length) await connection.query(`INSERT INTO ${table} VALUES ?`, [rows]);
+    });
+  }
+
+  async sortingAccounts(): Promise<number[]> {
+    const [rows] = await this.pool.query<RowDataPacket[]>("SELECT account_id FROM portal_sort_rule UNION "
+      + "SELECT account_id FROM portal_item_lock");
+    return rows.map((row) => row.account_id);
   }
 
   // npc/custom/rift_search.txt creates rift_favorite and changes it as well.

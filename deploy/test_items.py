@@ -15,6 +15,7 @@ _spec.loader.exec_module(items)
 
 class ItemUseTests(unittest.TestCase):
     DATA = json.loads(items.OUT.read_text(encoding='utf-8'))
+    DATABASE = json.loads((items.ROOT / 'portal/src/database.json').read_text(encoding='utf-8'))['items']
 
     def rows(self, kind, item):
         return self.DATA[kind].get(str(item), [])
@@ -104,6 +105,29 @@ class ItemUseTests(unittest.TestCase):
     def test_written_file_should_name_the_trial_and_the_quivers_rank_when_given_armory_ammunition(self):
         self.assertEqual(self.rows('sources', 1752)[0]['note'], 'from Marksman rank 2 after the Ember Hunt trial')
         self.assertEqual(self.rows('sources', 12004)[0]['note'], 'from Marksman rank 2')
+
+    def test_written_file_should_list_what_players_use_up_when_given_materials(self):
+        # Blue Gemstone (twice), Empty Bottle and Pet Food
+        for item, how in ((717, 'Skills'), (717, 'Arrow Crafting'), (713, 'Prepare Potion'), (537, 'Pet food')):
+            self.assertIn(how, [use['how'] for use in self.rows('uses', item)])
+
+    def test_own_materials_should_have_a_known_use_when_they_arent_only_for_selling(self):
+        # Without one, the site's clean up page calls a material useless and offers to sell it (#341). When this fails for
+        # a new material, have deploy/items/build.py read what takes it, or add it here if nothing does.
+        keepsakes = {60414, 60472, 60561, 60568, 60569, 60570, 60571, 60572}
+        lockers = (items.ROOT / 'npc/custom/lockers.txt').read_text(encoding='utf-8')
+        valuables = set(items.array(lockers, '$@LockerValuable'))
+        unused = {item['id'] for item in self.DATABASE if 60000 <= item['id'] < 70000 and item['type'] == 'Etc'
+                  and item.get('sell') and not self.rows('uses', item['id'])}
+        self.assertEqual(unused - valuables, keepsakes)
+
+    def test_items_scripts_take_should_have_a_known_use_when_given_their_ids(self):
+        loot = {item['id'] for item in self.DATABASE if item['type'] == 'Etc' and item.get('sell')}
+        for script in items.loaded_scripts():
+            text = re.sub(r'//[^\n]*', '', (items.ROOT / script).read_text(encoding='utf-8', errors='replace'))
+            taken = re.findall(r'\b(?:F_Take|F_Have|countitem|delitem)["\s,(]+(\d{3,7})\b', text)
+            for item in {int(n) for n in taken} & loot:
+                self.assertTrue(self.rows('uses', item), f'{item} in {script}')
 
     def test_written_file_should_match_the_scripts_when_called(self):
         self.assertEqual(items.OUT.read_text(encoding='utf-8'), items.render(), 'rerun python deploy/items/build.py')

@@ -276,6 +276,11 @@ href='%23w' transform='matrix(-1 0 0 1 64 0)'/%3E%3Cpath d='M32 6l4 6-4 6-4-6Z'/
   .muted { color: var(--muted); font-size: .875rem; }
   .pill { font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid currentColor;
     white-space: nowrap; }
+  .tag { font-size: .72rem; font-weight: 600; padding: .05rem .4rem; border-radius: 4px; color: #fff;
+    background: #59636f; white-space: nowrap; }
+  .tag-1 { background: #b3261e; } .tag-2 { background: #a34a00; } .tag-3 { background: #7c5c00; }
+  .tag-4 { background: #2f6d2f; } .tag-5 { background: #0b6868; } .tag-6 { background: #1d5cae; }
+  .tag-7 { background: #6a43bf; }
   .bug { color: var(--bug); } .feature { color: var(--feature); }
   .up { color: var(--up); } .down { color: var(--down); }
   .meter { height: 7px; border-radius: 4px; background: var(--raised); overflow: hidden; margin: .3rem 0; }

@@ -35,6 +35,20 @@ class MovesTests(unittest.TestCase):
 
         self.assertEqual([*dict.fromkeys(sent)], [a or b for a, b in taken])
         self.assertEqual(sent.count('card'), int(re.search(r'#define MAX_SLOTS (\d+)', read('src/common/mmo.hpp'))[1]))
+        # Quick Stash looks a copy's rule up by the same name.
+        name = re.search(r'(?ms)^BUILDIN_FUNC\(stackname\).*?^}', read('src/map/script.cpp'))[0].split('else {')[1]
+        self.assertEqual(re.findall(r'(?:it|option)\.(\w+)(?:\[i\])?(?: <<|;|\n)', name), [a or b for a, b in taken])
+
+    def test_sort_rules_should_read_what_the_site_writes_when_quick_stash_runs(self):
+        stash, table = read('npc/custom/stash.txt'), read('portal/src/mariadb.ts')
+        columns = re.search(r'(?s)TABLE IF NOT EXISTS portal_sort \((.*?)PRIMARY KEY', table)[1]
+        query = re.search(r'(?s)"SELECT CONCAT_WS\(.*?\.@in\$', stash)[0]
+
+        self.assertEqual(set(re.findall(r'`([a-z_]+)`', query)) - {'portal_sort'},
+                         set(re.findall(r'^ +([a-z_]+) ', columns, re.M)))
+        stays = re.search(r'STAYS = (-?\d+);', read('portal/src/lockers.ts'))[1]
+        self.assertIn(f'if (.@own == {stays})', stash)
+        self.assertIn(f'IF(`place` = {stays}, 65535, 1 << `place`)', stash)
 
     def test_sold_items_should_be_kept_alike_when_given_the_games_limits(self):
         script, page = read('npc/custom/moves.txt'), read('portal/src/selling.ts')

@@ -14,7 +14,7 @@ export interface Choice<T> { value: string; label: string; keeps: (entry: T) => 
 interface Filter<T> { name: string; label: string; any: string; choices: Choice<T>[] }
 
 const isType = (item: DbItem, ...types: string[]) => types.includes(item.type.toLowerCase());
-const isCostume = (item: DbItem) => !!item.locations?.[0]?.startsWith("Costume_");
+export const isCostume = (item: DbItem) => !!item.locations?.[0]?.startsWith("Costume_");
 /** Whether an item is a weapon, armor or shadow gear, and not a costume. */
 export const isGear = (item: DbItem) => isType(item, "weapon", "armor", "shadowgear") && !isCostume(item);
 /** The first line of an item's description, which names a unique's or a set piece's tier. */

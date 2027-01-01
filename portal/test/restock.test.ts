@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { indexDatabase } from "../src/database.ts";
-import { MAX_RESTOCK, restockChange, restockChoices, restockPurchases } from "../src/restock.ts";
+import { MAX_RESTOCK, restockChange, restockChoices, restockPurchases, restockSources } from "../src/restock.ts";
+import { STAYS } from "../src/lockers.ts";
 
 const item = (id: number, name: string, type: string) => ({ id, name, type, weight: 1, description: [] });
 const DATABASE = indexDatabase({ items: [item(501, "Red Potion", "Healing"), item(601, "Fly Wing", "Delayconsume"),
@@ -60,6 +61,16 @@ test("restockChoices_ShouldOfferUnlistedStackableItems_WhenGivenTheBagAndStorage
   const choices = restockChoices(DATABASE, [{ itemId: 501, amount: 50 }], [STACK, { ...STACK, itemId: 1201 }],
     [{ ...STACK, itemId: 717 }, { ...STACK, itemId: 601 }]);
   assert.deepEqual(choices.map((choice) => choice.name), ["Blue Gemstone", "Fly Wing"]);
+});
+
+test("restockSources_ShouldLookWhereTheRulesPutAnItemAndForALockedOne_WhenTheLockerTakesNothing", () => {
+  const potions = { ...STACK, amount: 30 }, gems = { ...STACK, itemId: 717, amount: 3 };
+  const from = (kinds: number, places: [number, number][]) => restockSources(DATABASE, [STACK],
+    [{ id: 5, kinds, stored: [potions, gems] }], places.map(([itemId, place]) => ({ itemId, place })));
+  assert.deepEqual(from(0, []), [STACK]);
+  assert.deepEqual(from(0, [[501, 5], [717, 6]]), [STACK, potions]);
+  assert.deepEqual(from(0, [[501, 6], [501, 5], [717, STAYS]]), [STACK, potions, gems]);
+  assert.deepEqual(from(1, [[717, 5]]), [STACK, potions, gems]);
 });
 
 test("restockPurchases_ShouldPreferAShopToTheArmory_WhenGivenAList", () => {

@@ -39,7 +39,7 @@ test("askedWhy_ShouldNameTheReason_WhenAStackNeedsASecondYes", () => {
 test("planSale_ShouldLeaveWhatMustStay_WhenEverythingIsSoldAtOnce", () => {
   const all = picked([place("0", stack(1, JELLOPY, { amount: 9 }), stack(2, KNIFE), stack(3, KNIFE, { refine: 4 }),
     stack(4, KNIFE, { cards: [PORING_CARD, 0, 0, 0] }), stack(5, KNIFE, { rental: true }),
-    stack(6, KNIFE, { bound: true }))], [{ itemId: KNIFE, copy: "#2" }]);
+    stack(6, KNIFE, { bound: 1 }))], { locks: [{ itemId: KNIFE, copy: "#2" }] });
   const { sure, asks, ...left } = planSale(all, SELL_CHOICE.above, true);
   assert.deepEqual([rows(sure), rows(asks)], [[1], [3]]);
   // A rental and what's bound to somebody bring in nothing.

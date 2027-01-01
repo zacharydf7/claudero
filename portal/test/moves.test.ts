@@ -66,8 +66,8 @@ test("planMove_ShouldRefuse_WhenTheGameCouldNotDoIt", () => {
 test("heldStacks_ShouldMarkWhatIsLockedOrOnItsWay_WhenGivenLocksAndMoves", () => {
   const unique = stack(5, KNIFE, 1, { uniqueId: "77" });
   const held = heldStacks(CRAFTING, DB, [place("0", [...kafra.items, unique]), place("4", [stack(1, JELLOPY, 5)])],
-    [{ itemId: JELLOPY, copy: "" }, { itemId: KNIFE, copy: "#77" }, { itemId: KNIFE, copy: "1201:1:7" }],
-    [move([line({ moved: null })], { doneAt: null })]);
+    { locks: [{ itemId: JELLOPY, copy: "" }, { itemId: KNIFE, copy: "#77" }, { itemId: KNIFE, copy: "1201:1:7" }],
+      waiting: [move([line({ moved: null })], { doneAt: null })] });
   assert.deepEqual(held.map((one) => [stackName(one), one.locked, one.moving]), [["0.1", "every", true],
     ["0.2", "", false], ["0.3", "this", false], ["0.4", "", false], ["0.5", "this", false], ["4.1", "every", false]]);
   assert.equal(lockOf([{ itemId: KNIFE, copy: "#77" }], KNIFE, { ...unique, refine: 9, key: "changed" }), "this");

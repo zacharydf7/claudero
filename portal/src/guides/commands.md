@@ -63,7 +63,13 @@ Every command the server adds for players, in one place. Type them in the chat b
   Until then the move is listed as waiting, with the reason, and you can take it back. "Undo" returns a finished move's
   items to where they came from.
   To keep an item out when you move everything at once, open its details and lock that copy or every copy you have. You
-  can still move a locked item by itself. `@stash` ignores locks for now, so it still puts locked items away.
+  can still move a locked item by itself. `@stash` leaves locked items in your bag, and sorting never moves them.
+  You can tag items with names of your own, such as "crafting" or "for my Acolyte", and search by them. Any search by
+  kind, slot, tier, set, act, tag, build guide or name can become a rule that says where those items belong, so all your
+  Tier 3 uniques can have a locker of their own. The first rule that fits an item decides. [Sort now](/storage/sorting)
+  shows what would go where before it moves anything, and you can undo it. `@stash` follows the same rules. [Clean
+  up](/storage/cleanup) finds stacks of the same item in two places, duplicates that could raise a rank, and loot without
+  a known use, and it shows which lockers are filling up.
   The Storage page sells items too, for what a shop in town pays. What's in Kafra storage or a locker sells wherever you
   are, and what's in a bag or cart sells once that character is in a town or camp. You see the list and the total first.
   Uniques, set items, Masterworks, cards, refined or carded gear, and anything worth more than a limit you set each need
@@ -72,15 +78,18 @@ Every command the server adds for players, in one place. Type them in the chat b
   back](/storage/selling) anything you sold in the last 24 hours, up to your last 100 sales, for what you got for it.
   You can't sell locked items there.
 - `@stash`: in a town or camp, puts away everything you carry, including potions, wings, ammo and chest keys, except
-  equipped gear, favorites and the amounts on your Restock list. Each item goes to a locker you've set to take it:
-  one that already holds the same item, if it has room, or else the first with room. The locker you started with is
-  always filled last. Anything else goes to your Kafra storage. Mark an item as a favorite to keep it in your bag.
+  equipped gear, favorites, locked items and the amounts on your Restock list. An item that one of your sorting rules
+  covers goes where the rule says, or to your Kafra storage if that locker is full. Any other item goes to a locker
+  you've set to take it: one that already holds the same item, if it has room, or else the first with room. The locker
+  you started with is always filled last. Anything else goes to your Kafra storage. Mark an item as a favorite to keep
+  it in your bag.
 - `@stash items`: the same, but all your gear stays in your bag, for you to sell. A camp Kafra can do either
   one for you.
-- `@restock`: in a town or camp, refills the items on your Restock list, first from your lockers that take them, then
-  from your Kafra storage. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it
-  or, for ammo you've unlocked, from the Armory. Set up the list and turn buying on at a camp Kafra or on your
-  character's page.
+- `@restock`: in a town or camp, refills the items on your Restock list, first from the lockers that take them or
+  that your sorting rules put them in, then from your Kafra storage. It takes items you've locked on the site from any
+  of your lockers. With buying on, it then buys whatever you're still missing, from any NPC shop that sells it or, for
+  ammo you've unlocked, from the Armory. Set up the list and turn buying on at a camp Kafra or on your character's
+  page.
 - `@storagesort`: picks the order your storage opens in: by kind and then A to Z, A to Z only, or by item number. It
   applies to the whole account.
 - `@refined`: your worn gear's bonuses at their refined values, which the item descriptions don't show.
