@@ -300,3 +300,19 @@ achievement_tbl[290020] = {
 	reward = { title = 1119 },
 	score = 20
 }
+
+-- The title for Mourning Clothes on the Weeping Fields (npc/custom/weeping_fields.txt)
+achievement_tbl[290021] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Chief Mourner",
+	content = {
+		summary = "See that nobody goes alone.",
+		details = "For Keeper Isaura on the Weeping Fields, bring down three Gravebound elites that each take two others with them."
+	},
+	resource = { [1] = { text = "See three Gravebound elites off in company" } },
+	reward = { title = 1120 },
+	score = 20
+}

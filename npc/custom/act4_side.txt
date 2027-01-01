@@ -68,8 +68,8 @@ a4_fild02,338,317,4	script	Bonesmith	4_M_JOB_BLACKSMITH,{
 	case -1:
 		mes "The Headless Knights wear the finest plate in the underworld, forged before the Pale King was crowned. " +
 			"Melted down, it makes armor no blade down here can cut.";
-		mes "15 Helms of Dullahan, 15 Armor Pieces of Dullahan from the knights and 10 " + getitemname(7221) +
-			" from the Veiled Mourners to bind it. I'll pay you in armor.";
+		mes "15 Helms of Dullahan and 15 Armor Pieces of Dullahan from the knights in the Barrows, on Gallows Heath, " +
+			"and 10 " + getitemname(7221) + " from the Veiled Mourners to bind it. I'll pay you in armor.";
 		mes "^777777(" + callfunc("F_PowerLine", 75, 79) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)
@@ -353,7 +353,7 @@ OnInit:
 }
 
 a4_fild01,199,240,4	duplicate(RoadLantern)	Road Lantern#0	4_ENERGY_YELLOW
-a4_fild02,197,217,4	duplicate(RoadLantern)	Road Lantern#1	4_ENERGY_YELLOW
+a4_fild02,198,270,4	duplicate(RoadLantern)	Road Lantern#1	4_ENERGY_YELLOW
 a4_shore,210,250,4	duplicate(RoadLantern)	Road Lantern#2	4_ENERGY_YELLOW
 a4_abbey01,134,100,4	duplicate(RoadLantern)	Road Lantern#3	4_ENERGY_YELLOW
 

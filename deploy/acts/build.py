@@ -42,8 +42,8 @@ HEADER = re.compile(r'^(\S+)\t(?:script|duplicate\(([^)]*)\))\t([^\t]+)\t', re.M
 # whose copy for act <N> has a name ending in #a<N>.
 SHARED = {5: 'BountyBoard', 6: 'WaveEvent'}
 # Givers who share one script with other NPCs, so that its marker can't tell which of them it is
-GIVERS = {94019: ('Sexton Mabry', 'a4_fild01'), 94021: ('Sexton Mabry', 'a4_fild01'), 99023: ('Harbard', 'a6_morrow'),
-          99024: ('Winkle', 'a6_sea')}
+GIVERS = {94019: ('Sexton Mabry', 'a4_fild01'), 94021: ('Sexton Mabry', 'a4_fild01'), 94031: ('Keeper Isaura', 'a4_fild02'),
+          99023: ('Harbard', 'a6_morrow'), 99024: ('Winkle', 'a6_sea')}
 DAILY = 5
 # The Mirage Oasis's three bounties (npc/custom/mirage_oasis.txt), also taken anew each day.
 OASIS_BOARD = 92016
@@ -104,7 +104,7 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt',
                     'kings_road.txt', 'descent.txt', 'sanctum.txt', 'into_the_sun.txt'),
                 3: ('strangler.txt', 'briarwood.txt', 'rootdeep.txt', 'deep_jungle.txt', 'sinkmire.txt', 'webwood.txt', 'grotto.txt', 'ruins.txt', 'archive.txt', 'wreckers_coast.txt', 'cove.txt', 'shipgraveyard.txt', 'drowned_isle.txt', 'drowned_temple.txt', 'tyrants_throne.txt', 'tidefall.txt'),
-                4: ('gallows_heath.txt', 'cauldron_moor.txt', 'soulfall.txt', 'pale_crypt.txt'),
+                4: ('gallows_heath.txt', 'cauldron_moor.txt', 'weeping_fields.txt', 'soulfall.txt', 'pale_crypt.txt'),
                 5: ('windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
                     'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt',
                     'forges_heart.txt'),

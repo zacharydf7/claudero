@@ -501,6 +501,11 @@ class ScriptTrapTests(unittest.TestCase):
         self.assertGreater(len(re.findall('"F_AreaLegacy"|"F_SideDone"', text)), 150)
         self.assertEqual(shared_bits(text), [])
 
+    def test_quests_should_be_done_before_their_gear_is_given_when_the_bag_is_nearly_full(self):
+        # F_SideDone ends the dialog when there's no room, so gear given before it could be had again and again.
+        early = re.compile(r'"F_GetUnique"[^\n]*\n\s*callfunc[ (]+"F_SideDone"')
+        self.assertEqual([path.name for path in SCRIPTS if early.search(path.read_text(encoding='utf-8'))], [])
+
     def test_pumpkin_wraiths_should_attack_on_sight_only_when_an_event_calls_them(self):
         monsters = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
         self.assertIn('Aggressive: false', re.search(r'\n  - Id: 31104\n(.*?)\n  - Id: ', monsters, re.S)[1])

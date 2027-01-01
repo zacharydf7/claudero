@@ -25,7 +25,7 @@ blows every 6 seconds, or every 3 with the Rider's head.
 - **Headless Knights** guard the Barrows, in the west.
 - **Grave Robbers** are everywhere, and turn on you within 3 cells.
 
-You can't fully dodge the Hanged Men or the Grave Robbers, however high your FLEE is.
+You can't fully dodge the Hanged Men, the Headless Knights or the Grave Robbers, however high your FLEE is.
 
 Every elite here, and on Act 4's other maps outside Soulfall, is **Gravebound**. Nothing within 5 cells of it dies before it does: what you hit
 there stays at 1 HP, and falls when the elite falls. An elite also leaves you more of the map's material.

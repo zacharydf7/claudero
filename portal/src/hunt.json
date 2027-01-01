@@ -3991,7 +3991,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       },
       {
        "map": "a2_rift034",
@@ -5469,7 +5469,7 @@
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 2
@@ -5497,19 +5497,19 @@
        "map": "a1_rift025",
        "name": "Memory Rift: Beacon Island, Pharos",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift083",
        "name": "Memory Rift: Hugel Field",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 4
@@ -5693,7 +5693,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       },
       {
        "map": "a3_rift020",
@@ -6029,7 +6029,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       },
       {
        "map": "a3_rift020",
@@ -6115,7 +6115,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       }
      ],
      "total": 2
@@ -6453,7 +6453,7 @@
        "map": "a1_rift025",
        "name": "Memory Rift: Beacon Island, Pharos",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -7149,7 +7149,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       },
       {
        "map": "a3_rift020",
@@ -7837,7 +7837,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       },
       {
        "map": "a3_rift020",
@@ -8293,19 +8293,19 @@
        "map": "a1_rift025",
        "name": "Memory Rift: Beacon Island, Pharos",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift083",
        "name": "Memory Rift: Hugel Field",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 4
@@ -9153,19 +9153,19 @@
        "map": "a1_rift025",
        "name": "Memory Rift: Beacon Island, Pharos",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift083",
        "name": "Memory Rift: Hugel Field",
        "act": 1,
-       "power": 900
+       "power": 901
       },
       {
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 4
@@ -10256,7 +10256,7 @@
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -10420,7 +10420,7 @@
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -15400,7 +15400,7 @@
        "map": "a3_rift2_00",
        "name": "Memory Rift: Kamidal Tunnel",
        "act": 3,
-       "power": 3640
+       "power": 3641
       }
      ],
      "total": 1
@@ -15415,7 +15415,7 @@
        "map": "a3_rift2_00",
        "name": "Memory Rift: Kamidal Tunnel",
        "act": 3,
-       "power": 3640
+       "power": 3641
       }
      ],
      "total": 1
@@ -18863,7 +18863,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -19267,7 +19267,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -19763,7 +19763,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -19949,7 +19949,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -20103,7 +20103,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -21535,7 +21535,7 @@
       "map": "a2_rift032",
       "name": "Memory Rift: Battle Field in the Underground Forest",
       "act": 2,
-      "power": 1212
+      "power": 1213
      }
     ],
     "total": 272
@@ -22429,7 +22429,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -22491,7 +22491,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -22553,7 +22553,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -23235,7 +23235,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -23359,7 +23359,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -23731,7 +23731,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -23917,7 +23917,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -26365,7 +26365,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -27853,7 +27853,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -27915,7 +27915,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -27977,7 +27977,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -28349,7 +28349,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -28578,7 +28578,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -29264,7 +29264,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -29722,7 +29722,7 @@
       "map": "a2_rift032",
       "name": "Memory Rift: Battle Field in the Underground Forest",
       "act": 2,
-      "power": 1212
+      "power": 1213
      }
     ],
     "total": 272
@@ -29766,7 +29766,7 @@
       "map": "a2_rift032",
       "name": "Memory Rift: Battle Field in the Underground Forest",
       "act": 2,
-      "power": 1212
+      "power": 1213
      },
      {
       "map": "a2_rift051",
@@ -32356,7 +32356,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun01",
@@ -32408,7 +32408,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun03",
@@ -32437,7 +32437,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun03",
@@ -32466,7 +32466,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       }
      ],
      "total": 1
@@ -32879,7 +32879,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -32902,7 +32902,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -32948,7 +32948,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -34683,7 +34683,7 @@
      "name": "Barghest",
      "level": 77,
      "chance": 2.0,
-     "boss": false,
+     "boss": true,
      "places": [
       {
        "map": "a4_fild02",
@@ -34705,8 +34705,8 @@
     {
      "name": "Will-o'-the-Mire",
      "level": 78,
-     "chance": 2.0,
-     "boss": false,
+     "chance": 2.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_fild02",
@@ -37180,7 +37180,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -46522,7 +46522,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -46545,7 +46545,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -47037,7 +47037,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47055,7 +47055,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47116,7 +47116,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47134,7 +47134,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47195,7 +47195,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47213,7 +47213,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47274,7 +47274,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47292,7 +47292,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47353,7 +47353,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47371,7 +47371,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47432,7 +47432,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47450,7 +47450,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47467,7 +47467,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -47511,7 +47511,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47529,7 +47529,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47590,7 +47590,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47608,7 +47608,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47669,7 +47669,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47687,7 +47687,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47748,7 +47748,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47766,7 +47766,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47827,7 +47827,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47845,7 +47845,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47862,7 +47862,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -47906,7 +47906,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -47924,7 +47924,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -47985,7 +47985,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48003,7 +48003,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48064,7 +48064,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48082,7 +48082,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48143,7 +48143,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48161,7 +48161,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48222,7 +48222,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48240,7 +48240,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48301,7 +48301,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48319,7 +48319,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48380,7 +48380,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48398,7 +48398,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48459,7 +48459,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48477,7 +48477,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48538,7 +48538,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -48556,7 +48556,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -48625,7 +48625,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       },
       {
        "map": "a4_ring",
@@ -50808,7 +50808,7 @@
       "map": "a6_vale1",
       "name": "The Day Vale",
       "act": 6,
-      "power": 4909
+      "power": 4908
      },
      {
       "map": "a6_vale2",
@@ -50826,7 +50826,7 @@
       "map": "a6_rift1_00",
       "name": "Memory Rift: Oz Labyrinth F2",
       "act": 6,
-      "power": 5287
+      "power": 5288
      }
     ],
     "total": 30
@@ -50843,7 +50843,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -50918,7 +50918,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -51054,7 +51054,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51133,7 +51133,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51212,7 +51212,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51247,7 +51247,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -51291,7 +51291,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51370,7 +51370,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51449,7 +51449,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51528,7 +51528,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51607,7 +51607,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51686,7 +51686,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51765,7 +51765,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51844,7 +51844,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -51923,7 +51923,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52002,7 +52002,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52081,7 +52081,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52116,7 +52116,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -52160,7 +52160,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52239,7 +52239,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52318,7 +52318,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52397,7 +52397,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52476,7 +52476,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52555,7 +52555,7 @@
       "map": "a6_desk",
       "name": "The Long Desk",
       "act": 6,
-      "power": 6910
+      "power": 6909
      },
      {
       "map": "a6_anvil",
@@ -52590,7 +52590,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -52682,7 +52682,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -52697,7 +52697,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -52940,6 +52940,30 @@
      "total": 1
     }
    ]
+  },
+  {
+   "id": 61813,
+   "name": "Black Dog Cloak",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61814,
+   "name": "Mire-Light Lantern",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61815,
+   "name": "Corran's Coffin Nail",
+   "kind": "unique",
+   "tier": 4
+  },
+  {
+   "id": 61816,
+   "name": "Hester's Shawl",
+   "kind": "unique",
+   "tier": 4
   },
   {
    "id": 62001,
@@ -54044,7 +54068,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -54106,7 +54130,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -54168,7 +54192,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -54230,7 +54254,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_fild03",
@@ -54820,7 +54844,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -54882,7 +54906,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -54944,7 +54968,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -55006,7 +55030,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -55068,7 +55092,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -55130,7 +55154,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -55192,7 +55216,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -55254,7 +55278,7 @@
       "map": "a2_dun02",
       "name": "Sun King's Descent F2",
       "act": 2,
-      "power": 765
+      "power": 766
      },
      {
       "map": "a2_dun03",
@@ -57973,15 +57997,9 @@
        "name": "Gallows Heath",
        "act": 4,
        "power": 1226
-      },
-      {
-       "map": "a4_fild02",
-       "name": "Weeping Fields",
-       "act": 4,
-       "power": 1367
       }
      ],
-     "total": 2
+     "total": 1
     }
    ]
   },
@@ -59955,8 +59973,8 @@
     {
      "name": "Barghest",
      "level": 77,
-     "chance": 0.1,
-     "boss": false,
+     "chance": 0.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_fild02",
@@ -59977,8 +59995,8 @@
     {
      "name": "Will-o'-the-Mire",
      "level": 78,
-     "chance": 0.1,
-     "boss": false,
+     "chance": 0.5,
+     "boss": true,
      "places": [
       {
        "map": "a4_fild02",
@@ -64322,7 +64340,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -64856,7 +64874,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -64878,7 +64896,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -64900,7 +64918,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -64922,7 +64940,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       }
      ],
      "total": 1
@@ -65032,7 +65050,7 @@
        "map": "a6_vale1",
        "name": "The Day Vale",
        "act": 6,
-       "power": 4909
+       "power": 4908
       },
       {
        "map": "a4_ring",
@@ -66276,7 +66294,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -66298,7 +66316,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -66320,7 +66338,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -66342,7 +66360,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -66364,7 +66382,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -66386,7 +66404,7 @@
        "map": "a6_desk",
        "name": "The Long Desk",
        "act": 6,
-       "power": 6910
+       "power": 6909
       }
      ],
      "total": 1
@@ -68416,7 +68434,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68438,7 +68456,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68460,7 +68478,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68482,7 +68500,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68504,7 +68522,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68526,7 +68544,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -68548,7 +68566,7 @@
        "map": "a6_mill",
        "name": "The Hammermill",
        "act": 6,
-       "power": 7853
+       "power": 7852
       }
      ],
      "total": 1
@@ -73344,7 +73362,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun01",
@@ -73372,7 +73390,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun01",
@@ -73422,7 +73440,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun03",
@@ -73450,7 +73468,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       },
       {
        "map": "a2_dun03",
@@ -73544,7 +73562,7 @@
        "map": "a2_dun02",
        "name": "Sun King's Descent F2",
        "act": 2,
-       "power": 765
+       "power": 766
       }
      ],
      "total": 1
@@ -73962,7 +73980,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -73984,7 +74002,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -74006,7 +74024,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -74050,7 +74068,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -74094,7 +74112,7 @@
        "map": "a3_root02",
        "name": "The Rootdeep F2",
        "act": 3,
-       "power": 966
+       "power": 967
       }
      ],
      "total": 1
@@ -75420,7 +75438,7 @@
        "map": "a1_rift083",
        "name": "Memory Rift: Hugel Field",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -75882,7 +75900,7 @@
        "map": "a1_rift025",
        "name": "Memory Rift: Beacon Island, Pharos",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -76076,7 +76094,7 @@
        "map": "a2_rift032",
        "name": "Memory Rift: Battle Field in the Underground Forest",
        "act": 2,
-       "power": 1212
+       "power": 1213
       }
      ],
      "total": 1
@@ -77616,7 +77634,7 @@
        "map": "a3_rift2_00",
        "name": "Memory Rift: Kamidal Tunnel",
        "act": 3,
-       "power": 3640
+       "power": 3641
       }
      ],
      "total": 1
@@ -78144,7 +78162,7 @@
        "map": "a1_rift124",
        "name": "Memory Rift: Kokomo Beach",
        "act": 1,
-       "power": 900
+       "power": 901
       }
      ],
      "total": 1
@@ -80428,7 +80446,7 @@
        "map": "a6_rift1_00",
        "name": "Memory Rift: Oz Labyrinth F2",
        "act": 6,
-       "power": 5287
+       "power": 5288
       }
      ],
      "total": 1
@@ -80450,7 +80468,7 @@
        "map": "a6_rift1_00",
        "name": "Memory Rift: Oz Labyrinth F2",
        "act": 6,
-       "power": 5287
+       "power": 5288
       }
      ],
      "total": 1
@@ -80472,7 +80490,7 @@
        "map": "a6_rift1_00",
        "name": "Memory Rift: Oz Labyrinth F2",
        "act": 6,
-       "power": 5287
+       "power": 5288
       }
      ],
      "total": 1
@@ -80494,7 +80512,7 @@
        "map": "a6_rift1_00",
        "name": "Memory Rift: Oz Labyrinth F2",
        "act": 6,
-       "power": 5287
+       "power": 5288
       }
      ],
      "total": 1
@@ -80516,7 +80534,7 @@
        "map": "a6_rift1_00",
        "name": "Memory Rift: Oz Labyrinth F2",
        "act": 6,
-       "power": 5287
+       "power": 5288
       }
      ],
      "total": 1
@@ -80792,7 +80810,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9632
+       "power": 9631
       }
      ],
      "total": 1
@@ -80814,7 +80832,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9632
+       "power": 9631
       }
      ],
      "total": 1
@@ -80836,7 +80854,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9632
+       "power": 9631
       }
      ],
      "total": 1
@@ -80858,7 +80876,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9632
+       "power": 9631
       }
      ],
      "total": 1
@@ -80880,7 +80898,7 @@
        "map": "a6_rift1_05",
        "name": "Memory Rift: Niflheim Dungeon F2",
        "act": 6,
-       "power": 9632
+       "power": 9631
       }
      ],
      "total": 1

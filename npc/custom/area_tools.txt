@@ -522,8 +522,8 @@ function	script	F_AreaLegacy	{
 }
 
 // F_SideDone <quest>, "<variable>", <bit>, <xp>, <name>: completes an area's side quest, with its Legacy XP
-// (F_AreaLegacy), or ends the dialog when the reward wouldn't fit. So it comes before the quest's items are taken, and
-// its gear is given first.
+// (F_AreaLegacy), or ends the dialog when the reward wouldn't fit. So it comes before the quest's items are taken and
+// its gear is given.
 function	script	F_SideDone	{
 	if (!callfunc("F_QuestRoom")) {
 		mes "You're carrying too much to take your reward. Make some room and come back.";

@@ -187,21 +187,19 @@ a4_moor,268,206,16,16	monster	Fen Shroud	31399,5,15000,45000
 a4_moor,206,276,18,12	monster	Fen Shroud	31399,4,15000,45000
 a4_moor,166,172	boss_monster	Grandam Sourdock	31699,1,600000
 
-// Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
-// River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
-// Mire Pilgrims poison and stun. Ladies of Sorrows silence and drain blood, and Ferryman's Shades strike
-// twice and vanish when badly hurt.
-a4_fild02,0,0	monster	Veiled Mourner	31024,35
-a4_fild02,0,0	monster	Weeping Widow	31346,24
-a4_fild02,0,0	monster	River Wraith	31347,21
-a4_fild02,0,0	monster	Grief Willow	31348,21
-a4_fild02,0,0	monster	Mire Pilgrim	31349,23
-a4_fild02,0,0	monster	Headless Knight	31023,18
+// Weeping Fields (75-78, #279): Veiled Mourners, who do nobody harm until somebody does them some, and Mire Pilgrims all
+// around the pool. Weeping Widows stand in the Grave Field, Grief Willows are rooted along the Willow Walk, and River
+// Wraiths come out of the water on the south bank. What they do, the Barghest and the Will-o'-the-Mire are in
+// weeping_fields.txt. The Ladies of Sorrows and Ferryman's Shades are here until they have a map of their own (#280).
+a4_fild02,0,0	monster	Veiled Mourner	31024,45
+a4_fild02,0,0	monster	Mire Pilgrim	31349,40
+a4_fild02,202,318,66,33	monster	Weeping Widow	31346,16,15000,30000
+a4_fild02,262,330,30,20	monster	Weeping Widow	31346,9,15000,30000
+a4_fild02,98,194,24,36	monster	Grief Willow	31348,20,30000,60000
+a4_fild02,160,134,30,16	monster	River Wraith	31347,9,20000,40000
+a4_fild02,240,140,30,18	monster	River Wraith	31347,11,20000,40000
 a4_fild02,0,0	monster	Lady of Sorrows	31350,4
 a4_fild02,0,0	monster	Ferryman's Shade	31351,4
-// Two rare ones respawn slowly: the Barghest every 10 minutes and the Will-o'-the-Mire every 15.
-a4_fild02,0,0	boss_monster	Barghest	31401,1,600000
-a4_fild02,0,0	boss_monster	Will-o'-the-Mire	31402,1,900000
 
 // Nameless Shore (77-80). Drowned Dead strike with water and stun, Shore Ghouls poison and drain blood,
 // Wailing Wives silence and curse, Shellback Crawlers strike twice and harden when hurt, and Salt Wights

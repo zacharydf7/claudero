@@ -6,15 +6,17 @@
 -	script	Act4Blows	-1,{
 OnInit:
 	// Whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
-	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699;
-	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3;
-	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500;
-	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15;
+	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699,
+		31349, 31346, 31348, 31347, 31401;
+	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7;
+	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000;
+	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12;
 	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them
-	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0;
+	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
-		"*rears up*", "*swings the big ladle back*";
+		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
+		"*the leaves shiver*", "*reaches for your hand*", "*lowers its head*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -23,10 +25,15 @@ OnInit:
 		"The cleaver comes down. When a Butcher raises it, get 3 cells away.",
 		"Hot, and it clings. When a Witch lifts her ladle, walk 2 cells from where you stand.",
 		"Hooves, straight through you. When a Nightmare rears up, step 2 cells out of its line.",
-		"The ladle's as big as you are. When she swings it back, get 4 cells away.";
+		"The ladle's as big as you are. When she swings it back, get 4 cells away.",
+		"The staff comes down. When a Pilgrim raises it, get 3 cells away.",
+		"Tears, and they're heavy. When a Widow sobs, walk 2 cells from where you stand.",
+		"The branches come around like whips. When a Willow's leaves shiver, get 3 cells away.",
+		"Wet fingers, and they pull. When a Wraith reaches for your hand, get 3 cells away.",
+		"All teeth, and it goes straight through you. When the Barghest lowers its head, step 2 cells out of its line.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
-	$@BlowLine = 10;	// how many cells a Nightmare goes
+	$@BlowLine = 10;	// how many cells a Nightmare or the Barghest goes
 	end;
 
 // OnBlow: the blow the attached player was warned of lands, if they're still in the way.
@@ -65,6 +72,12 @@ OnBlow:
 		break;
 	case 31342:	// Hanged Man
 		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+		break;
+	case 31346:	// Weeping Widow
+		sc_start SC_SLOWDOWN, 3000, 30, 10000, SCSTART_NOAVOID;
+		break;
+	case 31347:	// River Wraith: toward the pool in the middle of the Weeping Fields
+		pushpc callfunc("F_Dir", 198 - .@x, 200 - .@y), 2;
 		break;
 	}
 	callfunc "F_Struck", getcharid(3), $@BlowHurt[.@kind], $@BlowTip$[.@kind];

@@ -46,7 +46,6 @@
     "Valley of Kings",
     "Wakeful Heath",
     "Webwood",
-    "Weeping Fields",
     "Whistling Spires",
     "Windscar Adrift",
     "Windscar Heights",
@@ -259,7 +258,6 @@
   "bosses": [
     "Ash Bishop",
     "Ash Necromancer",
-    "Barghest",
     "Bellwarden",
     "Briarhide",
     "Briarking Hob",
@@ -353,8 +351,7 @@
     "Valhall Warden",
     "Valkyrie Queen",
     "Venomhide",
-    "Warboss Grukk",
-    "Will-o'-the-Mire"
+    "Warboss Grukk"
   ],
   "ventures": [
     "The Dragon's Hoard",

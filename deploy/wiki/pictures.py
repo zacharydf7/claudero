@@ -141,6 +141,8 @@ PLACES = {
     'heath-mabry': ('gallows_heath', 'Sexton Mabry'), 'heath-coffin': ('gallows_heath', "Rider's Coffin"),
     'heath-widow': ('gallows_heath', 'Widow Hatchell'), 'heath-lark': ('gallows_heath', 'Lark'),
     'moor-yarrow': ('cauldron_moor', 'Yarrow'), 'moor-pot': ('cauldron_moor', 'Cauldron#moor0'),
+    'fields-isaura': ('weeping_fields', 'Keeper Isaura'), 'fields-corran': ('weeping_fields', 'Corran'),
+    'fields-hester': ('weeping_fields', 'Hester'), 'fields-light': ('weeping_fields', 'The Light'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -210,6 +212,7 @@ def pictures():
     all_of['throne-tyrant'] = wild('a3_dun03', 99, 93, '20118', 45)
     all_of['heath-king'] = wild('a4_fild01', 98, 138, '1290')
     all_of['moor-grandam'] = wild('a4_moor', 168, 166, '4_F_BABAYAGA')
+    all_of['fields-barghest'] = wild('a4_fild02', 354, 142, '1106')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

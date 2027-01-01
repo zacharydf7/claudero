@@ -1100,6 +1100,11 @@ OnNPCKillEvent:
 		if (rand(10000) < 20 * .@drop)
 			Zeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);
 	}
+	// Mire-Light Lantern
+	if (isequipped(61814)) {
+		if (rand(100) < 30)
+			callfunc "F_LanternCalls";
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2501,6 +2506,10 @@ OnInit:
 	.Rolls$[61810] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61811] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61812] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61813] = "1 900 1800 4 12 24 21 10 16";
+	.Rolls$[61814] = "6 12 24 7 12 24 17 60 120";
+	.Rolls$[61815] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61816] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5582,6 +5591,22 @@ function	script	F_UniqueEvent	{
 			bonus_script "{ " + callfunc("F_Grows", 61812) + .@brew$[.@k] + " }", 20, 1|8|1024, 1;
 			specialeffect2 EF_BUBBLE;
 			dispbottom "Sourdock's Ladle stirs. " + .@say$[.@k], .@color[.@k];
+		}
+		break;
+	case 61815:	// Corran's Coffin Nail
+		if (@uniquecast)
+			break;
+		if (getunittype(@hittarget) != BL_MOB)
+			end;
+		sc_start SC_STOP, 2000, 1, 10000, SCSTART_NONE, @hittarget;
+		break;
+	case 61816:	// Hester's Shawl
+		if (@uniquecast)
+			break;
+		if (gettimetick(2) >= @shawl && Hp * 5 < MaxHp * 2) {
+			@shawl = gettimetick(2) + 60;
+			bonus_script "{ " + callfunc("F_Grows", 61816) + "bonus2 bSubClass,Class_All,30; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_GUARD;
 		}
 		break;
 	case 61192:	// Second Wind Sash

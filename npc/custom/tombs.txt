@@ -195,9 +195,6 @@ OnInit:
 	setarray .Cost31996, 60865, 40;	// The End
 	// a4_moor: Cleaver Shards
 	setarray .Cost31699, 60136, 15;	// Grandam Sourdock
-	// a4_fild02: Black Crepe, River Mist
-	setarray .Cost31401, 60146, 10;	// Barghest
-	setarray .Cost31402, 60147, 15;	// Will-o'-the-Mire
 	// a4_shore: Sea Glass, Grave Rime
 	setarray .Cost31403, 60152, 10;	// Inkmaw
 	setarray .Cost31404, 60153, 15;	// Drowned Bosun

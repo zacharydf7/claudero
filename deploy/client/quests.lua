@@ -2094,7 +2094,7 @@ QuestInfoList[94001] = {
 QuestInfoList[94002] = {
 	Title = "The Dullahan's Plate",
 	Description = {
-		"The Bonesmith in the Weeping Fields reforges the Headless Knights' plate. Bring 15 Helms of Dullahan, 15 Armor Pieces of Dullahan and 10 Tangled Chains from the Veiled Mourners."
+		"The Bonesmith in the Weeping Fields reforges the Headless Knights' plate. Bring 15 Helms of Dullahan and 15 Armor Pieces of Dullahan from the knights in the Barrows, in the west of Gallows Heath, and 10 Tangled Chains from the Veiled Mourners."
 	},
 	Summary = "Weeping Fields"
 }
@@ -2271,6 +2271,68 @@ QuestInfoList[94026] = {
 		"Tip over all three cauldrons on Cauldron Moor within 2 minutes: the red one (166, 151), the violet one (147, 184) and the green one (185, 184). Each takes 3 seconds, and it doesn't matter whether it's boiling. A tipped one is full again after a minute. Then return to Yarrow (283, 293)."
 	},
 	Summary = "Cauldron Moor"
+}
+
+-- The Weeping Fields (npc/custom/weeping_fields.txt)
+QuestInfoList[94027] = {
+	Title = "The Unburied: Listen",
+	Description = {
+		"On the Weeping Fields, carry 3 Sorrow or more and speak to three Kneeling Mourners: by the Grave Field's gate (163, 267), by the bridge (132, 158) and on the east side (268, 236). Stay within 6 cells of a Veiled Mourner when she lifts her veil, and you get one more. Sorrow lasts a minute after the last. Then return to Keeper Isaura (209, 277)."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94028] = {
+	Title = "The Unburied: Four Clerks",
+	Description = {
+		"Find the graves of four clerks in the Grave Field and lay a willow blossom on each. Grief Willows in the west drop the blossoms. Each stone says only what somebody was hanged for, two stones for each charge, and what lies on it tells you which one is meant. Then return to Keeper Isaura (209, 277).",
+		"The burial book: Barnaby Penn, for taking the light. Blind since he was four.",
+		"Tom Inkley, who ran from the watch. Had one leg.",
+		"Linus Rook, for talking. Never said a word in his life.",
+		"Edmund Sumner, for signing the King's name. Had no hands."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94029] = {
+	Title = "The Unburied: The Black Dog",
+	Description = {
+		"Something dug up Edmund Sumner and dragged him east. Go into the Black Lane on the east side of the Weeping Fields (312, 181). The Barghest howls three times, and only then can you hurt it. Defeat it, then return to Keeper Isaura (209, 277)."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94030] = {
+	Title = "The Unburied: Letting Go",
+	Description = {
+		"On the Weeping Fields, carry 5 Sorrow and bring down a Weeping Widow in the Grave Field, and the drowned let you over the causeway for good."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94031] = {
+	Title = "The Unburied: The Light",
+	Description = {
+		"Cross the causeway on the Weeping Fields (190, 134) to the island in the pool. Reach for the light (197, 216) and defeat the Will-o'-the-Mire, and search the coat in the reeds (189, 216). Then return to Keeper Isaura (209, 277)."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94032] = {
+	Title = "Willow Wood",
+	Description = {
+		"Corran on the Weeping Fields (128, 238) needs 12 willow branches for his coffins. Bring down Grief Willows within 5 seconds of your first hit. Slower than that, and the wood is all knots. Then return to Corran."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94033] = {
+	Title = "The Last Letter",
+	Description = {
+		"Read Hester's letter to her husband in four places around the pool on the Weeping Fields: (202, 264), (114, 214), (152, 154) and (190, 136), in this order. The ink only shows while you carry 2 Sorrow or more. Then return to Hester (274, 210)."
+	},
+	Summary = "Weeping Fields"
+}
+QuestInfoList[94034] = {
+	Title = "Mourning Clothes",
+	Description = {
+		"Anywhere between Lanternhold and the Pale Throne, bring down three Gravebound elites that each take at least two other monsters with them: get those close to it, hit them until they stand at their last HP, and then bring down the elite. Then return to Keeper Isaura (209, 277) on the Weeping Fields."
+	},
+	Summary = "Weeping Fields"
 }
 
 -- Act 5's side quests (npc/custom/act5_side.txt)

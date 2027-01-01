@@ -14020,6 +14020,23 @@ Body:
     Weight: 1
     Flags:
       BuyingStore: true
+  # The Weeping Fields (npc/custom/weeping_fields.txt, #279)
+  - Id: 60878
+    AegisName: Barghest_Pelt
+    Name: Barghest Pelt
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60879
+    AegisName: Mire_Light_Core
+    Name: Mire-Light Core
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -42239,6 +42256,101 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61813
+    AegisName: Black_Dog_Cloak
+    Name: Black Dog Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{ bonus2 bSubClass,Class_All,25; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FOOT3; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61814
+    AegisName: Mire_Light_Lantern
+    Name: Mire-Light Lantern
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61815
+    AegisName: Corrans_Coffin_Nail
+    Name: Corran's Coffin Nail
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61815; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61816
+    AegisName: Hesters_Shawl
+    Name: Hester's Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61816; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -44714,6 +44826,79 @@ Body:
       .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62078) && !isequipped(62079)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62081
+    AegisName: Mourners_Veil
+    Name: Mourner's Veil
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62082
+    AegisName: Mourners_Gown
+    Name: Mourner's Gown
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62083
+    AegisName: Mourners_Boots
+    Name: Mourner's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081) && !isequipped(62082)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -96930,6 +97115,212 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688131
+    AegisName: Black_Dog_Cloak_S1
+    Original: Black_Dog_Cloak
+    Name: Black Dog Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{ bonus2 bSubClass,Class_All,25; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FOOT3; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688132
+    AegisName: Black_Dog_Cloak_S2
+    Original: Black_Dog_Cloak
+    Name: Black Dog Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bMaxHPrate,7;
+      bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;
+      autobonus2 "{ bonus2 bSubClass,Class_All,25; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FOOT3; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688141
+    AegisName: Mire_Light_Lantern_S1
+    Original: Mire_Light_Lantern
+    Name: Mire-Light Lantern
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688142
+    AegisName: Mire_Light_Lantern_S2
+    Original: Mire_Light_Lantern
+    Name: Mire-Light Lantern
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bInt,3; bonus bDex,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688151
+    AegisName: Corrans_Coffin_Nail_S1
+    Original: Corrans_Coffin_Nail
+    Name: Corran's Coffin Nail
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61815; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688152
+    AegisName: Corrans_Coffin_Nail_S2
+    Original: Corrans_Coffin_Nail
+    Name: Corran's Coffin Nail
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 74
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61815; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688161
+    AegisName: Hesters_Shawl_S1
+    Original: Hesters_Shawl
+    Name: Hester's Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61816; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688162
+    AegisName: Hesters_Shawl_S2
+    Original: Hesters_Shawl
+    Name: Hester's Shawl
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 74
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61816; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -102999,6 +103390,189 @@ Body:
       .@n = isequipped(62078) + isequipped(62079) + isequipped(62080);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62078) && !isequipped(62079)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62078,62080,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62078,62080,2)); bonus2 bSubEle,Ele_Dark,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62078,62080,3)); bonus2 bAddRace,RC_Undead,10; bonus2 bMagicAddRace,RC_Undead,10; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690811
+    AegisName: Mourners_Veil_S1
+    Original: Mourners_Veil
+    Name: Mourner's Veil
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690812
+    AegisName: Mourners_Veil_S2
+    Original: Mourners_Veil
+    Name: Mourner's Veil
+    Type: Armor
+    Buy: 7500
+    Weight: 300
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 18
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690821
+    AegisName: Mourners_Gown_S1
+    Original: Mourners_Gown
+    Name: Mourner's Gown
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690822
+    AegisName: Mourners_Gown_S2
+    Original: Mourners_Gown
+    Name: Mourner's Gown
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690823
+    AegisName: Mourners_Gown_S3
+    Original: Mourners_Gown
+    Name: Mourner's Gown
+    Type: Armor
+    Buy: 22000
+    Weight: 1200
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690831
+    AegisName: Mourners_Boots_S1
+    Original: Mourners_Boots
+    Name: Mourner's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081) && !isequipped(62082)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690832
+    AegisName: Mourners_Boots_S2
+    Original: Mourners_Boots
+    Name: Mourner's Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62081) + isequipped(62082) + isequipped(62083);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62081) && !isequipped(62082)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62081,62083,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62081,62083,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62081,62083,3)); autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -152259,42 +152833,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83147
-    AegisName: Elite_Barghest_Card
-    Name: Elite Barghest Card
-    Original: Barghest_Card
-    Type: Card
-    Buy: 19500
-    Weight: 10
-    Locations:
-      Shoes: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bAgi,5;
-      bonus bFlee,16;
-      bonus2 bSubEle,Ele_Dark,21;
-      bonus bMaxHPrate,8;
-      bonus bAspdRate,6;
-  - Id: 83148
-    AegisName: Elite_Mire_Lantern_Card
-    Name: Elite Will-o'-the-Mire Card
-    Original: Mire_Lantern_Card
-    Type: Card
-    Buy: 15600
-    Weight: 10
-    Locations:
-      Both_Accessory: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bInt,5;
-      bonus2 bSubEle,Ele_Water,21;
-      bonus bMatkRate,8;
-      bonus2 bResEff,Eff_Blind,7000;
-      bonus bMaxSPrate,7;
   - Id: 83149
     AegisName: Elite_Inkmaw_Card
     Name: Elite Inkmaw Card

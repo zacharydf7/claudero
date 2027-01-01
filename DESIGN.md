@@ -2153,22 +2153,32 @@ to the next, so a new player always knows where to go and never has to look up a
   The moor's monsters drop Cleaver Shards, which Arrow Crafting turns into 25 Steel Arrows, and three uniques drop only
   there: the Moor Butcher's Cleaver, the Shroud of the Hanged from the Fen Shrouds and Sourdock's Ladle, which stirs up
   one of the three brews at random once a minute.
-- Act 4's monsters show their big blow before it lands on the heath and the moor. Each is a row in
+- Act 4's monsters show their big blow before it lands on the heath, the moor and the Weeping Fields. Each is a row in
   npc/custom/act4_blows.txt, and a map's script calls F_Blow for the monsters near a player.
-- The Weeping Fields (levels 75 to 78) have monsters of their own beside the Veiled Mourners and Headless Knights, each
-  with a card: Weeping Widows that curse and slow, River Wraiths that strike with water and drain blood, Grief Willows
-  that hold their prey in place and blind, and Mire Pilgrims that poison and stun. Ladies of Sorrows, which silence and
-  drain blood, and Ferryman's Shades, which strike twice and vanish when badly hurt, spawn in smaller numbers and drop
-  the fields' chase cards. The Veiled Mourners now silence and strike with shadow, and the Veiled Mourner, Weeping Widow
-  and Grief Willow cards make the Mourning set. The Gallows Trees and Ragged Zombies have left the fields, and fewer
-  Headless Knights walk them. The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into
-  30 Arrows of Shadow and 25 Immaterial Arrows. Two rare monsters respawn slowly: the Barghest every 10 minutes
-  and the Will-o'-the-Mire every 15. The Barghest strikes with shadow, curses and calls River Wraiths at half
-  HP, and the Will-o'-the-Mire blinds, strikes with water and calls Mire Pilgrims at half HP. Each has a card of its
-  own. Seven uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed Pendant from the
-  River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire Pilgrims, the
-  Sorrowing Stiletto from the Ladies of Sorrows, the Barghest Fang from the Barghest and the Mirelight Bow from the
-  Will-o'-the-Mire.
+- The Weeping Fields (levels 75 to 78, npc/custom/weeping_fields.txt) are where everybody hanged on the heath is buried.
+  Veiled Mourners walk the whole map and harm nobody, but every 20 seconds one near a player keens, and everybody within
+  6 cells has one more Sorrow, up to 5: 4% slower and 3% less ATK and MATK each, for a minute. Whoever brings down a
+  Weeping Widow with Sorrow on them has it back as Catharsis, 5% more damage each for 30 seconds. Letting go of 5 at
+  once opens the causeway to the pool's island for good (A4Causeway). Mire Pilgrims walk everywhere,
+  Weeping Widows stand in the Grave Field in the north, rooted Grief Willows along the Willow Walk in the west,
+  and River Wraiths on the south bank. The pilgrims and the wraiths can't be fully dodged. Each has a card, and the Veiled Mourner, Weeping Widow and Grief Willow cards make
+  the Mourning set.
+- The Barghest has the Black Lane, in the fields' east: a shadow that howls three times and gives Sorrow each time before
+  it's there, unless somebody with Catharsis walks in on it, and three of it at half its HP. The Will-o'-the-Mire wakes
+  when somebody reaches for the lantern on the island. It lures people into the pool, calls mourners and a widow out of
+  it, and then the island goes under from its edge inward. They rest for 10 and 20 minutes, and 10 Black Crepe in the
+  Kennel or 15 River Mist at the lantern wake them at once.
+- Keeper Isaura's The Unburied, in five parts, follows B. from the heath: four clerks of the King's counting house, hanged
+  for what they couldn't have done, a dog that took the fourth one's body, and the light that has it. He had written down
+  what the King owes, and the King had signed it. B. has the half that says how much. Isaura also wants three Gravebound
+  elites that don't go alone (a title), Corran twelve willow branches cut quickly (an accessory that holds monsters), and
+  Hester her letter read in four places (a garment for when its wearer is badly hurt). Isaura makes the Mourner set, the
+  Black Dog Cloak and the Mire-Light Lantern from what the two bosses always leave.
+- The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into 30 Arrows of Shadow and 25
+  Immaterial Arrows. Seven uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed
+  Pendant from the River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire
+  Pilgrims, the Sorrowing Stiletto from the Ladies of Sorrows, the Barghest Fang from the Barghest and the Mirelight Bow
+  from the Will-o'-the-Mire.
 - The Nameless Shore (levels 77 to 80) has monsters of its own beside the Veiled Mourners, each with a card: Drowned
   Dead that strike with water and stun, Shore Ghouls that poison and drain blood, Wailing Wives that silence and curse,
   Shellback Crawlers that strike twice and harden their shells when hurt, and Salt Wights that strike with water and

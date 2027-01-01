@@ -1205,7 +1205,7 @@ OnInit:
 	$@BestScarce[2720] = 3;
 	$@BestMaps$[31021] = " a3_dun03 ";
 	$@BestBoss[31021] = 1;
-	$@BestMaps$[31023] = " a4_fild01 a4_fild02 ";
+	$@BestMaps$[31023] = " a4_fild01 ";
 	$@BestMaps$[31344] = " a4_moor ";
 	$@BestScarce[31344] = 2;
 	$@BestMaps$[31345] = " a4_moor ";
@@ -1226,7 +1226,7 @@ OnInit:
 	$@BestMaps$[31353] = " a4_shore ";
 	$@BestMaps$[31355] = " a4_shore ";
 	$@BestMaps$[31401] = " a4_fild02 ";
-	$@BestRare[31401] = 1;
+	$@BestBoss[31401] = 1;
 	$@BestMaps$[31699] = " a4_moor ";
 	$@BestBoss[31699] = 1;
 	$@BestMaps$[1059] = " gld_dun02 mjolnir_04 a1_rift053 a3_rift006 ";
@@ -1241,7 +1241,7 @@ OnInit:
 	$@BestMaps$[31354] = " a4_shore ";
 	$@BestMaps$[31360] = " a4_abbey01 ";
 	$@BestMaps$[31402] = " a4_fild02 ";
-	$@BestRare[31402] = 1;
+	$@BestBoss[31402] = 1;
 	$@BestMaps$[1150] = " gld_dun01 pay_dun04 a1_rift138 a3_rift025 ";
 	$@BestBoss[1150] = 1;
 	$@BestMaps$[1154] = " in_sphinx3 in_sphinx4 in_sphinx5 a2_rift011 a2_rift079 a3_rift004 ";

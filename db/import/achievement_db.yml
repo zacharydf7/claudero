@@ -162,3 +162,9 @@ Body:
     Rewards:
       TitleId: 1119
     Score: 20
+  # The title for Mourning Clothes (npc/custom/weeping_fields.txt)
+  - Id: 290021
+    Name: Chief Mourner
+    Rewards:
+      TitleId: 1120
+    Score: 20

@@ -48,7 +48,7 @@ CROWD = 120
 # Tomb Hierophant (valley_of_kings.txt), Fenja (hammermill.txt), and the Deep Sea Kraken and Witch (tale.txt)
 SCRIPT_BOSSES = {'a1_fild06': [31555], 'a1_fild09': [31566], 'a2_fild06': [31700], 'a2_crypt': [31189, 31003],
                  'a2_fild02': [31199], 'a2_fild03': [31219], 'a2_fild04': [31230], 'a2_fild05': [31240],
-                 'a2_fild07': [31704], 'a3_fild01': [31721], 'a4_fild01': [31030, 31400], 'a6_mill': [31973],
+                 'a2_fild07': [31704], 'a3_fild01': [31721], 'a4_fild01': [31030, 31400], 'a4_fild02': [31401, 31402], 'a6_mill': [31973],
                  'a6_tale': [30992, 30993]}
 # Copies the bestiary leaves out: the Spirit of the Abbey's first life in an Empowered run (ventures.txt, F_AbbRise),
 # which gives no kill events, so it could never be discovered.

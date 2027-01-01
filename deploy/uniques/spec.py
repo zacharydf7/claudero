@@ -7555,6 +7555,41 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
 	specialeffect2 EF_BUBBLE;
 	dispbottom "Sourdock's Ladle stirs. " + .@say$[.@k], .@color[.@k];
 }''', exclusive=True, look=737),
+    # The Weeping Fields (npc/custom/weeping_fields.txt): Keeper Isaura makes the cloak and the lantern after The Unburied,
+    # the nail is Corran's thanks and the shawl Hester's.
+    Unique(61813, 'Black Dog Cloak', 2505, 77, [], "It's a good dog. It only looks like that.", [
+        ('AGI +3, Max HP +7%', 'bonus bAgi,3; bonus bMaxHPrate,7;'),
+        ('Damage taken from Undead and Demon monsters -10%',
+         'bonus2 bSubRace,RC_Undead,10; bonus2 bSubRace,RC_Demon,10;'),
+        ('When hit, 8% chance that it was only your shadow: damage taken -25% for 4 seconds',
+         'autobonus2 "{ bonus2 bSubClass,Class_All,25; }",80,4000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 EF_FOOT3; }";'),
+    ], [(1, 900, 1800), (4, 12, 24), (21, 10, 16)], exclusive=True, look=7161),
+    Unique(61814, 'Mire-Light Lantern', 2603, 78, [], "Isaura doesn't approve of it.", [
+        ('INT +3, DEX +3', 'bonus bInt,3; bonus bDex,3;'),
+        ('ATK +7%, MATK +7%', 'bonus bAtkRate,7; bonus bMatkRate,7;'),
+        ("Kills have a 30% chance to make it flicker: the nearest monster within 10 cells that isn't fighting comes to you", None),
+    ], [(6, 12, 24), (7, 12, 24), (17, 60, 120)], kill='if (rand(100) < 30)\n\tcallfunc "F_LanternCalls";', exclusive=True,
+        look=1041),
+    Unique(61815, "Corran's Coffin Nail", 2603, 74, [], "Nobody's ever come back out.", [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +6%, MATK +6%', 'bonus bAtkRate,6; bonus bMatkRate,6;'),
+        ('Attacks have an 8% chance to nail the target to the ground for 2 seconds',
+         'autobonus "{}",80,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        event='if (getunittype(@hittarget) != BL_MOB)\n'
+              '\tend;\n'
+              'sc_start SC_STOP, 2000, 1, 10000, SCSTART_NONE, @hittarget;', exclusive=True, look=13069),
+    Unique(61816, "Hester's Shawl", 2505, 74, [], "She's been too warm in it for a year.", [
+        ('VIT +3, Max HP +6%', 'bonus bVit,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('When hit below 40% HP, it wraps itself around you for 8 seconds, at most once a minute: damage taken -30%',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        event='''if (gettimetick(2) >= @shawl && Hp * 5 < MaxHp * 2) {
+	@shawl = gettimetick(2) + 60;
+	bonus_script "{ bonus2 bSubClass,Class_All,30; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_GUARD;
+}''', exclusive=True, look=2518),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8109,6 +8144,21 @@ if (.@up)
             ('Kills have a 15% chance to steady your hand for 6 seconds: ATK and MATK +10%', None)],
     }, jobs='nonovice', crafted=True, kill='''if (rand(100) < 15)
 	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; }", 6, 1|8|1024, 1;'''),
+    # Keeper Isaura makes it from what the Barghest and the Will-o'-the-Mire always leave (npc/custom/weeping_fields.txt).
+    Set('Mourner', 75, [
+        Piece(62081, "Mourner's Veil", 2232, 'You can see out of it. People forget that.',
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')], look=18994),
+        Piece(62082, "Mourner's Gown", 2309, 'Black goes with everything.',
+              [('Damage taken from Water attacks -8%', 'bonus2 bSubEle,Ele_Water,8;')], look=2374),
+        Piece(62083, "Mourner's Boots", 2405, 'Made for walking in circles.',
+              [('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;')], look=2425),
+    ], {
+        2: [('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;')],
+        3: [('When hit, 8% chance to turn the blow around for 6 seconds: ATK and MATK +12%',
+             'autobonus2 "{ bonus bAtkRate,12; bonus bMatkRate,12; }",80,6000,BF_WEAPON|BF_MAGIC,"{ specialeffect2 '
+             'EF_POTION_BERSERK; }";'),
+            ("On the Weeping Fields, Sorrow doesn't slow you and Catharsis lasts 45 seconds", None)],
+    }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

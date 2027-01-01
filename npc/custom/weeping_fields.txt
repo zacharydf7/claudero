@@ -1,0 +1,1177 @@
+//===== Weeping Fields =======================================
+//= What happens on the Weeping Fields (a4_fild02, act4.txt, #279), where those hanged on the heath are buried:
+//= - Sorrow and Catharsis: a Veiled Mourner's keening makes everybody near it slower and weaker. Whoever brings down a
+//=   Weeping Widow with that on them has it back as damage.
+//= - The Barghest, which howls three times in the Black Lane before it's really there.
+//= - The Will-o'-the-Mire on the pool's island. The drowned let nobody over who hasn't let go of 5 Sorrow at once.
+//= - Keeper Isaura: The Unburied (94027 to 94031), Mourning Clothes (94034), the Mourner set and two uniques.
+//= - Corran: Willow Wood (94032). Hester: The Last Letter (94033).
+//= - Two chests, in the lane and on the island.
+//= The monsters' big blows are in act4_blows.txt, and the Bonesmith is in act4_side.txt.
+//============================================================
+
+//===== The map ==============================================
+// What the map's script and its people tell each other: $@WeepDogRest and $@WeepLightRest are until when the
+// Barghest and the Will-o'-the-Mire rest, and $@WeepLight is the Will-o'-the-Mire while it's out. $@WeepReached is a
+// request for the next second: somebody has reached for the light.
+-	script	WeepingFields	-1,{
+OnInit:
+	.Map$ = "a4_fild02";
+	// Sorrow: how often a mourner keens, how far it's heard, and how many seconds after it lifts its veil
+	.KeenEvery = 20;
+	.KeenReach = 6;
+	.KeenIn = 2;
+	// The causeway and the island, and where the drowned put back whoever they don't let over
+	setarray .Over, 176, 162, 217, 222;
+	setarray .Shore, 190, 136;
+	// The Black Lane, from its dead end outward: where the Barghest shows itself
+	setarray .LaneX, 361, 354, 352, 355, 350, 338, 324, 312;
+	setarray .LaneY, 128, 139, 150, 161, 170, 179, 178, 181;
+	.HowlEvery = 6;
+	.Howls = 3;
+	.DogCowers = 5;
+	.DogStays = 60;
+	$@WeepDogRestFor = 600;
+	// The Will-o'-the-Mire: its island, how much of it stays dry in the end, and its lure, its procession and the water
+	.LightX = 197;
+	.LightY = 213;
+	.LightStays = 90;
+	.LureEvery = 14;
+	.LureHurt = 12;
+	.ProcessionEvery = 20;
+	.ProcessionMost = 5;
+	setarray .Dry, 13, 11, 9, 7, 5;
+	.FloodEvery = 15;
+	.FloodHurt = 6;
+	$@WeepLightRestFor = 1200;
+	// The Last Letter: where a page of it can be read, and the pages
+	setarray .LetterX, 202, 114, 152, 190;
+	setarray .LetterY, 264, 214, 154, 136;
+	setarray .Page$, "\"Dear Wim. They say you went in because of the light. I say you went in because you never " +
+		"could leave a lamp burning in an empty room.\"",
+		"\"The hens are well. I've stopped setting out your cup. I still wash it. I don't know what that is, but it " +
+		"isn't housekeeping.\"",
+		"\"I was angry for a year. Then I was tired. Yesterday I laughed at something, and I turned around to tell " +
+		"you.\"",
+		"\"So I'm telling you. It was the vicar, and a goose. You'd have had to be there. Yours, Hester.\"";
+	.LetterNeeds = 2;
+	$@WeepDogRest = $@WeepLightRest = $@WeepLight = 0;
+	$@WeepReached = false;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	callsub S_Dog;
+	callsub S_Light;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Keens;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		else
+			@cathtill = 0;	// Catharsis ends with them
+		detachrid;
+	}
+	end;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player: the drowned on the causeway, the lane, the letter, and what comes near.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (!A4Causeway && .@x >= .Over[0] && .@x <= .Over[2] && .@y >= .Over[1] && .@y <= .Over[3]) {
+		warp .Map$, .Shore[0], .Shore[1];
+		dispbottom "Hands come up out of the water and walk you back, quite gently. The drowned won't let you over " +
+			"until you've let go of 5 Sorrow at once: carry 5, and bring down a Weeping Widow.", 0xA0C0FF;
+		return;
+	}
+	if (.@y <= 192 && (.@x >= 330 || .@x >= 300 && .@y >= 150)) {
+		if (!.Dog && (.Now >= $@WeepDogRest || checkquest(94029) == 1 && checkquest(94029, HUNTING) != 2))
+			.DogFor = getcharid(3);
+	}
+	if (checkquest(94033) == 1 && A4Letter < 4 &&
+		distance(.@x, .@y, .LetterX[A4Letter], .LetterY[A4Letter]) <= 3)
+		callsub S_Page;
+	if (@sorrow && !callfunc("F_Sorrows")) {
+		@sorrow = 0;
+		dispbottom "Your Sorrow fades.", 0xC0C0FF;
+	}
+	// As far as anybody can shoot, for Willow Wood
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		if (inarray(.Shade, .@gid) >= 0)
+			continue;	// only the real Barghest charges
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		switch (.@mob[UMOB_MOBID]) {
+		case 31024:	// Veiled Mourner
+			if (.Now < getd(".Keen" + .@gid) ||
+				distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .KeenReach)
+				break;
+			setd ".Keen" + .@gid, .Now + .KeenEvery;
+			.@k = getarraysize(.Keening);
+			.Keening[.@k] = .@gid;
+			.KeenAt[.@k] = .Now + .KeenIn;
+			unittalk .@gid, getunitname(.@gid) + " : *lifts the veil*";
+			break;
+		case 31348:	// Grief Willow: since when it's been hit, for Willow Wood
+			if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP])
+				setd "$@WeepHit" + .@gid, 0;
+			else if (!getd("$@WeepHit" + .@gid))
+				setd "$@WeepHit" + .@gid, .Now;
+			break;
+		}
+		callfunc "F_Blow", .@gid;
+	}
+	return;
+
+// S_Keens: the mourners that lifted their veils 2 seconds ago keen now.
+S_Keens:
+	for (.@i = getarraysize(.Keening) - 1; .@i >= 0; .@i--) {
+		if (.Now < .KeenAt[.@i])
+			continue;
+		.@gid = .Keening[.@i];
+		deletearray .Keening[.@i], 1;
+		deletearray .KeenAt[.@i], 1;
+		if (!callfunc("F_Alive", .@gid))
+			continue;
+		getunitdata .@gid, .@mob;
+		specialeffect EF_SILENCEATTACK, AREA, .@gid;
+		soundeffectall "effect\\st_woman_cry.wav", 0, .Map$, .@mob[UMOB_X] - 12, .@mob[UMOB_Y] - 12, .@mob[UMOB_X] + 12,
+			.@mob[UMOB_Y] + 12;
+		callsub S_Grieve, .@mob[UMOB_X] - .KeenReach, .@mob[UMOB_Y] - .KeenReach, .@mob[UMOB_X] + .KeenReach,
+			.@mob[UMOB_Y] + .KeenReach;
+	}
+	return;
+
+// S_Grieve <x1>, <y1>, <x2>, <y2>: one more Sorrow for everybody in there.
+S_Grieve:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0), getarg(1), getarg(2), getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callfunc "F_Sorrow";
+		detachrid;
+	}
+	return;
+
+// S_Page: the attached player is where the next page of Hester's letter belongs, and can read it if they carry enough.
+S_Page:
+	if (callfunc("F_Sorrows") < .LetterNeeds) {
+		if (.Now >= @letterrest)
+			dispbottom "The Last Letter: the page is blank. The ink only comes back for somebody who carries " +
+				.LetterNeeds + " Sorrow or more.", 0xFFE0A0;
+		@letterrest = .Now + 10;
+		return;
+	}
+	dispbottom .Page$[A4Letter], 0xE0D0FF;
+	specialeffect2 EF_BLESSING;
+	A4Letter++;
+	dispbottom "The Last Letter: page " + A4Letter + " of 4." + (A4Letter == 4 ? " Something takes the letter out of " +
+		"your hand, and it's gone under the water. Tell Hester." : ""), 0xFFE0A0;
+	callfunc "F_WeepMarks";
+	questinfo_refresh;
+	return;
+
+//===== The Barghest =========================================
+// S_Dog: a second of it. Somebody in the Black Lane (.DogFor) hears it howl three times, each time from somewhere
+// deeper in, and only then it's really there. .Howled is how often it has, and .DogState is 0 while it's a shadow and 1
+// when it fights. At half its HP two more of it come out, which can't be hurt, until it has lost another quarter.
+S_Dog:
+	if (!.Dog) {
+		if (!.DogFor)
+			return;
+		.@aid = .DogFor;
+		.DogFor = 0;
+		if (!attachrid(.@aid))
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@ready = @cathtill > .Now;
+		detachrid;
+		.@at = callsub(S_LaneSpot, .@x, .@y);
+		monster .Map$, .LaneX[.@at], .LaneY[.@at], "--ja--", 31401, 1;
+		.Dog = $@mobid[0];
+		.DogState = .Howled = .Split = 0;
+		.HowlNext = .Now + 1;
+		.DogTill = .Now + .DogStays;
+		callfunc "F_BossHold", .Dog;
+		setunitdata .Dog, UMOB_DMGIMMUNE, 1;
+		if (.@ready) {
+			unittalk .Dog, "Barghest : *puts its ears back*";
+			mapannounce .Map$, "The black dog in the lane has met somebody it can't frighten. It's there, and it " +
+				"cowers.",
+				bc_map, 0xC0C0E0;
+			setunitdata .Dog, UMOB_DMGIMMUNE, 0;
+			.DogState = 1;
+			.DogHolds = .Now + .DogCowers;
+		}
+		return;
+	}
+	if (unitexists(.Dog))
+		getunitdata .Dog, .@dog;
+	.@x = .@dog[UMOB_X];
+	.@y = .@dog[UMOB_Y];
+	.@gone = .@dog[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .@x, .@y, 20);
+	if (.@near)
+		.DogTill = .Now + (.DogState ? .DogStays : 8);
+	if (.@gone || .Now >= .DogTill) {
+		callsub S_ShadesGo;
+		if (!.@gone)
+			removemonster .Dog;
+		.Dog = 0;
+		return;
+	}
+	if (!.@near)
+		return;
+	if (!.DogState) {
+		if (.Now < .HowlNext)
+			return;
+		if (.Howled == .Howls) {
+			setunitdata .Dog, UMOB_DMGIMMUNE, 0;
+			setunitdata .Dog, UMOB_MODE, getmonsterinfo(31401, MOB_MODE);
+			unitattack .Dog, .@near;
+			unittalk .Dog, "Barghest : *is there*";
+			.DogState = 1;
+			.DogHolds = 0;
+			return;
+		}
+		.HowlNext = .Now + .HowlEvery;
+		.Howled++;
+		if (.Howled > 1) {
+			getmapxy .@m$, .@px, .@py, BL_PC, .@near;
+			.@at = callsub(S_LaneSpot, .@px, .@py);
+			specialeffect EF_MAPPILLAR2, AREA, .Dog;
+			unitwarp .Dog, .Map$, .LaneX[.@at], .LaneY[.@at];
+		}
+		unittalk .Dog, "Barghest : *howls* (" + .Howled + " of " + .Howls + ")";
+		soundeffectall "se_wolf1.wav", 0, .Map$, 290, 110, 376, 194;
+		callsub S_Grieve, 300, 110, 376, 192;
+		return;
+	}
+	if (.DogHolds && .Now >= .DogHolds) {
+		.DogHolds = 0;
+		setunitdata .Dog, UMOB_MODE, getmonsterinfo(31401, MOB_MODE);
+		unitattack .Dog, .@near;
+	}
+	if (.Split != 1) {
+		if (!.Split && .@dog[UMOB_HP] * 2 <= .@dog[UMOB_MAXHP])
+			callsub S_Splits, .@x, .@y, .@near;
+		return;
+	}
+	// Only the real one leaves paw prints
+	specialeffect EF_FOOT3, AREA, .Dog;
+	if (.@dog[UMOB_HP] * 4 <= .@dog[UMOB_MAXHP]) {
+		.Split = 2;
+		callsub S_ShadesGo;
+		unittalk .Dog, "Barghest : *stands alone again*";
+	}
+	return;
+
+// S_LaneSpot <x>, <y>: the place in the lane, by number, that's deepest in and still within 14 cells of the point.
+S_LaneSpot:
+	for (.@k = 0; .@k < getarraysize(.LaneX) - 1; .@k++)
+		if (distance(getarg(0), getarg(1), .LaneX[.@k], .LaneY[.@k]) <= 14)
+			return .@k;
+	return .@k;
+
+// S_Splits <x>, <y>, <player>: two more of it, which can't be hurt, and nobody saw which one stayed where it was.
+S_Splits:
+	.Split = 1;
+	unittalk .Dog, "Barghest : *howls, and something howls back*";
+	getunitdata .Dog, .@dog;
+	areamonster .Map$, getarg(0) - 2, getarg(1) - 2, getarg(0) + 2, getarg(1) + 2, "--ja--", 31401, 2;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.Shade[.@i] = $@mobid[.@i];
+		setunitdata .Shade[.@i], UMOB_HP, .@dog[UMOB_HP];
+		setunitdata .Shade[.@i], UMOB_DMGIMMUNE, 1;
+		setunitdata .Shade[.@i], UMOB_ATKMIN, .@dog[UMOB_ATKMIN] / 3;
+		setunitdata .Shade[.@i], UMOB_ATKMAX, .@dog[UMOB_ATKMAX] / 3;
+		unitattack .Shade[.@i], getarg(2);
+	}
+	getfreecell .Map$, .@tx, .@ty, getarg(0), getarg(1), 3, 3, 1;
+	unitwarp .Dog, .Map$, .@tx, .@ty;
+	unitattack .Dog, getarg(2);
+	mapannounce .Map$, "There are three of it now. Two are only shadows: follow the paw prints.", bc_map, 0xC0C0E0;
+	return;
+
+S_ShadesGo:
+	for (.@i = 0; .@i < getarraysize(.Shade); .@i++)
+		if (unitexists(.Shade[.@i]))
+			removemonster .Shade[.@i];
+	deletearray .Shade;
+	return;
+
+//===== The Will-o'-the-Mire =================================
+// S_Light: a second of it. It turns its light on somebody, from 60% of its HP on mourners and a widow come out of the
+// water, and from 30% on the island goes under, from its edge inward. .Wet is how far that has got: 0 for not at all.
+S_Light:
+	if ($@WeepReached) {
+		$@WeepReached = false;
+		monster .Map$, .LightX, .LightY, "--ja--", 31402, 1, "", Size_Large;
+		.Light = $@WeepLight = $@mobid[0];
+		.LureNext = .Now + 5;
+		.LureAt = .ProcessionNext = .Wet = .FloodNext = 0;
+		.LightTill = .Now + .LightStays;
+		mapannounce .Map$, "The light on the pool's island has noticed somebody.", bc_map, 0xA0FFE0;
+		return;
+	}
+	if (!.Light)
+		return;
+	if (unitexists(.Light))
+		getunitdata .Light, .@it;
+	.@gone = .@it[UMOB_HP] <= 0;
+	.@near = .@gone ? 0 : callfunc("F_Living", .Map$, .LightX, .LightY, 18);
+	if (.@near)
+		.LightTill = .Now + .LightStays;
+	if (.@gone || .Now >= .LightTill) {
+		callfunc "F_BroodLeft", .Light, true;
+		if (!.@gone) {
+			removemonster .Light;
+			mapannounce .Map$, "The light on the island burns quietly again.", bc_map, 0xC0C0C0;
+		}
+		.Light = $@WeepLight = 0;
+		return;
+	}
+	if (!.@near)
+		return;
+	if (distance(.@it[UMOB_X], .@it[UMOB_Y], .LightX, .LightY) > .Dry[max(.Wet, 1) - 1])
+		callfunc "F_WalkTo", .Light, .LightX, .LightY;
+	if (.LureAt && .Now >= .LureAt) {
+		.LureAt = 0;
+		callsub S_Lured;
+	} else if (!.LureAt && .Now >= .LureNext) {
+		.LureNext = .Now + .LureEvery;
+		.LureAt = .Now + 2;
+		unittalk .Light, "Will-o'-the-Mire : *turns toward you*";
+		.Lures = callfunc("F_MarkPlayers", .Map$, .LightX, .LightY, 18, "#wflure", .LureX, .LureY);
+	}
+	.@left = .@it[UMOB_HP] * 100 / .@it[UMOB_MAXHP];
+	if (.@left > 60)
+		return;
+	if (.@left > 30) {
+		if (.Now < .ProcessionNext)
+			return;
+		.ProcessionNext = .Now + .ProcessionEvery;
+		.@call = .ProcessionMost - callfunc("F_BroodLeft", .Light);
+		if (.@call < 2)
+			return;
+		mapannounce .Map$, "The drowned come up out of the pool, in step: mourners, and a widow among them.", bc_map,
+			0xA0C0FF;
+		callfunc "F_BroodCall", .Light, .Map$, 31346, 1, .@near;
+		setunitdata $@mobid[0], UMOB_ATKRANGE, 1;	// nothing that's called shoots (MAPS.md)
+		callfunc "F_BroodCall", .Light, .Map$, 31024, .@call > 3 ? 2 : .@call - 1, 0;
+		return;
+	}
+	callsub S_Flood;
+	return;
+
+// S_Lured: whoever still stands where the light found them walks into the water, as far as the island goes.
+S_Lured:
+	for (.@i = 0; .@i < .Lures; .@i++) {
+		.@n = getareaunits(BL_PC, .Map$, .LureX[.@i] - 1, .LureY[.@i] - 1, .LureX[.@i] + 1, .LureY[.@i] + 1, .@aids);
+		for (.@k = 0; .@k < .@n; .@k++) {
+			if (!attachrid(.@aids[.@k]))
+				continue;
+			if (Hp > 0) {
+				getmapxy .@m$, .@x, .@y, BL_PC;
+				pushpc callfunc("F_Dir", .@x - .LightX, .@y - .LightY), 4;
+				callfunc "F_Sorrow";
+			}
+			detachrid;
+			callfunc "F_Struck", .@aids[.@k], .LureHurt, "It's such a kind light. When it turns toward you, get 2 " +
+				"cells away from where you stand.";
+		}
+	}
+	return;
+
+// S_Flood: the island goes under. Whoever stands outside what's dry has the drowned at their ankles.
+S_Flood:
+	if (.Now >= .FloodNext && .Wet < getarraysize(.Dry)) {
+		.FloodNext = .Now + .FloodEvery;
+		.Wet++;
+		.@rose = true;
+	}
+	.@dry = .Dry[.Wet - 1];
+	if (.@rose)
+		mapannounce .Map$, .Wet == 1 ? "The pool is rising! Stay where it's dry, in the middle of the island." :
+			"The water comes closer. Stay within " + .@dry + " cells of the middle of the island, just south of the lantern.", bc_map, 0xA0C0FF;
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@name$ = "#wfwater" + .@i;
+		if (.Shown != .Wet)
+			movenpc .@name$, .LightX + .@dry * (.@i % 4 == 2 ? 0 : .@i < 2 || .@i > 6 ? 1 : -1) * (.@i % 2 ? 7 : 10) / 10,
+				.LightY + .@dry * (.@i % 4 == 0 ? 0 : .@i < 4 ? 1 : -1) * (.@i % 2 ? 7 : 10) / 10;
+		specialeffect EF_WATERBALL2, AREA, .@name$;
+	}
+	.Shown = .Wet;
+	.@n = getareaunits(BL_PC, .Map$, .Over[0], .Over[1], .Over[2], .Over[3], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (distance(.@x, .@y, .LightX, .LightY) > .@dry)
+			callfunc "F_Struck", .@aids[.@i], .FloodHurt, "Cold water, and hands in it. Get back to the middle of " +
+				"the island.";
+	}
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_WeepMarks";
+	end;
+}
+a4_fild02,1,1,0	script	#wflure0	HIDDEN_NPC,{
+	end;
+}
+a4_fild02,1,1,0	duplicate(#wflure0)	#wflure1	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wflure2	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater0	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater1	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater2	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater3	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater4	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater5	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater6	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#wfwater7	HIDDEN_NPC
+// The marks of the blows: the Barghest's line, and where a Widow's tears land (F_Blow in act4_blows.txt)
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02line0	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02line1	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02line2	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot0	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot1	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot2	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot3	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot4	HIDDEN_NPC
+a4_fild02,1,1,0	duplicate(#wflure0)	#a4_fild02spot5	HIDDEN_NPC
+
+//===== Sorrow and Catharsis =================================
+// F_Sorrows: how much Sorrow the attached player carries.
+function	script	F_Sorrows	{
+	return @sorrowtill > gettimetick(2) ? @sorrow : 0;
+}
+
+// F_Sorrow: the attached player has one more, up to 5, and all of it for another minute: each makes them 4% slower and
+// takes 3% of their ATK and MATK. The Mourner set takes the slowness away.
+function	script	F_Sorrow	{
+	.@had = callfunc("F_Sorrows");
+	@sorrow = min(5, .@had + 1);
+	@sorrowtill = gettimetick(2) + 60;
+	bonus_script "{ .@n = @sorrow; if (!isequipped(62081, 62082, 62083)) bonus bSpeedAddRate,-4 * .@n; " +
+		"bonus bAtkRate,-3 * .@n; bonus bMatkRate,-3 * .@n; }", 60, 1|8|1024, 2;
+	recalculatestat;	// the same script again doesn't
+	showscript "Sorrow " + @sorrow + "/5", getcharid(3), SELF;
+	if (!.@had)
+		dispbottom "Sorrow: each one makes you 4% slower and takes 3% of your ATK and MATK, for a minute after the " +
+			"last. Bring down a Weeping Widow, and you have it back as damage.", 0xC0C0FF;
+	else if (@sorrow == 5 && .@had < 5)
+		dispbottom "You can't carry more Sorrow than this. Find a Weeping Widow.", 0xC0C0FF;
+	return;
+}
+
+// F_Catharsis: the attached player lets go of all of it: 5% more damage for each, for 30 seconds, or 45 in the Mourner
+// set. While a stronger one lasts they keep their Sorrow. Letting go of 5 opens the causeway to them, for good
+// (A4Causeway).
+function	script	F_Catharsis	{
+	.@n = callfunc("F_Sorrows");
+	if (!.@n || @cathtill > gettimetick(2) && .@n * 5 < @catharsis)
+		return;
+	@sorrow = @sorrowtill = 0;
+	@catharsis = .@n * 5;
+	.@for = isequipped(62081, 62082, 62083) ? 45 : 30;
+	@cathtill = gettimetick(2) + .@for;
+	bonus_script "{ bonus2 bAddClass,Class_All,@catharsis; bonus2 bMagicAddClass,Class_All,@catharsis; }", .@for,
+		1|8|1024, 1;
+	recalculatestat;
+	specialeffect2 EF_POTION_BERSERK;
+	showscript "Catharsis +" + @catharsis + "%", getcharid(3), SELF;
+	dispbottom "Catharsis: " + @catharsis + "% more damage for " + .@for + " seconds.", 0xFFFF80;
+	if (.@n < 5)
+		return;
+	if (!A4Causeway) {
+		A4Causeway = true;
+		dispbottom "Out on the pool, the water goes still. The drowned have let go of the causeway for you.", 0xA0FFE0;
+	}
+	if (checkquest(94030) == 1) {
+		completequest 94030;
+		setquest 94031;
+		getexp 150000, 125000;
+		dispbottom "Letting Go: that's what Isaura meant. The island's light is waiting (197, 216).", 0xFFE0A0;
+		callfunc "F_WeepMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_WeepKill: a hook of killhook.txt. A Weeping Widow's death lets everybody who helped let go, a Grief Willow's may
+// leave something for two quests, and the two bosses' sends them to rest.
+function	script	F_WeepKill	{
+	if (strcharinfo(3) != "a4_fild02")
+		return;
+	.@mob = getarg(0);
+	.@now = gettimetick(2);
+	if (.@mob == 31401)
+		$@WeepDogRest = .@now + $@WeepDogRestFor;
+	else if (.@mob == 31402) {
+		$@WeepLightRest = .@now + $@WeepLightRestFor;
+		mapannounce "a4_fild02", "The light on the island has gone out, and the water goes down. By the lantern there's " +
+			"a coat, with somebody in it.", bc_map, 0xA0FFE0;
+	} else if (.@mob != 31346 && .@mob != 31348)
+		return;
+	if (.@mob == 31348) {
+		.@since = getd("$@WeepHit" + killedgid);	// 0 when it was over before anybody saw
+		.@quick = !.@since || .@now - .@since <= 5;
+		setd "$@WeepHit" + killedgid, 0;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		switch (.@mob) {
+		case 31346:
+			callfunc "F_Catharsis";
+			break;
+		case 31348:
+			callfunc "F_WeepWood", .@quick;
+			break;
+		default:
+			callfunc "F_WeepMarks";
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+// F_WeepWood <quick>: what a Grief Willow leaves the attached player: a sound branch for Corran if it went down within 5
+// seconds (94032, A4Wood), and every other one a blossom for the four clerks (94028, A4Blossoms).
+function	script	F_WeepWood	{
+	if (checkquest(94032) == 1 && A4Wood < 12) {
+		if (getarg(0)) {
+			A4Wood++;
+			dispbottom "Willow Wood: a good, straight branch. " + A4Wood + " of 12." +
+				(A4Wood == 12 ? " Corran can start." : ""), 0xFFE0A0;
+			if (A4Wood == 12)
+				questinfo_refresh;
+		} else
+			dispbottom "Willow Wood: it has had time to clench, and the wood's all knots. Bring one down within 5 " +
+				"seconds of your first hit.", 0xFFAA66;
+	}
+	if (checkquest(94028) == 1 && A4Blossoms + callfunc("F_BitCount", A4Clerks) < 4 && rand(2)) {
+		A4Blossoms++;
+		dispbottom "Four Clerks: a willow blossom. You have " + A4Blossoms + ".", 0xFFE0A0;
+	}
+	return;
+}
+
+// F_WeepWith <fallen>, <account ids>, <count>: a Gravebound elite has fallen, and that many with it (F_GraveKill,
+// act4_elites.txt), for Mourning Clothes (94034, A4Company).
+function	script	F_WeepWith	{
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		attachrid getelementofarray(getarg(1), .@i);
+		if (checkquest(94034) != 1 || A4Company >= 3)
+			continue;
+		if (getarg(0) < 2) {
+			dispbottom "Mourning Clothes: " + (getarg(0) ? "only one" : "nobody") + " went with it. Get at least two " +
+				"others close to a Gravebound one before it falls.", 0xFFAA66;
+			continue;
+		}
+		A4Company++;
+		dispbottom "Mourning Clothes: that one didn't go alone. " + A4Company + " of 3." +
+			(A4Company == 3 ? " Tell Keeper Isaura." : ""), 0xFFE0A0;
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_WeepMarks: what the attached player looks for on the fields, on their minimap.
+function	script	F_WeepMarks	{
+	if (strcharinfo(3) != "a4_fild02")
+		return;
+	callfunc "F_SpotMarks", "Kneeling Mourner#wf", 3, checkquest(94027) == 1 ? 7 & ~A4Heard : 0, 640, 0xC0C0FF;
+	callfunc "F_SpotMarks", "Headstone#wf", 8, checkquest(94028) == 1 && A4Clerks != 15 ? 255 : 0, 643, 0xFFE0A0;
+	viewpoint checkquest(94029) == 1 && checkquest(94029, HUNTING) != 2 ? 1 : 2, 312, 181, 651, 0xFF4444;
+	viewpoint checkquest(94031) == 1 && !A4Coat ? 1 : 2, 197, 213, 652, 0xA0FFE0;
+	for (.@k = 0; .@k < 4; .@k++)
+		viewpoint checkquest(94033) == 1 && A4Letter <= .@k ? 1 : 2,
+			getelementofarray(getvariableofnpc(.LetterX, "WeepingFields"), .@k),
+			getelementofarray(getvariableofnpc(.LetterY, "WeepingFields"), .@k), 653 + .@k,
+			A4Letter == .@k ? 0xFFFFFF : 0xE0D0FF;
+	return;
+}
+
+// F_LanternCalls: the Mire-Light Lantern (61814) brings the attached player the nearest monster that isn't fighting.
+function	script	F_LanternCalls	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@least = 11;
+	.@n = callfunc("F_UniqueFoes", .@x, .@y, 10, 50, 1, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (!.@mob[UMOB_TARGETID] && .@away < .@least) {
+			.@least = .@away;
+			.@gid = .@gids[.@i];
+		}
+	}
+	if (!.@gid)
+		return;
+	specialeffect2 EF_MAGNIFICAT;
+	unitattack .@gid, getcharid(3);
+	return;
+}
+
+//===== Keeper Isaura ========================================
+// The Unburied: Listen (94027, A4Heard), Four Clerks (94028, A4Blossoms, A4Clerks), The Black Dog (94029), Letting Go
+// (94030, done in F_Catharsis) and The Light (94031, A4Coat). Mourning Clothes (94034, A4Company). Afterward she makes
+// the Mourner set and two uniques.
+a4_fild02,209,277,4	script	Keeper Isaura	4_F_KHELLY,{
+	mes "[Keeper Isaura]";
+	if (checkquest(94027) == 1 && A4Heard == 7) {
+		completequest 94027;
+		getexp 120000, 100000;
+		A4Blossoms = A4Clerks = 0;
+		setquest 94028;
+		callfunc "F_WeepMarks";
+		questinfo_refresh;
+		mes "So somebody else was asking. With a ^0000FFledger^000000. And what did he want with a man who did sums?";
+		mes "^777777Isaura takes a book from under her coat. It's Mabry's: you know the handwriting.^000000";
+		next;
+		mes "[Keeper Isaura]";
+		mes "The sexton sends me his burial book with every cart. Four of them, on one day. All " +
+			"^0000FFclerks^000000, from the King's counting house. And he's written next to each what they were " +
+			"hanged for, and next to that, in red, why it can't be true.";
+		mes "^777777(The four entries are in your quest log.)^000000";
+		next;
+		mes "[Keeper Isaura]";
+		mes "They don't get names here. The city doesn't like names. They get what they were hanged for, and " +
+			"whatever somebody brings them. Half this field took a light, and the other half ^0000FFran^000000.";
+		mes "Find those four, and lay a ^0000FFwillow blossom^000000 on each. The willows on the west side drop " +
+			"them, if you insist. And then we'll know which of them he was asking about.";
+		close;
+	}
+	if (checkquest(94028) == 1 && A4Clerks == 15) {
+		completequest 94028;
+		getexp 140000, 120000;
+		setquest 94029;
+		callfunc "F_WeepMarks";
+		questinfo_refresh;
+		mes "Open? I closed that one myself. And dug from ^0000FFoutside^000000, you say, with claws.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "Then it's the ^0000FFBarghest^000000. People see it before somebody dies. It isn't a wicked dog. It " +
+			"only carries what it's told to, and somebody has told it.";
+		mes "It lies in the ^0000FFBlack Lane^000000, off the east side (312, 181). You'll hear it three times " +
+			"before it's there. Don't hit what you see until then. It isn't anything yet.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "And it'll make you ^0000FFsad^000000, that dog. If you've just let go of all that on one of the widows, " +
+			"go in quickly. It doesn't know what to do with people like that.";
+		close;
+	}
+	if (checkquest(94029) == 1 && checkquest(94029, HUNTING) == 2) {
+		completequest 94029;
+		getexp 150000, 125000;
+		setquest 94030;
+		questinfo_refresh;
+		mes "A ^0000FFsleeve^000000, in its teeth. A clerk's, with ink on it, and sewn shut at the end.";
+		mes "That's ^0000FFSumner^000000. He had no hands. So he's gone where everything goes here: into the water.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "There's an island in the pool, and a causeway. But the drowned hold on to it, and to everybody " +
+			"who hasn't ^0000FFlet go^000000 of enough in front of them.";
+		mes "So do it the way we do. Carry as much as you can. ^0000FFFive^000000, that's what a person can carry. " +
+			"And then find a widow up here, and let it all go at once.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "They'll hear it down there. They hear everything.";
+		close;
+	}
+	if (checkquest(94031) == 1 && checkquest(94031, HUNTING) == 2 && A4Coat) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 94031;
+		callfunc "F_QuestReward", 94031, 72, 80;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 32, 600, "The Unburied";
+		getexp 400000, 335000;
+		questinfo_refresh;
+		mes "^777777She reads the half page twice, and then she holds it up to the light.^000000";
+		mes "\"...and owes it on demand, to whoever holds this and the crown that answers for it.\" And the King's " +
+			"name. His real hand. They hanged Sumner for forging ^0000FFthat^000000.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "He held the pen in his ^0000FFteeth^000000. He wrote down what the King owes, to everybody, from the " +
+			"headsman to the man who feeds the swans, and he put it on the King's desk with the post. And the King " +
+			"signed it. They never read what they sign.";
+		mes "And now this ^0000FFB.^000000 has the half that says how much.";
+		next;
+		mes "[Keeper Isaura]";
+		mes "The ferry ticket's from the landing south of here. To the ^0000FFshore^000000, one way, \"and a " +
+			"hatbox.\" That'll be the crown.";
+		mes "I'll dig Sumner in again. Deeper. With his ^0000FFname^000000 on it, and let the city come and complain.";
+		close;
+	}
+	if (checkquest(94034) == 1 && A4Company >= 3) {
+		callfunc "F_SideDone", 94034, "#HeathLegacy", 64, 100, "Mourning Clothes";
+		getexp 210000, 180000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290021;	// Chief Mourner
+		questinfo_refresh;
+		mes "Three, and none of them alone. That's what the black is for, you know. It isn't for the one in the box. " +
+			"It's so the others can see ^0000FFhow many^000000 they are.";
+		mes "Here. I don't get to say this to many people: you'd make a good ^0000FFchief mourner^000000. " +
+			"^777777(It's a title: it's in your achievements.)^000000";
+		close;
+	}
+	if (checkquest(94027) == -1) {
+		mes "Mind the edges, please. They've only just settled.";
+		if (BaseLevel < 74)
+			close;
+		next;
+		mes "[Keeper Isaura]";
+		mes "I keep the field. Everybody they hang on the heath comes here, and then everybody who loved them comes " +
+			"here, and then they don't go ^0000FFhome^000000. They walk. Round and round the pool. For years, some " +
+			"of them.";
+		mes "^777777(" + callfunc("F_PowerLine", 75, 78) + ")^000000";
+		next;
+		mes "[Keeper Isaura]";
+		mes "And since last week they've been ^0000FFwhispering^000000. Somebody's been among them, asking " +
+			"questions. They won't tell me. I'm the one with the shovel.";
+		mes "They only talk to people who carry as much as they do. Walk with them a while. When one lifts her veil, " +
+			"stay and ^0000FFlisten^000000, and you'll know what I mean.";
+		next;
+		if (select("I'll walk with them:Not now") == 2)
+			close;
+		A4Heard = 0;
+		setquest 94027;
+		callfunc "F_WeepMarks";
+		questinfo_refresh;
+		mes "[Keeper Isaura]";
+		mes "Three of them have stopped walking. They kneel, and your map has them. Carry ^0000FFthree^000000 Sorrow " +
+			"or more when you speak to them, or they'll look straight through you.";
+		close;
+	}
+	.@done = checkquest(94031) == 2;
+	while (1) {
+		switch (select(.@done ? "" : "The Unburied", checkquest(94034) == 2 ? "" : "Who goes alone", "This field",
+			.@done ? "Mourning clothes for me" : "", "Leave")) {
+		case 1:
+			mes "[Keeper Isaura]";
+			if (checkquest(94027) == 1)
+				mes "You've heard " + callfunc("F_BitCount", A4Heard) + " of the 3. Three Sorrow, and then sit down " +
+					"with them. It fades within a minute, so don't walk far.";
+			else if (checkquest(94028) == 1)
+				mes "You've found " + callfunc("F_BitCount", A4Clerks) + " of the 4. Read what's " +
+					"^0000FFwritten^000000, and then look at what's lying there. One of the two is lying, and it " +
+					"isn't the thing.";
+			else if (checkquest(94029) == 1)
+				mes "The ^0000FFBlack Lane^000000, off the east side (312, 181). Three howls, and then it's there.";
+			else if (checkquest(94030) == 1)
+				mes "^0000FFFive^000000 Sorrow, and then a widow. They're all over the field behind me. If the " +
+					"Sorrow's gone before you get here, turn around and walk back with the others.";
+			else
+				mes A4Coat ? "You found him. But that light is still burning, isn't it? It won't stop calling people " +
+					"in until somebody ^0000FFstops^000000 it." : "The causeway starts in the south (190, 134). " +
+					"Reach for the light, and see what reaches back. And look who's lying next to it.";
+			break;
+		case 2:
+			mes "[Keeper Isaura]";
+			if (checkquest(94034) == 1) {
+				mes "That's " + A4Company + " of 3. Get two others to stand ^0000FFclose^000000 to a Gravebound one, " +
+					"hit them all, and hit that one last. They wait for each other. It's the nicest thing about them.";
+				break;
+			}
+			mes "You've seen the ^0000FFGravebound^000000 ones. Nothing around them falls before they do. People " +
+				"think that's a curse.";
+			mes "I think they just don't want to go ^0000FFalone^000000. So don't let them. Anywhere between " +
+				"Lanternhold and the Throne: three of them, each with at least ^0000FFtwo^000000 others who fall " +
+				"when it falls.";
+			next;
+			if (select("I'll see to it:Not now") == 2)
+				break;
+			A4Company = 0;
+			setquest 94034;
+			mes "[Keeper Isaura]";
+			mes "Hit the others first. They'll stand there at the very end of their strength, and wait. And then the " +
+				"big one.";
+			break;
+		case 3:
+			mes "[Keeper Isaura]";
+			mes "The ones in ^0000FFveils^000000 do you no harm, if you leave them alone. But they lift the veil " +
+				"every so often, and then it's yours, too. The widows up here throw it back at you.";
+			mes "West are the ^0000FFwillows^000000. South is the bank, where the wraiths pull people in. And east " +
+				"is the lane. I'd leave the lane.";
+			break;
+		case 4:
+			mes "[Keeper Isaura]";
+			mes "A ^0000FFveil, a gown and boots^000000. In those you can carry five and still run, and it stays " +
+				"with you longer when you let it go. Or a cloak from that dog's hide, or a lantern with a bit of " +
+				"that light in it. I don't approve of the lantern.";
+			next;
+			.@g = callfunc("F_TradeFor", "Keeper Isaura", .Gear, .Recipe$);
+			if (.@g < 0)
+				close;
+			callfunc "F_GetUnique", .Gear[.@g];
+			mes "[Keeper Isaura]";
+			mes "There. Black goes with everything. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+			close;
+		default:
+			close;
+		}
+		next;
+		mes "[Keeper Isaura]";
+		mes "Was there something else?";
+	}
+
+OnInit:
+	// Black Dog Cloak and Mire-Light Lantern, then the Mourner set
+	setarray .Gear, 61813, 61814, 62081, 62082, 62083;
+	setarray .Recipe$, "60878 3 60146 30 60147 15", "60879 3 60147 30 60146 15", "60878 2 60146 25",
+		"60879 1 60878 1 60146 25", "60879 1 60147 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 74 && checkquest(94027) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94027) == 1 && A4Heard == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94028) == 1 && A4Clerks == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94029) == 1 && checkquest(94029, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94031) == 1 && checkquest(94031, HUNTING) == 2 && A4Coat";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94034) == 1 && A4Company >= 3";
+	end;
+}
+
+// Listen: three of them kneel by the path, and talk to somebody who carries 3 Sorrow or more (A4Heard, a bit for each).
+a4_fild02,163,267,4	script	Kneeling Mourner#wf0	4_F_KHELLY,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94027) != 1) {
+		mes "She doesn't look up. She's counting something on her fingers, and it comes out the same every time.";
+		close;
+	}
+	if (A4Heard & 1 << .@k) {
+		mes "She's said it. She looks a little lighter, and a little embarrassed.";
+		close;
+	}
+	if (callfunc("F_Sorrows") < 3) {
+		mes "She looks up, and straight through you.";
+		mes "^777777(You carry " + callfunc("F_Sorrows") + " Sorrow. You need 3.)^000000";
+		close;
+	}
+	mes "[Kneeling Mourner]";
+	switch (.@k) {
+	case 0:
+		mes "They said my brother took a ^0000FFcandle^000000. What for? He's been in the dark since he was four.";
+		mes "He did the King's books by touch. He could feel when a number was ^0000FFwrong^000000. He said they'd " +
+			"got rough, lately.";
+		break;
+	case 1:
+		mes "Mine ran from the watch, they told me. I said, my boy? On ^0000FFwhat^000000?";
+		mes "And there was one who never said a word in his life, and they hanged him for talking. All four off the " +
+			"same bench. Somebody at that bench had found something out.";
+		break;
+	case 2:
+		mes "My husband wrote with the pen in his ^0000FFteeth^000000. He came home one night and said: I've " +
+			"finished, Nell. I've added up what the King owes. I'm going to send him the bill.";
+		mes "And last week a man came by with a ^0000FFledger^000000. So polite. He said he was sorry for my loss, " +
+			"and he wrote it down. And then he asked me where my husband was ^0000FFburied^000000. I was so glad " +
+			"that somebody asked.";
+		break;
+	}
+	close2;
+	A4Heard |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A4Heard);
+	dispbottom "Listen: " + .@n + " of 3." + (.@n == 3 ? " Tell Keeper Isaura." : ""), 0xFFE0A0;
+	callfunc "F_WeepMarks";
+	questinfo_refresh;
+	end;
+}
+a4_fild02,132,158,6	duplicate(Kneeling Mourner#wf0)	Kneeling Mourner#wf1	4_F_KHELLY
+a4_fild02,268,236,2	duplicate(Kneeling Mourner#wf0)	Kneeling Mourner#wf2	4_F_KHELLY
+
+// Four Clerks: eight stones, two for each charge, and only one of the two can't have done it. The even ones are the
+// clerks', and A4Clerks has a bit for each of those.
+a4_fild02,164,322,4	script	Headstone#wf0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "^777777HE " + .Did$[.@k / 2] + ".^000000";
+	mes .Lies$[.@k];
+	if (checkquest(94028) != 1)
+		close;
+	if (!(.@k % 2) && A4Clerks & 1 << .@k / 2) {
+		mes .@k == 6 ? "The blossom lies on the edge of the hole." : "There's a willow blossom on it, and it hasn't " +
+			"wilted.";
+		close;
+	}
+	if (!A4Blossoms) {
+		mes "^777777(You have no willow blossom to lay on it.)^000000";
+		close;
+	}
+	next;
+	if (select("Lay a blossom on it:Leave it") == 2)
+		close;
+	if (.@k % 2) {
+		close2;
+		dispbottom "The wind takes the blossom off again and puts it back in your hand. Behind you somebody starts " +
+			"to sob. Not this one, then.", 0xFFAA66;
+		if (@gravewidow && unitexists(@gravewidow))
+			end;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		areamonster .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, "--ja--", 31346, 1;
+		@gravewidow = $@mobid[0];
+		setunitdata @gravewidow, UMOB_ATKRANGE, 1;
+		unitattack @gravewidow, getcharid(3);
+		end;
+	}
+	A4Blossoms--;
+	A4Clerks |= 1 << .@k / 2;
+	.@n = callfunc("F_BitCount", A4Clerks);
+	if (.@k == 6)
+		mes "There's nobody to lay it on. The grave is ^0000FFopen^000000, and empty. Something has dug it up from " +
+			"outside, in a hurry, and dragged what was in it away to the east. There are paw prints.";
+	else
+		mes "You lay it down. For a moment it's so quiet that you can hear somebody, somewhere, " +
+			(.@k == 4 ? "say thank you. It's the first thing he's ever said." : "stop crying.");
+	close2;
+	dispbottom "Four Clerks: " + .@n + " of 4." + (.@n == 4 ? " Tell Keeper Isaura." : ""), 0xFFE0A0;
+	callfunc "F_WeepMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	setarray .Did$, "TOOK THE LIGHT", "RAN", "TALKED", "SIGNED";
+	setarray .Lies$, "A white stick leans on the stone. Its tip is worn down to nothing.",
+		"Seven candle stubs, burned down to the end, and a book with its corner turned down.",
+		"One boot. Only the one. And next to it a crutch, with a ribbon on it.",
+		"A pair of boots, worn through from heel to toe.",
+		"A slate, and a bit of chalk on a string. On the slate: GOOD MORNING.",
+		"A brass bell. Somebody has taken the clapper out of it.",
+		"A pen. There are teeth marks all along it.",
+		"A pen, and on the stone a black thumbprint.";
+	end;
+}
+a4_fild02,176,308,4	duplicate(Headstone#wf0)	Headstone#wf1	CLEAR_NPC
+a4_fild02,188,332,4	duplicate(Headstone#wf0)	Headstone#wf2	CLEAR_NPC
+a4_fild02,218,310,4	duplicate(Headstone#wf0)	Headstone#wf3	CLEAR_NPC
+a4_fild02,232,330,4	duplicate(Headstone#wf0)	Headstone#wf4	CLEAR_NPC
+a4_fild02,244,314,4	duplicate(Headstone#wf0)	Headstone#wf5	CLEAR_NPC
+a4_fild02,260,336,4	duplicate(Headstone#wf0)	Headstone#wf6	CLEAR_NPC
+a4_fild02,272,318,4	duplicate(Headstone#wf0)	Headstone#wf7	CLEAR_NPC
+
+//===== The island ===========================================
+// The light comes for whoever reaches for it: 20 minutes after it last went out, at once for 15 River Mist, and for a
+// quest (94031) without a wait.
+a4_fild02,197,216,4	script	The Light	4_NFWISP,{
+	if ($@WeepLight || $@WeepReached) {
+		mes "It isn't here. It's right behind you.";
+		close;
+	}
+	mes "A lantern, standing in the reeds. There's no oil in it, and no wick. It's very bright, and it seems " +
+		"^0000FFpleased^000000.";
+	.@wait = $@WeepLightRest - gettimetick(2);
+	if (.@wait > 0 && !(checkquest(94031) == 1 && checkquest(94031, HUNTING) != 2)) {
+		mes "^777777(It's only a lantern for another " + callfunc("F_InsertPlural", (.@wait + 59) / 60, "minute") +
+			", or wakes at once for 15 " + getitemname(60147) + ". You have " + F_Have(60147) + ".)^000000";
+		if (F_Have(60147) < 15)
+			close;
+		.@pays = true;
+	}
+	next;
+	if (select(.@pays ? "Pour 15 " + getitemname(60147) + " into it" : "Reach for it", "Leave it alone") == 2)
+		close;
+	close2;
+	if ($@WeepLight || $@WeepReached)
+		end;
+	if (.@pays)
+		F_Take(60147, 15);
+	$@WeepReached = true;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94031) == 1 && checkquest(94031, HUNTING) != 2";
+	end;
+}
+
+// What the Barghest brought here (A4Coat).
+a4_fild02,189,216,4	script	Coat in the Reeds	CLEAR_NPC,{
+	if (checkquest(94031) == 2) {
+		mes "The reeds are flattened where somebody lay. Isaura has come for him.";
+		close;
+	}
+	mes "A clerk's coat, soaked through, with a clerk in it. Both sleeves are sewn shut.";
+	if (checkquest(94031) != 1)
+		close;
+	if (A4Coat) {
+		mes "^777777(You have what was in the lining. Keeper Isaura will want to see it.)^000000";
+		close;
+	}
+	mes "Somebody has been through his pockets before you, and very neatly: everything that was in them is laid out " +
+		"in a row, by size. But they didn't look in the ^0000FFlining^000000.";
+	next;
+	mes "In the lining there's half a ^0000FFpage^000000, with a signature on it. The other half has been cut off " +
+		"along a ruler, and somebody has forgotten their bookmark: a ferry ticket. \"One way, and a hatbox. " +
+		"^0000FFB.^000000\"";
+	close2;
+	A4Coat = true;
+	dispbottom "The Light: you have what Sumner sewed into his coat." +
+		(checkquest(94031, HUNTING) == 2 ? " Tell Keeper Isaura." : " Now for the light."), 0xFFE0A0;
+	callfunc "F_WeepMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94031) == 1 && !A4Coat";
+	end;
+}
+
+//===== Corran ===============================================
+// Willow Wood (94032, A4Wood): branches from Grief Willows that go down within 5 seconds (F_WeepWood).
+a4_fild02,128,238,6	script	Corran	1_M_SMITH,{
+	mes "[Corran]";
+	if (checkquest(94032) == 1 && A4Wood >= 12) {
+		callfunc "F_SideDone", 94032, "#HeathLegacy", 128, 100, "Willow Wood";
+		callfunc "F_GetUnique", 61815;	// Corran's Coffin Nail
+		getexp 210000, 180000;
+		questinfo_refresh;
+		mes "Twelve, and straight as a prayer. That's two coffins and a ^0000FFcradle^000000. People always look at " +
+			"me when I say that. I make cradles, too. It's the same wood. It's just a different day.";
+		mes "Here, have a nail. Best thing I make. Nobody's ever come back out. ^777777(It's unidentified: a " +
+			"Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94032) == 1) {
+		mes "You have " + A4Wood + " of 12. Quickly, mind. ^0000FFFive seconds^000000. They clench when they're " +
+			"hurt, and then you can't get a plank out of them.";
+		close;
+	}
+	if (checkquest(94032) == 2) {
+		mes "I've got the measure of you, by the way. No, it's nothing. I do it with everybody.";
+		close;
+	}
+	mes "Coffins. Plain, plain with handles, and ^0000FFexpensive^000000, which is the plain one with handles.";
+	if (BaseLevel < 74)
+		close;
+	next;
+	mes "[Corran]";
+	mes "I've run out of willow. And I'm a carpenter, not a fighter: when I go at one with the saw, it sees me " +
+		"coming. Then it ^0000FFclenches^000000, and the wood's nothing but knots.";
+	mes "It has to be over before it knows. Five seconds from the first blow. I'd want ^0000FFtwelve^000000 branches.";
+	next;
+	if (select("I'll get you twelve:Not now") == 2)
+		close;
+	A4Wood = 0;
+	setquest 94032;
+	questinfo_refresh;
+	mes "[Corran]";
+	mes "They stand just west of here. And if it's bothering you: no. They ^0000FFweren't^000000 people. I asked.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 74 && checkquest(94032) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94032) == 1 && A4Wood >= 12";
+	end;
+}
+
+//===== Hester ===============================================
+// The Last Letter (94033, A4Letter): its four pages can be read around the ring, and only with Sorrow (S_Page).
+a4_fild02,274,210,2	script	Hester	4_F_HUGRANMA,{
+	mes "[Hester]";
+	if (checkquest(94033) == 1 && A4Letter >= 4) {
+		callfunc "F_SideDone", 94033, "#HeathLegacy", 256, 100, "The Last Letter";
+		callfunc "F_GetUnique", 61816;	// Hester's Shawl
+		getexp 210000, 180000;
+		questinfo_refresh;
+		mes "He took it? Out of your ^0000FFhand^000000? He never could wait for the post.";
+		mes "^777777She looks at the water for a while.^000000 The goose, I expect. He'll have wanted to know about " +
+			"the goose.";
+		next;
+		mes "[Hester]";
+		mes "I don't think I need this anymore. It's the one I came in. It's very warm, and I've been too warm in it " +
+			"for a year. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94033) == 1) {
+		mes "You've read " + A4Letter + " of the 4. He used to walk this way around: the gate, the willows, the " +
+			"bridge, and then down to the causeway. Your map has it.";
+		mes "And it's ^0000FFblank^000000 if you aren't sad enough. It's very good ink.";
+		close;
+	}
+	if (checkquest(94033) == 2) {
+		mes "I'm going home. I've said so since Tuesday. But it's a nice view, isn't it, now that nobody's in it.";
+		close;
+	}
+	mes "I've got as far as this stone. I've got as far as this stone every day since ^0000FFspring^000000.";
+	if (BaseLevel < 74)
+		close;
+	next;
+	mes "[Hester]";
+	mes "My husband's in there. In the pool. He saw a ^0000FFlight^000000 on. And I've written him a letter, and I " +
+		"can't take it to him, because then I'll have taken it to him.";
+	mes "You could. You'd have to read it to him on the way. He liked to be read to.";
+	next;
+	if (select("I'll take it:Not now") == 2)
+		close;
+	A4Letter = 0;
+	setquest 94033;
+	callfunc "F_WeepMarks";
+	questinfo_refresh;
+	mes "[Hester]";
+	mes "Four pages, in four places, all the way around: that's how we used to walk. And you need ^0000FFtwo^000000 " +
+		"Sorrow with you, or there's nothing on the paper. I cried on it, you see. It only shows to people who have.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 74 && checkquest(94033) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94033) == 1 && A4Letter >= 4";
+	end;
+}
+
+//===== Two chests ===========================================
+// At the lane's dead end and on the island. Each opens once for each character (A4WeepBox).
+a4_fild02,368,118,4	script	Kennel	4_TREASURE_BOX,{
+	mes "[Kennel]";
+	if (A4WeepBox & 1) {
+		mes "A bone, a slipper, and a good smell of dog.";
+		if (gettimetick(2) >= $@WeepDogRest)
+			close;
+		mes "^777777(The Barghest comes back in " +
+			callfunc("F_InsertPlural", ($@WeepDogRest - gettimetick(2) + 59) / 60, "minute") + ", or at once if you " +
+			"lay 10 " + getitemname(60146) + " in here. You have " + F_Have(60146) + ".)^000000";
+		if (F_Have(60146) < 10)
+			close;
+		next;
+		if (select("Lay 10 " + getitemname(60146) + " in it:Leave it") == 2 || gettimetick(2) >= $@WeepDogRest)
+			close;
+		F_Take(60146, 10);
+		$@WeepDogRest = 0;
+		mes "You shake it out and tuck it in at the corners. Out in the lane, something pricks up its ears.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60146, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4WeepBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60146, 10;	// Black Crepe
+	mes "A box on its side, lined with black cloth. Somebody has chewed a ^0000FFname^000000 into the edge of it. It " +
+		"says BISCUIT.";
+	close;
+}
+
+a4_fild02,204,207,4	script	Drowned Chest	4_TREASURE_BOX,{
+	mes "[Drowned Chest]";
+	if (A4WeepBox & 2) {
+		mes "Water, and a very small fish that seems to live here now.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60147, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4WeepBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	getitem 60147, 10;	// River Mist
+	mes "What people had in their pockets when they walked in. Keys, mostly. Every one of them meant to go " +
+		"^0000FFhome^000000 again.";
+	close;
+}

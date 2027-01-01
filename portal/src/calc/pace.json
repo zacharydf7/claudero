@@ -151,9 +151,9 @@
    "band": "act4",
    "job": "Hunter",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 11.92,
-   "median": 11.92,
-   "p90": 11.92
+   "sure": 11.82,
+   "median": 11.82,
+   "p90": 11.82
   },
   {
    "item": 61161,
@@ -162,9 +162,9 @@
    "band": "act4",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.62,
-   "median": 6.62,
-   "p90": 6.62
+   "sure": 6.57,
+   "median": 6.57,
+   "p90": 6.57
   },
   {
    "item": 61164,
@@ -173,9 +173,9 @@
    "band": "act4",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.57,
-   "median": 14.57,
-   "p90": 14.57
+   "sure": 14.45,
+   "median": 14.45,
+   "p90": 14.45
   },
   {
    "item": 61167,
@@ -184,9 +184,9 @@
    "band": "act4",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 13.24,
-   "median": 13.24,
-   "p90": 13.24
+   "sure": 13.13,
+   "median": 13.13,
+   "p90": 13.13
   },
   {
    "item": 61161,
@@ -4347,56 +4347,56 @@
    "name": "Widow's Mourning Veil",
    "kind": "exclusive",
    "source": "Weeping Widow (L76), 0.10% a kill, farming a4_fild02",
-   "median": 5.18,
-   "p90": 17.21
+   "median": 4.57,
+   "p90": 15.2
   },
   {
    "item": 61395,
    "name": "Riverbed Pendant",
    "kind": "exclusive",
    "source": "River Wraith (L77), 0.10% a kill, farming a4_fild02",
-   "median": 5.92,
-   "p90": 19.66
+   "median": 5.72,
+   "p90": 18.99
   },
   {
    "item": 61396,
    "name": "Willow-Bark Mail",
    "kind": "exclusive",
-   "source": "Grief Willow (L75), 0.10% a kill, farming a4_fild02",
-   "median": 5.92,
-   "p90": 19.66
+   "source": "Grief Willow (L75), 0.10% a kill, 20 on a respawn timer",
+   "median": 1.16,
+   "p90": 3.84
   },
   {
    "item": 61397,
    "name": "Pilgrim's Morning Star",
    "kind": "exclusive",
    "source": "Mire Pilgrim (L76), 0.10% a kill, farming a4_fild02",
-   "median": 5.4,
-   "p90": 17.95
+   "median": 2.86,
+   "p90": 9.5
   },
   {
    "item": 61398,
    "name": "Sorrowing Stiletto",
    "kind": "exclusive",
    "source": "Lady of Sorrows (L78), 0.10% a kill, farming a4_fild02",
-   "median": 31.08,
-   "p90": 103.23
+   "median": 28.59,
+   "p90": 94.97
   },
   {
    "item": 61399,
    "name": "Barghest Fang",
    "kind": "exclusive",
-   "source": "Barghest (L77), 2.00% a kill, 1 on a respawn timer",
-   "median": 6.42,
-   "p90": 20.9
+   "source": "Barghest (L77), 2.00% a kill, once a run",
+   "median": 2.58,
+   "p90": 8.39
   },
   {
    "item": 61400,
    "name": "Mirelight Bow",
    "kind": "exclusive",
-   "source": "Will-o'-the-Mire (L78), 2.00% a kill, 1 on a respawn timer",
-   "median": 9.33,
-   "p90": 30.4
+   "source": "Will-o'-the-Mire (L78), 2.50% a kill, once a run",
+   "median": 2.06,
+   "p90": 6.7
   },
   {
    "item": 61401,
@@ -6438,6 +6438,38 @@
    "p90": 20.9
   },
   {
+   "item": 61813,
+   "name": "Black Dog Cloak",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61814,
+   "name": "Mire-Light Lantern",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61815,
+   "name": "Corran's Coffin Nail",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61816,
+   "name": "Hester's Shawl",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6881,17 +6913,17 @@
   },
   {
    "band": "act4",
-   "perHour": 18.88,
+   "perHour": 19.03,
    "chase": {
     "price": 475,
-    "hours": 34.23
+    "hours": 33.84
    },
    "sources": {
     "shards": 6.28,
-    "bestiary": 4.81,
-    "album": 2.42,
-    "collection": 0.6,
-    "bounties": 4.78
+    "bestiary": 4.85,
+    "album": 2.55,
+    "collection": 0.59,
+    "bounties": 4.77
    }
   },
   {
@@ -6899,7 +6931,7 @@
    "perHour": 17.17,
    "chase": {
     "price": 525,
-    "hours": 43.14
+    "hours": 43.15
    },
    "sources": {
     "shards": 6,
@@ -6911,10 +6943,10 @@
   },
   {
    "band": "emberfall",
-   "perHour": 18.09,
+   "perHour": 18.08,
    "chase": {
     "price": 525,
-    "hours": 40.12
+    "hours": 40.13
    },
    "sources": {
     "shards": 6.15,
@@ -7004,7 +7036,7 @@
    "perHour": 23.14,
    "chase": {
     "price": 675,
-    "hours": 37.22
+    "hours": 37.21
    },
    "sources": {
     "shards": 5.64,
@@ -7019,7 +7051,7 @@
    "perHour": 24.57,
    "chase": {
     "price": 675,
-    "hours": 34.5
+    "hours": 34.49
    },
    "sources": {
     "shards": 5.98,
