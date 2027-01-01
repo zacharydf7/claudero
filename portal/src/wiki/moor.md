@@ -77,8 +77,9 @@ The Spice Chest is hidden, and opens once for each character:
 At 153, 193, behind the eldest's house. There's a Bronze Key and 10 Cleaver Shards in it.
 :::
 
-:::spoiler The Treasure Chest
-At 111, 284, at 194, 23, at 29, 127, at 282, 189, at 73, 211, at 25, 35 or at 34, 183.
+:::spoiler The Treasure Chests
+- One is at 111, 284, at 194, 23, at 29, 127 or at 282, 189.
+- The other is at 73, 211, at 25, 35 or at 34, 183.
 
-It moves between these spots at midnight, and fills again. It takes a Gold Key.
+They move between these spots at midnight, and fill again. Each takes a Gold Key.
 :::

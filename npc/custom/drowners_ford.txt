@@ -1,0 +1,550 @@
+//===== Drowner's Ford =======================================
+//= What happens at Drowner's Ford (a4_ford, act4.txt, #280), where the river between the Weeping Fields and the sea is
+//= cut up by channels too deep to stand in:
+//= - Deep water holds on to whoever is in it: they're slowed, and lose HP every second.
+//= - The ferry posts take somebody across at once, for a Ferry Obol.
+//= - Mudlarks pick up what lies around, and run for the nearest burrow with it (Bolts in mob_db.yml, src/map/bolt.hpp).
+//= - Ladies of Sorrows look away from the middle of their bend, and curse whoever comes at them from behind.
+//= - The Toll-Keeper, who takes every Obol on you, and hits harder for each.
+//= - Imke Teale: Passage for Two (94043), The Locket (94044).
+//= - The Alms Box, on the sandbar.
+//= The monsters' big blows are in act4_blows.txt.
+//============================================================
+
+//===== The map ==============================================
+// $@FordPaid is how many Obols the Toll-Keeper has on him.
+-	script	DrownersFord	-1,{
+OnInit:
+	.Map$ = "a4_ford";
+	// The river: how many percent longer a step takes in it, and how much of their Max HP a swimmer loses a second. The
+	// Bell Pool is shallow.
+	.Slows = 100;
+	.Drowns = 12;
+	setarray .Pool, 152, 72, 21;
+	// Without the ferry, nobody stays on the sandbar or in the sea around it: how far north and how wide that sea is,
+	// how far north the shore across from it ends, and where the jetty is that they're put back on
+	setarray .Sea, 36, 120, 180;
+	.Shore = 33;
+	setarray .Jetty, 150, 51;
+	// Where each ferry post puts people down on its own side of the channel. 0 and 1 are a pair, and so on.
+	setarray .LandX, 228, 203, 103, 77, 200, 183, 150, 150, 150, 148, 150, 150, 99, 72;
+	setarray .LandY, 150, 150, 162, 160, 260, 238, 122, 96, 219, 193, 51, 25, 73, 74;
+	for (.@k = 0; .@k < 8; .@k++) {
+		getmapxy .@m$, .@x, .@y, BL_NPC, "Burrow#ford" + .@k;
+		mobhole .Map$, .@x, .@y;
+	}
+	// The Willow Bend, where the Ladies of Sorrows look away from its middle
+	setarray .Bend, 150, 232, 46, 28;
+	.CurseFor = 5000;
+	// The Toll-Keeper: how often he holds his hand out, for how long and how near, how many Obols he can hold and what
+	// each does for him, and how long the Shades he calls stay when he has nobody to fight
+	.AskFirst = 8;
+	.AskEvery = 20;
+	.AskIn = 3;
+	.AskReach = 3;
+	.PaidMost = 30;
+	.PaidHits = 3;
+	.PaidTakes = 1;
+	.BrokeHurt = 12;
+	.Shades = 3;
+	.ShadesStay = 30;
+	initnpctimer;
+	end;
+
+// The river is quick, so it gets its due twice a second.
+OnTimer500:
+	callsub S_River;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	callsub S_River;
+	callsub S_Keeper;
+	callsub S_Ladies;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player: the blows of what's near them. They take turns, so the Toll-Keeper's pole
+// gets to go first.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.Keeper)
+		callfunc "F_Blow", .Keeper;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callfunc "F_Blow", .@gids[.@i];
+	return;
+
+// S_River: half a second of the river, for everybody in it.
+S_River:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Swims;
+		detachrid;
+	}
+	return;
+
+// S_Swims: the same for the attached player. @fordferry is set for whoever a ferry post has put on the sandbar.
+S_Swims:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.@y > .Sea[0] || .@x < .Sea[1] || .@x > .Sea[2])
+		@fordferry = false;
+	else if (!@fordferry && (.@y < .Shore || checkcell(.Map$, .@x, .@y, cell_chkwater))) {
+		unitslide getcharid(3), .Jetty[0], .Jetty[1];
+		dispbottom "The current turns you around and puts you ashore by the ferry post. Only the ferry gets to the " +
+			"sandbar.", 0x99CCFF;
+		return;
+	}
+	if (!checkcell(.Map$, .@x, .@y, cell_chkwater) || distance(.@x, .@y, .Pool[0], .Pool[1]) <= .Pool[2]) {
+		@fordswims = false;
+		return;
+	}
+	if (isequipped(61821))	// The First Obol
+		return;
+	if (!@fordswims)
+		dispbottom "The river has hold of you. In deep water you move at half your speed and lose " + .Drowns +
+			"% of your Max HP every second. Get to the bank. A ferry post takes you across at once for a Ferry Obol, " +
+			"and every channel has a gravel bar somewhere.", 0x99CCFF;
+	@fordswims = true;
+	sc_start SC_SLOWDOWN, 1000, .Slows, 10000, SCSTART_NOAVOID;
+	specialeffect2 EF_WATERBALL2;
+	percentheal -callfunc("F_Marked", .Drowns / 2), 0;
+	return;
+
+//===== Ladies of Sorrows ====================================
+// S_Ladies: a second of them. One that nobody has touched looks outward, and .Faces<GID> is where, plus 1.
+// Whoever wakes her from behind is cursed.
+S_Ladies:
+	.@n = getareaunits(BL_MOB, .Map$, .Bend[0] - .Bend[2], .Bend[1] - .Bend[3], .Bend[0] + .Bend[2],
+		.Bend[1] + .Bend[3], .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@her;
+		if (.@her[UMOB_MOBID] != 31350 || .@her[UMOB_HP] <= 0)
+			continue;
+		.@faced = getd(".Faces" + .@gid);
+		if (!.@her[UMOB_TARGETID] && .@her[UMOB_HP] == .@her[UMOB_MAXHP]) {
+			.@faces = callfunc("F_Dir", .@her[UMOB_X] - .Bend[0], .@her[UMOB_Y] - .Bend[1]);
+			if (.@her[UMOB_LOOKDIR] != .@faces)
+				setunitdata .@gid, UMOB_LOOKDIR, .@faces;
+			setd ".Faces" + .@gid, .@faces + 1;
+			continue;
+		}
+		.@aid = .@her[UMOB_TARGETID];
+		if (!.@faced || !.@aid)
+			continue;
+		setd ".Faces" + .@gid, 0;
+		if (getunittype(.@aid) != BL_PC)
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		if (callfunc("F_Ahead", .@her[UMOB_X], .@her[UMOB_Y], .@faced - 1, .@x, .@y))
+			continue;
+		sc_start SC_CURSE, .CurseFor, 1, 10000, SCSTART_NORATEDEF, .@aid;
+		unittalk .@gid, "Lady of Sorrows : You could have said something.";
+		attachrid .@aid;
+		dispbottom "You came at her from behind, and she has cursed you. Walk around a Lady until she can see you, " +
+			"and start from there.", 0xFFAA66;
+		detachrid;
+	}
+	return;
+
+//===== The Toll-Keeper ======================================
+// S_Keeper: a second of him. He holds his hand out (.AskAt is when he closes it), and from half his HP on he has
+// Ferryman's Shades with him.
+S_Keeper:
+	.@last = .Keeper;
+	.Keeper = callfunc("F_Boss", .Map$, 31716, .@last);
+	if (.Keeper)
+		getunitdata .Keeper, .@him;
+	if (.Keeper != .@last || .@him[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.AskAt = .Called = $@FordPaid = 0;
+		.AskNext = .Now + .AskFirst;
+		callsub S_Counts;
+	}
+	if (.@him[UMOB_HP] <= 0)
+		return;
+	if (.AskAt) {
+		if (.Now < .AskAt)
+			return;
+		.AskAt = 0;
+		setunitdata .Keeper, UMOB_MODE, getmonsterinfo(31716, MOB_MODE);
+		callsub S_Takes, .@him[UMOB_X], .@him[UMOB_Y];
+		return;
+	}
+	if (!.@him[UMOB_TARGETID]) {
+		.AskNext = .Now + .AskFirst;
+		if (.Called && .Now >= .Fought + .ShadesStay) {
+			callfunc "F_BroodLeft", .Keeper, true;
+			.Called = false;
+		}
+		return;
+	}
+	.Fought = .Now;
+	if (!.Called && .@him[UMOB_HP] * 2 <= .@him[UMOB_MAXHP]) {
+		.Called = true;
+		unittalk .Keeper, "Toll-Keeper : Lads! Get this one off my ford!";
+		callfunc "F_BroodCall", .Keeper, .Map$, 31351, .Shades;
+		copyarray .@shades, $@mobid, .Shades;
+		for (.@i = 0; .@i < .Shades; .@i++)
+			callfunc "F_Lesser", .@shades[.@i], 50;
+	}
+	if (.Now < .AskNext || $@FordPaid >= .PaidMost)
+		return;
+	.AskNext = .Now + .AskEvery;
+	.AskAt = .Now + .AskIn;
+	callfunc "F_BossHold", .Keeper;
+	unittalk .Keeper, "Toll-Keeper : Everything you've got on you. Hands where I can see them.";
+	specialeffect EF_MAXPOWER, AREA, .Keeper;
+	return;
+
+// S_Takes <x>, <y>: he closes his hand. Whoever is within reach pays him every Ferry Obol on them, and whoever has none
+// gets the pole.
+S_Takes:
+	.@had = $@FordPaid;
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - .AskReach, getarg(1) - .AskReach, getarg(0) + .AskReach,
+		getarg(1) + .AskReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		.@pays = countitem(60882);
+		if (.@pays > .PaidMost - $@FordPaid)
+			.@pays = .PaidMost - $@FordPaid;
+		if (Hp <= 0) {
+			detachrid;
+			continue;
+		}
+		if (!countitem(60882)) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (.@x != getarg(0) || .@y != getarg(1))
+				pushpc callfunc("F_Dir", .@x - getarg(0), .@y - getarg(1)), 5;
+			callfunc "F_Struck", .@aids[.@i], .BrokeHurt, "You have no Obols on you, and he doesn't give credit. " +
+				"When he holds his hand out, get " + (.AskReach + 1) + " cells away.";
+			continue;
+		}
+		if (.@pays > 0) {
+			delitem 60882, .@pays;
+			$@FordPaid += .@pays;
+			dispbottom "The Toll-Keeper takes " + callfunc("F_InsertPlural", .@pays, "Ferry Obol") + " from you. " +
+				"When he dies, he drops twice what he was paid.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	if ($@FordPaid == .@had) {
+		if (!.@n)
+			unittalk .Keeper, "Toll-Keeper : Nobody? I can wait.";
+		return;
+	}
+	callsub S_Counts;
+	specialeffect EF_STEAL, AREA, .Keeper;
+	unittalk .Keeper, "Toll-Keeper : " + ($@FordPaid < .PaidMost ? "That'll do. For now." :
+		"That's my pockets full. Now get off my ford.");
+	mapannounce .Map$, "The Toll-Keeper has " + callfunc("F_InsertPlural", $@FordPaid, "Obol") + " on him. He hits " +
+		$@FordPaid * .PaidHits + "% harder and takes " + $@FordPaid * .PaidTakes + "% less damage.", bc_map, 0xE0C080;
+	return;
+
+// S_Counts: what his Obols do for him, his pole's sweep included.
+S_Counts:
+	$@BlowMore[inarray($@BlowMob, 31716)] = $@FordPaid * .PaidHits;
+	if (!.Keeper)
+		return;
+	setunitdata .Keeper, UMOB_ATKMIN, getmonsterinfo(31716, MOB_ATKMIN) * (100 + $@FordPaid * .PaidHits) / 100;
+	setunitdata .Keeper, UMOB_ATKMAX, getmonsterinfo(31716, MOB_ATKMAX) * (100 + $@FordPaid * .PaidHits) / 100;
+	setunitdata .Keeper, UMOB_DAMAGETAKEN, 100 - $@FordPaid * .PaidTakes;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_FordMarks";
+	end;
+}
+
+// The marks: a Revenant's line, and where a Siren's toll lands (F_Blow in act4_blows.txt)
+a4_ford,1,1,0	script	#a4_fordline0	HIDDEN_NPC,{
+	end;
+}
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordline1	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordline2	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot0	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot1	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot2	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot3	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot4	HIDDEN_NPC
+a4_ford,1,1,0	duplicate(#a4_fordline0)	#a4_fordspot5	HIDDEN_NPC
+
+// F_FordKill: a hook of killhook.txt. The Toll-Keeper drops twice what he was paid, and a Mudlark that was carrying
+// something may have Imke Teale's locket (94044): one in five has, and the fifth one always does.
+function	script	F_FordKill	{
+	if (strcharinfo(3) != "a4_ford")
+		return;
+	if (getarg(0) == 31716) {
+		if ($@FordPaid)
+			makeitem 60882, $@FordPaid * 2, "a4_ford", getarg(1), getarg(2);
+		$@FordPaid = 0;
+		return;
+	}
+	if (getarg(0) != 31715)
+		return;
+	getunitdata killedgid, .@mudlark;
+	if (!.@mudlark[UMOB_LOOT])
+		return;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		attachrid getelementofarray(getarg(4), .@i);
+		if (checkquest(94044) != 1 || A4Locket >= 5)
+			continue;
+		A4Locket = rand(5) ? A4Locket + 1 : 5;
+		if (A4Locket < 5) {
+			dispbottom "The Locket: no locket on this one. " + callfunc("F_InsertPlural", A4Locket, "Mudlark") +
+				" caught with something so far. The fifth has it for certain.", 0xFFE0A0;
+			continue;
+		}
+		specialeffect2 EF_BLESSING;
+		dispbottom "The Locket: this one had it. Take it to Imke Teale (160, 157).", 0xFFE0A0;
+		callfunc "F_FordMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_FordMarks: what the attached player looks for at the ford, on their minimap: the burrows, for The Locket.
+function	script	F_FordMarks	{
+	if (strcharinfo(3) == "a4_ford")
+		callfunc "F_SpotMarks", "Burrow#ford", 8, checkquest(94044) == 1 && A4Locket < 5 ? 255 : 0, 690, 0xFFE0A0;
+	return;
+}
+
+//===== The ferry posts ======================================
+a4_ford,226,150,4	script	Ferry Post#ford0	2_BOARD1,{
+	// The other one of its pair
+	.@k = atoi(replacestr(strnpcinfo(2), "ford", "")) ^ 1;
+	if (!countitem(60882)) {
+		dispbottom "\"One Ferry Obol a head, and no credit.\" Every monster here has some on it. " + (.@k == 11 ?
+			"Nothing else gets to the sandbar." : "Without one, there's the gravel bar on your map, or the river."),
+			0x99CCFF;
+		end;
+	}
+	delitem 60882, 1;
+	@fordferry = .@k == 11;
+	unitslide getcharid(3), getelementofarray(getvariableofnpc(.LandX, "DrownersFord"), .@k),
+		getelementofarray(getvariableofnpc(.LandY, "DrownersFord"), .@k);
+	specialeffect2 EF_WATERBALL2;
+	dispbottom "The boat goes across by itself. You have " + callfunc("F_InsertPlural",
+		countitem(60882), "Ferry Obol") + " left.", 0x99CCFF;
+	end;
+}
+a4_ford,205,150,4	duplicate(Ferry Post#ford0)	Ferry Post#ford1	2_BOARD1
+a4_ford,101,162,4	duplicate(Ferry Post#ford0)	Ferry Post#ford2	2_BOARD1
+a4_ford,79,160,4	duplicate(Ferry Post#ford0)	Ferry Post#ford3	2_BOARD1
+a4_ford,199,258,4	duplicate(Ferry Post#ford0)	Ferry Post#ford4	2_BOARD1
+a4_ford,184,240,4	duplicate(Ferry Post#ford0)	Ferry Post#ford5	2_BOARD1
+a4_ford,150,120,4	duplicate(Ferry Post#ford0)	Ferry Post#ford6	2_BOARD1
+a4_ford,150,98,4	duplicate(Ferry Post#ford0)	Ferry Post#ford7	2_BOARD1
+a4_ford,150,217,4	duplicate(Ferry Post#ford0)	Ferry Post#ford8	2_BOARD1
+a4_ford,148,195,4	duplicate(Ferry Post#ford0)	Ferry Post#ford9	2_BOARD1
+a4_ford,150,49,4	duplicate(Ferry Post#ford0)	Ferry Post#ford10	2_BOARD1
+a4_ford,150,27,4	duplicate(Ferry Post#ford0)	Ferry Post#ford11	2_BOARD1
+a4_ford,97,73,4	duplicate(Ferry Post#ford0)	Ferry Post#ford12	2_BOARD1
+a4_ford,74,74,4	duplicate(Ferry Post#ford0)	Ferry Post#ford13	2_BOARD1
+
+//===== The burrows ==========================================
+a4_ford,262,116,0	script	Burrow#ford0	4_CRACK,{
+	mes "A hole in the bank, worn smooth. Something in there is going through its things, and it goes very quiet " +
+		"when your shadow falls across the opening.";
+	mes "^777777(Mudlarks run for the nearest burrow with whatever they've picked up, and then it's gone. Kill one " +
+		"on the way, and it drops everything.)^000000";
+	close;
+}
+a4_ford,254,192,0	duplicate(Burrow#ford0)	Burrow#ford1	4_CRACK
+a4_ford,188,142,0	duplicate(Burrow#ford0)	Burrow#ford2	4_CRACK
+a4_ford,112,178,0	duplicate(Burrow#ford0)	Burrow#ford3	4_CRACK
+a4_ford,182,62,0	duplicate(Burrow#ford0)	Burrow#ford4	4_CRACK
+a4_ford,150,262,0	duplicate(Burrow#ford0)	Burrow#ford5	4_CRACK
+a4_ford,62,229,0	duplicate(Burrow#ford0)	Burrow#ford6	4_CRACK
+a4_ford,38,98,0	duplicate(Burrow#ford0)	Burrow#ford7	4_CRACK
+
+//===== Imke Teale ===========================================
+// Passage for Two (94043) and The Locket (94044). A4Locket counts the Mudlarks caught with something, and is 5 once one
+// of them had it.
+a4_ford,160,157,4	script	Imke Teale	4_F_CHNDOCTOR,{
+	mes "[Imke Teale]";
+	if (checkquest(94043) == 1) {
+		if (F_Have(60882) < 20) {
+			mes "Twenty. He won't take ^0000FFteeth^000000, I asked. Everything that walks along this river has an " +
+				"Obol on it somewhere. It's what they were buried with.";
+			mes "^777777(You have " + F_Have(60882) + ". Mind the Toll-Keeper on the west bank: he takes every one " +
+				"you carry.)^000000";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		F_Take(60882, 20);
+		completequest 94043;
+		getexp 150000, 125000;
+		getitem 60147, 8;	// River Mist
+		questinfo_refresh;
+		mes "Eighteen, nineteen. Twenty. ^777777She has a sock for them.^000000 You're very kind. I'd say he would " +
+			"have liked you, but he didn't like anybody. He liked ^0000FFme^000000.";
+		next;
+		mes "[Imke Teale]";
+		mes "Right. That's me off, then. I'll just-";
+		mes "^777777She pats her collar. Then her pockets. Then her collar again.^000000";
+		next;
+		mes "[Imke Teale]";
+		mes "It was here. It was here when I started counting.";
+		close;
+	}
+	if (checkquest(94044) == 1 && A4Locket >= 5) {
+		callfunc "F_SideDone", 94044, "#HeathLegacy", 8192, 100, "The Locket";
+		callfunc "F_QuestReward", 94044, 76, 84;
+		getexp 220000, 185000;
+		getitem 60023, 1;	// Silver Key
+		questinfo_refresh;
+		mes "Don't wipe it. I'll wipe it. ^777777She opens it with her thumbnail. There's no picture inside, only " +
+			"letters.^000000";
+		next;
+		mes "[Imke Teale]";
+		mes "^0000FFJoren^000000 Teale. Joren. I'd got as far as Jorin. I've been saying him all night, and that's " +
+			"what happens, he goes soft at the edges.";
+		mes "He'd have answered to it, too. He'd have said nothing and sulked.";
+		next;
+		mes "[Imke Teale]";
+		mes "That's both of us, then. ^777777She holds the sock up, and it clinks.^000000 The ferryman said he'd " +
+			"take us over at dusk. I didn't like to ask him when he last had one.";
+		close;
+	}
+	if (checkquest(94044) == 1) {
+		mes "They only run when they're ^0000FFcarrying^000000 something. So give one something to carry. Put an " +
+			"Obol down where it can see it, and then don't let it get to its hole.";
+		mes "^777777(" + callfunc("F_InsertPlural", A4Locket, "Mudlark") + " caught with something so far. The fifth " +
+			"has the locket for certain. The burrows are on your minimap.)^000000";
+		close;
+	}
+	if (checkquest(94044) == 2) {
+		mes "Joren Teale. Joren Teale. You see? I've only got to look.";
+		callsub S_Ask;
+	}
+	if (checkquest(94043) == 2) {
+		mes "It's only a locket. It isn't silver. But it's got his ^0000FFname^000000 in it, and I've been saying it " +
+			"so I wouldn't lose it, and this morning I said it and it was wrong. It was somebody else's.";
+		mes "I can't hand in the wrong man. She ^0000FFwrites them down^000000.";
+		next;
+		mes "[Imke Teale]";
+		mes "It was one of those ^0000FFMudlarks^000000. I felt it go past. They pick up what's lying around and run " +
+			"for their holes, and what goes in there doesn't come out.";
+		next;
+		if (select("I'll catch it:Not now") == 2)
+			close;
+		A4Locket = 0;
+		setquest 94044;
+		callfunc "F_FordMarks";
+		questinfo_refresh;
+		mes "[Imke Teale]";
+		mes "There's no telling which one. So take whatever one ^0000FFruns^000000: if it isn't running, it hasn't " +
+			"got anything. If nothing's lying around, put something down. An Obol. They can't help themselves.";
+		mes "^777777(Anything that monsters drop and a shop buys will do. Drop it from your bag.)^000000";
+		close;
+	}
+	if (BaseLevel < 75) {
+		mes "Mind the water. It looks like you could stand in it.";
+		close;
+	}
+	mes "Are you going over? No. You've got feet that touch the ground.";
+	mes "^777777(" + callfunc("F_PowerLine", 77, 80) + ")^000000";
+	next;
+	mes "[Imke Teale]";
+	mes "There's a woman on the ^0000FFshore^000000 who writes down names, so nobody loses them. I'm taking her my " +
+		"husband's. That's all there is of him now, the rest was on a boat.";
+	next;
+	mes "[Imke Teale]";
+	mes "The ferryman doesn't charge me. I'm ^0000FFalive^000000. He charges for my husband. I said my husband isn't " +
+		"here, I've only got his name, and he said yes, that's the part he takes money for. ^0000FFTwenty^000000.";
+	next;
+	while (1) {
+		switch (select("I'll find you twenty Obols", "Has anybody else come through?", "Not now")) {
+		case 1:
+			setquest 94043;
+			questinfo_refresh;
+			mes "[Imke Teale]";
+			mes "Would you? I had some. There's a man on the west bank who says it's ^0000FFhis^000000 river, and he " +
+				"holds out his hand. He isn't the ferryman. He says he was the first one.";
+			mes "^777777(Every monster at the ford has Obols on it. What's in your storage counts, too.)^000000";
+			close;
+		case 2:
+			callsub S_Before;
+			break;
+		case 3:
+			close;
+		}
+	}
+
+// S_Ask: what else she can tell the attached player, until they leave.
+S_Ask:
+	next;
+	if (select("Who came through before me?:Leave") == 2)
+		close;
+	callsub S_Before;
+	close;
+
+S_Before:
+	mes "[Imke Teale]";
+	mes "A gentleman, on the ferry, sitting very straight. He had a ^0000FFhatbox^000000 on his knees. He asked the " +
+		"ferryman for a ^0000FFreceipt^000000.";
+	mes "The ferryman hasn't got any. Nobody's ever come back to ask for one. So the gentleman wrote one out " +
+		"himself, and had him sign it.";
+	next;
+	mes "[Imke Teale]";
+	mes "There was a ship lying off the landing for him, and ^0000FFfour^000000 fellows at the rail, singing. They'd " +
+		"been paid that morning. They threw me an orange.";
+	mes "I didn't like to say anything. But he was the only one of them who'd looked at the ^0000FFsky^000000.";
+	next;
+	return;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 75 && checkquest(94043) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94043) == 2 && checkquest(94044) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94043) == 1 && F_Have(60882, 1) >= 20";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94044) == 1 && A4Locket >= 5";
+	end;
+}
+
+//===== The Alms Box =========================================
+// On the sandbar, where only the ferry goes. It opens once for each character (A4FordBox).
+a4_ford,146,20,4	script	Alms Box	4_TREASURE_BOX,{
+	// It can be clicked from the shore across from it
+	if (!@fordferry) {
+		dispbottom "You can't reach it from here. Only the ferry gets to the sandbar.", 0x99CCFF;
+		end;
+	}
+	mes "[Alms Box]";
+	if (A4FordBox & 1) {
+		mes "Empty. The sea has put a shell in it.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60147, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4FordBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60147, 10;	// River Mist
+	mes "\"FOR THOSE WHO COULD NOT PAY.\" It's full, and every coin in it is a button. Somebody has put a " +
+		"^0000FFkey^000000 in as well, which was decent of them.";
+	close;
+}

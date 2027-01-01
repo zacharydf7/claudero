@@ -21363,8 +21363,8 @@ Body:
         Rate: 1
         StealProtected: true
   # Weeping Fields (npc/custom/act4.txt): their own monsters for levels 75 to 78, the fields' widows, river
-  # wraiths, grief willows and mire pilgrims and a rarer lady of sorrows and ferryman's shade (mob_avail.yml,
-  # mob_skill_db.txt), each with its own card. They share the fields with the Veiled Mourners.
+  # wraiths, grief willows and mire pilgrims, who share them with the Veiled Mourners, and Drowner's Ford's ladies of
+  # sorrows and ferryman's shades (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31346
     AegisName: A4_WEEPING_WIDOW
     Name: Weeping Widow
@@ -21582,7 +21582,9 @@ Body:
     AttackMotion: 504
     ClientAttackMotion: 432
     DamageMotion: 504
-    Ai: 04
+    Ai: 01
+    Modes:
+      NoRandomWalk: true
     Drops:
       - Item: Brigan
         Rate: 5335
@@ -21591,9 +21593,11 @@ Body:
       - Item: Mementos
         Rate: 1500
       - Item: Orleans_Gown
-        Rate: 10
+        Rate: 5
       - Item: Wool_Scarf
-        Rate: 10
+        Rate: 5
+      - Item: Ferry_Obol
+        Rate: 2000
       - Item: Black_Crepe
         Rate: 1500
       - Item: Lady_Of_Sorrows_Card
@@ -21637,19 +21641,21 @@ Body:
       - Item: White_Herb
         Rate: 1550
       - Item: Fruit_Of_Mastela
-        Rate: 120
+        Rate: 60
       - Item: Ragamuffin_Cape
-        Rate: 3
+        Rate: 1
       - Item: Bone_Wand
-        Rate: 3
+        Rate: 1
+      - Item: Ferry_Obol
+        Rate: 2000
       - Item: River_Mist
         Rate: 1500
       - Item: Ferrymans_Shade_Card
         Rate: 1
         StealProtected: true
   # Nameless Shore (npc/custom/act4.txt): its own monsters for levels 77 to 80, the shore's drowned dead, ghouls,
-  # wailing wives, shellback crawlers and salt wights and a rarer tide revenant and bell siren (mob_avail.yml,
-  # mob_skill_db.txt), each with its own card.
+  # wailing wives, shellback crawlers and salt wights, and Drowner's Ford's tide revenants and bell sirens
+  # (mob_avail.yml, mob_skill_db.txt), each with its own card.
   - Id: 31352
     AegisName: A4_DROWNED_DEAD
     Name: Brinewalker
@@ -21928,13 +21934,15 @@ Body:
       - Item: White_Herb
         Rate: 2000
       - Item: Elunium
-        Rate: 191
+        Rate: 40
       - Item: Patriotism_Marks
-        Rate: 10
-      - Item: Saber_
         Rate: 2
+      - Item: Saber_
+        Rate: 1
       - Item: Grave_Rime
-        Rate: 1500
+        Rate: 1000
+      - Item: Ferry_Obol
+        Rate: 2000
       - Item: Tide_Revenant_Card
         Rate: 1
         StealProtected: true
@@ -21955,7 +21963,7 @@ Body:
     Int: 1
     Dex: 119
     Luk: 28
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -21976,9 +21984,11 @@ Body:
       - Item: Blue_Gemstone
         Rate: 200
       - Item: Crystal_Blue
-        Rate: 45
+        Rate: 15
       - Item: Mistic_Frozen
-        Rate: 2
+        Rate: 1
+      - Item: Ferry_Obol
+        Rate: 2000
       - Item: Sea_Glass
         Rate: 1500
       - Item: Bell_Siren_Card
@@ -24198,6 +24208,104 @@ Body:
         StealProtected: true
       - Item: Bosuns_Cutlass
         Rate: 250
+  # Drowner's Ford's own (npc/custom/drowners_ford.txt, #280): the Mudlark, a thief that runs once it has something, and
+  # the Toll-Keeper, the first of the ferrymen.
+  - Id: 31715
+    AegisName: A4_MUDLARK
+    Name: Mudlark
+    Level: 77
+    Hp: 17000
+    BaseExp: 690
+    JobExp: 700
+    Attack: 280
+    Attack2: 20
+    Defense: 60
+    MagicDefense: 20
+    Str: 20
+    Agi: 60
+    Vit: 20
+    Int: 5
+    Dex: 75
+    Luk: 40
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1480
+    AttackMotion: 480
+    ClientAttackMotion: 240
+    DamageMotion: 480
+    Ai: 01
+    Modes:
+      Looter: true
+    Bolts: Loot
+    Drops:
+      - Item: Old_Frying_Pan
+        Rate: 4000
+      - Item: Solid_Shell
+        Rate: 2500
+      - Item: Glass_Bead
+        Rate: 500
+      - Item: Ferry_Obol
+        Rate: 3000
+      - Item: River_Mist
+        Rate: 1000
+      - Item: Mudlark_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31716
+    AegisName: A4_TOLL_KEEPER
+    Name: Toll-Keeper
+    Level: 80
+    Hp: 240000
+    BaseExp: 10300
+    JobExp: 8800
+    Attack: 270
+    Attack2: 60
+    Defense: 100
+    MagicDefense: 45
+    Str: 100
+    Agi: 30
+    Vit: 60
+    Int: 45
+    Dex: 90
+    Luk: 25
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1500
+    AttackMotion: 768
+    ClientAttackMotion: 384
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Ferry_Obol
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Brigan
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: River_Mist
+        Rate: 3000
+      - Item: Toll_Keeper_Card
+        Rate: 1
+        StealProtected: true
+      - Item: The_First_Obol
+        Rate: 200
   # The Ashen Cathedral's rare monsters (npc/custom/act4.txt). The Pyre Abbot strikes with fire, casts Fire Ball and
   # calls Charred Monks at half HP; the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP
   # (mob_skill_db.txt).

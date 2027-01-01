@@ -3,9 +3,9 @@
 Where the sea leaves everybody who drowned without a grave, for levels 77 to 80. They don't remember what they were called, and
 neither do you.
 
-You get here by ferry from the south of the [Weeping Fields](/guide/fields), at 184,53. You arrive in the east, next to a
-waypoint. A town somebody nailed shut is in the middle, and the doors of the Ashen Cathedral are on the north side of its
-square, at 160,207.
+You get here by ferry from the south of the [Weeping Fields](/guide/fields), at 184,53, or from [Drowner's
+Ford](/guide/ford). You arrive in the east, next to a waypoint. A town somebody nailed shut is in the middle, and the
+doors of the Ashen Cathedral are on the north side of its square, at 160,207.
 
 ## Names
 
@@ -33,8 +33,7 @@ at most one of these blows every 6 seconds.
 | [Salt Wight](/database/monsters/31356) | The salt pans, east | It swings the chain back | Get 4 cells away within 1.5 seconds, or the salt slows your attacks |
 | [Wailing Wife](/database/monsters/31354) | The old chapel yard, west | She draws breath | Step around to her side within 1.5 seconds, or you're silenced, too |
 
-You can't fully dodge the Ghouls or the Wights, however high your FLEE is. The Brinewalkers are slow. A few Tide
-Revenants and Bell Sirens are here, too.
+You can't fully dodge the Ghouls or the Wights, however high your FLEE is. The Brinewalkers are slow.
 
 ## Inkmaw
 

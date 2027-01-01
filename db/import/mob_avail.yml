@@ -864,7 +864,7 @@ Body:
   - Mob: A4_MIRE_PILGRIM
     Sprite: RAGGED_ZOMBIE
   - Mob: A4_LADY_OF_SORROWS
-    Sprite: BANSHEE
+    Sprite: BACSOJIN_
   - Mob: A4_FERRYMANS_SHADE
     Sprite: DARK_ILLUSION
   # The monsters of the Nameless Shore (mob_db.yml).
@@ -882,6 +882,11 @@ Body:
     Sprite: KHALITZBURG
   - Mob: A4_BELL_SIREN
     Sprite: MARINA
+  # Drowner's Ford's own (mob_db.yml).
+  - Mob: A4_MUDLARK
+    Sprite: MARTIN
+  - Mob: A4_TOLL_KEEPER
+    Sprite: 4_M_DEATH
   # The monsters of the Ashen Cathedral (mob_db.yml).
   - Mob: A4_CHARRED_MONK
     Sprite: ZOMBIE_MASTER

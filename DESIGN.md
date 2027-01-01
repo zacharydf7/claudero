@@ -2175,18 +2175,16 @@ to the next, so a new player always knows where to go and never has to look up a
   Hester her letter read in four places (a garment for when its wearer is badly hurt). Isaura makes the Mourner set, the
   Black Dog Cloak and the Mire-Light Lantern from what the two bosses always leave.
 - The fields' monsters also drop Black Crepe and River Mist, which Arrow Crafting turns into 30 Arrows of Shadow and 25
-  Immaterial Arrows. Seven uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed
+  Immaterial Arrows. Six uniques drop only there: the Widow's Mourning Veil from the Weeping Widows, the Riverbed
   Pendant from the River Wraiths, the Willow-Bark Mail from the Grief Willows, the Pilgrim's Morning Star from the Mire
-  Pilgrims, the Sorrowing Stiletto from the Ladies of Sorrows, the Barghest Fang from the Barghest and the Mirelight Bow
-  from the Will-o'-the-Mire.
+  Pilgrims, the Barghest Fang from the Barghest and the Mirelight Bow from the Will-o'-the-Mire.
 - The Nameless Shore (levels 77 to 80, npc/custom/nameless_shore.txt) is where the sea leaves everybody who drowned
   without a grave. All of its monsters are called Nameless Dead and take 15% less damage, until the account has five
   pieces of their epitaph (one in 20 kills, and the 25th in a row for sure) and Namekeeper Ottilie reads them. From then
   on the whole account sees their name (mobalias) and does 5% more damage to them there, and all five names add 3% to the
   shore's drops. Elites keep their name: they still know it. Brinewalkers and Shore Ghouls are everywhere, Shellback
   Crawlers in the southern coves, Salt Wights on the pans in the east and Wailing Wives in the old chapel yard in the
-  west. Each has a card, and the Brinewalker, Shore Ghoul and Wailing Wife cards make the Shore set. Tide Revenants and
-  Bell Sirens, in smaller numbers, drop the shore's chase cards.
+  west. Each has a card, and the Brinewalker, Shore Ghoul and Wailing Wife cards make the Shore set.
 - Inkmaw is rooted in the ink cove. Each of its four arms that's down makes it easier to hurt, it inks everything in
   front of it, and at half its HP it goes under, grabs from below and comes up elsewhere with its arms grown back. Bosun
   Crake comes to his ship's bell, on the wreck's deck: he hooks people to him, whistles for his crew, and then the deck
@@ -2205,6 +2203,19 @@ to the next, so a new player always knows where to go and never has to look up a
   Salt-Crusted Cloak from the Salt Wights, the Inkwake Bow from Inkmaw and the Bosun's Cutlass from Bosun Crake. The
   Keening Rod and the Inkwake Bow are for casters and archers who would rather stay alive: they give up damage bonuses
   for Max HP and resistances.
+- Drowner's Ford (levels 77 to 80, npc/custom/drowners_ford.txt) lies between the fields and the shore, where the river is
+  cut into islands by channels too deep to stand in. A ferry post takes a player across at once for a Ferry Obol, which
+  every monster there drops. Gravel bars are the long way around, and swimming means half the speed and 12% of Max HP a
+  second. Only a ferry post gets to the sandbar with the Alms Box. Mudlarks (Bolts: Loot in mob_db.yml) never start a fight: they
+  pick up etc items a shop buys, run for the nearest burrow (mobhole) and are gone with them, or drop them when killed.
+  Tide Revenants are everywhere too, Ferryman's Shades along the channels, Bell Sirens in the Bell Pool, and the Ladies of
+  Sorrows look outward at the Willow Bend and curse whoever attacks them from behind. Those four came from the
+  fields and the shore, with their cards and the Sorrowing Stiletto.
+- The Toll-Keeper, every 10 minutes, holds his hand out every 20 seconds and takes every Obol on whoever is within reach.
+  Each makes him hit 3% harder and take 1% less damage, up to 30, and he drops twice what he was paid. Whoever has none is
+  hit and shoved away. 15 Obols call him at once, and only he drops The First Obol, which buys its wearer's HP back with
+  Obols and lets them swim. Imke Teale, on the Middle Island, needs 20 Obols to take her husband's name to Ottilie, and
+  then her locket back from a Mudlark. She saw B. come through with a hatbox, and the four men who were waiting for him.
 - The Ashen Cathedral (levels 78 to 82) has monsters of its own beside the Ember Skulls, each with a card. On the first
   floor, Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt, and Flagellants strike
   with undeath and grow stronger when badly hurt. On the second, Soot Gargoyles strike with wind and shoot Double

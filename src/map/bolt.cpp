@@ -115,13 +115,13 @@ static void bolt_start(mob_data &md)
 	md.target_id = 0;
 	unit_stop_attack(&md);
 	unit_stop_walking(&md, USW_FIXPOS);
-	clif_emotion(md, md.db->bolts == BOLT_HOLE ? ET_THROB : ET_SURPRISE);
+	clif_emotion(md, bolt_thief(md.db->bolts) ? ET_THROB : ET_SURPRISE);
 }
 
 /// A monster that runs was hit.
 void bolt_hurt(mob_data &md, block_list *src)
 {
-	if (md.db->bolts == BOLT_NEVER || src == nullptr)
+	if (md.db->bolts == BOLT_NEVER || src == nullptr || (md.db->bolts == BOLT_LOOT && md.lootitem_count == 0))
 		return;
 	bolt_start(md);
 	if (md.db->spills == 0 || md.bolt.coins >= BOLT_PURSE || DIFF_TICK(gettick(), md.bolt.spilled) < BOLT_SPILLS)
@@ -260,14 +260,14 @@ bool bolt_run(mob_data &md, t_tick tick)
 	}
 	if (md.db->bolts == BOLT_NEVER || !status_has_mode(&md.status, MD_CANMOVE))
 		return false;
-	if (md.db->bolts == BOLT_HOLE && !md.bolt.running) {
+	if (bolt_thief(md.db->bolts) && !md.bolt.running) {
 		if (md.lootitem_count == 0)
 			return false;
 		bolt_start(md);
 	}
-	if (unit_is_walking(&md) && (md.db->bolts == BOLT_HOLE || md.bolt.running))
+	if (unit_is_walking(&md) && (bolt_thief(md.db->bolts) || md.bolt.running))
 		return true;
-	return md.db->bolts == BOLT_HOLE ? bolt_home(md) : bolt_away(md, tick);
+	return bolt_thief(md.db->bolts) ? bolt_home(md) : bolt_away(md, tick);
 }
 
 /// Whether a monster can turn golden: an ordinary one that walks, and that nothing else is going on with

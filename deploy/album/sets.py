@@ -174,6 +174,7 @@ AREAS = [
     (13, 'Forgotten Time Zone', 'Lukewarm', None, ('race', 'Formless', 4)),
     (12, 'Illusion of Underwater', 'Bigger Every Time', ['a6_tale'], ('race', 'Fish', 8)),
     (4, 'Cauldron Moor', 'Too Many Cooks', ['a4_moor'], ('items', None, 10)),
+    (4, "Drowner's Ford", 'Exact Change', ['a4_ford'], ('weight', None, 300)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

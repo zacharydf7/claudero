@@ -1890,7 +1890,7 @@ static int32 mob_ai_sub_hard_lootsearch(block_list *bl,va_list ap)
 
 	dist = distance_bl(md, bl);
 	if (mob_can_reach(md, bl, battle_config.loot_range)
-		&& (md->db->bolts != BOLT_HOLE || bolt_wants(*reinterpret_cast<flooritem_data *>(bl))) && (
+		&& (!bolt_thief(md->db->bolts) || bolt_wants(*reinterpret_cast<flooritem_data *>(bl))) && (
 		(*target) == nullptr ||
 		(battle_config.monster_loot_search_type && md->target_id > bl->id) ||
 		(!battle_config.monster_loot_search_type && !check_distance_bl(md, *target, dist)) // New target closer than previous one.
@@ -6433,15 +6433,17 @@ uint64 MobDatabase::parseBodyNode(const ryml::NodeRef& node) {
 	}
 
 	if (this->nodeExists(node, "Bolts")) {
+		static const std::unordered_map<std::string, e_bolt> ways = { { "Hole", BOLT_HOLE }, { "Loot", BOLT_LOOT },
+			{ "Away", BOLT_AWAY } };
 		std::string where;
 
 		if (!this->asString(node, "Bolts", where))
 			return 0;
-		if (where != "Hole" && where != "Away") {
+		if (ways.find(where) == ways.end()) {
 			this->invalidWarning(node["Bolts"], "Unknown way to run off %s.\n", where.c_str());
 			return 0;
 		}
-		mob->bolts = where == "Hole" ? BOLT_HOLE : BOLT_AWAY;
+		mob->bolts = ways.at(where);
 	}
 
 	if (this->nodeExists(node, "Votes")) {

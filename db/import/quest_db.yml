@@ -1132,6 +1132,11 @@ Body:
     Title: The Fisherman's Son
   - Id: 94042
     Title: Salt and Silence
+  # Drowner's Ford (npc/custom/drowners_ford.txt)
+  - Id: 94043
+    Title: Passage for Two
+  - Id: 94044
+    Title: The Locket
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores

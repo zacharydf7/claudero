@@ -5,21 +5,23 @@
 
 -	script	Act4Blows	-1,{
 OnInit:
-	// Whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
+	// Whose they are, from how close, how many milliseconds ahead, and for how much of Max HP. $@BlowMore[] is how many
+	// percent harder one hits for now (not the lines), which the script of its map sets.
 	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699,
-		31349, 31346, 31348, 31347, 31401, 31352, 31353, 31355, 31356, 31354;
-	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5;
+		31349, 31346, 31348, 31347, 31401, 31352, 31353, 31355, 31356, 31354, 31357, 31351, 31358, 31716;
+	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5, 7, 3, 9, 3;
 	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000, 1000, 1000,
-		1000, 1500, 1500;
-	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8;
+		1000, 1500, 1500, 1000, 1500, 1500, 1500;
+	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8, 10, 11, 7, 13;
 	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them,
 	// 3 in the monster's reach, but only on the side where the player stood
-	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 3;
+	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 3, 2, 3, 1, 3;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
 		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
 		"*the leaves shiver*", "*reaches for your hand*", "*lowers its head*",
-		"*holds out both arms*", "*crouches*", "*snaps its claws*", "*swings the chain back*", "*draws breath*";
+		"*holds out both arms*", "*crouches*", "*snaps its claws*", "*swings the chain back*", "*draws breath*",
+		"*draws the spear back*", "*lifts the pole out of the water*", "*sways*", "*swings the pole back*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -38,10 +40,14 @@ OnInit:
 		"Claws, and then more claws. When one crouches, get 3 cells away.",
 		"The claws close, and they pull you toward the water. When they snap, get 3 cells away.",
 		"The chain comes all the way around, with salt on it. When it swings back, get 4 cells away.",
-		"The wail goes right through you. When one draws breath, step around to her side.";
+		"The wail goes right through you. When one draws breath, step around to her side.",
+		"The spear goes straight through you. When a Revenant draws it back, step 2 cells out of its line.",
+		"The pole comes around, dripping. When a Shade lifts it, step around to its side, or get 4 cells away.",
+		"The toll is inside your head. When a Siren sways, walk 2 cells from where you stand.",
+		"That pole has moved a lot of people. When he swings it back, step around to his side, or get 4 cells away.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
-	$@BlowLine = 10;	// how many cells a Nightmare or the Barghest goes
+	$@BlowLine = 10;	// how many cells a Nightmare, the Barghest or a Tide Revenant goes
 	end;
 
 // OnBlow: the blow the attached player was warned of lands, if they're still in the way.
@@ -102,8 +108,11 @@ OnBlow:
 		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
 		callfunc "F_LetGo", .@x, .@y, "You let go.";
 		break;
+	case 31358:	// Bell Siren
+		sc_start SC_STUN, 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+		break;
 	}
-	callfunc "F_Struck", getcharid(3), $@BlowHurt[.@kind], $@BlowTip$[.@kind];
+	callfunc "F_Struck", getcharid(3), $@BlowHurt[.@kind] * (100 + $@BlowMore[.@kind]) / 100, $@BlowTip$[.@kind];
 	end;
 }
 

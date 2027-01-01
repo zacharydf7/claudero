@@ -2518,6 +2518,7 @@ OnInit:
 	.Rolls$[61818] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61819] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61820] = "3 12 24 17 60 120 5 12 24";
+	.Rolls$[61821] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5656,6 +5657,17 @@ function	script	F_UniqueEvent	{
 			end;
 		unitslide .@hooked, .@x + rand(-1, 1), .@y + rand(-1, 1);
 		unitattack .@hooked, getcharid(3);
+		break;
+	case 61821:	// The First Obol
+		if (@uniquecast)
+			break;
+		if (Hp * 5 < MaxHp * 2 && gettimetick(2) >= @firstobol && countitem(60882)) {
+			@firstobol = gettimetick(2) + 20;
+			delitem 60882, 1;
+			percentheal 30, 0;
+			specialeffect2 EF_HEAL2;
+			showscript "Paid!", getcharid(3);
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

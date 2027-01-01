@@ -19607,6 +19607,7 @@ BUILDIN_FUNC(getunitdata)
 			getunitdata_sub(UMOB_HIRED_BY, md->hats.boss);
 			getunitdata_sub(UMOB_THREAD, md->thread);
 			getunitdata_sub(UMOB_GOLD, md->bolt.gold);
+			getunitdata_sub(UMOB_LOOT, md->lootitem_count);
 			getunitdata_sub(UMOB_FAMILY, md->family);
 			getunitdata_sub(UMOB_FOUGHT, DIFF_TICK(md->fight.hurt, md->fight.began));
 			getunitdata_sub(UMOB_STRUCK, md->sc.hasSCE(SC_STRUCK));

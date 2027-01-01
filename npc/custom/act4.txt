@@ -24,6 +24,7 @@ a4_fild01	mapflag	loadevent
 a4_fild02	mapflag	loadevent
 a4_shore	mapflag	loadevent
 a4_moor	mapflag	loadevent
+a4_ford	mapflag	loadevent
 a4_abbey01	mapflag	loadevent
 a4_abbey02	mapflag	loadevent
 a4_dun01	mapflag	loadevent
@@ -40,7 +41,7 @@ a4_crypt01	mapflag	loadevent
 a4_crypt02	mapflag	loadevent
 
 //===== Warps ================================================
-// The Nameless Shore has no road in: the ferry below reaches it.
+// The Nameless Shore has no road in: the ferry below reaches it, from the Weeping Fields and from Drowner's Ford.
 
 a4_camp,15,81,0	warp	a4_camp_fild01	1,4,a4_fild01,376,235
 a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,81
@@ -48,6 +49,8 @@ a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
 a4_fild01,52,362,0	warp	a4_fild01_moor	1,1,a4_moor,302,46
 a4_moor,306,46,0	warp	a4_moor_fild01	1,1,a4_fild01,52,357
+a4_fild02,48,86,0	warp	a4_fild02_ford	1,1,a4_ford,300,268
+a4_ford,306,268,0	warp	a4_ford_fild02	1,1,a4_fild02,53,86
 
 // The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep. From the Rootdeep, the way
 // down opens once the character has beaten the Drowned Tyrant.
@@ -114,26 +117,39 @@ a4_camp,138,84,4	script	To the Pale Throne#a4	2_BOARD1,{
 	close;
 }
 
-// The ferry between the Weeping Fields and the Nameless Shore, over a river no one else can see.
+// The ferry to the Nameless Shore, from the Weeping Fields and from Drowner's Ford, over a river no one else can see.
 -	script	Ferryman of the Dead	-1,{
-	.@fields = strcharinfo(3) == "a4_fild02";
+	.@from$ = strcharinfo(3);
 	mes "[Ferryman of the Dead]";
-	if (.@fields)
+	if (.@from$ == "a4_shore") {
+		mes "Going back? Climb in. I don't charge the ones who come back.";
+		switch (select("Cross back to the Weeping Fields", "Cross back to Drowner's Ford", "Cancel")) {
+		case 1:
+			close2;
+			warp "a4_fild02", 182, 57;
+			end;
+		case 2:
+			close2;
+			warp "a4_ford", 38, 46;
+			end;
+		case 3:
+			close;
+		}
+	}
+	if (.@from$ == "a4_ford")
+		mes "You have a pulse, so you ride for free. The posts on the channels aren't mine. I only row. Want to cross?";
+	else
 		mes "The living don't often ask to cross. The far shore has no name, and the cathedral there has no god. " +
 			"Still want to go?";
-	else
-		mes "Going back to the fields? Climb in. I don't charge the ones who come back.";
-	if (select((.@fields ? "Cross to the Nameless Shore" : "Cross back to the Weeping Fields") + ":Cancel") == 2)
+	if (select("Cross to the Nameless Shore:Cancel") == 2)
 		close;
 	close2;
-	if (.@fields)
-		warp "a4_shore", 255, 215;
-	else
-		warp "a4_fild02", 182, 57;
+	warp "a4_shore", 255, 215;
 	end;
 }
 a4_fild02,184,53,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4fild	4_M_NFDEADMAN2
 a4_shore,259,213,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4shore	4_M_NFDEADMAN2
+a4_ford,41,49,4	duplicate(Ferryman of the Dead)	Ferryman of the Dead#a4ford	4_M_NFDEADMAN2
 
 // Soulfall: the portal on Gallows Heath and the way back stand on the same spot of their maps, as the
 // Tidefall's do. Only characters who have beaten the Valkyrie Queen get through (F_ActLocked in acts.txt). The Wakeful
@@ -190,7 +206,7 @@ a4_moor,166,172	boss_monster	Grandam Sourdock	31699,1,600000
 // Weeping Fields (75-78, #279): Veiled Mourners, who do nobody harm until somebody does them some, and Mire Pilgrims all
 // around the pool. Weeping Widows stand in the Grave Field, Grief Willows are rooted along the Willow Walk, and River
 // Wraiths come out of the water on the south bank. What they do, the Barghest and the Will-o'-the-Mire are in
-// weeping_fields.txt. The Ladies of Sorrows and Ferryman's Shades are here until they have a map of their own (#280).
+// weeping_fields.txt.
 a4_fild02,0,0	monster	Veiled Mourner	31024,45
 a4_fild02,0,0	monster	Mire Pilgrim	31349,40
 a4_fild02,202,318,66,33	monster	Weeping Widow	31346,16,15000,30000
@@ -198,22 +214,33 @@ a4_fild02,262,330,30,20	monster	Weeping Widow	31346,9,15000,30000
 a4_fild02,98,194,24,36	monster	Grief Willow	31348,20,30000,60000
 a4_fild02,160,134,30,16	monster	River Wraith	31347,9,20000,40000
 a4_fild02,240,140,30,18	monster	River Wraith	31347,11,20000,40000
-a4_fild02,0,0	monster	Lady of Sorrows	31350,4
-a4_fild02,0,0	monster	Ferryman's Shade	31351,4
 
 // Nameless Shore (77-80, #280): until an account knows its name, every monster here is a Nameless Dead. Brinewalkers
 // and Shore Ghouls are everywhere, Shellback Crawlers in the coves, Salt Wights on the pans in the east and Wailing
-// Wives in the old chapel yard in the west. What they do, and Bosun Crake, are in nameless_shore.txt. The Tide
-// Revenants and Bell Sirens are here until they have a map of their own. Inkmaw comes back every 10 minutes.
+// Wives in the old chapel yard in the west. What they do, and Bosun Crake, are in nameless_shore.txt. Inkmaw comes
+// back every 10 minutes.
 a4_shore,0,0	monster	Nameless Dead	31352,45
 a4_shore,0,0	monster	Nameless Dead	31353,40
 a4_shore,236,94,34,20	monster	Nameless Dead	31355,13,15000,30000
 a4_shore,150,90,44,18	monster	Nameless Dead	31355,12,15000,30000
 a4_shore,270,146,26,26	monster	Nameless Dead	31356,20,20000,40000
 a4_shore,88,188,14,20	monster	Nameless Dead	31354,20,20000,40000
-a4_shore,0,0	monster	Tide Revenant	31357,4
-a4_shore,0,0	monster	Bell Siren	31358,4
 a4_shore,90,106,2,2	boss_monster	Inkmaw	31403,1,600000
+
+// Drowner's Ford (77-80, #280), where the river between the two is cut up by channels: Mudlarks and Tide Revenants all
+// over, Ferryman's Shades along the channels, Bell Sirens in and around the Bell Pool, and Ladies of Sorrows on the
+// Willow Bend. What they do, the ferry posts and the Toll-Keeper are in drowners_ford.txt.
+a4_ford,0,0	monster	Mudlark	31715,45
+a4_ford,0,0	monster	Tide Revenant	31357,40
+a4_ford,218,196,7,20	monster	Ferryman's Shade	31351,4,20000,60000
+a4_ford,222,98,7,20	monster	Ferryman's Shade	31351,4,20000,60000
+a4_ford,88,202,8,19	monster	Ferryman's Shade	31351,3,20000,60000
+a4_ford,86,108,8,19	monster	Ferryman's Shade	31351,3,20000,60000
+a4_ford,150,206,27,5	monster	Ferryman's Shade	31351,3,20000,60000
+a4_ford,150,108,27,5	monster	Ferryman's Shade	31351,3,20000,60000
+a4_ford,152,72,9,7	monster	Bell Siren	31358,20,15000,45000
+a4_ford,150,232,18,9	monster	Lady of Sorrows	31350,15,30000,90000
+a4_ford,40,152	boss_monster	Toll-Keeper	31716,1,600000
 
 // Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
 // Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and
@@ -379,21 +406,21 @@ a4_crypt02,0,0	boss_monster	The False Chooser	31596,1,1200000,300000
 OnInit:
 	setarray $@A4Maps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01",
 		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02", "a4_soul03",
-		"a4_crypt01", "a4_crypt02", "a4_moor";
+		"a4_crypt01", "a4_crypt02", "a4_moor", "a4_ford";
 	setarray $@A4Names$, "Lanternhold", "Gallows Heath", "Weeping Fields", "Nameless Shore", "Ashen Cathedral F1",
 		"Ashen Cathedral F2", "Damned City F1", "Burning Deep F1", "Burning Deep F2", "Damned City F2",
 		"Damned City F3", "Pale Throne", "Wakeful Heath", "Burdened Fields", "Listening Shore", "Pale Crypt F1",
-		"Pale Crypt F2", "Cauldron Moor";
-	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148, 152, 156, 74;
-	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151, 155, 160, 77;
+		"Pale Crypt F2", "Cauldron Moor", "Drowner's Ford";
+	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148, 152, 156, 74, 77;
+	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151, 155, 160, 77, 80;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Soulfall opens
 	// with the Valkyrie Queen's.
 	setarray $@A4Unlock[12], 90404, 90404, 90404, 90404, 90404;
 	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
 		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02",
-		"a4_soul03", "a4_crypt01", "a4_crypt02", "a4_moor";
-	setarray $@A4WaypointX, 80, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146, 291;
-	setarray $@A4WaypointY, 74, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22, 54;
+		"a4_soul03", "a4_crypt01", "a4_crypt02", "a4_moor", "a4_ford";
+	setarray $@A4WaypointX, 80, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146, 291, 289;
+	setarray $@A4WaypointY, 74, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22, 54, 276;
 	end;
 }
 
@@ -417,6 +444,7 @@ a4_soul03,250,216,4	duplicate(Waypoint)	Waypoint#314	1_JOURNEY_STONE_F,3,3
 a4_crypt01,137,40,4	duplicate(Waypoint)	Waypoint#315	1_JOURNEY_STONE_D,3,3
 a4_crypt02,141,24,4	duplicate(Waypoint)	Waypoint#316	1_JOURNEY_STONE_D,3,3
 a4_moor,288,54,4	duplicate(Waypoint)	Waypoint#317	1_JOURNEY_STONE_F,3,3
+a4_ford,286,276,4	duplicate(Waypoint)	Waypoint#318	1_JOURNEY_STONE_F,3,3
 
 //===== Lanternhold ==========================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), on the same cells.

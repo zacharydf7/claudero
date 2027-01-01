@@ -55,12 +55,12 @@ ARCHIVES = {
         r"|(texture|model)/(market|ember|glass|tide|soul|sky|forge|unmade|root)/.+)"),
     # The Standstill, the Vacancy, the Last Anvil, Selvage, which leads to all three, the Blank Page, the Last Field, the
     # Ventures, the six classic Waystones, the Reckoning Ring, the Gathering Garden, the Training Grounds, the Lady's
-    # guest room and Cauldron Moor. Every other minimap is here too, to keep patch.grf under its size limit: this is the
-    # smallest archive.
+    # guest room, Cauldron Moor and Drowner's Ford. Every other minimap is here too, to keep patch.grf under its size
+    # limit: this is the smallest archive.
     "still.grf": re.compile(
         r"data/((a6_(camp|sea|tarry|splash|back|last|street|wind|desk|folio|under|drawer|ink|house"
         r"|even|mill|small|smith|anvil|end|morrow|table|lady|sunk|tide|list|knock|tale)"
-        r"|a1_feast|a4_mines|dra_hoard|tou_ring|a2_caravan|a3_temple|a5_abbey|a4_(ring|moor)|garden|drill_yard|a1_guest"
+        r"|a1_feast|a4_mines|dra_hoard|tou_ring|a2_caravan|a3_temple|a5_abbey|a4_(ring|moor|ford)|garden|drill_yard|a1_guest"
         r"|ws_(church|payon|clock|pyramid|ship|geffen|field))\.(gat|gnd|rsw)"
         r"|texture/유저인터페이스/map/.+\.bmp|(texture|model)/(still|vacant|anvil|blank|venture|star|side|moor)/.+)"),
 }

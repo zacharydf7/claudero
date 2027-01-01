@@ -9072,8 +9072,8 @@ monsters in it to them for 15 seconds.
 
 *mobhole "<map>",<x>,<y>;
 
-Adds a mouse hole to a map: monsters with 'Bolts: Hole' in mob_db.yml run to the nearest one and
-are gone (src/map/bolt.hpp).
+Adds a mouse hole to a map: monsters with 'Bolts: Hole' or 'Loot' in mob_db.yml run to the
+nearest one and are gone (src/map/bolt.hpp).
 
 ---------------------------------------
 
@@ -9424,6 +9424,7 @@ Parameters (indexes) for monsters are:
 	UMOB_FROMAFAR (the percent of the damage from more than 7 cells away that it takes, 100 unless a script sets it)
 	UMOB_FROMFRONT (the percent of the damage from in front of it that it takes, 100 unless a script sets it)
 	UMOB_STRUCK (read only: whether the monster is Struck, SC_STRUCK, also in its kill's events)
+	UMOB_LOOT (read only: how many items it has picked up, also in its kill's events)
 	UMOB_FOUGHT (read only: the milliseconds between the first and the last hit of the fight it's in. 30 seconds without
 		one end a fight)
 

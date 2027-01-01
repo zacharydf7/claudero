@@ -4211,6 +4211,7 @@
 	export_constant(UMOB_ECHOED);
 	export_constant(UMOB_GOBACK);
 	export_constant(UMOB_GOLD);
+	export_constant(UMOB_LOOT);
 	export_constant(UMOB_FAMILY);
 	export_constant(UMOB_FOUGHT);
 	export_constant(UMOB_STRUCK);

@@ -8,10 +8,10 @@
 -	script	Gravebound	-1,{
 OnInit:
 	setarray $@GraveMaps$, "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01", "a4_fire01",
-		"a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_moor";
+		"a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_moor", "a4_ford";
 	// Hallowed Earth, Black Crepe, Sea Glass, Votive Ash, Scourge Barb, Hellfire Fang, Molten Nail, Slag Ingot, Hexed
-	// Soulstone, Hellfire Fang, Widow's Lace and Cleaver Shard
-	setarray $@GraveGoods, 60134, 60146, 60152, 60154, 60155, 60159, 60160, 60161, 60158, 60159, 60163, 60136;
+	// Soulstone, Hellfire Fang, Widow's Lace, Cleaver Shard and River Mist
+	setarray $@GraveGoods, 60134, 60146, 60152, 60154, 60155, 60159, 60160, 60161, 60158, 60159, 60163, 60136, 60147;
 	$@GraveReach = 5;
 	.SaysEvery = 10;
 	initnpctimer;

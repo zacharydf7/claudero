@@ -3578,8 +3578,8 @@ for (.@i = 0; .@i < .@n; .@i++)
          '}";'),
     ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 195}),
     # The Weeping Fields (npc/custom/act4.txt): the Weeping Widows drop the veil, the River Wraiths the pendant, the
-    # Grief Willows the mail, the Mire Pilgrims the morning star and the Ladies of Sorrows the stiletto. The
-    # Barghest drops the fang and the Will-o'-the-Mire the bow.
+    # Grief Willows the mail, the Mire Pilgrims the morning star and the Ladies of Sorrows, at Drowner's Ford, the
+    # stiletto. The Barghest drops the fang and the Will-o'-the-Mire the bow.
     Unique(61394, "Widow's Mourning Veil", 2220, 76, [], 'She wore it for a year and a day, and then forever.', [
         ('INT +2, Max SP +5%', 'bonus bInt,2; bonus bMaxSPrate,5;'),
         ('Resistance to Silence and Curse +30%', 'bonus2 bResEff,Eff_Silence,3000; bonus2 bResEff,Eff_Curse,3000;'),
@@ -7646,6 +7646,21 @@ if (.@far < 3)
 	end;
 unitslide .@hooked, .@x + rand(-1, 1), .@y + rand(-1, 1);
 unitattack .@hooked, getcharid(3);''', exclusive=True, look=1421, stats={'Attack': 170}),
+    # Drowner's Ford (npc/custom/drowners_ford.txt): only the Toll-Keeper has it.
+    Unique(61821, 'The First Obol', 2603, 80, [], "He never spent it. He was saving it for the way back.", [
+        ('Max HP +7%', 'bonus bMaxHPrate,7;'),
+        ('ATK +6%, MATK +6%', 'bonus bAtkRate,6; bonus bMatkRate,6;'),
+        ('When hit below 40% HP, one Ferry Obol from your bag buys back 30% of your Max HP, at most once every 20 seconds',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        ("Deep water at Drowner's Ford doesn't slow you or drain your HP", None),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        event='''if (Hp * 5 < MaxHp * 2 && gettimetick(2) >= @firstobol && countitem(60882)) {
+	@firstobol = gettimetick(2) + 20;
+	delitem 60882, 1;
+	percentheal 30, 0;
+	specialeffect2 EF_HEAL2;
+	showscript "Paid!", getcharid(3);
+}''', exclusive=True, look=671),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

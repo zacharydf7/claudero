@@ -4,7 +4,7 @@ The burial ground for everybody they hang on the heath, for levels 75 to 78. The
 around its black pool.
 
 You get here from the west of [Gallows Heath](/guide/heath), at 21,312. You arrive in the northeast, next to a waypoint
-and the Bonesmith. A path goes all the way around the pool.
+and the Bonesmith. A path goes all the way around the pool. [Drowner's Ford](/guide/ford) is off the west side, at 48,86.
 
 ## Sorrow and Catharsis
 
@@ -33,8 +33,8 @@ Each shows its big blow before it lands, and the chat says what to do. One playe
 | [Grief Willow](/database/monsters/31348) | The Willow Walk, west | The leaves shiver | Get 3 cells away within a second |
 | [River Wraith](/database/monsters/31347) | The south bank | It reaches for your hand | Get 3 cells away within a second, or it pulls you toward the pool |
 
-You can't fully dodge the Pilgrims or the Wraiths, however high your FLEE is. The willows can't walk. A few Ladies of
-Sorrows and Ferryman's Shades are here, too. Every elite is [Gravebound](/guide/heath).
+You can't fully dodge the Pilgrims or the Wraiths, however high your FLEE is. The willows can't walk. Every elite is
+[Gravebound](/guide/heath).
 
 ## The Barghest
 

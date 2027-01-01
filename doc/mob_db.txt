@@ -310,8 +310,8 @@ the god was a boss.
 
 Bolts: Where the monster runs off to (custom, src/map/bolt.hpp). 'Hole': as soon as it has taken something (it picks up
 only Etc items that sell for something) or something has hit it, it runs for the nearest mouse hole ('mobhole') and is
-gone with what it took. 'Away': it runs from anybody close, and is gone 20 seconds after the first hit. Either comes back
-as if it had died.
+gone with what it took. 'Loot': the same, but a hit alone doesn't make it run. 'Away': it runs from anybody close, and
+is gone 20 seconds after the first hit. Each comes back as if it had died.
 
 Spills: An item that falls out of a monster with Bolts for each hit, three times a second and twelve times in all at most
 (custom).

@@ -824,8 +824,6 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | River Wraith | Weeping Fields | Armor | Max HP +6%; Damage taken from Undead monsters -10%; VIT +2 |
 | Grief Willow | Weeping Fields | Shield | Damage taken from Water attacks -15%; DEF +3; Max HP +3% |
 | Mire Pilgrim | Weeping Fields | Footgear | VIT +3; Max HP +5%; Resistance to Poison +30% |
-| Lady of Sorrows (chase) | Weeping Fields | Weapon | ATK +20; Damage against Undead monsters +25%; Attacks have a 5% chance to turn 5% of the damage dealt into HP; Attacks have a 10% chance to Silence the target |
-| Ferryman's Shade (chase) | Weeping Fields | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
 | Barghest | Weeping Fields | Footgear | AGI +3; FLEE +12; Damage taken from Shadow attacks -15%; Max HP +6%; ASPD +4% |
 | Will-o'-the-Mire | Weeping Fields | Accessory | INT +3; Damage taken from Water attacks -15%; MATK +6%; Resistance to Blind +50%; Max SP +5% |
 | Brinewalker | Nameless Shore | Armor | Max HP +6%; Damage taken from Water attacks -15%; VIT +2 |
@@ -833,10 +831,14 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Wailing Wife | Nameless Shore | Headgear | Resistance to Silence and Sleep +30%; Max SP +5%; DEX +2 |
 | Shellback Crawler | Nameless Shore | Shield | DEF +3; Damage taken from Water attacks -10%; Damage taken from Fish monsters -15% |
 | Salt Wight | Nameless Shore | Garment | Damage taken from Water attacks -10%; Resistance to Blind +50%; FLEE +10 |
-| Tide Revenant (chase) | Nameless Shore | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
-| Bell Siren (chase) | Nameless Shore | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
 | Inkmaw | Nameless Shore | Headgear | DEX +4; HIT +18; Resistance to Blind and Poison +50%; Max SP +5% |
 | Bosun Crake | Nameless Shore | Armor | Max HP +8%; Damage taken from Undead monsters -15%; Damage taken from melee attacks -6%; Resistance to Stun +50%; VIT +2 |
+| Lady of Sorrows (chase) | Drowner's Ford | Weapon | ATK +20; Damage against Undead monsters +25%; Attacks have a 5% chance to turn 5% of the damage dealt into HP; Attacks have a 10% chance to Silence the target |
+| Ferryman's Shade (chase) | Drowner's Ford | Accessory | AGI +3; ASPD +5%; Attacks have a 3% chance to cast Soul Strike level 3 on the target |
+| Tide Revenant (chase) | Drowner's Ford | Weapon | ATK +20; Damage against Undead monsters +20%; Attacks have a 3% chance to cast Fire Bolt level 3 on the target |
+| Bell Siren (chase) | Drowner's Ford | Accessory | INT +3; Cast time -5%; Max SP +5%; Magic attacks have a 5% chance to cast Cold Bolt level 3 on the target |
+| Mudlark | Drowner's Ford | Accessory | LUK +3; FLEE +8; 10% chance of up to 300 zeny from each kill |
+| Toll-Keeper | Drowner's Ford | Weapon | ATK +20; MATK +20; Damage against boss monsters +5% |
 | Charred Monk | Ashen Cathedral | Armor | Max HP +5%; Damage taken from Fire attacks -15%; STR +2 |
 | Cinder Nun | Ashen Cathedral | Headgear | Resistance to Blind and Curse +30%; INT +2; Max SP +5% |
 | Flagellant | Ashen Cathedral | Footgear | Max HP +6%; AGI +2; FLEE +10 |

@@ -142,6 +142,6 @@ After The Unburied. Black Crepe drops from Veiled Mourners, and River Mist from 
 :::spoiler The two boxes and the Treasure Chest
 - **Kennel,** at 368, 118, at the lane's dead end: a Bronze Key and 10 Black Crepe.
 - **Drowned Chest,** at 204, 207, on the island: a Silver Key and 10 River Mist.
-- **Treasure Chest,** at 57, 87, at 233, 313, at 305, 104 or at 122, 224. It moves between these spots at midnight, and
+- **Treasure Chest,** at 62, 87, at 233, 313, at 305, 104 or at 122, 224. It moves between these spots at midnight, and
   fills again. It takes a Gold Key.
 :::

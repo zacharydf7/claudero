@@ -591,7 +591,7 @@ OnInit:
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest). deploy/test_act_quests.py checks them
 	// against db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4, 29;
-	setarray .Side[1], 120, 70, 75, 42, 30, 24;
+	setarray .Side[1], 120, 70, 75, 44, 30, 24;
 	end;
 
 OnCommand:

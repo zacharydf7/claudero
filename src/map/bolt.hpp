@@ -14,10 +14,17 @@ struct flooritem_data;
 struct item_data;
 
 /// Underfoot's monsters that run off (mob_db.yml's Bolts). A thief ('Hole') runs for the nearest mouse hole (mobhole) as
-/// soon as it has taken something or something has hit it, and is gone with what it took when it gets there. Loose
-/// change ('Away') runs from whoever comes close, spills a coin (mob_db.yml's Spills) for each hit until there are none
-/// left, and rolls off for good a while after the first one.
-enum e_bolt : uint8 { BOLT_NEVER, BOLT_HOLE, BOLT_AWAY };
+/// soon as it has taken something or something has hit it, and is gone with what it took when it gets there. Drowner's
+/// Ford's ('Loot') only run with something to carry, and fight until then. Loose change ('Away') runs from whoever
+/// comes close, spills a coin (mob_db.yml's Spills) for each hit until there are none left, and rolls off for good a
+/// while after the first one.
+enum e_bolt : uint8 { BOLT_NEVER, BOLT_HOLE, BOLT_LOOT, BOLT_AWAY };
+
+/// Whether a monster that runs off is a thief, with a hole to run to
+constexpr bool bolt_thief(uint8 bolts)
+{
+	return bolts == BOLT_HOLE || bolts == BOLT_LOOT;
+}
 
 /// How close a player has to be for loose change to run, in cells, as long as nobody has hit it, and how long after the
 /// first hit it's gone

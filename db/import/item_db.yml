@@ -14053,6 +14053,44 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Drowner's Ford (npc/custom/drowners_ford.txt, #280)
+  - Id: 60882
+    AegisName: Ferry_Obol
+    Name: Ferry Obol
+    Type: Etc
+    Buy: 300
+    Weight: 1
+    Flags:
+      BuyingStore: true
+  - Id: 63588
+    AegisName: Mudlark_Card
+    Name: Mudlark Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bFlee,8;
+      bonus2 bGetZenyNum,300,10;
+  - Id: 63589
+    AegisName: Toll_Keeper_Card
+    Name: Toll-Keeper Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,20;
+      bonus bMatk,20;
+      bonus2 bAddClass,Class_Boss,5;
+      bonus2 bMagicAddClass,Class_Boss,5;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -42484,6 +42522,30 @@ Body:
       bonus bAtkRate,13;
       bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Fish,10;
       autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61820; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61821
+    AegisName: The_First_Obol
+    Name: The First Obol
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61821; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -97752,6 +97814,58 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688211
+    AegisName: The_First_Obol_S1
+    Original: The_First_Obol
+    Name: The First Obol
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61821; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688212
+    AegisName: The_First_Obol_S2
+    Original: The_First_Obol
+    Name: The First Obol
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bMaxHPrate,7;
+      bonus bAtkRate,6; bonus bMatkRate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61821; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -133878,6 +133992,39 @@ Body:
       bonus bBaseAtk,18;
       bonus bMatk,18;
       bonus3 bAutoSpell,"MG_FIREBALL",5,36;
+  - Id: 73588
+    AegisName: Foil_Mudlark_Card
+    Name: Foil Mudlark Card
+    Original: Mudlark_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus bFlee,9;
+      bonus2 bGetZenyNum,300,10;
+  - Id: 73589
+    AegisName: Foil_Toll_Keeper_Card
+    Name: Foil Toll-Keeper Card
+    Original: Toll_Keeper_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,24;
+      bonus bMatk,24;
+      bonus2 bAddClass,Class_Boss,6;
+      bonus2 bMagicAddClass,Class_Boss,6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -158792,6 +158939,22 @@ Body:
       bonus bBaseAtk,21;
       bonus bMatk,21;
       bonus3 bAutoSpell,"MG_FIREBALL",5,42;
+  - Id: 83588
+    AegisName: Elite_Mudlark_Card
+    Name: Elite Mudlark Card
+    Original: Mudlark_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus bFlee,11;
+      bonus2 bGetZenyNum,300,10;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -168633,6 +168796,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 146;
+  - Id: 62197
+    AegisName: Album_DrownerSFord
+    Name: Drowner's Ford Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 147;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).

@@ -1421,6 +1421,8 @@ OnInit:
 	callsub S_Card, 63585, 1, 1, 2, 3, 3, 3, 8, 1, 2, 3, 4, 5, 83, 1, 2, 3, 4, 5;	// Headless Rider Card
 	callsub S_Card, 63586, 2, 1, 2, 2, 2, 2, 3, 1, 2, 2, 2, 2, 40, 3, 5, 8, 10, 13;	// Grandam Sourdock Card
 	callsub S_Card, 63587, 13, 2, 3, 5, 6, 8, 15, 2, 3, 5, 6, 8, 95, 1, 2, 3, 4, 5;	// Wicker Effigy Card
+	callsub S_Card, 63588, 5, 1, 2, 3, 3, 3, 30, 1, 2, 3, 4, 5, 249, 1, 2, 3, 4, 5;	// Mudlark Card
+	callsub S_Card, 63589, 13, 2, 4, 6, 8, 10, 15, 2, 4, 6, 8, 10, 121, 1, 2, 3, 4, 5;	// Toll-Keeper Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

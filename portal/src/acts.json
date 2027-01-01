@@ -9910,6 +9910,44 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 94043,
+     "title": "Passage for Two",
+     "kind": "side",
+     "daily": null,
+     "giver": "Imke Teale",
+     "place": "Drowner's Ford",
+     "area": "Drowner's Ford",
+     "description": "Imke Teale wants to take her husband's name over to the Nameless Shore, and the ferryman charges 20 Ferry Obols for it. Every monster at Drowner's Ford carries some. Bring 20 to her, by the fire on the Middle Island (160, 157).",
+     "targets": [],
+     "items": [
+      [
+       60882,
+       20
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 94044,
+     "title": "The Locket",
+     "kind": "side",
+     "daily": null,
+     "giver": "Imke Teale",
+     "place": "Drowner's Ford",
+     "area": "Drowner's Ford",
+     "description": "A Mudlark has taken the locket with Imke Teale's husband's name in it. Kill Mudlarks that run away with something, before they reach their burrow: one in five has the locket, and the fifth has it for certain. They run once they've picked something up. If nothing is lying around, drop a Ferry Obol. Then return to Imke Teale (160, 157).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A4Locket",
+       "count": 5,
+       "label": "locket",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [
@@ -10287,6 +10325,16 @@
      "map": "a4_shore",
      "place": "Nameless Shore",
      "mob": 31403,
+     "amount": 1,
+     "minutes": [
+      10,
+      10
+     ]
+    },
+    {
+     "map": "a4_ford",
+     "place": "Drowner's Ford",
+     "mob": 31716,
      "amount": 1,
      "minutes": [
       10,

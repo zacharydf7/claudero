@@ -2396,6 +2396,22 @@ QuestInfoList[94042] = {
 	Summary = "Nameless Shore"
 }
 
+-- Drowner's Ford (npc/custom/drowners_ford.txt)
+QuestInfoList[94043] = {
+	Title = "Passage for Two",
+	Description = {
+		"Imke Teale wants to take her husband's name over to the Nameless Shore, and the ferryman charges 20 Ferry Obols for it. Every monster at Drowner's Ford carries some. Bring 20 to her, by the fire on the Middle Island (160, 157)."
+	},
+	Summary = "Drowner's Ford"
+}
+QuestInfoList[94044] = {
+	Title = "The Locket",
+	Description = {
+		"A Mudlark has taken the locket with Imke Teale's husband's name in it. Kill Mudlarks that run away with something, before they reach their burrow: one in five has the locket, and the fifth has it for certain. They run once they've picked something up. If nothing is lying around, drop a Ferry Obol. Then return to Imke Teale (160, 157)."
+	},
+	Summary = "Drowner's Ford"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",
