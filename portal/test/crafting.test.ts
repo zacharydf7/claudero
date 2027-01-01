@@ -556,7 +556,109 @@ test("gearTotals_ShouldAddUpTheSameBonusesAndKeepTheRest_WhenGivenEveryPiecesEff
     ["Card", effect("LUK and Critical +5")], ["Card", effect("FLEE +20 more", "At refine +9 or higher: ")],
     ["Shield", effect("ATK +1%.")], ["Belt", effect("Melee and ranged physical damage +4%")]]), {
     totals: ["Max HP +600", "ATK +22%", "ATK +3", "INT +2", "LUK +5", "Critical +5", "FLEE +20",
-      "Melee and ranged physical damage +4%"], others: [["Hat", chance]] });
+      "Melee physical damage +4%", "Ranged physical damage +4%"], others: [["Hat", chance]] });
+});
+
+const WORN = (...bonuses: string[]) =>
+  gearTotals(bonuses.map((bonus) => ["Ring", { when: "", parts: [bonus], on: true }]));
+
+test("gearTotals_ShouldGiveEachNameItsShare_WhenGivenALineForSeveral", () => {
+  assert.deepEqual(WORN("Cart Cannon damage +105%", "Acidified Zone, Cart Tornado and Cart Cannon damage +84%",
+    "Chasing Shot and Hit and Sliding damage +5%, Hack and Slasher damage +3%",
+    "ATK +2%, Fire and Dark magic damage +8%", "Max HP and Max SP +15%", "MaxHP +5%", "HP and SP recovery +40%",
+    "Magic damage against Undead and Demon monsters +7%", "Damage taken from Fire, Water and Wind attacks -6%",
+    "Increases Damage of Comet, Storm Gust and Jack Frost by additional 10%.",
+    "Resistance to Stone Curse and Poison +20%", "Damage against Brute monsters and Doram players +4%"), {
+    totals: ["Cart Cannon damage +189%", "Acidified Zone damage +84%", "Cart Tornado damage +84%",
+      "Chasing Shot damage +5%", "Hit and Sliding damage +5%", "Hack and Slasher damage +3%", "ATK +2%",
+      "Fire magic damage +8%", "Dark magic damage +8%", "Max HP +20%", "Max SP +15%", "Natural HP recovery +40%",
+      "Natural SP recovery +40%",
+      "Magic damage against Undead monsters +7%", "Magic damage against Demon monsters +7%",
+      "Damage taken from Fire attacks -6%", "Damage taken from Water attacks -6%", "Damage taken from Wind attacks -6%",
+      "Comet damage +10%", "Storm Gust damage +10%", "Jack Frost damage +10%",
+      "Resistance to Stone Curse +20%", "Resistance to Poison +20%",
+      "Damage against Brute monsters and Doram players +4%"], others: [] });
+});
+
+test("gearTotals_ShouldKeepRaceAndElementApart_WhenGivenUndeadMonsters", () => {
+  assert.deepEqual(WORN("Damage against Undead monsters +15%", "Damage against Undead and Dark monsters +5%",
+    "ATK +7% against Undead monster"), {
+    totals: ["Damage against Undead monsters +15%", "Damage against Undead and Dark monsters +5%"],
+    others: [["Ring", "ATK +7% against Undead monster"]] });
+});
+
+test("gearTotals_ShouldListTheRestOfALine_WhenOnlyItsFirstBonusesCanBeAddedUp", () => {
+  const limited = "ATK +10, MATK +10 (up to Base Level 120)";
+  assert.deepEqual(WORN("Metallic Sound damage +180%, cooldown -2 seconds", "Metallic Sound damage +7%",
+    "Critical +10, ASPD +10%, 8% chance to cast Sonic Blow Lv 5 when attacking", limited), {
+    totals: ["Metallic Sound damage +187%", "Critical +10", "ASPD +10%"], others: [
+      ["Ring", "Metallic Sound cooldown -2 seconds"], ["Ring", "8% chance to cast Sonic Blow Lv 5 when attacking"],
+      ["Ring", limited]] });
+});
+
+test("gearTotals_ShouldListEachOne_WhenOnlyTheBestFixedCastingTimeCounts", () => {
+  const two = ["Decreases Fixed Casting Time by 70%.", "Decreases Fixed Casting Time by 60%."];
+  assert.deepEqual(WORN(...two), { totals: [], others: two.map((text) => ["Ring", text]) });
+});
+
+test("gearTotals_ShouldListABonusForEachLevel_WhenItsAmountIsntMultiplied", () => {
+  // Cannon Spear: 3% for each refine level, without a sign
+  const { totals, others } = gearTotals(ownEffects(DATA, REAL.item.get(1435)!, 0, 10).map((one) => ["Spear", one]));
+  assert.ok(totals.includes("Cannon Spear damage +10%"), totals.join());
+  assert.ok(others.some(([, text]) => /^For each Refine Level: Increases Damage of Cannon Spear by 3%/.test(text)));
+});
+
+test("gearTotals_ShouldAddUpUnderOneName_WhenGivenTheSameBonusWordedInSeveralWays", () => {
+  const same = [
+    ["Ranged physical damage +35%", "Damage with ranged physical attacks +16%", "Ranged physical damage +10%",
+      "Ranged damage +3%", "Long-range damage +1%", "Increases Ranged Physical Damage by 5%."],
+    ["Fire magic damage +9%", "Fire magic damage +4%", "Increases Magical Damage with Fire element by 5%."],
+    ["Damage taken from Fire attacks -12%", "Fire resistance +2%",
+      "Decreases Damage taken from Fire elemental attacks by 5%.", "Decreases Damage taken from Fire elemental by 5%."],
+    ["Damage taken from Brute monsters -9%", "Damage taken from Brute monsters -4%",
+      "Decreases Damage taken from Brute race by 5%."],
+    ["Physical damage against Demi-Human monsters +27%", "ATK +7% against Demihuman monster",
+      "Increases Physical Damage against enemies of Demi-Human race by 20%."],
+    ["Magic damage against Demi-Human monsters +17%", "Magic damage against Demi-Human monsters +12%",
+      "Increases Magical Damage against monsters of Demi-Human race by 5%."],
+    ["Cart Cannon damage +124%", "Cart Cannon damage +84%", "Increases Damage of Cart Cannon by 40%."],
+    ["Melee physical damage +22%", "Melee damage +4%", "Melee Physical Damage +18%"],
+    ["After-cast delay -26%", "After Skill Delay -21%", "after-cast delay -5%"],
+    ["Cast time -23%", "Corrupted: Cast time -8%", "Variable Casting Time -5%",
+      "Decreases Variable Casting Time by 10%."],
+    ["Natural HP recovery +57%", "Natural HP recovery +50%", "HP Recovery +7%"],
+    ["SP consumption -57%", "SP cost -15%", "SP costs -35%", "SP Consumption -7%"],
+    ["ASPD +15%", "Attack speed +5%", "ASPD +10%"],
+    ["Experience from monsters +65%", "Experience +44%", "Experience from monsters +21%"],
+    ["Critical +8", "CRIT +6", "Critical +2"],
+    ["All stats +3", "All Basic Stats +1", "All stats +2"],
+    ["Healing done +12%", "Healing effectiveness +7%", "Heal power +5%"],
+    ["Damage taken from Dark attacks -42%", "Damage taken from Shadow attacks -10%",
+      "Damage taken from the Dark element -20%", "Shadow damage taken -5%", "Shadow elemental resistance +7%"],
+    ["Damage taken from ranged physical attacks -12%", "Received Ranged Physical Damage -7%",
+      "Ranged physical damage taken -5%"],
+    ["Resistance to Stun +27%", "Stun resistance +7%", "Resistance to Stun +20%"],
+    ["Damage taken from monsters -25%", "Damage from monsters -7%", "Damage taken from all monsters -10%",
+      "Damage taken from monsters -8%"],
+    ["Damage against all monsters +15%", "Damage to monsters +7%", "Damage against all monsters +8%"],
+    ["Damage against bosses +9%", "Damage against Boss monsters +5%", "Damage against bosses +4%"],
+    ["Damage taken from Demi-Human monsters -9%", "Demihuman monster resistance +4%",
+      "Damage taken from Demi-Human monsters -5%"],
+    ["Kunai - Rotation damage +9%", "Kunai: Rotation damage +9%"]];
+  for (const [total, ...bonuses] of same)
+    assert.deepEqual(WORN(...bonuses), { totals: [total], others: [] }, bonuses.join(" | "));
+});
+
+test("gearTotals_ShouldAddUpEveryRolledBonus_WhenTwoPiecesHaveTheSame", () => {
+  // Chances, a weapon's element, and what happens on a hit or a kill can't be added up; "Undead monster" is both the
+  // race and the element.
+  const lines = [...new Set(loadCrafting().families.flatMap((one) => one.options).map((option) => REAL.options[option])
+    .filter((text) => !/chance|leech|on each kill|Weapon Element|against Undead monster/.test(text))
+    .map((text) => text.replace("%d", "7").replaceAll("%%", "%")))];
+  assert.ok(lines.length > 500, `${lines.length}`);
+  const sums = lines.map((line) => WORN(line, line));
+  assert.deepEqual(lines.filter((_, i) => sums[i].others.length || !/14%?$/.test(sums[i].totals.join())), []);
+  assert.equal(new Set(sums.map(({ totals }) => totals.join())).size, lines.length);  // no two bonuses share a name
 });
 
 test("craftedRange_ShouldRunFromTheMiddleToAQuarterPastTheTop_WhenGivenATier", () => {

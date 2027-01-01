@@ -529,34 +529,107 @@ export const effectText = ({ when, parts }: GearEffect) =>
 /** One bonus of a list such as "ATK +10%, ASPD +15%": a name with nothing that makes it conditional, and an amount. */
 const PLAIN_BONUS = /^([^:%\d]+) ([+-]\d+)(%?)$/;
 
+/** How texts write a bonus that PLAIN_BONUS doesn't match, and how it does: a sentence, an amount in the middle, one
+ * amount for two bonuses, and resistances, which are less damage taken. "Undead monster" stays: it's both the race and
+ * the element there, and those two don't add up. Nor do fixed casting times: only the best counts. */
+const REWORDED: [RegExp, string][] = [[/^Increases ([^:%\d]+?) by (?:additional )?(\d+%?)$/i, "$1 +$2"],
+  [/^Decreases (?!Fixed Casting Time)([^:%\d]+?) by (?:additional )?(\d+%?)$/i, "$1 -$2"],
+  [/^[Dd]amage of ([A-Z](?!.* elementals? )[^:%\d()]*)(?= [+-]\d)/, "$1 damage"],
+  [/Magical Damage with (?!every )([^:%\d]+?) element(?= [+-]\d)/, "$1 magic damage"],
+  [/ elemental magical damage(?= [+-]\d)/i, " magic damage"],
+  [/(?<= taken from (?!all |monsters of ).*) elemental(?: attacks)?(?= [+-]\d)/, " attacks"],
+  [new RegExp(String.raw`(?<=Damage (?:against|taken from) )(?:(?:enemies|monsters) of )?`
+    + String.raw`(?!(?:[\w-]+ and )?Undead elemental|Player|every )([\w-]+(?: and [\w-]+)?) (?:race|elemental)`
+    + String.raw`(?: monsters)?(?= [+-]\d)`), "$1 monsters"],
+  [/(M?ATK) ([+-]\d+%) against +(?!Undead)([^:,%\d]+)/g, "$1 against $3s $2"],
+  [/(Huuma Shuriken|Dark Dragon|Kunai): /g, "$1 - "],
+  [/Max ?HP(?: and |, )Max ?SP( [+-]\d+%?)/g, "Max HP$1, Max SP$1"],
+  [/(?:Natural )?HP and SP recovery(?: rate)?( [+-]\d+%)/gi, "Natural HP recovery$1, Natural SP recovery$1"],
+  [/Melee and ranged physical damage( [+-]\d+%)/gi, "Melee physical damage$1, Ranged physical damage$1"],
+  [/(?<=^|, )([A-Z]{3,4}) and ([A-Z]\w+)( [+-]\d+%?)/g, "$1$3, $2$3"],  // "LUK and Critical +5"
+  [/from the ([^:,%\d]+?) elements?(?= [+-])/g, "from $1 attacks"],
+  [/\b(?:(\w+) elemental|(Neutral|Water|Earth|Fire|Wind|Holy|Shadow|Dark|Ghost|Undead)) resistance \+/g,
+    "Damage taken from $1$2 attacks -"],
+  [/(\w+) monster resistance \+/g, "Damage taken from $1 monsters -"]];
+
+/** What comes before a list, the list and the rest: first "Acid Terror, Bomb and Hack and Slasher damage +8%" and "Fire
+ * and Dark magic damage +5%", then "Damage taken from Fire and Wind attacks -6%" and "Resistance to Stun and Curse
+ * +20%". */
+const NAME = String.raw`(?:Stone )?[A-Z][\w-]*`;
+const LISTS = [/()([A-Z][^:%\d()]*?)((?: magic)? damage [+-]\d+%)/g,
+  new RegExp(String.raw`((?:^|(?<=, ))(?:[^,:%\d]*[Dd]amage (?:against|taken from)(?=[^:%\d]* (?:monsters|attacks) )`
+    + String.raw`(?![^:%\d]*Undead and (?:Dark|Ghost) monsters)|`
+    + String.raw`[Rr]esistance to) )((?:${NAME}, )*${NAME} and ${NAME})((?: monsters| attacks)? [+-]\d+%)`, "g")];
+
+/** The bonus of a list, written out for each of its names. Two skills have an "and" of their own. */
+const eachName = (_: string, before: string, names: string, rest: string) =>
+  names.split(/, |(?<!\bHack|\bHit) and (?=[A-Z])/).map((name) => before + name + rest).join(", ");
+
 /** The bonuses of a text that's nothing but bonuses, each as PLAIN_BONUS matches it; undefined for any other text. */
 function plainBonuses(text: string) {
-  const bonuses = text.replace(/^(?:Tier bonus|\w+ focus): | more$|\.$/g, "")
-    .replace(/([A-Z]{3,4}) and ([A-Z]\w+)( [+-]\d+%?)/g, "$1$3, $2$3")  // "LUK and Critical +5"
+  const reworded = REWORDED.reduce((line, [from, to]) => line.replace(from, to),
+    text.replace(/^(?:Tier bonus|\w+ focus|Corrupted): | more$|\.$/g, ""));
+  const bonuses = LISTS.reduce((line, list) => line.replace(list, eachName), reworded)
     .split(/, |(?<=\d%?) and /).map((part) => PLAIN_BONUS.exec(part));
   return bonuses.every((bonus) => bonus !== null) ? bonuses : undefined;
 }
+
+/** Other names that texts have for a bonus, each with the one it's added up under. */
+const SAME_BONUS: [RegExp, string][] = [[/^Max(?=[HS]P$)/, "Max "], [/^attack speed$/i, "ASPD"],
+  [/^crit$/i, "Critical"], [/^all basic stats$/i, "All stats"],
+  [/^(?:EXP from monsters|experience)$/i, "Experience from monsters"],
+  [/^after skill delay$/i, "After-cast delay"], [/^variable cast(?:ing)? time$/i, "Cast time"],
+  [/^SP cost(?:s| of skills)?$/i, "SP consumption"], [/^([HS]P) recovery(?: rate)?$/i, "Natural $1 recovery"],
+  [/^(?:heal(?:ing)? (?:effectiveness|power|skills|given)|healing skills effectiveness)$/i, "Healing done"],
+  [/^melee damage$/i, "Melee physical damage"],
+  [/^(?:damage with ranged physical attacks|(?:ranged|long-range) (?:physical )?damage)$/i, "Ranged physical damage"],
+  [/^(?:received melee physical damage|melee damage taken|damage taken from melee attacks)$/i,
+    "Damage taken from melee physical attacks"],
+  [/^(?:received ranged physical damage|ranged physical damage taken|damage taken from ranged attacks)$/i,
+    "Damage taken from ranged physical attacks"],
+  [/^(\w+) damage taken$/i, "Damage taken from $1 attacks"], [/^([\w ]+) resistance$/i, "Resistance to $1"],
+  [/^(Resistance to Stone)$/, "$1 Curse"], [/^Resistance to Freezing$/, "Resistance to Freeze"],
+  [/^backstab damage$/i, "Back Stab damage"], [/^Finger Offensive damage$/, "Throw Spirit Sphere damage"],
+  [/^Combo Finish damage$/, "Raging Thrust damage"], [/\bDemihuman\b/, "Demi-Human"],
+  [/^(?:ATK|Physical damage)(?= against )/i, "Physical damage"],
+  [/^(?:MATK|Magical damage)(?= against )/i, "Magic damage"],
+  [/^Damage (?:from|taken from all) monsters$/i, "Damage taken from monsters"],
+  [/^Damage to monsters$/i, "Damage against all monsters"],
+  [/\bboss monsters?$/i, "bosses"], [/\bdragons$/, "Dragon monsters"],
+  [/\bShadow(?= (?:attacks|monsters?|magic damage)$)/, "Dark"]];
+
+/** Bonuses, and after them something that can't be added up: a cooldown, a chance or a sentence. */
+const WITH_REST = /^(.+? [+-]\d+%?), ((?:cooldown|\d+% chance|[A-Z](?![^,:]* [+-]\d)).*)$/;
 
 /** What several effects, each with where it's from, add up to: the same bonuses summed, in the order they first come,
  * and the effects that can't be, such as chances, as they are. Effects that don't count now are left out, and one that
  * several pieces of a set give counts once. */
 export function gearTotals(effects: [string, GearEffect][]) {
-  const sums = new Map<string, number>();
+  const sums = new Map<string, { label: string; sum: number; unit: string }>();
   const others: [string, string][] = [];
   const sets = new Set<string>();
   for (const [from, effect] of effects) {
     const text = effectText(effect);
     if (!effect.on || sets.has(text)) continue;
     if (/pieces/.test(effect.when)) sets.add(text);
-    const bonuses = plainBonuses(effectText({ ...effect, when: "" }));
-    if (bonuses) {
+    const body = effectText({ ...effect, when: "" });
+    const all = plainBonuses(body);
+    const [, first, rest] = all ? [] : WITH_REST.exec(body) ?? [];
+    const bonuses = all ?? (first && plainBonuses(first));
+    // An amount that still says "For each" comes several times.
+    if (bonuses && !/For each/.test(effect.when)) {
       for (const [, name, amount, unit] of bonuses) {
-        const key = `${name.replace(/^Max(?=[HS]P$)/, "Max ")} |${unit}`;  // the rolled bonuses say MaxHP
-        sums.set(key, (sums.get(key) ?? 0) + Number(amount));
+        const label = SAME_BONUS.reduce((text, [other, own]) => text.replace(other, own), name);
+        const key = label.toLowerCase() + unit;
+        const total = sums.get(key) ?? { label: label[0].toUpperCase() + label.slice(1), sum: 0, unit };
+        sums.set(key, { ...total, sum: total.sum + Number(amount) });
       }
+      const skill = bonuses[0][1].replace(/ damage$/, "");
+      if (rest) others.push([from, effect.when + rest.replace(/^cooldown/, `${skill} cooldown`)]);
     } else others.push([from, text]);
   }
-  const totals = [...sums].filter(([, sum]) => sum).map(([key, sum]) => key.replace("|", (sum > 0 ? "+" : "") + sum));
+  const totals = [...sums.values()].filter(({ sum }) => sum)
+    .map(({ label, sum, unit }) => `${label} ${sum > 0 ? "+" : ""}${sum}${unit}`);
   return { totals, others };
 }
 
