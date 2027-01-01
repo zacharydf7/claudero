@@ -7661,6 +7661,55 @@ unitattack .@hooked, getcharid(3);''', exclusive=True, look=1421, stats={'Attack
 	specialeffect2 EF_HEAL2;
 	showscript "Paid!", getcharid(3);
 }''', exclusive=True, look=671),
+    # The Ashen Cathedral (npc/custom/ashen_cathedral.txt): the beads are Sister Ilse's thanks for Holy Ground and the
+    # box is Brother Tam's. She makes the other three from what the Pyre Abbot, the Bellwarden and the Ash Bishop leave.
+    Unique(61822, "Ilse's Prayer Beads", 2603, 78, [], "One for each of them. She's had to start again twice.", [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('Damage against Undead monsters +8%', 'bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;'),
+        ('When hit, 10% chance to stand on holy ground for 6 seconds: damage taken from Undead and Demon monsters -20%',
+         'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        event='''bonus_script "{ bonus2 bSubRace,RC_Undead,20; bonus2 bSubRace,RC_Demon,20; }", 6, 1|8|1024, 1;
+specialeffect2 EF_HOLYHIT;''', exclusive=True, look=2608),
+    Unique(61823, "Tam's Reliquary Box", 2103, 78, [], "There was a saint in it. He's out now.", [
+        ('VIT +3, Max HP +6%', 'bonus bVit,3; bonus bMaxHPrate,6;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('A kill opens the box for 5 seconds: damage +12%', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        kill='bonus_script "{ bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }", 5, 1|8|1024, 1;',
+        exclusive=True),
+    Unique(61824, 'Rosary of Cinders', 2603, 80, [], "It's still warm. He counted very fast.", [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +7%, MATK +7%', 'bonus bAtkRate,7; bonus bMatkRate,7;'),
+        ('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;'),
+        ('Attacks have a 10% chance to cast Fire Ball level 5 on the target',
+         'bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_WEAPON|BF_MAGIC,1;'),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)], exclusive=True, look=2898),
+    Unique(61825, 'Bellbreaker', 1513, 80, [], "It only rang once. It's what's left of that.", [
+        ('STR +4, VIT +3', 'bonus bStr,4; bonus bVit,3;'),
+        ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Damage against Undead and Demon monsters +10%',
+         'bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;'),
+        ('Attacks have an 8% chance to toll: every monster within 4 cells is stunned for 2 seconds',
+         'autobonus "{}",80,1,BF_WEAPON,EVENT;'),
+    ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+specialeffect2 EF_SONICBLOW2;''', exclusive=True, stats={'Attack': 170}),
+    Unique(61826, 'Burnt Miter', 2216, 80, [], 'It was white. So was he.', [
+        ('INT +4, STR +4', 'bonus bInt,4; bonus bStr,4;'),
+        ('Healing skills +10%', 'bonus bHealPower,10;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('When hit below 40% HP, the pyre is lit for 10 seconds: damage +20%, at most once a minute',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(6, 12, 24), (3, 12, 24), (1, 900, 1800)],
+        event='''if (Hp * 5 >= MaxHp * 2 || gettimetick(2) < @burntmitre)
+	end;
+@burntmitre = gettimetick(2) + 60;
+bonus_script "{ bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; }", 10, 1|8|1024, 1;
+specialeffect2 EF_FIREPILLARBOMB;''', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8245,6 +8294,19 @@ if (.@up)
             ('Damage +2% for each name your account has learned on the Nameless Shore',
              '.@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + '
              '(#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k;')],
+    }, jobs='nonovice', crafted=True),
+    # Sister Ilse makes it from what the Ashen Cathedral's three bosses always leave (npc/custom/ashen_cathedral.txt).
+    Set('Ashen Vestment', 78, [
+        Piece(62087, 'Ashen Cassock', 2325, "It doesn't burn. It's had its turn.",
+              [('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;')]),
+        Piece(62088, 'Ashen Stole', 2503, 'For hearing confessions in. It has heard a good one lately.',
+              [('Damage taken from Fire attacks -8%', 'bonus2 bSubEle,Ele_Fire,8;')], look=2570),
+        Piece(62089, 'Ashen Sandals', 2405, 'They leave gray footprints, and then somebody else leaves some next to them.',
+              [('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;')], look=2401),
+    ], {
+        2: [('Damage taken from Undead monsters -10%', 'bonus2 bSubRace,RC_Undead,10;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Undead monsters +15%', 'bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15;')],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

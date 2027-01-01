@@ -347,3 +347,19 @@ achievement_tbl[290023] = {
 	reward = { title = 1122 },
 	score = 20
 }
+
+-- The title for The Bell Must Stop in the Ashen Cathedral (npc/custom/ashen_cathedral.txt)
+achievement_tbl[290024] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Last Rites",
+	content = {
+		summary = "Let them sleep in.",
+		details = "For Sister Ilse in the Ashen Cathedral, defeat the Bellwarden without one body getting up for his bell."
+	},
+	resource = { [1] = { text = "Defeat the Bellwarden while nobody rises" } },
+	reward = { title = 1123 },
+	score = 20
+}

@@ -179,3 +179,9 @@ Body:
     Rewards:
       TitleId: 1122
     Score: 20
+  # The title for The Bell Must Stop (npc/custom/ashen_cathedral.txt)
+  - Id: 290024
+    Name: Last Rites
+    Rewards:
+      TitleId: 1123
+    Score: 20

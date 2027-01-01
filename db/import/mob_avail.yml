@@ -266,6 +266,10 @@ Body:
     Sprite: LORD_OF_DEATH
   - Mob: A4_ASH_NECROMANCER
     Sprite: NECROMANCER
+  - Mob: A4_ASH_THRALL
+    Sprite: ZOMBIE_SLAUGHTER
+  - Mob: A4_ASH_DEACON
+    Sprite: DARK_PRIEST
   # Act 5's own monsters and bosses (mob_db.yml).
   - Mob: A5_STORM_HARPY
     Sprite: HARPY

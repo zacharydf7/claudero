@@ -1,0 +1,1581 @@
+//===== Ashen Cathedral ======================================
+//= What happens in the Ashen Cathedral (a4_abbey01 and a4_abbey02, act4.txt, #281), which burned with everybody in it:
+//= - The first floor: five hallowed circles that hurt the dead and feed the fire, Flagellants who lash themselves into
+//=   a rage, the Ashen Saints, who are statues until somebody comes near, and the Pyre Abbot in his chapel.
+//= - The second: what falls there leaves a body, and the Ash Necromancers, the Bellwarden's bell and the Ash Bishop
+//=   raise it again, unless it's given its last rites or died by fire or something holy.
+//= - Sister Ilse: The Burning Faith (94045 to 94049), Holy Ground (94050), The Bell Must Stop (94052), the Ashen set
+//=   and three uniques. Brother Tam: Saints in Ash (94051).
+//= - The Poor Box and the Bishop's Strongbox, hidden.
+//= The monsters' big blows are in act4_blows.txt.
+//============================================================
+
+//===== The first floor ======================================
+// $@HallowX[] and $@HallowY[] are the hallowed circles: the nave's four, then the one in the Abbot's Chapel.
+-	script	AshenNave	-1,{
+OnInit:
+	.Map$ = "a4_abbey01";
+	setarray $@HallowX, 66, 104, 142, 164, 44;
+	setarray $@HallowY, 238, 258, 238, 262, 37;
+	$@HallowReach = 4;
+	.Dead = 130;	// percent of the damage the undead and the ghosts take in one
+	.Fire = 20;	// percent more ATK that what burns has in one
+	// A Flagellant's rage: 10% more ATK every 2 seconds of a fight, up to 30%
+	.LashEvery = 2;
+	.LashMost = 3;
+	.LashHits = 10;
+	// The Ashen Saints: where they stand, how near somebody comes before one cracks, how long it takes to get free, and
+	// what percent of the damage it takes meanwhile
+	setarray .Cells, 180, 50, 332, 184;
+	.SaintNear = 3;
+	.SaintIn = 5;
+	.SaintTakes = 150;
+	// The Pyre Abbot: his line of fire, and how many seconds he needs at most to get to his circle
+	.FireFirst = 5;
+	.FireEvery = 15;
+	.FireIn = 2;
+	.FireFar = 14;
+	.FireHurt = 13;
+	.WalkIn = 8;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$))
+		end;
+	.Tick++;
+	freeloop(1);
+	callsub S_Hallow;
+	callsub S_Saints;
+	callsub S_Abbot;
+	callsub S_Embers;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player: the blows of what's near them, and what a circle does.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		callfunc "F_Blow", .@gids[.@i];
+		if (getd(".Seen" + .@gids[.@i]) != .Tick)
+			callsub S_Lash, .@gids[.@i];
+	}
+	if (@hallowed || !callfunc("F_Hallowed", .@x, .@y))
+		return;
+	@hallowed = true;
+	dispbottom "Holy ground. The dead and the ghosts take " + (.Dead - 100) + "% more damage in here. What burns " +
+		"hits " + .Fire + "% harder.", 0xFFE0A0;
+	return;
+
+// S_Lash <monster>: a Flagellant in a fight whips itself every .LashEvery seconds, and hits harder for it. .Lashes<GID>
+// counts its seconds, and .LashMin<GID> and .LashMax<GID> are its ATK before.
+S_Lash:
+	.@gid = getarg(0);
+	setd ".Seen" + .@gid, .Tick;
+	getunitdata .@gid, .@mob;
+	if (.@mob[UMOB_MOBID] != 31361)
+		return;
+	.@t = getd(".Lashes" + .@gid);
+	if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID]) {
+		if (!.@t)
+			return;
+		setd ".Lashes" + .@gid, 0;
+		if (.@mob[UMOB_HP] > 0) {
+			setunitdata .@gid, UMOB_ATKMIN, getd(".LashMin" + .@gid);
+			setunitdata .@gid, UMOB_ATKMAX, getd(".LashMax" + .@gid);
+		}
+		return;
+	}
+	if (!.@t) {
+		setd ".LashMin" + .@gid, .@mob[UMOB_ATKMIN];
+		setd ".LashMax" + .@gid, .@mob[UMOB_ATKMAX];
+	}
+	setd ".Lashes" + .@gid, .@t + 1;
+	if ((.@t + 1) % .LashEvery || (.@t + 1) / .LashEvery > .LashMost)
+		return;
+	.@percent = 100 + (.@t + 1) / .LashEvery * .LashHits;
+	setunitdata .@gid, UMOB_ATKMIN, getd(".LashMin" + .@gid) * .@percent / 100;
+	setunitdata .@gid, UMOB_ATKMAX, getd(".LashMax" + .@gid) * .@percent / 100;
+	specialeffect EF_BLOODDRAIN, AREA, .@gid;
+	return;
+
+//===== The hallowed circles =================================
+// S_Hallow: a second of them. .In[] are the monsters standing in one.
+S_Hallow:
+	for (.@c = 0; .@c < getarraysize($@HallowX); .@c++) {
+		.@n = getareaunits(BL_MOB, .Map$, $@HallowX[.@c] - $@HallowReach, $@HallowY[.@c] - $@HallowReach,
+			$@HallowX[.@c] + $@HallowReach, $@HallowY[.@c] + $@HallowReach, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!callfunc("F_Alive", .@gids[.@i]))
+				continue;
+			.@now[getarraysize(.@now)] = .@gids[.@i];
+			if (inarray(.In, .@gids[.@i]) < 0)
+				callsub S_Enters, .@gids[.@i];
+		}
+	}
+	for (.@i = 0; .@i < getarraysize(.In); .@i++)
+		if (inarray(.@now, .In[.@i]) < 0 && callfunc("F_Alive", .In[.@i]))
+			callsub S_Leaves, .In[.@i];
+	deletearray .In;
+	copyarray .In, .@now, getarraysize(.@now);
+	return;
+
+// S_Enters <monster>: what burns is stronger there (.HolyMin<GID> and .HolyMax<GID> are its ATK before), and the dead
+// and the ghosts are easier to hurt.
+S_Enters:
+	getunitdata getarg(0), .@mob;
+	switch (.@mob[UMOB_ELETYPE]) {
+	case Ele_Fire:
+		setd ".HolyMin" + getarg(0), .@mob[UMOB_ATKMIN];
+		setd ".HolyMax" + getarg(0), .@mob[UMOB_ATKMAX];
+		setunitdata getarg(0), UMOB_ATKMIN, .@mob[UMOB_ATKMIN] * (100 + .Fire) / 100;
+		setunitdata getarg(0), UMOB_ATKMAX, .@mob[UMOB_ATKMAX] * (100 + .Fire) / 100;
+		specialeffect EF_FIREHIT, AREA, getarg(0);
+		break;
+	case Ele_Ghost:
+	case Ele_Undead:
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, .Dead;
+		specialeffect EF_HOLYHIT, AREA, getarg(0);
+		break;
+	}
+	return;
+
+// S_Leaves <monster>: it's as it was.
+S_Leaves:
+	getunitdata getarg(0), .@mob;
+	switch (.@mob[UMOB_ELETYPE]) {
+	case Ele_Fire:
+		// One that died in there and has come back has its own ATK already, which is the same
+		setunitdata getarg(0), UMOB_ATKMIN, getd(".HolyMin" + getarg(0));
+		setunitdata getarg(0), UMOB_ATKMAX, getd(".HolyMax" + getarg(0));
+		break;
+	case Ele_Ghost:
+	case Ele_Undead:
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, 100;
+		break;
+	}
+	return;
+
+// S_Embers: the monks who get up when somebody says the office ($@AbbeyWoke[], until $@AbbeyWokeUntil[]) don't stay.
+S_Embers:
+	for (.@i = getarraysize($@AbbeyWoke) - 1; .@i >= 0; .@i--) {
+		.@alive = callfunc("F_Alive", $@AbbeyWoke[.@i]);
+		if (.@alive && .Now < $@AbbeyWokeUntil[.@i])
+			continue;
+		if (.@alive)
+			removemonster $@AbbeyWoke[.@i];
+		deletearray $@AbbeyWoke[.@i], 1;
+		deletearray $@AbbeyWokeUntil[.@i], 1;
+	}
+	return;
+
+//===== Ashen Saints =========================================
+// S_Saints: a second of them. .Saint<GID> is 0 for a statue, when it gets free once it cracks, and -1 after that. One
+// that has nobody left to fight is a statue again.
+S_Saints:
+	.@n = getareaunits(BL_MOB, .Map$, .Cells[0], .Cells[1], .Cells[2], .Cells[3], .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_MOBID] != 31365 || .@mob[UMOB_HP] <= 0)
+			continue;
+		.@state = getd(".Saint" + .@gid);
+		if (.@state == -1) {
+			if (.@mob[UMOB_TARGETID] || callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 14))
+				continue;
+			setd ".Saint" + .@gid, 0;
+			unitstopwalk .@gid, USW_FORCE_STOP;
+			setunitdata .@gid, UMOB_MODE, getmonsterinfo(31365, MOB_MODE);
+			setunitdata .@gid, UMOB_HP, .@mob[UMOB_MAXHP];
+		} else if (!.@state) {
+			if (.@mob[UMOB_HP] == .@mob[UMOB_MAXHP] &&
+				!callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], .SaintNear))
+				continue;
+			setd ".Saint" + .@gid, .Now + .SaintIn;
+			setunitdata .@gid, UMOB_DAMAGETAKEN, .SaintTakes;
+			unittalk .@gid, "Ashen Saint : *the ash cracks*";
+			specialeffect EF_STONECURSE, AREA, .@gid;
+		} else if (.Now >= .@state) {
+			setd ".Saint" + .@gid, -1;
+			setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+			// As its brothers in the halls: it walks, and looks for somebody
+			setunitdata .@gid, UMOB_MODE, getmonsterinfo(31359, MOB_MODE);
+			specialeffect EF_STONECURSE, AREA, .@gid;
+		}
+	}
+	return;
+
+//===== The Pyre Abbot =======================================
+// S_Abbot: a second of him. He sends a line of fire across his chapel, and below half his HP he goes back to his
+// circle every other time, where what burns is stronger (.WalkBy is when he gives that up).
+S_Abbot:
+	.@last = .Abbot;
+	.Abbot = callfunc("F_Boss", .Map$, 31405, .@last);
+	if (.Abbot)
+		getunitdata .Abbot, .@him;
+	if (.Abbot != .@last || .@him[UMOB_HP] <= 0) {
+		.WalkBy = .Told = .FireTo = 0;
+		.FireNext = .Now + .FireFirst;
+	}
+	if (.@him[UMOB_HP] <= 0)
+		return;
+	if (.FireTo && .Now >= .FireAt) {
+		for (.@i = 0; .@i < 3; .@i++)
+			specialeffect EF_FIREPILLARBOMB, AREA, "#abbeyline" + .@i;
+		callfunc "F_Line", .Map$, .FireFromX, .FireFromY, .FireTo / 1000, .FireTo % 1000, .FireHurt,
+			"The fire runs along the floor. When he marks a line, step 2 cells out of it.";
+		.FireTo = 0;
+	}
+	if (.WalkBy) {
+		if (.Now < .WalkBy && distance(.@him[UMOB_X], .@him[UMOB_Y], $@HallowX[4], $@HallowY[4]) > 1) {
+			callfunc "F_WalkTo", .Abbot, $@HallowX[4], $@HallowY[4];
+			return;
+		}
+		.WalkBy = 0;
+		setunitdata .Abbot, UMOB_MODE, getmonsterinfo(31405, MOB_MODE);
+	}
+	if (!.@him[UMOB_TARGETID]) {
+		if (.FireNext < .Now + .FireFirst)
+			.FireNext = .Now + .FireFirst;
+		return;
+	}
+	if (.Now < .FireNext || .FireTo)
+		return;
+	.FireNext = .Now + .FireEvery;
+	// Every other time below half his HP, it's the circle he goes for
+	.@low = .@him[UMOB_HP] * 2 <= .@him[UMOB_MAXHP];
+	if (.@low && !.Told && distance(.@him[UMOB_X], .@him[UMOB_Y], $@HallowX[4], $@HallowY[4]) <= 16) {
+		.Told = true;
+		.WalkBy = .Now + .WalkIn;
+		.FireNext = .Now + .WalkIn;
+		unitstopattack .Abbot;
+		setunitdata .Abbot, UMOB_MODE, getmonsterinfo(31405, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST |
+			MD_CASTSENSORIDLE | MD_CASTSENSORCHASE) | MD_NORANDOMWALK;
+		unittalk .Abbot, "Pyre Abbot : It didn't burn. It never burned. Let me stand in it.";
+		mapannounce .Map$, "The Pyre Abbot is going to his hallowed circle. He hits " + .Fire + "% harder in it. " +
+			"Walk away from it, and he comes after you.", bc_map, 0xFFB060;
+		return;
+	}
+	.Told = false;
+	if (getunittype(.@him[UMOB_TARGETID]) == BL_PC)
+		getmapxy .@m$, .@x, .@y, BL_PC, .@him[UMOB_TARGETID];
+	else {
+		.@aid = callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], .FireFar);
+		if (!.@aid)
+			return;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	}
+	.@dx = .@x - .@him[UMOB_X];
+	.@dy = .@y - .@him[UMOB_Y];
+	.FireFromX = .@him[UMOB_X];
+	.FireFromY = .@him[UMOB_Y];
+	.FireTo = callfunc("F_LineMark", .Map$, .FireFromX, .FireFromY, .@dx || .@dy ? .@dx : 1, .@dy, .FireFar,
+		"#abbeyline");
+	unittalk .Abbot, "Pyre Abbot : It's only to make you clean.";
+	.FireAt = .Now + .FireIn;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_AbbeyMarks";
+	end;
+}
+
+// The marks: the Abbot's line of fire, and the monsters' blows (F_Blow in act4_blows.txt)
+a4_abbey01,1,1,0	script	#abbeyline0	HIDDEN_NPC,{
+	end;
+}
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#abbeyline1	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#abbeyline2	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot0	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot1	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot2	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot3	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot4	HIDDEN_NPC
+a4_abbey01,1,1,0	duplicate(#abbeyline0)	#a4_abbey01spot5	HIDDEN_NPC
+
+// F_Hallowed <x>, <y>: whether that cell of the first floor is in a hallowed circle.
+function	script	F_Hallowed	{
+	for (.@c = 0; .@c < getarraysize($@HallowX); .@c++)
+		if (distance(getarg(0), getarg(1), $@HallowX[.@c], $@HallowY[.@c]) <= $@HallowReach)
+			return true;
+	return false;
+}
+
+// F_AbbeyBurns <circle>: how many living monsters of fire stand in that circle.
+function	script	F_AbbeyBurns	{
+	.@n = getareaunits(BL_MOB, "a4_abbey01", $@HallowX[getarg(0)] - $@HallowReach,
+		$@HallowY[getarg(0)] - $@HallowReach, $@HallowX[getarg(0)] + $@HallowReach,
+		$@HallowY[getarg(0)] + $@HallowReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_ELETYPE] == Ele_Fire)
+			.@burn++;
+	}
+	return .@burn;
+}
+
+// F_AbbeyMarks: what the attached player looks for in the cathedral, on their minimap.
+function	script	F_AbbeyMarks	{
+	.@m$ = strcharinfo(3);
+	if (.@m$ == "a4_abbey01") {
+		.@lead = checkquest(94050) == 1 && A4Lashed < $@LashedNeed;
+		callfunc "F_SpotMarks", "Hallowed Circle#ab", 4, .@lead ? 15 : checkquest(94045) == 1 ? 15 & ~A4Office : 0,
+			700, 0xFFE0A0;
+		viewpoint .@lead ? 1 : 2, $@HallowX[4], $@HallowY[4], 711, 0xFFE0A0;
+		callfunc "F_SpotMarks", "Niche#ab", 6, checkquest(94046) == 1 ? 63 & ~A4Plates : 0, 704, 0xE0D0FF;
+		viewpoint checkquest(94047) == 1 && checkquest(94047, HUNTING) != 2 ? 1 : 2, 52, 44, 710, 0xFF4444;
+	} else if (.@m$ == "a4_abbey02") {
+		viewpoint (checkquest(94049) == 1 && checkquest(94049, HUNTING) != 2) ||
+			(checkquest(90302) == 1 && checkquest(90302, HUNTING) != 2) ? 1 : 2, 149, 238, 712, 0xFF4444;
+		viewpoint checkquest(94049) == 1 && checkquest(94049, HUNTING) == 2 && !(A4AbbeyBox & 8) ? 1 : 2, 149, 254, 713,
+			0xFFE0A0;
+		viewpoint checkquest(94052) == 1 && A4Toll != 1 ? 1 : 2, 224, 251, 714, 0xFF4444;
+	}
+	return;
+}
+
+//===== The circles of the nave ==============================
+// Sanctuary (94045): the office is said in each of the four, with nothing of fire in it when it ends. A4Office has a
+// bit for each.
+a4_abbey01,66,238,4	script	Hallowed Circle#ab0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(94045) != 1 || A4Office & 1 << .@k) {
+		mes "A ring of gold, let into the floor. Everything up to the edge has burned, and then it stops, as if " +
+			"somebody had told it to.";
+		mes "^777777(The dead and the ghosts take 30% more damage in here. What burns hits 20% harder.)^000000";
+		close;
+	}
+	.@burn = callfunc("F_AbbeyBurns", .@k);
+	if (.@burn) {
+		dispbottom "Sanctuary: it won't take while anything burning stands in the circle. There " +
+			(.@burn == 1 ? "is one" : "are " + .@burn) + " in it.", 0xFFE0A0;
+		end;
+	}
+	if (!(@abstirred & 1 << .@k)) {
+		@abstirred |= 1 << .@k;
+		getmapxy .@m$, .@x, .@y, BL_NPC;
+		areamonster .@m$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, "--ja--", 31359, 2;
+		for (.@i = 0; .@i < 2; .@i++) {
+			.@n = getarraysize($@AbbeyWoke);
+			$@AbbeyWoke[.@n] = $@mobid[.@i];
+			$@AbbeyWokeUntil[.@n] = gettimetick(2) + 120;
+			unitattack $@AbbeyWoke[.@n], getcharid(3);
+		}
+		dispbottom "Sanctuary: you've hardly opened your mouth, and two Charred Monks get up out of the embers. Put " +
+			"them out first, and say it again.", 0xFFE0A0;
+		end;
+	}
+	specialeffect EF_BLESSING;
+	progressbar "FFE0A0", 5;
+	if (callfunc("F_AbbeyBurns", .@k)) {
+		dispbottom "Sanctuary: something burning has walked into the circle. Put it out, and say it again.", 0xFFE0A0;
+		end;
+	}
+	specialeffect EF_HOLYHIT;
+	// Everybody standing in it has said it along
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_PC, .@m$, .@x - $@HallowReach, .@y - $@HallowReach, .@x + $@HallowReach,
+		.@y + $@HallowReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(94045) != 1 || A4Office & 1 << .@k)
+			continue;
+		A4Office |= 1 << .@k;
+		.@said = callfunc("F_BitCount", A4Office);
+		dispbottom "Sanctuary: the office has been said in " + .@said + " of 4 circles." + (.@said < 4 ? "" :
+			" Go back to Sister Ilse (104, 302)."), 0xFFE0A0;
+		callfunc "F_AbbeyMarks";
+		questinfo_refresh;
+	}
+	end;
+}
+a4_abbey01,104,258,4	duplicate(Hallowed Circle#ab0)	Hallowed Circle#ab1	CLEAR_NPC
+a4_abbey01,142,238,4	duplicate(Hallowed Circle#ab0)	Hallowed Circle#ab2	CLEAR_NPC
+a4_abbey01,164,262,4	duplicate(Hallowed Circle#ab0)	Hallowed Circle#ab3	CLEAR_NPC
+
+//===== The Reliquary Cells ==================================
+// The Saints' Plates (94046): six niches, and five of them still have their relic. A4Plates has a bit for each that's
+// been read, and with all six the notes (97141) are in the quest log.
+a4_abbey01,207,54,4	script	Niche#ab0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes .Plate$[.@k];
+	mes "^777777" + .Relic$[.@k] + "^000000";
+	if (checkquest(94046) == 1 && !(A4Plates & 1 << .@k)) {
+		A4Plates |= 1 << .@k;
+		.@n = callfunc("F_BitCount", A4Plates);
+		dispbottom "The Saints' Plates: " + .@n + " of 6 read." + (.@n < 6 ? "" : " Your notes are in the quest log. " +
+			"Tell Sister Ilse what's missing (104, 302)."), 0xFFE0A0;
+		callfunc "F_ClueNotes", 97141, .@n == 6;
+		callfunc "F_AbbeyMarks";
+		questinfo_refresh;
+	}
+	close;
+
+OnInit:
+	setarray .Plate$, "\"SAINT OSWIN THE LATE. They had set his martyrdom for the Wednesday. He came on the " +
+		"Thursday, and apologized.\"",
+		"\"SAINT ALDITH OF THE WELL. She went down for the bucket. The well has been holy since, and very deep.\"",
+		"\"SAINT CUTHWIN THE PATIENT. He held the light for forty years, so that the others could read. Nobody asked " +
+		"what he'd have liked to read.\"",
+		"\"SAINT HILD OF THE CRUSTS. She fed four hundred with one loaf, mostly by talking to them.\"",
+		"\"SAINT MEREWEN. She forgave the tax collector. It has not been repeated.\"",
+		"Somebody has taken a file to this plate. \"SAINT ...... THE SMITH. He was asked to make a thing ^0000FFstay " +
+		"on^000000, and it stayed.\"";
+	setarray .Relic$, "Under the plate, on a cushion, is a left shoe.", "Under the plate is the handle of a bucket.",
+		"Under the plate is the end of a candle, in a dish.",
+		"Under the plate is a crust of bread. There are toothmarks in it, and they look recent.",
+		"Under the plate is a silver coin. Somebody has bitten it to see.",
+		"There's nothing under the plate. In the dust on the cushion is the shape of something as long as a finger, " +
+		"and quite thin.";
+	end;
+}
+a4_abbey01,247,54,4	duplicate(Niche#ab0)	Niche#ab1	CLEAR_NPC
+a4_abbey01,287,54,4	duplicate(Niche#ab0)	Niche#ab2	CLEAR_NPC
+a4_abbey01,184,101,4	duplicate(Niche#ab0)	Niche#ab3	CLEAR_NPC
+a4_abbey01,184,141,4	duplicate(Niche#ab0)	Niche#ab4	CLEAR_NPC
+a4_abbey01,328,157,4	duplicate(Niche#ab0)	Niche#ab5	CLEAR_NPC
+
+//===== The crypt ============================================
+// What falls leaves a body (F_LayBody). .Thrall[] are the ones that got up again, .ThrallOf[] who raised each, and
+// .ThrallTill[] until when it stands.
+-	script	AshenCrypt	-1,{
+OnInit:
+	.Map$ = "a4_abbey02";
+	$@Bodies = 40;
+	$@BodyStays = 15;
+	.ThrallStays = 60;
+	// An Ash Necromancer: from how close, how often, and how many at once
+	.RaiseFar = 8;
+	.RaiseEvery = 3;
+	.RaiseMost = 3;
+	// The Bellwarden's bell
+	.TollEvery = 15;
+	.TollNear = 5;
+	.TollFar = 10;
+	.TollHurt = 8;
+	// The Ash Bishop: the altar he stands at, and how far what he does there reaches
+	.AltarX = 149;
+	.AltarY = 246;
+	.AltarFar = 20;
+	.SermonEvery = 15;
+	.SermonStays = 90;	// how long the six bodies lie that he starts with
+	.CommunionEvery = 20;
+	.CommunionIn = 7;
+	.CommunionLays = 4;
+	.PyreEvery = 10;
+	.PyreStep = 3;
+	.PyreMost = 21;
+	.PyreHurt = 4;
+	// Its eight marks: the sides and the corners
+	setarray .RingX, 1, 1, 0, -1, -1, -1, 0, 1;
+	setarray .RingY, 0, 1, 1, 1, 0, -1, -1, -1;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	callsub S_Bodies;
+	callsub S_Thralls;
+	callsub S_Necromancers;
+	callsub S_Warden;
+	callsub S_Bishop;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			if (.Bishop)
+				callfunc "F_Blow", .Bishop;	// before the others: it's one blow at a time
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			.@k = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+			for (.@j = 0; .@j < .@k; .@j++)
+				callfunc "F_Blow", .@gids[.@j];
+		}
+		detachrid;
+	}
+	end;
+
+// S_Gone <body>: it isn't there any more.
+S_Gone:
+	$@BodyTill[getarg(0)] = 0;
+	disablenpc "A Body#ab" + getarg(0);
+	return;
+
+// S_Bodies: a second of them.
+S_Bodies:
+	for (.@i = 0; .@i < $@Bodies; .@i++)
+		if ($@BodyTill[.@i] && .Now >= $@BodyTill[.@i])
+			callsub S_Gone, .@i;
+	return;
+
+// S_Raise <body>, <by>{, <burning>}: it gets up as an Ash Thrall and goes after somebody near.
+S_Raise:
+	.@x = $@BodyX[getarg(0)];
+	.@y = $@BodyY[getarg(0)];
+	callsub S_Gone, getarg(0);
+	monster .Map$, .@x, .@y, "--ja--", 31717, 1;
+	.@gid = $@mobid[0];
+	.@n = getarraysize(.Thrall);
+	.Thrall[.@n] = .@gid;
+	.ThrallOf[.@n] = getarg(1);
+	.ThrallTill[.@n] = .Now + .ThrallStays;
+	specialeffect EF_STONECURSE, AREA, .@gid;
+	if (getarg(2, false)) {
+		setunitdata .@gid, UMOB_ELETYPE, Ele_Fire;
+		setunitname .@gid, "Burning Thrall";
+		specialeffect EF_FIREHIT, AREA, .@gid;
+	}
+	.@aid = callfunc("F_Living", .Map$, .@x, .@y, 12);
+	if (.@aid)
+		unitattack .@gid, .@aid;
+	return;
+
+// S_RaiseNear <x>, <y>, <range>, <by>, <most>{, <burning>}: that many of the bodies near the point get up, and it
+// returns how many did.
+S_RaiseNear:
+	for (.@i = 0; .@i < $@Bodies && .@up < getarg(4); .@i++) {
+		if (!$@BodyTill[.@i])
+			continue;
+		if (distance($@BodyX[.@i], $@BodyY[.@i], getarg(0), getarg(1)) > getarg(2))
+			continue;
+		callsub S_Raise, .@i, getarg(3), getarg(5, false);
+		.@up++;
+	}
+	return .@up;
+
+// S_Thralls: a second of those who got up: they don't stay.
+S_Thralls:
+	for (.@i = getarraysize(.Thrall) - 1; .@i >= 0; .@i--) {
+		.@alive = callfunc("F_Alive", .Thrall[.@i]);
+		if (.@alive && .Now < .ThrallTill[.@i])
+			continue;
+		if (.@alive)
+			removemonster .Thrall[.@i];
+		deletearray .Thrall[.@i], 1;
+		deletearray .ThrallOf[.@i], 1;
+		deletearray .ThrallTill[.@i], 1;
+	}
+	return;
+
+// S_Necromancers: a second of them. One in a fight raises a body every few seconds.
+S_Necromancers:
+	if (.Now % .RaiseEvery)
+		return;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31080 || .@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID])
+			continue;
+		.@has = 0;
+		for (.@k = 0; .@k < getarraysize(.ThrallOf); .@k++)
+			.@has += .ThrallOf[.@k] == .@gids[.@i];
+		if (.@has >= .RaiseMost)
+			continue;
+		if (callsub(S_RaiseNear, .@mob[UMOB_X], .@mob[UMOB_Y], .RaiseFar, .@gids[.@i], 1))
+			unittalk .@gids[.@i], "Ash Necromancer : Up. The service isn't over.";
+	}
+	return;
+
+//===== The Bellwarden =======================================
+// S_Warden: a second of him. He hauls on the rope, and 2 seconds later the bell tolls: whoever's near is stunned, and
+// the bodies get up. $@TollRaised is how many his tolls have raised in this life (The Bell Must Stop, 94052).
+S_Warden:
+	.@last = .Warden;
+	.Warden = callfunc("F_Boss", .Map$, 31406, .@last);
+	if (.Warden)
+		getunitdata .Warden, .@him;
+	if (.Warden != .@last || .@him[UMOB_HP] <= 0) {
+		.TollAt = $@TollRaised = 0;
+		.TollNext = .Now + 5;
+	}
+	if (.@him[UMOB_HP] <= 0)
+		return;
+	if (.TollAt) {
+		if (.Now < .TollAt)
+			return;
+		.TollAt = 0;
+		soundeffectall "se_prtchbell_02.wav", 0, .Map$, .@him[UMOB_X] - 20, .@him[UMOB_Y] - 20, .@him[UMOB_X] + 20,
+			.@him[UMOB_Y] + 20;
+		specialeffect EF_SONICBLOW2, AREA, .Warden;
+		.@n = getareaunits(BL_PC, .Map$, .@him[UMOB_X] - .TollNear, .@him[UMOB_Y] - .TollNear,
+			.@him[UMOB_X] + .TollNear, .@him[UMOB_Y] + .TollNear, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (isdead(.@aids[.@i]))
+				continue;
+			sc_start SC_STUN, 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF, .@aids[.@i];
+			callfunc "F_Struck", .@aids[.@i], .TollHurt, "The bell goes right through your teeth. When he hauls on " +
+				"the rope, get 6 cells away from him.";
+		}
+		.@up = callsub(S_RaiseNear, .@him[UMOB_X], .@him[UMOB_Y], .TollFar, .Warden, $@Bodies);
+		if (.@up) {
+			$@TollRaised += .@up;
+			mapannounce .Map$, "The bell tolls, and " + .@up + " of the bodies around it get" + (.@up == 1 ? "s" : "") +
+				" up.", bc_map, 0xC0B0E0;
+		}
+		return;
+	}
+	if (!.@him[UMOB_TARGETID]) {
+		$@TollRaised = 0;
+		.TollNext = .Now + 5;
+		return;
+	}
+	if (.Now < .TollNext)
+		return;
+	.TollNext = .Now + .TollEvery;
+	.TollAt = .Now + 2;
+	unittalk .Warden, "Bellwarden : *hauls on the rope*";
+	specialeffect EF_LOCKON, AREA, .Warden;
+	return;
+
+//===== The Ash Bishop =======================================
+// S_Bishop: a second of him. Down to 60% of his HP he preaches: a body near him gets up, or a thrall becomes a deacon.
+// Down to 30% it's communion: bodies come up around the altar, and 7 seconds later what's left of them rises. After
+// that the altar burns, and the fire grows outward (.Pyre is how far).
+S_Bishop:
+	.@last = .Bishop;
+	.Bishop = callfunc("F_Boss", .Map$, 31031, .@last);
+	if (.Bishop)
+		getunitdata .Bishop, .@him;
+	if (.Bishop != .@last || .@him[UMOB_HP] <= 0) {
+		.RiseAt = .Pyre = .Preached = 0;
+		.SermonNext = .Now + 5;
+		if (.@last)
+			callsub S_Dismiss, .@last;
+	}
+	if (.@him[UMOB_HP] <= 0)
+		return;
+	if (!.@him[UMOB_TARGETID]) {
+		.SermonNext = .Now + 5;
+		if (.Pyre && !callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], 20))
+			.Pyre = 0;
+		return;
+	}
+	.@near = distance(.@him[UMOB_X], .@him[UMOB_Y], .AltarX, .AltarY) <= .AltarFar;
+	if (!.Preached) {
+		// The bodies of whoever came before
+		.Preached = true;
+		unittalk .Bishop, "Ash Bishop : You're late. Sit down. There's room at the front, there's always room at the " +
+			"front.";
+		if (.@near)
+			callsub S_LayAround, 6, .SermonStays;
+	}
+	.@left = .@him[UMOB_HP] * 100 / .@him[UMOB_MAXHP];
+	if (.RiseAt && .Now >= .RiseAt) {
+		.RiseAt = 0;
+		.@up = callsub(S_RaiseNear, .AltarX, .AltarY, .AltarFar, .Bishop, $@Bodies);
+		mapannounce .Map$, .@up ? "The congregation rises: " + .@up + " of them." :
+			"Nobody rises. The Ash Bishop looks along the empty rows.", bc_map, 0xC0B0E0;
+	}
+	if (.@left > 60) {
+		if (.Now >= .SermonNext) {
+			.SermonNext = .Now + .SermonEvery;
+			callsub S_Sermon, .@him[UMOB_X], .@him[UMOB_Y];
+		}
+		return;
+	}
+	if (.@left > 30) {
+		if (.@near && .Now >= .CommunionNext) {
+			.CommunionNext = .Now + .CommunionEvery;
+			.RiseAt = .Now + .CommunionIn;
+			callsub S_LayAround, .CommunionLays, $@BodyStays;
+			unittalk .Bishop, "Ash Bishop : All rise.";
+			mapannounce .Map$, "The floor of the altar opens, and bodies come up through it. In " + .CommunionIn +
+				" seconds they get up. Burn them!", bc_map, 0xFFB060;
+		}
+		return;
+	}
+	if (!.Pyre) {
+		.Pyre = .PyreStep;
+		.PyreNext = .Now + .PyreEvery;
+		unittalk .Bishop, "Ash Bishop : It was my oil. It was my church. I'll have it lit as often as I like!";
+		mapannounce .Map$, "The high altar is burning, and the fire spreads. Get the bishop away from it, or be quick.",
+			bc_map, 0xFF8040;
+	} else if (.Now >= .PyreNext && .Pyre < .PyreMost) {
+		.Pyre += .PyreStep;
+		.PyreNext = .Now + .PyreEvery;
+	}
+	callsub S_Burns;
+	return;
+
+// S_Sermon <x>, <y>: he makes a deacon of a thrall near him, or wakes a body near him.
+S_Sermon:
+	for (.@i = 0; .@i < getarraysize(.Thrall); .@i++) {
+		getunitdata .Thrall[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != 31717)
+			continue;
+		if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], getarg(0), getarg(1)) > 12)
+			continue;
+		removemonster .Thrall[.@i];
+		monster .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], "--ja--", 31718, 1;
+		.Thrall[.@i] = $@mobid[0];
+		.ThrallOf[.@i] = .Bishop;
+		specialeffect EF_BLESSING, AREA, .Thrall[.@i];
+		unittalk .Bishop, "Ash Bishop : You. Yes, you. You've been coming for years. You're a deacon now.";
+		if (.@mob[UMOB_TARGETID])
+			unitattack .Thrall[.@i], .@mob[UMOB_TARGETID];
+		return;
+	}
+	if (callsub(S_RaiseNear, getarg(0), getarg(1), 12, .Bishop, 1))
+		unittalk .Bishop, "Ash Bishop : Wake up in the back there!";
+	return;
+
+// S_LayAround <count>, <seconds>: bodies around the altar, and how long they stay.
+S_LayAround:
+	for (.@i = 0; .@i < getarg(0); .@i++) {
+		for (.@try = 0; .@try < 10; .@try++) {
+			.@x = .AltarX + rand(-12, 12);
+			.@y = .AltarY - rand(2, 16);
+			if (checkcell(.Map$, .@x, .@y, cell_chkpass)) {
+				callfunc "F_LayBody", .@x, .@y, getarg(1);
+				break;
+			}
+		}
+	}
+	return;
+
+// S_Burns: a second of the altar's fire.
+S_Burns:
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@x = .AltarX + .RingX[.@i] * .Pyre;
+		.@y = .AltarY + .RingY[.@i] * .Pyre;
+		if (!checkcell(.Map$, .@x, .@y, cell_chkpass))
+			continue;
+		movenpc "#abpyre" + .@i, .@x, .@y;
+		specialeffect EF_FIREHIT, AREA, "#abpyre" + .@i;
+	}
+	callsub S_RaiseNear, .AltarX, .AltarY, .Pyre, .Bishop, $@Bodies, true;
+	callfunc "F_Burst", .Map$, .AltarX, .AltarY, .Pyre, .PyreHurt, "The fire from the altar. It reaches " + .Pyre +
+		" cells now, so stay outside it and let the bishop come to you.";
+	return;
+
+// S_Dismiss <by>: everyone that one raised lies down again.
+S_Dismiss:
+	for (.@i = 0; .@i < getarraysize(.Thrall); .@i++)
+		if (.ThrallOf[.@i] == getarg(0))
+			.ThrallTill[.@i] = 0;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_AbbeyMarks";
+	end;
+}
+
+// F_LayBody <x>, <y>{, <seconds>}: somebody lies dead there, in the crypt, for $@BodyStays seconds or that many.
+// $@BodyX[], $@BodyY[] and $@BodyTill[] are where each of the body NPCs lies and until when (0: it isn't out). With all
+// of them out, the one that would go next goes.
+function	script	F_LayBody	{
+	for (.@i = 1; .@i < $@Bodies; .@i++)
+		if ($@BodyTill[.@i] < $@BodyTill[.@k])
+			.@k = .@i;
+	$@BodyX[.@k] = getarg(0);
+	$@BodyY[.@k] = getarg(1);
+	$@BodyTill[.@k] = gettimetick(2) + getarg(2, $@BodyStays);
+	movenpc "A Body#ab" + .@k, getarg(0), getarg(1);
+	enablenpc "A Body#ab" + .@k;
+	return;
+}
+
+//===== Last rites ==========================================
+// A body, for a second of the attached player's time. It's burned for everybody near who has Last Rites (94048).
+a4_abbey02,1,1,4	script	A Body#ab0	4_M_DIEMAN,{
+	.@k = atoi(replacestr(strnpcinfo(2), "ab", ""));
+	.@till = $@BodyTill[.@k];
+	progressbar "FFE0A0", 1;
+	if (!.@till || $@BodyTill[.@k] != .@till) {
+		dispbottom "Too late. It isn't lying there any more.", 0xFFE0A0;
+		end;
+	}
+	$@BodyTill[.@k] = 0;
+	specialeffect EF_FIREHIT;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	disablenpc strnpcinfo(0);
+	.@n = getareaunits(BL_PC, .@m$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(94048) != 1 || A4Rites >= $@RitesNeed)
+			continue;
+		A4Rites++;
+		dispbottom "Last Rites: " + A4Rites + " of " + $@RitesNeed + "." + (A4Rites < $@RitesNeed ? "" :
+			" Tell Sister Ilse, at the foot of the stair (143, 14)."), 0xFFE0A0;
+		if (A4Rites >= $@RitesNeed)
+			questinfo_refresh;
+	}
+	end;
+
+OnInit:
+	disablenpc strnpcinfo(0);
+	end;
+}
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab1	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab2	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab3	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab4	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab5	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab6	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab7	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab8	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab9	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab10	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab11	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab12	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab13	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab14	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab15	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab16	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab17	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab18	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab19	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab20	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab21	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab22	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab23	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab24	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab25	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab26	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab27	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab28	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab29	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab30	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab31	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab32	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab33	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab34	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab35	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab36	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab37	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab38	4_M_DIEMAN
+a4_abbey02,1,1,4	duplicate(A Body#ab0)	A Body#ab39	4_M_DIEMAN
+
+// The marks: how far the altar's fire is, and the monsters' blows (F_Blow in act4_blows.txt)
+a4_abbey02,1,1,0	script	#abpyre0	HIDDEN_NPC,{
+	end;
+}
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre1	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre2	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre3	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre4	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre5	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre6	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#abpyre7	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot0	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot1	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot2	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot3	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot4	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02spot5	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02line0	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02line1	HIDDEN_NPC
+a4_abbey02,1,1,0	duplicate(#abpyre0)	#a4_abbey02line2	HIDDEN_NPC
+
+//===== Kills ===============================================
+// F_AbbeyKill: a hook of killhook.txt. On the first floor, Holy Ground (94050, A4Lashed) counts Flagellants in a
+// circle, and Saints in Ash (94051, A4Shattered) the Ashen Saints that hadn't got free yet. On the second, whatever
+// didn't fall to fire or something holy leaves a body, and The Bell Must Stop (94052) wants a Bellwarden who
+// raised nobody: A4Toll is 1 then, and 2 once one has fallen who did.
+function	script	F_AbbeyKill	{
+	.@m$ = strcharinfo(3);
+	if (getarg(0) == 31405 || getarg(0) == 31031) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			callfunc "F_AbbeyMarks";
+			questinfo_refresh;
+		}
+		return;
+	}
+	if (.@m$ == "a4_abbey01") {
+		// One that comes back keeps its GID, and starts over
+		if (getarg(0) == 31361) {
+			set getvariableofnpc(getd(".Lashes" + killedgid), "AshenNave"), 0;
+			if (callfunc("F_Hallowed", getarg(1), getarg(2)))
+				callfunc "F_AbbeyCount", getarg(4), getarg(5), 94050, "A4Lashed", $@LashedNeed,
+					"Holy Ground", "Tell Sister Ilse (104, 302).";
+		}
+		if (getarg(0) != 31365)
+			return;
+		set getvariableofnpc(getd(".Saint" + killedgid), "AshenNave"), 0;
+		getunitdata killedgid, .@saint;
+		if (.@saint[UMOB_MODE] & MD_CANMOVE)
+			return;
+		callfunc "F_AbbeyCount", getarg(4), getarg(5), 94051, "A4Shattered", $@ShatteredNeed,
+			"Saints in Ash", "Tell Brother Tam (323, 137).";
+		return;
+	}
+	if (.@m$ != "a4_abbey02" || getarg(0) == 31717 || getarg(0) == 31718)
+		return;
+	if (getarg(0) == 31406) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid getelementofarray(getarg(4), .@i);
+			if (checkquest(94052) != 1 || A4Toll == 1)
+				continue;
+			if ($@TollRaised) {
+				A4Toll = 2;
+				dispbottom "The Bell Must Stop: " + $@TollRaised + " got up when the bell tolled. It only counts if " +
+					"nobody does. Pull his bell rope, and he comes back, but this time he gives no EXP and no drops.",
+					0xFFE0A0;
+				continue;
+			}
+			A4Toll = 1;
+			dispbottom "The Bell Must Stop: nobody got up. Tell Sister Ilse, at the foot of the stair (143, 14).",
+				0xFFE0A0;
+			callfunc "F_AbbeyMarks";
+			questinfo_refresh;
+		}
+		return;
+	}
+	getunitdata killedgid, .@mob;
+	if (.@mob[UMOB_HITELEMENT] != Ele_Fire && .@mob[UMOB_HITELEMENT] != Ele_Holy)
+		callfunc "F_LayBody", getarg(1), getarg(2);
+	return;
+}
+
+// F_AbbeyCount <account ids>, <count>, <quest>, "<variable>", <most>, <name>, <what then>: one more for each of them
+// who has the quest.
+function	script	F_AbbeyCount	{
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
+		if (checkquest(getarg(2)) != 1 || getd(getarg(3)) >= getarg(4))
+			continue;
+		setd getarg(3), getd(getarg(3)) + 1;
+		dispbottom getarg(5) + ": " + getd(getarg(3)) + " of " + getarg(4) + "." + (getd(getarg(3)) < getarg(4) ? "" :
+			" " + getarg(6)), 0xFFE0A0;
+		if (getd(getarg(3)) == getarg(4)) {
+			callfunc "F_AbbeyMarks";
+			questinfo_refresh;
+		}
+	}
+	return;
+}
+
+//===== Sister Ilse ==========================================
+// The Burning Faith: on the first floor Sanctuary (94045), The Saints' Plates (94046) and The Abbot's Confession
+// (94047), and Holy Ground (94050).
+a4_abbey01,104,302,4	script	Sister Ilse#ab1	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94045) == 1 && A4Office == 15) {
+		completequest 94045;
+		getexp 160000, 135000;
+		questinfo_refresh;
+		mes "All four? I heard the third one from here. You've a good voice for it. You ^0000FFmumble^000000, they " +
+			"like that.";
+		next;
+		mes "[Sister Ilse]";
+		mes "So you're the second one who's listened to me. The other was a ^0000FFgentleman^000000, with a hatbox. " +
+			"He took his hat off to come in, and I thought, that's nice. Then he saw what was singing, and put it " +
+			"back on.";
+		mes "He'd come to ^0000FFcollect^000000 something, he said. He had a list. And he went down to the cells, " +
+			"where we keep the saints.";
+		callsub S_Plates;
+	}
+	if (checkquest(94046) == 1 && A4Plates == 63) {
+		mes "You've read all ^0000FFsix^000000? Then tell me. What's missing?";
+		next;
+		switch (select("A needle", "A nail", "A candle", "A finger")) {
+		case 1:
+			mes "[Sister Ilse]";
+			mes "Who'd put a needle on a cushion? You'd never see it. You'd sit on it. Read me the last one again. " +
+				"^777777(What you've read is in your quest log.)^000000";
+			close;
+		case 2:
+			break;
+		case 3:
+			mes "[Sister Ilse]";
+			mes "No, that's Cuthwin, he's still got his. Poor man. It's the one with the ^0000FFfiled^000000 plate " +
+				"we want. ^777777(What you've read is in your quest log.)^000000";
+			close;
+		case 4:
+			mes "[Sister Ilse]";
+			mes "We've never had a finger! We're not that sort of house. What did he ^0000FFdo^000000, the last one? " +
+				"^777777(What you've read is in your quest log.)^000000";
+			close;
+		}
+		completequest 94046;
+		callfunc "F_ClueNotes", 97141, false;
+		getexp 170000, 140000;
+		mes "[Sister Ilse]";
+		mes "The ^0000FFNail^000000. Oh, he's taken the Nail.";
+		mes "The first king had a small head, and they'd made the crown from the measurements of his father. It fell " +
+			"off him at his own coronation. So they sent for a smith, and the smith asked him, do you want it to " +
+			"^0000FFstay on^000000?";
+		next;
+		mes "[Sister Ilse]";
+		mes "He wore it to bed. He wore it to the barrow. When they'd buried him the nail was still good, so it came " +
+			"to us.";
+		mes "^777777(The crown from the Barrow King's head went west in a hatbox.)^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "Without the Nail it's only a ^0000FFhat^000000. I said so to the gentleman. He wrote it down.";
+		callsub S_Abbot;
+	}
+	if (checkquest(94047) == 1 && checkquest(94047, HUNTING) == 2) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94047;
+		callfunc "F_QuestReward", 94047, 76, 84;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 16384, 600, "The Burning Faith";
+		getexp 300000, 250000;
+		questinfo_refresh;
+		mes "What did he say? He always says something. He can't help it, he was forty years in the " +
+			"^0000FFpulpit^000000.";
+		next;
+		mes "^777777(He'd said: \"I only held the match. It was the bishop's oil.\")^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "The ^0000FFbishop's^000000.";
+		mes "They used to go home, you know. After the service. They'd sing, and then they'd put their coats on. He " +
+			"took it to heart. He said to me once, Ilse, what would it take to make them ^0000FFstay^000000?";
+		next;
+		mes "[Sister Ilse]";
+		mes "I said, biscuits.";
+		next;
+		mes "[Sister Ilse]";
+		mes "He had the oil on ^0000FFaccount^000000. Nobody's ever sent a bill, so somebody must have paid it. I've " +
+			"an idea who. And I want to hear it from His Grace.";
+		mes "He's downstairs. The stair's at (321, 102), and I'm coming with you. I'll be at the ^0000FFfoot^000000 " +
+			"of it, I'm not going in among them by myself.";
+		close;
+	}
+	if (checkquest(94050) == 1 && A4Lashed >= $@LashedNeed) {
+		callfunc "F_SideDone", 94050, "#HeathLegacy", 65536, 100, "Holy Ground";
+		callfunc "F_GetUnique", 61822;	// Ilse's Prayer Beads
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "It went quiet in the nave. I thought I'd gone ^0000FFdeaf^000000. I got quite a bit of mending done.";
+		mes "Have these. I've two hands and three sets of beads, that's what comes of being the last one. " +
+			"^777777(They're unidentified: a Magnifier shows their bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94045) == -1) {
+		mes "Shh. They're at the long ^0000FFhymn^000000. If you stand still they think you're a pew.";
+		if (BaseLevel < 77)
+			close;
+		mes "^777777(" + callfunc("F_PowerLine", 78, 82) + ")^000000";
+		next;
+		mes "[Sister Ilse]";
+		mes "It burned on a Sunday, with everybody in it. They never noticed. They got to the end of the hymn, and " +
+			"somebody started another one.";
+		mes "I was in here doing the flowers. I came out with a vase, and there wasn't any ^0000FFroof^000000.";
+		next;
+		while (1) {
+			switch (select("Why didn't you burn?", "Can I help?", "Not now")) {
+			case 1:
+				mes "[Sister Ilse]";
+				mes "Holy ground. This chapel, and ^0000FFfour circles^000000 out there in the nave, and one at the " +
+					"abbot's, and he shouldn't have that one. Somebody blessed them properly, once, and it's held.";
+				mes "The dead don't like it in there. It ^0000FFhurts^000000 them. But what burns, burns twice as " +
+					"well. It's the draft, I think.";
+				next;
+				break;
+			case 2:
+				mes "[Sister Ilse]";
+				mes "You can take a service. I've done them all myself since the fire, all seven a day. My " +
+					"^0000FFknees^000000 aren't what they were.";
+				mes "The office goes: \"Still here. Carry on.\" It used to be longer.";
+				next;
+				mes "[Sister Ilse]";
+				mes "Once in each of the ^0000FFfour^000000 circles. It doesn't take if anything's " +
+					"^0000FFburning^000000 in there with you, so see to that first. And some of them will get up " +
+					"when they hear you. They think it's the collection.";
+				A4Office = 0;
+				setquest 94045;
+				callfunc "F_AbbeyMarks";
+				questinfo_refresh;
+				close;
+			case 3:
+				close;
+			}
+		}
+	}
+	if (checkquest(94045) == 1) {
+		mes callfunc("F_InsertPlural", callfunc("F_BitCount", A4Office), "circle") + " of 4. \"Still here. Carry " +
+			"on.\" And nothing burning in there with you.";
+		mes "^777777(Lead Charred Monks out of a circle, and lead the dead and the ghosts in. They take 30% more " +
+			"damage there.)^000000";
+		close;
+	}
+	if (checkquest(94046) == 1) {
+		mes callfunc("F_BitCount", A4Plates) + " of six. They're in the ^0000FFcells^000000, around the cloister. " +
+			"Mind the statues. They don't like to be stared at.";
+		close;
+	}
+	if (checkquest(94047) == 1) {
+		mes "He's in his chapel, by the front door. You'll have walked right past him, he stands very still when " +
+			"he's ^0000FFashamed^000000.";
+		close;
+	}
+	if (checkquest(94046) == -1) {
+		mes "The ^0000FFgentleman^000000 with the hatbox had a list. And he went down to the cells, where we keep " +
+			"the saints.";
+		callsub S_Plates;
+	}
+	if (checkquest(94047) == -1) {
+		mes "Without the Nail it's only a ^0000FFhat^000000. I said so to the gentleman. He wrote it down.";
+		callsub S_Abbot;
+	}
+	if (checkquest(94050) == 1) {
+		mes callfunc("F_InsertPlural", A4Lashed, "Flagellant") + " of " + $@LashedNeed + ". They have to " +
+			"^0000FFbe^000000 in a circle when they drop. Stand in it yourself and let them come.";
+		close;
+	}
+	if (checkquest(94050) == -1) {
+		mes "It's the ^0000FFwhipping^000000. Up and down, up and down. They were never like this when they were " +
+			"alive, they used to do it once at Easter, and then go for a drink.";
+		mes "It isn't a sin, and it isn't a prayer, and it's getting on my nerves.";
+		next;
+		if (select("I'll see to it:Not now") == 2)
+			close;
+		A4Lashed = 0;
+		setquest 94050;
+		callfunc "F_AbbeyMarks";
+		mes "[Sister Ilse]";
+		mes "Take them into a ^0000FFcircle^000000 first. " + $@LashedNeed + " will do. Then it counts, you see, and " +
+			"they can stop.";
+		mes "^777777(They hit harder every 2 seconds they're in a fight, up to 30%.)^000000";
+		close;
+	}
+	mes checkquest(94049) == 2 ? "Listen. ^777777There's nothing to hear.^000000 That's the first Sunday since." :
+		"I come up for the singing. You'll find me at the foot of the ^0000FFstair^000000, mostly.";
+	close;
+
+// S_Plates: she sends the attached player to the saints' cells.
+S_Plates:
+	next;
+	if (select("I'll see what he took:Not now") == 2)
+		close;
+	A4Plates = 0;
+	setquest 94046;
+	callfunc "F_AbbeyMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "There are ^0000FFsix^000000 niches, and a brass plate on each to say what's in it. Read me all six, and " +
+		"then we'll know.";
+	mes "And don't lean on the statues. They were the ^0000FFchoir^000000.";
+	close;
+
+// S_Abbot: she sends them to the Pyre Abbot.
+S_Abbot:
+	next;
+	mes "[Sister Ilse]";
+	mes "What I'd like to know is who told him it was here. And I think the ^0000FFabbot^000000 knows. He was the " +
+		"one with the matches.";
+	next;
+	if (select("I'll ask him:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94047;
+	callfunc "F_AbbeyMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "You'll have to ask him ^0000FFfirmly^000000. And when he goes and stands in his circle, don't you stand " +
+		"there with him. Walk off. He can't bear it when people leave.";
+	close;
+
+OnInit:
+	$@LashedNeed = 15;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 77 && checkquest(94045) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94045) == 2 && checkquest(94046) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94046) == 2 && checkquest(94047) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94047) == 2 && checkquest(94050) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94045) == 1 && A4Office == 15";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94046) == 1 && A4Plates == 63";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94047) == 1 && checkquest(94047, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94050) == 1 && A4Lashed >= 15";
+	end;
+}
+
+// The Burning Faith downstairs: Last Rites (94048) and The Bishop (94049), then The Bell Must Stop (94052), and what
+// she makes of what the three of them leave.
+a4_abbey02,143,14,4	script	Sister Ilse#ab2	4_F_SISTER,{
+	mes "[Sister Ilse]";
+	if (checkquest(94047) != 2) {
+		mes "Oh! You gave me a turn. I only came down for the ^0000FFgood candles^000000. Go back up, it's no place " +
+			"for you, they don't stay down here.";
+		mes "^777777(She's at the side chapel on the first floor (104, 302), too. Talk to her there first.)^000000";
+		close;
+	}
+	if (checkquest(94048) == 1 && A4Rites >= $@RitesNeed) {
+		completequest 94048;
+		getexp 190000, 160000;
+		questinfo_refresh;
+		mes "That's twenty. I said a word for each of them. It was the same word, but I ^0000FFmeant^000000 it.";
+		next;
+		mes "[Sister Ilse]";
+		mes "There's a way through now. He's at the ^0000FFhigh altar^000000, straight up the middle, you can't miss " +
+			"it. He's been at the sermon since Sunday.";
+		callsub S_Bishop;
+	}
+	if (checkquest(94049) == 1 && checkquest(94049, HUNTING) == 2 && A4AbbeyBox & 8) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got your arms full, and I've got something for you. Make some room and come back.";
+			close;
+		}
+		completequest 94049;
+		callfunc "F_QuestReward", 94049, 78, 86;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 32768, 600, "The Burning Faith, downstairs";
+		getexp 440000, 370000;
+		questinfo_refresh;
+		mes "Show me. ^777777She holds it up to the candle.^000000 \"Received, under the will of the late bishop: " +
+			"^0000FFone nail^000000.\"";
+		next;
+		mes "[Sister Ilse]";
+		mes "So that's who paid for the oil. And what he got for it was the Nail, when His Grace was " +
+			"^0000FFdead^000000. Only His Grace wouldn't lie down.";
+		next;
+		mes "[Sister Ilse]";
+		mes "So he came himself. And he made him ^0000FFsign^000000. Look. \"I am deceased.\" That's his hand, with " +
+			"the curly D.";
+		mes "I've known some hard men. I've never met one who'd get a dead man to put it in ^0000FFwriting^000000.";
+		next;
+		mes "[Sister Ilse]";
+		mes "He asked me the way out. I said, which? He said, down. There's a door behind the altar, and after that " +
+			"it's the ^0000FFDamned City^000000. He asked me if one had to dress.";
+		next;
+		mes "[Sister Ilse]";
+		mes "He's got a crown in that box that won't stay on anybody, and now he's got the thing that makes it stay. " +
+			"I don't think it's for a ^0000FFfriend^000000.";
+		close;
+	}
+	if (checkquest(94052) == 1 && A4Toll == 1) {
+		callfunc "F_SideDone", 94052, "#HeathLegacy", 262144, 100, "The Bell Must Stop";
+		getexp 220000, 185000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290024;	// Last Rites
+		questinfo_refresh;
+		mes "Not one. They ^0000FFslept through^000000 it. I'd have liked him to see that, he was always so proud of " +
+			"getting people up.";
+		mes "I've put you in the book. It's the old one, for who's allowed to do the rites. You're under me. " +
+			"^777777(It's a title: it's in your achievements.)^000000";
+		close;
+	}
+	if (checkquest(94048) == -1) {
+		mes "Careful. They don't ^0000FFstay^000000 down here. You put one down, and you turn around, and there's a " +
+			"hand on your ankle.";
+		mes "It's the ^0000FFNecromancers^000000. They were only deacons. His Grace told them a service isn't over " +
+			"till he says so, and he's never said so.";
+		next;
+		mes "[Sister Ilse]";
+		mes "Nobody gave any of them their ^0000FFlast rites^000000, that's the trouble. It takes a second. You bend " +
+			"down, and you say it, and you light them. They've been so near to going out.";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		A4Rites = 0;
+		setquest 94048;
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes "^0000FFTwenty^000000, and I can get through to the altar. Mind, if it's ^0000FFfire^000000 that puts " +
+			"them down, or something holy, there's nothing left to do it to. That's the best way, but it doesn't help " +
+			"me.";
+		mes "^777777(What falls down here leaves a body for " + $@BodyStays + " seconds. Click it, and stand still " +
+			"for a second.)^000000";
+		close;
+	}
+	if (checkquest(94048) == 1) {
+		mes "That's " + A4Rites + " of " + $@RitesNeed + ". Don't let it get on top of you. Do the ones near the " +
+			"^0000FFNecromancers^000000 first.";
+		close;
+	}
+	if (checkquest(94049) == -1) {
+		mes "He's still at the ^0000FFhigh altar^000000, straight up the middle. He's been at the sermon since Sunday.";
+		callsub S_Bishop;
+	}
+	if (checkquest(94049) == 1) {
+		if (checkquest(94049, HUNTING) == 2)
+			mes "I heard. Oh, I heard. Is it there? He'd have kept it ^0000FFbehind the altar^000000 (149, 254), he " +
+				"kept his sandwiches there.";
+		else
+			mes "Keep him away from the altar if you can. He's lit it ^0000FFonce^000000.";
+		close;
+	}
+	mes "Mind where you step. What can I do for you?";
+	next;
+	switch (select("Can you make something of this?", checkquest(94052) == -1 ? "What's that bell?" :
+		checkquest(94052) == 1 ? "About the bell" : "", "Leave")) {
+	case 1:
+		.@g = callfunc("F_TradeFor", "Sister Ilse", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sister Ilse]";
+		mes "There. It'll smell of smoke, everything does. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 2:
+		mes "[Sister Ilse]";
+		if (checkquest(94052) == 1) {
+			mes "He's up in the ^0000FFloft^000000, behind the northeast chapel. Nothing on the floor near him when " +
+				"he pulls, that's all it wants. Burn them, or drop them somewhere else.";
+			close;
+		}
+		mes "That's old Gamel. He rings them in. It ^0000FFcracked^000000 in the fire, so it goes through you more " +
+			"than it rings. And everybody who's lying down near it gets up, he can't help it, that's what it's for.";
+		next;
+		mes "[Sister Ilse]";
+		mes "I'd like him to ring it once, and ^0000FFnobody come^000000. Then I think he'd let go of the rope.";
+		next;
+		if (select("I'll see to it:Not now") == 2)
+			close;
+		A4Toll = 0;
+		setquest 94052;
+		callfunc "F_AbbeyMarks";
+		questinfo_refresh;
+		mes "[Sister Ilse]";
+		mes "Put him down, and don't let one of them get up for his bell. Not ^0000FFone^000000. If one does, you " +
+			"can walk away till he's calmed down, and start over.";
+		close;
+	case 3:
+		close;
+	}
+	close;
+
+// S_Bishop: she sends the attached player to the Ash Bishop.
+S_Bishop:
+	next;
+	mes "[Sister Ilse]";
+	mes "Ask him what he did with the bill. And he'll have given that gentleman the Nail from ^0000FFbehind the " +
+		"altar^000000. Look there, when he's stopped.";
+	next;
+	if (select("I'll go up to him:Not now") == 2) {
+		questinfo_refresh;
+		close;
+	}
+	setquest 94049;
+	A4AbbeyBox &= ~8;
+	callfunc "F_AbbeyMarks";
+	questinfo_refresh;
+	mes "[Sister Ilse]";
+	mes "First it's the sermon. Then it's communion, and they all get up for that, so have the floor " +
+		"^0000FFclear^000000. And when he's losing, he lights the altar. He only ever had the one idea.";
+	close;
+
+OnInit:
+	$@RitesNeed = 20;
+	// The Rosary of Cinders, Bellbreaker and the Burnt Miter, then the Ashen Vestment set
+	setarray .Gear, 61824, 61825, 61826, 62087, 62088, 62089;
+	setarray .Recipe$, "60883 3 60154 30 60155 15", "60884 3 60156 30 60155 15", "60885 3 60154 30 60156 15",
+		"60885 1 60883 1 60154 25", "60885 1 60884 1 60155 25", "60883 1 60884 1 60156 25";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94047) == 2 && checkquest(94048) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94048) == 2 && checkquest(94049) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94049) == 2 && checkquest(94052) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94048) == 1 && A4Rites >= 20";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW,
+		"checkquest(94049) == 1 && checkquest(94049, HUNTING) == 2 && A4AbbeyBox & 8";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94052) == 1 && A4Toll == 1";
+	end;
+}
+
+// What the bishop kept behind the altar.
+a4_abbey02,149,254,4	script	Reliquary Case	4_TREASURE_BOX,{
+	mes "[Reliquary Case]";
+	if (checkquest(94049) != 1 || A4AbbeyBox & 8) {
+		mes "A case for something as long as a finger, and quite thin. It's open, and there's nothing in it but " +
+			"^777777velvet^000000.";
+		close;
+	}
+	if (checkquest(94049, HUNTING) != 2) {
+		mes "It's locked, and the man with the key is still preaching.";
+		close;
+	}
+	A4AbbeyBox |= 8;
+	callfunc "F_AbbeyMarks";
+	questinfo_refresh;
+	mes "It isn't locked. On the velvet, where something as long as a finger has lain, there's a slip of paper.";
+	next;
+	mes "^777777\"Received, under the will of the late bishop: one nail.\"^000000";
+	mes "^777777\"For oil, 40 barrels, to St. Merewen's tide: paid in full. B.\"^000000";
+	next;
+	mes "Under that, in another hand, with a good many curls:";
+	mes "^777777\"I am deceased.\"^000000";
+	next;
+	mes "^777777(Take it to Sister Ilse, at the foot of the stair (143, 14).)^000000";
+	close;
+}
+
+//===== Brother Tam =========================================
+// Saints in Ash (94051). He sits with the relics that nobody came for.
+a4_abbey01,323,137,4	script	Brother Tam	4_M_MONK,{
+	mes "[Brother Tam]";
+	if (checkquest(94051) == 1 && A4Shattered >= $@ShatteredNeed) {
+		callfunc "F_SideDone", 94051, "#HeathLegacy", 131072, 100, "Saints in Ash";
+		callfunc "F_GetUnique", 61823;	// Tam's Reliquary Box
+		getexp 220000, 185000;
+		questinfo_refresh;
+		mes "I could hear them go. It's a small noise. Like when you put down something you've been carrying.";
+		mes "I'm not supposed to give you this. It had a ^0000FFsaint^000000 in it. He's out now. ^777777(It's " +
+			"unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	}
+	if (checkquest(94051) == -1) {
+		mes "Are you one of the ^0000FFslow^000000 ones? No. You blinked.";
+		if (BaseLevel < 77)
+			close;
+		next;
+		mes "[Brother Tam]";
+		mes "Those out there aren't statues. They were the ^0000FFchoir^000000. They were told to stand still and " +
+			"look holy, and then it got hot, and nobody told them they could stop.";
+		next;
+		mes "[Brother Tam]";
+		mes "If you go near one, it ^0000FFcracks^000000. It takes " + getvariableofnpc(.SaintIn, "AshenNave") + " " +
+			"seconds. And for those " + getvariableofnpc(.SaintIn, "AshenNave") + " seconds it's only ash, and " +
+			"there's somebody in it who can't get out. After that there's only the other thing.";
+		next;
+		if (select("I'll be quick:Not now") == 2)
+			close;
+		A4Shattered = 0;
+		setquest 94051;
+		mes "[Brother Tam]";
+		mes "^0000FFTen^000000 of them. Before they're out. Hit them with everything, they won't feel it, and " +
+			"they're softer while they crack.";
+		mes "^777777(They take 50% more damage until they're free. One in nearly every cell, and a few more in the " +
+			"cloister.)^000000";
+		close;
+	}
+	if (checkquest(94051) == 1) {
+		mes "That's " + A4Shattered + ". You have to be ready ^0000FFbefore^000000 you go near. Then you go near.";
+		close;
+	}
+	mes "It's quieter in the cells. I've put their names on the wall, in case anybody asks. ^777777The list goes " +
+		"down to the floor.^000000";
+	close;
+
+OnInit:
+	$@ShatteredNeed = 10;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 77 && checkquest(94051) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94051) == 1 && A4Shattered >= 10";
+	end;
+}
+
+//===== Calling the three of them ============================
+// F_AbbeyCall <boss>, <x>, <y>, <wanted>, "<what's there>", "<who would come>", "<what to do>"{, <for nothing>}: nobody
+// waits for one of the three to come back. Whoever's quest is about him (<wanted>) calls him there. A Bellwarden's
+// kill doesn't always end the quest, so from the second on he comes for nothing: no EXP and no drops.
+function	script	F_AbbeyCall	{
+	.@m$ = strcharinfo(3);
+	mes getarg(4);
+	if (!getarg(3) || callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
+		close;
+	mes "^777777(" + getarg(5) + ")^000000";
+	if (select(getarg(6) + ":Leave it") == 2)
+		close;
+	close2;
+	if (callfunc("F_Alive", callfunc("F_Boss", .@m$, getarg(0))))
+		end;
+	monster .@m$, getarg(1), getarg(2), "--ja--", getarg(0), 1;
+	$@TombSummon[getarg(0)] = $@mobid[0];	// for F_Boss, as if from its gravestone
+	if (getarg(7, false)) {
+		setunitdata $@mobid[0], UMOB_EXPRATE, 0;
+		setunitdata $@mobid[0], UMOB_DROPRATE, 0;
+	}
+	end;
+}
+
+a4_abbey01,60,40,4	script	Box of Matches	CLEAR_NPC,{
+	callfunc "F_AbbeyCall", 31405, 52, 44, checkquest(94047) == 1 && checkquest(94047, HUNTING) != 2,
+		"A box of matches, half empty. The used ones are lined up next to it, by size.",
+		"The Pyre Abbot has burned down for a while. If somebody struck one, he'd come to see it done properly.",
+		"Strike one";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94047) == 1 && checkquest(94047, HUNTING) != 2";
+	end;
+}
+a4_abbey02,231,246,4	script	Bell Rope	CLEAR_NPC,{
+	callfunc "F_AbbeyCall", 31406, 224, 251, checkquest(94052) == 1 && A4Toll != 1,
+		"The end of a rope, worn thin where a hand goes.",
+		"The Bellwarden has let go for a while. If somebody else pulled on it, he wouldn't stand for it." +
+		(A4Toll == 2 ? " He'd have nothing on him, this time." : ""), "Pull it", A4Toll == 2;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(94052) == 1 && A4Toll != 1";
+	end;
+}
+a4_abbey02,149,226,4	script	Front Pew	CLEAR_NPC,{
+	callfunc "F_AbbeyCall", 31031, 149, 240, (checkquest(94049) == 1 && checkquest(94049, HUNTING) != 2) ||
+		(checkquest(90302) == 1 && checkquest(90302, HUNTING) != 2),
+		"The front row. There's room in it. There's always room in it.",
+		"The Ash Bishop has stopped for a while. If somebody sat down in the front row, he couldn't help himself.",
+		"Sit down";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(94049) == 1 && checkquest(94049, HUNTING) != 2) || " +
+		"(checkquest(90302) == 1 && checkquest(90302, HUNTING) != 2)";
+	end;
+}
+
+//===== The boxes ===========================================
+// Each opens once for each character (A4AbbeyBox: 1, 2 and 4).
+a4_abbey01,292,374,4	script	Poor Box	4_TREASURE_BOX,{
+	mes "[Poor Box]";
+	if (A4AbbeyBox & 1) {
+		mes "It's empty. It says THANK YOU, either way.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60154, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4AbbeyBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60154, 10;	// Votive Ash
+	mes "\"FOR THE POOR OF THIS PARISH.\" Somebody has added, smaller: \"AND FOR THE ROOF.\" The roof would have " +
+		"been the better idea. There's a ^0000FFkey^000000 in it, and a good deal of ash.";
+	close;
+}
+a4_abbey02,49,61,4	script	Collection Plate	4_TREASURE_BOX,{
+	mes "[Collection Plate]";
+	if (A4AbbeyBox & 2) {
+		mes "Nothing. They've passed it around, and it came back.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60155, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4AbbeyBox |= 2;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60155, 10;	// Scourge Barb
+	mes "It's been going around this chapel since the fire, and everybody has put in what they had on them. That's " +
+		"mostly barbs. Somebody put in their ^0000FFkey^000000.";
+	close;
+}
+a4_abbey02,141,264,4	script	Bishop's Strongbox	4_TREASURE_BOX,{
+	mes "[Bishop's Strongbox]";
+	if (A4AbbeyBox & 4) {
+		mes "Empty, apart from a list of who didn't come on Sundays. It's a long list, and he's put a check by " +
+			"every name.";
+		close;
+	}
+	if (!checkweight(60023, 1, 60156, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4AbbeyBox |= 4;
+	getitem 60023, 1;	// Silver Key
+	getitem 60156, 10;	// Bell Bronze
+	mes "There's a label on the ^0000FFkey^000000: \"NOT FOR THE ROOF.\"";
+	close;
+}

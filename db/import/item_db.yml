@@ -14091,6 +14091,47 @@ Body:
       bonus bMatk,20;
       bonus2 bAddClass,Class_Boss,5;
       bonus2 bMagicAddClass,Class_Boss,5;
+  # The Ashen Cathedral (npc/custom/ashen_cathedral.txt, #281)
+  - Id: 60883
+    AegisName: Abbots_Charred_Rosary
+    Name: Abbot's Charred Rosary
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60884
+    AegisName: Cracked_Bell_Shard
+    Name: Cracked Bell Shard
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60885
+    AegisName: Bishops_Burnt_Miter
+    Name: Bishop's Burnt Miter
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 63590
+    AegisName: Ash_Bishop_Card
+    Name: Ash Bishop Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus2 bMagicAtkEle,Ele_Fire,10;
+      bonus2 bMagicAtkEle,Ele_Holy,10;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -42549,6 +42590,165 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61822
+    AegisName: Ilses_Prayer_Beads
+    Name: Ilse's Prayer Beads
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61822; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61823
+    AegisName: Tams_Reliquary_Box
+    Name: Tam's Reliquary Box
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61824
+    AegisName: Rosary_of_Cinders
+    Name: Rosary of Cinders
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_WEAPON|BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61825
+    AegisName: Bellbreaker
+    Name: Bellbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      autobonus "{}",80,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61825; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61826
+    AegisName: Burnt_Miter
+    Name: Burnt Miter
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,4; bonus bStr,4;
+      bonus bHealPower,10;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61826; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -45170,6 +45370,78 @@ Body:
       .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62084) && !isequipped(62085)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62087
+    AegisName: Ashen_Cassock
+    Name: Ashen Cassock
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62088
+    AegisName: Ashen_Stole
+    Name: Ashen Stole
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62089
+    AegisName: Ashen_Sandals
+    Name: Ashen Sandals
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087) && !isequipped(62088)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -97866,6 +98138,429 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688221
+    AegisName: Ilses_Prayer_Beads_S1
+    Original: Ilses_Prayer_Beads
+    Name: Ilse's Prayer Beads
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61822; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688222
+    AegisName: Ilses_Prayer_Beads_S2
+    Original: Ilses_Prayer_Beads
+    Name: Ilse's Prayer Beads
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 78
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bAddRace,RC_Undead,8; bonus2 bMagicAddRace,RC_Undead,8;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61822; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688231
+    AegisName: Tams_Reliquary_Box_S1
+    Original: Tams_Reliquary_Box
+    Name: Tam's Reliquary Box
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688232
+    AegisName: Tams_Reliquary_Box_S2
+    Original: Tams_Reliquary_Box
+    Name: Tam's Reliquary Box
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688233
+    AegisName: Tams_Reliquary_Box_S3
+    Original: Tams_Reliquary_Box
+    Name: Tam's Reliquary Box
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 78
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Fire,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688241
+    AegisName: Rosary_of_Cinders_S1
+    Original: Rosary_of_Cinders
+    Name: Rosary of Cinders
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_WEAPON|BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688242
+    AegisName: Rosary_of_Cinders_S2
+    Original: Rosary_of_Cinders
+    Name: Rosary of Cinders
+    Type: Armor
+    Buy: 30000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 80
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,2;
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,7; bonus bMatkRate,7;
+      bonus2 bSubEle,Ele_Fire,10;
+      bonus5 bAutoSpell,"MG_FIREBALL",5,100,BF_WEAPON|BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688252
+    AegisName: Bellbreaker_S2
+    Original: Bellbreaker
+    Name: Bellbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      autobonus "{}",80,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61825; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688253
+    AegisName: Bellbreaker_S3
+    Original: Bellbreaker
+    Name: Bellbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      autobonus "{}",80,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61825; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688254
+    AegisName: Bellbreaker_S4
+    Original: Bellbreaker
+    Name: Bellbreaker
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,13;
+      bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10;
+      autobonus "{}",80,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61825; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688261
+    AegisName: Burnt_Miter_S1
+    Original: Burnt_Miter
+    Name: Burnt Miter
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,4; bonus bStr,4;
+      bonus bHealPower,10;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61826; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688262
+    AegisName: Burnt_Miter_S2
+    Original: Burnt_Miter
+    Name: Burnt Miter
+    Type: Armor
+    Buy: 9000
+    Weight: 100
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 11
+    EquipLevelMin: 80
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,4; bonus bStr,4;
+      bonus bHealPower,10;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61826; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -104301,6 +104996,190 @@ Body:
       .@n = isequipped(62084) + isequipped(62085) + isequipped(62086);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62084) && !isequipped(62085)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62084,62086,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62084,62086,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62084,62086,3)); bonus bAtkRate,3; bonus bMatkRate,3; .@k = (#A4Names & 1) + (#A4Names >> 1 & 1) + (#A4Names >> 2 & 1) + (#A4Names >> 3 & 1) + (#A4Names >> 4 & 1); bonus2 bAddClass,Class_All,2*.@k; bonus2 bMagicAddClass,Class_All,2*.@k; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690871
+    AegisName: Ashen_Cassock_S1
+    Original: Ashen_Cassock
+    Name: Ashen Cassock
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690872
+    AegisName: Ashen_Cassock_S2
+    Original: Ashen_Cassock
+    Name: Ashen Cassock
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690873
+    AegisName: Ashen_Cassock_S3
+    Original: Ashen_Cassock
+    Name: Ashen Cassock
+    Type: Armor
+    Buy: 54000
+    Weight: 600
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 690881
+    AegisName: Ashen_Stole_S1
+    Original: Ashen_Stole
+    Name: Ashen Stole
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690882
+    AegisName: Ashen_Stole_S2
+    Original: Ashen_Stole
+    Name: Ashen Stole
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690891
+    AegisName: Ashen_Sandals_S1
+    Original: Ashen_Sandals
+    Name: Ashen Sandals
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087) && !isequipped(62088)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 690892
+    AegisName: Ashen_Sandals_S2
+    Original: Ashen_Sandals
+    Name: Ashen Sandals
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      norefinescale;
+      .@n = isequipped(62087) + isequipped(62088) + isequipped(62089);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62087) && !isequipped(62088)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62087,62089,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62087,62089,2)); bonus2 bSubRace,RC_Undead,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62087,62089,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,15; bonus2 bMagicAddRace,RC_Undead,15; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -134025,6 +134904,24 @@ Body:
       bonus bMatk,24;
       bonus2 bAddClass,Class_Boss,6;
       bonus2 bMagicAddClass,Class_Boss,6;
+  - Id: 73590
+    AegisName: Foil_Ash_Bishop_Card
+    Name: Foil Ash Bishop Card
+    Original: Ash_Bishop_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus2 bMagicAtkEle,Ele_Fire,12;
+      bonus2 bMagicAtkEle,Ele_Holy,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -149099,6 +149996,22 @@ Body:
       bonus2 bResEff,Eff_Curse,8400;
       bonus2 bResEff,Eff_Stone,8400;
       bonus2 bSubEle,Ele_Fire,21;
+  - Id: 84440
+    AegisName: Elite_Necromancer_Card
+    Name: Elite Necromancer Card
+    Original: Necromancer_Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,7;
+      bonus2 bIgnoreMdefClassRate,Class_Normal,28;
+      bonus2 bIgnoreMdefClassRate,Class_Boss,28;
   - Id: 84442
     AegisName: Elite_Tatacho_Card
     Name: Elite Tatacho Card
@@ -153593,42 +154506,6 @@ Body:
       bonus2 bSubRace,RC_Undead,28;
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
-      bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83151
-    AegisName: Elite_Pyre_Abbot_Card
-    Name: Elite Pyre Abbot Card
-    Original: Pyre_Abbot_Card
-    Type: Card
-    Buy: 16200
-    Weight: 10
-    Locations:
-      Shoes: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bMaxHPrate,11;
-      bonus bMaxSPrate,11;
-      bonus2 bSubEle,Ele_Fire,14;
-      bonus bInt,4;
-      bonus2 bResEff,Eff_Silence,7000;
-  - Id: 83152
-    AegisName: Elite_Bellwarden_Card
-    Name: Elite Bellwarden Card
-    Original: Bellwarden_Card
-    Type: Card
-    Buy: 16400
-    Weight: 10
-    Locations:
-      Left_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDef,4;
-      bonus2 bSubEle,Ele_Dark,21;
-      bonus2 bSubRace,RC_Undead,14;
-      bonus2 bResEff,Eff_Stun,7000;
       bonus2 bResEff,Eff_Blind,7000;
   - Id: 83153
     AegisName: Elite_Iron_Turnkey_Card

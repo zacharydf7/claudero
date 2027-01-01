@@ -89,7 +89,7 @@ S_Task:
 		mes "^777777(" + callfunc("F_PowerLine", 74, 77) + ")^000000";
 		break;
 	case 1:
-		mes "The cathedral on the Nameless Shore had a bishop once. He still preaches up on its second floor, to a " +
+		mes "The cathedral on the Nameless Shore had a bishop once. He still preaches down in its crypt, to a " +
 			"congregation of ash. Every soul he converts is one the Pale King keeps. Silence him, and I will teach " +
 			"you something the dead remember.";
 		mes "^777777(" + callfunc("F_PowerLine", 79, 82) + ")^000000";

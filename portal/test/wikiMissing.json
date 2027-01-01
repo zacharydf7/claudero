@@ -2,7 +2,6 @@
   "maps": [
     "Allfather's Temple",
     "Allfather's Vault",
-    "Ashen Cathedral",
     "Burdened Fields",
     "Burning Deep",
     "Chittering Canyon",
@@ -151,7 +150,6 @@
     "Sweet Water",
     "The Allfather's Questions",
     "The Antivenom",
-    "The Ash Bishop",
     "The Buyer",
     "The Deserter",
     "The Drowning Song",
@@ -255,9 +253,6 @@
     "Wyrm Bounty"
   ],
   "bosses": [
-    "Ash Bishop",
-    "Ash Necromancer",
-    "Bellwarden",
     "Briarhide",
     "Briarking Hob",
     "Broodmaw",
@@ -310,7 +305,6 @@
     "Pale King",
     "Pharaoh's Shade",
     "Piecework",
-    "Pyre Abbot",
     "Pyre Executioner",
     "Quartermaster Rusk",
     "Raider Captain Sella",

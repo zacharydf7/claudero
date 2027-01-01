@@ -45,6 +45,9 @@ S_Map:
 			if (.@unit[UMOB_HP] <= 0 || .@unit[UMOB_ELITE] || .@unit[UMOB_HPMARK] > 1 || .@unit[UMOB_MASTERAID] ||
 				(.@unit[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
 				continue;
+			// On the cathedral's hallowed circles the dead may go (ashen_cathedral.txt)
+			if (getarg(1) == "a4_abbey01" && callfunc("F_Hallowed", .@unit[UMOB_X], .@unit[UMOB_Y]))
+				continue;
 			if (!.@unit[UMOB_HPMARK])
 				setunitdata .@near[.@i], UMOB_HPMARK, 1;
 			else if (.@unit[UMOB_HP] == 1 && .Tick >= getd(".Says" + .@elite)) {

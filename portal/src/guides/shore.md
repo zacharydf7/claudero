@@ -5,7 +5,7 @@ neither do you.
 
 You get here by ferry from the south of the [Weeping Fields](/guide/fields), at 184,53, or from [Drowner's
 Ford](/guide/ford). You arrive in the east, next to a waypoint. A town somebody nailed shut is in the middle, and the
-doors of the Ashen Cathedral are on the north side of its square, at 160,207.
+doors of the [Ashen Cathedral](/guide/cathedral) are on the north side of its square, at 160,207.
 
 ## Names
 

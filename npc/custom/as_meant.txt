@@ -97,7 +97,7 @@ OnInit:
 	setarray .LineY, 966, 707, 259, -259, -707, -966, -966, -707, -259, 259, 707, 966;
 	setarray .Lane, 34, 50, 82, 98;	// where the Tyrant's four boats lie, and which way the waves come
 	// Who else is on the Pale King's list
-	setarray .Stranger$, "Aldous Fenn", "Bettony Crewe", "Old Marrick", "Sister Ilse", "Tam the Younger", "Wenna Pike",
+	setarray .Stranger$, "Aldous Fenn", "Bettony Crewe", "Old Marrick", "Sister Petra", "Tam the Younger", "Wenna Pike",
 		"Corporal Hask", "Little Odile", "Jory Blackwater", "Dame Perrin", "Hob Lantry", "Ysolde Marsh";
 	// The Queen's three signs, and for how many ticks each lets her guard down
 	setarray .SignX, 46, 66, 86;

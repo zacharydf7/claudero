@@ -1784,6 +1784,7 @@
 63587#Wicker#
 63588#Muddy#
 63589#Overpaid#
+63590#Preaching#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2424,7 +2425,6 @@
 83059#Devouring#
 84237#of God's Wrath#
 84392#of Dexterity Switching#
-84440#Ignore#
 84391#Snack#
 84393#of Intelligence Switching#
 84394#Divine Cross#
@@ -2667,6 +2667,8 @@
 83148#Marshlit#
 83149#Inkveiled#
 83150#Keelhauled#
+83151#Pyrebound#
+83152#Tolling#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4010,6 +4012,7 @@
 73587#Wicker#
 73588#Muddy#
 73589#Overpaid#
+73590#Preaching#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -4927,6 +4930,7 @@
 84437#Rabid#
 84438#Mental#
 84439#of Anathema#
+84440#Ignore#
 84442#of Basis#
 84443#of Saharic#
 84444#of Underneath#
@@ -5202,8 +5206,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83151#Pyrebound#
-83152#Tolling#
 83153#Shackled#
 83154#Gilded#
 83155#Headsman's#

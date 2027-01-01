@@ -242,27 +242,40 @@ a4_ford,152,72,9,7	monster	Bell Siren	31358,20,15000,45000
 a4_ford,150,232,18,9	monster	Lady of Sorrows	31350,15,30000,90000
 a4_ford,40,152	boss_monster	Toll-Keeper	31716,1,600000
 
-// Ashen Cathedral (78-82). Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt,
-// Flagellants strike with undeath and grow stronger when badly hurt, Soot Gargoyles strike with wind and
-// shoot Double Strafe, and Relic Keepers curse and petrify. Ashen Saints strike with fire,
-// and Censer Bearers strike with shadow, put their prey to sleep and silence it. A few Ash Necromancers walk
-// the second floor, and the Ash Bishop comes every 5 minutes to its southeast hall.
-a4_abbey01,0,0	monster	Ember Skull	31025,33
-a4_abbey01,0,0	monster	Charred Monk	31359,43
-a4_abbey01,0,0	monster	Cinder Nun	31360,33
-a4_abbey01,0,0	monster	Flagellant	31361,37
-a4_abbey01,0,0	monster	Ashen Saint	31365,4
-a4_abbey02,0,0	monster	Ember Skull	31025,29
-a4_abbey02,0,0	monster	Soot Gargoyle	31362,34
-a4_abbey02,0,0	monster	Relic Keeper	31363,32
-a4_abbey02,0,0	monster	Flagellant	31361,22
-a4_abbey02,0,0	monster	Censer Bearer	31364,4
-a4_abbey02,0,0	monster	Ash Necromancer	31080,4
-a4_abbey02,236,78,15,12	boss_monster	Ash Bishop	31031,1,300000
-// Two rare ones respawn slowly: the Pyre Abbot on the first floor every 10 minutes and the Bellwarden on the
-// second every 15.
-a4_abbey01,0,0	boss_monster	Pyre Abbot	31405,1,600000
-a4_abbey02,0,0	boss_monster	Bellwarden	31406,1,900000
+// Ashen Cathedral (78-82, #281). On the first floor Charred Monks and Flagellants all over, Cinder Nuns in the nave,
+// Ember Skulls in the Bell Corridor, a statue of an Ashen Saint in nearly every cell and in three corners of the
+// cloister, and the Pyre Abbot in his chapel by the doors. On the second Soot Gargoyles and Relic Keepers all over,
+// Censer Bearers in the two southern chapels, Ash Necromancers in the two northern ones, the Bellwarden in his loft and
+// the Ash Bishop at the high altar. What they do is in ashen_cathedral.txt.
+a4_abbey01,0,0	monster	Charred Monk	31359,45
+a4_abbey01,0,0	monster	Flagellant	31361,40
+a4_abbey01,109,248,36,18	monster	Cinder Nun	31360,25,15000,45000
+a4_abbey01,255,333,44,4	monster	Ember Skull	31025,13,10000,40000
+a4_abbey01,335,250,4,38	monster	Ember Skull	31025,12,10000,40000
+a4_abbey01,207,60,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,227,60,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,250,59,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,267,60,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,287,60,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,310,59,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,189,84,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,189,104,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,189,124,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,189,144,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,189,161,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,323,160,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,206,76,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,306,76,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,206,172,2,2	monster	Ashen Saint	31365,1,45000,120000
+a4_abbey01,52,44	boss_monster	Pyre Abbot	31405,1,600000
+a4_abbey02,0,0	monster	Soot Gargoyle	31362,45
+a4_abbey02,0,0	monster	Relic Keeper	31363,40
+a4_abbey02,76,83,15,12	monster	Censer Bearer	31364,10,20000,60000
+a4_abbey02,223,83,15,12	monster	Censer Bearer	31364,10,20000,60000
+a4_abbey02,75,211,14,13	monster	Ash Necromancer	31080,8,30000,90000
+a4_abbey02,223,211,14,13	monster	Ash Necromancer	31080,7,30000,90000
+a4_abbey02,224,251	boss_monster	Bellwarden	31406,1,900000
+a4_abbey02,149,240	boss_monster	Ash Bishop	31031,1,1200000
 
 // Damned City (80-85). Fallen Seraphs strike with holy light and silence, Pit Imps strike with fire and make
 // their targets see things, Damned Sellswords strike twice and make wounds bleed, Gate Hounds bite with fire

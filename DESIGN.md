@@ -2216,21 +2216,23 @@ to the next, so a new player always knows where to go and never has to look up a
   hit and shoved away. 15 Obols call him at once, and only he drops The First Obol, which buys its wearer's HP back with
   Obols and lets them swim. Imke Teale, on the Middle Island, needs 20 Obols to take her husband's name to Ottilie, and
   then her locket back from a Mudlark. She saw B. come through with a hatbox, and the four men who were waiting for him.
-- The Ashen Cathedral (levels 78 to 82) has monsters of its own beside the Ember Skulls, each with a card. On the first
-  floor, Charred Monks strike with fire and strike twice, Cinder Nuns blind and cast Fire Bolt, and Flagellants strike
-  with undeath and grow stronger when badly hurt. On the second, Soot Gargoyles strike with wind and shoot Double
-  Strafe, Relic Keepers curse and petrify, and Flagellants walk there too. Ashen Saints on the first floor and Censer
-  Bearers on the second spawn in smaller numbers and drop the Cathedral's chase cards. Ashen Saints strike with fire;
-  Censer Bearers strike with shadow, put their targets to sleep and silence them. The Charred
-  Monk, Cinder Nun and Flagellant cards make the Cathedral set. The Zombie Slaughters, Banshees and Ragged Zombies have
-  left the Cathedral, and the Ash Necromancers now raise Flagellants instead of Zombie Slaughters.
-  The Cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15 Holy
-  Arrows, 30 Sharp Arrows and 25 Stun Arrows. Two rare monsters respawn slowly: the Pyre Abbot on the first floor every
-  10 minutes and the Bellwarden on the second every 15. The Pyre Abbot strikes with fire, casts Fire Ball
-  and calls Charred Monks at half HP, and the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP.
-  Each has a card of its own. Seven uniques drop only there: the Cinderfist Wraps from the Charred Monks, the Ashen
-  Psalter from the Cinder Nuns, the Penitent's Hair Shirt from the Flagellants, the Sootwing Cloak from the Soot
-  Gargoyles, the Reliquary Shield from the Relic Keepers, the Pyre Abbot's Vestment from the Pyre Abbot and the
+- The Ashen Cathedral (levels 78 to 83, npc/custom/ashen_cathedral.txt) is a church (F1) and the crypt under it (F2). On F1,
+  five hallowed circles hurt the dead and feed the fire: undead and ghosts take 30% more damage in one, by their element,
+  and fire monsters have 20% more ATK. Charred Monks and Flagellants are everywhere, and a Flagellant whips itself to up
+  to 30% more ATK. Cinder Nuns are in the nave, Ember Skulls in the Bell Corridor, and the Ashen Saints in their cells
+  are statues until somebody comes near, and take 50% more damage while they crack. In the crypt, whatever falls leaves a
+  body for 15 seconds, unless fire or something holy killed it. Ash Necromancers in the north chapels raise bodies as Ash
+  Thralls, and a click burns one first. Soot Gargoyles and Relic Keepers are everywhere, and Censer Bearers in the south
+  chapels. Each has a card, and the Charred Monk, Cinder Nun and Flagellant cards make the Cathedral set.
+- The Pyre Abbot (10 minutes) burns a line across his chapel and goes back to his own circle below half his HP. The
+  Bellwarden (15 minutes) tolls every 15 seconds and raises every body near him. The Ash Bishop (20 minutes, level 83)
+  preaches, holds communion and lights the altar. Each always leaves a piece, and Sister Ilse makes the Rosary of
+  Cinders, Bellbreaker, the Burnt Miter and the Ashen Vestment set from them. Her quest, The Burning Faith, tells what B.
+  came for: the Nail that made the first king's crown stay on. A quest's boss can be called for free next to his place.
+  The cathedral's monsters also drop Votive Ash, Scourge Barbs and Bell Bronze, which Arrow Crafting turns into 15 Holy
+  Arrows, 30 Sharp Arrows and 25 Stun Arrows. Seven uniques drop only there: the Cinderfist Wraps from the Charred
+  Monks, the Ashen Psalter from the Cinder Nuns, the Penitent's Hair Shirt from the Flagellants, the Sootwing Cloak from
+  the Soot Gargoyles, the Reliquary Shield from the Relic Keepers, the Pyre Abbot's Vestment from the Pyre Abbot and the
   Bellwarden's Maul from the Bellwarden.
 - The Damned City (levels 80 to 85) has monsters of its own beside the Fallen Seraphs and Pit Imps, and all of them have
   cards. Fallen Seraphs strike with holy light and silence, and Pit Imps strike with fire and make their targets see

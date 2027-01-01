@@ -146,6 +146,8 @@ PLACES = {
     'fields-hester': ('weeping_fields', 'Hester'), 'fields-light': ('weeping_fields', 'The Light'),
     'shore-ottilie': ('nameless_shore', 'Namekeeper Ottilie'), 'shore-bell': ('nameless_shore', "Ship's Bell"),
     'shore-orla': ('nameless_shore', 'Gravedigger Orla'), 'shore-ned': ('nameless_shore', 'Old Ned'),
+    'cathedral-ilse': ('ashen_cathedral', 'Sister Ilse#ab1'), 'cathedral-tam': ('ashen_cathedral', 'Brother Tam'),
+    'cathedral-rope': ('ashen_cathedral', 'Bell Rope'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -218,6 +220,8 @@ def pictures():
     all_of['fields-barghest'] = wild('a4_fild02', 354, 142, '1106')
     all_of['ford-keeper'] = wild('a4_ford', 40, 152, '4_M_DEATH')
     all_of['shore-inkmaw'] = wild('a4_shore', 90, 106, '1144')
+    all_of['cathedral-abbot'] = wild('a4_abbey01', 52, 44, '1377')
+    all_of['cathedral-bishop'] = wild('a4_abbey02', 149, 240, '1871')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

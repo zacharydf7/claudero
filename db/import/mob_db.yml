@@ -4028,16 +4028,15 @@ Body:
       - Item: Cinder_Fiend_Card
         Rate: 1
         StealProtected: true
-  # The Ash Necromancer (npc/custom/act4.txt): the Necromancer scaled down to the Ashen Cathedral's second floor,
-  # without Dragon Fear or the curse that turns a player Undead (mob_skill_db.txt).
+  # The Ash Necromancer, who raises what falls on the Ashen Cathedral's second floor (npc/custom/ashen_cathedral.txt).
   - Id: 31080
     AegisName: A4_ASH_NECROMANCER
     Name: Ash Necromancer
     Level: 82
-    Hp: 45400
-    BaseExp: 3180
-    JobExp: 3100
-    Attack: 520
+    Hp: 32600
+    BaseExp: 1690
+    JobExp: 1500
+    Attack: 360
     Attack2: 115
     Defense: 57
     MagicDefense: 48
@@ -4045,7 +4044,7 @@ Body:
     Int: 73
     Dex: 101
     Luk: 8
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -4057,25 +4056,22 @@ Body:
     AttackMotion: 1320
     ClientAttackMotion: 780
     DamageMotion: 420
-    Ai: 21
-    Class: Boss
-    Modes:
-      Crowd: true
+    Ai: 04
     Drops:
       - Item: Clattering_Skull
         Rate: 3000
       - Item: Lich_Bone_Wand
-        Rate: 20
+        Rate: 5
       - Item: Skel_Bone
         Rate: 4500
       - Item: Mithril_Magic_Cape
-        Rate: 10
+        Rate: 3
       - Item: Blue_Gemstone
         Rate: 100
       - Item: Amulet
         Rate: 100
       - Item: Rent_Spell_Book
-        Rate: 1500
+        Rate: 400
       - Item: Necromancer_Card
         Rate: 1
         StealProtected: true
@@ -4128,14 +4124,14 @@ Body:
       - Item: Headless_Rider_Card
         Rate: 1
         StealProtected: true
-  # The Ash Bishop, the Fallen Bishop scaled down to the Ashen Cathedral's second floor: raises Ember Skulls.
+  # The Ash Bishop, at the high altar of the Ashen Cathedral's second floor (npc/custom/ashen_cathedral.txt).
   - Id: 31031
     AegisName: A4_ASH_BISHOP
     Name: Ash Bishop
-    Level: 80
-    Hp: 84600
-    BaseExp: 3700
-    JobExp: 3590
+    Level: 83
+    Hp: 720000
+    BaseExp: 18500
+    JobExp: 17300
     Attack: 430
     Attack2: 146
     Defense: 97
@@ -4161,14 +4157,23 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
+      - Item: Bishops_Burnt_Miter
+        Rate: 10000
       - Item: Ash_Bishops_Crozier
         Rate: 250
       - Item: Elunium
         Rate: 2000
       - Item: Oridecon
-        Rate: 2000
+        Rate: 1500
       - Item: Old_Blue_Box
-        Rate: 800
+        Rate: 600
+      - Item: Silver_Chest_Key
+        Rate: 1000
+      - Item: Bell_Bronze
+        Rate: 3000
+      - Item: Ash_Bishop_Card
+        Rate: 1
+        StealProtected: true
   # The Emberlord, Ifrit scaled down to the bottom of the Burning Deep: calls Hellhounds.
   - Id: 31032
     AegisName: A4_EMBERLORD
@@ -22157,7 +22162,7 @@ Body:
     Int: 25
     Dex: 183
     Luk: 49
-    AttackRange: 9
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
@@ -22272,13 +22277,13 @@ Body:
       - Item: White_Herb
         Rate: 2000
       - Item: Leaf_Of_Yggdrasil
-        Rate: 200
+        Rate: 40
       - Item: Bible
-        Rate: 10
-      - Item: Biretta_
-        Rate: 10
-      - Item: Ragamuffin_Cape
         Rate: 2
+      - Item: Biretta_
+        Rate: 2
+      - Item: Ragamuffin_Cape
+        Rate: 1
       - Item: Scourge_Barb
         Rate: 1500
       - Item: Censer_Bearer_Card
@@ -22313,18 +22318,21 @@ Body:
     AttackMotion: 432
     ClientAttackMotion: 336
     DamageMotion: 288
-    Ai: 04
+    Ai: 01
+    Modes:
+      CanMove: false
+      CanAttack: false
     Drops:
       - Item: Mementos
         Rate: 1000
       - Item: Staff_
-        Rate: 50
+        Rate: 13
       - Item: Silver_Robe_
-        Rate: 30
+        Rate: 8
       - Item: Silk_Robe_
-        Rate: 10
+        Rate: 3
       - Item: Guard_
-        Rate: 5
+        Rate: 2
       - Item: Votive_Ash
         Rate: 1500
       - Item: Ashen_Saint_Card
@@ -24306,17 +24314,74 @@ Body:
         StealProtected: true
       - Item: The_First_Obol
         Rate: 200
-  # The Ashen Cathedral's rare monsters (npc/custom/act4.txt). The Pyre Abbot strikes with fire, casts Fire Ball and
-  # calls Charred Monks at half HP; the Bellwarden stuns, strikes with shadow and calls Soot Gargoyles at half HP
-  # (mob_skill_db.txt).
+  # The Ashen Cathedral's own (npc/custom/ashen_cathedral.txt, #281): what gets up when nobody has given it its last
+  # rites, and what the Ash Bishop makes of it.
+  - Id: 31717
+    AegisName: A4_ASH_THRALL
+    Name: Ash Thrall
+    Level: 80
+    Hp: 9000
+    Attack: 220
+    Attack2: 20
+    Defense: 40
+    MagicDefense: 15
+    Str: 40
+    Agi: 10
+    Vit: 20
+    Int: 5
+    Dex: 80
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 300
+    AttackDelay: 2000
+    AttackMotion: 672
+    ClientAttackMotion: 480
+    DamageMotion: 480
+    Ai: 04
+  - Id: 31718
+    AegisName: A4_ASH_DEACON
+    Name: Ash Deacon
+    Level: 81
+    Hp: 30000
+    Attack: 340
+    Attack2: 90
+    Defense: 80
+    MagicDefense: 50
+    Str: 60
+    Agi: 25
+    Vit: 40
+    Int: 60
+    Dex: 100
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 1400
+    AttackMotion: 1000
+    ClientAttackMotion: 480
+    DamageMotion: 336
+    Ai: 04
+  # Its three bosses are the Ash Bishop above and these two: the Pyre Abbot strikes with fire and casts Fire Ball, and
+  # the Bellwarden stuns and strikes with shadow (mob_skill_db.txt).
   - Id: 31405
     AegisName: A4_PYRE_ABBOT
     Name: Pyre Abbot
     Level: 82
-    Hp: 38400
-    BaseExp: 1310
-    JobExp: 1960
-    Attack: 295
+    Hp: 235000
+    BaseExp: 10500
+    JobExp: 9000
+    Attack: 275
     Attack2: 178
     Defense: 102
     MagicDefense: 58
@@ -24338,31 +24403,34 @@ Body:
     AttackMotion: 1152
     ClientAttackMotion: 720
     DamageMotion: 336
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Abbots_Charred_Rosary
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Burning_Heart
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Rosary_
-        Rate: 50
       - Item: Votive_Ash
         Rate: 3000
       - Item: Pyre_Abbot_Card
         Rate: 1
         StealProtected: true
       - Item: Pyre_Abbots_Vestment
-        Rate: 100
+        Rate: 200
   - Id: 31406
     AegisName: A4_BELLWARDEN
     Name: Bellwarden
     Level: 82
-    Hp: 40300
-    BaseExp: 1380
-    JobExp: 2070
-    Attack: 305
+    Hp: 245000
+    BaseExp: 10600
+    JobExp: 9100
+    Attack: 280
     Attack2: 38
     Defense: 112
     MagicDefense: 48
@@ -24383,23 +24451,26 @@ Body:
     AttackDelay: 1072
     AttackMotion: 384
     DamageMotion: 288
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
+      - Item: Cracked_Bell_Shard
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
       - Item: Steel
         Rate: 5000
       - Item: Oridecon_Stone
         Rate: 300
       - Item: Old_Blue_Box
         Rate: 100
-      - Item: Shield_
-        Rate: 50
       - Item: Bell_Bronze
         Rate: 3000
       - Item: Bellwarden_Card
         Rate: 1
         StealProtected: true
       - Item: Bellwardens_Maul
-        Rate: 100
+        Rate: 200
   # The Damned City's rare monsters (npc/custom/act4.txt). The Iron Turnkey stuns, provokes and calls Gate Hounds
   # at half HP; the Painted Duchess curses, makes her targets see things and calls Hell's Jesters at half HP; the
   # Pyre Executioner strikes with fire, lands critical slashes and calls Ash Duelists at half HP (mob_skill_db.txt).

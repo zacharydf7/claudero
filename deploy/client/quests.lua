@@ -2412,6 +2412,64 @@ QuestInfoList[94044] = {
 	Summary = "Drowner's Ford"
 }
 
+-- The Ashen Cathedral (npc/custom/ashen_cathedral.txt)
+QuestInfoList[94045] = {
+	Title = "The Burning Faith: Sanctuary",
+	Description = {
+		"Say Sister Ilse's office in each of the four gold circles in the nave of the Ashen Cathedral, on the first floor: (66, 238), (104, 258), (142, 238) and (164, 262). Click a circle to say it. It doesn't count while a fire monster stands inside, and the first time, two Charred Monks get up next to you. Then return to Sister Ilse in the side chapel (104, 302)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94046] = {
+	Title = "The Burning Faith: The Saints' Plates",
+	Description = {
+		"The gentleman with the hatbox took something from the saints' cells, around the cloister in the south of the Ashen Cathedral's first floor. Read the plates of the six niches: (207, 54), (247, 54), (287, 54), (184, 101), (184, 141) and (328, 157). Then tell Sister Ilse what's missing (104, 302). The statues are Ashen Saints, and wake when you come near."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94047] = {
+	Title = "The Burning Faith: The Abbot's Confession",
+	Description = {
+		"Defeat the Pyre Abbot in his chapel, right inside the doors of the Ashen Cathedral (52, 44). If he isn't there, strike one of his matches (60, 40). Then return to Sister Ilse (104, 302)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94048] = {
+	Title = "The Burning Faith: Last Rites",
+	Description = {
+		"What falls in the crypt under the Ashen Cathedral (F2) leaves a body for 15 seconds, unless fire or something holy killed it. Click 20 of them to burn them before they get up. Then return to Sister Ilse, at the foot of the stair (143, 14)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94049] = {
+	Title = "The Burning Faith: The Bishop",
+	Description = {
+		"Defeat the Ash Bishop at the high altar, in the north of the crypt under the Ashen Cathedral (149, 238). If he isn't there, sit down in the front pew (149, 226). Then look into the case behind the altar (149, 254), and return to Sister Ilse, at the foot of the stair (143, 14)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94050] = {
+	Title = "Holy Ground",
+	Description = {
+		"Defeat 15 Flagellants while they stand in one of the gold circles on the first floor of the Ashen Cathedral. Four are in the nave, and one is in the Pyre Abbot's chapel. Then return to Sister Ilse (104, 302)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94051] = {
+	Title = "Saints in Ash",
+	Description = {
+		"Defeat 10 Ashen Saints before they get free. They stand in the cells around the cloister on the first floor of the Ashen Cathedral, start to crack when you come within 3 cells, and are free after 5 seconds. Then return to Brother Tam (323, 137)."
+	},
+	Summary = "Ashen Cathedral"
+}
+QuestInfoList[94052] = {
+	Title = "The Bell Must Stop",
+	Description = {
+		"Defeat the Bellwarden in his loft (224, 251), in the northeast of the crypt under the Ashen Cathedral, without one body getting up for his bell. Burn the bodies within 10 cells of him, or don't leave any. If one gets up, walk away until he has calmed down. If he isn't there, pull his rope (231, 246). Then return to Sister Ilse, at the foot of the stair (143, 14)."
+	},
+	Summary = "Ashen Cathedral"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95001] = {
 	Title = "The Huntmaster's Stores",
@@ -3059,7 +3117,7 @@ QuestInfoList[90301] = {
 QuestInfoList[90302] = {
 	Title = "The Ash Bishop",
 	Description = {
-		"The bishop of the cathedral on the Nameless Shore still preaches to his dead congregation. Take the ferry from the Weeping Fields, go up to the cathedral's second floor and defeat the Ash Bishop, then return to the Lantern Warden of Lanternhold."
+		"The bishop of the cathedral on the Nameless Shore still preaches to his dead congregation. Take the ferry from the Weeping Fields, go down to the crypt under the cathedral (F2) and defeat the Ash Bishop at the high altar, in the north. If he isn't there, sit down in the front pew (149, 226). Then return to the Lantern Warden of Lanternhold."
 	},
 	Summary = "Ashen Cathedral F2"
 }
@@ -4331,6 +4389,20 @@ QuestInfoList[97140] = {
 		"What a crystal said last, in the oldest voice: \"...kick, she told it. Kick! I've got you. She had her hand under its chin...\""
 	},
 	Summary = "Illusion of Underwater"
+}
+QuestInfoList[97141] = {
+	Title = "The Burning Faith: The Plates",
+	Description = {
+		"What's on the plates in the Ashen Cathedral's cells, and what lies under them.",
+		"- Saint Oswin the Late: \"Under the plate, on a cushion, is a left shoe.\"",
+		"- Saint Aldith of the Well: \"Under the plate is the handle of a bucket.\"",
+		"- Saint Cuthwin the Patient: \"Under the plate is the end of a candle, in a dish.\"",
+		"- Saint Hild of the Crusts: \"Under the plate is a crust of bread. There are toothmarks in it, and they look recent.\"",
+		"- Saint Merewen: \"Under the plate is a silver coin. Somebody has bitten it to see.\"",
+		"- Saint ......, the Smith, with the name filed off: \"He was asked to make a thing stay on, and it stayed.\"",
+		"- Under the Smith's: \"There's nothing under the plate. In the dust on the cushion is the shape of something as long as a finger, and quite thin.\""
+	},
+	Summary = "Ashen Cathedral"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

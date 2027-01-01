@@ -151,9 +151,9 @@
    "band": "act4",
    "job": "Hunter",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 11.54,
-   "median": 11.54,
-   "p90": 11.54
+   "sure": 11.6,
+   "median": 11.6,
+   "p90": 11.6
   },
   {
    "item": 61161,
@@ -162,9 +162,9 @@
    "band": "act4",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.41,
-   "median": 6.41,
-   "p90": 6.41
+   "sure": 6.44,
+   "median": 6.44,
+   "p90": 6.44
   },
   {
    "item": 61164,
@@ -173,9 +173,9 @@
    "band": "act4",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.11,
-   "median": 14.11,
-   "p90": 14.11
+   "sure": 14.18,
+   "median": 14.18,
+   "p90": 14.18
   },
   {
    "item": 61167,
@@ -184,9 +184,9 @@
    "band": "act4",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 12.82,
-   "median": 12.82,
-   "p90": 12.82
+   "sure": 12.89,
+   "median": 12.89,
+   "p90": 12.89
   },
   {
    "item": 61161,
@@ -6953,14 +6953,14 @@
   },
   {
    "band": "act4",
-   "perHour": 19.5,
+   "perHour": 19.4,
    "chase": {
     "price": 475,
-    "hours": 32.77
+    "hours": 32.99
    },
    "sources": {
     "shards": 6.28,
-    "bestiary": 5.05,
+    "bestiary": 4.95,
     "album": 2.8,
     "collection": 0.61,
     "bounties": 4.76

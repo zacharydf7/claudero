@@ -1109,6 +1109,10 @@ OnNPCKillEvent:
 	if (isequipped(61817)) {
 		bonus_script "{ " + callfunc("F_Grows", 61817) + "bonus2 bAddDamageClass," + killedrid + ",15; bonus2 bAddMagicDamageClass," + killedrid + ",15; }", 30, 1|8|1024, 1;
 	}
+	// Tam's Reliquary Box
+	if (isequipped(61823)) {
+		bonus_script "{ " + callfunc("F_Grows", 61823) + "bonus2 bAddClass,Class_All,12; bonus2 bMagicAddClass,Class_All,12; }", 5, 1|8|1024, 1;
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2519,6 +2523,11 @@ OnInit:
 	.Rolls$[61819] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61820] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61821] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61822] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61823] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61824] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61825] = "3 12 24 17 60 120 5 12 24";
+	.Rolls$[61826] = "6 12 24 3 12 24 1 900 1800";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5668,6 +5677,30 @@ function	script	F_UniqueEvent	{
 			specialeffect2 EF_HEAL2;
 			showscript "Paid!", getcharid(3);
 		}
+		break;
+	case 61822:	// Ilse's Prayer Beads
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_Grows", 61822) + "bonus2 bSubRace,RC_Undead,20; bonus2 bSubRace,RC_Demon,20; }", 6, 1|8|1024, 1;
+		specialeffect2 EF_HOLYHIT;
+		break;
+	case 61825:	// Bellbreaker
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 4, 20, 0, .@gid);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STUN, 2000, 1, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF, .@gid[.@i];
+		specialeffect2 EF_SONICBLOW2;
+		break;
+	case 61826:	// Burnt Miter
+		if (@uniquecast)
+			break;
+		if (Hp * 5 >= MaxHp * 2 || gettimetick(2) < @burntmitre)
+			end;
+		@burntmitre = gettimetick(2) + 60;
+		bonus_script "{ " + callfunc("F_Grows", 61826) + "bonus2 bAddClass,Class_All,20; bonus2 bMagicAddClass,Class_All,20; }", 10, 1|8|1024, 1;
+		specialeffect2 EF_FIREPILLARBOMB;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

@@ -1137,6 +1137,29 @@ Body:
     Title: Passage for Two
   - Id: 94044
     Title: The Locket
+  # The Ashen Cathedral (npc/custom/ashen_cathedral.txt)
+  - Id: 94045
+    Title: "The Burning Faith: Sanctuary"
+  - Id: 94046
+    Title: "The Burning Faith: The Saints' Plates"
+  - Id: 94047
+    Title: "The Burning Faith: The Abbot's Confession"
+    Targets:
+      - Mob: A4_PYRE_ABBOT
+        Count: 1
+  - Id: 94048
+    Title: "The Burning Faith: Last Rites"
+  - Id: 94049
+    Title: "The Burning Faith: The Bishop"
+    Targets:
+      - Mob: A4_ASH_BISHOP
+        Count: 1
+  - Id: 94050
+    Title: Holy Ground
+  - Id: 94051
+    Title: Saints in Ash
+  - Id: 94052
+    Title: The Bell Must Stop
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores
@@ -1792,6 +1815,8 @@ Body:
     Title: "The One That Got Away: One"
   - Id: 97140
     Title: "The One That Got Away: Kick"
+  - Id: 97141
+    Title: "The Burning Faith: The Plates"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

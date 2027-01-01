@@ -314,6 +314,18 @@ class WaystoneTiersTest(unittest.TestCase):
                 self.assertEqual(int(level), 99)  # the level F_WayBoss raises $@WayBossHigh from
                 self.assertGreaterEqual(int(hp), most * raised[band] // 100)
 
+    def test_an_act_maps_boss_should_stay_at_the_low_end_when_his_hp_is_for_his_own_fight(self):
+        stones, power, maps = ((ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
+                               for name in ('waystones', 'area_power', 'waystone_maps'))
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        curve = [0, *map(int, re.search(r'setarray \$@PowerCurve\[1\], ([\d,\s]+);', power)[1].split(','))]
+        low = int(re.search(r'\$@WayBossLow = (\d+);', stones)[1])
+        held = re.findall(r"'BossId == (\d+)", stones)
+        bosses = {mob: map(int, re.search(r'- Id: %s\n.*?Level: (\d+)\n\s+Hp: (\d+)' % mob, mobs, re.S).groups())
+                  for mob in re.findall(r"'BossId = (\d+);", maps) if f'- Id: {mob}\n' in mobs}
+        raised = [mob for mob, (level, hp) in bosses.items() if level < 99 and hp * curve[99] // curve[level] > low]
+        self.assertEqual(sorted(raised), sorted(held))
+
     def test_guardians_hp_should_fit_in_32_bits_when_a_corrupted_waystone_adds_the_most(self):
         stones = (ROOT / 'npc/custom/waystones.txt').read_text(encoding='utf-8')
         power = (ROOT / 'npc/custom/area_power.txt').read_text(encoding='utf-8')

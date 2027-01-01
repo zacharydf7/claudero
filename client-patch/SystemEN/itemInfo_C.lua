@@ -2394,6 +2394,39 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[60883] = {
+		unidentifiedDisplayName = "Abbot's Charred Rosary",
+		unidentifiedResourceName = "검은로자리",
+		unidentifiedDescriptionName = { "He counted the whole thing twice before he lit the match.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Abbot's Charred Rosary",
+		identifiedResourceName = "검은로자리",
+		identifiedDescriptionName = { "He counted the whole thing twice before he lit the match.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60884] = {
+		unidentifiedDisplayName = "Cracked Bell Shard",
+		unidentifiedResourceName = "황금방울",
+		unidentifiedDescriptionName = { "Hold it to your ear and somebody gets up, a long way off.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Cracked Bell Shard",
+		identifiedResourceName = "황금방울",
+		identifiedDescriptionName = { "Hold it to your ear and somebody gets up, a long way off.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[60885] = {
+		unidentifiedDisplayName = "Bishop's Burnt Miter",
+		unidentifiedResourceName = "비레타",
+		unidentifiedDescriptionName = { "There's room in it for a much smaller man.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Bishop's Burnt Miter",
+		identifiedResourceName = "비레타",
+		identifiedDescriptionName = { "There's room in it for a much smaller man.", "Sister Ilse in the Ashen Cathedral can use it.", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
 	[60874] = {
 		unidentifiedDisplayName = "Drawing Pin",
 		unidentifiedResourceName = "키엘단추",
@@ -11866,6 +11899,61 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[61822] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ilse's Prayer Beads",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "One for each of them. She's had to start again twice.", "^C47A00STR +3, INT +3^000000", "^C47A00Damage against Undead monsters +8%^000000", "^C47A00When hit, 10% chance to stand on holy ground for 6 seconds: damage taken from Undead and Demon monsters -20%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61823] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tam's Reliquary Box",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "There was a saint in it. He's out now.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00A kill opens the box for 5 seconds: damage +12%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 90^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Gunslinger classes and Novice^000000" },
+		slotCount = 0,
+		ClassNum = 2,
+		costume = false
+	},
+	[61824] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "로자리",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rosary of Cinders",
+		identifiedResourceName = "검은로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It's still warm. He counted very fast.", "^C47A00STR +3, INT +3^000000", "^C47A00ATK +7%, MATK +7%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00Attacks have a 10% chance to cast Fire Ball level 5 on the target^000000", "^C47A00STR +12~24^000000", "^C47A00INT +12~24^000000", "^C47A00ATK +60~120^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[61825] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bellbreaker",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only rang once. It's what's left of that.", "^C47A00STR +4, VIT +3^000000", "^C47A00ATK +13%^000000", "^C47A00Damage against Undead and Demon monsters +10%^000000", "^C47A00Attacks have an 8% chance to toll: every monster within 4 cells is stunned for 2 seconds^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 170^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC Swordman, Acolyte and Merchant classes and Super Novice^000000" },
+		slotCount = 1,
+		ClassNum = 8,
+		costume = false
+	},
+	[61826] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Burnt Miter",
+		identifiedResourceName = "비레타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was white. So was he.", "^C47A00INT +4, STR +4^000000", "^C47A00Healing skills +10%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00When hit below 40% HP, the pyre is lit for 10 seconds: damage +20%, at most once a minute^000000", "^C47A00INT +12~24^000000", "^C47A00STR +12~24^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 11,
+		costume = false
+	},
 	[61192] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -12997,6 +13085,39 @@ tbl_custom = {
 		identifiedDisplayName = "Shoreline Waders",
 		identifiedResourceName = "부츠",
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Shoreline^000000", "They come up to here. So does the tide.", "^2E8B57AGI +3, VIT +3^000000", "^777777Shoreline Sou'wester^000000", "^777777Shoreline Oilcloth^000000", "^777777Shoreline Waders^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage +2% for each name your account has learned on the Nameless Shore^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62087] = {
+		unidentifiedDisplayName = "Set Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Cassock",
+		identifiedResourceName = "세인트로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "It doesn't burn. It's had its turn.", "^2E8B57STR +3, INT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 75^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62088] = {
+		unidentifiedDisplayName = "Set Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Stole",
+		identifiedResourceName = "심판의숄",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "For hearing confessions in. It has heard a good one lately.", "^2E8B57Damage taken from Fire attacks -8%^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 24^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false
+	},
+	[62089] = {
+		unidentifiedDisplayName = "Set Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "They leave gray footprints, and then somebody else leaves some next to them.", "^2E8B57AGI +3, VIT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
@@ -40035,6 +40156,138 @@ tbl_custom = {
 		ClassNum = 0,
 		costume = false
 	},
+	[688221] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ilse's Prayer Beads",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "One for each of them. She's had to start again twice.", "^C47A00STR +3, INT +3^000000", "^C47A00Damage against Undead monsters +8%^000000", "^C47A00When hit, 10% chance to stand on holy ground for 6 seconds: damage taken from Undead and Demon monsters -20%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688222] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "링",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ilse's Prayer Beads",
+		identifiedResourceName = "로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "One for each of them. She's had to start again twice.", "^C47A00STR +3, INT +3^000000", "^C47A00Damage against Undead monsters +8%^000000", "^C47A00When hit, 10% chance to stand on holy ground for 6 seconds: damage taken from Undead and Demon monsters -20%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[688231] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tam's Reliquary Box",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "There was a saint in it. He's out now.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00A kill opens the box for 5 seconds: damage +12%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 90^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Gunslinger classes and Novice^000000" },
+		slotCount = 1,
+		ClassNum = 2,
+		costume = false
+	},
+	[688232] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tam's Reliquary Box",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "There was a saint in it. He's out now.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00A kill opens the box for 5 seconds: damage +12%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 90^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Gunslinger classes and Novice^000000" },
+		slotCount = 2,
+		ClassNum = 2,
+		costume = false
+	},
+	[688233] = {
+		unidentifiedDisplayName = "Unique Shield",
+		unidentifiedResourceName = "가드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Tam's Reliquary Box",
+		identifiedResourceName = "버클러",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "There was a saint in it. He's out now.", "^C47A00VIT +3, Max HP +6%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00A kill opens the box for 5 seconds: damage +12%^000000", "^C47A00VIT +12~24^000000", "^C47A00Max HP +900~1800^000000", "^C47A00MDEF +10~16^000000", "Class:^6666CC Shield^000000", "Defense:^0000FF 90^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 78^000000", "Jobs:^6666CC All except Gunslinger classes and Novice^000000" },
+		slotCount = 3,
+		ClassNum = 2,
+		costume = false
+	},
+	[688241] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "로자리",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rosary of Cinders",
+		identifiedResourceName = "검은로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It's still warm. He counted very fast.", "^C47A00STR +3, INT +3^000000", "^C47A00ATK +7%, MATK +7%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00Attacks have a 10% chance to cast Fire Ball level 5 on the target^000000", "^C47A00STR +12~24^000000", "^C47A00INT +12~24^000000", "^C47A00ATK +60~120^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[688242] = {
+		unidentifiedDisplayName = "Unique Accessory",
+		unidentifiedResourceName = "로자리",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Rosary of Cinders",
+		identifiedResourceName = "검은로자리",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It's still warm. He counted very fast.", "^C47A00STR +3, INT +3^000000", "^C47A00ATK +7%, MATK +7%^000000", "^C47A00Damage taken from Fire attacks -10%^000000", "^C47A00Attacks have a 10% chance to cast Fire Ball level 5 on the target^000000", "^C47A00STR +12~24^000000", "^C47A00INT +12~24^000000", "^C47A00ATK +60~120^000000", "VIT +2", "Class:^6666CC Accessory^000000", "Defense:^0000FF 0^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[688252] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bellbreaker",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only rang once. It's what's left of that.", "^C47A00STR +4, VIT +3^000000", "^C47A00ATK +13%^000000", "^C47A00Damage against Undead and Demon monsters +10%^000000", "^C47A00Attacks have an 8% chance to toll: every monster within 4 cells is stunned for 2 seconds^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 170^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC Swordman, Acolyte and Merchant classes and Super Novice^000000" },
+		slotCount = 2,
+		ClassNum = 8,
+		costume = false
+	},
+	[688253] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bellbreaker",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only rang once. It's what's left of that.", "^C47A00STR +4, VIT +3^000000", "^C47A00ATK +13%^000000", "^C47A00Damage against Undead and Demon monsters +10%^000000", "^C47A00Attacks have an 8% chance to toll: every monster within 4 cells is stunned for 2 seconds^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 170^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC Swordman, Acolyte and Merchant classes and Super Novice^000000" },
+		slotCount = 3,
+		ClassNum = 8,
+		costume = false
+	},
+	[688254] = {
+		unidentifiedDisplayName = "Unique Mace",
+		unidentifiedResourceName = "클럽",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Bellbreaker",
+		identifiedResourceName = "모닝스타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It only rang once. It's what's left of that.", "^C47A00STR +4, VIT +3^000000", "^C47A00ATK +13%^000000", "^C47A00Damage against Undead and Demon monsters +10%^000000", "^C47A00Attacks have an 8% chance to toll: every monster within 4 cells is stunned for 2 seconds^000000", "^C47A00STR +12~24^000000", "^C47A00ATK +60~120^000000", "^C47A00VIT +12~24^000000", "Class:^6666CC Mace^000000", "Attack:^CC0000 170^000000", "Weight:^009900 150^000000", "Weapon Level:^009900 4^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC Swordman, Acolyte and Merchant classes and Super Novice^000000" },
+		slotCount = 4,
+		ClassNum = 8,
+		costume = false
+	},
+	[688261] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Burnt Miter",
+		identifiedResourceName = "비레타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was white. So was he.", "^C47A00INT +4, STR +4^000000", "^C47A00Healing skills +10%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00When hit below 40% HP, the pyre is lit for 10 seconds: damage +20%, at most once a minute^000000", "^C47A00INT +12~24^000000", "^C47A00STR +12~24^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 11,
+		costume = false
+	},
+	[688262] = {
+		unidentifiedDisplayName = "Unique Hat",
+		unidentifiedResourceName = "캡",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 unique^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Burnt Miter",
+		identifiedResourceName = "비레타",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Unique^000000", "It was white. So was he.", "^C47A00INT +4, STR +4^000000", "^C47A00Healing skills +10%^000000", "^C47A00ATK +5%, MATK +5%^000000", "^C47A00When hit below 40% HP, the pyre is lit for 10 seconds: damage +20%, at most once a minute^000000", "^C47A00INT +12~24^000000", "^C47A00STR +12~24^000000", "^C47A00Max HP +900~1800^000000", "Class:^6666CC Headgear^000000", "Defense:^0000FF 12^000000", "Position:^6666CC Upper^000000", "Weight:^009900 10^000000", "Level Requirement:^009900 80^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 11,
+		costume = false
+	},
 	[681921] = {
 		unidentifiedDisplayName = "Unique Garment",
 		unidentifiedResourceName = "후드",
@@ -42660,6 +42913,83 @@ tbl_custom = {
 		identifiedDisplayName = "Shoreline Waders",
 		identifiedResourceName = "부츠",
 		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Shoreline^000000", "They come up to here. So does the tide.", "^2E8B57AGI +3, VIT +3^000000", "^777777Shoreline Sou'wester^000000", "^777777Shoreline Oilcloth^000000", "^777777Shoreline Waders^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage +2% for each name your account has learned on the Nameless Shore^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[690871] = {
+		unidentifiedDisplayName = "Set Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Cassock",
+		identifiedResourceName = "세인트로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "It doesn't burn. It's had its turn.", "^2E8B57STR +3, INT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 75^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[690872] = {
+		unidentifiedDisplayName = "Set Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Cassock",
+		identifiedResourceName = "세인트로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "It doesn't burn. It's had its turn.", "^2E8B57STR +3, INT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 75^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[690873] = {
+		unidentifiedDisplayName = "Set Armor",
+		unidentifiedResourceName = "코튼셔츠",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Cassock",
+		identifiedResourceName = "세인트로브",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "It doesn't burn. It's had its turn.", "^2E8B57STR +3, INT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Armor^000000", "Defense:^0000FF 75^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 3,
+		ClassNum = 0,
+		costume = false
+	},
+	[690881] = {
+		unidentifiedDisplayName = "Set Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Stole",
+		identifiedResourceName = "심판의숄",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "For hearing confessions in. It has heard a good one lately.", "^2E8B57Damage taken from Fire attacks -8%^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 24^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[690882] = {
+		unidentifiedDisplayName = "Set Garment",
+		unidentifiedResourceName = "후드",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Stole",
+		identifiedResourceName = "심판의숄",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "For hearing confessions in. It has heard a good one lately.", "^2E8B57Damage taken from Fire attacks -8%^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Garment^000000", "Defense:^0000FF 24^000000", "Weight:^009900 40^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 2,
+		ClassNum = 0,
+		costume = false
+	},
+	[690891] = {
+		unidentifiedDisplayName = "Set Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "They leave gray footprints, and then somebody else leaves some next to them.", "^2E8B57AGI +3, VIT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
+		slotCount = 1,
+		ClassNum = 0,
+		costume = false
+	},
+	[690892] = {
+		unidentifiedDisplayName = "Set Shoes",
+		unidentifiedResourceName = "샌들",
+		unidentifiedDescriptionName = { "An unidentified ^D2691ETier 4 set^000000 item.", "Use a ^6666CCMagnifier^000000 to reveal it." },
+		identifiedDisplayName = "Ashen Sandals",
+		identifiedResourceName = "샌들",
+		identifiedDescriptionName = { "^D2691ETier 4 Legendary Set: Ashen Vestment^000000", "They leave gray footprints, and then somebody else leaves some next to them.", "^2E8B57AGI +3, VIT +3^000000", "^777777Ashen Cassock^000000", "^777777Ashen Stole^000000", "^777777Ashen Sandals^000000", "^2E8B572 pieces: Damage taken from Undead monsters -10%^000000", "^2E8B573 pieces: ATK +3%, MATK +3%, Damage against Undead monsters +15%^000000", "Class:^6666CC Footgear^000000", "Defense:^0000FF 22^000000", "Weight:^009900 60^000000", "Level Requirement:^009900 60^000000", "Jobs:^6666CC All except Novice^000000" },
 		slotCount = 2,
 		ClassNum = 0,
 		costume = false
@@ -66287,6 +66617,18 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[73590] = {
+		unidentifiedDisplayName = "Foil Ash Bishop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +4", "Fire and Holy magic damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Foil Ash Bishop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +4", "Fire and Holy magic damage +12%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[73786] = {
 		unidentifiedDisplayName = "Foil Withered Willow Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -80554,6 +80896,24 @@ tbl_custom = {
 		costume = false,
 		EffectID = 1186
 	},
+	[84440] = {
+		unidentifiedDisplayName = "Elite Necromancer Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "..." },
+		identifiedDisplayName = "Elite Necromancer Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = {
+			"INT +7",
+			"Magic ignores 28% of the MDEF of every monster and player",
+			"Class:^6666CC Card^000000",
+			"Compound on:^6666CC Weapon^000000",
+			"Weight:^009900 1^000000"
+		},
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
 	[84442] = {
 		unidentifiedDisplayName = "Elite Tatacho Card",
 		unidentifiedResourceName = "이름없는카드",
@@ -84996,30 +85356,6 @@ tbl_custom = {
 		identifiedDisplayName = "Elite Fen Shroud Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "Damage taken from Undead monsters -28%", "Max HP +8%", "Resistance to Curse and Blind +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Garment^000000", "Weight:^009900 1^000000" },
-		slotCount = 0,
-		ClassNum = 0,
-		costume = false,
-		EffectID = 1186
-	},
-	[83151] = {
-		unidentifiedDisplayName = "Elite Pyre Abbot Card",
-		unidentifiedResourceName = "이름없는카드",
-		unidentifiedDescriptionName = { "Max HP +11%", "Max SP +11%", "Damage taken from Fire attacks -14%", "INT +4", "Resistance to Silence +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Elite Pyre Abbot Card",
-		identifiedResourceName = "이름없는카드",
-		identifiedDescriptionName = { "Max HP +11%", "Max SP +11%", "Damage taken from Fire attacks -14%", "INT +4", "Resistance to Silence +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Footgear^000000", "Weight:^009900 1^000000" },
-		slotCount = 0,
-		ClassNum = 0,
-		costume = false,
-		EffectID = 1186
-	},
-	[83152] = {
-		unidentifiedDisplayName = "Elite Bellwarden Card",
-		unidentifiedResourceName = "이름없는카드",
-		unidentifiedDescriptionName = { "DEF +4", "Damage taken from Shadow attacks -21%", "Damage taken from Undead monsters -14%", "Resistance to Stun and Blind +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
-		identifiedDisplayName = "Elite Bellwarden Card",
-		identifiedResourceName = "이름없는카드",
-		identifiedDescriptionName = { "DEF +4", "Damage taken from Shadow attacks -21%", "Damage taken from Undead monsters -14%", "Resistance to Stun and Blind +70%", "Class:^6666CC Card^000000", "Compound on:^6666CC Shield^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,
@@ -159441,6 +159777,18 @@ tbl_override = {
 		identifiedDisplayName = "Toll-Keeper Card",
 		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = { "ATK +20, MATK +20", "Damage against boss monsters +5%", "Class:^6666CC Card^000000", "Compound on:^6666CC Weapon^000000", "Weight:^009900 1^000000" },
+		slotCount = 0,
+		ClassNum = 0,
+		costume = false,
+		EffectID = 1186
+	},
+	[63590] = {
+		unidentifiedDisplayName = "Ash Bishop Card",
+		unidentifiedResourceName = "이름없는카드",
+		unidentifiedDescriptionName = { "INT +3", "Fire and Holy magic damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
+		identifiedDisplayName = "Ash Bishop Card",
+		identifiedResourceName = "이름없는카드",
+		identifiedDescriptionName = { "INT +3", "Fire and Holy magic damage +10%", "Class:^6666CC Card^000000", "Compound on:^6666CC Headgear^000000", "Weight:^009900 1^000000" },
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false,

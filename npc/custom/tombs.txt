@@ -200,7 +200,7 @@ OnInit:
 	// a4_ford: Ferry Obols
 	setarray .Cost31716, 60882, 15;	// Toll-Keeper
 	// a4_abbey02: Bell Bronze, Scourge Barb
-	setarray .Cost31031, 60156, 5;	// Ash Bishop
+	setarray .Cost31031, 60156, 15;	// Ash Bishop
 	setarray .Cost31406, 60155, 15;	// Bellwarden
 	// a4_abbey01: Votive Ash
 	setarray .Cost31405, 60154, 10;	// Pyre Abbot
