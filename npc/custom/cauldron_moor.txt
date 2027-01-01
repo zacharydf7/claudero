@@ -1,0 +1,677 @@
+//===== Cauldron Moor ========================================
+//= What happens on Cauldron Moor (a4_moor, act4.txt, #278), where a coven brews for the Pale Throne:
+//= - The pots: three cauldrons in the Cauldron Circle brew for 5 minutes each, then boil for 3, and while one boils
+//=   every monster on the moor is quicker, harder to hurt or mends. Whoever tips it over ends that, and what's in the
+//=   puddle does the same for players.
+//= - Wicker Effigies: fire makes them run at somebody, and go off.
+//= - Grandam Sourdock, the coven's eldest, who drinks from the pots.
+//= - Yarrow: Bay, Sage and Somebody's Thumb (94025), Too Many Cooks (94026).
+//= - The Spice Chest, hidden.
+//= The monsters' big blows are in act4_blows.txt.
+//============================================================
+
+//===== The map ==============================================
+// $@MoorLit[], $@MoorLitBy[] and $@MoorLitUntil[] are the Effigies that burn: who lit each, and when it goes off.
+// $@MoorTip[] are requests for the next second: 1 for a pot somebody has tipped over.
+-	script	CauldronMoor	-1,{
+OnInit:
+	.Map$ = "a4_moor";
+	// The pots: where, and what each does
+	setarray .PotX, 166, 147, 185;
+	setarray .PotY, 151, 184, 184;
+	setarray .Pot$, "red", "violet", "green";
+	setarray .Boils$, "every monster on the moor is faster", "every monster on the moor is harder to hurt",
+		"every monster on the moor heals";
+	setarray .Ends$, "The monsters slow down again.", "The monsters' skins are only skins again.",
+		"The monsters stop healing.";
+	setarray .PotColor, 0xFF7060, 0xC080FF, 0x80E080;
+	.Brews = 300;
+	.Boiling = 180;
+	.Empty = 60;
+	.Hard = 70;	// percent of the damage that monsters take from the violet pot's brew
+	.Heals = 4;	// percent of its Max HP that the green one's gives a monster every 5 seconds
+	// Each starts a third of the way around after the one before, so there's nearly always one on the boil
+	setarray .Until, 60, 220, 380;
+	// The puddles: how long one stays and how long it does something for whoever steps in
+	.Puddle = 60;
+	.Dipped = 60;
+	.Wades = 3;
+	setarray .Dip$, "bonus bSpeedRate,25; bonus bAspdRate,15;", "bonus2 bSubClass,Class_All,20;",
+		"bonus2 bRegenPercentHP,2,5000;";
+	setarray .DipIcon, EFST_INC_AGI, EFST_PROTECTWEAPON, EFST_FOOD_VIT;
+	setarray .DipSays$, "Red to the knees. You move 25% faster and attack faster for a minute.",
+		"Violet to the knees. You take 20% less damage for a minute.",
+		"Green to the knees. You get 2% of your HP back every 5 seconds for a minute.";
+	// A Fen Shroud's curse: how near, and after how many seconds
+	.ShroudNear = 3;
+	.ShroudIn = 4;
+	.ShroudRest = 8;
+	// A burning Effigy: how long it runs, how long it burns at least, and what it does when it goes off
+	.BurnsFor = 6;
+	.BurnsFirst = 3;
+	.BurnReach = 2;
+	.BurnHurt = 12;
+	.BurnTips = 3;
+	// Grandam Sourdock
+	.DrinkEvery = 20;
+	.DrinkReach = 25;
+	.DrinkIn = 10;	// seconds she needs at most to walk there
+	.DrinkTakes = 4;	// seconds she stands there and drinks
+	.StuckFor = 6;
+	.StuckTakes = 150;
+	.DrunkTakes = 60;
+	.ServeEvery = 12;
+	.ServeIn = 2;	// seconds from the marks to the ladlefuls
+	.ServeHurt = 12;
+	.@now = gettimetick(2);
+	for (.@k = 0; .@k < 3; .@k++)
+		.Until[.@k] = .Until[.@k] + .@now;
+	deletearray $@MoorLit;
+	deletearray $@MoorTip;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	callsub S_Pots;
+	if (!getmapusers(.Map$))
+		end;
+	callsub S_Fires;
+	callsub S_Grandam;
+	if (.Tick % 5 == 0)
+		callsub S_Brews;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+//===== The pots =============================================
+// S_Pots: a second of them. .State[] is 0 while a pot brews, 1 while it boils and 2 while it's empty, and .Until[] when
+// that ends.
+S_Pots:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if ($@MoorTip[.@k]) {
+			$@MoorTip[.@k] = 0;
+			if (.State[.@k] != 2)
+				callsub S_Tip, .@k;
+		}
+		if (.Now < .Until[.@k])
+			continue;
+		if (.State[.@k] == 0)
+			callsub S_Boil, .@k;
+		else {
+			if (.State[.@k] == 1)
+				callsub S_Off, .@k, "The " + .Pot$[.@k] + " pot has stopped boiling. " + .Ends$[.@k];
+			.State[.@k] = 0;
+			.Until[.@k] = .Now + .Brews;
+		}
+	}
+	if (.Tick % 3)
+		return;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.State[.@k] == 1)
+			specialeffect EF_BUBBLE, AREA, "Cauldron#moor" + .@k;
+		if (.Now < .PuddleUntil[.@k])
+			specialeffect EF_VENOMDUST, AREA, "Cauldron#moor" + .@k;
+	}
+	return;
+
+// S_Boil <pot>: it boils over.
+S_Boil:
+	.@k = getarg(0);
+	.State[.@k] = 1;
+	.Until[.@k] = .Now + .Boiling;
+	mapannounce .Map$, "The " + .Pot$[.@k] + " pot boils over, and " + .Boils$[.@k] + ". Tip it over to stop it (" +
+		.PotX[.@k] + ", " + .PotY[.@k] + ").", bc_map, .PotColor[.@k];
+	callsub S_Brews;
+	callsub S_ShowPots;
+	return;
+
+// S_Off <pot>, <text>: what it did ends.
+S_Off:
+	.State[getarg(0)] = 2;
+	mapannounce .Map$, getarg(1), bc_map, 0xC0C0C0;
+	callsub S_Brews;
+	callsub S_ShowPots;
+	return;
+
+// S_Tip <pot>: it's over. What was on the boil makes a puddle, and everybody around it has a part in it for Too Many
+// Cooks.
+S_Tip:
+	.@k = getarg(0);
+	.@boiled = .State[.@k] == 1;
+	specialeffect EF_WATERBALL2, AREA, "Cauldron#moor" + .@k;
+	if (.@boiled)
+		.PuddleUntil[.@k] = .Now + .Puddle;
+	callsub S_Off, .@k, "The " + .Pot$[.@k] + " pot has been tipped over. " + (.@boiled ? .Ends$[.@k] + " There's a " +
+		.Pot$[.@k] + " puddle where it stood, and it works on people, too." : "It wasn't boiling yet, so it leaves no " +
+		"puddle.");
+	.Until[.@k] = .Now + .Empty;
+	if (.DrinkAt == .@k + 1)
+		callsub S_Stuck;
+	.@n = getareaunits(BL_PC, .Map$, .PotX[.@k] - 14, .PotY[.@k] - 14, .PotX[.@k] + 14, .PotY[.@k] + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(94026) == 1)
+			callfunc "F_MoorCook", .@k;
+		detachrid;
+	}
+	return;
+
+// S_ShowPots: the pots on the boil, on everybody's minimap.
+S_ShowPots:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		callsub S_Show;
+		detachrid;
+	}
+	return;
+
+S_Show:
+	for (.@k = 0; .@k < 3; .@k++)
+		viewpoint .State[.@k] == 1 ? 1 : 2, .PotX[.@k], .PotY[.@k], 630 + .@k, .PotColor[.@k];
+	return;
+
+// S_Brews: what's on the boil works on every monster, for 6 seconds at a time.
+S_Brews:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	.@takes = .State[1] == 1 ? .Hard : 100;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MASTERAID] || .@gids[.@i] == .Grandam)
+			continue;
+		if (.@mob[UMOB_DAMAGETAKEN] != .@takes)
+			setunitdata .@gids[.@i], UMOB_DAMAGETAKEN, .@takes;
+		if (.State[0] == 1)
+			sc_start SC_INCREASEAGI, 6000, 10, 10000, SCSTART_NOAVOID, .@gids[.@i];
+		// What an elite holds at its last HP (act4_elites.txt) stays there, to fall with it
+		if (.State[2] == 1 && .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] && !(.@mob[UMOB_HPMARK] == 1 && .@mob[UMOB_HP] == 1)) {
+			.@hp = .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] * .Heals / 100;
+			setunitdata .@gids[.@i], UMOB_HP, .@hp > .@mob[UMOB_MAXHP] ? .@mob[UMOB_MAXHP] : .@hp;
+		}
+	}
+	return;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player: the puddles, and what comes near them.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (.Now >= .PuddleUntil[.@k] || distance(.@x, .@y, .PotX[.@k], .PotY[.@k]) > .Wades)
+			continue;
+		bonus_script "{ " + .Dip$[.@k] + " }", .Dipped, 1|8|1024, 1, .DipIcon[.@k];
+		if (.Now >= @dipped[.@k])
+			dispbottom .DipSays$[.@k], .PotColor[.@k];
+		@dipped[.@k] = .Now + .Dipped;
+	}
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] == 31697) {
+			// Any fire is enough for an ordinary one, and then it's the kill hook's (F_MoorKill)
+			if (.@mob[UMOB_HITELEMENT] == Ele_Fire && !.@mob[UMOB_ELITE] && unitdamagedby(.@gids[.@i]))
+				unitdamage .@gids[.@i], .@mob[UMOB_HP];
+			continue;
+		}
+		if (.@mob[UMOB_MOBID] == 31399 && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= .ShroudNear)
+			.@shroud = true;
+		callfunc "F_Blow", .@gids[.@i];
+	}
+	if (!.@shroud || .Now < @shroudrest) {
+		@shroud = 0;
+		return;
+	}
+	@shroud++;
+	if (@shroud == 1)
+		dispbottom "The empty cloth has turned toward you. Kill it or get away from it, before it sees a face.",
+			0xC0C0FF;
+	else if (@shroud > .ShroudIn) {
+		@shroud = 0;
+		@shroudrest = .Now + .ShroudRest;
+		sc_start SC_CURSE, 8000, 1, 10000, SCSTART_NORATEDEF;
+		dispbottom "The cloth has tried your face on. You're cursed.", 0xC0C0FF;
+	}
+	return;
+
+//===== Wicker Effigies ======================================
+// S_Fires: a second of the burning ones. Each runs at somebody, and goes off next to them, at least 2 seconds after it
+// was lit, or when its time is up: on players, on monsters, and on a pot, which falls over.
+S_Fires:
+	for (.@i = getarraysize($@MoorLit) - 1; .@i >= 0; .@i--) {
+		.@gid = $@MoorLit[.@i];
+		.@by = $@MoorLitBy[.@i];
+		if (callfunc("F_Alive", .@gid)) {
+			getunitdata .@gid, .@mob;
+			.@near = callfunc("F_Living", .Map$, .@mob[UMOB_X], .@mob[UMOB_Y], 1);
+			.@left = $@MoorLitUntil[.@i] - .Now;
+			if (.@left > (.@near ? .BurnsFor - .BurnsFirst : 0)) {
+				specialeffect EF_FIREHIT, AREA, .@gid;
+				continue;
+			}
+			callsub S_GoesOff, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@by;
+		}
+		deletearray $@MoorLit[.@i], 1;
+		deletearray $@MoorLitBy[.@i], 1;
+		deletearray $@MoorLitUntil[.@i], 1;
+	}
+	return;
+
+// S_GoesOff <monster>, <x>, <y>, <who lit it>: the Effigies next to it burn next.
+S_GoesOff:
+	specialeffect EF_FIREPILLARBOMB, AREA, getarg(0);
+	removemonster getarg(0);
+	callfunc "F_Burst", .Map$, getarg(1), getarg(2), .BurnReach, .BurnHurt,
+		"The Effigy goes off. When one burns, run, or lead it into other monsters.";
+	for (.@k = 0; .@k < 3; .@k++)
+		if (.State[.@k] != 2 && distance(getarg(1), getarg(2), .PotX[.@k], .PotY[.@k]) <= .BurnTips)
+			$@MoorTip[.@k] = 1;
+	if (!attachrid(getarg(3)))
+		return;
+	if (strcharinfo(3) == .Map$) {
+		callfunc "F_MobBlast", getarg(1), getarg(2), .BurnReach + 1, 40, 12, 3, "a burning Effigy";
+		@blast$ = "a burning Effigy";
+		.@n = getareaunits(BL_MOB, .Map$, getarg(1) - .BurnReach - 1, getarg(2) - .BurnReach - 1,
+			getarg(1) + .BurnReach + 1, getarg(2) + .BurnReach + 1, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] == 31697 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_ELITE])
+				unitdamage .@gids[.@i], .@mob[UMOB_HP];
+		}
+		@blast$ = "";
+	}
+	detachrid;
+	return;
+
+//===== Grandam Sourdock =====================================
+// S_Grandam: a second of her. She walks to a pot on the boil and drinks, and then has what it gives until the pot is
+// off. A pot that goes over while she's on her way or drinking has her ladle stuck in it. .DrinkAt is the pot's number
+// plus 1, .DrinksUntil when she's done, and .Drank has a bit for each brew in her.
+S_Grandam:
+	.@last = .Grandam;
+	.Grandam = callfunc("F_Boss", .Map$, 31699, .@last);
+	if (.Grandam)
+		getunitdata .Grandam, .@her;
+	if (.Grandam != .@last || .@her[UMOB_HP] <= 0) {
+		.DrinkAt = .DrinksUntil = .Drank = .StuckUntil = .WasStuck = .Serving = .Kicked = 0;
+		.DrinkNext = .Now + 5;
+		.ServeNext = .Now + .ServeEvery;
+	}
+	if (.@her[UMOB_HP] <= 0)
+		return;
+	if (.Serving && .Now >= .ServeAt) {
+		for (.@i = 0; .@i < .Serving; .@i++) {
+			specialeffect EF_WATERBALL2, AREA, "#moorserve" + .@i;
+			callfunc "F_Burst", .Map$, .ServeX[.@i], .ServeY[.@i], 1, .ServeHurt,
+				"A ladleful, right on the mark. When the ground is marked, get 2 cells away from it.";
+		}
+		.Serving = 0;
+	}
+	for (.@k = 0; .@k < 3; .@k++)
+		if (.Drank & 1 << .@k && .State[.@k] != 1)
+			.Drank &= ~(1 << .@k);
+	.@takes = .Now < .StuckUntil ? .StuckTakes : .Drank & 2 ? .DrunkTakes : 100;
+	if (.@her[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .Grandam, UMOB_DAMAGETAKEN, .@takes;
+	if (.Now < .StuckUntil)
+		return;
+	if (.WasStuck) {
+		.WasStuck = false;
+		setunitdata .Grandam, UMOB_MODE, getmonsterinfo(31699, MOB_MODE);
+	}
+	if (.Drank & 1 && .Tick % 5 == 0)
+		sc_start SC_INCREASEAGI, 6000, 10, 10000, SCSTART_NOAVOID, .Grandam;
+	if (.Drank & 4 && .Tick % 5 == 0) {
+		.@hp = .@her[UMOB_HP] + .@her[UMOB_MAXHP] / 100;
+		setunitdata .Grandam, UMOB_HP, .@hp > .@her[UMOB_MAXHP] ? .@her[UMOB_MAXHP] : .@hp;
+	}
+	if (!.@her[UMOB_TARGETID] && !.DrinkAt)
+		return;
+	// From half her HP on, all the fires are up
+	if (!.Kicked && .@her[UMOB_HP] * 2 <= .@her[UMOB_MAXHP]) {
+		.Kicked = true;
+		unittalk .Grandam, "Grandam Sourdock : Too slow! Everything's too slow! UP with it!";
+		for (.@k = 0; .@k < 3; .@k++)
+			if (.State[.@k] != 1)
+				callsub S_Boil, .@k;
+	}
+	if (.DrinkAt) {
+		.@k = .DrinkAt - 1;
+		if (.DrinksUntil) {
+			if (.Now < .DrinksUntil)
+				return;
+			if (.State[.@k] == 1) {
+				specialeffect EF_POTION3, AREA, .Grandam;
+				.Drank |= 1 << .@k;
+				mapannounce .Map$, "Grandam Sourdock has drunk from the " + .Pot$[.@k] +
+					" pot. The brew works on her until that pot stops boiling.", bc_map, .PotColor[.@k];
+			}
+			callsub S_Leaves;
+		} else if (distance(.@her[UMOB_X], .@her[UMOB_Y], .PotX[.@k], .PotY[.@k]) <= 3) {
+			.DrinksUntil = .Now + .DrinkTakes;
+			callfunc "F_BossHold", .Grandam;
+			unittalk .Grandam, "Grandam Sourdock : One for the pot, one for me.";
+		} else if (.Now >= .DrinkBy)
+			callsub S_Leaves;
+		else
+			callsub S_ToPot, .@k, .@her[UMOB_X], .@her[UMOB_Y];
+		return;
+	}
+	if (.Now >= .DrinkNext) {
+		.DrinkNext = .Now + .DrinkEvery;
+		for (.@k = 0; .@k < 3; .@k++)
+			if (.State[.@k] == 1 && !(.Drank & 1 << .@k) &&
+				distance(.@her[UMOB_X], .@her[UMOB_Y], .PotX[.@k], .PotY[.@k]) <= .DrinkReach)
+				.@pots[getarraysize(.@pots)] = .@k + 1;
+		if (getarraysize(.@pots)) {
+			.DrinkAt = .@pots[rand(getarraysize(.@pots))];
+			.DrinkBy = .Now + .DrinkIn;
+			unittalk .Grandam, "Grandam Sourdock : Hold that thought, dear. I'm parched.";
+			mapannounce .Map$, "Grandam Sourdock is off to the " + .Pot$[.DrinkAt - 1] + " pot. Tip it over before " +
+				"she's done drinking, and her ladle gets stuck in it.", bc_map, .PotColor[.DrinkAt - 1];
+			// Nobody gets her away from it
+			unitstopattack .Grandam;
+			setunitdata .Grandam, UMOB_MODE, getmonsterinfo(31699, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE |
+				MD_ASSIST | MD_CASTSENSORIDLE | MD_CASTSENSORCHASE) | MD_NORANDOMWALK;
+			return;
+		}
+	}
+	if (.Now >= .ServeNext) {
+		.ServeNext = .Now + .ServeEvery;
+		unittalk .Grandam, "Grandam Sourdock : Who wants seconds?";
+		.ServeAt = .Now + .ServeIn;
+		.Serving = callfunc("F_MarkPlayers", .Map$, .@her[UMOB_X], .@her[UMOB_Y], 12, "#moorserve", .ServeX, .ServeY);
+	}
+	return;
+
+// S_Leaves: she turns away from the pot.
+S_Leaves:
+	.DrinkAt = .DrinksUntil = 0;
+	setunitdata .Grandam, UMOB_MODE, getmonsterinfo(31699, MOB_MODE);
+	return;
+
+// S_ToPot <pot>, <x>, <y>: she walks on toward it from there, at most 9 cells at a time.
+S_ToPot:
+	.@dx = .PotX[getarg(0)] - getarg(1);
+	.@dy = .PotY[getarg(0)] - getarg(2);
+	.@far = distance(0, 0, .@dx, .@dy);
+	.@step = .@far > 11 ? 9 : .@far - 3;
+	callfunc "F_WalkTo", .Grandam, getarg(1) + .@dx * .@step / .@far, getarg(2) + .@dy * .@step / .@far;
+	return;
+
+// S_Stuck: the pot she was after is over, and her ladle's in it.
+S_Stuck:
+	.DrinkAt = .DrinksUntil = 0;
+	if (!callfunc("F_Alive", .Grandam))
+		return;
+	.StuckUntil = .Now + .StuckFor;
+	.WasStuck = true;
+	callfunc "F_BossHold", .Grandam;
+	setunitdata .Grandam, UMOB_DAMAGETAKEN, .StuckTakes;
+	unittalk .Grandam, "Grandam Sourdock : My POT! My ladle! Nobody move, I've got it, it's only a bit-";
+	mapannounce .Map$, "Her ladle is stuck in the pot! Grandam Sourdock takes " + (.StuckTakes - 100) +
+		"% more damage.", bc_map, 0xFFFF80;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callsub S_Show;
+	callfunc "F_MoorMarks";
+	end;
+}
+
+// The marks: a Nightmare's line, where a Witch's brew lands (F_Blow in act4_blows.txt), and the Grandam's servings
+a4_moor,1,1,0	script	#a4_moorline0	HIDDEN_NPC,{
+	end;
+}
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorline1	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorline2	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot0	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot1	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot2	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot3	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot4	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#a4_moorspot5	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#moorserve0	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#moorserve1	HIDDEN_NPC
+a4_moor,1,1,0	duplicate(#a4_moorline0)	#moorserve2	HIDDEN_NPC
+
+// F_MoorKill: a hook of killhook.txt. A Wicker Effigy that fire brought down, or another one's end, gets up again and
+// burns, at most 12 of them at a time. Nothing hurts it from then on.
+function	script	F_MoorKill	{
+	if (strcharinfo(3) != "a4_moor" || getarg(0) != 31697 || getarraysize($@MoorLit) >= 12)
+		return;
+	getunitdata killedgid, .@effigy;
+	if (.@effigy[UMOB_HITELEMENT] != Ele_Fire && @blast$ != "a burning Effigy")
+		return;
+	monster "a4_moor", getarg(1), getarg(2), "--ja--", 31698, 1;
+	.@k = getarraysize($@MoorLit);
+	$@MoorLit[.@k] = $@mobid[0];
+	$@MoorLitBy[.@k] = getcharid(3);
+	$@MoorLitUntil[.@k] = gettimetick(2) + getvariableofnpc(.BurnsFor, "CauldronMoor");
+	setunitdata $@mobid[0], UMOB_DMGIMMUNE, 1;
+	unittalk $@mobid[0], "Burning Effigy : *WHOOMPH*";
+	return;
+}
+
+// F_MoorMarks: what the attached player looks for on the moor, on their minimap.
+function	script	F_MoorMarks	{
+	if (strcharinfo(3) != "a4_moor")
+		return;
+	callfunc "F_SpotMarks", "Cauldron#moor", 3, checkquest(94026) == 1 && !A4Cooks ? 7 : 0, 633, 0xFFFFFF;
+	return;
+}
+
+// F_MoorCook <pot>: the attached player had a part in tipping it, for Too Many Cooks (94026): all three within 2
+// minutes. @cooked[] is when each was last tipped.
+function	script	F_MoorCook	{
+	if (A4Cooks)
+		return;
+	.@now = gettimetick(2);
+	@cooked[getarg(0)] = .@now;
+	.@first = .@now;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!@cooked[.@k] || .@now - @cooked[.@k] >= 120)
+			continue;
+		.@n++;
+		if (@cooked[.@k] < .@first)
+			.@first = @cooked[.@k];
+	}
+	if (.@n < 3) {
+		dispbottom "Too Many Cooks: " + .@n + " of 3 pots. " + (.@first + 120 - .@now) + " seconds left for the " +
+			(.@n == 1 ? "other two." : "last one."), 0xFFE0A0;
+		return;
+	}
+	A4Cooks = true;
+	dispbottom "Too Many Cooks: 3 of 3 pots. For once, nothing on the moor is boiling. Tell Yarrow (283, 293).",
+		0xFFE0A0;
+	callfunc "F_MoorMarks";
+	questinfo_refresh;
+	return;
+}
+
+//===== The pots, up close ===================================
+a4_moor,166,151,4	script	Cauldron#moor0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 4));
+	.@state = getelementofarray(getvariableofnpc(.State, "CauldronMoor"), .@k);
+	.@left = getelementofarray(getvariableofnpc(.Until, "CauldronMoor"), .@k) - gettimetick(2);
+	setarray .@label$, "^FF0000RED. QUICK.^000000 Stir until it stirs back.",
+		"^8800AAVIOLET. HARD.^000000 Do not salt.",
+		"^008800GREEN. WHOLE.^000000 If a piece comes off, put it back in.";
+	mes "A cauldron, big enough to sit in. There's a label on it, in a ^0000FFneat^000000 hand: \"" + .@label$[.@k] +
+		" For our client on the Pale Throne. Not to be served to the living. ^0000FFB.^000000\"";
+	if (.@state == 2) {
+		mes "^777777(It's on its side. They'll have it filled again in " + max(1, .@left + 0) + " seconds.)^000000";
+		close;
+	}
+	mes "^777777(" + (.@state ? "It's boiling over, and has " : "It isn't boiling yet. It has ") +
+		callfunc("F_InsertPlural", (.@left + 59) / 60, "minute") + (.@state ? " left. Tipping it ends what it does " +
+		"to the monsters, and leaves you a puddle." : " to go. Tipping it now leaves no puddle.") + ")^000000";
+	next;
+	if (select("Tip it over:Leave it") == 2)
+		close;
+	close2;
+	getmapxy .@m$, .@px, .@py, BL_NPC;
+	.@aid = getcharid(3);
+	.@n = getareaunits(BL_MOB, .@m$, .@px - 12, .@py - 12, .@px + 12, .@py + 12, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31344 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID])
+			break;
+	}
+	if (.@i < .@n) {
+		callfunc "F_CallHelp", .@gids[.@i], .@aid, 31344, 12, "Hands OFF! That's three hours of stirring!", 3;
+		attachrid .@aid;
+	}
+	progressbar "FF8888", 3;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 3) {
+		dispbottom "You'd have to stand next to it, within 3 cells.", 0xFFAA66;
+		end;
+	}
+	$@MoorTip[.@k] = 1;
+	end;
+}
+a4_moor,147,184,4	duplicate(Cauldron#moor0)	Cauldron#moor1	CLEAR_NPC
+a4_moor,185,184,4	duplicate(Cauldron#moor0)	Cauldron#moor2	CLEAR_NPC
+
+//===== Yarrow ===============================================
+// Bay, Sage and Somebody's Thumb (94025) and Too Many Cooks (94026, A4Cooks).
+a4_moor,283,293,4	script	Yarrow	4_F_CAPEGIRL,{
+	mes "[Yarrow]";
+	if (checkquest(94025) == 1) {
+		if (F_Have(60877) < 10) {
+			mes "Ten bunches, off the ^0000FFMoor Butchers^000000. They're all over the moor. If it's got a nail on " +
+				"it, it isn't mine.";
+			mes "^777777(You have " + F_Have(60877) + ".)^000000";
+			close;
+		}
+		F_Take(60877, 10);
+		completequest 94025;
+		getexp 130000, 110000;
+		getitem 60136, 8;
+		questinfo_refresh;
+		mes "Bay, sage, rue, more sage. And that's a ^0000FFthumb^000000. No, you keep it. No. Actually, don't.";
+		next;
+		mes "[Yarrow]";
+		mes "There was a page of their recipe in with it. Three pots. The red one makes you ^0000FFquick^000000, the " +
+			"violet one makes you ^0000FFhard^000000, and the green one puts you back ^0000FFtogether^000000.";
+		mes "You'd give that to an army. But it's all for one client, and it says at the bottom: not to be served to " +
+			"the ^0000FFliving^000000. So what sort of army is that?";
+		next;
+		mes "[Yarrow]";
+		mes "I don't want to know, is the answer. I want to go home. Ask me how.";
+		close;
+	}
+	if (checkquest(94026) == 1 && A4Cooks) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying too much for what I've got for you. Make some room and come back.";
+			close;
+		}
+		completequest 94026;
+		callfunc "F_QuestReward", 94026, 70, 80;
+		callfunc "F_AreaLegacy", "#HeathLegacy", 16, 100, "Too Many Cooks";
+		getexp 190000, 160000;
+		getitem 60023, 1;
+		questinfo_refresh;
+		mes "Did you hear that? ^0000FFNothing^000000. No bubbling. I put one foot over the line, and then the other " +
+			"one, and then I had a little walk around.";
+		next;
+		mes "[Yarrow]";
+		mes "So I'm free. ^777777Yarrow looks at the hut, the garden, and the contract.^000000";
+		mes "It says the supplier can ^0000FFleave^000000. It doesn't say who gets the hut. I've put two years into " +
+			"those beds.";
+		mes "I'll go tomorrow.";
+		close;
+	}
+	if (checkquest(94026) == 1) {
+		mes "All three pots, over, within ^0000FFtwo minutes^000000. They take a minute to fill one again, and it's " +
+			"three seconds each, with the Witches throwing soup at you.";
+		mes "You could also get a burning ^0000FFEffigy^000000 to fall into one. I've seen that happen. I enjoyed it.";
+		close;
+	}
+	if (checkquest(94026) == 2) {
+		mes "I'm free to go. I've been free to go for days. It's ^0000FFlovely^000000.";
+		close;
+	}
+	if (checkquest(94025) == 2) {
+		mes "\"For as long as there's a pot on the boil.\" That's what it says. So what if there " +
+			"^0000FFisn't^000000? Just once. Just for a moment. All three of them, over.";
+		mes "They fill a pot again in a minute, but it's slow to boil. Tip all three within ^0000FFtwo " +
+			"minutes^000000, and there's nothing boiling anywhere.";
+		next;
+		if (select("I'll tip all three:Not now") == 2)
+			close;
+		A4Cooks = false;
+		deletearray @cooked;
+		setquest 94026;
+		callfunc "F_MoorMarks";
+		questinfo_refresh;
+		mes "[Yarrow]";
+		mes "They're in the ^0000FFCauldron Circle^000000, in the middle of the moor: red in the south, violet in " +
+			"the west and green in the east. Bring friends. It doesn't say how many cooks.";
+		close;
+	}
+	mes "You can come in. I can't come out. It's a ^0000FFcontract^000000 thing.";
+	if (BaseLevel < 72)
+		close;
+	next;
+	mes "[Yarrow]";
+	mes "I sell herbs. The coven wanted herbs, and a very polite man with a ledger brought me a contract. Nobody " +
+		"ever brings me a contract, so I ^0000FFsigned^000000 it.";
+	mes "^777777Yarrow holds up a page.^000000 \"The supplier stays on the premises for as long as there is a pot on " +
+		"the boil.\" There's ^0000FFthree^000000 pots. They take turns.";
+	next;
+	mes "[Yarrow]";
+	mes "And now they're cooking without me. Their ^0000FFButchers^000000 walked off with my herbs, and they can't " +
+		"read. The recipe says thyme. One of them heard ^0000FFthumb^000000.";
+	mes "Would you get them back? Ten bunches. I can't have my name on that soup.";
+	next;
+	if (select("I'll get your herbs:Not now") == 2)
+		close;
+	setquest 94025;
+	questinfo_refresh;
+	mes "[Yarrow]";
+	mes "If it's tied with ^0000FFgreen string^000000, it's mine. If it's tied with anything else, don't smell it.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 72 && checkquest(94025) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(94025) == 2 && checkquest(94026) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94025) == 1 && F_Have(60877, 1) >= 10";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(94026) == 1 && A4Cooks";
+	end;
+}
+
+//===== The Spice Chest ======================================
+// Behind the eldest's house. It opens once for each character (A4MoorBox).
+a4_moor,153,193,4	script	Spice Chest	4_TREASURE_BOX,{
+	mes "[Spice Chest]";
+	if (A4MoorBox & 1) {
+		mes "Jars. You smelled one of them, last time. Not again.";
+		close;
+	}
+	if (!checkweight(60022, 1, 60136, 10)) {
+		mes "You couldn't carry what's in it. Make some room first.";
+		close;
+	}
+	A4MoorBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60136, 10;	// Cleaver Shards
+	mes "Forty jars, in alphabetical order, and every label says ^0000FFPEPPER^000000. Under them somebody has " +
+		"hidden the good knives.";
+	close;
+}

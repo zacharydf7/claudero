@@ -1,0 +1,111 @@
+//===== Act 4's big blows ====================================
+//= Act 4's monsters show their big blow before it lands (#278): each says something, and a moment later it hits whoever
+//= is still in the way. A map's script calls F_Blow for each monster near a player, once a second.
+//============================================================
+
+-	script	Act4Blows	-1,{
+OnInit:
+	// Whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
+	setarray $@BlowMob, 31022, 31342, 31023, 31341, 31343, 31340, 31344, 31345, 31699;
+	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3;
+	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500;
+	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15;
+	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them
+	setarray $@BlowShape, 0, 0, 0, 0, 0, 0, 1, 2, 0;
+	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
+		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
+		"*rears up*", "*swings the big ladle back*";
+	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
+		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
+		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
+		"The flat of a shovel. When a Robber raises it, get 3 cells away.",
+		"The lantern hits harder than it looks. When it flickers, get 3 cells away.",
+		"The cleaver comes down. When a Butcher raises it, get 3 cells away.",
+		"Hot, and it clings. When a Witch lifts her ladle, walk 2 cells from where you stand.",
+		"Hooves, straight through you. When a Nightmare rears up, step 2 cells out of its line.",
+		"The ladle's as big as you are. When she swings it back, get 4 cells away.";
+	$@BlowRest = 6;	// seconds between two blows on one player
+	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
+	$@BlowLine = 10;	// how many cells a Nightmare goes
+	end;
+
+// OnBlow: the blow the attached player was warned of lands, if they're still in the way.
+OnBlow:
+	.@gid = @blow;
+	@blow = 0;
+	.@kind = @blowkind;
+	if (Hp <= 0 || !unitexists(.@gid))
+		end;
+	getunitdata .@gid, .@mob;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != $@BlowMob[.@kind] || .@m$ != @blowmap$)
+		end;
+	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+	if ($@BlowShape[.@kind] == 2) {
+		// It goes down the marked line, wherever it has walked since, and hits everybody on the way
+		.@fromx = @blowfromx;
+		.@fromy = @blowfromy;
+		.@tox = @blowx;
+		.@toy = @blowy;
+		detachrid;
+		callfunc "F_Line", .@m$, .@fromx, .@fromy, .@tox, .@toy, $@BlowHurt[.@kind], $@BlowTip$[.@kind];
+		unitslide .@gid, .@tox, .@toy;
+		end;
+	}
+	if ($@BlowShape[.@kind] == 1 ? distance(.@x, .@y, @blowx, @blowy) > 1 : .@away > $@BlowReach[.@kind])
+		end;
+	switch (.@mob[UMOB_MOBID]) {
+	case 31022:	// Gallows Tree
+		if (isequipped(61810))	// Hatchell's Ribbon
+			end;
+		if (.@away > 1)
+			pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(2, .@away - 1);
+		if ($@HeathCarrier == getcharid(3))
+			sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
+		break;
+	case 31342:	// Hanged Man
+		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
+		break;
+	}
+	callfunc "F_Struck", getcharid(3), $@BlowHurt[.@kind], $@BlowTip$[.@kind];
+	end;
+}
+
+// F_Blow <monster>: the monster shows its big blow if the attached player is in its reach and had their rest, and it's
+// after them. A Gallows Tree is after everybody. @blow is the monster whose blow is on its way, @blowkind its place in
+// $@BlowMob[], and @blowx and @blowy where it lands, or where the line from @blowfromx and @blowfromy ends. The NPCs
+// named # plus the map's name plus "line" or "spot" mark it.
+function	script	F_Blow	{
+	.@now = gettimetick(2);
+	if (.@now < @blowrest)
+		return;
+	getunitdata getarg(0), .@mob;
+	.@kind = inarray($@BlowMob, .@mob[UMOB_MOBID]);
+	.@aid = getcharid(3);
+	if (.@kind < 0 || .@mob[UMOB_HP] <= 0 || .@kind && .@mob[UMOB_TARGETID] != .@aid)
+		return;
+	getmapxy @blowmap$, @blowx, @blowy, BL_PC;
+	.@dx = @blowx - .@mob[UMOB_X];
+	.@dy = @blowy - .@mob[UMOB_Y];
+	if (distance(0, 0, .@dx, .@dy) > $@BlowReach[.@kind])
+		return;
+	@blow = getarg(0);
+	@blowkind = .@kind;
+	@blowrest = .@now + ($@HeathCarrier == .@aid ? $@BlowRunRest : $@BlowRest);
+	if ($@BlowShape[.@kind] == 1) {
+		$@BlowSpot = ($@BlowSpot + 1) % 6;
+		.@mark$ = "#" + @blowmap$ + "spot" + $@BlowSpot;
+		movenpc .@mark$, @blowx, @blowy;
+		specialeffect EF_LOCKON, AREA, .@mark$;
+	} else if ($@BlowShape[.@kind] == 2) {
+		.@end = callfunc("F_LineMark", @blowmap$, .@mob[UMOB_X], .@mob[UMOB_Y], .@dx || .@dy ? .@dx : 1, .@dy,
+			$@BlowLine, "#" + @blowmap$ + "line");
+		@blowfromx = .@mob[UMOB_X];
+		@blowfromy = .@mob[UMOB_Y];
+		@blowx = .@end / 1000;
+		@blowy = .@end % 1000;
+	}
+	unittalk @blow, getunitname(@blow) + " : " + $@BlowSays$[.@kind];
+	addtimer $@BlowIn[.@kind], "Act4Blows::OnBlow";
+	return;
+}

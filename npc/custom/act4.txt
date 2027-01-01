@@ -23,6 +23,7 @@ a4_camp	mapflag	loadevent
 a4_fild01	mapflag	loadevent
 a4_fild02	mapflag	loadevent
 a4_shore	mapflag	loadevent
+a4_moor	mapflag	loadevent
 a4_abbey01	mapflag	loadevent
 a4_abbey02	mapflag	loadevent
 a4_dun01	mapflag	loadevent
@@ -45,6 +46,8 @@ a4_camp,15,81,0	warp	a4_camp_fild01	1,4,a4_fild01,376,235
 a4_fild01,379,235,0	warp	a4_fild01_camp	1,1,a4_camp,20,81
 a4_fild01,21,312,0	warp	a4_fild01_fild02	1,1,a4_fild02,343,322
 a4_fild02,345,323,0	warp	a4_fild02_fild01	1,1,a4_fild01,23,312
+a4_fild01,52,362,0	warp	a4_fild01_moor	1,1,a4_moor,302,46
+a4_moor,306,46,0	warp	a4_moor_fild01	1,1,a4_fild01,52,357
 
 // The roots at the Weeping Fields' south end climb to the far end of Act 3's Rootdeep. From the Rootdeep, the way
 // down opens once the character has beaten the Drowned Tyrant.
@@ -163,7 +166,6 @@ a4_crypt02,146,15,0	warp	a4_crypt02_crypt01	1,1,a4_crypt01,146,272
 // Gallows Heath (73-77, #278): Grave Robbers, which turn on whoever comes close, and Lantern Lads, which run from
 // everybody, all over. The Gallows Trees are rooted along the Hanging Road, the Hanged Men walk the Drop, and the
 // Headless Knights guard the Barrows. What they do, the Barrow King and the Headless Rider are in gallows_heath.txt.
-// The Heath Butchers, Gallows Witches, Heath Nightmares and the Gallows Shroud will move to Cauldron Moor.
 a4_fild01,0,0	monster	Grave Robber	31341,45
 a4_fild01,0,0	monster	Lantern Lad	31343,40
 a4_fild01,174,241,16,10	monster	Gallows Tree	31022,7,30000,60000
@@ -171,10 +173,19 @@ a4_fild01,250,222,43,21	monster	Gallows Tree	31022,18,30000,60000
 a4_fild01,318,306,24,22	monster	Hanged Man	31342,20,15000,30000
 a4_fild01,105,158,13,8	monster	Headless Knight	31023,10,20000,40000
 a4_fild01,135,138,8,10	monster	Headless Knight	31023,5,20000,40000
-a4_fild01,0,0	monster	Heath Butcher	31340,15
-a4_fild01,0,0	monster	Gallows Witch	31344,4
-a4_fild01,0,0	monster	Heath Nightmare	31345,4
-a4_fild01,0,0	boss_monster	Gallows Shroud	31399,1,600000
+
+// Cauldron Moor (74-77, #278), off the heath's northwest corner: Moor Butchers and Wicker Effigies all over, Coven
+// Witches around their pots, Moor Nightmares on the burned pasture and Fen Shrouds in the Mist Hollows. What they do,
+// the pots and Grandam Sourdock are in cauldron_moor.txt.
+a4_moor,0,0	monster	Moor Butcher	31340,45
+a4_moor,0,0	monster	Wicker Effigy	31697,40
+a4_moor,166,172,26,24	monster	Coven Witch	31344,20,20000,60000
+a4_moor,59,147,30,46	monster	Moor Nightmare	31345,15,30000,90000
+a4_moor,226,238,20,16	monster	Fen Shroud	31399,6,15000,45000
+a4_moor,268,258,18,14	monster	Fen Shroud	31399,5,15000,45000
+a4_moor,268,206,16,16	monster	Fen Shroud	31399,5,15000,45000
+a4_moor,206,276,18,12	monster	Fen Shroud	31399,4,15000,45000
+a4_moor,166,172	boss_monster	Grandam Sourdock	31699,1,600000
 
 // Weeping Fields (75-78). Veiled Mourners silence and strike with shadow, Weeping Widows curse and slow,
 // River Wraiths strike with water and drain blood, Grief Willows hold their prey in place and blind, and
@@ -372,21 +383,21 @@ a4_crypt02,0,0	boss_monster	The False Chooser	31596,1,1200000,300000
 OnInit:
 	setarray $@A4Maps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02", "a4_dun01",
 		"a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02", "a4_soul03",
-		"a4_crypt01", "a4_crypt02";
+		"a4_crypt01", "a4_crypt02", "a4_moor";
 	setarray $@A4Names$, "Lanternhold", "Gallows Heath", "Weeping Fields", "Nameless Shore", "Ashen Cathedral F1",
 		"Ashen Cathedral F2", "Damned City F1", "Burning Deep F1", "Burning Deep F2", "Damned City F2",
 		"Damned City F3", "Pale Throne", "Wakeful Heath", "Burdened Fields", "Listening Shore", "Pale Crypt F1",
-		"Pale Crypt F2";
-	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148, 152, 156;
-	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151, 155, 160;
+		"Pale Crypt F2", "Cauldron Moor";
+	setarray $@A4MinLevel, 0, 73, 75, 77, 78, 79, 80, 79, 81, 81, 82, 84, 140, 144, 148, 152, 156, 74;
+	setarray $@A4MaxLevel, 0, 76, 78, 80, 81, 82, 83, 82, 84, 84, 85, 86, 143, 147, 151, 155, 160, 77;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): Soulfall opens
 	// with the Valkyrie Queen's.
 	setarray $@A4Unlock[12], 90404, 90404, 90404, 90404, 90404;
 	setarray $@A4WaypointMaps$, "a4_camp", "a4_fild01", "a4_fild02", "a4_shore", "a4_abbey01", "a4_abbey02",
 		"a4_dun01", "a4_fire01", "a4_fire02", "a4_dun02", "a4_dun03", "a4_dun04", "a4_soul01", "a4_soul02",
-		"a4_soul03", "a4_crypt01", "a4_crypt02";
-	setarray $@A4WaypointX, 80, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146;
-	setarray $@A4WaypointY, 74, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22;
+		"a4_soul03", "a4_crypt01", "a4_crypt02", "a4_moor";
+	setarray $@A4WaypointX, 80, 376, 343, 255, 51, 149, 40, 126, 47, 203, 266, 33, 359, 343, 255, 146, 146, 291;
+	setarray $@A4WaypointY, 74, 235, 322, 215, 12, 11, 103, 68, 30, 34, 168, 270, 266, 322, 215, 38, 22, 54;
 	end;
 }
 
@@ -409,6 +420,7 @@ a4_soul02,340,322,4	duplicate(Waypoint)	Waypoint#313	1_JOURNEY_STONE_F,3,3
 a4_soul03,250,216,4	duplicate(Waypoint)	Waypoint#314	1_JOURNEY_STONE_F,3,3
 a4_crypt01,137,40,4	duplicate(Waypoint)	Waypoint#315	1_JOURNEY_STONE_D,3,3
 a4_crypt02,141,24,4	duplicate(Waypoint)	Waypoint#316	1_JOURNEY_STONE_D,3,3
+a4_moor,288,54,4	duplicate(Waypoint)	Waypoint#317	1_JOURNEY_STONE_F,3,3
 
 //===== Lanternhold ==========================================
 // Every service Hunter's Rest has (starter_camp.txt and the files it names), on the same cells.

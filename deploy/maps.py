@@ -11,23 +11,23 @@ CLONES; it rewrites, from db/map_cache.dat and the client tables in client-patch
 A copy that has its own client-patch/data/<map>.rsw, .gat, .gnd or minimap uses that file instead of pointing at the
 original's, and the server's cells come from its .gat.
 The camps (a1_camp to a6_camp), the Market Square (market), Gloamhaven Manor (a1_man1l to a1_man3r), every field and
-dungeon of Acts 1 to 5, from Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Emberfall (a1_ember01 to
-a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01, a3_tide02 and a3_shrine),
-Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and a5_vault02), the Forge's Heart
-(a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground, a6_draft and a6_gnawed), the
-World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill (a6_sea, a6_tarry, a6_splash,
-a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and a6_house), the Last Anvil
-(a6_even, a6_mill, a6_small, a6_smith, a6_anvil, a6_end and a6_table), Morrow (a6_morrow), the rooms behind Harbard's
-drawings (a6_lady, a6_sunk, a6_tide, a6_list and a6_knock), the Proving Hall (a6_prove), the Long Game (ws_board), the
-Blank Page (ws_blank), the Last Field (ws_field), the acts' instances (a1_deep to a5_deep), the Ventures (a1_feast,
-a4_mines, dra_hoard, tou_ring, a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to ws_geffen), the
-Reckoning Ring (a4_ring), the Gathering Garden (garden), the Training Grounds (drill_yard) and the Lady's guest room
-(a1_guest) are maps of our own, built from official tiles and models. Their textures and changed models are in the hubs,
-market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade, root, still, vacant,
-anvil, blank, deep, venture, star and side folders of texture/ and model/. All but the manor take only their music,
-unless they have a track, and their sky, unless SKIES gives them another, from the map they're listed as a copy of. The
-minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp, 1@jorlab and 1@thts to 8@thts, which the client has none for, are
-drawn from their grounds' textures, and so is un_bunker's, from above."""
+dungeon of Acts 1 to 5, from Greenwood Road (a1_fild01) to the Hall of the Slain (a5_dun04), Cauldron Moor (a4_moor),
+Emberfall (a1_ember01 to a1_ember03), the Glassfall (a2_glass01, a2_glass02 and a2_sealed), the Tidefall (a3_tide01,
+a3_tide02 and a3_shrine), Soulfall (a4_soul01 to a4_crypt02), Skyfall (a5_isles, a5_coil, a5_rime, a5_vault01 and
+a5_vault02), the Forge's Heart (a5_works, a5_beds and a5_heart), the Unmade (a6_roots, a6_vale1, a6_vale2, a6_ground,
+a6_draft and a6_gnawed), the World Root (root_wood, root_sand, root_sea, root_still and root_end), the Standstill
+(a6_sea, a6_tarry, a6_splash, a6_back and a6_last), the Vacancy (a6_desk, a6_folio, a6_under, a6_drawer, a6_ink and
+a6_house), the Last Anvil (a6_even, a6_mill, a6_small, a6_smith, a6_anvil, a6_end and a6_table), Morrow (a6_morrow), the
+rooms behind Harbard's drawings (a6_lady, a6_sunk, a6_tide, a6_list and a6_knock), the Proving Hall (a6_prove), the Long
+Game (ws_board), the Blank Page (ws_blank), the Last Field (ws_field), the acts' instances (a1_deep to a5_deep), the
+Ventures (a1_feast, a4_mines, dra_hoard, tou_ring, a2_caravan, a3_temple and a5_abbey), six Waystones (ws_church to
+ws_geffen), the Reckoning Ring (a4_ring), the Gathering Garden (garden), the Training Grounds (drill_yard) and the
+Lady's guest room (a1_guest) are maps of our own, built from official tiles and models. Their textures and changed
+models are in the hubs, market, manor, fields, act1dun, act2 to act5dun, ember, glass, tide, soul, sky, forge, unmade,
+root, still, vacant, anvil, blank, deep, venture, star, side and moor folders of texture/ and model/. All but the manor
+take only their music, unless they have a track, and their sky, unless SKIES gives them another, from the map they're
+listed as a copy of. The minimaps of the official 1@gl_prq, 1@spa2, 1@tcamp, 1@jorlab and 1@thts to 8@thts, which the
+client has none for, are drawn from their grounds' textures, and so is un_bunker's, from above."""
 import struct
 import zlib
 from pathlib import Path
@@ -570,6 +570,8 @@ CLONES += [("a6_lady", "lou_dun03", "The Lady's Garden", "evermore_a1_moonlit_la
 # The Illusion of Underwater (#326), under the Standing Sea's whirlpool: the official map, with its own music. Last for
 # the same reason.
 CLONES += [("a6_tale", "iz_d05_i", "Illusion of Underwater", None)]
+# Cauldron Moor, off Gallows Heath (#278), last for the same reason.
+CLONES += [("a4_moor", "nif_fild02", "Cauldron Moor", None)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

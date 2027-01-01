@@ -2035,4 +2035,5 @@ a6_tide.rsw#bgm\\evermore_a3_throne.mp3#
 a6_list.rsw#bgm\\44.mp3#
 a6_knock.rsw#bgm\\09.mp3#
 a6_tale.rsw#bgm\\49.mp3#
+a4_moor.rsw#bgm\\85.mp3#
 // --- End of custom maps ---

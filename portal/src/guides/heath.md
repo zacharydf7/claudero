@@ -4,7 +4,7 @@ The city's execution ground, for levels 73 to 77, and the first field of Act 4. 
 of them rides.
 
 You come in from [Lanternhold](/guide/camp) in the east, at 376,235. The Hanging Road runs west from there, between the Drop in
-the north and Execution Hill in the south, to the Barrows.
+the north and Execution Hill in the south, to the Barrows. [Cauldron Moor](/guide/moor) is off the northwest corner, at 52,362.
 
 ## The monsters
 
@@ -24,10 +24,8 @@ blows every 6 seconds, or every 3 with the Rider's head.
 - **Hanged Men** walk the Drop, in the northeast.
 - **Headless Knights** guard the Barrows, in the west.
 - **Grave Robbers** are everywhere, and turn on you within 3 cells.
-- A few **Heath Butchers**, **Gallows Witches** and **Heath Nightmares** roam the heath too, and the **Gallows Shroud** comes back
-  every 10 minutes.
 
-You can't fully dodge the Hanged Men, the Grave Robbers or the Heath Butchers, however high your FLEE is.
+You can't fully dodge the Hanged Men or the Grave Robbers, however high your FLEE is.
 
 Every elite here, and on Act 4's other maps outside Soulfall, is **Gravebound**. Nothing within 5 cells of it dies before it does: what you hit
 there stays at 1 HP, and falls when the elite falls. An elite also leaves you more of the map's material.

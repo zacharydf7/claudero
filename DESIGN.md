@@ -2133,17 +2133,28 @@ to the next, so a new player always knows where to go and never has to look up a
   Rider a Headsman's Axe Head, from which Mabry makes the Headsman set, the Barrow Circlet and the axe Severance.
   Every elite of Act 4's maps but the Soulfall ones is Gravebound (npc/custom/act4_elites.txt): nothing within 5 cells of it dies
   before it does.
-- The heath has monsters of its own beside its Gallows Trees and Headless Knights, each with a card: Heath Butchers that strike twice and make wounds bleed, Grave Robbers that poison and stun, Hanged Men that
-  curse and drain blood, and Lantern Lads that strike with fire and shadow. Gallows Witches, which cast Soul Strike and
-  curse, and Heath Nightmares, which put their targets to sleep, spawn in smaller numbers and drop the heath's chase
-  cards. The Gallows Trees curse, and the Headless Knights stun and strike with
-  shadow. The Gallows Tree, Headless Knight and Heath Butcher cards make the Gallows set. The heath's monsters also
-  drop Hallowed Earth, Lantern Wicks and Cleaver Shards, which Arrow Crafting turns into 12 Holy Arrows, 35 Fire
-  Arrows and 25 Steel Arrows. The Gallows Shroud comes back every 10 minutes; it curses, blinds and calls Hanged Men at
-  half HP. It, the Barrow King and the Headless Rider each have a card of their own. Seven uniques drop
-  only there: the Heath Butcher's Cleaver from the Heath Butchers, Grave Robber's Gloves from the Grave Robbers, the
-  Hanged Man's Shoes from the Hanged Men, the Wickstaff from the Lantern Lads, the Gibbet-Wood Guard from the Gallows
-  Trees, the Shroud of the Hanged from the Gallows Shroud and the Barrow King's Greatsword from the Barrow King.
+- The heath has monsters of its own beside its Gallows Trees and Headless Knights, each with a card: Grave Robbers that
+  poison and stun, Hanged Men that curse and drain blood, and Lantern Lads that strike with fire and shadow. The Gallows
+  Trees curse, and the Headless Knights stun and strike with shadow. The Gallows Tree, Headless Knight and Moor Butcher
+  cards make the Gallows set. The heath's monsters also drop Hallowed Earth and Lantern Wicks, which Arrow Crafting turns
+  into 12 Holy Arrows and 35 Fire Arrows. The Barrow King and the Headless Rider each have a card of their own. Five
+  uniques drop only there: Grave Robber's Gloves from the Grave Robbers, the Hanged Man's Shoes from the Hanged Men, the
+  Wickstaff from the Lantern Lads, the Gibbet-Wood Guard from the Gallows Trees and the Barrow King's Greatsword from the
+  Barrow King.
+- Cauldron Moor (levels 74 to 77, npc/custom/cauldron_moor.txt), off the heath's northwest corner, is where a coven
+  brews for B.'s client on the Pale Throne. Its three pots brew for 5 minutes and boil for 3, and while one boils every
+  monster on the map is faster, takes 30% less damage or mends. Players tip a pot over in 3 seconds, and a boiling one
+  leaves a puddle that does the same for them. Four of its monsters came from the heath: Moor Butchers that strike twice
+  and make wounds bleed, Coven Witches that throw brew from afar, Moor Nightmares that gallop through people, and Fen
+  Shrouds that curse whoever stays near them. Wicker Effigies are its own. Fire makes one burn, run at somebody and go
+  off, which hurts players, monsters and the next Effigy, and tips a pot. Grandam Sourdock, every 10 minutes, walks to a
+  pot on the boil and drinks from it, and her ladle sticks if somebody tips it first. Yarrow, whose contract keeps her
+  on the moor as long as there's a pot on the boil, wants her herbs back and then all three pots over within 2 minutes.
+  The moor's monsters drop Cleaver Shards, which Arrow Crafting turns into 25 Steel Arrows, and three uniques drop only
+  there: the Moor Butcher's Cleaver, the Shroud of the Hanged from the Fen Shrouds and Sourdock's Ladle, which stirs up
+  one of the three brews at random once a minute.
+- Act 4's monsters show their big blow before it lands on the heath and the moor. Each is a row in
+  npc/custom/act4_blows.txt, and a map's script calls F_Blow for the monsters near a player.
 - The Weeping Fields (levels 75 to 78) have monsters of their own beside the Veiled Mourners and Headless Knights, each
   with a card: Weeping Widows that curse and slow, River Wraiths that strike with water and drain blood, Grief Willows
   that hold their prey in place and blind, and Mire Pilgrims that poison and stun. Ladies of Sorrows, which silence and

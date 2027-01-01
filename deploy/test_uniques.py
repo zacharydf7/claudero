@@ -251,9 +251,9 @@ class EffectTests(unittest.TestCase):
                   61687: "isn't pulled by hooks and songs (wreckers_coast.txt)",
                   61691: "takes the edge off the Cove's blasts (cove.txt)",
                   61694: "saves a hold's goods once a day (shipgraveyard.txt)",
-                  61695: "Hounds, Lookouts and Abbesses can't call others after you (F_CallHelp in area_tools.txt)",
+                  61695: "Hounds, Lookouts, Abbesses and Witches can't call others after you (F_CallHelp in area_tools.txt)",
                   61698: "isn't slowed by water (F_WaterSlow in area_tools.txt)",
-                  61810: "isn't caught by nooses (gallows_heath.txt)",
+                  61810: "isn't caught by nooses (act4_blows.txt)",
                   61799: "counts for every set (QUILT_COUNTS in uniques/build.py)",
                   61697: "Clear Notes last twice as long (S_Notes in drowned_temple.txt)",
                   61676: 'keeps the webs from slowing you (webwood.txt)'}
@@ -395,6 +395,12 @@ class ThirdClassUniqueTests(unittest.TestCase):
 
         self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5
                           and uniques.aegis(u.name) in set(sold) - set(carried)], [])
+
+    def test_act_uniques_should_be_exclusive_when_a_monster_carries_them(self):
+        carried = set(re.findall(r'- Item: (\w+)', (uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')))
+
+        self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) < 5 and not u.exclusive
+                          and uniques.aegis(u.name) in carried], [])
 
     def test_tier_rolls_should_go_up_where_each_wave_starts_when_a_tier_has_several(self):
         loot = uniques.LOOT.read_text(encoding='utf-8')

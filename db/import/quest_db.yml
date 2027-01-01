@@ -1077,6 +1077,15 @@ Body:
     Title: Honest Digging
   - Id: 94024
     Title: Lanterns Home
+  # Cauldron Moor (npc/custom/cauldron_moor.txt)
+  - Id: 94025
+    Title: "Bay, Sage and Somebody's Thumb"
+    Drops:
+      - Mob: A4_HEATH_BUTCHER
+        Item: Yarrows_Herbs
+        Rate: 4500
+  - Id: 94026
+    Title: Too Many Cooks
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores

@@ -15,6 +15,7 @@ from test_loose_roots import CLEAR, places  # noqa: E402
 
 MAP = 'a4_fild01'
 SCRIPT = (ROOT / 'npc/custom/gallows_heath.txt').read_text(encoding='utf-8')
+BLOWS = (ROOT / 'npc/custom/act4_blows.txt').read_text(encoding='utf-8')
 ELITES = (ROOT / 'npc/custom/act4_elites.txt').read_text(encoding='utf-8')
 ACT = (ROOT / 'npc/custom/act4.txt').read_text(encoding='utf-8')
 GUIDE = re.sub(r'\s+', ' ', (ROOT / 'portal/src/guides/heath.md').read_text(encoding='utf-8'))
@@ -60,7 +61,7 @@ class PlaceTests(unittest.TestCase):
     def test_gibbets_should_hang_within_a_trees_reach_when_given_the_trees_zones(self):
         for who, at in NPCS.items():
             if who.startswith('Gibbet'):
-                self.assertLessEqual(min(away(at, box) for box in BOXES[TREE]), numbers('.BlowReach', SCRIPT)[0], who)
+                self.assertLessEqual(min(away(at, box) for box in BOXES[TREE]), numbers('$@BlowReach', BLOWS)[0], who)
 
     def test_sack_should_go_on_legs_a_monster_can_walk_when_given_its_whole_way(self):
         for at, to in zip(SACK, SACK[1:]):
@@ -97,10 +98,10 @@ class EliteTests(unittest.TestCase):
 
 class TextTests(unittest.TestCase):
     def test_guide_should_give_the_scripts_numbers_when_called(self):
-        reach, hurt, soon = numbers('.BlowReach', SCRIPT), numbers('.BlowHurt', SCRIPT), numbers('.BlowIn', SCRIPT)
+        reach, hurt, soon = (numbers(f'$@Blow{name}', BLOWS) for name in ('Reach', 'Hurt', 'In'))
         first, second, _ = numbers('.RiderMark', SCRIPT)
         for text in (
-                f'every {number(".BlowRest", SCRIPT)} seconds',
+                f'every {number("$@BlowRest", BLOWS)} seconds, or every {number("$@BlowRunRest", BLOWS)} with',
                 f'Get {reach[0] + 1} cells away within {soon[0] / 1000} seconds',
                 f'It takes {hurt[2]}% of your Max HP',
                 f'within {reach[0]} cells. Close up',

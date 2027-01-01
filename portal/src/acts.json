@@ -9143,7 +9143,7 @@
      "giver": "Gravedigger",
      "place": "Gallows Heath",
      "area": "Gallows Heath",
-     "description": "The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Heath Butchers and 8 Hung Dolls.",
+     "description": "The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Moor Butchers and 8 Hung Dolls. The Butchers are on Cauldron Moor, off the heath's northwest corner.",
      "targets": [],
      "items": [
       [
@@ -9595,6 +9595,37 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 94025,
+     "title": "Bay, Sage and Somebody's Thumb",
+     "kind": "side",
+     "daily": null,
+     "giver": "Yarrow",
+     "place": "Cauldron Moor",
+     "area": "Cauldron Moor",
+     "description": "The Moor Butchers on Cauldron Moor, off Gallows Heath's northwest corner, have taken Yarrow's herbs. Get 10 bunches back from them, then return to Yarrow (283, 293).",
+     "targets": [],
+     "items": [
+      [
+       60877,
+       10
+      ]
+     ],
+     "counters": []
+    },
+    {
+     "id": 94026,
+     "title": "Too Many Cooks",
+     "kind": "side",
+     "daily": null,
+     "giver": "Yarrow",
+     "place": "Cauldron Moor",
+     "area": "Cauldron Moor",
+     "description": "Tip over all three cauldrons on Cauldron Moor within 2 minutes: the red one (166, 151), the violet one (147, 184) and the green one (185, 184). Each takes 3 seconds, and it doesn't matter whether it's boiling. A tipped one is full again after a minute. Then return to Yarrow (283, 293).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -9959,9 +9990,9 @@
      ]
     },
     {
-     "map": "a4_fild01",
-     "place": "Gallows Heath",
-     "mob": 31399,
+     "map": "a4_moor",
+     "place": "Cauldron Moor",
+     "mob": 31699,
      "amount": 1,
      "minutes": [
       10,

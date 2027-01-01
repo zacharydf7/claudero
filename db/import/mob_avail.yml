@@ -841,7 +841,7 @@ Body:
     Sprite: KNIGHT_OF_ABYSS
   - Mob: A3_TIDE_ELEMENTAL
     Sprite: AQUA_ELEMENTAL
-  # The monsters of Gallows Heath (mob_db.yml).
+  # The monsters of Gallows Heath and Cauldron Moor (mob_db.yml).
   - Mob: A4_HEATH_BUTCHER
     Sprite: BLOODY_MURDERER
   - Mob: A4_GRAVE_ROBBER
@@ -853,7 +853,7 @@ Body:
   - Mob: A4_GALLOWS_WITCH
     Sprite: LOLI_RURI
   - Mob: A4_HEATH_NIGHTMARE
-    Sprite: NIGHTMARE
+    Sprite: NIGHTMARE_TERROR_H
   # The monsters of the Weeping Fields (mob_db.yml).
   - Mob: A4_WEEPING_WIDOW
     Sprite: SOHEE
@@ -962,9 +962,15 @@ Body:
     Sprite: ARCHANGELING
   - Mob: A5_GREEDWOLF
     Sprite: ATROCE
-  # Gallows Heath's rare monsters (mob_db.yml).
+  # Cauldron Moor's Fen Shroud, effigies and Grandam Sourdock, and Gallows Heath's Barrow King (mob_db.yml).
   - Mob: A4_GALLOWS_SHROUD
-    Sprite: WHISPER_BOSS
+    Sprite: ICE_GHOST_H
+  - Mob: A4_WICKER_EFFIGY
+    Sprite: SUMMON_WOODENWARRIOR
+  - Mob: A4_BURNING_EFFIGY
+    Sprite: SUMMON_WOODENWARRIOR
+  - Mob: A4_GRANDAM_SOURDOCK
+    Sprite: 4_F_BABAYAGA
   - Mob: A4_BARROW_KING
     Sprite: SKELETON_GENERAL
   # The Weeping Fields' rare monsters (mob_db.yml).

@@ -20,8 +20,9 @@ a4_fild01,370,230,4	script	Gravedigger	4_M_EINMINER,{
 	case -1:
 		mes "The sexton can't keep up. Most of the dead here hang from the trees until the rope rots, and the " +
 			"Butchers wear what's left of their cloaks.";
-		mes "Bring me 20 " + getitemname(7218) + "s from the Gallows Trees, 12 " + getitemname(7207) + "s from the " +
-			"Heath Butchers for shrouds and 8 " + getitemname(7212) + "s. I'll give them a proper grave.";
+		mes "Bring me 20 " + getitemname(7218) + "s from the Gallows Trees, 12 " + getitemname(7207) + "s for " +
+			"shrouds, from the Moor Butchers on Cauldron Moor, and 8 " + getitemname(7212) + "s. I'll give them a " +
+			"proper grave.";
 		mes "^777777(" + callfunc("F_PowerLine", 73, 77) + ")^000000";
 		next;
 		if (select("I'll bring them:Not now") == 2)

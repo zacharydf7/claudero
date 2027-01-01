@@ -35,7 +35,8 @@ OnInit:
 		"F_DescentKill", "F_FinaleKill", "F_StranglerKill",
 		"F_BriarKill", "F_RootKill", "F_JungleKill", "F_WebwoodKill", "F_GrottoKill",
 		"F_RuinKill", "F_ArchiveKill", "F_CoastKill", "F_CoveKill", "F_WreckKill",
-		"F_IsleKill", "F_LooseKill", "F_ValeKill", "F_GroundKill", "F_GallowsKill", "F_GraveKill",
+		"F_IsleKill", "F_LooseKill", "F_ValeKill", "F_GroundKill", "F_GallowsKill", "F_MoorKill",
+		"F_GraveKill",
 		"F_DraftKill", "F_GnawKill", "F_StillKill", "F_TaleKill", "F_VacantKill", "F_AnvilKill",
 		"F_RiftKill", "F_BranchKill", "F_RootFeed",
 		"F_FeaturedKill", "F_TroveKill", "F_PinKill";

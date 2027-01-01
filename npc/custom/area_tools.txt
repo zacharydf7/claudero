@@ -505,7 +505,7 @@ function	script	F_WaterSlow	{
 
 // F_TheName <monster's name>: "the Wolf", but "The Third Bench" and those with a name of their own as they are.
 function	script	F_TheName	{
-	setarray .@own$, "Elevenses", "Krampus", "Landfall", "Stitchbeak", "Twain";
+	setarray .@own$, "Elevenses", "Grandam Sourdock", "Krampus", "Landfall", "Stitchbeak", "Twain";
 	if (inarray(.@own$, getarg(0)) >= 0)
 		return getarg(0);
 	return substr(getarg(0) + "    ", 0, 3) == "The " ? getarg(0) : "the " + getarg(0);

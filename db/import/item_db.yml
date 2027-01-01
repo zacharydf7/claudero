@@ -14011,6 +14011,43 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Cauldron Moor (npc/custom/cauldron_moor.txt, #278)
+  - Id: 60877
+    AegisName: Yarrows_Herbs
+    Name: "Yarrow's Herbs"
+    Type: Etc
+    Buy: 20
+    Weight: 1
+    Flags:
+      BuyingStore: true
+  - Id: 63586
+    AegisName: Grandam_Sourdock_Card
+    Name: Grandam Sourdock Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bInt,2;
+      bonus bAddItemHealRate,25;
+  - Id: 63587
+    AegisName: Wicker_Effigy_Card
+    Name: Wicker Effigy Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      bonus bMatk,15;
+      bonus3 bAutoSpell,"MG_FIREBALL",5,30;
   - Id: 63585
     AegisName: Headless_Rider_Card
     Name: Headless Rider Card
@@ -18224,7 +18261,7 @@ Body:
       bonus2 bResEff,Eff_Stun,3000;
   - Id: 63066
     AegisName: Heath_Butcher_Card
-    Name: Heath Butcher Card
+    Name: Moor Butcher Card
     Type: Card
     Buy: 15000
     Weight: 10
@@ -18282,7 +18319,7 @@ Body:
       bonus bVit,2;
   - Id: 63070
     AegisName: Gallows_Witch_Card
-    Name: Gallows Witch Card
+    Name: Coven Witch Card
     Type: Card
     Buy: 15200
     Weight: 10
@@ -18296,7 +18333,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Dark,15;
   - Id: 63071
     AegisName: Heath_Nightmare_Card
-    Name: Heath Nightmare Card
+    Name: Moor Nightmare Card
     Type: Card
     Buy: 15200
     Weight: 10
@@ -19381,7 +19418,7 @@ Body:
       bonus bInt,3;
   - Id: 63145
     AegisName: Gallows_Shroud_Card
-    Name: Gallows Shroud Card
+    Name: Fen Shroud Card
     Type: Card
     Buy: 32000
     Weight: 10
@@ -33453,8 +33490,8 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61387
-    AegisName: Heath_Butchers_Cleaver
-    Name: Heath Butcher's Cleaver
+    AegisName: Moor_Butchers_Cleaver
+    Name: Moor Butcher's Cleaver
     Type: Weapon
     SubType: 1hAxe
     Buy: 500
@@ -42164,6 +42201,41 @@ Body:
       bonus bStr,3; bonus bInt,3;
       bonus bAtkRate,10; bonus bMatkRate,10;
       bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61812
+    AegisName: Sourdocks_Ladle
+    Name: Sourdock's Ladle
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61812; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -77396,9 +77468,9 @@ Body:
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
   - Id: 683874
-    AegisName: Heath_Butchers_Cleaver_S4
-    Original: Heath_Butchers_Cleaver
-    Name: Heath Butcher's Cleaver
+    AegisName: Moor_Butchers_Cleaver_S4
+    Original: Moor_Butchers_Cleaver
+    Name: Moor Butcher's Cleaver
     Type: Weapon
     SubType: 1hAxe
     Buy: 500
@@ -96747,6 +96819,114 @@ Body:
       bonus bStr,3; bonus bInt,3;
       bonus bAtkRate,10; bonus bMatkRate,10;
       bonus2 bAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Undead,12;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688122
+    AegisName: Sourdocks_Ladle_S2
+    Original: Sourdocks_Ladle
+    Name: Sourdock's Ladle
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61812; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688123
+    AegisName: Sourdocks_Ladle_S3
+    Original: Sourdocks_Ladle
+    Name: Sourdock's Ladle
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61812; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688124
+    AegisName: Sourdocks_Ladle_S4
+    Original: Sourdocks_Ladle
+    Name: Sourdock's Ladle
+    Type: Weapon
+    SubType: Mace
+    Buy: 41000
+    Weight: 1500
+    Attack: 140
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 77
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bInt,4;
+      bonus bAtkRate,11; bonus bMatkRate,11;
+      autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61812; }";
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -124377,7 +124557,7 @@ Body:
       bonus2 bResEff,Eff_Stun,3600;
   - Id: 73066
     AegisName: Foil_Heath_Butcher_Card
-    Name: Foil Heath Butcher Card
+    Name: Foil Moor Butcher Card
     Original: Heath_Butcher_Card
     Type: Card
     Buy: 15000
@@ -124443,7 +124623,7 @@ Body:
       bonus bVit,3;
   - Id: 73070
     AegisName: Foil_Gallows_Witch_Card
-    Name: Foil Gallows Witch Card
+    Name: Foil Coven Witch Card
     Original: Gallows_Witch_Card
     Type: Card
     Buy: 15200
@@ -124459,7 +124639,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Dark,18;
   - Id: 73071
     AegisName: Foil_Heath_Nightmare_Card
-    Name: Foil Heath Nightmare Card
+    Name: Foil Moor Nightmare Card
     Original: Heath_Nightmare_Card
     Type: Card
     Buy: 15200
@@ -125692,7 +125872,7 @@ Body:
       bonus bInt,4;
   - Id: 73145
     AegisName: Foil_Gallows_Shroud_Card
-    Name: Foil Gallows Shroud Card
+    Name: Foil Fen Shroud Card
     Original: Gallows_Shroud_Card
     Type: Card
     Buy: 32000
@@ -132478,6 +132658,38 @@ Body:
       bonus bAgi,4;
       bonus bMaxHPrate,7;
       bonus2 bSubRace,RC_Undead,9;
+  - Id: 73586
+    AegisName: Foil_Grandam_Sourdock_Card
+    Name: Foil Grandam Sourdock Card
+    Original: Grandam_Sourdock_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus bInt,3;
+      bonus bAddItemHealRate,30;
+  - Id: 73587
+    AegisName: Foil_Wicker_Effigy_Card
+    Name: Foil Wicker Effigy Card
+    Original: Wicker_Effigy_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,18;
+      bonus bMatk,18;
+      bonus3 bAutoSpell,"MG_FIREBALL",5,36;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -150717,7 +150929,7 @@ Body:
       bonus2 bResEff,Eff_Stun,4200;
   - Id: 83066
     AegisName: Elite_Heath_Butcher_Card
-    Name: Elite Heath Butcher Card
+    Name: Elite Moor Butcher Card
     Original: Heath_Butcher_Card
     Type: Card
     Buy: 15000
@@ -150783,7 +150995,7 @@ Body:
       bonus bVit,4;
   - Id: 83070
     AegisName: Elite_Gallows_Witch_Card
-    Name: Elite Gallows Witch Card
+    Name: Elite Coven Witch Card
     Original: Gallows_Witch_Card
     Type: Card
     Buy: 15200
@@ -150799,7 +151011,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Dark,21;
   - Id: 83071
     AegisName: Elite_Heath_Nightmare_Card
-    Name: Elite Heath Nightmare Card
+    Name: Elite Moor Nightmare Card
     Original: Heath_Nightmare_Card
     Type: Card
     Buy: 15200
@@ -152032,7 +152244,7 @@ Body:
       bonus bInt,5;
   - Id: 83145
     AegisName: Elite_Gallows_Shroud_Card
-    Name: Elite Gallows Shroud Card
+    Name: Elite Fen Shroud Card
     Original: Gallows_Shroud_Card
     Type: Card
     Buy: 32000
@@ -157450,6 +157662,22 @@ Body:
       bonus2 bSubEle,Ele_Earth,25;
       bonus2 bSubEle,Ele_Wind,12;
       bonus bMaxHPrate,5;
+  - Id: 83587
+    AegisName: Elite_Wicker_Effigy_Card
+    Name: Elite Wicker Effigy Card
+    Original: Wicker_Effigy_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,21;
+      bonus bMatk,21;
+      bonus3 bAutoSpell,"MG_FIREBALL",5,42;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card
@@ -167281,6 +167509,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 145;
+  - Id: 62196
+    AegisName: Album_CauldronMoor
+    Name: Cauldron Moor Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 146;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).

@@ -2087,7 +2087,7 @@ QuestInfoList[93075] = {
 QuestInfoList[94001] = {
 	Title = "The Hanged of the Heath",
 	Description = {
-		"The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Heath Butchers and 8 Hung Dolls."
+		"The Gravedigger on Gallows Heath wants to bury the hanged. Bring 20 Decomposed Ropes from the Gallows Trees, 12 Old Manteaus from the Moor Butchers and 8 Hung Dolls. The Butchers are on Cauldron Moor, off the heath's northwest corner."
 	},
 	Summary = "Gallows Heath"
 }
@@ -2255,6 +2255,22 @@ QuestInfoList[94024] = {
 		"Drive three Lantern Lads into the chapel ruin on Gallows Heath (104, 268), whose door is on its south side. They run straight away from you. Then return to Sexton Mabry (128, 246)."
 	},
 	Summary = "Gallows Heath"
+}
+
+-- Cauldron Moor (npc/custom/cauldron_moor.txt)
+QuestInfoList[94025] = {
+	Title = "Bay, Sage and Somebody's Thumb",
+	Description = {
+		"The Moor Butchers on Cauldron Moor, off Gallows Heath's northwest corner, have taken Yarrow's herbs. Get 10 bunches back from them, then return to Yarrow (283, 293)."
+	},
+	Summary = "Cauldron Moor"
+}
+QuestInfoList[94026] = {
+	Title = "Too Many Cooks",
+	Description = {
+		"Tip over all three cauldrons on Cauldron Moor within 2 minutes: the red one (166, 151), the violet one (147, 184) and the green one (185, 184). Each takes 3 seconds, and it doesn't matter whether it's boiling. A tipped one is full again after a minute. Then return to Yarrow (283, 293)."
+	},
+	Summary = "Cauldron Moor"
 }
 
 -- Act 5's side quests (npc/custom/act5_side.txt)

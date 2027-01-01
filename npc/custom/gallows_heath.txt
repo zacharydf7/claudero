@@ -5,7 +5,7 @@
 //=   Whoever takes it carries it over the Hanging Road to the coffin on Execution Hill, with the Headless Rider after
 //=   them all the way. He can't be hurt until the head is in the coffin.
 //= - The Barrow King and the Headless Rider.
-//= - Warnings: every monster here shows its big blow before it lands, and the Gallows Trees' nooses pull.
+//= - The monsters' big blows are in act4_blows.txt.
 //= - Sexton Mabry: The Headsman's Due (94017 to 94021), Lanterns Home (94024), the Headsman set and two uniques.
 //= - Widow Hatchell: Cut Him Down (94022). Lark: Honest Digging (94023).
 //= - Two hidden boxes.
@@ -20,20 +20,6 @@
 -	script	GallowsHeath	-1,{
 OnInit:
 	.Map$ = "a4_fild01";
-	// The warnings: whose they are, from how close, how many milliseconds ahead, and for how much of Max HP
-	setarray .BlowMob, 31022, 31342, 31023, 31341, 31343;
-	setarray .BlowReach, 5, 2, 2, 2, 2;
-	setarray .BlowIn, 1500, 1000, 1500, 1000, 1000;
-	setarray .BlowHurt, 3, 7, 12, 8, 7;
-	setarray .BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
-		"*raises a shovel*", "*the lantern flickers*";
-	setarray .BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
-		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
-		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
-		"The flat of a shovel. When a Robber raises it, get 3 cells away.",
-		"The lantern hits harder than it looks. When it flickers, get 3 cells away.";
-	.BlowRest = 6;	// seconds between two blows on one player
-	.NooseRest = 3;	// the same for whoever carries the head
 	// How close somebody gets before a Grave Robber turns on them, and a Lantern Lad runs
 	.RobberSees = 3;
 	.LadSees = 4;
@@ -138,8 +124,7 @@ S_Habits:
 	}
 	return;
 
-// S_Player: a second for the attached player: what comes near them, and their quests' places. @blow is the monster
-// whose blow is on its way, and @blowkind its place in .BlowMob[].
+// S_Player: a second for the attached player: what comes near them, and their quests' places.
 S_Player:
 	getmapxy .@m$, .@x, .@y, BL_PC;
 	.@aid = getcharid(3);
@@ -149,60 +134,25 @@ S_Player:
 		if (distance(.@x, .@y, .SackX[A4Sack], .SackY[A4Sack]) <= .SackFar)
 			callsub S_SackComes, .@aid;
 	}
-	.@rests = .Now < @blowrest;
 	.@n = getareaunits(BL_MOB, .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		.@gid = .@gids[.@i];
 		getunitdata .@gid, .@mob;
-		.@kind = inarray(.BlowMob, .@mob[UMOB_MOBID]);
-		if (.@kind < 0 || .@mob[UMOB_HP] <= 0 || .@gid == .Sack)
+		if (.@mob[UMOB_HP] <= 0 || .@gid == .Sack)
 			continue;
-		.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
 		if (!.@mob[UMOB_TARGETID]) {
-			if (.@kind == 3 && .@away <= .RobberSees)
+			.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+			if (.@mob[UMOB_MOBID] == 31341 && .@away <= .RobberSees)
 				unitattack .@gid, .@aid;
-			if (.@kind == 4 && .@away <= .LadSees) {
+			if (.@mob[UMOB_MOBID] == 31343 && .@away <= .LadSees) {
 				if (!callsub(S_Flee, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@x, .@y, .@aid))
 					continue;
 				unitattack .@gid, .@aid;	// nowhere left to run
-			} else if (.@kind)
-				continue;
-		} else if (.@kind && .@mob[UMOB_TARGETID] != .@aid)
-			continue;
-		if (.@rests || .@away > .BlowReach[.@kind])
-			continue;
-		.@rests = true;
-		@blow = .@gid;
-		@blowkind = .@kind;
-		@blowrest = .Now + ($@HeathCarrier == .@aid ? .NooseRest : .BlowRest);
-		unittalk .@gid, getunitname(.@gid) + " : " + .BlowSays$[.@kind];
-		addtimer .BlowIn[.@kind], strnpcinfo(3) + "::OnBlow";
+			}
+		}
+		callfunc "F_Blow", .@gid;
 	}
 	return;
-
-// OnBlow: the blow the attached player was warned of lands, if they're still in its reach.
-OnBlow:
-	.@gid = @blow;
-	@blow = 0;
-	.@kind = @blowkind;
-	if (strcharinfo(3) != .Map$ || Hp <= 0 || !unitexists(.@gid))
-		end;
-	getunitdata .@gid, .@mob;
-	getmapxy .@m$, .@x, .@y, BL_PC;
-	.@away = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
-	if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] != .BlowMob[.@kind] || .@away > .BlowReach[.@kind])
-		end;
-	if (.@kind == 0) {
-		if (isequipped(61810))	// Hatchell's Ribbon
-			end;
-		if (.@away > 1)
-			pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(2, .@away - 1);
-		if ($@HeathCarrier == getcharid(3))
-			sc_start SC_ANKLE, 1000, 0, 10000, SCSTART_NOTICKDEF;
-	} else if (.@kind == 1)
-		sc_start SC_SILENCE, 3000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;
-	callfunc "F_Struck", getcharid(3), .BlowHurt[.@kind], .BlowTip$[.@kind];
-	end;
 
 // S_Flee <lad>, <x>, <y>, <player's x>, <player's y>, <player>: a Lantern Lad runs 6 cells straight away from the
 // player, or to one side when there's nothing but the edge behind it. Returns true when it can't. .Herd<GID> is who has

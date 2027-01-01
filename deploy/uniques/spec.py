@@ -2824,7 +2824,7 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('INT +3, VIT +2', 'bonus bInt,3; bonus bVit,2;'),
         ('Max HP +4%, Max SP +4%', 'bonus bMaxHPrate,4; bonus bMaxSPrate,4;'),
         ('Damage taken from Undead monsters -6%', 'bonus2 bSubRace,RC_Undead,6;'),
-        ("Tyrant's Hounds, Smuggler Lookouts and Drowned Abbesses can't call others after you", None),
+        ("Tyrant's Hounds, Smuggler Lookouts, Drowned Abbesses and Coven Witches can't call others after you", None),
     ], [(1, 900, 1800), (6, 12, 24), (22, 30, 60)], exclusive=True),
     Unique(61696, 'Hymnbreaker', 1522, 68, [], 'It hits the same note every time.', [
         ('STR +4, INT +3', 'bonus bStr,4; bonus bInt,3;'),
@@ -3508,10 +3508,10 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Magic attacks have an 8% chance to pull an undertow for 5 seconds: Water magic damage +20%',
          'autobonus "{ bonus2 bMagicAtkEle,Ele_Water,20; }",80,5000,BF_MAGIC,"{ specialeffect2 EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (14, 11, 22), (2, 160, 320)], exclusive=True),
-    # Gallows Heath (npc/custom/act4.txt): the Heath Butchers drop the cleaver, the Grave Robbers the gloves, the Hanged
-    # Men the shoes, the Lantern Lads the wand and the Gallows Trees the guard. The Gallows Shroud drops the shroud
-    # and the Barrow King the greatsword.
-    Unique(61387, "Heath Butcher's Cleaver", 1301, 75, [], 'Notched once for every customer.', [
+    # Gallows Heath (npc/custom/act4.txt): the Grave Robbers drop the gloves, the Hanged Men the shoes, the Lantern Lads
+    # the wand, the Gallows Trees the guard and the Barrow King the greatsword. On Cauldron Moor the Moor Butchers drop
+    # the cleaver and the Fen Shrouds the shroud.
+    Unique(61387, "Moor Butcher's Cleaver", 1301, 75, [], 'Notched once for every customer.', [
         ('STR +3, ATK +10', 'bonus bStr,3; bonus bBaseAtk,10;'),
         ('Attacks have a 10% chance to make the target bleed', 'bonus2 bAddEff,Eff_Bleeding,1000;'),
         ('Damage against Undead and Demon monsters +15%',
@@ -7536,6 +7536,25 @@ showscript .@course$[@napkin], getcharid(3), SELF;''', jobs='all', exclusive=Tru
     ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
         kill='if (rand(10000) < 20 * .@drop)\n\tZeny += rand(3, 6) * getmonsterinfo(killedrid, MOB_LV);', exclusive=True,
         look=6381),
+    # Cauldron Moor (npc/custom/cauldron_moor.txt): Grandam Sourdock drops her ladle.
+    Unique(61812, "Sourdock's Ladle", 1513, 77, [], "Don't lick it.", [
+        ('STR +4, INT +4', 'bonus bStr,4; bonus bInt,4;'),
+        ('ATK +11%, MATK +11%', 'bonus bAtkRate,11; bonus bMatkRate,11;'),
+        ("Once a minute, an attack stirs up one of the moor's brews for 20 seconds: movement speed +25% and ASPD +10%, "
+         'or damage taken -12%, or 2% of Max HP every 2 seconds',
+         'autobonus "{}",1000,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(3, 12, 24), (6, 12, 24), (17, 60, 120)],
+        event='''if (gettimetick(2) >= @ladle) {
+	@ladle = gettimetick(2) + 60;
+	setarray .@brew$, "bonus bSpeedRate,25; bonus bAspdRate,10;", "bonus2 bSubClass,Class_All,12;",
+		"bonus2 bRegenPercentHP,2,2000;";
+	setarray .@say$, "Red: you're quicker.", "Violet: you're harder to hurt.", "Green: you mend.";
+	setarray .@color, 0xFF7060, 0xC080FF, 0x80E080;
+	.@k = rand(3);
+	bonus_script "{ " + .@brew$[.@k] + " }", 20, 1|8|1024, 1;
+	specialeffect2 EF_BUBBLE;
+	dispbottom "Sourdock's Ladle stirs. " + .@say$[.@k], .@color[.@k];
+}''', exclusive=True, look=737),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),

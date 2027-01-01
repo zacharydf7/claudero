@@ -21075,12 +21075,12 @@ Body:
         StealProtected: true
       - Item: Undertow_Rod
         Rate: 5
-  # Gallows Heath (npc/custom/act4.txt): its own monsters for levels 73 to 76, the heath's butchers, grave robbers,
-  # hanged men and lantern lads and a rarer witch and nightmare (mob_avail.yml, mob_skill_db.txt), each with its own
-  # card. They share the heath with the Gallows Trees and Headless Knights.
+  # Gallows Heath's grave robbers, hanged men and lantern lads, who share it with the Gallows Trees and Headless Knights,
+  # and Cauldron Moor's butchers, witches and nightmares (npc/custom/act4.txt, mob_avail.yml, mob_skill_db.txt), for
+  # levels 73 to 76, each with its own card.
   - Id: 31340
     AegisName: A4_HEATH_BUTCHER
-    Name: Heath Butcher
+    Name: Moor Butcher
     Level: 75
     Hp: 27000
     BaseExp: 1060
@@ -21124,7 +21124,7 @@ Body:
       - Item: Heath_Butcher_Card
         Rate: 1
         StealProtected: true
-      - Item: Heath_Butchers_Cleaver
+      - Item: Moor_Butchers_Cleaver
         Rate: 5
   - Id: 31341
     AegisName: A4_GRAVE_ROBBER
@@ -21272,7 +21272,7 @@ Body:
         Rate: 5
   - Id: 31344
     AegisName: A4_GALLOWS_WITCH
-    Name: Gallows Witch
+    Name: Coven Witch
     Level: 76
     Hp: 32000
     BaseExp: 1310
@@ -21287,7 +21287,7 @@ Body:
     Int: 55
     Dex: 81
     Luk: 28
-    AttackRange: 2
+    AttackRange: 9
     SkillRange: 10
     ChaseRange: 12
     Size: Large
@@ -21318,7 +21318,7 @@ Body:
         StealProtected: true
   - Id: 31345
     AegisName: A4_HEATH_NIGHTMARE
-    Name: Heath Nightmare
+    Name: Moor Nightmare
     Level: 76
     Hp: 31500
     BaseExp: 1290
@@ -23738,15 +23738,15 @@ Body:
       - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true
-  # Gallows Heath's rare monsters. The Gallows Shroud (npc/custom/act4.txt) curses, blinds and calls Hanged Men at half
-  # HP; the Barrow King stuns and strikes with shadow, and his script does the rest (npc/custom/gallows_heath.txt).
+  # Cauldron Moor's Fen Shroud curses and blinds. The Barrow King stuns and strikes with shadow, and his script does the
+  # rest (npc/custom/gallows_heath.txt).
   - Id: 31399
     AegisName: A4_GALLOWS_SHROUD
-    Name: Gallows Shroud
+    Name: Fen Shroud
     Level: 75
-    Hp: 34000
-    BaseExp: 925
-    JobExp: 1740
+    Hp: 28500
+    BaseExp: 1120
+    JobExp: 1180
     Attack: 245
     Attack2: 98
     Defense: 98
@@ -23776,16 +23776,16 @@ Body:
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
+        Rate: 20
       - Item: Silver_Robe_
-        Rate: 50
+        Rate: 10
       - Item: Lantern_Wick
         Rate: 3000
       - Item: Gallows_Shroud_Card
         Rate: 1
         StealProtected: true
       - Item: Shroud_of_the_Hanged
-        Rate: 100
+        Rate: 5
   - Id: 31400
     AegisName: A4_BARROW_KING
     Name: Barrow King
@@ -23836,6 +23836,124 @@ Body:
         Rate: 1
         StealProtected: true
       - Item: Barrow_Kings_Greatsword
+        Rate: 200
+  # Cauldron Moor's own (npc/custom/cauldron_moor.txt, #278). A Burning Effigy is a Wicker one that fire brought down: it
+  # gives nothing, and the script sets it off.
+  - Id: 31697
+    AegisName: A4_WICKER_EFFIGY
+    Name: Wicker Effigy
+    Level: 74
+    Hp: 9500
+    BaseExp: 370
+    JobExp: 390
+    Attack: 240
+    Attack2: 30
+    Defense: 40
+    MagicDefense: 10
+    Str: 1
+    Agi: 10
+    Vit: 20
+    Int: 5
+    Dex: 45
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 250
+    AttackDelay: 1400
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 432
+    Ai: 04
+    Drops:
+      - Item: Tree_Of_Archer_3
+        Rate: 4000
+      - Item: Resin
+        Rate: 2000
+      - Item: Hallowed_Earth
+        Rate: 1000
+      - Item: Hot_Hair
+        Rate: 300
+      - Item: Wicker_Effigy_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 31698
+    AegisName: A4_BURNING_EFFIGY
+    Name: Burning Effigy
+    Level: 74
+    Hp: 4000
+    Attack: 120
+    Attack2: 20
+    Defense: 10
+    MagicDefense: 10
+    Agi: 20
+    Vit: 1
+    Int: 5
+    Dex: 30
+    Luk: 1
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 14
+    Size: Large
+    Race: Plant
+    Element: Fire
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 2000
+    AttackMotion: 960
+    ClientAttackMotion: 480
+    DamageMotion: 1
+    Ai: 04
+  - Id: 31699
+    AegisName: A4_GRANDAM_SOURDOCK
+    Name: Grandam Sourdock
+    Level: 77
+    Hp: 215000
+    BaseExp: 9600
+    JobExp: 8200
+    Attack: 265
+    Attack2: 120
+    Defense: 90
+    MagicDefense: 60
+    Str: 60
+    Agi: 30
+    Vit: 50
+    Int: 90
+    Dex: 90
+    Luk: 30
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 1500
+    AttackMotion: 576
+    ClientAttackMotion: 216
+    DamageMotion: 432
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Cleaver_Shard
+        Rate: 5000
+      - Item: Starsand_Of_Witch
+        Rate: 5000
+      - Item: Elunium_Stone
+        Rate: 300
+      - Item: Old_Blue_Box
+        Rate: 100
+      - Item: Grandam_Sourdock_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Sourdocks_Ladle
         Rate: 200
   # The Weeping Fields' rare monsters (npc/custom/act4.txt). The Barghest strikes with shadow, curses and
   # calls River Wraiths at half HP; the Will-o'-the-Mire blinds, strikes with water and calls Mire

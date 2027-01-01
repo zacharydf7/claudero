@@ -178,7 +178,7 @@ At 319, 144, by the platform on Execution Hill. It opens once you've beaten the 
 :::
 
 :::spoiler The Treasure Chest
-At 45, 58, at 369, 107, at 177, 240 or at 37, 349.
+At 44, 56, at 369, 107, at 177, 240 or at 62, 357.
 
 It moves between these spots at midnight, and fills again. It takes a Gold Key.
 :::
@@ -192,7 +192,4 @@ It moves between these spots at midnight, and fills again. It takes a Gold Key.
 | [Headless Knight](/database/monsters/31023) | He heaves up the greatsword | Get 3 cells away within 1.5 seconds |
 | [Grave Robber](/database/monsters/31341) | He raises a shovel | Get 3 cells away within a second |
 | [Lantern Lad](/database/monsters/31343) | The lantern flickers | Get 3 cells away, or don't corner it at all |
-| [Heath Butcher](/database/monsters/31340) | It strikes twice and makes you bleed | Kill it fast |
-| [Gallows Witch](/database/monsters/31344) | She curses you | Bring Holy Water or a skill that lifts curses |
-| [Heath Nightmare](/database/monsters/31345) | It puts you to sleep | Don't fight it with others around |
 | Any elite | What stands near it stays at 1 HP | Kill the elite first, or lead it away |

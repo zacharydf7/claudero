@@ -1894,4 +1894,5 @@ a6_tide.rsw#The Tyrant's Harbor#
 a6_list.rsw#The Pale King's List#
 a6_knock.rsw#The Queen's Hall#
 a6_tale.rsw#Illusion of Underwater#
+a4_moor.rsw#Cauldron Moor#
 // --- End of custom maps ---

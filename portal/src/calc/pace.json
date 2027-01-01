@@ -151,9 +151,9 @@
    "band": "act4",
    "job": "Hunter",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 12.06,
-   "median": 12.06,
-   "p90": 12.06
+   "sure": 11.92,
+   "median": 11.92,
+   "p90": 11.92
   },
   {
    "item": 61161,
@@ -162,9 +162,9 @@
    "band": "act4",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 6.7,
-   "median": 6.7,
-   "p90": 6.7
+   "sure": 6.62,
+   "median": 6.62,
+   "p90": 6.62
   },
   {
    "item": 61164,
@@ -173,9 +173,9 @@
    "band": "act4",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.74,
-   "median": 14.74,
-   "p90": 14.74
+   "sure": 14.57,
+   "median": 14.57,
+   "p90": 14.57
   },
   {
    "item": 61167,
@@ -184,9 +184,9 @@
    "band": "act4",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 13.4,
-   "median": 13.4,
-   "p90": 13.4
+   "sure": 13.24,
+   "median": 13.24,
+   "p90": 13.24
   },
   {
    "item": 61161,
@@ -4288,35 +4288,35 @@
   },
   {
    "item": 61387,
-   "name": "Heath Butcher's Cleaver",
+   "name": "Moor Butcher's Cleaver",
    "kind": "exclusive",
-   "source": "Heath Butcher (L75), 0.10% a kill, farming a4_fild01",
-   "median": 7.9,
-   "p90": 26.24
+   "source": "Moor Butcher (L75), 0.10% a kill, farming a4_moor",
+   "median": 2.3,
+   "p90": 7.65
   },
   {
    "item": 61388,
    "name": "Grave Robber's Gloves",
    "kind": "exclusive",
    "source": "Grave Robber (L73), 0.10% a kill, farming a4_fild01",
-   "median": 2.63,
-   "p90": 8.75
+   "median": 2.21,
+   "p90": 7.34
   },
   {
    "item": 61389,
    "name": "Hanged Man's Shoes",
    "kind": "exclusive",
    "source": "Hanged Man (L74), 0.10% a kill, farming a4_fild01",
-   "median": 5.93,
-   "p90": 19.68
+   "median": 4.97,
+   "p90": 16.52
   },
   {
    "item": 61390,
    "name": "Wickstaff",
    "kind": "exclusive",
    "source": "Lantern Lad (L73), 0.10% a kill, farming a4_fild01",
-   "median": 2.96,
-   "p90": 9.84
+   "median": 2.49,
+   "p90": 8.26
   },
   {
    "item": 61391,
@@ -4330,9 +4330,9 @@
    "item": 61392,
    "name": "Shroud of the Hanged",
    "kind": "exclusive",
-   "source": "Gallows Shroud (L75), 2.00% a kill, 1 on a respawn timer",
-   "median": 6.42,
-   "p90": 20.9
+   "source": "Fen Shroud (L75), 0.10% a kill, farming a4_moor",
+   "median": 5.18,
+   "p90": 17.21
   },
   {
    "item": 61393,
@@ -6430,6 +6430,14 @@
    "p90": null
   },
   {
+   "item": 61812,
+   "name": "Sourdock's Ladle",
+   "kind": "exclusive",
+   "source": "Grandam Sourdock (L77), 2.00% a kill, 1 on a respawn timer",
+   "median": 6.42,
+   "p90": 20.9
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -6873,17 +6881,17 @@
   },
   {
    "band": "act4",
-   "perHour": 18.65,
+   "perHour": 18.88,
    "chase": {
     "price": 475,
-    "hours": 34.79
+    "hours": 34.23
    },
    "sources": {
     "shards": 6.28,
-    "bestiary": 4.6,
+    "bestiary": 4.81,
     "album": 2.42,
-    "collection": 0.58,
-    "bounties": 4.77
+    "collection": 0.6,
+    "bounties": 4.78
    }
   },
   {
@@ -6903,7 +6911,7 @@
   },
   {
    "band": "emberfall",
-   "perHour": 18.08,
+   "perHour": 18.09,
    "chase": {
     "price": 525,
     "hours": 40.12
@@ -7011,7 +7019,7 @@
    "perHour": 24.57,
    "chase": {
     "price": 675,
-    "hours": 34.49
+    "hours": 34.5
    },
    "sources": {
     "shards": 5.98,

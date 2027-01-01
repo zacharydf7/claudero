@@ -808,15 +808,17 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Tide Elemental (chase) | Tyrant's Throne | Headgear | INT +3; MATK +6%; Water magic damage +15% |
 | Gallows Tree | Gallows Heath | Garment | Resistance to Curse +50%; Max HP +4%; Damage taken from Shadow attacks -10% |
 | Headless Knight | Gallows Heath | Armor | VIT +3; Max HP +5%; Resistance to Stun +30% |
-| Heath Butcher | Gallows Heath | Weapon | ATK +20; Damage against Undead monsters +15%; Attacks have a 5% chance to make the target Bleed |
+| Moor Butcher | Cauldron Moor | Weapon | ATK +20; Damage against Undead monsters +15%; Attacks have a 5% chance to make the target Bleed |
 | Grave Robber | Gallows Heath | Accessory | Resistance to Poison +50%; VIT +2; Max HP +4% |
 | Hanged Man | Gallows Heath | Headgear | Resistance to Curse and Silence +30%; INT +2; MDEF +3 |
 | Lantern Lad | Gallows Heath | Shield | Damage taken from Undead monsters -15%; DEF +3; VIT +2 |
-| Gallows Witch (chase) | Gallows Heath | Accessory | INT +4; MATK +5%; Shadow magic damage +15% |
-| Heath Nightmare (chase) | Gallows Heath | Footgear | AGI +4; FLEE +12; Max HP +5%; Attacks have a 10% chance to put the target to Sleep |
-| Gallows Shroud | Gallows Heath | Garment | Damage taken from Undead monsters -20%; Max HP +6%; Resistance to Curse and Blind +50% |
+| Coven Witch (chase) | Cauldron Moor | Accessory | INT +4; MATK +5%; Shadow magic damage +15% |
+| Moor Nightmare (chase) | Cauldron Moor | Footgear | AGI +4; FLEE +12; Max HP +5%; Attacks have a 10% chance to put the target to Sleep |
+| Fen Shroud | Cauldron Moor | Garment | Damage taken from Undead monsters -20%; Max HP +6%; Resistance to Curse and Blind +50% |
 | Headless Rider | Gallows Heath | Footgear | AGI +3; Max HP +6%; Damage taken from Undead monsters -8% |
 | Barrow King | Gallows Heath | Weapon | STR +3; Damage against Undead monsters +25%; Damage against Shadow monsters +15%; Attacks have a 3% chance to Stun the target; Max HP +5% |
+| Wicker Effigy | Cauldron Moor | Weapon | ATK +15; MATK +15; Attacks have a 3% chance to cast Level 5 Fire Ball |
+| Grandam Sourdock | Cauldron Moor | Accessory | VIT +2; INT +2; Healing items restore 25% more |
 | Veiled Mourner | Weeping Fields | Garment | Damage taken from Earth attacks -15%; Max HP +4%; FLEE +12 |
 | Weeping Widow | Weeping Fields | Headgear | Resistance to Curse and Blind +30%; Max SP +5%; INT +2 |
 | River Wraith | Weeping Fields | Armor | Max HP +6%; Damage taken from Undead monsters -10%; VIT +2 |
@@ -1253,7 +1255,7 @@ cards and the bonus.
 | Drowned Order | Drowned Isle | Drowned Pilgrim, Hymnless Acolyte, Drowned Gunner | Max HP +6%, damage taken from Undead monsters -10%, MDEF +3 |
 | Temple Choir | Drowned Temple | Drowned Chorister, Bell-Bound Penitent, Abyssal Deacon | Max SP +8%, INT +3, Resistance to Silence +50% |
 | Tyrant's Court | Tyrant's Throne | Honor Guard, Coral Bulwark, Knight of the Deep | Max HP +8%, DEF +5, Damage taken from Water attacks -10% |
-| Gallows | Gallows Heath | Gallows Tree, Headless Knight, Heath Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
+| Gallows | Gallows Heath, Cauldron Moor | Gallows Tree, Headless Knight, Moor Butcher | Max HP +6%, damage against Undead monsters +10%, damage taken from Undead monsters -10% |
 | Mourning | Weeping Fields | Veiled Mourner, Weeping Widow, Grief Willow | Max HP +6%, damage taken from Shadow attacks -10%, damage against Undead monsters +10% |
 | Shore | Nameless Shore | Drowned Dead, Shore Ghoul, Wailing Wife | Max HP +6%, damage taken from Water attacks -10%, damage against Undead monsters +10% |
 | Cathedral | Ashen Cathedral | Charred Monk, Cinder Nun, Flagellant | Max HP +5%, damage taken from Fire attacks -10%, damage taken from Undead monsters -10% |

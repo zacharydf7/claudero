@@ -2500,6 +2500,7 @@ OnInit:
 	.Rolls$[61809] = "3 12 24 17 60 120 24 11 22";
 	.Rolls$[61810] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61811] = "3 12 24 6 12 24 17 60 120";
+	.Rolls$[61812] = "3 12 24 6 12 24 17 60 120";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5567,6 +5568,21 @@ function	script	F_UniqueEvent	{
 		setarray .@course$[1], "Soup.", "Fish.", "The roast!", "Pudding!";
 		specialeffect2 @napkin < 3 ? EF_HEAL : EF_CONCENTRATION;
 		showscript .@course$[@napkin], getcharid(3), SELF;
+		break;
+	case 61812:	// Sourdock's Ladle
+		if (@uniquecast)
+			break;
+		if (gettimetick(2) >= @ladle) {
+			@ladle = gettimetick(2) + 60;
+			setarray .@brew$, "bonus bSpeedRate,25; bonus bAspdRate,10;", "bonus2 bSubClass,Class_All,12;",
+				"bonus2 bRegenPercentHP,2,2000;";
+			setarray .@say$, "Red: you're quicker.", "Violet: you're harder to hurt.", "Green: you mend.";
+			setarray .@color, 0xFF7060, 0xC080FF, 0x80E080;
+			.@k = rand(3);
+			bonus_script "{ " + callfunc("F_Grows", 61812) + .@brew$[.@k] + " }", 20, 1|8|1024, 1;
+			specialeffect2 EF_BUBBLE;
+			dispbottom "Sourdock's Ladle stirs. " + .@say$[.@k], .@color[.@k];
+		}
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

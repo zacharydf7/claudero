@@ -173,6 +173,7 @@ AREAS = [
     (12, 'The Last Anvil', 'Famous Last Words', ['a6_anvil', 'a6_end'], ('race', 'Demon', 8)),
     (13, 'Forgotten Time Zone', 'Lukewarm', None, ('race', 'Formless', 4)),
     (12, 'Illusion of Underwater', 'Bigger Every Time', ['a6_tale'], ('race', 'Fish', 8)),
+    (4, 'Cauldron Moor', 'Too Many Cooks', ['a4_moor'], ('items', None, 10)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.
