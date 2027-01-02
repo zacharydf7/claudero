@@ -724,6 +724,10 @@ a1_fild04,372,292,2	script	Scholar#a1side	1_M_LIBRARYMASTER,{
 			mes "A cache? Then they hoped to come back for it. Go and find it. It's yours, with my blessing.";
 			close;
 		}
+		if (!checkweight(60023, 1, 60002, 2)) {
+			mes "I have something for you, and you have nowhere to put it. Make some room and come back.";
+			close;
+		}
 		completequest 91017;
 		mes "So that's how it ended. Thank you for bringing them home, in a way.";
 		mes "The singing on the last page is the Crypt Warden. The Vigil's people in the Hollows will want to hear " +

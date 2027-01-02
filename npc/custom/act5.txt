@@ -148,13 +148,16 @@ a5_camp,93,127,4	script	To the Hall of the Slain#a5	2_BOARD1,{
 // The act's own monsters and bosses are in db/import/mob_db.yml. Stormwing also comes down for a player on her quest
 // (act5_quests.txt).
 
-// Windscar Heights (87-89). Every monster here and on the Ridge strikes with wind. Storm Harpies silence,
-// Thundergoats stun and Gale Spirits strike twice.
-a5_fild01,0,0	monster	Storm Harpy	31034,69
-a5_fild01,0,0	monster	Thundergoat	31035,58
-a5_fild01,0,0	monster	Gale Spirit	31036,43
-// A rare one respawns slowly, every 10 minutes.
-a5_fild01,0,0	boss_monster	Thunderhead Owl	31413,1,600000
+// Windscar Heights (87-89, #346). Storm Harpies and Thundergoats all over, Gale Spirits on the crags in the northeast and
+// Lodestone Golems on the south island. Every monster but the golems strikes with wind. The Thunderhead Owl nests on top
+// of the crags. What the clouds and the Owl do is in windscar.txt.
+a5_fild01,0,0	monster	Storm Harpy	31034,50
+a5_fild01,0,0	monster	Thundergoat	31035,45
+a5_fild01,324,268,22,26	monster	Gale Spirit	31036,22,10000,30000
+a5_fild01,338,214,16,18	monster	Gale Spirit	31036,13,10000,30000
+a5_fild01,170,80,30,16	monster	Lodestone Golem	31094,14,20000,40000
+a5_fild01,250,86,24,14	monster	Lodestone Golem	31094,11,20000,40000
+a5_fild01,352,326	boss_monster	Thunderhead Owl	31413,1,600000
 
 // Cloudbreak Ridge (88-90), with Stormwing every 15 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
 // cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.

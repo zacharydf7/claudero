@@ -3,6 +3,7 @@ import importlib.util
 import json
 import re
 import unittest
+from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,10 +64,11 @@ class ActQuestTests(unittest.TestCase):
         # A4CityBox has a bit for each of the Damned City's boxes, which stand on three floors, and A4DeepBox for each
         # of the Burning Deep's, on two. The Pale Throne's quests are given in one script (pale_court.txt), and the
         # court counts for them in another (pale_throne.txt: A4Calls and A4Defied). Their last parts end in the
-        # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages).
+        # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages). Orla counts the clouds that
+        # windscar.txt charges somebody under (A5Storms).
         shared = {'A1Pages', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir',
-                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took',
-                  'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Storms', 'A6Signed', 'A6Carried', 'A6Seen',
+                  'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
@@ -89,6 +91,20 @@ class ActQuestTests(unittest.TestCase):
                         self.assertTrue(guard or checked and '\tcase ' in before)
                     checked = checked or bool(guard)
         self.assertGreater(found, 40)
+
+    def test_chest_keys_should_wait_for_room_when_a_finished_quest_gives_one(self):
+        # A quest is finished once, so a key that doesn't fit then is lost.
+        found = 0
+        for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
+            for part in re.split(r'(?m)^(?:}|\S+:)$|^\t+(?:case .+|default):$', path.read_text(encoding='utf-8')):
+                for before, after in pairwise(part.split('completequest ')):
+                    # F_SideDone, which ends another quest, looks for room itself.
+                    if not re.search(r'\bgetitem 6002[234]\b', after.split('"F_SideDone"')[0]):
+                        continue
+                    found += 1
+                    with self.subTest(path.name, quest=after.split(';')[0]):
+                        self.assertRegex(before, 'checkweight|F_QuestRoom')
+        self.assertGreater(found, 5)
 
     def test_fetch_quests_should_take_at_most_35_kills_when_hunting_the_monster_that_drops_most(self):
         mobs, settings = hunt.bestiary.monsters(), hunt.battle_settings()

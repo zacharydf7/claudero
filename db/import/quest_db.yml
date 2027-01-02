@@ -1213,6 +1213,22 @@ Body:
     Title: Cold Footprints
   - Id: 95030
     Title: Reforged
+  # Windscar Heights (npc/custom/windscar_people.txt)
+  - Id: 95031
+    Title: "Above the Storm: Storm Watch"
+  - Id: 95032
+    Title: "Above the Storm: The Bridge Out"
+  - Id: 95033
+    Title: "Above the Storm: Follow the Pull"
+    Targets:
+      - Mob: A5_THUNDERHEAD_OWL
+        Count: 1
+  - Id: 95034
+    Title: The Feral Herd
+  - Id: 95035
+    Title: Eggs in the Storm
+  - Id: 95036
+    Title: Lightning Rod
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward

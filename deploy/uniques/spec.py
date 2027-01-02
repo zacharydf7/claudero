@@ -7921,6 +7921,41 @@ if (!@runnersdrum) {
 	specialeffect2 EF_GUARD;
 	showscript "Not today.", getcharid(3);
 }''', exclusive=True, look=2321),
+    # Windscar Heights (npc/custom/windscar_people.txt): Tamsin gives the bell for The Feral Herd and Idris the satchel for
+    # Eggs in the Storm. Skywarden Orla makes the bow from what the Thunderhead Owl leaves, and the Lodestone Golems drop
+    # the maul.
+    Unique(61851, "Tamsin's Bell", 2613, 87, [], 'They know the sound, and they know who rang it.', [
+        ('AGI +4, DEX +4', 'bonus bAgi,4; bonus bDex,4;'),
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Each kill has a 15% chance to bring one of the herd, which fights for you for 30 seconds, up to 2 at once',
+         None),
+    ], [(4, 12, 24), (7, 12, 24), (1, 900, 1800)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_UniqueSummon", "@herd", 2, 31035, 30000;', exclusive=True, look=2843),
+    Unique(61852, "Idris's Satchel", 2501, 87, [], 'Dry, padded, and never once struck. He checks every day.', [
+        ('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('Each kill has a 15% chance to fill you with Static: your next hit within 10 seconds deals twice the damage and '
+         'jumps to 4 more monsters', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        kill='if (rand(100) < 15)\n\tcallfunc "F_Static", 5;', exclusive=True, look=1001338),
+    Unique(61853, 'Pinion Bow', 1714, 88, [], 'It draws itself a little, whenever the sky goes dark.', [
+        ('DEX +5', 'bonus bDex,5;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Ranged physical damage +10%', 'bonus bLongAtkRate,10;'),
+        ('Attacks have a 16% chance to cast Arrow Shower Lv 10 on the target', 'bonus3 bAutoSpell,"AC_SHOWER",10,160;'),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 170}, look=18133),
+    Unique(61854, 'Lodestone Maul', 1516, 88, [], 'You do not swing it. You hold on, and it goes.', [
+        ('STR +4, VIT +3', 'bonus bStr,4; bonus bVit,3;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Earth and Wind monsters +10%', 'bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;'),
+        ('Each kill has a 20% chance to pull up to 5 monsters within 6 cells to you', None),
+    ], [(3, 12, 24), (17, 60, 120), (5, 12, 24)], exclusive=True, stats={'Attack': 185}, look=1385,
+        kill='''if (rand(100) < 20) {
+	getmapxy .@map$, .@px, .@py, BL_PC;
+	callfunc "F_UniquePull", .@px, .@py, 6, 5, .@px, .@py;
+	specialeffect2 EF_LIGHTSPHERE;
+}'''),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8559,6 +8594,20 @@ if (.@up)
             ('Damage against Undead and Demon monsters +12%',
              'bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 '
              'bMagicAddRace,RC_Demon,12;')],
+    }, jobs='nonovice', crafted=True),
+    # Skywarden Orla makes it from what Windscar Heights' monsters leave (npc/custom/windscar_people.txt).
+    Set('Skyward', 86, [
+        Piece(62301, 'Skyward Jacket', 2322, 'Eleven years of weather, and not a seam has gone.',
+              [('AGI +3, INT +3', 'bonus bAgi,3; bonus bInt,3;')], look=2319),
+        Piece(62302, 'Skyward Mantle', 2505, 'It fills before you can feel any wind.',
+              [('Damage taken from Wind attacks -8%', 'bonus2 bSubEle,Ele_Wind,8;')], look=2580),
+        Piece(62303, 'Skyward Boots', 2405, 'The feathers are for show. So she says.',
+              [('STR +3, DEX +3', 'bonus bStr,3; bonus bDex,3;')], look=2479),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Wind monsters +12%', 'bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12;'),
+            ('You pick up Static twice as fast under a thundercloud', None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

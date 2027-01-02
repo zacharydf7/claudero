@@ -126,7 +126,7 @@ def render():
     collections = (CUSTOM / 'collections.txt').read_text(encoding='utf-8')
     loot = (CUSTOM / 'loot.txt').read_text(encoding='utf-8')
     armory = (CUSTOM / 'armory.txt').read_text(encoding='utf-8')
-    set_first = numbers(collections, '$@CollSetFirst')
+    set_sizes = numbers(collections, '$@CollSetSize')
     data = {
         'legacy': {'slots': texts(legacy, '$@LegacySlot$'), 'stats': texts(legacy, '$@LegacyStat$'),
                    'milestones': texts(legacy, '$@LegacyMilestone$'), 'high': texts(legacy, '$@LegacyHigh$'),
@@ -138,9 +138,8 @@ def render():
                     'bonuses': [text.replace('%%', '%') for text in texts(mastery, '.Bonus$')],
                     'per': numbers(mastery, '.Per'), 'perks': texts(mastery, '.Perk$')},
         'honors': honors((CUSTOM / 'honors_data.txt').read_text(encoding='utf-8')),
-        # The Collector's log: the uniques Loot's .Uniques lists, and the set items, which run on from the first set's.
-        'collections': {'uniques': len(numbers(loot, '.Uniques')), 'setItems': set_first[-1] - set_first[0],
-                        'sets': len(set_first) - 1},
+        # The Collector's log: the uniques Loot's .Uniques lists, and the set items.
+        'collections': {'uniques': len(numbers(loot, '.Uniques')), 'setItems': sum(set_sizes), 'sets': len(set_sizes)},
         'boons': boons((CUSTOM / 'boons.txt').read_text(encoding='utf-8'),
                        (ROOT / 'db/import/quest_db.yml').read_text(encoding='utf-8')),
         'training': training((CUSTOM / 'training.txt').read_text(encoding='utf-8')),

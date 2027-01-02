@@ -125,7 +125,7 @@ bool share_is_landing()
 }
 
 /// Whether a monster takes only 1 damage a hit, because it's there to be hit so many times
-static bool takes_one(const mob_data &md)
+bool takes_one(const mob_data &md)
 {
 	return (md.status.mode & (MD_IGNOREMELEE | MD_IGNOREMAGIC | MD_IGNORERANGED | MD_IGNOREMISC)) != 0;
 }

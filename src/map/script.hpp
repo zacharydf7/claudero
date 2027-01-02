@@ -167,6 +167,7 @@ struct Script_Config {
 	const char *pin_event_name;
 	const char *blow_event_name;
 	const char *temper_event_name;
+	const char *static_event_name;
 	const char *login_event_name;
 	const char *logout_event_name;
 	const char *loadmap_event_name;

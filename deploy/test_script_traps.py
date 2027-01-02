@@ -569,6 +569,12 @@ class ScriptTrapTests(unittest.TestCase):
         for path in SCRIPTS:
             self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?:&&|\|\|)\s*!?callfunc\("F_EliteName"', path.name)
 
+    def test_crafters_should_hand_over_what_they_make_when_they_take_its_materials(self):
+        # F_TradeFor only takes the materials, and returns what its caller has to give.
+        self.assertEqual([path.name for path in SCRIPTS
+                          if re.search(r'^\s*(?:callfunc "F_TradeFor"|F_TradeFor\()', path.read_text(encoding='utf-8'),
+                                       re.M)], [])
+
     def test_scripts_should_count_worn_cards_with_isequippedcnt_when_they_look_for_one(self):
         # isequipped finds a card once, then says no until the player's stats are worked out again.
         for path in SCRIPTS:

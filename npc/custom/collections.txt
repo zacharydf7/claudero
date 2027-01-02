@@ -32,7 +32,7 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 		mes "[Collector]";
 		mes "Uniques: ^0000FF" + #CollUN + "^000000 of " + getarraysize(getvariableofnpc(.Uniques, "Loot"))
 			+ ", All stats +" + (#CollUN / 10) + ".";
-		mes "Set items: ^0000FF" + #CollSN + "^000000 of " + ($@CollSetFirst[$@CollSets] - $@CollSetFirst[0]) + ", "
+		mes "Set items: ^0000FF" + #CollSN + "^000000 of " + $@CollSetItems + ", "
 			+ #CollSets + " full sets, Item Find +" + (3 * #CollSets) + "%.";
 		mes "Cards: ^0000FF" + #CollCN + "^000000, ATK and MATK +" + (#CollCN / 25) + "%.";
 		next;
@@ -40,8 +40,7 @@ a1_camp,60,88,5	script	Collector	4_M_EINOLD,{
 		case 1:
 			mes "[Collector]";
 			for (.@s = 0; .@s < $@CollSets; .@s++)
-				mes $@CollSetName$[.@s] + ": " + callfunc("F_CollSetFound", .@s) + " of "
-					+ ($@CollSetFirst[.@s + 1] - $@CollSetFirst[.@s]);
+				mes $@CollSetName$[.@s] + ": " + callfunc("F_CollSetFound", .@s) + " of " + $@CollSetSize[.@s];
 			next;
 			break;
 		case 2:
@@ -340,17 +339,25 @@ OnInit:
 	setarray $@CollCount$, "#CollUN", "#CollSN", "#CollCN";
 	setarray $@CollMarks, 3, 3, 1;
 	$@CollSetMarks = 15;
-	// The sets' first pieces, in order, then the ID after the last set's last piece. Add a new set here.
+	// The sets' first pieces, in order, and how many pieces each has. Add a new set here. The IDs from 62101 on belong
+	// to the Regional Albums (deploy/album/books.py), so the sets go on from 62301.
 	setarray $@CollSetFirst, 62001, 62004, 62006, 62009, 62012, 62015, 62018, 62022, 62025, 62028, 62031, 62035,
 		62039, 62043, 62047, 62050, 62053, 62056, 62059, 62062, 62065, 62068, 62071,
-		62075, 62078, 62081, 62084, 62087, 62090, 62093, 62096, 62099;
+		62075, 62078, 62081, 62084, 62087, 62090, 62093, 62096, 62301;
+	setarray $@CollSetSize, 3, 2, 3, 3, 3, 3, 4, 3, 3, 3, 4, 4,
+		4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4,
+		3, 3, 3, 3, 3, 3, 3, 3, 3;
 	setarray $@CollSetName$, "Wanderer's Kit", "Twin Fangs", "Stormwatch Regalia", "Gravewarden's Vigil",
 		"Sharpshooter's Kit", "Nightstalker's Garb", "Tidebreaker's Plate", "Brawler's Kit", "Apprentice's Regalia",
 		"Pathfinder's Gear", "Bloodsworn Regalia", "Arcane Conclave", "Dragonslayer's Panoply", "Wraithwalker's Shroud",
 		"Warcry Shadows", "Spellweave Shadows", "Bastion Shadows", "Mending Shadows", "Hive Warden", "Hivebreaker",
 		"Sunforged", "Strangleroot", "Tidebound", "Morrigane's Story", "Headsman", "Mourner",
-		"Shoreline", "Ashen Vestment", "Damned Regalia", "Smith's Regalia", "Court Mourning";
+		"Shoreline", "Ashen Vestment", "Damned Regalia", "Smith's Regalia", "Court Mourning",
+		"Skyward";
 	$@CollSets = getarraysize($@CollSetName$);
+	$@CollSetItems = 0;
+	for (.@s = 0; .@s < $@CollSets; .@s++)
+		$@CollSetItems += $@CollSetSize[.@s];
 	query_sql "CREATE TABLE IF NOT EXISTS `rank_log` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, "
 		+ "`account_id` INT UNSIGNED NOT NULL, `nameid` INT UNSIGNED NOT NULL, `copies` INT UNSIGNED NOT NULL, `knots` "
 		+ "INT UNSIGNED NOT NULL, `dust` INT UNSIGNED NOT NULL, `old_rank` INT UNSIGNED NOT NULL, `new_rank` INT "
@@ -392,7 +399,7 @@ function	script	F_CollScan	{
 		.@base = originalitem(.@id);
 		if (@inventorylist_identify[.@i] && .@base >= $@CollFirst[0] && .@base < $@CollFirst[0] + .@uniques)
 			.@new += callfunc("F_CollLog", 0, .@base, getarg(0));
-		else if (@inventorylist_identify[.@i] && .@base >= $@CollSetFirst[0] && .@base < $@CollSetFirst[$@CollSets])
+		else if (@inventorylist_identify[.@i] && callfunc("F_CollSet", .@base) >= 0)
 			.@new += callfunc("F_CollLog", 1, .@base, getarg(0));
 		// Forged, brewed and named items and pet eggs keep other data in their card slots.
 		.@check[0] = .@id;
@@ -438,10 +445,8 @@ function	script	F_CollLog	{
 		announce strcharinfo(0) + " has logged " + .@count + " cards: ATK and MATK +" + (.@count / 25) + "%!", bc_all,
 			0x66CCFF;
 	if (.@kind == 1) {
-		.@s = 0;
-		while (getarg(1) >= $@CollSetFirst[.@s + 1])
-			.@s++;
-		if (callfunc("F_CollSetFound", .@s) == $@CollSetFirst[.@s + 1] - $@CollSetFirst[.@s]) {
+		.@s = callfunc("F_CollSet", getarg(1));
+		if (callfunc("F_CollSetFound", .@s) == $@CollSetSize[.@s]) {
 			#CollSets++;
 			#CASHPOINTS += $@CollSetMarks;
 			announce strcharinfo(0) + " has logged every piece of " + $@CollSetName$[.@s] + ": Item Find +3%!",
@@ -464,10 +469,21 @@ function	script	F_CollHas	{
 	return (getd($@CollBits$[getarg(0)] + "[" + (.@index / 31) + "]") & (1 << (.@index % 31))) != 0;
 }
 
+// The index of the set an item belongs to, or -1. getarg(0): the item's ID.
+function	script	F_CollSet	{
+	if (getarg(0) < $@CollSetFirst[0] || getarg(0) >= 63000)
+		return -1;
+	for (.@s = 0; .@s < $@CollSets; .@s++) {
+		if (getarg(0) >= $@CollSetFirst[.@s] && getarg(0) < $@CollSetFirst[.@s] + $@CollSetSize[.@s])
+			return .@s;
+	}
+	return -1;
+}
+
 // The number of a set's pieces the account has logged. getarg(0): the set's index.
 function	script	F_CollSetFound	{
-	for (.@id = $@CollSetFirst[getarg(0)]; .@id < $@CollSetFirst[getarg(0) + 1]; .@id++)
-		.@found += callfunc("F_CollHas", 1, .@id);
+	for (.@i = 0; .@i < $@CollSetSize[getarg(0)]; .@i++)
+		.@found += callfunc("F_CollHas", 1, $@CollSetFirst[getarg(0)] + .@i);
 	return .@found;
 }
 

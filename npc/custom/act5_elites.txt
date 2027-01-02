@@ -1,0 +1,62 @@
+//===== Act 5's elites =======================================
+//= Act 5's regional elite trait (#346): every elite is Stormborn. What hits it charges it, and each time it has lost
+//= another $@BornEvery percent of its HP, it crackles for 2 seconds and lets it all go at everybody within $@BornReach
+//= cells. It gives everyone who helped one more of the map's common material, as Act 4's do (act4_elites.txt).
+//============================================================
+
+-	script	Stormborn	-1,{
+OnInit:
+	setarray $@BornMaps$, "a5_fild01";
+	setarray $@BornGoods, 60905;	// Storm-Gray Feather
+	$@BornEvery = 25;
+	$@BornReach = 4;
+	$@BornHurts = 14;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Tick++;
+	for (.@m = 0; .@m < getarraysize($@BornMaps$); .@m++)
+		if (getmapusers($@BornMaps$[.@m]))
+			callsub S_Map, $@BornMaps$[.@m];
+	end;
+
+// S_Map <map>: a second of its elites. .From<GID> is the HP one had when it was last empty, and .Full<GID> when it goes
+// off. An elite that's new has neither.
+S_Map:
+	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (callfunc("F_EliteName", .@gid, "Stormborn") || .@mob[UMOB_HP] > getd(".From" + .@gid)) {
+			setd ".From" + .@gid, .@mob[UMOB_HP];
+			setd ".Full" + .@gid, 0;
+		}
+		.@full = getd(".Full" + .@gid);
+		if (.@full && .Tick >= .@full) {
+			setd ".Full" + .@gid, 0;
+			setd ".From" + .@gid, .@mob[UMOB_HP];
+			specialeffect EF_LIGHTSPHERE2, AREA, .@gid;
+			callfunc "F_Burst", getarg(0), .@mob[UMOB_X], .@mob[UMOB_Y], $@BornReach, $@BornHurts,
+				"It let go of everything you'd hit it with. When a Stormborn elite crackles, get " + ($@BornReach + 1) +
+				" cells away, or finish it first.";
+		} else if (!.@full && (getd(".From" + .@gid) - .@mob[UMOB_HP]) * 100 >= .@mob[UMOB_MAXHP] * $@BornEvery) {
+			setd ".Full" + .@gid, .Tick + 2;
+			unittalk .@gid, getunitname(.@gid) + " : *crackles*";
+			specialeffect EF_ELECTRIC, AREA, .@gid;
+		}
+	}
+	return;
+}
+
+// F_BornKill (a kill hook, killhook.txt): what it was carrying goes to everybody who helped.
+function	script	F_BornKill	{
+	.@k = inarray($@BornMaps$, strcharinfo(3));
+	if (getarg(3) == 1 && .@k >= 0)
+		callfunc "F_EliteGood", $@BornGoods[.@k], getarg(4), getarg(5);
+	return;
+}

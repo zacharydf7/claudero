@@ -1,0 +1,494 @@
+//===== Windscar Heights =====================================
+//= What happens on Windscar Heights (a5_fild01, act5.txt, #346), the islands below Skyreach:
+//= - Thunderclouds drift over them. Monsters under one are faster and hit harder, and players pick up Static there
+//=   (src/map/storm.hpp): their next hit lets it all go. Lightning strikes what's under the cloud, whoever it is.
+//= - Thundergoats charge whoever they see, and they only look ahead. Gale Spirits follow the clouds.
+//= - The Thunderhead Owl, whose own storm gathers when somebody fights it.
+//= - Skywarden Orla: Above the Storm (95031 to 95033), Lightning Rod (95036) and what she makes.
+//= - Tamsin: The Feral Herd (95034). Idris: Eggs in the Storm (95035).
+//= - The Climber's Pack and the Great Nest.
+//= The monsters' big blows are in act4_blows.txt, and the elites' discharges in act5_elites.txt.
+//============================================================
+
+//===== The map ==============================================
+// Cloud 0 to 2 drift, and 3 is the Owl's. .On[], .CloudX[] and .CloudY[] say which are there, and where.
+-	script	WindscarHeights	-1,{
+OnInit:
+	.Map$ = "a5_fild01";
+	// Each cloud goes up and down its tour: over the meadow and the goats' shelf, over the crags and the east of the
+	// terrace, and from the terrace to the far end of the south island
+	setarray .WayX0, 246, 238, 230, 222, 214, 206, 198, 190, 182, 177, 177, 177, 177, 174, 166, 158, 150, 142, 134, 126,
+		118, 111, 103, 100, 105, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240,
+		244, 236, 228, 220, 212, 204, 196, 188, 184;
+	setarray .WayY0, 336, 330, 330, 330, 330, 330, 322, 318, 318, 315, 307, 299, 291, 283, 275, 271, 268, 265, 259, 253,
+		246, 247, 239, 233, 241, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 248, 248, 250, 247, 244,
+		242, 238, 236, 236, 236, 236, 236, 236, 236;
+	setarray .WayX1, 292, 300, 308, 316, 318, 323, 324, 328, 320, 312, 304, 300, 300, 302, 308, 312, 320, 328, 336, 344,
+		349, 349, 349, 349, 348, 345, 338, 338, 338, 330, 322, 319, 323, 325, 333, 340, 340, 340, 340, 339, 331, 323,
+		315, 307, 299, 293, 285, 279, 279;
+	setarray .WayY1, 268, 266, 263, 262, 268, 276, 283, 284, 284, 284, 286, 294, 302, 309, 305, 302, 305, 308, 306, 303,
+		298, 290, 282, 274, 266, 260, 252, 244, 236, 235, 229, 221, 213, 207, 199, 191, 183, 175, 167, 159, 157, 157,
+		157, 155, 155, 151, 151, 157, 165;
+	setarray .WayX2, 262, 262, 262, 262, 260, 252, 244, 243, 248, 248, 243, 235, 227, 219, 211, 203, 195, 187, 179, 173,
+		174, 172, 166, 158, 150, 142, 134, 126, 118, 122, 130, 138, 146, 154, 162, 170, 178, 186, 194, 202, 210, 218,
+		226, 234, 242, 250, 258, 266, 274, 282, 290, 298, 306;
+	setarray .WayY2, 140, 132, 124, 116, 108, 100, 95, 87, 87, 89, 84, 84, 84, 84, 84, 81, 75, 69, 69, 71, 79, 75, 69,
+		69, 70, 68, 60, 60, 60, 60, 60, 64, 72, 66, 66, 66, 66, 66, 66, 66, 67, 67, 67, 67, 67, 70, 70, 70, 70, 70, 70,
+		70, 74;
+	setarray .On, true, true, true, false;
+	setarray .Way, 1, 1, 1;
+	setarray .At, 0, 8, 20;
+	.GoEvery = 16;	// seconds from one way point to the next, half of them standing still
+	.Reach = 6;
+	// A cloud: how much harder monsters hit under it, how often a player picks up a Static there, and loses one outside,
+	// and how often lightning strikes, for how much of a player's Max HP and of a monster's
+	.Charged = 15;
+	.PicksUp = 2;
+	.Loses = 3;
+	.StrikeEvery = 6;
+	.Strikes = 15;
+	.StrikesMob = 10;
+	// What looks for a cloud, and how far a goat sees
+	.Gales = 14;
+	.Sees = 5;
+	// Eggs in the Storm: how long an egg can be seen, and how long it takes until the next one
+	.EggStays = 20;
+	.EggRest = 8;
+	// The Owl: where it nests, its dives and its thunderclaps, and how long its storm stays when it has nobody to fight
+	setarray .Nest, 353, 329;
+	.DiveFirst = 6;
+	.DiveEvery = 12;
+	.DiveHalf = 8;
+	.ClapFirst = 12;
+	.ClapEvery = 20;
+	.Calls = 2;
+	.StormStays = 15;
+	.Pull = 12;	// the lodestone's hum is a letter longer for each so many cells nearer
+	for (.@c = 0; .@c < 4; .@c++) {
+		.@cloud$ = "Thundercloud#ws" + .@c;
+		npcspeed .@c < 3 ? 1000 : 400, .@cloud$;
+		if (.@c < 3)
+			movenpc .@cloud$, getd(".WayX" + .@c + "[" + .At[.@c] + "]"), getd(".WayY" + .@c + "[" + .At[.@c] + "]");
+	}
+	cloakonnpc "Thundercloud#ws3";
+	for (.@k = 0; .@k < 6; .@k++)
+		cloakonnpc "Glowing Egg#ws" + .@k;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	callsub S_Owl;
+	for (.@c = 0; .@c < 4; .@c++)
+		if (.On[.@c])
+			callsub S_Cloud, .@c, "Thundercloud#ws" + .@c;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+//===== The clouds ===========================================
+// S_Cloud <cloud>, <its name>: a second of it
+S_Cloud:
+	.@c = getarg(0);
+	getmapxy .@m$, .@x, .@y, BL_NPC, getarg(1);
+	if (.@c < 3 && .Now >= .GoAt[.@c]) {
+		.GoAt[.@c] = .Now + .GoEvery;
+		callsub S_Drift, .@c, getarg(1), .@x, .@y;
+	}
+	.CloudX[.@c] = .@x;
+	.CloudY[.@c] = .@y;
+	lightground getnpcid(0, getarg(1)), .@x, .@y, .Reach, 0, 360, UNT_ELECTRICWALK, 3;
+	if (.Tick % 2 == 0) {
+		.@n = getareaunits(BL_MOB, .Map$, .@x - .Gales, .@y - .Gales, .@x + .Gales, .@y + .Gales, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_HP] <= 0)
+				continue;
+			if (.@mob[UMOB_MASTERAID]) {	// not what players have called
+				if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+					continue;
+			}
+			if (callsub(S_Under, .@mob[UMOB_X], .@mob[UMOB_Y]) >= 0) {
+				sc_start SC_INCATKRATE, 3000, .Charged, 10000, SCSTART_NOAVOID, .@gids[.@i];
+				sc_start SC_INCREASEAGI, 3000, 1, 10000, SCSTART_NOAVOID, .@gids[.@i];
+			} else if (.@mob[UMOB_MOBID] == 31036 && !.@mob[UMOB_TARGETID] && !.@mob[UMOB_MASTERAID] &&
+				.Tick % 6 == 0)
+				callfunc "F_WalkTo", .@gids[.@i], .@x + rand(-3, 3), .@y + rand(-3, 3);	// Gale Spirit
+		}
+	}
+	if (.Now >= .StrikeAt[.@c] && getareausers(.Map$, .@x - 14, .@y - 14, .@x + 14, .@y + 14)) {
+		.StrikeAt[.@c] = .Now + .StrikeEvery;
+		if (callsub(S_Aim, .@x, .@y))
+			callsub S_Strike, "Lightning#ws" + .@c, .SpotX, .SpotY;
+	}
+	if (.@c < 3)
+		callsub S_Eggs, .@c, .@x, .@y;
+	return;
+
+// S_Drift <cloud>, <its name>, <x>, <y>: on to its next way point. One that hasn't come to the last is put there.
+S_Drift:
+	.@c = getarg(0);
+	.@last = getarraysize(getd(".WayX" + .@c)) - 1;
+	.@fromx = getd(".WayX" + .@c + "[" + .At[.@c] + "]");
+	.@fromy = getd(".WayY" + .@c + "[" + .At[.@c] + "]");
+	if (distance(getarg(2), getarg(3), .@fromx, .@fromy) > 2)
+		movenpc getarg(1), .@fromx, .@fromy;
+	if (.At[.@c] + .Way[.@c] < 0 || .At[.@c] + .Way[.@c] > .@last)
+		.Way[.@c] = -.Way[.@c];
+	.At[.@c] = .At[.@c] + .Way[.@c];
+	npcwalkto getd(".WayX" + .@c + "[" + .At[.@c] + "]"), getd(".WayY" + .@c + "[" + .At[.@c] + "]"), getarg(1);
+	return;
+
+// S_Under(<x>, <y>): the cloud over that cell, or -1. It's as round as its sparks.
+S_Under:
+	for (.@c = 0; .@c < 4; .@c++) {
+		.@dx = getarg(0) - .CloudX[.@c];
+		.@dy = getarg(1) - .CloudY[.@c];
+		if (.On[.@c] && .@dx * .@dx + .@dy * .@dy <= .Reach * (.Reach + 1))
+			return .@c;
+	}
+	return -1;
+
+// S_Aim(<x>, <y>): what the cloud there strikes next: anybody or anything under it, or a free cell. It's in .SpotX and
+// .SpotY.
+S_Aim:
+	.@people = getareaunits(BL_PC, .Map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, .@aids);
+	.@mobs = getareaunits(BL_MOB, .Map$, getarg(0) - 4, getarg(1) - 4, getarg(0) + 4, getarg(1) + 4, .@gids);
+	.@k = rand(.@people + .@mobs + 1);
+	if (.@k < .@people)
+		getmapxy .@m$, .SpotX, .SpotY, BL_PC, .@aids[.@k];
+	else if (.@k < .@people + .@mobs) {
+		getunitdata .@gids[.@k - .@people], .@mob;
+		.SpotX = .@mob[UMOB_X];
+		.SpotY = .@mob[UMOB_Y];
+	} else
+		return callsub(S_Spot, getarg(0), getarg(1));
+	return true;
+
+// S_Spot(<x>, <y>): finds a free cell under the cloud there, and puts it into .SpotX and .SpotY.
+S_Spot:
+	for (.@try = 0; .@try < 8; .@try++) {
+		.SpotX = getarg(0) + rand(-4, 4);
+		.SpotY = getarg(1) + rand(-4, 4);
+		if (checkcell(.Map$, .SpotX, .SpotY, cell_chkpass))
+			return true;
+	}
+	return false;
+
+// S_Strike "<marker>", <x>, <y>: lightning strikes there in 2 seconds.
+S_Strike:
+	movenpc getarg(0), getarg(1), getarg(2);
+	donpcevent getarg(0) + "::OnStrike";
+	return;
+
+// S_Eggs <cloud>, <x>, <y>: its two eggs are somewhere under it, for whoever looks for them (S_Player). One that
+// somebody took is at 1, 1 until .EggUntil.
+S_Eggs:
+	for (.@k = getarg(0) * 2; .@k < getarg(0) * 2 + 2; .@k++) {
+		.@egg$ = "Glowing Egg#ws" + .@k;
+		getmapxy .@m$, .@ex, .@ey, BL_NPC, .@egg$;
+		if (.Now < .EggUntil[.@k] && (.@ex == 1 || distance(.@ex, .@ey, getarg(1), getarg(2)) <= .Reach))
+			continue;
+		.EggUntil[.@k] = .Now + .EggStays;
+		if (callsub(S_Spot, getarg(1), getarg(2)))
+			movenpc .@egg$, .SpotX, .SpotY;
+	}
+	return;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player. @static counts the seconds under a cloud, and those outside with a charge.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@c = callsub(S_Under, .@x, .@y);
+	@static = (@static + 1) * (@under == .@c + 1);
+	@under = .@c + 1;
+	if (.@c >= 0) {
+		if (!@stormtold) {
+			@stormtold = true;
+			dispbottom "You're under a thundercloud. Monsters here are faster and hit harder, and you pick up Static, up " +
+				"to 5. Your next hit lets it all go: 20% more damage for each, and with all 5 it jumps to 4 more " +
+				"monsters.", 0x99CCFF;
+			dispbottom "When the ground is marked under you, step off it, or the lightning gets you.", 0x99CCFF;
+		}
+		// The Skyward set picks it up twice as fast.
+		if (@static % .PicksUp == .PicksUp - 1 || isequipped(62301, 62302, 62303))
+			callfunc "F_Static", 1;
+		if (getstatus(SC_STATIC, 1) == 5)
+			@staticfrom = .@c + 1;
+	} else if (getstatus(SC_STATIC, 1) && @static % .Loses == .Loses - 1)
+		callfunc "F_Static", -1;
+	if (.Tick % 2 == 0)
+		callsub S_Seen, .@c;
+	if (checkquest(95033) == 1 && !A5Pull)
+		callsub S_Hum, .@x, .@y;
+	// What's near them: goats that see them, and the blows. What a player has called does neither.
+	.@hidden = checkoption(Option_Hide | Option_Cloak | Option_Chasewalk);
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		if (.@mob[UMOB_MOBID] == 31035 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && !.@hidden &&
+			distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <= .Sees &&
+			callfunc("F_Ahead", .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_LOOKDIR], .@x, .@y)) {
+			emotion ET_SURPRISE, .@gids[.@i];
+			unitattack .@gids[.@i], getcharid(3);
+		}
+		callfunc "F_Blow", .@gids[.@i];
+	}
+	return;
+
+// S_Seen <cloud>: the clouds on the minimap of whoever needs one, and the eggs under theirs for whoever looks for them.
+// @eggs is the cloud whose eggs they see, plus 1.
+S_Seen:
+	// Storm Watch needs each of them once, and the others any of them.
+	.@any = checkquest(95035) == 1 && A5Eggs < 5 || checkquest(95036) == 1 && A5Rod < 5;
+	.@wants = .@any || checkquest(95031) == 1 && A5Storms != 7;
+	if (.@wants || @cloudmarks) {
+		@cloudmarks = .@wants;
+		for (.@k = 0; .@k < 3; .@k++)
+			viewpoint .@any || .@wants && !(A5Storms & 1 << .@k) ? 1 : 2, .CloudX[.@k], .CloudY[.@k], 747 + .@k,
+				0x99CCFF;
+	}
+	.@sees = checkquest(95035) == 1 && A5Eggs < 5 && getarg(0) < 3 ? getarg(0) + 1 : 0;
+	if (.@sees == @eggs)
+		return;
+	if (@eggs) {
+		cloakonnpcself "Glowing Egg#ws" + (@eggs * 2 - 2);
+		cloakonnpcself "Glowing Egg#ws" + (@eggs * 2 - 1);
+	}
+	@eggs = .@sees;
+	if (@eggs) {
+		cloakoffnpcself "Glowing Egg#ws" + (@eggs * 2 - 2);
+		cloakoffnpcself "Glowing Egg#ws" + (@eggs * 2 - 1);
+	}
+	return;
+
+// S_Hum <x>, <y>: Follow the Pull. The lodestone hums longer the nearer they are to the Great Nest.
+S_Hum:
+	.@far = distance(getarg(0), getarg(1), .Nest[0], .Nest[1]);
+	.@hum = max(1, 24 - .@far / .Pull);
+	if (.@hum == @hum && .Tick % 5)
+		return;
+	for (.@i = 0; .@i < .@hum; .@i++)
+		.@sound$ += "m";
+	showscript "~ h" + .@sound$ + " ~", getcharid(3), SELF;
+	if (.@hum > @hum && @hum)
+		dispbottom "The lodestone hums longer. You're getting nearer.", 0x99CCFF;
+	else if (.@hum < @hum)
+		dispbottom "The lodestone's hum gets shorter. That's the wrong way.", 0x99CCFF;
+	@hum = .@hum;
+	return;
+
+// What a charge did when it was let go: @StaticLet is how many, and @StaticMob what it hit.
+OnPCStaticEvent:
+	if (strcharinfo(3) != .Map$ || @StaticLet < 5)
+		end;
+	if (checkquest(95031) == 1 && @staticfrom && @staticfrom < 4 && !(A5Storms & 1 << @staticfrom - 1)) {
+		A5Storms |= 1 << @staticfrom - 1;
+		specialeffect2 EF_BLESSING;
+		dispbottom "Storm Watch: " + callfunc("F_BitCount", A5Storms) + " of 3 clouds read." + (A5Storms == 7 ?
+			" Return to Skywarden Orla (187, 251)." : ""), 0xFFE0A0;
+		questinfo_refresh;
+	}
+	if (checkquest(95036) == 1 && @StaticMob == 31094 && A5Rod < 5) {
+		A5Rod++;
+		dispbottom "Lightning Rod: " + A5Rod + " of 5." + (A5Rod == 5 ? " Return to Skywarden Orla (187, 251)." : ""),
+			0xFFE0A0;
+		questinfo_refresh;
+	}
+	@staticfrom = 0;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@cloudmarks = @eggs = @hum = 0;
+	callfunc "F_WindMarks";
+	end;
+
+//===== The Thunderhead Owl ==================================
+// S_Owl: a second of it. In a fight its own storm follows it. It dives at somebody, claps its wings so that lightning
+// strikes three places at once, and calls two Storm Harpies at half its HP. .Busy is when a dive is over.
+S_Owl:
+	.@last = .Owl;
+	.Owl = callfunc("F_Boss", .Map$, 31413, .@last);
+	if (.Owl)
+		getunitdata .Owl, .@it;
+	if (.Owl != .@last || .@it[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Called = .Busy = 0;
+		callsub S_Storm, false;
+	}
+	if (.@it[UMOB_HP] <= 0 || .Now < .Busy)
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.DiveAt = .Now + .DiveFirst;
+		.ClapAt = .Now + .ClapFirst;
+		if (.On[3] && .Now >= .Fought + .StormStays) {
+			callfunc "F_BroodLeft", .Owl, true;
+			.Called = false;
+			callsub S_Storm, false;
+		}
+		return;
+	}
+	.Fought = .Now;
+	if (!.On[3]) {
+		unittalk .Owl, "*screeches, and the sky answers*";
+		movenpc "Thundercloud#ws3", .@it[UMOB_X], .@it[UMOB_Y];
+		callsub S_Storm, true;
+	} else if (distance(.CloudX[3], .CloudY[3], .@it[UMOB_X], .@it[UMOB_Y]) > 12)
+		movenpc "Thundercloud#ws3", .@it[UMOB_X], .@it[UMOB_Y];
+	else if (distance(.CloudX[3], .CloudY[3], .@it[UMOB_X], .@it[UMOB_Y]) > 3)
+		npcwalkto .@it[UMOB_X], .@it[UMOB_Y], "Thundercloud#ws3";
+	.@half = .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP];
+	if (.@half && !.Called) {
+		.Called = true;
+		unittalk .Owl, "*screeches toward the crags*";
+		callfunc "F_BroodCall", .Owl, .Map$, 31034, .Calls;
+		copyarray .@harpies, $@mobid, .Calls;
+		for (.@i = 0; .@i < .Calls; .@i++)
+			callfunc "F_Lesser", .@harpies[.@i], 50;
+	}
+	if (.Now >= .ClapAt) {
+		.ClapAt = .Now + .ClapEvery;
+		.DiveAt = max(.DiveAt + 0, .Now + 4);
+		unittalk .Owl, "*spreads its wings as far as they go*";
+		specialeffect EF_LIGHTSPHERE, AREA, .Owl;
+		.@marks = callfunc("F_MarkPlayers", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 12, "Thunderclap#ws", .@sx, .@sy);
+		for (.@k = 0; .@k < 3; .@k++) {
+			if (.@k >= .@marks) {
+				if (!callsub(S_Spot, .@it[UMOB_X], .@it[UMOB_Y]))
+					continue;
+				.@sx[.@k] = .SpotX;
+				.@sy[.@k] = .SpotY;
+			}
+			callsub S_Strike, "Thunderclap#ws" + .@k, .@sx[.@k], .@sy[.@k];
+		}
+		return;
+	}
+	if (.Now < .DiveAt)
+		return;
+	.DiveAt = .Now + (.@half ? .DiveHalf : .DiveEvery);
+	.@aid = callfunc("F_Living", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 12);
+	if (!.@aid)
+		return;
+	.Busy = .Now + 2;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	movenpc "Shadow#ws", .@x, .@y;
+	set getvariableofnpc(.Owl, "Shadow#ws"), .Owl;
+	donpcevent "Shadow#ws::OnDive";
+	return;
+
+// S_Storm <there>: the Owl's own cloud gathers, or goes.
+S_Storm:
+	if (.On[3] == getarg(0))
+		return;
+	.On[3] = getarg(0);
+	if (getarg(0)) {
+		cloakoffnpc "Thundercloud#ws3";
+		soundeffectall "thunder.wav", 0, .Map$;
+		return;
+	}
+	cloakonnpc "Thundercloud#ws3";
+	lightground getnpcid(0, "Thundercloud#ws3");
+	return;
+}
+
+// The clouds. Their look hangs well over the cell they're on, and nobody can click one (STORM_CLOUD_LOOK in
+// src/map/storm.hpp).
+a5_fild01,1,1,4	script	Thundercloud#ws0	30981,{
+	end;
+}
+a5_fild01,1,1,4	duplicate(Thundercloud#ws0)	Thundercloud#ws1	30981
+a5_fild01,1,1,4	duplicate(Thundercloud#ws0)	Thundercloud#ws2	30981
+a5_fild01,1,1,4	duplicate(Thundercloud#ws0)	Thundercloud#ws3	30981
+
+// Where lightning strikes: one for each cloud, and three for the Owl's thunderclap.
+a5_fild01,1,1,0	script	Lightning#ws0	HIDDEN_NPC,{
+	end;
+
+OnStrike:
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@n = getareaunits(BL_PC, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@aids);
+	specialeffect EF_ELECTRIC;
+	strikeground getnpcid(0), .@x, .@y, 1, 2000, getvariableofnpc(.Strikes, "WindscarHeights"),
+		getvariableofnpc(.StrikesMob, "WindscarHeights"), 0, .@n ? .@aids[0] : 0;
+	sleep 2000;
+	specialeffect EF_LIGHTBOLT;
+	soundeffectall "thunder.wav", 0, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	end;
+}
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Lightning#ws1	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Lightning#ws2	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Lightning#ws3	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Thunderclap#ws0	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Thunderclap#ws1	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(Lightning#ws0)	Thunderclap#ws2	HIDDEN_NPC
+
+// The Owl's shadow, where it comes down in 2 seconds.
+a5_fild01,1,1,0	script	Shadow#ws	HIDDEN_NPC,{
+	end;
+
+OnDive:
+	.@owl = .Owl;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	unittalk .@owl, "*folds its wings*";
+	callfunc "F_BossHold", .@owl;
+	strikeground .@owl, .@x, .@y, 1, 1500, 14;
+	sleep 1500;
+	if (!callfunc("F_Alive", .@owl))
+		end;
+	unitslide .@owl, .@x, .@y;
+	specialeffect EF_STORMKICK4;
+	setunitdata .@owl, UMOB_MODE, getmonsterinfo(31413, MOB_MODE);
+	end;
+}
+
+// The marks: a Thundergoat's line, and where a Storm Harpy or a wind blade comes down (F_Blow in act4_blows.txt)
+a5_fild01,1,1,0	script	#a5_fild01line0	HIDDEN_NPC,{
+	end;
+}
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01line1	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01line2	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot0	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot1	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot2	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot3	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot4	HIDDEN_NPC
+a5_fild01,1,1,0	duplicate(#a5_fild01line0)	#a5_fild01spot5	HIDDEN_NPC
+
+// F_Static <how many>: the attached player picks up that many more charges, or loses some. They go by themselves after
+// 10 seconds without another.
+function	script	F_Static	{
+	.@had = getstatus(SC_STATIC, 1);
+	.@has = cap_value(.@had + getarg(0), 0, 5);
+	if (.@has < .@had)
+		sc_end SC_STATIC;	// a lower one doesn't replace a higher one
+	if (.@has)
+		sc_start SC_STATIC, 10000, .@has, 10000, SCSTART_NOAVOID;
+	if (.@has != .@had)
+		showscript "Static: " + .@has + " of 5", getcharid(3), SELF;
+	return;
+}
+
+// F_WindMarks: marks what the attached player's quests on the heights are about on their minimap: the anchor posts.
+// The clouds are marked as they drift (S_Seen).
+function	script	F_WindMarks	{
+	if (strcharinfo(3) == "a5_fild01")
+		callfunc "F_SpotMarks", "Anchor Post#ws", 3, checkquest(95032) == 1 ? 7 & ~A5Posts : 0, 750, 0xFFE0A0;
+	return;
+}

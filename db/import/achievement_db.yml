@@ -244,3 +244,9 @@ Body:
     Rewards:
       TitleId: 1134
     Score: 20
+  # The title for Lightning Rod (npc/custom/windscar_people.txt)
+  - Id: 290036
+    Name: Stormcaller
+    Rewards:
+      TitleId: 1135
+    Score: 20

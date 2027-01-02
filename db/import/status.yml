@@ -475,6 +475,14 @@ Body:
     Flags:
       NoRemoveOnDead: true
       NoDispell: true
+  # A thundercloud has charged the player, and the next hit lets it go: the charges are val1 (src/map/storm.hpp)
+  - Status: Static
+    Icon: EFST_PROPERTYWIND
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

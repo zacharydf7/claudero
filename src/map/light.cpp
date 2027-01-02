@@ -25,14 +25,16 @@ struct s_light {
 static std::unordered_map<int32, s_light> lights;
 
 /// The cells that can be walked on within so many of a spot, or only a slice of them: from one direction up to another, in
-/// degrees clockwise from north. The middle is part of every slice.
-std::vector<std::pair<int16, int16>> light_round(int16 m, int16 x, int16 y, int32 cells, int32 from, int32 to)
+/// degrees clockwise from north. The middle is part of every slice. A sparse one has one in so many, the same ones wherever
+/// its middle is, so that they don't flicker when it moves.
+std::vector<std::pair<int16, int16>> light_round(int16 m, int16 x, int16 y, int32 cells, int32 from, int32 to, int32 sparse)
 {
 	std::vector<std::pair<int16, int16>> found;
 
 	for (int32 dx = -cells; dx <= cells; dx++) {
 		for (int32 dy = -cells; dy <= cells; dy++) {
-			if (dx * dx + dy * dy > cells * (cells + 1) || !map_getcell(m, x + dx, y + dy, CELL_CHKPASS))
+			if (dx * dx + dy * dy > cells * (cells + 1) || (3 * (x + dx) + 5 * (y + dy)) % sparse != 0
+				|| !map_getcell(m, x + dx, y + dy, CELL_CHKPASS))
 				continue;
 
 			const int32 turn = (static_cast<int32>(std::lround(std::atan2(dx, dy) * 180 / std::acos(-1.0))) + 360) % 360;
@@ -46,7 +48,7 @@ std::vector<std::pair<int16, int16>> light_round(int16 m, int16 x, int16 y, int3
 
 /// Lights up these cells for a unit, instead of those it had. Only the cells that change are drawn, so a patch can follow
 /// somebody around. No cells put it out. Returns false if there are too many.
-bool light_ground(block_list &owner, const std::vector<std::pair<int16, int16>> &cells)
+bool light_ground(block_list &owner, const std::vector<std::pair<int16, int16>> &cells, int32 picture)
 {
 	if (cells.size() > LIGHT_MOST)
 		return false;
@@ -70,7 +72,7 @@ bool light_ground(block_list &owner, const std::vector<std::pair<int16, int16>> 
 
 	if (group == nullptr) {
 		// Room for all of the new cells before the old ones go: a picture with no cells left is deleted.
-		group = skill_initpicture(owner, LIGHT_MOST * 2, UNT_VIOLENTGALE);
+		group = skill_initpicture(owner, LIGHT_MOST * 2, picture);
 		if (group == nullptr) {
 			lights.erase(owner.id);
 			return false;

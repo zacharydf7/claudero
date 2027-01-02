@@ -14356,6 +14356,68 @@ Body:
       Costume_Head_Top: true
     ArmorLevel: 1
     View: 312
+  # Windscar Heights (npc/custom/windscar.txt, #346): what its monsters leave. Skywarden Orla works them.
+  - Id: 60905
+    AegisName: Storm_Gray_Feather
+    Name: Storm-Gray Feather
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60906
+    AegisName: Charged_Horn
+    Name: Charged Horn
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60907
+    AegisName: Bottled_Gale
+    Name: Bottled Gale
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60908
+    AegisName: Lodestone_Core
+    Name: Lodestone Core
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60909
+    AegisName: Storm_Owl_Pinion
+    Name: Storm-Owl Pinion
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  # Tamsin lends it for The Feral Herd (F_HerdBell in npc/custom/windscar_people.txt).
+  - Id: 60910
+    AegisName: Herd_Bell
+    Name: Herd Bell
+    Type: Usable
+    Weight: 50
+    Delay:
+      Duration: 2000
+    Flags:
+      NoConsume: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_HerdBell";
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14418,6 +14480,22 @@ Body:
       bonus2 bAddRace,RC_Undead,10;
       bonus2 bMagicAddRace,RC_Undead,10;
       bonus2 bResEff,Eff_Stun,3000;
+  # Windscar Heights (npc/custom/windscar.txt, #346)
+  - Id: 63599
+    AegisName: Lodestone_Golem_Card
+    Name: Lodestone Golem Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,2;
+      bonus bDef,5;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Wind,8;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -43621,6 +43699,111 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61851
+    AegisName: Tamsins_Bell
+    Name: Tamsin's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 87
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bDex,4;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61852
+    AegisName: Idriss_Satchel
+    Name: Idris's Satchel
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61853
+    AegisName: Pinion_Bow
+    Name: Pinion Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 170
+    Range: 5
+    Slots: 1
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus bLongAtkRate,10;
+      bonus3 bAutoSpell,"AC_SHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61854
+    AegisName: Lodestone_Maul
+    Name: Lodestone Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -46533,6 +46716,79 @@ Body:
       .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62096) && !isequipped(62097)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62301
+    AegisName: Skyward_Jacket
+    Name: Skyward Jacket
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62302
+    AegisName: Skyward_Mantle
+    Name: Skyward Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,8;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62303
+    AegisName: Skyward_Boots
+    Name: Skyward Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301) && !isequipped(62302)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -101150,6 +101406,334 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688511
+    AegisName: Tamsins_Bell_S1
+    Original: Tamsins_Bell
+    Name: Tamsin's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 87
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bDex,4;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688512
+    AegisName: Tamsins_Bell_S2
+    Original: Tamsins_Bell
+    Name: Tamsin's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 87
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bDex,4;
+      bonus bAtkRate,5; bonus bMatkRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688521
+    AegisName: Idriss_Satchel_S1
+    Original: Idriss_Satchel
+    Name: Idris's Satchel
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688522
+    AegisName: Idriss_Satchel_S2
+    Original: Idriss_Satchel
+    Name: Idris's Satchel
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 87
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688532
+    AegisName: Pinion_Bow_S2
+    Original: Pinion_Bow
+    Name: Pinion Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 170
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus bLongAtkRate,10;
+      bonus3 bAutoSpell,"AC_SHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688533
+    AegisName: Pinion_Bow_S3
+    Original: Pinion_Bow
+    Name: Pinion Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 170
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus bLongAtkRate,10;
+      bonus3 bAutoSpell,"AC_SHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688534
+    AegisName: Pinion_Bow_S4
+    Original: Pinion_Bow
+    Name: Pinion Bow
+    Type: Weapon
+    SubType: Bow
+    Buy: 42000
+    Weight: 1100
+    Attack: 170
+    Range: 5
+    Jobs:
+      Archer: true
+      BardDancer: true
+      Hunter: true
+      Rogue: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus bLongAtkRate,10;
+      bonus3 bAutoSpell,"AC_SHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688541
+    AegisName: Lodestone_Maul_S1
+    Original: Lodestone_Maul
+    Name: Lodestone Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688542
+    AegisName: Lodestone_Maul_S2
+    Original: Lodestone_Maul
+    Name: Lodestone Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688543
+    AegisName: Lodestone_Maul_S3
+    Original: Lodestone_Maul
+    Name: Lodestone Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688544
+    AegisName: Lodestone_Maul_S4
+    Original: Lodestone_Maul
+    Name: Lodestone Maul
+    Type: Weapon
+    SubType: Mace
+    Buy: 50000
+    Weight: 1200
+    Attack: 185
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Monk: true
+      Priest: true
+      SuperNovice: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bVit,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -108237,6 +108821,162 @@ Body:
       .@n = isequipped(62096) + isequipped(62097) + isequipped(62098);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62096) && !isequipped(62097)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62096,62098,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62096,62098,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62096,62098,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Undead,12; bonus2 bAddRace,RC_Demon,12; bonus2 bMagicAddRace,RC_Undead,12; bonus2 bMagicAddRace,RC_Demon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693012
+    AegisName: Skyward_Jacket_S2
+    Original: Skyward_Jacket
+    Name: Skyward Jacket
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693013
+    AegisName: Skyward_Jacket_S3
+    Original: Skyward_Jacket
+    Name: Skyward Jacket
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693021
+    AegisName: Skyward_Mantle_S1
+    Original: Skyward_Mantle
+    Name: Skyward Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,8;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693022
+    AegisName: Skyward_Mantle_S2
+    Original: Skyward_Mantle
+    Name: Skyward Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,8;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693031
+    AegisName: Skyward_Boots_S1
+    Original: Skyward_Boots
+    Name: Skyward Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301) && !isequipped(62302)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693032
+    AegisName: Skyward_Boots_S2
+    Original: Skyward_Boots
+    Name: Skyward Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62301) && !isequipped(62302)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -138114,6 +138854,23 @@ Body:
       bonus2 bAddRace,RC_Undead,12;
       bonus2 bMagicAddRace,RC_Undead,12;
       bonus2 bResEff,Eff_Stun,3600;
+  - Id: 73599
+    AegisName: Foil_Lodestone_Golem_Card
+    Name: Foil Lodestone Golem Card
+    Original: Lodestone_Golem_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3;
+      bonus bDef,6;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Wind,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -157699,26 +158456,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83159
-    AegisName: Elite_Thunderhead_Owl_Card
-    Name: Elite Thunderhead Owl Card
-    Original: Thunderhead_Owl_Card
-    Type: Card
-    Buy: 17600
-    Weight: 10
-    Locations:
-      Head_Top: true
-      Head_Mid: true
-      Head_Low: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,6;
-      bonus bInt,5;
-      bonus2 bSubEle,Ele_Wind,28;
-      bonus bMaxSPrate,11;
-      bonus bCastrate,-7;
   - Id: 83160
     AegisName: Elite_Squall_Strider_Card
     Name: Elite Squall Strider Card
@@ -163014,6 +163751,23 @@ Body:
       bonus bStr,4;
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Dark,16;
+  - Id: 83599
+    AegisName: Elite_Lodestone_Golem_Card
+    Name: Elite Lodestone Golem Card
+    Original: Lodestone_Golem_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bDef,7;
+      bonus bMaxHPrate,7;
+      bonus2 bSubEle,Ele_Wind,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

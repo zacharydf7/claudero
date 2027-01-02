@@ -865,11 +865,14 @@ class CraftedSetTests(unittest.TestCase):
 class CollectorTests(unittest.TestCase):
     def test_collector_should_know_every_set_when_given_collections_txt(self):
         text = (Path(__file__).resolve().parent.parent / 'npc/custom/collections.txt').read_text(encoding='utf-8')
-        first = [int(n) for n in re.findall(r'\d+', re.search(r'\$@CollSetFirst, ([^;]+);', text)[1])]
+        first, sizes = ([int(n) for n in re.findall(r'\d+', re.search(r'\$@%s, ([^;]+);' % name, text)[1])]
+                        for name in ('CollSetFirst', 'CollSetSize'))
         names = re.findall(r'"([^"]+)"', re.search(r'\$@CollSetName\$, ([^;]+);', text)[1])
         sets = sorted(uniques.SETS, key=lambda s: s.pieces[0].id)
         self.assertEqual(names[-len(sets):], [s.name for s in sets])
-        self.assertEqual(first[-len(sets) - 1:], [s.pieces[0].id for s in sets] + [sets[-1].pieces[-1].id + 1])
+        self.assertEqual(first[-len(sets):], [s.pieces[0].id for s in sets])
+        self.assertEqual(sizes[-len(sets):], [len(s.pieces) for s in sets])
+        self.assertEqual(len(sizes), len(names))
 
 
 class OtherShoeTests(unittest.TestCase):

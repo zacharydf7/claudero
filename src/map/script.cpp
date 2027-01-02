@@ -283,6 +283,7 @@ struct Script_Config script_config = {
 	"OnPCPinEvent", //pin_event_name (Custom)
 	"OnPCBlowEvent", //blow_event_name (Custom)
 	"OnPCTemperEvent", //temper_event_name (Custom)
+	"OnPCStaticEvent", //static_event_name (Custom)
 	"OnPCLoginEvent", //login_event_name
 	"OnPCLogoutEvent", //logout_event_name
 	"OnPCLoadMapEvent", //loadmap_event_name
@@ -20927,7 +20928,9 @@ BUILDIN_FUNC(shadeground)
 /// only those from one direction up to another, in degrees clockwise from north. The light it had before goes out, and with
 /// nothing but the unit that's all this does.
 ///
-/// lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>}}
+/// <picture> (UNT_...) makes it something else, and <sparse> draws only one cell in so many.
+///
+/// lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>{,<picture>{,<sparse>}}}}
 BUILDIN_FUNC(lightground)
 {
 	block_list *owner = map_id2bl(script_getnum(st, 2));
@@ -20941,9 +20944,10 @@ BUILDIN_FUNC(lightground)
 
 	if (script_hasdata(st, 5)) {
 		cells = light_round(owner->m, static_cast<int16>(script_getnum(st, 3)), static_cast<int16>(script_getnum(st, 4)),
-			script_getnum(st, 5), script_hasdata(st, 7) ? script_getnum(st, 6) : 0, script_hasdata(st, 7) ? script_getnum(st, 7) : 360);
+			script_getnum(st, 5), script_hasdata(st, 7) ? script_getnum(st, 6) : 0, script_hasdata(st, 7) ? script_getnum(st, 7) : 360,
+			script_hasdata(st, 9) ? std::max(script_getnum(st, 9), 1) : 1);
 	}
-	if (!light_ground(*owner, cells)) {
+	if (!light_ground(*owner, cells, script_hasdata(st, 8) ? script_getnum(st, 8) : UNT_VIOLENTGALE)) {
 		ShowError("buildin_lightground: %d cells are too many.\n", static_cast<int32>(cells.size()));
 		return SCRIPT_CMD_FAILURE;
 	}
@@ -30110,7 +30114,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(tiethread,"iii*"),
 	BUILDIN_DEF(strikeground,"iii??????"),
 	BUILDIN_DEF(hardesthit,"sirr"),
-	BUILDIN_DEF(lightground,"i?????"),
+	BUILDIN_DEF(lightground,"i???????"),
 	BUILDIN_DEF(litground,"iii"),
 	BUILDIN_DEF(shadeground,"siiii"),
 	BUILDIN_DEF(inshade,"sii"),

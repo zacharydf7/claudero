@@ -2,62 +2,14 @@
 //= Optional quests around Skyreach (act5.txt), once per character except the daily bounty, each paying a different mix
 //= of EXP, zeny, gear, shards and potions, scaled up from Act 4's (act4_side.txt). Their text is in
 //= deploy/client/quests.lua, and the Rune Warden's kill is in db/import/quest_db.yml. The Allfather's Hoard gives a
-//= unique once per account (F_QuestReward in acts.txt). The Huntmaster, the Mountain Guide, the Rimesmith, the
-//= Rune-Reader and the Skald wait by the waypoints of their maps; the Featherwright and the Bounty Board are in
-//= Skyreach.
+//= unique once per account (F_QuestReward in acts.txt). The Mountain Guide, the Rimesmith, the Rune-Reader and the
+//= Skald wait by the waypoints of their maps; the Featherwright and the Bounty Board are in Skyreach. Windscar
+//= Heights' quests are in windscar_people.txt.
 //=
-//= The Huntmaster's Stores (Huntmaster, Windscar Heights), Buried on the Ridge (Mountain Guide, Cloudbreak Ridge),
-//= Rimesmith's Steel (Rimesmith, Rimeholt F1), The Frozen Runes (Rune-Reader, Rimeholt F3), Wanted: Elites (Bounty
-//= Board, daily), Light the Signal Fire (Cloudbreak Ridge), The Valkyrie's Feathers (Featherwright, Skyreach) and The
-//= Allfather's Questions (Skald, Allfather's Temple)
+//= Buried on the Ridge (Mountain Guide, Cloudbreak Ridge), Rimesmith's Steel (Rimesmith, Rimeholt F1), The Frozen Runes
+//= (Rune-Reader, Rimeholt F3), Wanted: Elites (Bounty Board, daily), Light the Signal Fire (Cloudbreak Ridge), The
+//= Valkyrie's Feathers (Featherwright, Skyreach) and The Allfather's Questions (Skald, Allfather's Temple)
 //============================================================
-
-//===== The Huntmaster's Stores ==============================
-
-a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
-	mes "[Huntmaster]";
-	switch (checkquest(95001)) {
-	case -1:
-		mes "Skyreach eats what the heights give it, and the heights don't give much. My hunters need arrows, hooks " +
-			"and horn for their bows.";
-		mes "20 " + getitemname(7115) + "s and 12 " + getitemname(7116) + "s from the Storm Harpies, and 15 " +
-			getitemname(7106) + "s from the Thundergoats.";
-		mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
-		next;
-		if (select("I'll bring them:Not now") == 2)
-			close;
-		setquest 95001;
-		mes "[Huntmaster]";
-		mes "Watch the goats on the ledges. They'll butt you clean off the mountain.";
-		close;
-	case 1:
-		if (F_Have(7115) < 20 || F_Have(7116) < 12 || F_Have(7106) < 15) {
-			mes "20 " + getitemname(7115) + "s, 12 " + getitemname(7116) + "s and 15 " + getitemname(7106) + "s. You " +
-				"have " + F_Have(7115) + ", " + F_Have(7116) + " and " + F_Have(7106) + ".";
-			close;
-		}
-		F_Take(7115, 20);	// Harpy Feather
-		F_Take(7116, 12);	// Harpy Talon
-		F_Take(7106, 15);	// Antelope Horn
-		completequest 95001;
-		mes "That'll keep the hunters out all winter. Take these from the stores. Up here, you'll need them.";
-		getexp 480000, 390000;
-		Zeny += 50000;
-		getitem 60012, 20;	// Large Health Potion
-		getitem 60015, 10;	// Large Mana Potion
-		getitem 607, 5;	// Yggdrasil Berry
-		close;
-	default:
-		mes "The smokehouse is full for the first time in years. Thank you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95001) == -1 && Power >= 1740";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95001) == 1 && F_Have(7115, 1) >= 20 && F_Have(7116, 1) >= 12 " +
-		"&& F_Have(7106, 1) >= 15";
-	end;
-}
 
 //===== Buried on the Ridge ==================================
 // Four climbers buried by an avalanche on Cloudbreak Ridge, each dug out once per character (bits 0 to 3 of

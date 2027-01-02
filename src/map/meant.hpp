@@ -69,6 +69,7 @@ int64 meant_hurt(map_session_data &sd, const block_list &src, int64 damage);
 void put_off_turns(map_session_data &sd, const block_list &fallen);
 void share_hit(block_list &src, const mob_data &md, int64 damage, uint16 skill_id);
 bool share_is_landing();
+bool takes_one(const mob_data &md);
 
 void leave_off(map_session_data &sd, int16 to);
 bool sky_isdark(map_session_data &sd);

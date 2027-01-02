@@ -2309,8 +2309,7 @@ to the next, so a new player always knows where to go and never has to look up a
   sentinels and the Einherjar, heroes remade in the forge. The Skyward Seer's quests send players after its four
   bosses, each dropping a unique of its own: Stormwing for a unique, Rimefang for a skill point, the Elder Wyrm for a
   set item, and the Valkyrie Queen.
-- Act 5's side quests (npc/custom/act5_side.txt) follow Act 4's: harpy feathers, harpy talons and antelope horns for the
-  Huntmaster in Windscar Heights (potions and Yggdrasil Berries), four climbers dug out of the snow on Cloudbreak Ridge
+- Act 5's side quests (npc/custom/act5_side.txt) follow Act 4's: four climbers dug out of the snow on Cloudbreak Ridge
   (Shard Dust and shards), glacial hearts, ice and dragon scales for the Rimesmith (gear with bonuses), four rune stones
   on Rimeholt's third floor touched in the order of an old verse to wake the Rune Warden (better gear), a daily bounty
   on five Act 5 elites from Skyreach's Bounty Board, three waves and the Sky Wolf at a signal fire on the ridge
@@ -2318,21 +2317,31 @@ to the next, so a new player always knows where to go and never has to look up a
   Temple (zeny, Socket Shards and a Corruption Shard) and three rune tablets in the temple whose story answers the
   questions of the Allfather's Hoard in the Hall of the Slain (a unique, once per account). The Featherwright and the
   Bounty Board are in Skyreach; every other giver stands by a waypoint on its own map.
-- Windscar Heights (levels 87 to 89) keeps its Storm Harpies, Thundergoats and Gale Spirits, whose cards are now their
-  own. Cloudbreak Ridge (88 to 90) keeps its Thundergoats and Gale Spirits, and monsters of its own take the Storm
-  Harpies' place. Every monster on both maps strikes with wind. Storm Harpies silence, Thundergoats stun and Gale
-  Spirits strike twice, though they now attack about once a second instead of two or three times. On the Ridge,
-  Cliffhoofs cast Jupitel Thunder and Thunderbeaks cast Thunderstorm. Storm Eyes spawn in smaller numbers and drop the
-  Ridge's chase card; they cast Jupitel Thunder and can turn their targets to stone. The Storm Harpy, Thundergoat and
-  Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these monsters dropped before still drop
-  in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and Stormglass Lenses, which Arrow
-  Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows. A rare monster on each map respawns
-  slowly: the Thunderhead Owl on the Heights every 10 minutes and the Squall Strider on the Ridge every 15.
-  The Thunderhead Owl strikes with wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider
-  strikes with wind, stuns and calls Cliffhoofs at half HP. Each has a card of its own. Six uniques drop only there: the
-  Harpy-Feather Hood from the Storm Harpies, the Ramhorn Knuckles from the Thundergoats, the Cliffhoof Sandals from the
-  Cliffhoofs, the Thunderbeak Fiddle from the Thunderbeaks, the Thunderhead Monocle from the Thunderhead Owl and the
-  Squallcleaver from the Squall Strider.
+- Windscar Heights (levels 87 to 89, npc/custom/windscar.txt, #346) has three thunderclouds that go round the islands.
+  Under one, every monster is faster and hits 15% harder, and a player picks up Static (src/map/storm.hpp), up to five:
+  the next hit deals 20% more for each and, with all five, jumps to 4 more monsters. Lightning strikes somebody or
+  something under each cloud every 6 seconds, after 2 seconds of sparks. Static adds damage of no element, and more than
+  the 8% Wind damage a charge was first meant to, because nearly everything here is Wind.
+- Storm Harpies and Thundergoats are all over the Heights, Gale Spirits on the crags in the east, and Lodestone Golems
+  on the south island. The goats graze until somebody stands in front of them, and the spirits follow the clouds. The
+  Thunderhead Owl (10 minutes), a mini-boss on top of the crags, has a cloud of its own, dives at players and claps
+  lightning down on three places at once. It always leaves a piece that Skywarden Orla makes a bow of. Her story, Above
+  the Storm (windscar_people.txt), starts the act's own: the clouds wait for Stormwing, who hasn't left the ridge in a
+  month.
+- Act 5's elites are Stormborn (act5_elites.txt), on every map that has been rebuilt: each quarter of its HP charges one
+  up, and 2 seconds later it lets go of it all around itself.
+- Cloudbreak Ridge (88 to 90) has Thundergoats and Gale Spirits as well, and monsters of its own in place of the Storm
+  Harpies. Every monster there strikes with wind. Cliffhoofs cast Jupitel Thunder and Thunderbeaks cast Thunderstorm.
+  Storm Eyes spawn in smaller numbers and drop the Ridge's chase card; they cast Jupitel Thunder and can turn their
+  targets to stone. The Squall Strider, who respawns every 15 minutes, strikes with wind, stuns and calls Cliffhoofs at
+  half HP. The Storm Harpy, Thundergoat and Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards
+  these monsters dropped before still drop in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone
+  Chips and Stormglass Lenses, which Arrow Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon
+  Arrows.
+- Seven uniques drop only on these two maps: the Harpy-Feather Hood from the Storm Harpies, the Ramhorn Knuckles from
+  the Thundergoats, the Lodestone Maul from the Lodestone Golems, the Cliffhoof Sandals from the Cliffhoofs, the
+  Thunderbeak Fiddle from the Thunderbeaks, the Thunderhead Monocle from the Thunderhead Owl and the Squallcleaver from
+  the Squall Strider.
 - Rimeholt (levels 89 to 93) keeps its Frost Trolls, Hoarfrost Wraiths and Rime Giants, whose cards are now their own,
   and has monsters of its own besides. Every monster in Rimeholt strikes with water. Frost Trolls cast Hammer Fall,
   Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast Frost Diver; the Wraiths also attack about half as often as

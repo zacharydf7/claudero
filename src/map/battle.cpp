@@ -25,6 +25,7 @@
 #include "echo.hpp"
 #include "elemental.hpp"
 #include "evening.hpp"
+#include "storm.hpp"
 #include "struck.hpp"
 #include "followed.hpp"
 #include "hats.hpp"
@@ -333,9 +334,11 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (isspdamage)
 		return status_zap(target, 0, damage, 0);
 
-	// What Fair Share passes on goes no further (meant.hpp), and what a thread does has no echo of its own.
-	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK && !share_is_landing()
-		&& !thread_is_pulling())
+	// What Fair Share passes on goes no further (meant.hpp), nor does a full Static's jump (storm.hpp), and what a
+	// thread does has no echo of its own.
+	const bool passed_on = share_is_landing() || static_is_jumping();
+
+	if (src != nullptr && src != target && attack_type != 0 && dmg_lv > ATK_BLOCK && !passed_on && !thread_is_pulling())
 		echo_blow(*src, *target, damage, skill_id);
 	// Only an attack's blow that lands is put off, so not one that Devotion, Magic Rod or a reflection took.
 	if (map_session_data* tsd = BL_CAST(BL_PC, target); tsd != nullptr && src != nullptr && src != target
@@ -345,7 +348,8 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 	if (src != nullptr && target->type == BL_MOB && attack_type != 0 && dmg_lv > ATK_BLOCK) {
 		mob_data &hit = *reinterpret_cast<mob_data *>(target);
 
-		if (!share_is_landing()) {
+		if (!passed_on) {
+			damage += static_hit(*src, hit, damage, skill_id);
 			thread_hit(*src, hit, damage, skill_id);
 			share_hit(*src, hit, damage, skill_id);
 		}

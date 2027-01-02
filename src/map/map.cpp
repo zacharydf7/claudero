@@ -68,6 +68,7 @@
 #include "shadow.hpp"
 #include "stopped.hpp"
 #include "storage.hpp"
+#include "storm.hpp"
 #include "struck.hpp"
 #include "temper.hpp"
 #include "ending.hpp"
@@ -5528,6 +5529,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_meant();
 	do_init_shadow();
 	do_init_evening();
+	do_init_storm();
 	do_init_current();
 	do_init_scenery();
 	do_init_toys();

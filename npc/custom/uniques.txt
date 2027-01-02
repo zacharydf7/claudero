@@ -1185,6 +1185,24 @@ OnNPCKillEvent:
 			showscript "Boom!", getcharid(3);
 		}
 	}
+	// Tamsin's Bell
+	if (isequipped(61851)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueSummon", "@herd", 2, 31035, 30000;
+	}
+	// Idris's Satchel
+	if (isequipped(61852)) {
+		if (rand(100) < 15)
+			callfunc "F_Static", 5;
+	}
+	// Lodestone Maul
+	if (isequipped(61854)) {
+		if (rand(100) < 20) {
+			getmapxy .@map$, .@px, .@py, BL_PC;
+			callfunc "F_UniquePull", .@px, .@py, 6, 5, .@px, .@py;
+			specialeffect2 EF_LIGHTSPHERE;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2624,6 +2642,10 @@ OnInit:
 	.Rolls$[61848] = "5 5 10 1 200 400 21 6 9";
 	.Rolls$[61849] = "4 5 10 6 5 10 2 60 120";
 	.Rolls$[61850] = "5 5 10 1 200 400 22 10 20";
+	.Rolls$[61851] = "4 12 24 7 12 24 1 900 1800";
+	.Rolls$[61852] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61853] = "7 12 24 17 60 120 4 12 24";
+	.Rolls$[61854] = "3 12 24 17 60 120 5 12 24";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";

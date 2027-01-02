@@ -272,7 +272,7 @@ Body:
     Sprite: DARK_PRIEST
   # Act 5's own monsters and bosses (mob_db.yml).
   - Mob: A5_STORM_HARPY
-    Sprite: HARPY
+    Sprite: STORM_HARPY
   - Mob: A5_THUNDERGOAT
     Sprite: GOAT
   - Mob: A5_GALE_SPIRIT
@@ -1031,7 +1031,9 @@ Body:
     Sprite: ILL_DRACULA
   # The rare monsters of Windscar Heights and Cloudbreak Ridge (mob_db.yml).
   - Mob: A5_THUNDERHEAD_OWL
-    Sprite: OWL_DUKE
+    Sprite: THUNDERHEAD_OWL
+  - Mob: A5_LODESTONE_GOLEM
+    Sprite: LODESTONE_GOLEM
   - Mob: A5_SQUALL_STRIDER
     Sprite: HILL_WIND_1
   # The rare monsters of Rimeholt (mob_db.yml).

@@ -887,6 +887,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Storm Harpy | Windscar Heights | Garment | Damage taken from Wind attacks -15%; Flee +10; AGI +2; Max HP +3% |
 | Thundergoat | Windscar Heights and Cloudbreak Ridge | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
 | Gale Spirit | Windscar Heights, Cloudbreak Ridge and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |
+| Lodestone Golem | Windscar Heights | Footgear | VIT +2; DEF +5; Max HP +5%; Damage taken from Wind attacks -8% |
 | Cliffhoof | Cloudbreak Ridge | Footgear | Max HP +7%; AGI +3; Flee +8 |
 | Thunderbeak | Cloudbreak Ridge | Weapon | Damage against Water monsters +15%; Damage against Brute monsters +10%; ATK +15 |
 | Storm Eye (chase) | Cloudbreak Ridge | Headgear | DEX +3; INT +3; Ranged physical damage +10% |

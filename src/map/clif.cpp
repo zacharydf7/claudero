@@ -58,6 +58,7 @@
 #include "skill.hpp"
 #include "status.hpp"
 #include "storage.hpp"
+#include "storm.hpp"
 #include "unit.hpp"
 #include "vending.hpp"
 
@@ -369,6 +370,8 @@ static inline unsigned char clif_bl_type(const block_list* bl, bool walking) {
 				return 0x5; //NPC_MOB_TYPE
 		}
 	case BL_NPC:
+		if (status_get_viewdata(bl)->look[LOOK_BASE] == STORM_CLOUD_LOOK)
+			return 0x7;	//NPC_PET_TYPE
 // From 2017-07-26 on NPC type units can also use player sprites.
 // There is one exception and this is if they are walking.
 // Since walking NPCs are not supported on official servers, the client does not know how to handle it.

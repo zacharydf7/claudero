@@ -2331,14 +2331,51 @@ QuestInfoList[94077] = {
 	Summary = "Pale Throne"
 }
 
--- Act 5's side quests (npc/custom/act5_side.txt)
-QuestInfoList[95001] = {
-	Title = "The Huntmaster's Stores",
+-- Windscar Heights (npc/custom/windscar_people.txt)
+QuestInfoList[95031] = {
+	Title = "Above the Storm: Storm Watch",
 	Description = {
-		"The Huntmaster in Windscar Heights needs stores for Skyreach's hunters. Bring 20 Harpy Feathers and 12 Harpy Talons from the Storm Harpies and 15 Antelope Horns from the Thundergoats."
+		"Three thunderclouds drift over Windscar Heights. They're marked on your minimap. Stand under each of them until you have all 5 Static, and then hit any monster to let it go. Mind the lightning: it strikes 2 seconds after the ground is marked. Then return to Skywarden Orla (187, 251)."
 	},
 	Summary = "Windscar Heights"
 }
+QuestInfoList[95032] = {
+	Title = "Above the Storm: The Bridge Out",
+	Description = {
+		"Hammer the three anchor posts back in at the bridge to the south island of Windscar Heights. They're marked on your minimap, and each takes 4 seconds. The noise brings Thundergoats. Then return to Skywarden Orla (187, 251)."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[95033] = {
+	Title = "Above the Storm: Follow the Pull",
+	Description = {
+		"Carry Orla's lodestone over Windscar Heights. It hums longer the nearer you are to what the clouds go around. When you've found it, defeat the Thunderhead Owl, and then look into its nest. If the Owl isn't there, touch the nest. Then take the feather to Skywarden Orla (187, 251)."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[95034] = {
+	Title = "The Feral Herd",
+	Description = {
+		"Use Tamsin's Herd Bell behind 8 grazing Thundergoats on Windscar Heights, one at a time and from no more than 2 cells away. They only see what's in front of them, and they attack if they see you. Then return to Tamsin (108, 240)."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[95035] = {
+	Title = "Eggs in the Storm",
+	Description = {
+		"Collect 5 harpy eggs on Windscar Heights for Idris. They only glow while a thundercloud is over them, and only while you're under it, too. The clouds are marked on your minimap. Then return to Idris (294, 263)."
+	},
+	Summary = "Windscar Heights"
+}
+QuestInfoList[95036] = {
+	Title = "Lightning Rod",
+	Description = {
+		"Let all 5 Static go into a Lodestone Golem, 5 times. The golems are on the south island of Windscar Heights, and a thundercloud crosses it. The clouds are marked on your minimap. Then return to Skywarden Orla (187, 251)."
+	},
+	Summary = "Windscar Heights"
+}
+
+-- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95002] = {
 	Title = "Buried on the Ridge",
 	Description = {

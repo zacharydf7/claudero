@@ -4317,14 +4317,12 @@ Body:
     DamageMotion: 470
     Ai: 04
     Drops:
+      - Item: Storm_Gray_Feather
+        Rate: 3500
       - Item: Harpy's_Feather
-        Rate: 4850
-      - Item: Harpy's_Claw
-        Rate: 2500
+        Rate: 3000
       - Item: Yellow_Herb
         Rate: 1500
-      - Item: Yellow_Herb
-        Rate: 800
       - Item: Izidor
         Rate: 20
       - Item: Electric_Fist
@@ -4365,20 +4363,16 @@ Body:
     DamageMotion: 336
     Ai: 03
     Drops:
+      - Item: Charged_Horn
+        Rate: 3000
       - Item: Goat's_Horn
-        Rate: 4559
+        Rate: 3000
       - Item: Gaoat's_Skin
         Rate: 2500
-      - Item: Empty_Bottle
-        Rate: 5000
-      - Item: Red_Herb
-        Rate: 500
       - Item: Blue_Herb
         Rate: 1000
-      - Item: Yellow_Herb
-        Rate: 2500
       - Item: Green_Herb
-        Rate: 5500
+        Rate: 2500
       - Item: Thundergoat_Card
         Rate: 1
         StealProtected: true
@@ -4415,8 +4409,8 @@ Body:
     DamageMotion: 504
     Ai: 04
     Drops:
-      - Item: Raccoon_Leaf
-        Rate: 500
+      - Item: Bottled_Gale
+        Rate: 3000
       - Item: Four_Leaf_Clover
         Rate: 10
       - Item: Centimental_Leaf
@@ -4424,8 +4418,6 @@ Body:
       - Item: Gust_Bow
         Rate: 10
       - Item: Branch_Of_Dead_Tree
-        Rate: 10
-      - Item: Centimental_Flower
         Rate: 10
       - Item: Rough_Wind
         Rate: 10
@@ -24861,6 +24853,23 @@ Body:
     AegisName: A4_TIPPED_CART
     Name: Tipped Cart
     Level: 80
+  # Looks of our own for Windscar Heights (deploy/sprites, #346)
+  - Id: 30981
+    AegisName: THUNDERHEAD
+    Name: Thundercloud
+    Level: 1
+  - Id: 30995
+    AegisName: STORM_HARPY
+    Name: Storm Harpy
+    Level: 1
+  - Id: 30996
+    AegisName: THUNDERHEAD_OWL
+    Name: Thunderhead Owl
+    Level: 1
+  - Id: 30997
+    AegisName: LODESTONE_GOLEM
+    Name: Lodestone Golem
+    Level: 1
   # What three Magma Sprites become when they touch (npc/custom/burning_forge.txt, #283).
   - Id: 31819
     AegisName: A4_MOLTEN_MASS
@@ -25124,17 +25133,64 @@ Body:
         StealProtected: true
       - Item: Chamberlains_Katar
         Rate: 200
+  # The rocks that got up on the south island of Windscar Heights (npc/custom/windscar.txt, #346).
+  - Id: 31094
+    AegisName: A5_LODESTONE_GOLEM
+    Name: Lodestone Golem
+    Level: 88
+    Hp: 48500
+    BaseExp: 1900
+    JobExp: 1900
+    Attack: 480
+    Attack2: 60
+    Defense: 145
+    MagicDefense: 32
+    Str: 112
+    Agi: 20
+    Vit: 88
+    Int: 20
+    Dex: 80
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Earth
+    ElementLevel: 3
+    WalkSpeed: 230
+    AttackDelay: 1608
+    AttackMotion: 816
+    ClientAttackMotion: 480
+    DamageMotion: 396
+    Ai: 04
+    Drops:
+      - Item: Lodestone_Core
+        Rate: 3500
+      - Item: Iron_Ore
+        Rate: 2500
+      - Item: Steel
+        Rate: 300
+      - Item: Elunium
+        Rate: 50
+      - Item: Oridecon
+        Rate: 50
+      - Item: Lodestone_Golem_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Lodestone_Maul
+        Rate: 5
   # The rare monsters of Windscar Heights and Cloudbreak Ridge (npc/custom/act5.txt). The Thunderhead Owl strikes with
-  # wind, casts Thunderstorm and calls Storm Harpies at half HP; the Squall Strider strikes with wind, stuns and calls
+  # wind, and what else it does is in npc/custom/windscar.txt. The Squall Strider strikes with wind, stuns and calls
   # Cliffhoofs at half HP (mob_skill_db.txt).
   - Id: 31413
     AegisName: A5_THUNDERHEAD_OWL
     Name: Thunderhead Owl
     Level: 88
-    Hp: 50800
-    BaseExp: 1260
-    JobExp: 2430
-    Attack: 440
+    Hp: 300000
+    BaseExp: 12000
+    JobExp: 10000
+    Attack: 300
     Attack2: 166
     Defense: 102
     MagicDefense: 71
@@ -25156,23 +25212,26 @@ Body:
     AttackMotion: 824
     ClientAttackMotion: 768
     DamageMotion: 440
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
-      - Item: Feather_Of_Birds
+      - Item: Storm_Owl_Pinion
+        Rate: 10000
+      - Item: Bronze_Chest_Key
+        Rate: 5000
+      - Item: Storm_Gray_Feather
         Rate: 5000
       - Item: Elunium_Stone
         Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Glasses_
-        Rate: 50
+        Rate: 500
       - Item: Stormquill
         Rate: 3000
       - Item: Thunderhead_Owl_Card
         Rate: 1
         StealProtected: true
       - Item: Thunderhead_Monocle
-        Rate: 100
+        Rate: 200
   - Id: 31414
     AegisName: A5_SQUALL_STRIDER
     Name: Squall Strider

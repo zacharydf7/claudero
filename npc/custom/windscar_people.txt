@@ -1,0 +1,534 @@
+//===== The people of Windscar Heights =======================
+//= Who and what there is to talk to on Windscar Heights (a5_fild01, #346). What happens there is in windscar.txt, and the
+//= quests' text in deploy/client/quests.lua. Once per character:
+//= - Above the Storm, Skywarden Orla's story: Storm Watch (95031), The Bridge Out (95032), Follow the Pull (95033)
+//= - The Feral Herd (95034), Tamsin's; Eggs in the Storm (95035), Idris's; Lightning Rod (95036), Orla's
+//= #WindLegacy has a bit for each that's been finished: 1, 2, 4 and 8 for the story.
+//============================================================
+
+// He had a quest of his own, The Huntmaster's Stores (95001), until #346.
+a5_fild01,205,361,4	script	Huntmaster	4_M_JOB_HUNTER,{
+	mes "[Huntmaster]";
+	mes "The smokehouse is full, so I'm only here for the air. And to tell people to ^0000FFlook up^000000.";
+	mes "Those three clouds haven't left in a month. Watch them and the ground under them, and keep off a goat's front " +
+		"end.";
+	next;
+	mes "[Huntmaster]";
+	mes "Skywarden ^0000FFOrla^000000 keeps watch on the far side of the first bridge, where the paths meet. If you " +
+		"want to be useful up here, be useful to her.";
+	close;
+}
+
+//===== Skywarden Orla =======================================
+// Above the Storm. A5Storms has a bit for each cloud read, A5Posts one for each anchor post, and A5Pull is 1 once the
+// Great Nest is found and 2 once the feather's out of it. A5Rod counts Lightning Rod's golems.
+a5_fild01,187,251,3	script	Skywarden Orla	4_F_TELEPORTER,{
+	setarray .@works$, "", "I'd like you to make me something";
+	mes "[Skywarden Orla]";
+	if (checkquest(95031) == 1 && A5Storms == 7)
+		callsub S_Read;
+	if (checkquest(95032) == 1 && A5Posts == 7)
+		callsub S_Mended;
+	if (checkquest(95033) == 1 && A5Pull == 2)
+		callsub S_Feather;
+	if (checkquest(95036) == 1 && A5Rod >= 5)
+		callsub S_Rod;
+	if (checkquest(95033) == 2)
+		mes "Same three clouds, same three tracks. I've started giving them names. Don't tell the Seer.";
+	else
+		mes "Stand there a moment. No, a bit to the left. Good. Now you're in my notes.";
+	.@story$ = checkquest(95033) == 2 ? "" : checkquest(95031) == -1 ? "What are you writing down?" : "Above the Storm";
+	.@rod$ = checkquest(95031) == 2 && checkquest(95036) != 2 ? "Lightning Rod" : "";
+	switch (select(.@story$, .@rod$, "What can you make me?", "Tell me about the clouds", "Leave")) {
+	case 1:
+		mes "[Skywarden Orla]";
+		if (checkquest(95031) == -1)
+			callsub S_Watch;
+		if (checkquest(95031) == 1) {
+			mes "Stand under one until it has charged you ^0000FFall the way up^000000, to five Static, and then hit " +
+				"something with it. I count from here. All three of them, please.";
+			mes "^777777(Clouds read: " + callfunc("F_BitCount", A5Storms) + " of 3.)^000000";
+			close;
+		}
+		if (checkquest(95032) == -1)
+			callsub S_Bridge;
+		if (checkquest(95032) == 1) {
+			mes "Three anchor posts, at the bridge to the south island. It's the one below the terrace. " +
+				"^0000FFHammer them in^000000, and mind the goats. They like the noise.";
+			mes "^777777(Posts back in: " + callfunc("F_BitCount", A5Posts) + " of 3.)^000000";
+			close;
+		}
+		if (checkquest(95033) == -1)
+			callsub S_Pull;
+		mes A5Pull ? "An owl? Then it's in the way. Finish it, and look at what it was sitting on. If it has gone, " +
+			"^0000FFtouch its nest^000000, and it will be back." : "Hold the stone and walk. It hums ^0000FFlonger" +
+			"^000000 the nearer you get. Whatever they're circling, you'll be standing on it when it won't stop.";
+		close;
+	case 2:
+		mes "[Skywarden Orla]";
+		if (checkquest(95036) == -1) {
+			mes "The stones in the south don't only hum. They ^0000FFdrink^000000 it. I saw lightning go into one, and " +
+				"it got up and walked off.";
+			mes "So give one a drink. Fill yourself up, all five, and let it go into a ^0000FFLodestone Golem^000000. " +
+				"Five times, and I'll know how much one holds.";
+			mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
+			next;
+			if (select("I'll feed your golems:Not now") == 2)
+				close;
+			setquest 95036;
+			questinfo_refresh;
+			mes "[Skywarden Orla]";
+			mes "One of the clouds crosses their island from end to end. Walk under it, and bring a golem along.";
+			close;
+		}
+		mes "Five full charges into the golems. You've done ^0000FF" + A5Rod + "^000000.";
+		mes "If it's run out before you get to one, you've walked too far from the cloud.";
+		close;
+	case 3:
+		mes "[Skywarden Orla]";
+		mes "I've had eleven years up here with a needle and a box of things that fell. Feathers, horn, stone. It's " +
+			"all good, if you don't mind a shock when you put it on.";
+		next;
+		.@g = callfunc("F_TradeFor", "Skywarden Orla", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Skywarden Orla]";
+		mes "There. If it sparks, that's how you know it's done. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		mes "[Skywarden Orla]";
+		mes "Under one of them, everything's faster and hits harder. You, too: you pick up ^0000FFStatic^000000, one " +
+			"every two seconds, up to five. Your next hit lets it all go, a fifth more damage for each.";
+		mes "With all five it jumps to whatever's standing close by. Outside, you lose one every three seconds.";
+		next;
+		mes "[Skywarden Orla]";
+		mes "And when there's a mark under your feet, ^0000FFmove^000000. The lightning gives you two seconds. It " +
+			"isn't after you. It takes whatever's standing there, and it doesn't mind if that's a goat.";
+		close;
+	default:
+		close;
+	}
+
+// The first part, and what each of them leads to
+S_Watch:
+	mes "Clouds. A cloud goes ^0000FFover^000000. That's all it does. I've written down every one for eleven years, " +
+		"and they all went over.";
+	mes "Those three ^0000FFstayed^000000. They go around the islands like dogs around a table. So I'd like to know " +
+		"who's sitting at it.";
+	next;
+	mes "[Skywarden Orla]";
+	mes "I need readings from the inside. Stand under one until it has charged you ^0000FFall the way up^000000, to " +
+		"five Static. Then hit something, anything, and I'll count the seconds from here to the thunder.";
+	mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
+	next;
+	if (select("I'll stand under your clouds:Not now") == 2)
+		close;
+	A5Storms = 0;
+	setquest 95031;
+	questinfo_refresh;
+	mes "[Skywarden Orla]";
+	mes "All three, please. One's over the meadow and this shelf, one's over the crags, and one's in the south. They " +
+		"don't go far, and they never go ^0000FFhome^000000.";
+	close;
+
+S_Read:
+	if (!checkweight(60022, 1)) {
+		mes "I've got a ^0000FFkey^000000 for you, and you've got nowhere to put it. Make some room and come back.";
+		close;
+	}
+	mes "Eleven seconds. Nine. And from the crags, ^0000FFfour^000000. ^777777She writes it down, and underlines " +
+		"it.^000000";
+	mes "They aren't wandering. They're on ^0000FFleashes^000000, and somebody's holding the other end.";
+	completequest 95031;
+	getexp 420000, 350000;
+	getitem 60022, 1;	// Bronze Key
+	questinfo_refresh;
+	next;
+	mes "[Skywarden Orla]";
+	callsub S_Bridge;
+
+S_Bridge:
+	mes "I'd like to ask the ^0000FFstones^000000. There's a kind in the south that leans toward whatever pulls at it. " +
+		"But the goats went over the bridge there last night, all at once, and now it's hanging by its boards.";
+	mes "Three of its ^0000FFanchor posts^000000 are out. Would you hammer them back in? I'd go, but somebody has to " +
+		"count.";
+	next;
+	if (select("I'll mend the bridge:Not now") == 2)
+		close;
+	A5Posts = 0;
+	setquest 95032;
+	callfunc "F_WindMarks";
+	questinfo_refresh;
+	mes "[Skywarden Orla]";
+	mes "It's the bridge south of the terrace. Two posts on the near side, one on the far side. The goats will come " +
+		"and look. They like the noise, and then they don't.";
+	close;
+
+S_Mended:
+	if (!checkweight(60022, 1)) {
+		mes "I've got a ^0000FFkey^000000 for you, and you've got nowhere to put it. Make some room and come back.";
+		close;
+	}
+	mes "I felt that from here. Good strong posts. I've been across and back already. It cost me eleven minutes of " +
+		"cloud, and I'll never know what they did.";
+	mes "^777777She holds up a gray stone on a string. It doesn't hang straight down.^000000";
+	completequest 95032;
+	getexp 460000, 380000;
+	getitem 60022, 1;	// Bronze Key
+	questinfo_refresh;
+	next;
+	mes "[Skywarden Orla]";
+	callsub S_Pull;
+
+S_Pull:
+	mes "Every stone down there leans the same way, so I knocked a piece off one. Hold it, and walk. It ^0000FFhums" +
+		"^000000, and the nearer you get to whatever's pulling, the ^0000FFlonger^000000 it hums.";
+	mes "I can't tell you where it goes. If I knew, I wouldn't need the stone.";
+	next;
+	if (select("Give me the stone:Not now") == 2)
+		close;
+	A5Pull = 0;
+	setquest 95033;
+	questinfo_refresh;
+	mes "[Skywarden Orla]";
+	mes "When it won't stop humming, look at what you're standing on. And then ^0000FFlook up^000000.";
+	close;
+
+S_Feather:
+	mes "An ^0000FFowl^000000. Well. I've seen it go over every evening for a year, and I wrote \"owl\" each time. I " +
+		"never asked what it was guarding.";
+	next;
+	mes "[Skywarden Orla]";
+	mes "^777777You put the feather down. It's longer than she is.^000000 That didn't come off an owl.";
+	mes "I know this one. I've seen it from underneath. That's ^0000FFStormwing's^000000.";
+	next;
+	mes "[Skywarden Orla]";
+	mes "She used to pass over twice a year, and every cloud in the sky went with her. Now there's a feather of hers " +
+		"in an owl's nest, and she's over on the ridge, and she ^0000FFdoesn't leave^000000.";
+	mes "So they don't, either. They aren't after us at all. They're only waiting for ^0000FFher^000000.";
+	next;
+	mes "[Skywarden Orla]";
+	mes "A bird that size doesn't stop moving for nothing. Something's keeping her there. Somebody ought to go over " +
+		"to ^0000FFCloudbreak Ridge^000000 and see what. Here, take something first. People leave things behind when " +
+		"they're in a hurry.";
+	next;
+	if (!callfunc("F_QuestRoom")) {
+		mes "[Skywarden Orla]";
+		mes "You're carrying too much to take it. Make some room and come back.";
+		close;
+	}
+	if (!callfunc("F_QuestChoice", 95033, 80, 90))
+		close;
+	completequest 95033;
+	getexp 560000, 470000;
+	callfunc "F_AreaLegacy", "#WindLegacy", 8, 600, "Above the Storm";
+	questinfo_refresh;
+	close;
+
+S_Rod:
+	callfunc "F_SideDone", 95036, "#WindLegacy", 4, 100, "Lightning Rod";
+	achievementcomplete 290036;	// Stormcaller
+	getexp 400000, 330000;
+	getitem 60023, 1;	// Silver Key
+	questinfo_refresh;
+	mes "Five golems, and every one of them asked for more. I've written down ^0000FF\"a lot\"^000000. I don't have a " +
+		"better word.";
+	mes "I told the camp about it. They've got a name for you now. It's a good one, and it's better than mine.";
+	mes "^777777(You can wear the title Stormcaller.)^000000";
+	close;
+
+OnInit:
+	// Pinion Bow, and the Skyward set
+	setarray .Gear, 61853, 62301, 62302, 62303;
+	setarray .Recipe$, "60909 10 60906 25 60908 15", "60905 40 60908 15 60166 20", "60905 50 60907 15",
+		"60906 40 60908 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95031) == -1 && Power >= 1740";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95031) == 2 && checkquest(95032) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95032) == 2 && checkquest(95033) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95031) == 2 && checkquest(95036) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95031) == 1 && A5Storms == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95032) == 1 && A5Posts == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95033) == 1 && A5Pull == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95036) == 1 && A5Rod >= 5";
+	end;
+}
+
+// The Bridge Out: the anchor posts of the bridge to the south island. The noise brings two goats.
+a5_fild01,197,137,4	script	Anchor Post#ws0	CLEAR_NPC,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(95032) != 1 || A5Posts & .@bit) {
+		mes "^777777A thick post with the bridge's ropes around it. It's as deep in the ground as it's going to " +
+			"go.^000000";
+		close;
+	}
+	mes "^777777The post lies in the grass, with its ropes still on. There's a mallet next to it, and a lot of " +
+		"hoofprints.^000000";
+	next;
+	if (select("Hammer it back in:Leave it") == 2)
+		close;
+	close2;
+	if (gettimetick(2) >= @postgoats) {
+		@postgoats = gettimetick(2) + 30;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		areamonster .@m$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", 31035, 2;
+		copyarray .@goats, $@mobid, 2;
+		for (.@i = 0; .@i < 2; .@i++) {
+			callfunc "F_Lesser", .@goats[.@i], 50;
+			unitattack .@goats[.@i], getcharid(3);
+		}
+	}
+	progressbar "FFE070", 4;
+	if (checkquest(95032) != 1 || A5Posts & .@bit)
+		end;
+	A5Posts |= .@bit;
+	dispbottom "The Bridge Out: " + callfunc("F_BitCount", A5Posts) + " of 3 posts are back in." + (A5Posts == 7 ?
+		" Return to Skywarden Orla (187, 251)." : ""), 0xFFE0A0;
+	callfunc "F_WindMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95032) == 1 && !(A5Posts & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a5_fild01,203,137,4	duplicate(Anchor Post#ws0)	Anchor Post#ws1	CLEAR_NPC
+a5_fild01,195,109,4	duplicate(Anchor Post#ws0)	Anchor Post#ws2	CLEAR_NPC
+
+// Follow the Pull: where the lodestone stops. Whoever's quest is about the Owl calls it here, and the feather's in the
+// nest once it's dead. A5WindBox & 2: the silver key at the bottom.
+a5_fild01,354,331,4	script	Great Nest	CLEAR_NPC,{
+	.@on = checkquest(95033) == 1;
+	if (.@on && !A5Pull) {
+		A5Pull = 1;
+		dispbottom "Follow the Pull: this is what the clouds go around.", 0xFFE0A0;
+	}
+	if (.@on && checkquest(95033, HUNTING) == 2) {
+		if (A5Pull == 2) {
+			mes "^777777Eggshell, goat bones and a dent the shape of an owl.^000000";
+			close;
+		}
+		A5Pull = 2;
+		mes "^777777The lodestone stops humming. Under the owl's own gray down lies a ^0000FFfeather^777777 as long as a " +
+			"spear. It's storm gray, and it crackles when you pick it up.^000000";
+		questinfo_refresh;
+		callsub S_Key;
+		close;
+	}
+	if (callfunc("F_Alive", callfunc("F_Boss", strcharinfo(3), 31413))) {
+		mes "^777777A nest as wide as a cart. Somebody lives here, and it's looking at you.^000000";
+		close;
+	}
+	if (!.@on)
+		callsub S_Key;
+	callfunc "F_CallBoss", 31413, 352, 326, .@on, "^777777A nest as wide as a cart. The down in it is still " +
+		"warm.^000000", "The Thunderhead Owl comes back if you touch its nest.", "Touch the nest";
+
+// S_Key: once for each character, and only while the Owl is away
+S_Key:
+	if (A5WindBox & 2 || !checkweight(60023, 1))
+		return;
+	A5WindBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	mes "^777777There's a ^0000FFsilver key^777777 at the bottom, with a bit of somebody's pocket.^000000";
+	return;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95033) == 1 && A5Pull == 1";
+	end;
+}
+
+// At the far end of the south island. It opens once for each character (A5WindBox & 1).
+a5_fild01,92,62,4	script	Climber's Pack	4_TREASURE_BOX,{
+	if (A5WindBox & 1) {
+		mes "^777777A climber's pack, empty, with one boot next to it.^000000";
+		close;
+	}
+	if (!checkweight(60022, 1, 60906, 8)) {
+		mes "^777777There's something in it, but you can't carry it.^000000";
+		close;
+	}
+	A5WindBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60906, 8;	// Charged Horn
+	mes "^777777Rope, a bronze key, eight goat horns, and a note: \"Got them all. Going back for my other " +
+		"boot.\"^000000";
+	close;
+}
+
+//===== Tamsin ===============================================
+// The Feral Herd. A5Herd counts the goats that have heard the bell (F_HerdBell).
+a5_fild01,108,240,5	script	Tamsin	4_F_RUSWOMAN2,{
+	mes "[Tamsin]";
+	switch (checkquest(95034)) {
+	case -1:
+		mes "Shh. No, you can talk. Just do it from over ^0000FFthere^000000.";
+		mes "Eighty goats, and they all knew their names. Then the clouds came and didn't go, and now they spark when " +
+			"you pat them, and they don't know me from a post.";
+		next;
+		mes "[Tamsin]";
+		mes "They still know the ^0000FFbell^000000. Ring it right next to one, and it remembers, and it goes home. But " +
+			"it mustn't see you coming. From the front, you're only something to hit.";
+		mes "Would you? Eight of them. I can do the rest, if eight go home. The others follow.";
+		mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
+		next;
+		if (select("Give me the bell:Not now") == 2)
+			close;
+		if (!checkweight(60910, 1)) {
+			mes "[Tamsin]";
+			mes "You've got no room for it. And it's ^0000FFloud^000000, if you drop it.";
+			close;
+		}
+		A5Herd = 0;
+		setquest 95034;
+		getitem 60910, 1;	// Herd Bell
+		questinfo_refresh;
+		mes "[Tamsin]";
+		mes "Come up ^0000FFbehind^000000 one while it's grazing, get right up to it, and ring. If it turns around, go " +
+			"away and come back. Goats forget.";
+		close;
+	case 1:
+		if (A5Herd < 8) {
+			if (!countitem(60910) && checkweight(60910, 1))
+				getitem 60910, 1;
+			mes "I've counted " + (A5Herd ? "^0000FF" + A5Herd + "^000000 home. " : "none home yet. ") + "From behind, " +
+				"remember. And close. It's an old bell.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got no room for what I want to give you. Put something down first.";
+			close;
+		}
+		if (countitem(60910))
+			delitem 60910, countitem(60910);
+		callfunc "F_SideDone", 95034, "#WindLegacy", 1, 100, "The Feral Herd";
+		callfunc "F_GetUnique", 61851;	// Tamsin's Bell
+		getexp 400000, 330000;
+		questinfo_refresh;
+		mes "Listen. ^777777From behind the rise comes a lot of chewing.^000000";
+		mes "Nettle's back. Nettle hasn't been back in a month. She bit me, and then she was ^0000FFsorry^000000.";
+		next;
+		mes "[Tamsin]";
+		mes "You keep the good bell. I've got the little one, and anyway, they'd come for you now.";
+		close;
+	default:
+		mes "Forty-one home. They still spark a bit, in the evening. It's quite pretty, if you don't pat them.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95034) == -1 && Power >= 1740";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95034) == 1 && A5Herd >= 8";
+	end;
+}
+
+// F_HerdBell: what the Herd Bell does. A Thundergoat next to the player that grazes and looks the other way goes home,
+// which is somewhere else on the heights. One that looks at them comes for them.
+function	script	F_HerdBell	{
+	soundeffect "pit_gong.wav", 0;
+	if (checkquest(95034) != 1 || A5Herd >= 8 || strcharinfo(3) != "a5_fild01") {
+		dispbottom "The bell rings, and nobody comes.", 0xC0C0C0;
+		return;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@goat;
+		if (.@goat[UMOB_MOBID] != 31035 || .@goat[UMOB_HP] <= 0)
+			continue;
+		if (.@goat[UMOB_MASTERAID]) {	// nor one a player called
+			if (getunittype(.@goat[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		.@near = true;
+		if (.@goat[UMOB_TARGETID] ||
+			callfunc("F_Ahead", .@goat[UMOB_X], .@goat[UMOB_Y], .@goat[UMOB_LOOKDIR], .@x, .@y))
+			continue;
+		setarray .@names$, "Bramble", "Old Thistle", "Pudding", "The Bishop", "Second Pudding", "Moss", "Gran", "Nettle";
+		dispbottom "The Feral Herd: that was " + .@names$[A5Herd] + ". It sneezes a spark, looks sorry and " +
+			"trots home. " + (A5Herd + 1) + " of 8." + (A5Herd == 7 ? " Return to Tamsin (108, 240)." : ""), 0xFFE0A0;
+		A5Herd++;
+		emotion ET_HUM, .@gids[.@i];
+		unitwarp .@gids[.@i], .@m$, -1, -1;
+		questinfo_refresh;
+		return;
+	}
+	dispbottom .@near ? "It looks right at you, and all it sees is something to hit. Come up behind one." :
+		"There's no Thundergoat close enough. The bell only reaches 2 cells.", 0xFFAA66;
+	return;
+}
+
+//===== Idris ================================================
+// Eggs in the Storm. A5Eggs counts them.
+a5_fild01,294,263,4	script	Idris	4_M_ALADDIN,{
+	mes "[Idris]";
+	switch (checkquest(95035)) {
+	case -1:
+		mes "Mind where you step. No, really. I've been up here three days, and I've found one egg, and it was with " +
+			"my ^0000FFfoot^000000.";
+		mes "Harpy eggs. They pay for them in the towns below. Don't ask me what for. I asked, and now I can't eat " +
+			"soup.";
+		next;
+		mes "[Idris]";
+		mes "They look like stones. Exactly like stones. But when one of those clouds goes over, they ^0000FFglow" +
+			"^000000, and only then, and only under the cloud.";
+		mes "You don't look like somebody who minds lightning. Get me ^0000FFfive^000000, and I'll give you my bag.";
+		mes "^777777(" + callfunc("F_PowerLine", 87, 89) + ")^000000";
+		next;
+		if (select("I'll get your eggs:Not now") == 2)
+			close;
+		A5Eggs = 0;
+		setquest 95035;
+		questinfo_refresh;
+		mes "[Idris]";
+		mes "Go in under it and look around. When it moves on, they're stones again, so don't stand there thinking.";
+		close;
+	case 1:
+		if (A5Eggs < 5) {
+			mes "That's ^0000FF" + A5Eggs + "^000000. I need five. Under the clouds, and quick, before they go out.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got no room for the bag. That's funny, if you think about it. Come back with less.";
+			close;
+		}
+		callfunc "F_SideDone", 95035, "#WindLegacy", 2, 100, "Eggs in the Storm";
+		callfunc "F_GetUnique", 61852;	// Idris's Satchel
+		getexp 400000, 330000;
+		questinfo_refresh;
+		mes "Five! And this one's ^0000FFmoving^000000. That's extra. Or it's a refund. I'll know in the morning.";
+		mes "Here's the bag, as agreed. It's padded, it's dry, and it has never once been struck. I have, but not the " +
+			"bag.";
+		close;
+	default:
+		mes "I kept the one that moved. She's called Omelet. It's a ^0000FFjoke^000000. She doesn't get it yet.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95035) == -1 && Power >= 1740";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95035) == 1 && A5Eggs >= 5";
+	end;
+}
+
+// An egg under a cloud (S_Eggs in windscar.txt moves two for each). Only those who look for them see one.
+a5_fild01,1,1,4	script	Glowing Egg#ws0	1047,{
+	if (checkquest(95035) != 1 || A5Eggs >= 5)
+		end;
+	set getelementofarray(getvariableofnpc(.EggUntil, "WindscarHeights"), atoi(charat(strnpcinfo(2), 2))),
+		gettimetick(2) + getvariableofnpc(.EggRest, "WindscarHeights");
+	movenpc strnpcinfo(3), 1, 1;
+	A5Eggs++;
+	specialeffect2 EF_HEAL;
+	dispbottom "Eggs in the Storm: " + A5Eggs + " of 5. It's warm." + (A5Eggs == 5 ? " Take them to Idris (294, 263)." :
+		""), 0xFFE0A0;
+	questinfo_refresh;
+	end;
+}
+a5_fild01,1,1,4	duplicate(Glowing Egg#ws0)	Glowing Egg#ws1	1047
+a5_fild01,1,1,4	duplicate(Glowing Egg#ws0)	Glowing Egg#ws2	1047
+a5_fild01,1,1,4	duplicate(Glowing Egg#ws0)	Glowing Egg#ws3	1047
+a5_fild01,1,1,4	duplicate(Glowing Egg#ws0)	Glowing Egg#ws4	1047
+a5_fild01,1,1,4	duplicate(Glowing Egg#ws0)	Glowing Egg#ws5	1047

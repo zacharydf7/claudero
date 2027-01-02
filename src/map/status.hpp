@@ -1579,6 +1579,7 @@ enum sc_type : int16 {
 	SC_GLOWING,	// temper.hpp
 	SC_HARDENED,
 	SC_BRITTLE,
+	SC_STATIC,	// storm.hpp
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

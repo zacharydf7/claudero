@@ -1021,6 +1021,12 @@ OnPCInkRingEvent:
 This special label triggers for the player whose line of ink ('inkboots') has closed a ring. '@InkCaught' is how many
 monsters are inside. It runs even while the player has a dialog open, so it must not pause.
 
+OnPCStaticEvent:
+
+This special label triggers for the player whose hit on a monster has just let their Static go (SC_STATIC,
+src/map/storm.hpp). '@StaticLet' is how many charges it was and '@StaticMob' the monster's ID. It runs even while the
+player has a dialog open, so it must not pause.
+
 OnPCPinEvent:
 
 This special label triggers for the player who has just pinned a monster by standing on its shadow (src/map/shadow.hpp).
@@ -8956,7 +8962,7 @@ the one they laid before. Without any cells it only takes that one away.
 
 ---------------------------------------
 
-*lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>}};
+*lightground <GID>{,<x>,<y>,<cells>{,<from>,<to>{,<picture>{,<sparse>}}}};
 *litground(<GID>,<x>,<y>)
 
 Lights up the ground around a cell, for a unit that stands for the light: every cell within <cells> of it that can be
@@ -8964,6 +8970,8 @@ walked on, or only those from one direction up to another, in degrees clockwise 
 slice just west of north). A unit has one patch of light, and lighting another one puts the last one out, but
 only the cells that change are drawn again. With nothing but the unit the light goes out. It goes out with
 the unit, too. A patch has at most 150 cells.
+<picture> (UNT_...) makes it something other than light, such as UNT_ELECTRICWALK's sparks, as long as the
+patch is there, and <sparse> 3 draws one cell in three.
 The light only shows. litground returns whether a cell is in it (src/map/light.hpp).
 
 ---------------------------------------

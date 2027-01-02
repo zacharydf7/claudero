@@ -539,3 +539,19 @@ achievement_tbl[290035] = {
 	reward = { title = 1134 },
 	score = 20
 }
+
+-- The title for Lightning Rod on Windscar Heights (npc/custom/windscar_people.txt)
+achievement_tbl[290036] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Stormcaller",
+	content = {
+		summary = "It has to go somewhere.",
+		details = "Finish Lightning Rod for Skywarden Orla on Windscar Heights."
+	},
+	resource = { [1] = { text = "Finish Lightning Rod" } },
+	reward = { title = 1135 },
+	score = 20
+}

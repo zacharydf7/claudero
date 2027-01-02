@@ -218,8 +218,8 @@ OnInit:
 	// a4_dun04: Widow's Lace, Grief Mote
 	setarray .Cost31412, 60163, 15;	// Pale Chamberlain
 	setarray .Cost31033, 60165, 10;	// Pale King
-	// a5_fild01 has no material of its own: Harpy Feather
-	setarray .Cost31413, 7115, 10;	// Thunderhead Owl
+	// a5_fild01: Storm-Gray Feather
+	setarray .Cost31413, 60905, 10;	// Thunderhead Owl
 	// a5_fild02: Stormquill, Cliffstone Chip
 	setarray .Cost31414, 60166, 15;	// Squall Strider
 	setarray .Cost31052, 60167, 15;	// Stormwing

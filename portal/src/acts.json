@@ -10362,32 +10362,6 @@
      "counters": []
     },
     {
-     "id": 95001,
-     "title": "The Huntmaster's Stores",
-     "kind": "side",
-     "daily": null,
-     "giver": "Huntmaster",
-     "place": "Windscar Heights",
-     "area": "Windscar Heights",
-     "description": "The Huntmaster in Windscar Heights needs stores for Skyreach's hunters. Bring 20 Harpy Feathers and 12 Harpy Talons from the Storm Harpies and 15 Antelope Horns from the Thundergoats.",
-     "targets": [],
-     "items": [
-      [
-       7115,
-       20
-      ],
-      [
-       7116,
-       12
-      ],
-      [
-       7106,
-       15
-      ]
-     ],
-     "counters": []
-    },
-    {
      "id": 95002,
      "title": "Buried on the Ridge",
      "kind": "side",
@@ -10918,6 +10892,131 @@
      "items": [],
      "counters": [],
      "later": 0
+    },
+    {
+     "id": 95031,
+     "title": "Above the Storm: Storm Watch",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skywarden Orla",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Three thunderclouds drift over Windscar Heights. They're marked on your minimap. Stand under each of them until you have all 5 Static, and then hit any monster to let it go. Mind the lightning: it strikes 2 seconds after the ground is marked. Then return to Skywarden Orla (187, 251).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Storms",
+       "count": 3,
+       "label": "storms",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95032,
+     "title": "Above the Storm: The Bridge Out",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skywarden Orla",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Hammer the three anchor posts back in at the bridge to the south island of Windscar Heights. They're marked on your minimap, and each takes 4 seconds. The noise brings Thundergoats. Then return to Skywarden Orla (187, 251).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Posts",
+       "count": 3,
+       "label": "posts",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95033,
+     "title": "Above the Storm: Follow the Pull",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skywarden Orla",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Carry Orla's lodestone over Windscar Heights. It hums longer the nearer you are to what the clouds go around. When you've found it, defeat the Thunderhead Owl, and then look into its nest. If the Owl isn't there, touch the nest. Then take the feather to Skywarden Orla (187, 251).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31413
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Pull",
+       "count": 2,
+       "label": "pull",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95034,
+     "title": "The Feral Herd",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tamsin",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Use Tamsin's Herd Bell behind 8 grazing Thundergoats on Windscar Heights, one at a time and from no more than 2 cells away. They only see what's in front of them, and they attack if they see you. Then return to Tamsin (108, 240).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Herd",
+       "count": 8,
+       "label": "herd",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95035,
+     "title": "Eggs in the Storm",
+     "kind": "side",
+     "daily": null,
+     "giver": "Idris",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Collect 5 harpy eggs on Windscar Heights for Idris. They only glow while a thundercloud is over them, and only while you're under it, too. The clouds are marked on your minimap. Then return to Idris (294, 263).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Eggs",
+       "count": 5,
+       "label": "eggs",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95036,
+     "title": "Lightning Rod",
+     "kind": "side",
+     "daily": null,
+     "giver": "Skywarden Orla",
+     "place": "Windscar Heights",
+     "area": "Windscar Heights",
+     "description": "Let all 5 Static go into a Lodestone Golem, 5 times. The golems are on the south island of Windscar Heights, and a thundercloud crosses it. The clouds are marked on your minimap. Then return to Skywarden Orla (187, 251).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Rod",
+       "count": 5,
+       "label": "rod",
+       "bits": false
+      }
+     ]
     }
    ],
    "respawns": [

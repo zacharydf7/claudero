@@ -232,6 +232,7 @@
     <ClInclude Include="scenery.hpp" />
     <ClInclude Include="light.hpp" />
     <ClInclude Include="meant.hpp" />
+    <ClInclude Include="storm.hpp" />
     <ClInclude Include="struck.hpp" />
     <ClInclude Include="temper.hpp" />
     <ClInclude Include="ending.hpp" />
@@ -302,6 +303,7 @@
     <ClCompile Include="scenery.cpp" />
     <ClCompile Include="light.cpp" />
     <ClCompile Include="meant.cpp" />
+    <ClCompile Include="storm.cpp" />
     <ClCompile Include="struck.cpp" />
     <ClCompile Include="temper.cpp" />
     <ClCompile Include="ending.cpp" />

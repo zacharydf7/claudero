@@ -5919,8 +5919,8 @@ static void npc_label_now( map_session_data& sd, const struct event_data& ev ){
 
 /**
  * Runs the event's labels at once, even while sd has a script open. It's for OnNPCKillEvent, with the kill in sd's
- * KILLEDRID and KILLEDGID, OnNPCSlideEvent (mob_slide), OnPCInkRingEvent (ink_close), OnPCPinEvent (shadow_step) and
- * OnPCBlowEvent (struck_lands). Queued like other events, those past the queue's slots would be dropped, and the queued ones
+ * KILLEDRID and KILLEDGID, OnNPCSlideEvent (mob_slide), OnPCInkRingEvent (ink_close), OnPCPinEvent (shadow_step),
+ * OnPCBlowEvent (struck_lands) and OnPCStaticEvent (static_hit). Queued like other events, those past the queue's slots would be dropped, and the queued ones
  * would read the last one's variables when they ran. Custom.
  */
 void npc_script_event_now( map_session_data& sd, enum npce_event type ){
@@ -6107,6 +6107,8 @@ const char *npc_get_script_event_name(int32 npce_index)
 		return script_config.blow_event_name;
 	case NPCE_TEMPER:
 		return script_config.temper_event_name;
+	case NPCE_STATIC:
+		return script_config.static_event_name;
 	case NPCE_IDENTIFY:
 		return script_config.identify_event_name;
 	case NPCE_STATCALC:

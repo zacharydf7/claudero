@@ -206,9 +206,9 @@
    "band": "act5",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 16.03,
-   "median": 16.03,
-   "p90": 16.03
+   "sure": 16.02,
+   "median": 16.02,
+   "p90": 16.02
   },
   {
    "item": 61167,
@@ -217,9 +217,9 @@
    "band": "act5",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.57,
-   "median": 14.57,
-   "p90": 14.57
+   "sure": 14.56,
+   "median": 14.56,
+   "p90": 14.56
   },
   {
    "item": 61515,
@@ -4651,16 +4651,16 @@
    "name": "Harpy-Feather Hood",
    "kind": "exclusive",
    "source": "Storm Harpy (L87), 0.10% a kill, farming a5_fild01",
-   "median": 2.13,
-   "p90": 7.09
+   "median": 2.69,
+   "p90": 8.92
   },
   {
    "item": 61433,
    "name": "Ramhorn Knuckles",
    "kind": "exclusive",
    "source": "Thundergoat (L88), 0.10% a kill, farming a5_fild01",
-   "median": 2.54,
-   "p90": 8.43
+   "median": 2.98,
+   "p90": 9.91
   },
   {
    "item": 61434,
@@ -6742,6 +6742,38 @@
    "p90": null
   },
   {
+   "item": 61851,
+   "name": "Tamsin's Bell",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61852,
+   "name": "Idris's Satchel",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61853,
+   "name": "Pinion Bow",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61854,
+   "name": "Lodestone Maul",
+   "kind": "exclusive",
+   "source": "Lodestone Golem (L88), 0.10% a kill, farming a5_fild01",
+   "median": 5.37,
+   "p90": 17.84
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -7200,14 +7232,14 @@
   },
   {
    "band": "act5",
-   "perHour": 17.16,
+   "perHour": 17.17,
    "chase": {
     "price": 525,
-    "hours": 43.17
+    "hours": 43.14
    },
    "sources": {
     "shards": 6,
-    "bestiary": 3.57,
+    "bestiary": 3.58,
     "album": 2.23,
     "collection": 0.49,
     "bounties": 4.87
