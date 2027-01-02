@@ -292,3 +292,15 @@ Body:
     Rewards:
       TitleId: 1142
     Score: 20
+  # The title for The Midnight Wedding (npc/custom/gloam_debt.txt)
+  - Id: 290044
+    Name: Uninvited Guest
+    Rewards:
+      TitleId: 1143
+    Score: 20
+  # The title for Two Letters (npc/custom/gloam_people.txt)
+  - Id: 290045
+    Name: Witness
+    Rewards:
+      TitleId: 1144
+    Score: 20

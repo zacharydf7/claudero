@@ -37,6 +37,7 @@ OnInit:
 		"F_RuinKill", "F_ArchiveKill", "F_CoastKill", "F_CoveKill", "F_WreckKill",
 		"F_IsleKill", "F_LooseKill", "F_ValeKill", "F_GroundKill", "F_GallowsKill", "F_MoorKill", "F_WeepKill",
 		"F_NamelessKill", "F_FordKill", "F_AbbeyKill", "F_CityKill", "F_DeepKill", "F_ThroneKill", "F_BornKill", "F_SmolderKill",
+		"F_GloamKill",
 		"F_RidgeKill",
 		"F_RoostKill",
 		"F_RimeKill", "F_TempleKill", "F_EinherjarKill",

@@ -175,6 +175,8 @@ AREAS = [
     (12, 'Illusion of Underwater', 'Bigger Every Time', ['a6_tale'], ('race', 'Fish', 8)),
     (4, 'Cauldron Moor', 'Too Many Cooks', ['a4_moor'], ('items', None, 10)),
     (4, "Drowner's Ford", 'Exact Change', ['a4_ford'], ('weight', None, 300)),
+    (1, 'Gloamhaven Manor', 'Plus One', ['a1_man1l', 'a1_man1r', 'a1_man2l', 'a1_man2r', 'a1_man3l', 'a1_man3r'],
+     ('subele', 'Ghost', 4)),
 ]
 
 # Each act's set, done when every area set of the act is full: its name, title and bonuses.

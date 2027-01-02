@@ -1394,6 +1394,35 @@ OnNPCKillEvent:
 			showscript "Quenched!", getcharid(3), SELF;
 		}
 	}
+	// Midnight Bell
+	if (isequipped(61900)) {
+		if (++@midnightkills >= 12) {
+			@midnightkills = 0;
+			bonus_script "{ " + callfunc("F_Grows", 61900) + "bonus bUseSPrate,-100; bonus bVariableCastrate,-50; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_SONICBLOWHIT;
+			showscript "Midnight!", getcharid(3), SELF;
+		}
+	}
+	// Houndmaster's Whistle
+	if (isequipped(61901)) {
+		if (rand(100) < 12)
+			callfunc "F_UniqueSummon", "@vanehounds", 2, 1106, 20000;
+	}
+	// Locket of the Wolf
+	if (isequipped(61902)) {
+		if (rand(100) < 15) {
+			bonus_script "{ " + callfunc("F_Grows", 61902) + "bonus bLongAtkRate,12; bonus bSpeedRate,25; }", 6, 1|8|1024, 1;
+			specialeffect2 EF_WIND;
+		}
+	}
+	// Locket of the Moon
+	if (isequipped(61904)) {
+		if (rand(100) < 15) {
+			percentheal 0, 5;
+			bonus_script "{ " + callfunc("F_Grows", 61904) + "bonus bVariableCastrate,-20; }", 6, 1|8|1024, 1;
+			specialeffect2 EF_LIGHTSPHERE;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2874,6 +2903,13 @@ OnInit:
 	.Rolls$[61889] = "3 12 24 6 12 24 1 900 1800";
 	.Rolls$[61890] = "7 12 24 17 60 120 4 12 24";
 	.Rolls$[61891] = "6 12 24 18 60 120 21 10 16";
+	.Rolls$[61898] = "3 9 18 4 9 18 17 40 80";
+	.Rolls$[61899] = "5 7 14 20 30 45 9 7 14";
+	.Rolls$[61900] = "6 7 14 7 7 14 14 6 12";
+	.Rolls$[61901] = "3 7 14 4 7 14 17 25 50";
+	.Rolls$[61902] = "3 9 18 4 9 18 17 40 80";
+	.Rolls$[61903] = "3 9 18 5 9 18 17 40 80";
+	.Rolls$[61904] = "6 9 18 7 9 18 14 8 16";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -6182,6 +6218,23 @@ function	script	F_UniqueEvent	{
 			uniquecast "RL_R_TRIP", 5, getcharid(3);
 		}
 		break;
+	case 61898:	// Vane's Rapier
+		if (@uniquecast)
+			break;
+		uniquecast "RG_BACKSTAP", 5;
+		break;
+	case 61899:	// Shard of the Gloaming Mirror
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_Grows", 61899) + "bonus bShortWeaponDamageReturn,40; bonus2 bSubClass,Class_All,10; }", 5, 1|8|1024, 1;
+		specialeffect2 EF_GUARD;
+		break;
+	case 61903:	// Locket of the Lantern
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_Grows", 61903) + "bonus2 bSubClass,Class_All,12; bonus bAtkRate,8; }", 6, 1|8|1024, 1;
+		specialeffect2 EF_GUARD;
+		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)
 			break;
@@ -6239,6 +6292,24 @@ function	script	F_UniqueEvent	{
 		.@up = min(5, .@n) * 3;
 		if (.@up)
 			bonus_script "{ " + callfunc("F_SetGrows", 62062, 62064) + "bonus bAtkRate," + .@up + "; bonus bMatkRate," + .@up + "; }", 4, 1|8|1024, 1;
+		break;
+	case 62322:	// Bridal Regalia
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_SetGrows", 62322, 62324) + "bonus bVariableCastrate,-30; bonus bDelayrate,-15; }", 8, 1|8|1024, 1;
+		specialeffect2 EF_LIGHTSPHERE;
+		break;
+	case 62325:	// Groom's Finery
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_SetGrows", 62325, 62327) + "bonus bCritical,15; bonus bAspdRate,10; }", 6, 1|8|1024, 1;
+		specialeffect2 EF_TWOHANDQUICKEN;
+		break;
+	case 62328:	// Warden's Kit
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_SetGrows", 62328, 62330) + "bonus bLongAtkRate,12; bonus bSpeedRate,25; }", 6, 1|8|1024, 1;
+		specialeffect2 EF_WIND;
 		break;
 	case 62043:	// Wraithwalker's Shroud
 		if (@uniquecast)

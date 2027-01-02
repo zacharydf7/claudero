@@ -28,7 +28,8 @@ LATER = {6: (('Emberfall', 'Forgefall'), ('emberfall', 'ember_people', 'ember_cr
                'The Gnawed Heart', 'The World Root', 'The Proving Hall'), ()),
          13: (('The Standing Sea', 'Tarry', 'The Splash', 'The Backwater', 'The Last Second'), ()),
          14: (('The Long Desk', 'Folio', 'Underfoot', 'The Bottom Drawer', 'The Inkwell'), ()),
-         15: (('Evenfall', 'The Hammermill', 'The Small Country', 'The Smithy', 'The Last Anvil', 'Morrow'), ())}
+         15: (('Evenfall', 'The Hammermill', 'The Small Country', 'The Smithy', 'The Last Anvil', 'Morrow'), ()),
+         16: (('Gloamhaven Manor',), ('gloam_debt', 'gloam_people'))}
 # What nobody can do for another: the change to a fourth class, the page with the player's name on it, Harbard's
 # drawings and Winkle's fish
 YOURS = {95030, 90622, 99023, 99024}
@@ -77,7 +78,7 @@ class GhostwriterTests(unittest.TestCase):
 
     def test_notes_on_clues_should_go_when_he_finishes_their_quest(self):
         later = {script for _names, scripts in LATER.values() for script in scripts}
-        for part in range(1, 12):
+        for part in (*range(1, 12), 16):
             calls = [call for path in NPC.glob('*.txt')
                      if (path.stem in LATER[part][1] if part in LATER else path.stem not in later)
                      for text in [path.read_text(encoding='utf-8', errors='replace')]
@@ -157,7 +158,7 @@ class GhostwriterTests(unittest.TestCase):
         self.assertRegex(WRITER, r'inarray\(\.@rest, 90614\) >= 0\)\n\t+A6Since = \$TarrySeconds;')
 
     def test_choices_should_be_kept_where_their_quests_look_for_them_when_he_settles_them(self):
-        for act in {1, 2, 3, *LATER} - {12, 14}:    # The others leave nothing up to the character.
+        for act in {1, 2, 3, *LATER} - {12, 14, 16}:    # The others leave nothing up to the character.
             kept, says = (re.findall(r'"([^"]*)"', re.search(rf'setarray \.{name}{act}\$, ([^;]+);', WRITER)[1])
                           for name in ('Settles', 'Says'))
             self.assertEqual([len(kept)] * 2, [len(says), len(numbers(f'.To{act}', WRITER))])

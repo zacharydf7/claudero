@@ -343,17 +343,19 @@ OnInit:
 	// to the Regional Albums (deploy/album/books.py), so the sets go on from 62301.
 	setarray $@CollSetFirst, 62001, 62004, 62006, 62009, 62012, 62015, 62018, 62022, 62025, 62028, 62031, 62035,
 		62039, 62043, 62047, 62050, 62053, 62056, 62059, 62062, 62065, 62068, 62071,
-		62075, 62078, 62081, 62084, 62087, 62090, 62093, 62096, 62301, 62304, 62307, 62310, 62313, 62316, 62319;
+		62075, 62078, 62081, 62084, 62087, 62090, 62093, 62096, 62301, 62304, 62307, 62310, 62313, 62316, 62319, 62322,
+		62325, 62328;
 	setarray $@CollSetSize, 3, 2, 3, 3, 3, 3, 4, 3, 3, 3, 4, 4,
 		4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4,
-		3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3;
+		3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3;
 	setarray $@CollSetName$, "Wanderer's Kit", "Twin Fangs", "Stormwatch Regalia", "Gravewarden's Vigil",
 		"Sharpshooter's Kit", "Nightstalker's Garb", "Tidebreaker's Plate", "Brawler's Kit", "Apprentice's Regalia",
 		"Pathfinder's Gear", "Bloodsworn Regalia", "Arcane Conclave", "Dragonslayer's Panoply", "Wraithwalker's Shroud",
 		"Warcry Shadows", "Spellweave Shadows", "Bastion Shadows", "Mending Shadows", "Hive Warden", "Hivebreaker",
 		"Sunforged", "Strangleroot", "Tidebound", "Morrigane's Story", "Headsman", "Mourner",
 		"Shoreline", "Ashen Vestment", "Damned Regalia", "Smith's Regalia", "Court Mourning",
-		"Skyward", "Ridgeclimber", "Wyrmhide", "Hearthguard", "Valhall", "Einherjar", "Emberworn";
+		"Skyward", "Ridgeclimber", "Wyrmhide", "Hearthguard", "Valhall", "Einherjar", "Emberworn",
+		"Bridal Regalia", "Groom's Finery", "Warden's Kit";
 	$@CollSets = getarraysize($@CollSetName$);
 	$@CollSetItems = 0;
 	for (.@s = 0; .@s < $@CollSets; .@s++)

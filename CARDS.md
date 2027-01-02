@@ -1448,8 +1448,7 @@ change how gathering goes rather than give power, so they have no foils and aren
 
 ## Gloamhaven Manor (#269)
 
-The manor's monsters and their cards are in the game's data, but nothing spawns the monsters or drops the cards until the
-dungeon opens. The bonuses are its design's and will be tuned with it.
+The cards of the dungeon past the Haunted Woods' gate (levels 38 to 48), each from its own monster.
 
 | Card | Slot | Bonuses |
 |---|---|---|
@@ -1460,7 +1459,7 @@ dungeon opens. The bonuses are its design's and will be tuned with it.
 | Cake Rot | Accessory | HP recovered from healing items +5%; VIT +1 |
 | Wallcreeper | Footgear | When hit by melee, 3% chance to root the attacker for 1 second |
 | Glasswight | Shield | Reflects 3% of melee physical damage taken |
-| Ladies' Maid | Garment | Resistance to Stun +10%; AGI +1 |
+| Lady's Maid | Garment | Resistance to Stun +10%; AGI +1 |
 | Valet | Weapon | Critical damage +5%; Critical +3 |
 | Music Box Dancer | Accessory | ASPD +3% |
 | Mildew Widow | Weapon | Attacks have a 3% chance to cast Decrease AGI level 1 |

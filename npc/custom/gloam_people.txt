@@ -1,0 +1,666 @@
+//===== The people of Gloamhaven Manor =======================
+//= Who's at home in the manor (#269), and what they want. The Lady's Debt (gloam_debt.txt) ends here with Till Death
+//= (91141): Lord Corvin Vane at the altar, and then the bride, who comes in through the front door. Everybody has a
+//= side quest, and three of them make a set of gear:
+//= - Rowan, the lady's maid: The Bride's Room (91142), a locked desk and two halves of a page. Cuthbert takes people
+//=   straight up to the chapel after it.
+//= - Winifred Lowe: A Garden Again (91143), watered in one house and planted in the other. Bridal Regalia
+//= - Jasper, the steward: Every Lock in the House (91144), four strongboxes in rooms without a door. Groom's Finery
+//= - Isolde: Two Letters (91145), to Bran's grave and back. After it Cuthbert makes Warden's Kit.
+//= The gong in the living foyer starts the dance (gloam_hall.txt), at most once an hour.
+//============================================================
+
+//===== Cuthbert, in the hall ================================
+a1_man1l,112,30,6	script	Cuthbert#gl	4_M_TWOLDMAN,{
+	mes "[Cuthbert]";
+	if (checkquest(91140) != 2) {
+		mes "You're not on the list. ^777777He looks at the list, and then at the door, and it's shut.^000000 How " +
+			"did you get past me?";
+		close;
+	}
+	if (!callfunc("F_Have", 60955)) {
+		if (!checkweight(60955, 1)) {
+			mes "You've come without your mirror, and you have no room for one. Put something down.";
+			close;
+		}
+		getitem 60955, 1;	// Gloaming Mirror
+		mes "You've come without your ^0000FFmirror^000000. It was on the umbrella stand. It's always on the " +
+			"umbrella stand.";
+		close;
+	}
+	if (checkquest(91141) == 1)
+		mes "He's upstairs, in the chapel, ^0000FFat the altar^000000. He'll keep going from one house to the other. " +
+			"Watch where his ^0000FFshadow^000000 falls: that's where he comes out. And go after him, or he'll get " +
+			"his breath back.";
+	else
+		mes "She came in through the ^0000FFfront door^000000. Did you see that? ^777777He's been telling everybody. " +
+			"There isn't anybody he hasn't told.^000000";
+	mes "Shut on one side is broken on the other. That's all there is to this house.";
+	next;
+	switch (select("Take me out to the gate", checkquest(91142) == 2 ? "Take me up to the chapel" : "",
+		checkquest(91145) == 2 ? "Make something (Warden's Kit)" : "", "Nothing, thank you")) {
+	case 1:
+		close2;
+		warp "a1_fild04", 348, 84;
+		end;
+	case 2:
+		close2;
+		warp "a1_man3l", 80, 20;
+		end;
+	case 3:
+		mes "[Cuthbert]";
+		mes "He left his things with me that night, at the gate. I've never told anybody. It's only ^0000FFa cloak " +
+			"and some straps^000000. But I know how it went together.";
+		next;
+		.@g = callfunc("F_TradeFor", "Cuthbert", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Cuthbert]";
+		mes "There. It's what he'd have worn. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+	}
+	close;
+
+OnInit:
+	// Warden's Kit, from creeper vines, lapels and Gnasher's collars
+	setarray .Gear, 62328, 62329, 62330;
+	setarray .Recipe$, "60961 30 60963 20", "60965 1 60961 20 60958 10", "60965 1 60961 25 60963 15";
+	end;
+}
+a1_man1r,112,30,6	duplicate(Cuthbert#gl)	Cuthbert#gr	4_M_TWOLDMAN
+
+//===== The bride ============================================
+// She went out through the window once. When he's gone she comes back in by the door, and she's in the porch of
+// whichever chapel one looks in.
+a1_man3l,80,26,4	script	Isolde#gl	4_F_MAYSEL,{
+	mes "[Isolde]";
+	if (checkquest(91141) == 1 && checkquest(91141, HUNTING) != 2)
+		close;
+	if (checkquest(91141) == 1)
+		callsub S_TillDeath;
+	if (checkquest(91145) == 2) {
+		mes "Good ^0000FFmorning^000000. ^777777She says it to everybody now, as if she were counting " +
+			"them.^000000";
+		close;
+	}
+	if (checkquest(91145) == 1) {
+		if (!A1GlLetter) {
+			mes "Under the top stone. He'd have looked there. He hid everything under that stone, and then he " +
+				"couldn't find it. ^777777(Bran's grave is in the west of the Wolfrun Hills, 36, 202.)^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91145, "#GloamLegacy", 16, 150, "Two Letters";
+		achievementcomplete 290045;	// Witness
+		getexp 34000, 25000;
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "^777777You give her the bowstring. She winds it around her finger, twice, and it stays there, like a " +
+			"ring.^000000";
+		next;
+		mes "[Isolde]";
+		mes A1GlLetter == 2 ? "Did you read it? ^777777You did. She can see that you did.^000000 That's all right. " +
+			"I'm glad that somebody has. That's a long time for a thing like that to go ^0000FFunread^000000." :
+			"Did you read it? ^777777You didn't. She can see that you didn't.^000000 No. He wouldn't have, either. " +
+			"He'd have come and ^0000FFasked^000000 me what it said.";
+		next;
+		mes "[Isolde]";
+		mes "Cuthbert has some things of his. He thinks I don't know. Tell him that it's all right, and that he can " +
+			"give them to ^0000FFyou^000000.";
+		close;
+	}
+	mes "I said something to you once. ^777777She's looking at the moon, through the door, and it isn't doing " +
+		"anything.^000000 \"^0000FFThe moon was never mine to command.^000000\" I'd been trying to send it home for " +
+		"a hundred years. I only wanted it to be ^0000FFmorning^000000.";
+	next;
+	mes "[Isolde]";
+	mes "I wrote to him, that day, when they'd brought me back. It's only a page. I had it in my shoe, and then I " +
+		"had ^0000FFother things on my mind^000000. Would you take it to him? He's in the Wolfrun Hills. I can't " +
+		"seem to get past the gate yet. I've been up to it twice.";
+	next;
+	if (select("I'll take it:Not now") == 2)
+		close;
+	setquest 91145;
+	A1GlLetter = 0;
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	mes "[Isolde]";
+	mes "Put it under the top stone. And if there's anything there for me... No. Just put it under the stone.";
+	close;
+
+// S_TillDeath: the end of it. She has three things on her, and she gives one of them away.
+S_TillDeath:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying an awful lot. Put some of it down. I'll wait. I've had practice.";
+		close;
+	}
+	mes "^777777The door opens. It isn't the chapel door, it's the front one, two floors down, and you can hear it " +
+		"from here. Somebody comes up the stairs, in no hurry. She's in white. She's barefoot, and there's grass on " +
+		"her feet.^000000";
+	next;
+	mes "[Isolde]";
+	mes "I thought I'd use the ^0000FFdoor^000000, this time. ^777777She looks past you, up the nave. There's nobody " +
+		"at the altar. There's a rapier on the steps, and a shadow with nobody in it, and it's fading.^000000 Oh. " +
+		"You said no to him.";
+	next;
+	mes "[Isolde]";
+	mes "I said it too, you know. He didn't hear it. Nobody did. I had to go and say it to the ^0000FFmoon^000000, " +
+		"and then she wouldn't go down. Will you have one of these? I've been carrying all three. I never knew which " +
+		"of us I'd turn out to be.";
+	next;
+	mes "^777777Three lockets, on one chain. You can take one, and she'll keep the other two:^000000";
+	for (.@k = 0; .@k < 3; .@k++)
+		mes "^777777- ^0000FF" + getitemname(61902 + .@k) + "^777777: " + .Says$[.@k] + "^000000";
+	next;
+	.@pick = select(getitemname(61902), getitemname(61903), getitemname(61904)) - 1;
+	mes "[Isolde]";
+	mes .Gives$[.@pick];
+	next;
+	if (select("Take it:Let me think about it") == 2)
+		close;
+	completequest 91141;
+	callfunc "F_AreaLegacy", "#GloamLegacy", 2, 1000, "Till Death";
+	callfunc "F_GetUnique", 61902 + .@pick;
+	getexp 60000, 45000;
+	getitem 60005, 2;	// Radiant Shard
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	mes "[Isolde]";
+	mes "Thank you for carrying it. ^777777She sits down on the top step, with her feet on the one below.^000000 I " +
+		"think I'll ^0000FFstay^000000. It's my house. Nobody ever asked me that, either.";
+	close;
+
+OnInit:
+	setarray .Says$, "the warden's. There's a wolf's hair in it, and it's white.", "her father's. The crest is on " +
+		"it, whole.", "her own. It's empty, and it's cold, and it's always a little bit lit.";
+	setarray .Gives$, "^777777She has to untangle it from the others. It takes a while, and she doesn't mind " +
+		"that.^000000 He found me by it, once, in the snow. It ought to be out of doors.",
+		"My father gave me that on the morning he ^0000FFsigned^000000. He couldn't look at me. But it has a lantern " +
+		"on it, and he meant that, once. Carry it for whoever's behind you.",
+		"That one came off the ^0000FFmoon^000000. Don't ask me how. I was holding on to her, and when I let go, I " +
+		"had it in my hand. It pulls, a little, at night.";
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91141) == 1 && checkquest(91141, HUNTING) == 2";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91141) == 2 && checkquest(91145) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91145) == 1 && A1GlLetter";
+	end;
+}
+a1_man3r,80,26,4	duplicate(Isolde#gl)	Isolde#gr	4_F_MAYSEL
+
+// F_BranGrave: the grave, once its story is over (gloam_debt.txt). It takes Isolde's letter, and it answers.
+function	script	F_BranGrave	{
+	if (checkquest(91145) != 1 || A1GlLetter) {
+		mes "^777777A heap of stones, with a bow scratched into the top one. Something white has been lying here. " +
+			"The hollow's still warm.^000000";
+		if (checkquest(91145) == 2)
+			mes "^777777There's a letter under the stone, and it isn't getting wet.^000000";
+		next;
+		if (select("Leave it:Open the locket again") == 1)
+			close;
+		close2;
+		callfunc "F_NightStart", "Bran's Last Night";
+		end;
+	}
+	mes "^777777It's one page, folded small, and it has the shape of a heel in it. Nobody has sealed it.^000000";
+	next;
+	.@pick = select("Put it under the stone:Read it first");
+	if (.@pick == 2) {
+		mes "^777777\"^0000FFB. They've locked the door, and I've been standing at the window, so that you can see " +
+			"the lamp. I know that you won't come. You'd better not. I only want to have said it where there's " +
+			"something to keep it: good morning. Good morning. Good morning. There. That's the next three days. I'll " +
+			"write you more tomorrow. I.^777777\"^000000";
+		next;
+	}
+	A1GlLetter = .@pick;
+	specialeffect2 EF_LIGHTSPHERE;
+	mes "^777777You lift the top stone. There's something under it, in the oilcloth, that wasn't there before: " +
+		"^0000FFa bowstring^777777, waxed, and coiled very neatly. Somebody kept it for the day when they'd need to " +
+		"tie something that must never come undone.^000000";
+	mes "^777777You put the letter where it was. Behind you something sighs, the way that dogs do when they're " +
+		"finally allowed to lie down.^000000";
+	dispbottom "Two Letters: take the bowstring to Isolde, in the chapel's porch (Chapel 80, 26).", 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	close;
+}
+
+//===== The Bride's Room =====================================
+// A1GlRoom: 1 the key from the hook, 2 the desk's half of the page, 4 the other half, out of the fireplace
+a1_man2l,112,24,6	script	Rowan#gw	4_F_MAID,{
+	mes "[Rowan]";
+	if (checkquest(91142) == 2) {
+		mes "I've dusted her desk. ^777777She's holding the page flat against her apron.^000000 Nobody has asked me " +
+			"to. I just thought that she might want to ^0000FFsit at it^000000.";
+		close;
+	}
+	if (checkquest(91142) == 1) {
+		if (A1GlRoom != 7) {
+			mes A1GlRoom & 1 ? "The ^0000FFdesk^000000's in her room, on this side. And what she didn't want them to " +
+				"find, she'd have put up the ^0000FFchimney^000000. I've done that chimney. You'll never get it out " +
+				"on this side, it's lit." : "The ^0000FFkey^000000 hangs at the far end of the servants' passage. On " +
+				"this side it's nailed shut. They had it nailed shut that night, so that none of us could get to her.";
+			mes "^777777(The key: " + (A1GlRoom & 1 ? "done" : "not yet") + ". The desk: " + (A1GlRoom & 2 ? "done" :
+				"not yet") + ". The chimney: " + (A1GlRoom & 4 ? "done" : "not yet") + ".)^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91142, "#GloamLegacy", 4, 150, "The Bride's Room";
+		getexp 30000, 22000;
+		getitem 60023, 1;	// Silver Chest Key
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "^777777You put the halves together. One has been burned along the edge, and the other hasn't. She reads " +
+			"it with her finger under the line.^000000";
+		next;
+		mes "[Rowan]";
+		mes "\"^0000FFRowan is to have the blue dress, and a month's wages, and the day off. If anybody asks her, " +
+			"she didn't see me go. She didn't. I made sure of it, so that she won't have to lie.^000000\"";
+		next;
+		mes "[Rowan]";
+		mes "I thought that she hadn't ^0000FFtrusted^000000 me. ^777777She folds it, and she has to fold it again, " +
+			"because of her hands.^000000 A hundred years I've been mad at her. I'll tell Cuthbert to let you up " +
+			"the ^0000FFback stairs^000000. They go right to the chapel. We aren't supposed to.";
+		close;
+	}
+	if (checkquest(91140) != 2)
+		close;
+	mes "You're the one with the ^0000FFmirror^000000. I did her hair. I did it that morning, and she looked at me " +
+		"in that mirror, and she said, \"Thank you, Rowan. That'll be all.\" Just like that. As if it were a Tuesday.";
+	next;
+	mes "[Rowan]";
+	mes "And then she was gone, and everybody asked me where. She'd written something. I saw her lock it in her " +
+		"^0000FFdesk^000000. I want to know what she said about me. I think that I have a right.";
+	next;
+	if (select("I'll find out:Not now") == 2)
+		close;
+	setquest 91142;
+	A1GlRoom = 0;
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	mes "[Rowan]";
+	mes "The ^0000FFkey^000000's on its hook, at the far end of the servants' passage. You get into the passage in " +
+		"the southeast. On this side it's nailed shut. On ^0000FFthat^000000 one there isn't any door left.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91140) == 2 && checkquest(91142) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91142) == 1 && A1GlRoom == 7";
+	end;
+}
+
+// The three places of it: 0 the hook, 1 the desk, 2 the chimney
+a1_man2r,236,146,4	script	Hook#gk0	4_ENERGY_YELLOW,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91142) != 1 || A1GlRoom & 1 << .@k)
+		end;
+	if (.@k == 1 && !(A1GlRoom & 1)) {
+		dispbottom "It's locked. It's a small lock, and a very good one.", 0xCCCCCC;
+		end;
+	}
+	setarray .@got$, "A small brass key. It has been hanging here so long that it has left its picture on the wall.",
+		"There's half a page in the drawer, and it's torn right down the middle. She's taken the other half with " +
+		"her, or she's hidden it.",
+		"Half a page, up on the ledge, burned along one edge. The soot has kept it dry.";
+	progressbar "CCAA66", 2;
+	if (A1GlRoom & 1 << .@k)
+		end;
+	A1GlRoom |= 1 << .@k;
+	dispbottom .@got$[.@k] + (A1GlRoom == 7 ? " Take both halves to Rowan (the Living Wings, 112, 24)." : ""), 0xFFE0A0;
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_man2l,206,142,4	duplicate(Hook#gk0)	Writing Desk#gk1	4_EP18_PAPERS
+a1_man2r,192,123,4	duplicate(Hook#gk0)	Chimney#gk2	4_ENERGY_BLACK
+
+//===== A Garden Again =======================================
+// Six beds. They only take water in the living garden, and only hold a root in the ruined one, and the water's gone
+// again after .Dries seconds. A1GlGarden has a bit for each that grows.
+a1_man1r,140,34,2	script	Winifred Lowe#gr	4_F_BARYO_OLD,{
+	mes "[Winifred Lowe]";
+	if (checkquest(91140) != 2) {
+		mes "Watch out for the glass, dear.";
+		close;
+	}
+	if (checkquest(91143) == -1) {
+		mes "Look at it. ^777777She's in her good boots, and she's looking through a wall that isn't there.^000000 " +
+			"Great-grandmother had ^0000FFsix beds^000000 out there, under the windows. Moonflowers. They opened " +
+			"when the lady walked past. People said it was the lamp.";
+		next;
+		mes "[Winifred Lowe]";
+		mes "I have the seed. I've had it all my life, in a tin. But that's ash, out there. It won't take water. And " +
+			"on the other side it's all in flower already, there's no room for a thumb. So: you ^0000FFwater^000000 " +
+			"it over there, and you ^0000FFplant^000000 it over here, and you don't dawdle.";
+		next;
+		if (select("I'll do it:Not now") == 2)
+			close;
+		setquest 91143;
+		A1GlGarden = 0;
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "[Winifred Lowe]";
+		mes "The garden's in the northwest of this floor. Water a bed ^0000FFin the living house^000000, look into " +
+			"your mirror, and plant it ^0000FFon this side^000000. It stays wet for ^0000FF" + getvariableofnpc(.Dries,
+			"Moonflower Bed#gb0") + " seconds^000000.";
+		close;
+	}
+	if (checkquest(91143) == 1) {
+		if (A1GlGarden != 63) {
+			mes callfunc("F_BitCount", A1GlGarden) + " of six. ^777777She isn't looking at you, she's looking at " +
+				"your boots.^000000 Well, you've been in it. That's a start.";
+			mes "^777777(Water a bed in the living garden, use the mirror, and plant it in the ruined one while it's " +
+				"still wet.)^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91143, "#GloamLegacy", 8, 150, "A Garden Again";
+		getexp 30000, 22000;
+		getitem 60023, 1;	// Silver Chest Key
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "^777777You can smell them from here. Out there, in the ash, there are six white squares, and they're " +
+			"all turned the same way: toward the stairs, as if somebody were about to come down.^000000";
+		next;
+		mes "[Winifred Lowe]";
+		mes "There you are. ^777777It's not you that she's talking to.^000000 I have her ^0000FFsewing box^000000 as " +
+			"well, you know. If you bring me what's left of the linen up there, I can make you something decent. You " +
+			"can't go around like that. Not in this house.";
+		close;
+	}
+	mes "Lace, and silk, and a bit of crystal for the hem. Bring me that, and I'll make you something that " +
+		"^0000FFshe'd^000000 have worn.";
+	next;
+	if (select("Make something (Bridal Regalia):Not now") == 2)
+		close;
+	.@g = callfunc("F_TradeFor", "Winifred Lowe", .Gear, .Recipe$);
+	if (.@g < 0)
+		close;
+	callfunc "F_GetUnique", .Gear[.@g];
+	mes "[Winifred Lowe]";
+	mes "Stand up straight in it. That's most of the work. ^777777(It's unidentified: a Magnifier shows its " +
+		"bonuses.)^000000";
+	close;
+
+OnInit:
+	// Bridal Regalia, from lace, silk and crystal. The gown takes a wedding band, too.
+	setarray .Gear, 62322, 62323, 62324;
+	setarray .Recipe$, "60959 25 60962 20", "60966 1 60959 35 60962 30 60956 15", "60961 20 60959 15 60958 10";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91140) == 2 && checkquest(91143) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91143) == 1 && A1GlGarden == 63";
+	end;
+}
+
+// The same six beds in both gardens. @gdwet[] is until when one's wet.
+a1_man1l,74,184,4	script	Moonflower Bed#gb0	4_EP18_HALFFLOWER,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91143) != 1 || A1GlGarden & 1 << .@k)
+		end;
+	.@now = gettimetick(2);
+	if (strcharinfo(3) == "a1_man1l") {
+		specialeffect2 EF_WATERBALL2;
+		@gdwet[.@k] = .@now + .Dries;
+		dispbottom "You water the bed. In the other house the ash goes dark. (" + .Dries + " seconds)", 0x99CCFF;
+		end;
+	}
+	if (.@now > @gdwet[.@k]) {
+		dispbottom @gdwet[.@k] ? "It has dried out again. Water it in the living house, and then be quick." : "Dry " +
+			"ash. It needs water first, and there's none on this side.", 0xCCCCCC;
+		end;
+	}
+	A1GlGarden |= 1 << .@k;
+	specialeffect2 EF_HEAL2;
+	.@n = callfunc("F_BitCount", A1GlGarden);
+	dispbottom "A Garden Again: " + .@n + " of 6 beds." + (.@n == 6 ? " Tell Winifred, in the ruined hall (140, 34)." :
+		""), 0xFFE0A0;
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	.Dries = 40;
+	if (strnpcinfo(4) == "a1_man1r")
+		cloakonnpc;
+	end;
+}
+a1_man1l,74,208,4	duplicate(Moonflower Bed#gb0)	Moonflower Bed#gb1	4_EP18_HALFFLOWER
+a1_man1l,98,184,4	duplicate(Moonflower Bed#gb0)	Moonflower Bed#gb2	4_EP18_HALFFLOWER
+a1_man1l,98,208,4	duplicate(Moonflower Bed#gb0)	Moonflower Bed#gb3	4_EP18_HALFFLOWER
+a1_man1l,126,184,4	duplicate(Moonflower Bed#gb0)	Moonflower Bed#gb4	4_EP18_HALFFLOWER
+a1_man1l,126,208,4	duplicate(Moonflower Bed#gb0)	Moonflower Bed#gb5	4_EP18_HALFFLOWER
+a1_man1r,74,184,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr0	4_ENERGY_BLACK
+a1_man1r,74,208,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr1	4_ENERGY_BLACK
+a1_man1r,98,184,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr2	4_ENERGY_BLACK
+a1_man1r,98,208,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr3	4_ENERGY_BLACK
+a1_man1r,126,184,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr4	4_ENERGY_BLACK
+a1_man1r,126,208,4	duplicate(Moonflower Bed#gb0)	Ash Bed#gr5	4_ENERGY_BLACK
+// What grows there, for whoever planted it
+a1_man1r,74,185,4	script	Moonflowers#gm0	4_EP18_HALFFLOWER,{
+	dispbottom "Moonflowers. They turn to look at you, and then they turn back to the stairs.", 0xFFFFFF;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_man1r,74,209,4	duplicate(Moonflowers#gm0)	Moonflowers#gm1	4_EP18_HALFFLOWER
+a1_man1r,98,185,4	duplicate(Moonflowers#gm0)	Moonflowers#gm2	4_EP18_HALFFLOWER
+a1_man1r,98,209,4	duplicate(Moonflowers#gm0)	Moonflowers#gm3	4_EP18_HALFFLOWER
+a1_man1r,126,185,4	duplicate(Moonflowers#gm0)	Moonflowers#gm4	4_EP18_HALFFLOWER
+a1_man1r,126,209,4	duplicate(Moonflowers#gm0)	Moonflowers#gm5	4_EP18_HALFFLOWER
+
+//===== Every Lock in the House ==============================
+// Butler Graves has the keys, and the four boxes are in rooms whose doors were bricked up in the living house.
+// A1GlBoxes has a bit for each.
+a1_man1l,140,34,2	script	Jasper#gh	4_M_MANAGER,{
+	mes "[Jasper]";
+	if (checkquest(91140) != 2) {
+		mes "Coats to the left.";
+		close;
+	}
+	if (checkquest(91144) == -1) {
+		mes "Jasper, steward. ^777777He has a pen behind each ear.^000000 I do the accounts. I ^0000FFdid^000000 the " +
+			"accounts. They don't balance. They didn't balance that night, and I've gone over them every day " +
+			"since, and they still don't.";
+		next;
+		mes "[Jasper]";
+		mes "Whenever there was a bad year, the old master put something in a ^0000FFstrongbox^000000, and he had " +
+			"the door bricked up after it. Four bad years. Four boxes. If I knew what was in them I could draw the " +
+			"line, and add it up, and ^0000FFgo^000000.";
+		next;
+		mes "[Jasper]";
+		mes "^0000FFButler Graves^000000 has the keys. He has the dining room, too, and he'll ring for help. Will " +
+			"you ask him?";
+		next;
+		if (select("I'll ask him:Not now") == 2)
+			close;
+		setquest 91144;
+		A1GlBoxes = 0;
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "[Jasper]";
+		mes "The boxes are all ^0000FFon this side^000000: in the cellar and the glasshouse down here, in the " +
+			"kennels upstairs, and in the sacristy by the chapel. There's no door to any of them. I believe that you " +
+			"have a ^0000FFglass^000000.";
+		close;
+	}
+	if (checkquest(91144) == 1) {
+		if (checkquest(91144, HUNTING) != 2) {
+			mes "^0000FFButler Graves^000000, in the dining room, in the east. You'll hear him. ^777777(If he isn't " +
+				"there, there's a bell pull by the head of his table.)^000000";
+			close;
+		}
+		if (A1GlBoxes != 15) {
+			mes "You have his ring? It's numbered. ^0000FFCellar, glasshouse, kennels, sacristy^000000. ^777777He " +
+				"has drawn four lines. Filled in so far: " + callfunc("F_BitCount", A1GlBoxes) + ".^000000";
+			close;
+		}
+		callfunc "F_SideDone", 91144, "#GloamLegacy", 32, 150, "Every Lock in the House";
+		getexp 34000, 25000;
+		getitem 60023, 1;	// Silver Chest Key
+		callfunc "F_ManorMarks";
+		questinfo_refresh;
+		mes "^777777He goes through the four papers, and he puts them down, and squares them up with the edge of the " +
+			"desk. There isn't a desk.^000000 The first is the silver. The second is the land. The third's the " +
+			"house. And this one just says: \"^0000FFOne daughter^000000.\" With a date. She was ^0000FFfour^000000.";
+		next;
+		mes "[Jasper]";
+		mes "It was never going to balance. ^777777He takes the pen from behind one ear, and he draws a line under " +
+			"it, and he doesn't write anything below the line.^000000 There's a wardrobe full of his lordship's " +
+			"things upstairs. He won't be needing them. Bring me what it takes, and I'll have them ^0000FFtaken " +
+			"in^000000 for you.";
+		close;
+	}
+	mes "I've closed the book. ^777777He pats it. It's still shut.^000000 You'd be surprised how quiet it is.";
+	next;
+	if (select("Make something (Groom's Finery):Not now") == 2)
+		close;
+	.@g = callfunc("F_TradeFor", "Jasper", .Gear, .Recipe$);
+	if (.@g < 0)
+		close;
+	callfunc "F_GetUnique", .Gear[.@g];
+	mes "[Jasper]";
+	mes "Signed for, and no charge. I'm not writing it down. ^777777(It's unidentified: a Magnifier shows its " +
+		"bonuses.)^000000";
+	close;
+
+OnInit:
+	// Groom's Finery, from razors, trays and lapels. The ring takes the butler's keys.
+	setarray .Gear, 62325, 62326, 62327;
+	setarray .Recipe$, "60964 1 60957 20 60960 15", "60963 35 60960 20 60957 20", "60963 25 60960 25";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91140) == 2 && checkquest(91144) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91144) == 1 && A1GlBoxes == 15";
+	end;
+}
+
+a1_man1l,234,30,4	script	Strongbox#gx0	4_STEELBOX,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91144) != 1 || checkquest(91144, HUNTING) != 2 || A1GlBoxes & 1 << .@k) {
+		dispbottom A1GlBoxes & 1 << .@k ? "It's empty now. It was nearly empty before." : "A strongbox, with a " +
+			"number on it. Butler Graves has the key.", 0xCCCCCC;
+		end;
+	}
+	setarray .@in$, "Paper. \"The silver, all of it, against eleven thousand.\"", "Paper, and a dead leaf. \"The " +
+		"land, from the road to the river.\"",
+		"Paper, and somebody has chewed it. \"The house, and everything in it.\"", "Paper, folded once. This one you " +
+		"read twice.";
+	progressbar "CCAA66", 2;
+	if (A1GlBoxes & 1 << .@k)
+		end;
+	A1GlBoxes |= 1 << .@k;
+	specialeffect EF_REFINEOK;
+	.@n = callfunc("F_BitCount", A1GlBoxes);
+	dispbottom .@in$[.@k], 0xCCCCCC;
+	dispbottom "Every Lock in the House: " + .@n + " of 4 boxes." + (.@n == 4 ? " Take what was in them to Jasper, " +
+		"in the living hall (140, 34)." : ""), 0xFFE0A0;
+	callfunc "F_ManorMarks";
+	questinfo_refresh;
+	end;
+}
+a1_man1l,198,200,4	duplicate(Strongbox#gx0)	Strongbox#gx1	4_STEELBOX
+a1_man2l,62,30,4	duplicate(Strongbox#gx0)	Strongbox#gx2	4_STEELBOX
+a1_man3l,130,150,4	duplicate(Strongbox#gx0)	Strongbox#gx3	4_STEELBOX
+
+//===== Nobody waits for them ================================
+// Whoever's quest is about one of them calls him back (F_CallBoss): the butler at his bell pull, and the groom with the
+// book that's still open at the same page.
+a1_man1l,206,82,2	script	Bell Pull#gp	4_ENERGY_YELLOW,{
+	callfunc "F_CallBoss", 31837, 198, 82, checkquest(91144) == 1 && checkquest(91144, HUNTING) != 2,
+		"^777777A tasseled rope, by the head of the table. It's the sort that gets answered.^000000", "Ring it, and " +
+		"Butler Graves comes to see what you want.", "Ring for the butler";
+}
+
+a1_man3l,88,136,4	script	Open Book#gp0	4_VR_BOOK_WHITE,{
+	callfunc "F_CallBoss", 31839, 72, 142, checkquest(91141) == 1 && checkquest(91141, HUNTING) != 2,
+		"^777777Brother Ancel's book. It's open at the page that he never got to the end of.^000000", "Read it out " +
+		"loud, and Lord Corvin Vane will want to be there for it.", "Read it out loud";
+}
+a1_man3r,88,136,4	duplicate(Open Book#gp0)	Open Book#gp1	4_VR_BOOK_WHITE
+
+//===== The gong =============================================
+a1_man1l,127,38,4	script	Dinner Gong#gh	4_ENERGY_YELLOW,{
+	mes "^777777A gong, as tall as you are, and a mallet with a velvet head. On the floor of the hall they've left a " +
+		"space, just about the size of ^0000FFthree couples^777777.^000000";
+	.@wait = $@GloamDinner - gettimetick(2);
+	if (.@wait > 0) {
+		mes "^777777It's still humming. They've only just sat down. (Again in " + (.@wait / 60 + 1) + " minute" +
+			(.@wait < 60 ? "" : "s") + ".)^000000";
+		close;
+	}
+	mes "^777777(Ring it, and the guests dance, for six songs. When one of a couple falls, the other pulls them " +
+		"back up: both have to go within 5 seconds of each other. " + callfunc("F_PowerLine", 40, 46) + ")^000000";
+	next;
+	if (select("Ring for dinner:Leave it") == 2)
+		close;
+	close2;
+	if ($@GloamDinner > gettimetick(2))
+		end;
+	$@GloamDinner = gettimetick(2) + 3600;
+	donpcevent "GloamHall::OnDinner";
+	end;
+}
+
+//===== Marks ================================================
+-	script	ManorMarks	-1,{
+OnPCLoadMapEvent:
+	if (compare(strcharinfo(3), "a1_man"))
+		callfunc "F_ManorMarks";
+	end;
+}
+
+// F_ManorMarks: marks what the side quests are about on the attached player's floor, and shows what only some see
+// (marks 951-975)
+function	script	F_ManorMarks	{
+	.@map$ = strcharinfo(3);
+	.@story = 0xFFCC44;
+	.@side = 0x66CC66;
+	.@thing = 0xFF9933;
+	.@graves = checkquest(91144) == 1 && checkquest(91144, HUNTING) != 2;
+	.@boxes = checkquest(91144) == 1 && checkquest(91144, HUNTING) == 2;
+	if (.@map$ == "a1_man1l") {
+		callfunc "F_DebtMark", checkquest(91140) == 2 && checkquest(91144) == -1 || .@boxes && A1GlBoxes == 15, 140, 34,
+			951, .@side;
+		callfunc "F_DebtMark", .@graves, 198, 82, 952, .@thing;
+		callfunc "F_DebtMark", .@boxes && !(A1GlBoxes & 1), 234, 30, 953, .@thing;
+		callfunc "F_DebtMark", .@boxes && !(A1GlBoxes & 2), 198, 200, 954, .@thing;
+	}
+	if (.@map$ == "a1_man1r")
+		callfunc "F_DebtMark", checkquest(91140) == 2 && checkquest(91143) == -1 || checkquest(91143) == 1 &&
+			A1GlGarden == 63, 140, 34, 955, .@side;
+	if (.@map$ == "a1_man1l" || .@map$ == "a1_man1r") {
+		.@beds = checkquest(91143) == 1 ? ~A1GlGarden : 0;	// those that don't grow yet
+		callfunc "F_SpotMarks", .@map$ == "a1_man1l" ? "Moonflower Bed#gb" : "Ash Bed#gr", 6, .@beds, 956, .@thing;
+	}
+	if (.@map$ == "a1_man1r") {
+		for (.@k = 0; .@k < 6; .@k++) {
+			if (.@beds & 1 << .@k)
+				cloakoffnpc "Ash Bed#gr" + .@k, getcharid(0);
+			else
+				cloakonnpc "Ash Bed#gr" + .@k, getcharid(0);
+			if (checkquest(91143) != -1 && A1GlGarden & 1 << .@k)
+				cloakoffnpc "Moonflowers#gm" + .@k, getcharid(0);
+		}
+	}
+	if (.@map$ == "a1_man2l") {
+		callfunc "F_DebtMark", checkquest(91140) == 2 && checkquest(91142) == -1 || checkquest(91142) == 1 &&
+			A1GlRoom == 7, 112, 24, 962, .@side;
+		callfunc "F_DebtMark", checkquest(91142) == 1 && !(A1GlRoom & 2), 206, 142, 963, .@thing, "Writing Desk#gk1";
+		callfunc "F_DebtMark", .@boxes && !(A1GlBoxes & 4), 62, 30, 964, .@thing;
+	}
+	if (.@map$ == "a1_man2r") {
+		callfunc "F_DebtMark", checkquest(91142) == 1 && !(A1GlRoom & 1), 236, 146, 965, .@thing, "Hook#gk0";
+		callfunc "F_DebtMark", checkquest(91142) == 1 && !(A1GlRoom & 4), 192, 123, 966, .@thing, "Chimney#gk2";
+	}
+	if (.@map$ == "a1_man3l" || .@map$ == "a1_man3r") {
+		.@vane = checkquest(91141) == 1 && checkquest(91141, HUNTING) != 2;
+		callfunc "F_DebtMark", .@vane, 80, 144, 967, .@story;
+		.@here = checkquest(91141) == 2 || checkquest(91141) == 1 && !.@vane;
+		callfunc "F_DebtMark", .@here && (checkquest(91141) == 1 || checkquest(91145) == -1 || checkquest(91145) == 1 &&
+			A1GlLetter), 80, 26, 968, .@story;
+		if (.@here)
+			cloakoffnpc .@map$ == "a1_man3l" ? "Isolde#gl" : "Isolde#gr", getcharid(0);
+	}
+	if (.@map$ == "a1_man3l")
+		callfunc "F_DebtMark", .@boxes && !(A1GlBoxes & 8), 130, 150, 969, .@thing;
+	return;
+}

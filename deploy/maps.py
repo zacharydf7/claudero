@@ -479,15 +479,15 @@ CLONES += [
     ("a6_gnawed", "jor_sanct", "The Gnawed Heart", None),
 ]
 
-# Gloamhaven Manor (#269): three floors, each once living (l) and once ruined (r) on the same plan. Nothing leads in until
-# the dungeon is built. The music stands in for the owner's own tracks. Last for the same reason.
+# Gloamhaven Manor (#269): three floors, each once living (l) and once ruined (r) on the same plan. Last for the same
+# reason.
 CLONES += [
-    ("a1_man1l", "prt_in", "Gloamhaven Manor: The Living Hall", "101"),
-    ("a1_man1r", "prt_in", "Gloamhaven Manor: The Ruined Hall", "30"),
-    ("a1_man2l", "prt_in", "Gloamhaven Manor: The Living Wings", "90"),
-    ("a1_man2r", "prt_in", "Gloamhaven Manor: The Ruined Wings", "85"),
-    ("a1_man3l", "prt_in", "Gloamhaven Manor: The Living Chapel", "10"),
-    ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "113"),
+    ("a1_man1l", "prt_in", "Gloamhaven Manor: The Living Hall", "evermore_a1_living_house"),
+    ("a1_man1r", "prt_in", "Gloamhaven Manor: The Ruined Hall", "evermore_a1_ruined_house"),
+    ("a1_man2l", "prt_in", "Gloamhaven Manor: The Living Wings", "evermore_a1_living_house"),
+    ("a1_man2r", "prt_in", "Gloamhaven Manor: The Ruined Wings", "evermore_a1_ruined_house"),
+    ("a1_man3l", "prt_in", "Gloamhaven Manor: The Living Chapel", "evermore_a1_living_house"),
+    ("a1_man3r", "prt_in", "Gloamhaven Manor: The Ruined Chapel", "evermore_a1_ruined_house"),
 ]
 
 # The Unmade's Memory Rift, last for the same reason. Its fourth map came later (#308), so it's at the end of CLONES.
@@ -574,6 +574,8 @@ CLONES += [("a6_tale", "iz_d05_i", "Illusion of Underwater", None)]
 CLONES += [("a4_moor", "nif_fild02", "Cauldron Moor", None), ("a4_ford", "nif_fild02", "Drowner's Ford", None)]
 # The end of The King and the Bearer (#284)
 CLONES += [("a4_heir", "a4_dun04", "Pale Throne: The Bearer", None)]
+# The two nights of The Lady's Debt (#269): Wolfrun Hills and the Living Chapel
+CLONES += [("a1_run", "a1_fild03", "Bran's Last Night", "evermore_a1_moonlit_lady"), ("a1_wed", "a1_man3l", "The Midnight Wedding", None)]
 
 # Our own maps in open sky whose original has none, or one that doesn't suit them: the official map each takes its sky
 # from, or none for the dark.

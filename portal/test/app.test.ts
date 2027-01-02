@@ -4888,8 +4888,8 @@ test("journal_ShouldShowTheAlbumsSetsAndWhatItsStoredCardsCanDo_WhenGivenTheAlbu
     { ...STACK, amount: 7 }]);
   const body = await (await get("/journal?tab=album&act=1", await signIn())).text();
   assert.match(body, /<a href="\/journal\?tab=album" class="here" aria-current="page">Album<\/a>/);
-  assert.match(body, /<strong>2 of 1,696<\/strong> cards in your album/);
-  assert.match(body, /<strong>0 of 93<\/strong> area sets full</);
+  assert.match(body, /<strong>2 of 1,716<\/strong> cards in your album/);
+  assert.match(body, /<strong>0 of 94<\/strong> area sets full</);
   assert.match(body, /<strong>0 of 54<\/strong> Rift Collections full</);
   assert.match(body, new RegExp(/Register:<\/strong> 3 cards in your\s+storage and lockers are new to your /.source
     + /album: Card 4515, Card 63804, Poring Card\./.source));
@@ -5000,7 +5000,7 @@ test("journal_ShouldShowTheBinderAndThePickedCardsPanel_WhenGivenACard", async (
   assert.match(body, /<h3>Other cards: [^<]+ to [^<]+<\/h3>/);
   assert.match(body,
     /<a class="sleeve boss"[^]*?<span class="visually-hidden">, missing<\/span><span\s+class="visually-hidden">, boss/);
-  assert.equal(body.match(/<a class="sleeve/g)?.length, 1696);
+  assert.equal(body.match(/<a class="sleeve/g)?.length, 1716);
   // The panel: its rank's bonus marked, and the button that ranks it up with the foil.
   assert.match(body, /<li class="here"><strong>Rank 3:<\/strong>/);
   assert.match(body, /<strong>Rank 4 \(foil\):<\/strong>[^]*?<strong>Rank 5 \(elite card\):<\/strong>/);

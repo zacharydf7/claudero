@@ -44,6 +44,21 @@ a1_guest	mapflag	nosave	SavePoint
 a1_ember01	mapflag	loadevent
 a1_ember02	mapflag	loadevent
 a1_ember03	mapflag	loadevent
+// Gloamhaven Manor (#269): the way through it is the mirror, so Fly Wings do nothing in there
+a1_man1l	mapflag	loadevent
+a1_man1l	mapflag	noteleport
+a1_man1r	mapflag	loadevent
+a1_man1r	mapflag	noteleport
+a1_man2l	mapflag	loadevent
+a1_man2l	mapflag	noteleport
+a1_man2r	mapflag	loadevent
+a1_man2r	mapflag	noteleport
+a1_man3l	mapflag	loadevent
+a1_man3l	mapflag	noteleport
+a1_man3r	mapflag	loadevent
+a1_man3r	mapflag	noteleport
+a1_man3l	mapflag	nobranch	// its boss's own room
+a1_man3r	mapflag	nobranch
 a1_fild05	mapflag	loadevent
 a1_fild06	mapflag	loadevent
 a1_fild07	mapflag	loadevent
@@ -157,6 +172,15 @@ OnTouch:
 	end;
 }
 a1_ember03,28,24,0	warp	a1_ember03_ember02	1,1,a1_ember02,135,140
+
+// Gloamhaven Manor (#269). The gate in the Haunted Woods leads in (gloam_debt.txt), and the front door leads out of both
+// houses. The stairs only still stand in the living one.
+a1_man1l,127,13,0	warp	a1_man1l_fild04	4,1,a1_fild04,351,86
+a1_man1r,123,13,0	warp	a1_man1r_fild04	4,1,a1_fild04,351,86
+a1_man1l,198,152,0	warp	a1_man1l_man2l	5,1,a1_man2l,124,28
+a1_man2l,124,14,0	warp	a1_man2l_man1l	3,1,a1_man1l,198,140
+a1_man2l,116,197,0	warp	a1_man2l_man3l	6,1,a1_man3l,80,27
+a1_man3l,80,14,0	warp	a1_man3l_man2l	3,1,a1_man2l,116,185
 
 //===== Spawns ===============================================
 
@@ -508,6 +532,81 @@ a1_ember03,140,82,6,6	monster	Skyglass Shard	29602,6,20000,30000
 a1_ember03,201,176,3,3	boss_monster	Ashwing	31501,1,600000
 a1_ember03,130,130,6,6	boss_monster	Heartfire	31503,1,1200000
 
+// Gloamhaven Manor (38-48, #269): three floors, and each is two maps on one plan, the Living house on the night of the
+// wedding and the Ruined one as it is today. Each monster keeps to its rooms. The Glasswights, Weeping Bridesmaids and
+// Choir Echoes are in both houses, and come through the mirror after whoever they're after. What happens on each floor is
+// in gloam_hall.txt, gloam_wings.txt and gloam_chapel.txt. The first floor (38-41): Frozen Guests in the hall, Footmen in
+// the kitchen and the dining room, and Portrait Watchers, the only ones who shoot, in the gallery. In the ruins, Lace
+// Moths everywhere, Cake Rots where the food was, and Wallcreepers in the garden. Butler Graves has the dining room, every
+// 15 minutes.
+a1_man1l,128,84,19,15	monster	Frozen Guest	31820,26,5000,5000
+a1_man1l,74,30,12,8	monster	Frozen Guest	31820,9,5000,5000
+a1_man1l,198,136,12,9	monster	Frozen Guest	31820,10,5000,5000
+a1_man1l,160,30,1,8	monster	Footman	31821,1,10000,20000
+a1_man1l,194,30,12,8	monster	Footman	31821,8,10000,20000
+a1_man1l,198,82,12,14	monster	Footman	31821,14,10000,20000
+a1_man1l,234,30,4,6	monster	Footman	31821,2,10000,20000
+a1_man1l,58,84,12,15	monster	Portrait Watcher	31822,15,30000,40000
+a1_man1l,128,136,19,7	monster	Glasswight	31826,20,15000,25000
+a1_man1l,198,64,4,4	boss_monster	Butler Graves	31837,1,900000
+a1_man1r,128,84,19,15	monster	Lace Moth	31823,19,5000,5000
+a1_man1r,58,84,12,15	monster	Lace Moth	31823,12,5000,5000
+a1_man1r,74,30,12,8	monster	Lace Moth	31823,6,5000,5000
+a1_man1r,198,136,12,9	monster	Lace Moth	31823,8,5000,5000
+a1_man1r,198,82,12,14	monster	Cake Rot	31824,15,10000,20000
+a1_man1r,194,30,12,8	monster	Cake Rot	31824,9,10000,20000
+a1_man1r,160,30,1,8	monster	Cake Rot	31824,1,10000,20000
+a1_man1r,52,138,15,8	monster	Wallcreeper	31825,3,15000,25000
+a1_man1r,94,188,36,15	monster	Wallcreeper	31825,14,15000,25000
+a1_man1r,198,184,12,11	monster	Wallcreeper	31825,3,15000,25000
+a1_man1r,128,136,19,7	monster	Glasswight	31826,20,15000,25000
+// The second floor (41-44): Lady's Maids everywhere, Valets in the groom's wing and Music Box Dancers in the bride's. In the
+// ruins, Mildew Widows everywhere, Hollow Suits in the groom's wing, and Mirespawn, the only ones who shoot, in the flood.
+// Gnasher has the ruined kennels, every 15 minutes.
+a1_man2l,124,62,51,4	monster	Lady's Maid	31827,15,5000,5000
+a1_man2l,186,30,14,8	monster	Lady's Maid	31827,8,5000,5000
+a1_man2l,110,142,14,10	monster	Lady's Maid	31827,10,5000,5000
+a1_man2l,236,104,1,23	monster	Lady's Maid	31827,2,5000,5000
+a1_man2l,160,142,7,10	monster	Lady's Maid	31827,5,5000,5000
+a1_man2l,44,96,11,9	monster	Valet	31828,8,10000,20000
+a1_man2l,96,96,11,9	monster	Valet	31828,8,10000,20000
+a1_man2l,48,142,13,10	monster	Valet	31828,9,10000,20000
+a1_man2l,152,96,11,9	monster	Music Box Dancer	31829,6,15000,25000
+a1_man2l,204,96,11,9	monster	Music Box Dancer	31829,6,15000,25000
+a1_man2l,204,144,11,11	monster	Music Box Dancer	31829,8,15000,25000
+a1_man2l,204,96,11,9	monster	Weeping Bridesmaid	31833,4,20000,30000
+a1_man2l,204,144,11,11	monster	Weeping Bridesmaid	31833,5,20000,30000
+a1_man2l,118,184,18,7	monster	Weeping Bridesmaid	31833,6,20000,30000
+a1_man2r,124,62,51,4	monster	Mildew Widow	31830,17,5000,5000
+a1_man2r,186,30,14,8	monster	Mildew Widow	31830,9,5000,5000
+a1_man2r,110,142,14,10	monster	Mildew Widow	31830,12,5000,5000
+a1_man2r,236,104,1,23	monster	Mildew Widow	31830,2,5000,5000
+a1_man2r,44,96,11,9	monster	Hollow Suit	31831,8,10000,20000
+a1_man2r,96,96,11,9	monster	Hollow Suit	31831,8,10000,20000
+a1_man2r,48,142,13,10	monster	Hollow Suit	31831,9,10000,20000
+a1_man2r,152,96,11,9	monster	Mirespawn	31832,7,15000,25000
+a1_man2r,204,96,11,9	monster	Mirespawn	31832,7,15000,25000
+a1_man2r,160,142,7,10	monster	Mirespawn	31832,6,15000,25000
+a1_man2r,204,96,11,9	monster	Weeping Bridesmaid	31833,4,20000,30000
+a1_man2r,204,144,11,11	monster	Weeping Bridesmaid	31833,5,20000,30000
+a1_man2r,118,184,18,7	monster	Weeping Bridesmaid	31833,6,20000,30000
+a1_man2r,62,30,4,4	boss_monster	Gnasher	31838,1,900000
+// The chapel (45-48): the choir in the nave of both, Chapel Candlewisps among the living one's candles, and Pew Rot among
+// the ruined one's pews. Lord Corvin Vane waits at the altar, every 20 minutes.
+a1_man3l,80,82,19,20	monster	Choir Echo	31834,20,10000,15000
+a1_man3l,22,106,6,6	monster	Choir Echo	31834,2,10000,15000
+a1_man3l,138,106,6,6	monster	Choir Echo	31834,2,10000,15000
+a1_man3l,80,82,19,20	monster	Chapel Candlewisp	31835,14,15000,25000
+a1_man3l,36,24,7,5	monster	Chapel Candlewisp	31835,1,15000,25000
+a1_man3l,30,144,10,7	monster	Chapel Candlewisp	31835,3,15000,25000
+a1_man3r,80,82,19,20	monster	Choir Echo	31834,20,10000,15000
+a1_man3r,22,106,6,6	monster	Choir Echo	31834,2,10000,15000
+a1_man3r,138,106,6,6	monster	Choir Echo	31834,2,10000,15000
+a1_man3r,80,82,19,20	monster	Pew Rot	31836,14,15000,25000
+a1_man3r,124,24,7,5	monster	Pew Rot	31836,1,15000,25000
+a1_man3r,130,144,10,7	monster	Pew Rot	31836,3,15000,25000
+a1_man3l,72,142,2,2	boss_monster	Lord Corvin Vane	31839,1,1200000
+
 //===== Areas ================================================
 // Act 1's areas and waypoints, for the area banners and waypoints in acts.txt.
 
@@ -517,25 +616,31 @@ a1_ember03,130,130,6,6	boss_monster	Heartfire	31503,1,1200000
 OnInit:
 	setarray $@A1Maps$, "a1_camp", "a1_fild01", "a1_fild02", "a1_den", "a1_fild03", "a1_fild04", "a1_dun01", "a1_dun02",
 		"a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06", "a1_fild07",
-		"a1_fild08", "a1_fild09";
+		"a1_fild08", "a1_fild09", "a1_man1l", "a1_man1r", "a1_man2l", "a1_man2r", "a1_man3l", "a1_man3r";
 	setarray $@A1Names$, "Hunter's Rest", "Greenwood Road", "Spore Hollow", "Rotwood Den", "Wolfrun Hills",
 		"Haunted Woods", "Moonlit Hollows F1", "Moonlit Hollows F2", "Moonlit Hollows F3", "Moonlit Hollows F4",
 		"Emberfall Road", "Emberfall Hollow", "Forgefall Crater", "Fallowfield Farms", "Mossgate Gardens",
-		"Adderstone Gulch", "Mirefen", "Hangman's Grove";
+		"Adderstone Gulch", "Mirefen", "Hangman's Grove", "The Living Hall", "The Ruined Hall", "The Living Wings",
+		"The Ruined Wings", "The Living Chapel", "The Ruined Chapel";
 	// 0 for the camp, which has no monsters.
-	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16, 18;
-	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 25, 29;
+	setarray $@A1MinLevel, 0, 1, 12, 15, 20, 18, 22, 28, 29, 33, 105, 106, 107, 2, 13, 18, 16, 18, 38, 38, 41, 41, 45,
+		45;
+	setarray $@A1MaxLevel, 0, 12, 19, 20, 26, 28, 27, 31, 35, 36, 107, 109, 109, 9, 17, 19, 25, 29, 44, 41, 44, 45, 48,
+		46;
 	// The quest a character must have finished to travel to an area, 0 for none (F_ActLocked in acts.txt): the Lady's
 	// court opens with The Shrine Seal, Emberfall with the Valkyrie Queen's quest, and Forgefall Crater with Where the
 	// Fire Fell.
 	setarray $@A1Unlock[9], 90010, 90404, 90404, 91021;
+	setarray $@A1Unlock[18], 91140, 91140, 91140, 91140, 91140, 91140;	// Gloamhaven Manor: The Midnight Wedding
 	// Waypoints, one on every map, in the order of their bits in #A1Waypoints (new ones go at the end, so accounts
 	// keep the ones they found): the map and where travel lands, next to its stone.
 	setarray $@A1WaypointMaps$, "a1_camp", "a1_fild02", "a1_fild03", "a1_fild04", "a1_dun02", "a1_fild01", "a1_den",
-		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05",
-		"a1_fild06", "a1_fild07", "a1_fild08", "a1_fild09";
-	setarray $@A1WaypointX, 80, 372, 86, 25, 214, 34, 36, 44, 281, 160, 46, 372, 44, 351, 42, 72, 84, 268;
-	setarray $@A1WaypointY, 74, 204, 374, 205, 195, 73, 162, 19, 19, 38, 288, 204, 38, 313, 240, 36, 38, 56;
+		"a1_dun01", "a1_dun03", "a1_dun04", "a1_ember01", "a1_ember02", "a1_ember03", "a1_fild05", "a1_fild06",
+		"a1_fild07", "a1_fild08", "a1_fild09", "a1_man1l", "a1_man1r", "a1_man2l", "a1_man2r", "a1_man3l", "a1_man3r";
+	setarray $@A1WaypointX, 80, 372, 86, 25, 214, 34, 36, 44, 281, 160, 46, 372, 44, 351, 42, 72, 84, 268, 127, 127,
+		124, 124, 80, 80;
+	setarray $@A1WaypointY, 74, 204, 374, 205, 195, 73, 162, 19, 19, 38, 288, 204, 38, 313, 240, 36, 38, 56, 20, 20, 28,
+		28, 27, 27;
 	end;
 
 // The camp's cave opens once the account has been in the Moonlit Hollows.
@@ -587,6 +692,12 @@ a1_fild06,42,240,4	duplicate(Waypoint)	Waypoint#14	1_JOURNEY_STONE_F,3,3
 a1_fild07,72,36,4	duplicate(Waypoint)	Waypoint#15	1_JOURNEY_STONE_F,3,3
 a1_fild08,84,38,4	duplicate(Waypoint)	Waypoint#16	1_JOURNEY_STONE_F,3,3
 a1_fild09,268,56,4	duplicate(Waypoint)	Waypoint#17	1_JOURNEY_STONE_F,3,3
+a1_man1l,133,20,4	duplicate(Waypoint)	Waypoint#18	1_JOURNEY_STONE_D,3,3
+a1_man1r,133,20,4	duplicate(Waypoint)	Waypoint#19	1_JOURNEY_STONE_D,3,3
+a1_man2l,131,28,4	duplicate(Waypoint)	Waypoint#20	1_JOURNEY_STONE_D,3,3
+a1_man2r,131,28,4	duplicate(Waypoint)	Waypoint#21	1_JOURNEY_STONE_D,3,3
+a1_man3l,87,27,4	duplicate(Waypoint)	Waypoint#22	1_JOURNEY_STONE_D,3,3
+a1_man3r,87,27,4	duplicate(Waypoint)	Waypoint#23	1_JOURNEY_STONE_D,3,3
 
 //===== Prontera =============================================
 

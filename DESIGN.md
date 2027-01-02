@@ -979,6 +979,20 @@ to the next, so a new player always knows where to go and never has to look up a
   (act4_blows.txt), or nobody could step away from it. And a script that shortens a monster's attack delay (UMOB_ADELAY)
   shortens its attack motion (UMOB_AMOTION) as much: the engine never lets the delay go below the motion, and a third of
   our monsters would get no faster, or only a little.
+- Gloamhaven Manor (#269, levels 38 to 48) is Act 1's dungeon for whoever has beaten the Moonlit Lady (achievement
+  290003). Each of its three floors is two maps on one plan, the Living house on the night of the wedding and the Ruined
+  one of today (a1_man1l to a1_man3r). The Gloaming Mirror (item 60955, gloam_house.txt) moves whoever uses it to the
+  same spot in the other one, or to an open cell within 3, every 10 seconds. That's the way around: doors that are
+  locked in one house are broken in the other, and every floor takes four looks (deploy/test_manor.py counts them). Fly
+  Wings don't work there, and every floor has a waypoint in both houses. Echoes follow a player through, and the elites,
+  Mirrored, step through by themselves. gloam_hall.txt has the guests, Butler Graves and the dinner, gloam_wings.txt the
+  music and Gnasher, gloam_chapel.txt the choir and Lord Corvin Vane, and act4_blows.txt everybody's big blows.
+- The Lady's Debt (91133 to 91141, gloam_debt.txt) leads there, across all of Act 1. Nothing in it needs a monster
+  that's alive, a boss or a clock. Two of its parts are nights of one player's own, solo instances on copies of two maps
+  (gloam_night.txt): a1_run, the road past Lord Vane's lanterns, and a1_wed, the wedding. In both nobody fights, so they
+  play the same at level 40 and 275. #GloamLegacy has a bit for each of the quests that pay the account. The manor is a
+  region of its own on Map Stars (25, last of all), so mastering Act 1 doesn't wait on it, and a part of its own for the
+  Ghostwriter (16), for 2,000,000 zeny.
 - The Glassfall (#191) is Act 2's second part, for third classes at levels 112 to 125, built like Emberfall. When the
   Valkyrie Queen fell, the forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats (levels
   112 to 115) and the Glasstorm Wastes (116 to 118) are Sunscorch Flats and the Windswept Wastes where it fell, with
@@ -2620,14 +2634,14 @@ in depth; a few starting points:
   and side quests, he finishes what another character has left of them, at any level, for up to 1,000,000 zeny for each
   act up to that one. The daily quests don't count. The areas that only open once the Valkyrie Queen is beaten are parts
   of their own, 6 to 11 (Emberfall to the Forge's Heart), for whoever has beaten her, so an act doesn't cost a new
-  character what they pay. Finishing Act 5 counts as beating her, as one of the account's characters has already. In
-  Selvage he writes 12 to 15: the Unmade with the World Root's one quest and the Proving Hall's, the Standstill, the
-  Vacancy and the Last Anvil. A part waits for the quest of the part before that its own story needs first. The
-  change to a fourth class (95030), Your Name Here (90622) and As Meant (99023) aren't part of any. The price falls with
-  the quests that are done already.
-  The character gets what those quests open and the permanent boons they give, but not what they pay, and choices are
-  settled the first way they can go. Act 3's seals (the Open Ledger, `A3Seals`) stay as they are, so a character that
-  still misses one of the first six loses the title Paper Trail.
+  character what they pay. Finishing Act 5 counts as beating her, as one of the account's characters has already. Part
+  16 is Gloamhaven Manor, for whoever has beaten the Moonlit Lady. In Selvage he writes 12 to 15: the Unmade with the
+  World Root's one quest and the Proving Hall's, the Standstill, the Vacancy and the Last Anvil. A part waits for the
+  quest of the part before that its own story needs first. The change to a fourth class (95030), Your Name Here (90622)
+  and As Meant (99023) aren't part of any. The price falls with the quests that are done already. The character gets
+  what those quests open and the permanent boons they give, but not what they pay, and choices are settled the first way
+  they can go. Act 3's seals (the Open Ledger, `A3Seals`) stay as they are, so a character that still misses one of the
+  first six loses the title Paper Trail.
 - Paragon, shown to players as Ascendancy since #184 (npc/custom/paragon.txt, ENDGAME.md section 4): from base level
   99 on a third or fourth class, or a Kagerou, Oboro, Rebellion or Summoner, every two base levels past 99 give a
   Paragon level (#171), up to 50 at base 199, or 88 at base 275 on a fourth class (#184). Each level is a point on a

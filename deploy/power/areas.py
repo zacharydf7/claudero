@@ -49,6 +49,9 @@ BOSS_ROOMS = {'a6_end': 'a6_anvil'}
 REF_LEVELS = CURVE_LEVELS
 NEAR = 3
 ACT_MAP = re.compile(r'^a\d_(?!rift)')
+# Gloamhaven Manor's floors, twice over: six maps of the same few levels would bend the curve, and with it every
+# Waystone's monsters, for one dungeon. They only read their power from it.
+NOT_FITTED = re.compile(r'^a1_man\d[lr]$')
 SPAWN = re.compile(r'^([\w@-]+),\d+,\d+(?:,\d+,\d+)?\t(?:boss_)?monster\t[^\t]*\t(\d+),(\d+)', re.M)
 
 
@@ -200,7 +203,7 @@ def main():
 
     needed = {name: map_sides(sides, split) for name, (_, _, sides) in maps.items()}
     acts = [(math.log(level), math.log(max(needed[name])), 1) for name, (level, _, _) in maps.items()
-            if ACT_MAP.match(name)]
+            if ACT_MAP.match(name) and not NOT_FITTED.match(name)]
     log_c, p = fit_line(acts)
     for room, before in BOSS_ROOMS.items():
         maps[room], needed[room] = maps[before], needed[before]

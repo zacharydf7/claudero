@@ -1,5 +1,5 @@
 # Fallowfield Farms
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild05
 
 The lakeside farm having a bad season, step by step: all four parts of A Bad Season, every side quest, the Harvest Raid, and
@@ -146,7 +146,7 @@ Incubator that hatches it.
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 204, 19, at 85, 277, at 257, 221 or at 26, 56 (in the south woods, near Rook's camp).
+At 24, 36, at 227, 315, at 85, 209 or at 192, 49.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

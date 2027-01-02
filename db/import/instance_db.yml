@@ -554,6 +554,23 @@ Body:
       Map: a4_heir
       X: 192
       Y: 60
+  - Id: 174
+    # The Lady's Debt (npc/custom/gloam_night.txt, #269): the road east, and the wedding
+    Name: Bran's Last Night
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a1_run
+      X: 42
+      Y: 201
+  - Id: 175
+    Name: The Midnight Wedding
+    TimeLimit: 0
+    IdleTimeOut: 300
+    Enter:
+      Map: a1_wed
+      X: 79
+      Y: 43
   - Id: 68
     # The official Thor Military Base, with a run of ours (npc/custom/thor_base.txt, #312). Its map is the official one.
     TimeLimit: 0

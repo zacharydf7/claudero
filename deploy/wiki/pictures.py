@@ -168,6 +168,11 @@ PLACES = {
     'einherjar-sigrun': ('einherjar_people', 'Sigrun#ef0'), 'ember-sigrun': ('ember_people', 'Sigrun#er'),
     'ember-oswin': ('ember_people', 'Oswin'), 'ember-perrin': ('ember_people', 'Perrin#eh1'),
     'ember-tova': ('ember_people', 'Tova'),
+    'gloam-pellam': ('gloam_debt', 'Pellam'), 'gloam-cuthbert': ('gloam_debt', 'Cuthbert#gd'),
+    'gloam-ancel': ('gloam_debt', 'Brother Ancel#gm'), 'gloam-winifred': ('gloam_debt', 'Winifred Lowe#gm'),
+    'gloam-dorothea': ('gloam_debt', 'Dorothea#gm'),
+    'gloam-isolde': ('gloam_people', 'Isolde#gl'), 'gloam-rowan': ('gloam_people', 'Rowan#gw'),
+    'gloam-winifred2': ('gloam_people', 'Winifred Lowe#gr'), 'gloam-jasper': ('gloam_people', 'Jasper#gh'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -267,6 +272,10 @@ def pictures():
     all_of['einherjar-ottar'] = wild('a5_forge', 147, 130, '30862')
     all_of['einherjar-warlord'] = wild('a5_forge', 140, 212, '30858')
     all_of['einherjar-queen'] = wild('a5_dun04', 48, 54, '30857')
+    all_of['gloam-wolf'] = wild('a1_fild03', 206, 212, '30880')
+    all_of['gloam-graves'] = wild('a1_man1l', 198, 64, '31837')
+    all_of['gloam-gnasher'] = wild('a1_man2r', 62, 30, '31838')
+    all_of['gloam-vane'] = wild('a1_man3l', 72, 142, '31839')
     all_of['ember-weaver'] = wild('a1_ember01', 256, 272, '1100')
     all_of['ember-tusker'] = wild('a1_ember01', 258, 62, '1310')
     all_of['ember-regent'] = wild('a1_ember02', 104, 199, '20678')

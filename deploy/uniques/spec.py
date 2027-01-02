@@ -8439,6 +8439,61 @@ for (.@i = 0; .@i < .@n; .@i++)
         ('Every 4th Fire Rain ends with Round Trip Lv 5 around you', on_skills(['RL_FIRE_RAIN'])),
     ], step='every 3rd', event=every(61897, 4, 3, 'uniquecast "RL_R_TRIP", 5, getcharid(3);'), exclusive=True,
         look=13158),
+    # Gloamhaven Manor (#269): Vane drops the rapier and the shard, Butler Graves the bell and Gnasher the whistle. Isolde
+    # leaves one of the three lockets to whoever ends the wedding (npc/custom/gloam_people.txt).
+    Unique(61898, "Vane's Rapier", 1126, 48, [], 'He salutes with it first. Afterward he says you moved.', [
+        ('CRIT +10', 'bonus bCritical,10;'),
+        ('Damage against Demi-Human monsters +10%', 'bonus2 bAddRace,RC_DemiHuman,10;'),
+        ('Attacks have a 10% chance that his shadow strikes, too, from behind (Back Stab Lv 5)',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], [(3, 9, 18), (4, 9, 18), (17, 40, 80)], event='uniquecast "RG_BACKSTAP", 5;', exclusive=True, look=1110),
+    Unique(61899, 'Shard of the Gloaming Mirror', 2104, 48, [], 'It has an edge where somebody tried to see the rest.', [
+        ('Damage taken from Ghost attacks -15%', 'bonus2 bSubEle,Ele_Ghost,15;'),
+        ("When you're hit, a 10% chance that it looks back: for 5 seconds damage taken is 10% lower, and melee attackers take "
+         '40% of their damage themselves', 'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+        ('The Gloaming Mirror works again after 5 seconds instead of 10', None),
+    ], [(5, 7, 14), (20, 30, 45), (9, 7, 14)],
+        event='''bonus_script "{ bonus bShortWeaponDamageReturn,40; bonus2 bSubClass,Class_All,10; }", 5, 1|8|1024, 1;
+specialeffect2 EF_GUARD;''', exclusive=True, look=2114),
+    Unique(61900, 'Midnight Bell', 2613, 44, [], 'Every guest in the house knows it, and nobody has ever been glad to hear it.', [
+        ('Cast time -8%', 'bonus bVariableCastrate,-8;'),
+        ('Every 12 kills, it strikes midnight: for 8 seconds your skills cost no SP, and cast time is halved', None),
+    ], [(6, 7, 14), (7, 7, 14), (14, 6, 12)], kill='''if (++@midnightkills >= 12) {
+	@midnightkills = 0;
+	bonus_script "{ bonus bUseSPrate,-100; bonus bVariableCastrate,-50; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_SONICBLOWHIT;
+	showscript "Midnight!", getcharid(3), SELF;
+}''', exclusive=True, look=2622),
+    Unique(61901, "Houndmaster's Whistle", 2613, 44, [], "You can't hear it. That doesn't mean nobody did.", [
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10;'),
+        ('Each kill has a 12% chance to whistle up a hound that fights for you for 20 seconds, up to 2', None),
+    ], [(3, 7, 14), (4, 7, 14), (17, 25, 50)], kill='if (rand(100) < 12)\n\tcallfunc "F_UniqueSummon", "@vanehounds", 2, 1106, 20000;',
+        exclusive=True, look=6124),
+    Unique(61902, 'Locket of the Wolf', 2611, 45, [], 'His face is in it now. He looks as if somebody had just called him.', [
+        ('Ranged damage +8%', 'bonus bLongAtkRate,8;'),
+        ("Each kill has a 15% chance that you run like the warden did: for 6 seconds ranged damage +12%, and you walk faster",
+         None),
+    ], [(3, 9, 18), (4, 9, 18), (17, 40, 80)], kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus bLongAtkRate,12; bonus bSpeedRate,25; }", 6, 1|8|1024, 1;
+	specialeffect2 EF_WIND;
+}''', exclusive=True, look=2714),
+    Unique(61903, 'Locket of the Lantern', 2611, 45, [], "A lantern and a moon. It's the whole crest, with nothing broken off.", [
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ("When you're hit, a 12% chance that the house stands by you: for 6 seconds damage taken is 12% lower, and ATK is 8% "
+         'higher', 'autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(3, 9, 18), (5, 9, 18), (17, 40, 80)],
+        event='''bonus_script "{ bonus2 bSubClass,Class_All,12; bonus bAtkRate,8; }", 6, 1|8|1024, 1;
+specialeffect2 EF_GUARD;''', exclusive=True, look=2714),
+    Unique(61904, 'Locket of the Moon', 2611, 45, [], "It was never hers to command. It's yours to carry, though.", [
+        ('MATK +5%, healing skills +10%', 'bonus bMatkRate,5; bonus bHealPower,10;'),
+        ('Each kill has a 15% chance that the moon comes out: you recover 5% of your SP, and for 6 seconds cast time is 20% '
+         'lower', None),
+    ], [(6, 9, 18), (7, 9, 18), (14, 8, 16)], kill='''if (rand(100) < 15) {
+	percentheal 0, 5;
+	bonus_script "{ bonus bVariableCastrate,-20; }", 6, 1|8|1024, 1;
+	specialeffect2 EF_LIGHTSPHERE;
+}''', exclusive=True, look=2714),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -9185,6 +9240,48 @@ if (.@up)
             ("Wildfires on Emberfall Road and the walking fire in Emberfall Hollow can't hurt you, and in the Hollow's dark "
              'you see as far as with one more light', None)],
     }, jobs='nonovice', crafted=True),
+    # Gloamhaven Manor's sets (npc/custom/gloam_people.txt): Winifred sews the first, Jasper has the second taken in, and
+    # Cuthbert makes the third from what Bran left with him.
+    Set('Bridal Regalia', 45, [
+        Piece(62322, "Isolde's Veil", 2220, 'It was never torn. She took it off herself.',
+              [('INT +3', 'bonus bInt,3;')], look=2206),
+        Piece(62323, 'Bridal Gown', 2338, 'Somebody sewed the same wish into the hem forty times.',
+              [('MATK +4%', 'bonus bMatkRate,4;')]),
+        Piece(62324, 'Wilted Bouquet', 2613, 'Nobody caught it.', [('Max SP +8%', 'bonus bMaxSPrate,8;')], look=744),
+    ], {
+        2: [('MATK +4%, healing skills +5%', 'bonus bMatkRate,4; bonus bHealPower,5;')],
+        3: [('Magic attacks have a 10% chance that the vow holds: for 8 seconds cast time -30%, and after-cast delay -15%',
+             'autobonus "{}",100,1,BF_MAGIC,EVENT;')],
+    }, jobs='nonovice', crafted=True,
+        event='bonus_script "{ bonus bVariableCastrate,-30; bonus bDelayrate,-15; }", 8, 1|8|1024, 1;\nspecialeffect2 EF_LIGHTSPHERE;'),
+    Set("Groom's Finery", 45, [
+        Piece(62325, 'Vane Signet', 2613, 'It opened every door in the county but one.',
+              [('CRIT +5', 'bonus bCritical,5;')], look=2610),
+        Piece(62326, 'Wedding Tailcoat', 2303, "It's been brushed every evening for a hundred years.",
+              [('ATK +4%', 'bonus bAtkRate,4;')], look=2337),
+        Piece(62327, 'Polished Shoes', 2403, 'You could see your face in them. Somebody has.',
+              [('AGI +3', 'bonus bAgi,3;')]),
+    ], {
+        2: [('ATK +4%, CRIT +6', 'bonus bAtkRate,4; bonus bCritical,6;')],
+        3: [('Critical damage +10%', 'bonus bCritAtkRate,10;'),
+            ('Melee attacks have a 10% chance of a lunge: for 6 seconds CRIT +15, and ASPD +10%',
+             'autobonus "{}",100,1,BF_WEAPON|BF_SHORT,EVENT;')],
+    }, jobs='nonovice', crafted=True,
+        event='bonus_script "{ bonus bCritical,15; bonus bAspdRate,10; }", 6, 1|8|1024, 1;\nspecialeffect2 EF_TWOHANDQUICKEN;'),
+    Set("Warden's Kit", 45, [
+        Piece(62328, "Bran's Cloak", 2503, 'It smells of pine, and of wet dog, and of somebody who came back late.',
+              [('DEX +3', 'bonus bDex,3;')]),
+        Piece(62329, "Warden's Bracer", 2613, 'The mark of the string is still on it.',
+              [('Ranged damage +4%', 'bonus bLongAtkRate,4;')], look=2604),
+        Piece(62330, 'Wolfrun Boots', 2403, 'They know the way home. They just never went.',
+              [('FLEE +12', 'bonus bFlee,12;')], look=2405),
+    ], {
+        2: [('Ranged damage +5%, FLEE +10', 'bonus bLongAtkRate,5; bonus bFlee,10;')],
+        3: [('Damage against Brute monsters +10%', 'bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10;'),
+            ('Ranged attacks have a 10% chance that the pack runs with you: for 6 seconds ranged damage +12%, and you walk faster',
+             'autobonus "{}",100,1,BF_WEAPON|BF_LONG,EVENT;')],
+    }, jobs='nonovice', crafted=True,
+        event='bonus_script "{ bonus bLongAtkRate,12; bonus bSpeedRate,25; }", 6, 1|8|1024, 1;\nspecialeffect2 EF_WIND;'),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',
               [('STR +3', 'bonus bStr,3;')]),

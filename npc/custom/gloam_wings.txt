@@ -1,0 +1,240 @@
+//===== Gloamhaven Manor: the Wings =========================
+//= What happens on the manor's second floor (a1_man2l, the Living Wings, and a1_man2r, the Ruined Wings, #269). In the
+//= living house music plays, and every half minute it stops for a moment. Whoever still moves then is heard by every
+//= Music Box Dancer and Lady's Maid around, and whoever stands still is in step until the next time. In the ruined
+//= one, Gnasher has the kennels. He can't come through the mirror, and he hates it. The mirror itself is in
+//= gloam_house.txt.
+//============================================================
+
+-	script	GloamWings	-1,{
+OnInit:
+	.Live$ = "a1_man2l";
+	.Ruin$ = "a1_man2r";
+	// The music: it stops every .PlaysFor seconds, for .RestsFor, and it slows down .SlowsFor before. Everybody has a
+	// second to stop.
+	.PlaysFor = 30;
+	.SlowsFor = 3;
+	.RestsFor = 4;
+	setarray .Listens, 31827, 31829;
+	.Hears = 12;
+	// Gnasher, in the ruined kennels. At half his HP he calls Gnash and Bite, and takes half the damage while either of
+	// them is left. They look like him, at .PupHP percent of his HP and .PupHits percent of his attack.
+	.HomeX = 62;
+	.HomeY = 30;
+	.Strays = 24;
+	.PupHP = 15;
+	.PupHits = 60;
+	.WaitsFor = 8;	// seconds he waits where somebody left through the mirror
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (getmapusers(.Live$)) {
+		callsub S_Music;
+		callsub S_Map, .Live$;
+	}
+	if (getmapusers(.Ruin$)) {
+		callsub S_Gnasher;
+		callsub S_Map, .Ruin$;
+	}
+	end;
+
+// S_Map <map>: a second for everybody on it
+S_Map:
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			// Gnasher first: a blow rests for 6 seconds, whosever it was.
+			if (.Gnasher && .@m$ == .Ruin$)
+				callfunc "F_Blow", .Gnasher;
+			.@k = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+			for (.@j = 0; .@j < .@k; .@j++)
+				callfunc "F_Blow", .@gids[.@j];
+		}
+		detachrid;
+	}
+	return;
+
+//===== The music ============================================
+// S_Music: a second of it. .Beat counts from one stop to the next.
+S_Music:
+	.Beat++;
+	if (.Beat == .PlaysFor - .SlowsFor) {
+		callsub S_Tell, "The music slows down...";
+		return;
+	}
+	if (.Beat < .PlaysFor)
+		return;
+	if (.Beat >= .PlaysFor + .RestsFor) {
+		.Beat = 0;
+		callsub S_InStep;
+		return;
+	}
+	.@n = getmapunits(BL_PC, .Live$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (.Beat == .PlaysFor) {
+			@gloamloud = false;
+			dispbottom "The music stops. Don't move.", 0xFFDD88;
+			specialeffect2 EF_SILENCEATTACK;
+		} else if (.Beat > .PlaysFor + 1 && Hp > 0 && (.@x != @gloamx || .@y != @gloamy))
+			callsub S_Heard;
+		@gloamx = .@x;
+		@gloamy = .@y;
+		detachrid;
+	}
+	return;
+
+// S_Tell <text>: to everybody in the living wings
+S_Tell:
+	.@n = getmapunits(BL_PC, .Live$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		dispbottom getarg(0), 0xFFDD88, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	return;
+
+// S_Heard: everything that listens around the attached player comes for them, once a stop.
+S_Heard:
+	if (@gloamloud)
+		return;
+	@gloamloud = true;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@k = getareaunits(BL_MOB, .@m$, .@x - .Hears, .@y - .Hears, .@x + .Hears, .@y + .Hears, .@gids);
+	for (.@i = 0; .@i < .@k; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (inarray(.Listens, .@mob[UMOB_MOBID]) < 0 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		unitattack .@gids[.@i], playerattached();
+		.@heard++;
+	}
+	if (.@heard)
+		dispbottom "Every head around you turns. When the music stops, stand still until it starts again.", 0xFF8866;
+	return;
+
+// Somebody ($@GloamLoud) has killed something in the living wings: in the silence, that's loud, too.
+OnLoud:
+	if (.Beat <= .PlaysFor + 1 || !attachrid($@GloamLoud))
+		end;
+	callsub S_Heard;
+	end;
+
+// S_InStep: whoever stood still is in step: ATK and MATK +10% until the music stops again.
+S_InStep:
+	.@n = getmapunits(BL_PC, .Live$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0 && !@gloamloud) {
+			bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; }", .PlaysFor, 1|8|1024, 1;
+			showscript "In step: ATK and MATK +10%", .@aids[.@i], SELF;
+		}
+		detachrid;
+	}
+	return;
+
+//===== Gnasher ==============================================
+// S_Gnasher: a second of the hound
+S_Gnasher:
+	.@last = .Gnasher;
+	.Gnasher = callfunc("F_Boss", .Ruin$, 31838, .@last);
+	if (.Gnasher)
+		getunitdata .Gnasher, .@it;
+	if (.Gnasher != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.Pups = .Alone = .Waits = 0;
+	}
+	if (.@it[UMOB_HP] <= 0) {
+		.Gnasher = 0;
+		return;
+	}
+	if (.Waits) {
+		if (.Now < .Waits && !.@it[UMOB_TARGETID])
+			return;
+		.Waits = 0;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		if (++.Alone == 15 && .Pups) {
+			callfunc "F_BroodLeft", .Gnasher, true;
+			.Pups = 0;
+			setunitdata .Gnasher, UMOB_DAMAGETAKEN, 100;
+		}
+		callfunc "F_BossHome", .Gnasher, .Ruin$, .HomeX, .HomeY, .Strays;
+		return;
+	}
+	.Alone = 0;
+	if (callfunc("F_BossHome", .Gnasher, .Ruin$, .HomeX, .HomeY, .Strays))
+		return;
+	if (.Pups == 1 && !callfunc("F_BroodLeft", .Gnasher)) {
+		.Pups = 2;
+		setunitdata .Gnasher, UMOB_DAMAGETAKEN, 100;
+		unittalk .Gnasher, getunitname(.Gnasher) + " : *looks for the other two*";
+	}
+	if (.Pups || .@it[UMOB_HP] * 2 > .@it[UMOB_MAXHP])
+		return;
+	.Pups = 1;
+	setunitdata .Gnasher, UMOB_DAMAGETAKEN, 50;
+	callfunc "F_BroodCall", .Gnasher, .Ruin$, 31153, 2;
+	copyarray .@pup, $@mobid, 2;
+	setarray .@name$, "Gnash", "Bite";
+	for (.@i = 0; .@i < 2; .@i++) {
+		callfunc "F_Lesser", .@pup[.@i], 100;
+		setunitname .@pup[.@i], .@name$[.@i];
+		setunitdata .@pup[.@i], UMOB_CLASS, 31838;
+		setunitdata .@pup[.@i], UMOB_MAXHP, .@it[UMOB_MAXHP] * .PupHP / 100;
+		setunitdata .@pup[.@i], UMOB_HP, .@it[UMOB_MAXHP] * .PupHP / 100;
+		setunitdata .@pup[.@i], UMOB_ATKMIN, getmonsterinfo(31838, MOB_ATKMIN) * .PupHits / 100;
+		setunitdata .@pup[.@i], UMOB_ATKMAX, getmonsterinfo(31838, MOB_ATKMAX) * .PupHits / 100;
+		specialeffect EF_TELEPORTATION, AREA, .@pup[.@i];
+	}
+	unittalk .Gnasher, getunitname(.Gnasher) + " : *howls, in three voices*";
+	return;
+
+// Somebody went through the mirror ($@GlassBy, from $@GlassFrom$). If Gnasher was after them, he howls, and he waits
+// for them there, with every Mildew Widow around.
+OnGlass:
+	if ($@GlassFrom$ != .Ruin$ || !callfunc("F_Alive", .Gnasher))
+		end;
+	getunitdata .Gnasher, .@it;
+	if (.@it[UMOB_TARGETID] != $@GlassBy)
+		end;
+	.Waits = gettimetick(2) + .WaitsFor;
+	unittalk .Gnasher, getunitname(.Gnasher) + " : *howls at the glass*";
+	callfunc "F_WalkTo", .Gnasher, $@GlassX, $@GlassY;
+	.@n = getareaunits(BL_MOB, .Ruin$, .@it[UMOB_X] - 14, .@it[UMOB_Y] - 14, .@it[UMOB_X] + 14, .@it[UMOB_Y] + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31830 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID])
+			callfunc "F_WalkTo", .@gids[.@i], $@GlassX, $@GlassY;
+	}
+	end;
+}
+
+// Where the big blows are marked (F_Blow)
+a1_man2l,1,1,0	script	#a1_man2lline0	HIDDEN_NPC,{
+	end;
+}
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lline1	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lline2	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot0	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot1	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot2	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot3	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot4	HIDDEN_NPC
+a1_man2l,1,1,0	duplicate(#a1_man2lline0)	#a1_man2lspot5	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rline0	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rline1	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rline2	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot0	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot1	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot2	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot3	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot4	HIDDEN_NPC
+a1_man2r,1,1,0	duplicate(#a1_man2lline0)	#a1_man2rspot5	HIDDEN_NPC

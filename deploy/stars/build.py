@@ -66,6 +66,9 @@ REGIONS = dict(enumerate(('Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Lutie', 
 # Each Memory Rift's region, by its number in $@RiftPool$ (rift_maps.txt). A new rift takes the next free region, since
 # #StarRegions has a bit for each.
 RIFT_REGIONS = {1: 14, 2: 15, 3: 16, 4: 17, 5: 18, 6: 19, 7: 20, 8: 21, 9: 22, 10: 23, 11: 24}
+# Gloamhaven Manor (#269) opens in Act 1 but is for after it, so it's a region of its own, and its maps go last of all.
+MANOR, MANOR_REGION = 'a1_man', 25
+REGIONS[MANOR_REGION] = 'Gloamhaven Manor'
 # Every other area is a dungeon floor, with two chests.
 FIELDS = ('fild', 'shore', 'isle', 'ember', 'glass', 'tide', 'soul', 'coil')
 SPOTS = (4, 3)            # hiding spots for a map's first and second chest
@@ -82,7 +85,10 @@ FAR = (0.3, 0.8)          # how far out from the waypoint each chest's spots sta
 NOT_CHRONICLED = {95030, 99007, 99012, 99023}
 SPANNING_QUESTS = {91003: 'Greenwood Road', 91021: 'Emberfall Hollow', 92007: 'Windswept Wastes',
                    92011: 'Glasstorm Wastes', 93011: 'Stormtide Coast', 93012: 'Rotmire Mangrove',
-                   94007: 'Weeping Fields', 95007: "Wyrm's Roost", 99002: 'The Dusk Vale', 99024: 'Illusion of Underwater'}
+                   94007: 'Weeping Fields', 95007: "Wyrm's Roost", 99002: 'The Dusk Vale', 99024: 'Illusion of Underwater',
+                   # The Lady's Debt, which crosses all of Act 1, and the manor it ends in
+                   **dict.fromkeys(range(91133, 91141), 'The Living Hall'), 91141: 'The Living Chapel',
+                   91142: 'The Living Wings', 91143: 'The Ruined Hall', 91144: 'The Ruined Wings', 91145: 'The Ruined Chapel'}
 FLOOR = re.compile(r' F\d+$')
 TIER_LEVELS = (40, 70)    # the average monster level at which chests turn Silver, then Gold
 
@@ -122,9 +128,9 @@ def walk_steps(name, start, walls=()):
 def act_areas():
     """[(map, name, region, waypoint)] for every act area but the camps and the towns without monsters (level 0), in the
     acts' order (the region is the act's), then Lutie's (region 6), then the third-class areas a quest unlocks
-    (UNLOCKED_REGIONS). They come last so that adding one doesn't move the chests' saved spots ($StarSpot, by map index)
-    on the maps after it."""
-    areas, unlocked = [], []
+    (UNLOCKED_REGIONS), then the manor's. They come last so that adding one doesn't move the chests' saved spots
+    ($StarSpot, by map index) on the maps after it."""
+    areas, unlocked, manor = [], [], []
     for act in range(1, acts_build.ACTS + 1):
         text = (ROOT / f'npc/custom/act{act}.txt').read_text(encoding='utf-8')
 
@@ -138,11 +144,13 @@ def act_areas():
         levels = list(map(int, array('MinLevel')))
         for i, (m, n) in enumerate(zip(array('Maps$'), array('Names$'))):
             if i and levels[i]:
-                if i in locked and levels[i] >= THIRD_CLASS:
+                if m.startswith(MANOR):
+                    manor.append((m, n, MANOR_REGION, waypoints[m]))
+                elif i in locked and levels[i] >= THIRD_CLASS:
                     unlocked.append((m, n, 12 if act == 5 and levels[i] >= FORGE else UNLOCKED_REGIONS[act], waypoints[m]))
                 else:
                     areas.append((m, n, act, waypoints[m]))
-    return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked
+    return areas + [(m, n, 6, at) for m, n, at in EVENT_MAPS] + unlocked + manor
 
 
 def rift_areas():

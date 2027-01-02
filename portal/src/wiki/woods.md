@@ -1,5 +1,5 @@
 # Haunted Woods
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild04
 
 The dark woods full of the restless dead, step by step: the five quests, the Witching Hour, the Headless Horseman and the Hollow
@@ -25,6 +25,7 @@ Most people come from [Wolfrun Hills](/wiki/hills), at the west entrance, next t
 | Greenwood Road | The north, at 280, 382 |
 | The Hangman's Grove | The north, by the pond, at 113, 380 |
 | Moonlit Hollows | The east side, at 382, 290 |
+| [Gloamhaven Manor](/wiki/gloamhaven) | The gate past the graveyard, at 351, 95, once you've finished The Midnight Wedding |
 
 | Part of the woods | Where | What lives there |
 | --- | --- | --- |
@@ -171,7 +172,7 @@ At 300, 320, in the pumpkin patch, by a broken wagon. Three Lost Woodsmen may ju
 :::
 
 :::spoiler The Treasure Chest
-At 342, 84 (east of the graveyard), at 74, 330 (by the pond), at 108, 108 or at 234, 236.
+At 348, 321, at 55, 77, at 332, 58 (south of the manor's gate) or at 107, 360 (by the way to the Hangman's Grove).
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

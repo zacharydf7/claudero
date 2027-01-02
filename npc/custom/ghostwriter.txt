@@ -2,13 +2,14 @@
 //= The Ghostwriter (#338): finishes the rest of a part of the story for a character, once another one of its account has
 //= finished all of it. Parts 1 to 5 are the acts. 6 to 11 are the areas that open in their camps once the Valkyrie Queen
 //= is beaten: Emberfall, the Glassfall, the Tidefall, Soulfall, Skyfall and the Forge's Heart. 12 to 15 are what lies
-//= beyond Selvage: the Unmade as far as the World Root, the Standstill, the Vacancy and the Last Anvil. He stands with the
-//= keepers of each camp that he can write a part for (.Camp).
+//= beyond Selvage: the Unmade as far as the World Root, the Standstill, the Vacancy and the Last Anvil. 16 is Gloamhaven
+//= Manor, for whoever has beaten the Moonlit Lady. He stands with the keepers of each camp that he can write a part for
+//= (.Camp).
 //= - #ActsWritten has a bit for each part (1 << part - 1) whose main and side quests a character of the account has all
 //=   finished. It stays when that character is deleted. The daily ones don't count, and an act's own don't include the
 //=   later areas' (.Leaves).
-//= - He costs 1,000,000 zeny for each part up to and including this one (Act 2 costs 2,000,000, Emberfall 6,000,000),
-//=   less the share of the quests that the character has finished already.
+//= - He costs 1,000,000 zeny for each part up to and including this one (Act 2 costs 2,000,000, Emberfall 6,000,000), or
+//=   what .Costs says, less the share of the quests that the character has finished already.
 //= - The quests' rewards are lost, their titles too, but not the act quest's skill point and the side quest's boon
 //=   (boons.txt).
 //= - What a quest leaves up to the player, he settles the first way it can go, unless they've settled it already.
@@ -53,9 +54,10 @@ function	script	F_PartRest	{
 
 a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 	.@act = atoi(charat(strnpcinfo(4), 1));
-	if (.@act == 6 || checkquest(90404) == 2) {
+	.@later = .@act == 6 || checkquest(90404) == 2;
+	if (.@later || .@act == 1 && achievementexists(290003)) {
 		for (.@i = 1; .@i < getarraysize(.Camp); .@i++) {
-			if (.Camp[.@i] != .@act)
+			if (.Camp[.@i] != .@act || .@i > 5 && .@i < 16 && !.@later)
 				continue;
 			deletearray .@rest;
 			callfunc "F_PartRest", .@i, .@rest;
@@ -103,13 +105,12 @@ a1_camp,69,97,4	script	Ghostwriter#a1	1_M_LIBRARYMASTER,{
 			" in " + getd("$@A" + .@at + "Names$[0]") : "") : "") + ".";
 		close;
 	}
-	.@price = 1000000 * .@act * .@left / .@all;
+	.@price = (.Costs[.@act] ? .Costs[.@act] : 1000000 * .@act) * .@left / .@all;
 	mes "I know how " + .@act$ + " goes. One of yours has told me all of it, some of it twice.";
 	mes "You have ^0000FF" + .@left + " of its " + .@all + " quests^000000 left. I can write you into the rest for " +
 		"^0000FF" + callfunc("F_InsertComma", .@price) + " zeny^000000. Then you've done them, and everybody remembers it.";
 	if (.@act < 6)
-		mes "The daily ones stay yours, and I write " + .Later$[.@act] + "'s separately, for whoever's beaten the " +
-			"Valkyrie Queen.";
+		mes "The daily ones stay yours, and I write " + .Later$[.@act] + "'s separately, once you've come that far.";
 	else if (.Yours$[.@act] != "")
 		mes .Yours$[.@act];
 	next;
@@ -187,10 +188,10 @@ S_Undecided:
 	return getd(.@var$) < getd(".To" + getarg(0) + "[" + getarg(1) + "]");
 
 OnInit:
-	setarray .Later$[1], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall's and the Forge's Heart";
+	setarray .Later$[1], "Emberfall's and Gloamhaven Manor", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall's and the Forge's Heart";
 	// The parts after the acts: the area's name and its quests
 	setarray .Area$[6], "Emberfall", "the Glassfall", "the Tidefall", "Soulfall", "Skyfall", "the Forge's Heart",
-		"the Unmade", "the Standstill", "the Vacancy", "the Last Anvil";
+		"the Unmade", "the Standstill", "the Vacancy", "the Last Anvil", "Gloamhaven Manor";
 	setarray .Quests6, 91018, 91019, 91020, 91021, 91110, 91111, 91112, 91113, 91121, 91122, 91123, 91124, 91125, 91126, 91127,
 		91128, 91129, 91130, 91131, 91132;
 	setarray .Quests7, 92009, 92010, 92011, 92012, 92013, 92014, 92015;
@@ -202,7 +203,9 @@ OnInit:
 	setarray .Quests13, 90608, 90609, 90610, 90611, 90612, 90613, 90614, 99008, 99009, 99010, 99011;
 	setarray .Quests14, 90615, 90616, 90617, 90618, 90619, 90620, 90621, 99013, 99014, 99015, 99016, 99017;
 	setarray .Quests15, 90623, 90624, 90625, 90626, 90627, 90628, 90629, 99018, 99019, 99020, 99021, 99022;
-	setarray .Camp[1], 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5, 6, 6, 6, 6;	// whose camp he writes each part in
+	setarray .Quests16, 91133, 91134, 91135, 91136, 91137, 91138, 91139, 91140, 91141, 91142, 91143, 91144, 91145;
+	setarray .Camp[1], 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5, 6, 6, 6, 6, 1;	// whose camp he writes each part in
+	.Costs[16] = 2000000;	// for a part that isn't for somebody as far along as its number says
 	// The quest of the part before that this part's own story needs first, and its name
 	setarray .After[11], 95014, 95028, 90607, 90608, 90621;
 	setarray .After$[11], "Under Whose Rules", "The Last Order", "The Gnawed Heart", "Slack Water", "The Pen";
@@ -280,6 +283,7 @@ OnInit:
 		97102, 97103, 97104, 97105, 97106, 97107, 97108, 97109, 97110, 97111, 97112, 97113, 97114,
 		97115, 97116, 97117, 97118, 97119, 97120;
 	setarray .Notes15, 97121, 97122, 97123, 97124, 97125, 97126, 97127, 97128, 97129, 97130, 97131, 97132;
+	setarray .Notes16, 97144, 97145, 97146, 97147;
 	// The bound items that its quests ask for, which nobody else would take. Only Acts 1 and 2 have any.
 	setarray .Items1, 60334, 60356, 60366, 60367, 60368, 60487;
 	setarray .Items2, 60618;

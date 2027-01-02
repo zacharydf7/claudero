@@ -1,5 +1,5 @@
 # Mossgate Gardens
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild06
 
 The noble's garden, step by step: The Gardener's Folly, how to work out the five beds, both bosses, Once Around and the other
@@ -169,7 +169,7 @@ cut still count at the next bloom. You get the Costume Lady's Garland and, once 
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 335, 168, at 132, 330, at 80, 100 or at 227, 59 (near the way to Wolfrun Hills).
+At 345, 227, at 57, 86, at 129, 331 or at 254, 30.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -520,6 +520,15 @@ function	script	F_AlbAreaSets	{
 	// Drowner's Ford: a4_ford
 	callfunc "F_AlbSet", 4, "Drowner's Ford", "Exact Change", 5, 0, 0, 63588, 63077, 63078, 63084, 63085, 63589;
 	setd "$@AlbMap_a4_ford", $@AlbSets - 1;
+	// Gloamhaven Manor: a1_man1l, a1_man1r, a1_man2l, a1_man2r, a1_man3l, a1_man3r
+	callfunc "F_AlbSet", 1, "Gloamhaven Manor", "Plus One", 17, 0, 0, 63400, 63403, 63401, 63404, 63402, 63405, 63406,
+		63407, 63410, 63408, 63411, 63409, 63412, 63413, 63414, 63415, 63416, 63417, 63418, 63419;
+	setd "$@AlbMap_a1_man1l", $@AlbSets - 1;
+	setd "$@AlbMap_a1_man1r", $@AlbSets - 1;
+	setd "$@AlbMap_a1_man2l", $@AlbSets - 1;
+	setd "$@AlbMap_a1_man2r", $@AlbSets - 1;
+	setd "$@AlbMap_a1_man3l", $@AlbSets - 1;
+	setd "$@AlbMap_a1_man3r", $@AlbSets - 1;
 	// What each set gives when full, and with its boss cards (F_AlbStage), from .@first on.
 	$@AlbFull$[.@first + 0] = "+4% damage against Insects.";
 	$@AlbComplete$[.@first + 0] = "+6% damage against Insects instead.";
@@ -810,24 +819,26 @@ function	script	F_AlbAreaSets	{
 	$@AlbComplete$[.@first + 145] = "Healing items restore 15% more instead.";
 	$@AlbFull$[.@first + 146] = "Weight limit +300.";
 	$@AlbComplete$[.@first + 146] = "Weight limit +450 instead.";
+	$@AlbFull$[.@first + 147] = "-4% damage from the Ghost element.";
+	$@AlbComplete$[.@first + 147] = "-6% damage from the Ghost element instead.";
 	setarray $@AlbSBFirst[.@first], 0, 2, 4, 5, 7, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 26, 28, 29, 31,
 		32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 45, 47, 49, 51, 52, 53, 54, 55, 56, 58, 59, 60, 62, 63, 64, 65, 67,
 		68, 69, 71, 72, 73, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
 		101, 102, 103, 105, 107, 109, 111, 113, 115, 117, 118, 120, 121, 122, 123, 125, 126, 128, 130, 131, 133, 134,
 		136, 138, 140, 141, 143, 144, 146, 148, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 161, 163, 164, 166,
 		167, 168, 169, 171, 173, 175, 177, 178, 179, 180, 181, 183, 184, 185, 187, 188, 189, 191, 193, 195, 197, 199,
-		201, 203, 205;
+		201, 203, 205, 206;
 	setarray $@AlbSBCount[.@first], 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1,
 		1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1,
 		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2,
 		1, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2,
-		2, 2, 2, 2, 2, 2, 2, 1;
+		2, 2, 2, 2, 2, 2, 2, 1, 1;
 	setarray $@AlbSBForm, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2,
 		1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2,
 		1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2,
 		2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2,
 		2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1,
-		2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1;
+		2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 2;
 	setarray $@AlbSBType, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bResEff, bAddRace, bMagicAddRace, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bResEff, bSubRace, bAddMaxWeight, bSubEle, bSubEle,
 		bAddRace, bMagicAddRace, bAddEle, bMagicAddEle, bSubEle, bMaxHPrate, bAddRace, bMagicAddRace, bAddEle,
@@ -850,7 +861,7 @@ function	script	F_AlbAreaSets	{
 		bAtkRate, bMatkRate, bSubEle, bAspdRate, bAddSize, bMagicAddSize, bSubEle, bSubEle, bAddSize, bMagicAddSize,
 		bCritical, bResEff, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bAddSize, bMagicAddSize, bAddSize,
 		bMagicAddSize, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bAddRace, bMagicAddRace, bAddItemHealRate,
-		bAddItemSPHealRate, bAddMaxWeight;
+		bAddItemSPHealRate, bAddMaxWeight, bSubEle;
 	setarray $@AlbSBArg, RC_Insect, RC_Insect, RC_Plant, RC_Plant, Eff_Poison, RC_Brute, RC_Brute, Ele_Ghost, RC_Fish,
 		RC_Fish, Ele_Undead, Ele_Undead, Ele_Fire, Eff_Curse, RC_Insect, 0, Ele_Wind, Ele_Water, RC_Undead, RC_Undead,
 		Ele_Fire, Ele_Fire, Ele_Earth, 0, RC_DemiHuman, RC_DemiHuman, Ele_Poison, Ele_Poison, Ele_Poison, RC_Formless,
@@ -868,13 +879,14 @@ function	script	F_AlbAreaSets	{
 		Ele_Poison, RC_Formless, 0, 0, Ele_Ghost, Ele_Ghost, RC_Angel, RC_Angel, Ele_Neutral, Ele_Neutral, RC_Formless,
 		RC_Formless, 0, 0, Ele_Dark, 0, Size_Medium, Size_Medium, Ele_Water, Ele_Ghost, Size_Small, Size_Small, 0,
 		Eff_Bleeding, RC_Plant, RC_Plant, RC_Formless, RC_Formless, Size_Small, Size_Small, Size_Large, Size_Large,
-		RC_Demon, RC_Demon, RC_Formless, RC_Formless, RC_Fish, RC_Fish, 0, 0, 0;
+		RC_Demon, RC_Demon, RC_Formless, RC_Formless, RC_Fish, RC_Fish, 0, 0, 0, Ele_Ghost;
 	setarray $@AlbSBVal, 4, 4, 4, 4, 2000, 4, 4, 4, 4, 4, 4, 4, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 4, 4,
 		4, 4, 4, 4, 2000, 4, 4, 2, 2000, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, -3, 2, 2, 3, 3, 6, 6, 4, 4, 4, 4, 2000,
 		4, 4, 8, 8, 4, 4, 8, 8, 4, 4, 8, 8, 8, 8, 6, 6, 8, 8, 5, -4, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, -5, 5, 5, 5,
 		5, 5, 2, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 5, 5, 4, 5, 5, 4, 4, 8, 5, 5, 4, 4, 4, 5, 5, 4, 5, 5, 2, 5, 5, 4,
 		4, 5, 5, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, -3, 2000, 2, 4, 2000, 4, 5000, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-		5, 5, 4, 4, 5, 5, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 2, 2000, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 8, 8, 10, 10, 3000;
+		5, 5, 4, 4, 5, 5, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 2, 2000, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 8, 8, 10, 10, 3000,
+		4;
 	// Each regular card and its monster, for the weekly card bounties (card_bounties.txt).
 	setarray .@mob, 63801, 31117, 63803, 31119, 63804, 31120, 63807, 31123, 63810, 31126, 63811, 31127, 63812, 31128,
 		63813, 31129, 63815, 31131, 63816, 31132, 63819, 31135, 63824, 31140, 63821, 31137, 63823, 31139, 63825, 31141,
@@ -950,7 +962,9 @@ function	script	F_AlbAreaSets	{
 		63566, 31987, 63565, 31986, 63563, 31984, 63570, 31991, 63573, 31994, 63572, 31993, 63571, 31992, 63569, 31990,
 		63574, 31995, 300149, 30990, 300148, 30989, 300147, 30988, 300146, 30987, 300150, 30991, 63066, 31340, 63587,
 		31697, 63070, 31344, 63071, 31345, 63145, 31399, 63588, 31715, 63084, 31357, 63078, 31351, 63085, 31358, 63077,
-		31350;
+		31350, 63400, 31820, 63401, 31821, 63402, 31822, 63406, 31826, 63403, 31823, 63404, 31824, 63405, 31825, 63407,
+		31827, 63408, 31828, 63409, 31829, 63413, 31833, 63410, 31830, 63411, 31831, 63412, 31832, 63414, 31834, 63415,
+		31835, 63416, 31836;
 	for (.@i = 0; .@i < getarraysize(.@mob); .@i += 2)
 		$@AlbMobOf[.@mob[.@i]] = .@mob[.@i + 1];
 	freeloop(0);

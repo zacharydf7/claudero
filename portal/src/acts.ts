@@ -34,7 +34,7 @@ export interface ActQuest {
   jobs?: [number, string][];
   /** For a quest that opens a feature for the whole account, the feature's bit of #Features. */
   feature?: number;
-  /** For a quest that only opens once the Valkyrie Queen is beaten, the part of ActsData's later it's in, or 0 if none. */
+  /** For a quest that isn't part of its act, the part of ActsData's later it's in, or 0 if none. */
   later?: number;
 }
 
@@ -50,9 +50,9 @@ export interface ActRespawn {
 
 export interface ActsData {
   acts: { act: number; quests: ActQuest[]; respawns: ActRespawn[] }[];
-  /** What the Ghostwriter writes after the acts (npc/custom/ghostwriter.txt), by its number, the act it's in, and the
-   * quest that has to be finished first. */
-  later: { part: number; act: number; name: string; after?: string }[];
+  /** What the Ghostwriter writes besides the acts (npc/custom/ghostwriter.txt), by its number, the act it's in, the quest
+   * that has to be finished first, and what all of it costs, if that isn't 1,000,000 zeny times its number. */
+  later: { part: number; act: number; name: string; after?: string; cost?: number }[];
 }
 
 /** What an act is called: the one after the five is the Unmade (F_ActName in npc/custom/acts.txt). */

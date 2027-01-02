@@ -708,6 +708,98 @@ QuestInfoList[91132] = {
 	},
 	Summary = "Forgefall Crater"
 }
+-- The Lady's Debt and Gloamhaven Manor (npc/custom/gloam_debt.txt and gloam_people.txt)
+QuestInfoList[91133] = {
+	Title = "The Lady's Debt: A Face in a Locket",
+	Description = {
+		"The locket from the Moonlit Lady's court has half a crest in it. Show it to Pellam, by the camp's green on Greenwood Road (52, 86). The same crest was carved on 3 things along that road: a milestone in the south, where the trees give up, a signpost that the monkeys keep on a rock in the north, and a stone at the far end of the old bridge. They aren't marked on your map: Pellam wants you to look. Then put the pieces in order for him."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91134] = {
+	Title = "The Lady's Debt: The Last Guests",
+	Description = {
+		"Cuthbert keeps a gate past the graveyard, in the southeast of the Haunted Woods (348, 88), and he wants to see an invitation. Get a quarter of it from each of the 4 guests on the road, who are marked on your minimap: carry a light from the graveyard (318, 90) to Wilfred without being hit, dance 8 steps with Cora, find Ludo's other glove, and sit with Prudence for 45 quiet seconds. Then return to Cuthbert."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91135] = {
+	Title = "The Lady's Debt: What Cuthbert Saw",
+	Description = {
+		"Listen to Cuthbert tell about the wedding (348, 88). He says 6 things, and 3 of them can't be true. Show him what proves it: the invitation, the crest or the locket. Showing him the wrong thing costs nothing."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91136] = {
+	Title = "The Lady's Debt: The White Wolf",
+	Description = {
+		"Howl at the standing stone by the tarn in Wolfrun Hills (212, 214), and follow the white wolf to Bran's grave in the west (36, 202). It waits when you fall behind, and if you lose it, howl again. Read what's under the stone, and open the locket there. It shows you Bran's last night: keep out of the lanterns' light all the way east, and click the wolf when you need the men to look away."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91137] = {
+	Title = "The Lady's Debt: Under the Shrine",
+	Description = {
+		"Find Brother Ancel at the Broken Shrine in the Mirefen (306, 78). Open the locket in the dark water next to it (320, 70), and answer as Lord Vane did. Then stand on the lit stones while the water comes up, 3 times, and talk to Brother Ancel."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91138] = {
+	Title = "The Lady's Debt: Something Old",
+	Description = {
+		"Get what the bride had. The veil's in Mossgate Gardens: plant Winifred Lowe's 5 seed beds (116, 276), put your foot on each seed when it jumps out, and keep the Nutthieves off the beds for 45 seconds. The cake's from Fallowfield Farms: find the 4 things in Dorothea's riddles (226, 262). Then bring both to Cuthbert in the Haunted Woods (348, 88)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91139] = {
+	Title = "The Lady's Debt: Three Shards",
+	Description = {
+		"Find the 3 pieces of the mirror from the manor's hall. One's in the Rotwood Den, beside something that's asleep (99, 88): go a step or two at a time, and stand still in between. One's in Spore Hollow (164, 271), among 4 mushrooms that look like it, and a mirror never gets your name right. One's on the black ice in Adderstone Gulch: push off from stone to stone, starting by the west shore (208, 74). Then return to Cuthbert in the Haunted Woods (348, 88)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91140] = {
+	Title = "The Lady's Debt: The Midnight Wedding",
+	Description = {
+		"Look into the glass by the gate (356, 91), and you're standing in the night of the wedding. Take the key from its hook there (346, 92), look into the glass again, and open the gate (351, 95). Then go to the wedding as Isolde: walk up the aisle when the guests sit back, answer Brother Ancel what she'd have answered, and stay on your feet for 12 strokes of the clock. Then talk to Cuthbert (348, 88)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91141] = {
+	Title = "The Lady's Debt: Till Death",
+	Description = {
+		"Defeat Lord Corvin Vane at the altar of Gloamhaven Manor, on its top floor (80, 144). He crosses from one chapel to the other every 30 seconds, and his shadow shows where he comes out: follow him with the Gloaming Mirror, or he heals. If he isn't there, read from the open book next to the altar. Then go to the chapel's porch (80, 26)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91142] = {
+	Title = "The Bride's Room",
+	Description = {
+		"Find what Isolde wrote about Rowan. The key hangs at the end of the servants' passage in the Ruined Wings (236, 146), the desk is in the bride's room in the Living Wings (206, 142), and the rest of the page is up the chimney of the same room in the Ruined Wings (192, 123). Then return to Rowan in the Living Wings (112, 24)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91143] = {
+	Title = "A Garden Again",
+	Description = {
+		"Plant the 6 flower beds in the garden in the northwest of the Hall. Water a bed in the Living Hall, use the Gloaming Mirror, and plant it in the Ruined Hall within 40 seconds. Then return to Winifred Lowe in the Ruined Hall (140, 34)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91144] = {
+	Title = "Every Lock in the House",
+	Description = {
+		"Defeat Butler Graves in the dining room of the Living Hall (198, 82) for his keys. If he isn't there, ring the bell pull by the head of the table (206, 82). Then open the 4 strongboxes in the living house, in rooms without a door: the cellar (234, 30) and the glasshouse (198, 200) in the Hall, the kennels in the Wings (62, 30), and the sacristy in the Chapel (130, 150). Use the Gloaming Mirror to get in. Then return to Jasper in the Living Hall (140, 34)."
+	},
+	Summary = "Gloamhaven Manor"
+}
+QuestInfoList[91145] = {
+	Title = "Two Letters",
+	Description = {
+		"Take Isolde's letter to Bran's grave in the west of Wolfrun Hills (36, 202), and put it under the top stone. Then return to Isolde in the porch of Gloamhaven Manor's chapel (80, 26)."
+	},
+	Summary = "Gloamhaven Manor"
+}
 QuestInfoList[91013] = {
 	Title = "The Last Shift: Laid to Rest",
 	Description = {
@@ -4719,6 +4811,54 @@ QuestInfoList[97143] = {
 		"- Where she scratches: \"One gold scale, as wide as a shield. It's still warm.\""
 	},
 	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[97144] = {
+	Title = "Notes: The Crest",
+	Description = {
+		"What's left of the crest on Greenwood Road, as you found it.",
+		"- The milestone: \"What's left is a moon, lying on its back with both horns up. The stone's broken off right under it, through the tops of some letters.\"",
+		"- The signpost: \"Under some apple cores there's the top of a shield: a lantern, burning. Below that the board's snapped, and at the break two points stick up, like horns.\"",
+		"- The bridge: \"For whoever's behind.\"",
+		"- And on the bridge: \"There's nothing below them but the river.\""
+	},
+	Summary = "The Lady's Debt"
+}
+QuestInfoList[97145] = {
+	Title = "Notes: Cuthbert's Wedding",
+	Description = {
+		"What Cuthbert says about the wedding, and what you have that says otherwise.",
+		"- Cuthbert: \"It was a noon wedding. All decent weddings are. The sun was out, and there were larks.\"",
+		"- Cuthbert: \"The old master stood right there, and he counted the carriages.\"",
+		"- Cuthbert: \"It was Lord Vane's own house, and his own gate. He had it built for her.\"",
+		"- Cuthbert: \"I stood here the whole night with my lantern. I never left.\"",
+		"- Cuthbert: \"And she was happy. Anybody could see that.\"",
+		"- The invitation: \"...the pleasure of your company, at midnight...\"",
+		"- The crest: \"There's a lantern in it, and under the lantern a moon.\"",
+		"- The locket: \"She's laughing, at somebody who isn't in the picture.\"",
+		"- The back of the locket: \"to B., who keeps the wolves.\""
+	},
+	Summary = "The Lady's Debt"
+}
+QuestInfoList[97146] = {
+	Title = "Notes: Bran's Journal",
+	Description = {
+		"What Isolde told Bran, from his journal.",
+		"- \"She says that if they ever ask whether she came of her own will, she'll say, 'I was fetched.'\"",
+		"- \"I asked her what she'd bring to a house, if it were hers. She said, 'A light, for whoever's behind me.'\"",
+		"- \"She won't say 'till death.' She says that it's a stupid thing to promise anybody. She says, 'Till morning.' Every night.\""
+	},
+	Summary = "The Lady's Debt"
+}
+QuestInfoList[97147] = {
+	Title = "Notes: Dorothea's Cake",
+	Description = {
+		"The 4 things that go into the cake, the way that Dorothea says them.",
+		"- \"One's shouted about every morning, and it isn't the one who made it that shouts.\"",
+		"- \"One went in gold and came out white, and it's been holding its breath in a sack since.\"",
+		"- \"One has its hat on, and it's been waiting by the road since before you got up.\"",
+		"- \"And one's from a house where everybody works, and nobody likes a visitor.\""
+	},
+	Summary = "The Lady's Debt"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

@@ -667,3 +667,35 @@ achievement_tbl[290043] = {
 	reward = { title = 1142 },
 	score = 20
 }
+
+-- The title for The Midnight Wedding (npc/custom/gloam_debt.txt)
+achievement_tbl[290044] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Uninvited Guest",
+	content = {
+		summary = "You were at the wedding, and nobody had asked you.",
+		details = "Finish The Lady's Debt up to The Midnight Wedding for Cuthbert in the Haunted Woods."
+	},
+	resource = { [1] = { text = "Finish The Midnight Wedding" } },
+	reward = { title = 1143 },
+	score = 20
+}
+
+-- The title for Two Letters (npc/custom/gloam_people.txt)
+achievement_tbl[290045] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Witness",
+	content = {
+		summary = "Somebody had to see it, and it was you.",
+		details = "Finish Two Letters for Isolde in Gloamhaven Manor."
+	},
+	resource = { [1] = { text = "Finish Two Letters" } },
+	reward = { title = 1144 },
+	score = 20
+}

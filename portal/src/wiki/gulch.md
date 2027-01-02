@@ -1,5 +1,5 @@
 # Adderstone Gulch
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild07
 
 The frozen canyon, step by step: The Cooling Springs, where to warm up, the Whiteout and its twelve travelers, Whiteface,
@@ -161,7 +161,7 @@ with the Pet Incubator that hatches it.
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 54, 197, at 219, 55, at 258, 246 or at 174, 166.
+At 35, 210, at 237, 58, at 210, 266 or at 155, 153.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

@@ -193,8 +193,8 @@ Wear all three for 5% more damage against Insects, or 10% when all three are set
 ## What's hidden here
 
 :::spoiler The Treasure Chests
-- One is at 162, 18 (by the way out to the hills), at 103, 171, at 22, 75 or at 122, 83.
-- The other is at 147, 51, at 189, 34 or at 178, 52.
+- One is at 161, 20 (by the way out to the hills), at 103, 171, at 36, 72 or at 141, 107.
+- The other is at 147, 51, at 193, 29 or at 169, 42.
 
 They move between these spots at midnight, and fill again. Each takes a Bronze Key.
 :::

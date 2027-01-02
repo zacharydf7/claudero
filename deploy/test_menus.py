@@ -116,6 +116,10 @@ class MenuTests(unittest.TestCase):
                                  'select(), prompt() and menu split options on every colon; write " - " instead '
                                  'of ": " in option text')
 
+    def test_item_names_should_have_no_colon_when_a_menu_can_list_them(self):
+        text = (ROOT / 'db/import/item_db.yml').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'^    Name: (.*:.*)$', text, re.M), [])
+
 
 if __name__ == '__main__':
     unittest.main()

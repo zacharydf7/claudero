@@ -7,7 +7,9 @@ OnInit:
 		"evermore_a1_moonlit_hollows", "evermore_a1_moonlit_hollows", "evermore_a1_moonlit_hollows",
 		"evermore_a1_moonlit_lady", "evermore_a1_emberfall_road", "evermore_a1_emberfall_hollow",
 		"evermore_a1_forgefall_crater", "evermore_a1_fallowfield_farms", "evermore_a1_mossgate_gardens",
-		"evermore_a1_adderstone_gulch", "evermore_a1_mirefen", "evermore_a1_hangmans_grove";
+		"evermore_a1_adderstone_gulch", "evermore_a1_mirefen", "evermore_a1_hangmans_grove",
+		"evermore_a1_living_house", "evermore_a1_ruined_house", "evermore_a1_living_house", "evermore_a1_ruined_house",
+		"evermore_a1_living_house", "evermore_a1_ruined_house";
 	setarray $@BandTune2$[0], "evermore_a2_dunewatch", "evermore_a2_sunscorch_flats", "evermore_a2_embalmers_crypt",
 		"evermore_a2_chittering_canyon", "evermore_a2_burrow", "evermore_a2_burrow", "evermore_a2_windswept_wastes",
 		"evermore_a2_mirage_oasis", "evermore_a2_valley_of_kings", "evermore_a2_sun_kings_descent",

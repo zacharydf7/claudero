@@ -48,6 +48,10 @@ OnInit:
 	setarray .Cost31172, 60072, 20;	// Crypt Warden
 	// a1_dun04: Lacquer Shard
 	setarray .Cost31001, 60074, 20;	// Moonlit Lady
+	// Gloamhaven Manor (a1_man1l to a1_man3r): Crystal Flute Shard, Moth-Eaten Lapel, Mirror Fragment
+	setarray .Cost31837, 60956, 20;	// Butler Graves
+	setarray .Cost31838, 60963, 20;	// Gnasher
+	setarray .Cost31839, 60958, 25;	// Lord Corvin Vane
 	// Emberfall (a1_ember01 to 03): Smoldering Hide, Slag Chitin, Soulfire Spore, Kindled Wing, Blazeroot Fiber,
 	// Forge Heartcoal
 	setarray .Cost31498, 60402, 20;	// Slag Tusker

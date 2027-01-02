@@ -3943,4 +3943,12 @@ a4_heir.rsw#a4_dun04.rsw#
 a4_heir.gat#a4_dun04.gat#
 a4_heir.gnd#a4_dun04.gnd#
 유저인터페이스\map\a4_heir.bmp#유저인터페이스\map\a4_dun04.bmp#
+a1_run.rsw#a1_fild03.rsw#
+a1_run.gat#a1_fild03.gat#
+a1_run.gnd#a1_fild03.gnd#
+유저인터페이스\map\a1_run.bmp#유저인터페이스\map\a1_fild03.bmp#
+a1_wed.rsw#a1_man3l.rsw#
+a1_wed.gat#a1_man3l.gat#
+a1_wed.gnd#a1_man3l.gnd#
+유저인터페이스\map\a1_wed.bmp#유저인터페이스\map\a1_man3l.bmp#
 // --- End of custom maps ---

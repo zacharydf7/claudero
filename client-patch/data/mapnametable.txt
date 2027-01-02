@@ -1897,4 +1897,6 @@ a6_tale.rsw#Illusion of Underwater#
 a4_moor.rsw#Cauldron Moor#
 a4_ford.rsw#Drowner's Ford#
 a4_heir.rsw#Pale Throne: The Bearer#
+a1_run.rsw#Bran's Last Night#
+a1_wed.rsw#The Midnight Wedding#
 // --- End of custom maps ---

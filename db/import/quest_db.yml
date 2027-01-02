@@ -512,6 +512,39 @@ Body:
     Title: Overdone
   - Id: 91132
     Title: Grounded
+  # The Lady's Debt and Gloamhaven Manor (npc/custom/gloam_debt.txt and gloam_people.txt)
+  - Id: 91133
+    Title: "The Lady's Debt: A Face in a Locket"
+  - Id: 91134
+    Title: "The Lady's Debt: The Last Guests"
+  - Id: 91135
+    Title: "The Lady's Debt: What Cuthbert Saw"
+  - Id: 91136
+    Title: "The Lady's Debt: The White Wolf"
+  - Id: 91137
+    Title: "The Lady's Debt: Under the Shrine"
+  - Id: 91138
+    Title: "The Lady's Debt: Something Old"
+  - Id: 91139
+    Title: "The Lady's Debt: Three Shards"
+  - Id: 91140
+    Title: "The Lady's Debt: The Midnight Wedding"
+  - Id: 91141
+    Title: "The Lady's Debt: Till Death"
+    Targets:
+      - Mob: A1_LORD_CORVIN_VANE
+        Count: 1
+  - Id: 91142
+    Title: The Bride's Room
+  - Id: 91143
+    Title: A Garden Again
+  - Id: 91144
+    Title: Every Lock in the House
+    Targets:
+      - Mob: A1_BUTLER_GRAVES
+        Count: 1
+  - Id: 91145
+    Title: Two Letters
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031
@@ -1965,6 +1998,14 @@ Body:
     Title: "Notes: The Crew's Tags"
   - Id: 97143
     Title: "Notes: What Hurt Stormwing"
+  - Id: 97144
+    Title: "Notes: The Crest"
+  - Id: 97145
+    Title: "Notes: Cuthbert's Wedding"
+  - Id: 97146
+    Title: "Notes: Bran's Journal"
+  - Id: 97147
+    Title: "Notes: Dorothea's Cake"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

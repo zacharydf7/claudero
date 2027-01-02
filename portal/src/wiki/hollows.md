@@ -1,5 +1,5 @@
 # Moonlit Hollows
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_dun01, a1_dun02, a1_dun03, a1_dun04
 
 The flooded caves under the Haunted Woods, floor by floor: all four quests of the Moonlit Vigil, the six side quests, the
@@ -230,8 +230,8 @@ There are two chests on each floor. They move between their spots at midnight, a
 :::
 
 :::spoiler Floor 4
-- One at 52, 246, at 254, 88, at 20, 70 or at 225, 238.
-- One at 113, 228, at 80, 211 or at 87, 260.
+- One at 59, 248, at 254, 88, at 20, 70 or at 150, 161.
+- One at 118, 234, at 244, 247 or at 36, 218.
 :::
 
 ## The monsters' tricks

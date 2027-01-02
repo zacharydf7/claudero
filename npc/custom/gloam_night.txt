@@ -1,0 +1,526 @@
+//===== The Lady's Debt: two nights ==========================
+//= What the locket shows in The Lady's Debt (#269, gloam_debt.txt), each in a place of the player's own:
+//= - Bran's Last Night (a1_run, a copy of Wolfrun Hills): the road east with Isolde, past Lord Vane's men and their
+//=   lanterns, in three stretches. Being seen takes them back to where the stretch began. The white wolf's howl turns
+//=   every lantern away for a few seconds.
+//= - The Midnight Wedding (a1_wed, a copy of the Living Chapel): up the aisle between guests who won't let go, what
+//=   Isolde answers at the end of it, and then twelve strokes of the clock with what Lord Vane becomes when she won't
+//=   say it.
+//= Neither has anything to fight, and both do the same to a character of level 40 and of level 275. Everything's
+//= counted in half seconds. They start and end by themselves, and somebody who leaves starts over at the grave or at
+//= the gate.
+//============================================================
+
+a1_run	mapflag	loadevent
+a1_run	mapflag	noteleport
+a1_run	mapflag	nomemo
+a1_run	mapflag	nosave	SavePoint
+a1_run	mapflag	nobranch
+a1_run	mapflag	nopenalty
+a1_wed	mapflag	loadevent
+a1_wed	mapflag	noteleport
+a1_wed	mapflag	nomemo
+a1_wed	mapflag	nosave	SavePoint
+a1_wed	mapflag	nobranch
+a1_wed	mapflag	nopenalty
+
+// F_NightStart "<instance>": sends the attached player into a new copy of one of the two nights. $@NightOf has the last
+// ones, two for each character, and whoever left one before its end starts over.
+function	script	F_NightStart	{
+	.@k = getcharid(0) * 2 + (getarg(0) == "The Midnight Wedding");
+	if (instance_live_info(ILI_MODE, $@NightOf[.@k]) == IM_NONE)
+		instance_destroy $@NightOf[.@k];
+	.@id = instance_create(getarg(0), IM_NONE, getcharid(0));
+	$@NightOf[.@k] = .@id;
+	if (.@id <= 0 || instance_enter(getarg(0), -1, -1, getcharid(0), .@id) != IE_OK)
+		dispbottom "Nothing happens. Try again in a moment.", 0xFFAA66;
+	return;
+}
+
+//===== Bran's Last Night ====================================
+a1_run,1,1,0	script	Night#rn	HIDDEN_NPC,{
+	end;
+
+OnInit:
+	// Where each stretch of the road begins, and the last one ends. Whoever's farther from it than .Low or .High is in
+	// among the dogs. The lanterns of the second and third get that far too, so nobody walks past them along the edge.
+	setarray .FromX, 42, 88, 140, 205;
+	setarray .FromY, 201, 212, 212, 212;
+	setarray .Low, 187, 200, 199;
+	setarray .High, 226, 224, 223;
+	// The lanterns of each stretch: each walks .Swing cells up and down from its middle, .Strides cells a second, and
+	// lights .Reach cells around it. Two at the same place walk against each other.
+	setarray .Men, 3, 6, 8;
+	setarray .ManX0, 54, 66, 78;
+	setarray .ManX1, 100, 100, 114, 114, 128, 128;
+	setarray .ManX2, 152, 152, 166, 166, 180, 180, 193, 193;
+	setarray .ManY0, 200, 204, 207;
+	setarray .ManY1, 212, 212, 212, 212, 212, 212;
+	setarray .ManY2, 211, 211, 211, 211, 211, 211, 211, 211;
+	.Swing = 10;
+	.Strides = 3;
+	.Reach = 3;
+	// The wolf's howl: every lantern is turned away for .Howls seconds, and it needs .Breath before it can do it again.
+	.Howls = 6;
+	.Breath = 20;
+	setarray .Ends$, "Isolde : I can see the lamp. You left it in the window. You left it on.",
+		"Footman : Good evening, sir. Good evening, miss. His lordship would like her back now.",
+		"Lord Corvin Vane : It's all in writing, warden. I can show you the line.",
+		"Isolde : Till morning. Bran! Do you hear? Till morning!", "";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a1_run");
+	'Stretch = -1;
+	callsub S_Dark;
+	cloakonnpc instance_npcname("Lord Corvin Vane#rn");
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	if (!getmapunits(BL_PC, 'Map$, .@aids))
+		end;
+	.@aid = .@aids[0];
+	'Tick++;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	if (!attachrid(.@aid))
+		end;
+	if (!getstatus(SC_GLOOM))
+		sc_start SC_GLOOM, INFINITE_TICK, 0, 10000, SCSTART_NOAVOID;
+	if (!getstatus(SC_MONSTER_TRANSFORM))
+		transform 1656, 60000;
+	if ('Ending) {
+		callsub S_End;
+		end;
+	}
+	if ('Stretch < 0) {
+		callsub S_Stretch, 0;
+		unittalk getnpcid(0, instance_npcname("Isolde#rn")), "Isolde : Don't stop. If we stop, I'll think about it.";
+		dispbottom "East, along the road, and keep out of the lanterns' light. Click the white wolf when you need " +
+			"them to look the other way.", 0xFFE0A0;
+		end;
+	}
+	callsub S_Follow, "Isolde#rn", .@x - 2, .@y;
+	callsub S_Follow, "White Wolf#rn", .@x - 1, .@y - 2;
+	if ('Tick % 2 == 0)
+		callsub S_Walk;
+	if (.@x >= .FromX['Stretch + 1]) {
+		if ('Stretch == 2) {
+			'Ending = 1;
+			'Since = 0;
+			callsub S_Dark;
+			end;
+		}
+		callsub S_Stretch, 'Stretch + 1;
+		end;
+	}
+	if (.@y < .Low['Stretch] || .@y > .High['Stretch]) {
+		callsub S_Seen, .@aid, "There are dogs in the dark out here, and they have your scent. Stay close to the road.";
+		end;
+	}
+	if (gettimetick(2) < 'Quiet)
+		end;
+	for (.@k = 0; .@k < .Men['Stretch]; .@k++) {
+		if (litground(getnpcid(0, instance_npcname("Lantern#rn" + .@k)), .@x, .@y)) {
+			unittalk getnpcid(0, instance_npcname("Lantern#rn" + .@k)), "Footman : There! By the road!";
+			callsub S_Seen, .@aid, "You're in the light. You run, and you're back where this stretch began.";
+			end;
+		}
+	}
+	end;
+
+// S_Seen <player>, "<text>": back to where the stretch began
+S_Seen:
+	specialeffect2 EF_TELEPORTATION;
+	unitslide getarg(0), .FromX['Stretch], .FromY['Stretch];
+	dispbottom getarg(1), 0xFFAA66;
+	return;
+
+// S_Stretch <which>: its men take their places.
+S_Stretch:
+	callsub S_Dark;
+	'Stretch = getarg(0);
+	for (.@k = 0; .@k < .Men['Stretch]; .@k++) {
+		'ManX[.@k] = getd(".ManX" + 'Stretch + "[" + .@k + "]");
+		'ManMid[.@k] = getd(".ManY" + 'Stretch + "[" + .@k + "]");
+		'ManAt[.@k] = .@k % 2 ? .Swing : -.Swing;
+		'ManWay[.@k] = .@k % 2 ? -1 : 1;
+		if (!'Stretch)
+			'ManAt[.@k] = rand(-.Swing, .Swing);
+		movenpc instance_npcname("Lantern#rn" + .@k), 'ManX[.@k], 'ManMid[.@k] + 'ManAt[.@k];
+		npcspeed 1000 / .Strides, instance_npcname("Lantern#rn" + .@k);
+		cloakoffnpc instance_npcname("Lantern#rn" + .@k);
+	}
+	if ('Stretch)
+		dispbottom "Bran's Last Night: " + 'Stretch + " of 3 stretches behind you.", 0xFFE0A0;
+	return;
+
+// S_Walk: a second's walk for each of them, unless they're listening to the wolf.
+S_Walk:
+	if (gettimetick(2) < 'Quiet)
+		return;
+	for (.@k = 0; .@k < .Men['Stretch]; .@k++) {
+		'ManAt[.@k] += 'ManWay[.@k] * .Strides;
+		if ('ManAt[.@k] >= .Swing || 'ManAt[.@k] <= -.Swing) {
+			'ManAt[.@k] = 'ManWay[.@k] * .Swing;
+			'ManWay[.@k] = -'ManWay[.@k];
+		}
+		.@y = 'ManMid[.@k] + 'ManAt[.@k];
+		.@npc$ = instance_npcname("Lantern#rn" + .@k);
+		npcwalkto 'ManX[.@k], .@y, .@npc$;
+		lightground getnpcid(0, .@npc$), 'ManX[.@k], .@y, .Reach;
+	}
+	return;
+
+// S_Dark: the lanterns are out, and the men are gone.
+S_Dark:
+	for (.@k = 0; .@k < 8; .@k++) {
+		lightground getnpcid(0, instance_npcname("Lantern#rn" + .@k));
+		cloakonnpc instance_npcname("Lantern#rn" + .@k);
+	}
+	return;
+
+// S_Follow "<name>", <x>, <y>: they stay close.
+S_Follow:
+	.@npc$ = instance_npcname(getarg(0));
+	getmapxy .@m$, .@x, .@y, BL_NPC, .@npc$;
+	.@far = distance(.@x, .@y, getarg(1), getarg(2));
+	if (.@far < 2 || !checkcell('Map$, getarg(1), getarg(2), cell_chkpass))
+		return;
+	if (.@far > 12)
+		movenpc .@npc$, getarg(1), getarg(2);
+	else {
+		npcspeed 120, .@npc$;
+		npcwalkto getarg(1), getarg(2), .@npc$;
+	}
+	return;
+
+// S_End: the riders come, and they have it in writing. A line every three seconds.
+S_End:
+	if ('Since++ % 6)
+		return;
+	.@line = 'Since / 6;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.@line == 1) {
+		for (.@k = 0; .@k < 4; .@k++) {
+			movenpc instance_npcname("Lantern#rn" + .@k), .@x + (.@k % 2 ? 4 : -4), .@y + (.@k / 2 ? 3 : -3);
+			cloakoffnpc instance_npcname("Lantern#rn" + .@k);
+		}
+	}
+	if (.@line == 2) {
+		movenpc instance_npcname("Lord Corvin Vane#rn"), .@x + 5, .@y;
+		cloakoffnpc instance_npcname("Lord Corvin Vane#rn");
+	}
+	setarray .@who$, "Isolde#rn", "Lantern#rn0", "Lord Corvin Vane#rn", "Isolde#rn";
+	if (.@line < 4) {
+		unittalk getnpcid(0, instance_npcname(.@who$[.@line])), .Ends$[.@line];
+		return;
+	}
+	if (.@line == 4) {
+		cloakonnpc instance_npcname("Isolde#rn");
+		specialeffect2 EF_BASH;
+		dispbottom "You can still hear her when you can't see the road anymore. And then something warm lies down " +
+			"beside you, and it stays there.", 0xFFE0A0;
+		return;
+	}
+	if (checkquest(91136) == 1)
+		A1GlWolf = 5;
+	sc_end SC_MONSTER_TRANSFORM;
+	warp "a1_fild03", 38, 200;
+	return;
+}
+
+a1_run,40,202,4	script	Isolde#rn	4_F_MAYSEL,{
+	mes "[Isolde]";
+	mes "Go on. I'm right behind you. ^777777She's holding her shoes in one hand.^000000";
+	close;
+}
+
+a1_run,41,199,4	script	White Wolf#rn	30880,{
+	.@now = gettimetick(2);
+	if ('Stretch < 0 || 'Ending)
+		end;
+	if (.@now < 'Breath) {
+		dispbottom "It's out of breath. (Seconds left: " + ('Breath - .@now) + ".)", 0xBBCCDD;
+		end;
+	}
+	'Quiet = .@now + getvariableofnpc(.Howls, instance_npcname("Night#rn"));
+	'Breath = .@now + getvariableofnpc(.Breath, instance_npcname("Night#rn"));
+	unittalk getnpcid(0, instance_npcname("White Wolf#rn")), "White Wolf : Awooooo!";
+	for (.@k = 0; .@k < 8; .@k++)
+		lightground getnpcid(0, instance_npcname("Lantern#rn" + .@k));
+	dispbottom "Every lantern swings around toward the hills. You have " + ('Quiet - .@now) + " seconds.", 0xFFE0A0;
+	end;
+}
+
+a1_run,1,1,4	script	Lantern#rn0	31821,{
+	end;
+}
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn1	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn2	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn3	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn4	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn5	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn6	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lantern#rn7	31821
+a1_run,1,1,4	duplicate(Lantern#rn0)	Lord Corvin Vane#rn	31839
+
+//===== The Midnight Wedding =================================
+a1_wed,1,1,0	script	Wedding#wd	HIDDEN_NPC,{
+	end;
+
+OnInit:
+	// The aisle. Guests lean out into it in four rows: for .LeanOut half seconds, of which the first .LeanWarns only
+	// show it, and then they sit back for .SitBack. Whoever's within .Arm cells of a row then is back in front of it.
+	setarray .RowY, 52, 66, 80, 94;
+	.Arm = 4;
+	.LeanOut = 6;
+	.LeanWarns = 2;
+	.SitBack = 4;
+	.AisleX = 79;
+	.VowY = 101;	// from here on they're at the altar
+	// The twelve strokes, .StrokeLasts half seconds each. Each brings one or two blows: 1 shadow around the player's
+	// feet, 2 a swing from where he stands, and 3 the dark, which only the candle keeps out. They land .Lands after
+	// they show.
+	.StrokeLasts = 14;
+	.Lands = 5;
+	setarray .First, 1, 2, 3, 1, 3, 2, 1, 2, 3, 1, 2, 3;
+	setarray .Then, 0, 1, 0, 2, 1, 2, 3, 1, 2, 1, 3, 1;
+	.Hurts = 24;	// percent of Max HP
+	setarray .Number$, "One.", "Two.", "Three.", "Four.", "Five.", "Six.", "Seven.", "Eight.", "Nine.", "Ten.",
+		"Eleven.", "Twelve.";
+	end;
+
+OnInstanceInit:
+	'Map$ = instance_mapname("a1_wed");
+	'Part = -1;	// 0 the aisle, 1 the vows, 2 the strokes, 3 it's over
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	if (!getmapunits(BL_PC, 'Map$, .@aids))
+		end;
+	.@aid = .@aids[0];
+	'Tick++;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	if (!attachrid(.@aid))
+		end;
+	if (!getstatus(SC_MONSTER_TRANSFORM))
+		transform 1637, 60000;
+	if (Hp <= 0) {
+		// The clock goes back, and so does she.
+		if ('Dead++ < 4)
+			end;
+		'Dead = 0;
+		recovery 0, getcharid(0);
+		callsub S_Lights;
+		'Tick = 'Stroke = 0;
+		warp 'Map$, .AisleX, .VowY + 3;
+		dispbottom "The clock goes back to four minutes to twelve, and so do you. From the first stroke.", 0xFFAA66;
+		end;
+	}
+	if ('Part < 0) {
+		'Part = 'Tick = 0;
+		dispbottom "It's four minutes to twelve, and they're all looking at you. Walk up the aisle. When the guests " +
+			"lean out, wait. When they sit back, go.", 0xFFE0A0;
+		end;
+	}
+	if ('Part == 0)
+		callsub S_Aisle, .@aid, .@x, .@y;
+	else if ('Part == 2)
+		callsub S_Stroke, .@aid, .@x, .@y;
+	else if ('Part == 3 && 'Tick > 8) {
+		if (checkquest(91140) == 1)
+			A1GlWed = 3;
+		sc_end SC_MONSTER_TRANSFORM;
+		warp "a1_fild04", 348, 84;
+	}
+	end;
+
+// S_Aisle <player>, <x>, <y>: a half second in the aisle
+S_Aisle:
+	if (getarg(2) >= .VowY) {
+		callsub S_Lights;
+		'Part = 1;
+		dispbottom "The Midnight Wedding: you're at the altar. Brother Ancel has the book open. Talk to him.", 0xFFE0A0;
+		return;
+	}
+	.@round = .LeanOut + .SitBack;
+	for (.@r = 0; .@r < 4; .@r++) {
+		.@at = ('Tick + .@r * 3) % .@round;
+		if (!.@at) {
+			lightground getnpcid(0, instance_npcname("Guest#wd" + (.@r * 2))), .AisleX - 4, .RowY[.@r], 5;
+			lightground getnpcid(0, instance_npcname("Guest#wd" + (.@r * 2 + 1))), .AisleX + 4, .RowY[.@r], 5;
+		}
+		if (.@at == .LeanOut) {
+			lightground getnpcid(0, instance_npcname("Guest#wd" + (.@r * 2)));
+			lightground getnpcid(0, instance_npcname("Guest#wd" + (.@r * 2 + 1)));
+		}
+		if (.@at < .LeanWarns || .@at >= .LeanOut || distance(0, getarg(2), 0, .RowY[.@r]) > .Arm)
+			continue;
+		unittalk getnpcid(0, instance_npcname("Guest#wd" + (.@r * 2 + (getarg(1) > .AisleX)))), "Guest : Stay. Stay!";
+		specialeffect2 EF_SILENCEATTACK;
+		unitslide getarg(0), .AisleX, .RowY[.@r] - .Arm - 3;
+		sc_start SC_SLOWDOWN, 1500, 100, 10000, SCSTART_NOAVOID;
+		dispbottom "A hand closes on your train. Wait until they've sat back.", 0xFFAA66;
+		return;
+	}
+	return;
+
+// OnVows: she has said what she had to say, and it strikes.
+OnVows:
+	'Part = 2;
+	'Tick = 'Stroke = 0;
+	end;
+
+// S_Stroke <player>, <x>, <y>: a half second of the twelve strokes
+S_Stroke:
+	.@at = ('Tick - 1) % .StrokeLasts;
+	if (!.@at) {
+		if ('Stroke == 12) {
+			callsub S_Lights;
+			'Part = 3;
+			'Tick = 0;
+			specialeffect EF_TELEPORTATION, AREA, instance_npcname("Lord Corvin Vane#wd");
+			cloakonnpc instance_npcname("Lord Corvin Vane#wd");
+			unittalk getarg(0), "Isolde : Till morning.";
+			dispbottom "It's over. All over the chapel people let out a breath, and it's the first one in a hundred " +
+				"years.", 0xFFE0A0;
+			return;
+		}
+		specialeffect2 EF_CRASHEARTH;
+		showscript .Number$['Stroke], getarg(0), SELF;
+		callsub S_Blow, .First['Stroke], 0, getarg(0), getarg(1), getarg(2);
+		'Stroke++;
+	}
+	if (.@at == .StrokeLasts / 2 && .Then['Stroke - 1])
+		callsub S_Blow, .Then['Stroke - 1], 1, getarg(0), getarg(1), getarg(2);
+	if (.@at == .Lands)
+		callsub S_Land, 0, getarg(1), getarg(2);
+	if (.@at == .StrokeLasts / 2 + .Lands && .Then['Stroke - 1])
+		callsub S_Land, 1, getarg(1), getarg(2);
+	return;
+
+// S_Blow <kind>, <which>, <player>, <x>, <y>: it shows where it's going to land.
+S_Blow:
+	.@vane$ = instance_npcname("Lord Corvin Vane#wd");
+	.@gid = getnpcid(0, instance_npcname("Dark#wd" + getarg(1)));
+	'Kind[getarg(1)] = getarg(0);
+	if (getarg(0) == 1) {
+		lightground .@gid, getarg(3), getarg(4), 3;
+		return;
+	}
+	if (getarg(0) == 2) {
+		// He's beside her, and he swings to where she is.
+		.@at = callfunc("F_SpotNear", 3, 4);
+		if (!.@at)
+			return;
+		.@x = .@at / 1000;
+		.@y = .@at % 1000;
+		movenpc .@vane$, .@x, .@y;
+		.@from = (8 - callfunc("F_Dir", getarg(3) - .@x, getarg(4) - .@y)) % 8 * 45 + 300;
+		lightground .@gid, .@x, .@y, 6, .@from % 360, (.@from + 120) % 360;
+		unittalk getnpcid(0, .@vane$), "Lord Corvin Vane : Say it!";
+		return;
+	}
+	do {
+		.@x = getarg(3) + rand(-7, 7);
+		.@y = getarg(4) + rand(-7, 7);
+	} while (++.@n < 40 && (distance(.@x, .@y, getarg(3), getarg(4)) < 4 || .@y < 98 || .@y > 114 ||
+		!checkcell('Map$, .@x, .@y, cell_chkpass)));
+	lightground .@gid, .@x, .@y, 2, 0, 360, UNT_FIREWALK;
+	dispbottom "Every light in the chapel goes out but one. Get to the candle!", 0xFFE0A0;
+	return;
+
+// S_Land <which>, <x>, <y>: it lands.
+S_Land:
+	.@gid = getnpcid(0, instance_npcname("Dark#wd" + getarg(0)));
+	.@lit = litground(.@gid, getarg(1), getarg(2));
+	lightground .@gid;
+	if ('Kind[getarg(0)] == 3 ? .@lit : !.@lit)
+		return;
+	setarray .@why$, "", "The shadow closes over your feet. When it's under you, walk out of it.", "He swings at " +
+		"where you were standing. Get out of the light.",
+		"It's very dark, and he's in all of it. When the lights go out, stand by the candle.";
+	callfunc "F_Struck", playerattached(), .Hurts, .@why$['Kind[getarg(0)]];
+	return;
+
+// S_Lights: every light of ours is out.
+S_Lights:
+	for (.@k = 0; .@k < 8; .@k++)
+		lightground getnpcid(0, instance_npcname("Guest#wd" + .@k));
+	for (.@k = 0; .@k < 2; .@k++)
+		lightground getnpcid(0, instance_npcname("Dark#wd" + .@k));
+	return;
+}
+a1_wed,1,1,0	script	Dark#wd0	HIDDEN_NPC,{
+	end;
+}
+a1_wed,1,1,0	duplicate(Dark#wd0)	Dark#wd1	HIDDEN_NPC
+
+a1_wed,77,109,4	script	Brother Ancel#wd	4_M_RACHOLD1,{
+	mes "[Brother Ancel]";
+	if ('Part != 1) {
+		mes 'Part < 1 ? "^777777He's turning pages, and he isn't looking up.^000000" : "^777777He has shut the book. " +
+			"He's holding it in front of him with both hands.^000000";
+		close;
+	}
+	setarray .@asks$, "We are gathered, and so on. ^777777His voice isn't quite steady.^000000 Does the lady come " +
+		"here of her ^0000FFown will^000000?",
+		"^777777He turns two pages at once, and then one back.^000000 And what does the lady ^0000FFbring^000000 to " +
+		"this house?",
+		"And will she have him, and hold to him, until ^0000FFdeath^000000?";
+	setarray .@says$, "I do.", "I was fetched.", "He asked me nicely.", "My father's debt.", "Forty acres.", "A " +
+		"light, for whoever's behind me.", "Till morning.", "Till death.", "Till midnight.";
+	setarray .@right, 2, 3, 1;
+	setarray .@then$, "Somebody in the third row drops their glass.", "All the candles lean the same way.", "Lord " +
+		"Vane has stopped smiling.";
+	for (.@k = 0; .@k < 3; .@k++) {
+		mes .@asks$[.@k];
+		next;
+		if (select(.@says$[.@k * 3], .@says$[.@k * 3 + 1], .@says$[.@k * 3 + 2]) == .@right[.@k]) {
+			mes "^777777" + .@then$[.@k] + "^000000";
+			if (.@k < 2) {
+				next;
+				mes "[Brother Ancel]";
+			}
+			continue;
+		}
+		mes "[Brother Ancel]";
+		mes "^777777He coughs, and he looks at you over the book.^000000 I'm sorry, my dear. I didn't catch that. I " +
+			"thought I did. But I don't believe that it's what you ^0000FFsaid^000000.";
+		mes "^777777(What she said is in Bran's journal, in your quest log.)^000000";
+		next;
+		mes "[Brother Ancel]";
+		.@k--;
+	}
+	next;
+	mes "[Lord Corvin Vane]";
+	mes "That isn't in the book. ^777777He's still standing there, and his shadow's already walking toward " +
+		"you.^000000 That isn't ^0000FFin the book^000000. Say it properly. SAY IT.";
+	next;
+	mes "^777777And over your heads the clock starts to strike. ^0000FFStay on your feet until it's done.^000000";
+	close2;
+	if ('Part == 1)
+		donpcevent instance_npcname("Wedding#wd") + "::OnVows";
+	end;
+}
+
+a1_wed,82,109,4	script	Lord Corvin Vane#wd	31839,{
+	mes "[Lord Corvin Vane]";
+	mes "You look very well. ^777777He's talking to the veil.^000000";
+	close;
+}
+
+a1_wed,70,52,6	script	Guest#wd0	31820,{
+	end;
+}
+a1_wed,88,52,2	duplicate(Guest#wd0)	Guest#wd1	31820
+a1_wed,70,66,6	duplicate(Guest#wd0)	Guest#wd2	31820
+a1_wed,88,66,2	duplicate(Guest#wd0)	Guest#wd3	31820
+a1_wed,70,80,6	duplicate(Guest#wd0)	Guest#wd4	31820
+a1_wed,88,80,2	duplicate(Guest#wd0)	Guest#wd5	31820
+a1_wed,70,94,6	duplicate(Guest#wd0)	Guest#wd6	31820
+a1_wed,88,94,2	duplicate(Guest#wd0)	Guest#wd7	31820

@@ -1,5 +1,5 @@
 # Greenwood Road
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild01
 
 The road out of Hunter's Rest, step by step: First Steps, every side quest, the Old Tusker and the Briar Matron. Where the
@@ -156,7 +156,7 @@ At 287, 227, on the east side, just south of the thorns. Three Grove Monkeys may
 :::
 
 :::spoiler The Treasure Chest
-At 286, 273 (in the thorns), at 135, 73, at 37, 277 or at 218, 159.
+At 285, 219, at 135, 73, at 68, 276 or at 278, 53.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

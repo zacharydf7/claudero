@@ -14799,6 +14799,113 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Gloamhaven Manor (npc/custom/gloam_people.txt, #269): the mirror that takes its owner from one house to the other, and
+  # what the monsters of both leave. The manor's three sets are made of it, and some of it calls its bosses back.
+  - Id: 60955
+    AegisName: Gloaming_Mirror
+    Name: Gloaming Mirror
+    Type: Usable
+    Weight: 10
+    Flags:
+      NoConsume: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_Mirror";
+  - Id: 60956
+    AegisName: Crystal_Flute_Shard
+    Name: Crystal Flute Shard
+    Type: Etc
+    Buy: 1200
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60957
+    AegisName: Silver_Tray
+    Name: Silver Tray
+    Type: Etc
+    Buy: 1600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60958
+    AegisName: Mirror_Fragment
+    Name: Mirror Fragment
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60959
+    AegisName: Lace_Ribbon
+    Name: Lace Ribbon
+    Type: Etc
+    Buy: 1300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60960
+    AegisName: Straight_Razor
+    Name: Straight Razor
+    Type: Etc
+    Buy: 1600
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60961
+    AegisName: Creeper_Vine
+    Name: Creeper Vine
+    Type: Etc
+    Buy: 1400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60962
+    AegisName: Mildew_Silk
+    Name: Mildew Silk
+    Type: Etc
+    Buy: 1300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60963
+    AegisName: Moth_Eaten_Lapel
+    Name: Moth-Eaten Lapel
+    Type: Etc
+    Buy: 1300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60964
+    AegisName: Butlers_Ring_Of_Keys
+    Name: Butler's Ring of Keys
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60965
+    AegisName: Gnashers_Collar
+    Name: Gnasher's Collar
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60966
+    AegisName: Wedding_Band_Of_Vane
+    Name: Wedding Band of Vane
+    Type: Etc
+    Buy: 12000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -16562,7 +16669,7 @@ Body:
       bonus bShortWeaponDamageReturn,3;
   - Id: 63407
     AegisName: Ladies_Maid_Card
-    Name: Ladies' Maid Card
+    Name: Lady's Maid Card
     Type: Card
     Buy: 8200
     Weight: 10
@@ -45360,6 +45467,182 @@ Body:
       bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
       autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
       bonus bAtkRate,13; // Tier bonus
+  - Id: 61898
+    AegisName: Vanes_Rapier
+    Name: Vane's Rapier
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61898; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61899
+    AegisName: Shard_of_the_Gloaming_Mirror
+    Name: Shard of the Gloaming Mirror
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,15;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61899; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61900
+    AegisName: Midnight_Bell
+    Name: Midnight Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVariableCastrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61901
+    AegisName: Houndmasters_Whistle
+    Name: Houndmaster's Whistle
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,5;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61902
+    AegisName: Locket_of_the_Wolf
+    Name: Locket of the Wolf
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61903
+    AegisName: Locket_of_the_Lantern
+    Name: Locket of the Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61903; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61904
+    AegisName: Locket_of_the_Moon
+    Name: Locket of the Moon
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,5; bonus bHealPower,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -48791,6 +49074,217 @@ Body:
       .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62319) && !isequipped(62320)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62322
+    AegisName: Isoldes_Veil
+    Name: Isolde's Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62323
+    AegisName: Bridal_Gown
+    Name: Bridal Gown
+    Type: Armor
+    Buy: 43000
+    Weight: 500
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,4;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62324
+    AegisName: Wilted_Bouquet
+    Name: Wilted Bouquet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,8;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322) && !isequipped(62323)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62325
+    AegisName: Vane_Signet
+    Name: Vane Signet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,5;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62326
+    AegisName: Wedding_Tailcoat
+    Name: Wedding Tailcoat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62327
+    AegisName: Polished_Shoes
+    Name: Polished Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325) && !isequipped(62326)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62328
+    AegisName: Brans_Cloak
+    Name: Bran's Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62329
+    AegisName: Wardens_Bracer
+    Name: Warden's Bracer
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62330
+    AegisName: Wolfrun_Boots
+    Name: Wolfrun Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,12;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328) && !isequipped(62329)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -106129,6 +106623,382 @@ Body:
       bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
       autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
       bonus bAtkRate,13; // Tier bonus
+  - Id: 688983
+    AegisName: Vanes_Rapier_S3
+    Original: Vanes_Rapier
+    Name: Vane's Rapier
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61898; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688984
+    AegisName: Vanes_Rapier_S4
+    Original: Vanes_Rapier
+    Name: Vane's Rapier
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 49000
+    Weight: 1000
+    Attack: 120
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 3
+    Refineable: true
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritical,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61898; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688992
+    AegisName: Shard_of_the_Gloaming_Mirror_S2
+    Original: Shard_of_the_Gloaming_Mirror
+    Name: Shard of the Gloaming Mirror
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,15;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61899; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688993
+    AegisName: Shard_of_the_Gloaming_Mirror_S3
+    Original: Shard_of_the_Gloaming_Mirror
+    Name: Shard of the Gloaming Mirror
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 70
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 48
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,15;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61899; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689001
+    AegisName: Midnight_Bell_S1
+    Original: Midnight_Bell
+    Name: Midnight Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVariableCastrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689002
+    AegisName: Midnight_Bell_S2
+    Original: Midnight_Bell
+    Name: Midnight Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVariableCastrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689011
+    AegisName: Houndmasters_Whistle_S1
+    Original: Houndmasters_Whistle
+    Name: Houndmaster's Whistle
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,5;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689012
+    AegisName: Houndmasters_Whistle_S2
+    Original: Houndmasters_Whistle
+    Name: Houndmaster's Whistle
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 44
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,5;
+      bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689021
+    AegisName: Locket_of_the_Wolf_S1
+    Original: Locket_of_the_Wolf
+    Name: Locket of the Wolf
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689022
+    AegisName: Locket_of_the_Wolf_S2
+    Original: Locket_of_the_Wolf
+    Name: Locket of the Wolf
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689031
+    AegisName: Locket_of_the_Lantern_S1
+    Original: Locket_of_the_Lantern
+    Name: Locket of the Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61903; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689032
+    AegisName: Locket_of_the_Lantern_S2
+    Original: Locket_of_the_Lantern
+    Name: Locket of the Lantern
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61903; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689041
+    AegisName: Locket_of_the_Moon_S1
+    Original: Locket_of_the_Moon
+    Name: Locket of the Moon
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,5; bonus bHealPower,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 689042
+    AegisName: Locket_of_the_Moon_S2
+    Original: Locket_of_the_Moon
+    Name: Locket of the Moon
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMatkRate,5; bonus bHealPower,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -114324,6 +115194,514 @@ Body:
       .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62319) && !isequipped(62320)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693221
+    AegisName: Isoldes_Veil_S1
+    Original: Isoldes_Veil
+    Name: Isolde's Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693222
+    AegisName: Isoldes_Veil_S2
+    Original: Isoldes_Veil
+    Name: Isolde's Veil
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 8
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 44
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693231
+    AegisName: Bridal_Gown_S1
+    Original: Bridal_Gown
+    Name: Bridal Gown
+    Type: Armor
+    Buy: 43000
+    Weight: 500
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,4;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693232
+    AegisName: Bridal_Gown_S2
+    Original: Bridal_Gown
+    Name: Bridal Gown
+    Type: Armor
+    Buy: 43000
+    Weight: 500
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,4;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693233
+    AegisName: Bridal_Gown_S3
+    Original: Bridal_Gown
+    Name: Bridal Gown
+    Type: Armor
+    Buy: 43000
+    Weight: 500
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMatkRate,4;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693241
+    AegisName: Wilted_Bouquet_S1
+    Original: Wilted_Bouquet
+    Name: Wilted Bouquet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,8;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322) && !isequipped(62323)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693242
+    AegisName: Wilted_Bouquet_S2
+    Original: Wilted_Bouquet
+    Name: Wilted Bouquet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxSPrate,8;
+      norefinescale;
+      .@n = isequipped(62322) + isequipped(62323) + isequipped(62324);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62322) && !isequipped(62323)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62322,62324,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62322,62324,2)); bonus bMatkRate,4; bonus bHealPower,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62322,62324,3)); autobonus "{}",100,1,BF_MAGIC,"{ callfunc \"F_UniqueEvent\",62322; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693251
+    AegisName: Vane_Signet_S1
+    Original: Vane_Signet
+    Name: Vane Signet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,5;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693252
+    AegisName: Vane_Signet_S2
+    Original: Vane_Signet
+    Name: Vane Signet
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritical,5;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693261
+    AegisName: Wedding_Tailcoat_S1
+    Original: Wedding_Tailcoat
+    Name: Wedding Tailcoat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693262
+    AegisName: Wedding_Tailcoat_S2
+    Original: Wedding_Tailcoat
+    Name: Wedding Tailcoat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693263
+    AegisName: Wedding_Tailcoat_S3
+    Original: Wedding_Tailcoat
+    Name: Wedding Tailcoat
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 55
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693271
+    AegisName: Polished_Shoes_S1
+    Original: Polished_Shoes
+    Name: Polished Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325) && !isequipped(62326)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693272
+    AegisName: Polished_Shoes_S2
+    Original: Polished_Shoes
+    Name: Polished Shoes
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      norefinescale;
+      .@n = isequipped(62325) + isequipped(62326) + isequipped(62327);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62325) && !isequipped(62326)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62325,62327,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62325,62327,2)); bonus bAtkRate,4; bonus bCritical,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62325,62327,3)); bonus bCritAtkRate,10; autobonus "{}",100,1,BF_WEAPON|BF_SHORT,"{ callfunc \"F_UniqueEvent\",62325; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693281
+    AegisName: Brans_Cloak_S1
+    Original: Brans_Cloak
+    Name: Bran's Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693282
+    AegisName: Brans_Cloak_S2
+    Original: Brans_Cloak
+    Name: Bran's Cloak
+    Type: Armor
+    Buy: 5000
+    Weight: 400
+    Defense: 18
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693291
+    AegisName: Wardens_Bracer_S1
+    Original: Wardens_Bracer
+    Name: Warden's Bracer
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693292
+    AegisName: Wardens_Bracer_S2
+    Original: Wardens_Bracer
+    Name: Warden's Bracer
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,4;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693301
+    AegisName: Wolfrun_Boots_S1
+    Original: Wolfrun_Boots
+    Name: Wolfrun Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,12;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328) && !isequipped(62329)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693302
+    AegisName: Wolfrun_Boots_S2
+    Original: Wolfrun_Boots
+    Name: Wolfrun Boots
+    Type: Armor
+    Buy: 3500
+    Weight: 400
+    Defense: 17
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 45
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bFlee,12;
+      norefinescale;
+      .@n = isequipped(62328) + isequipped(62329) + isequipped(62330);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62328) && !isequipped(62329)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62328,62330,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62328,62330,2)); bonus bLongAtkRate,5; bonus bFlee,10; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62328,62330,3)); bonus2 bAddRace,RC_Brute,10; bonus2 bMagicAddRace,RC_Brute,10; autobonus "{}",100,1,BF_WEAPON|BF_LONG,"{ callfunc \"F_UniqueEvent\",62328; }"; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -141292,6 +142670,312 @@ Body:
       bonus2 bIgnoreMResRaceRate,RC_All,12;
       bonus2 bAddClass,Class_Boss,7;
       bonus2 bMagicAddClass,Class_Boss,7;
+  - Id: 73400
+    AegisName: Foil_Frozen_Guest_Card
+    Name: Foil Frozen Guest Card
+    Original: Frozen_Guest_Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,12;
+      bonus2 bResEff,Eff_Freeze,600;
+  - Id: 73401
+    AegisName: Foil_Footman_Card
+    Name: Foil Footman Card
+    Original: Footman_Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,12;
+      bonus2 bSubRace,RC_Player_Human,12;
+      bonus bMaxHP,120;
+  - Id: 73402
+    AegisName: Foil_Portrait_Watcher_Card
+    Name: Foil Portrait Watcher Card
+    Original: Portrait_Watcher_Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLongAtkRate,6;
+      bonus bDex,3;
+  - Id: 73403
+    AegisName: Foil_Lace_Moth_Card
+    Name: Foil Lace Moth Card
+    Original: Lace_Moth_Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,12;
+      bonus2 bResEff,Eff_Blind,600;
+  - Id: 73404
+    AegisName: Foil_Cake_Rot_Card
+    Name: Foil Cake Rot Card
+    Original: Cake_Rot_Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAddItemHealRate,6;
+      bonus bVit,2;
+  - Id: 73405
+    AegisName: Foil_Wallcreeper_Card
+    Name: Foil Wallcreeper Card
+    Original: Wallcreeper_Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus4 bAddEffWhenHit,SC_STOP,360,ATF_SHORT|ATF_WEAPON,1000;
+  - Id: 73406
+    AegisName: Foil_Glasswight_Card
+    Name: Foil Glasswight Card
+    Original: Glasswight_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bShortWeaponDamageReturn,4;
+  - Id: 73407
+    AegisName: Foil_Ladies_Maid_Card
+    Name: Foil Lady's Maid Card
+    Original: Ladies_Maid_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Stun,1200;
+      bonus bAgi,2;
+  - Id: 73408
+    AegisName: Foil_Valet_Card
+    Name: Foil Valet Card
+    Original: Valet_Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCritAtkRate,6;
+      bonus bCritical,4;
+  - Id: 73409
+    AegisName: Foil_Music_Box_Dancer_Card
+    Name: Foil Music Box Dancer Card
+    Original: Music_Box_Dancer_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAspdRate,4;
+  - Id: 73410
+    AegisName: Foil_Mildew_Widow_Card
+    Name: Foil Mildew Widow Card
+    Original: Mildew_Widow_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"AL_DECAGI",1,36;
+  - Id: 73411
+    AegisName: Foil_Hollow_Suit_Card
+    Name: Foil Hollow Suit Card
+    Original: Hollow_Suit_Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Undead,12;
+      bonus bStr,2;
+  - Id: 73412
+    AegisName: Foil_Mirespawn_Card
+    Name: Foil Mirespawn Card
+    Original: Mirespawn_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,12;
+      bonus2 bResEff,Eff_Poison,600;
+  - Id: 73413
+    AegisName: Foil_Weeping_Bridesmaid_Card
+    Name: Foil Weeping Bridesmaid Card
+    Original: Weeping_Bridesmaid_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,1200;
+      bonus bMaxSP,36;
+  - Id: 73414
+    AegisName: Foil_Choir_Echo_Card
+    Name: Foil Choir Echo Card
+    Original: Choir_Echo_Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      if (getmapxy(.@m$, .@x, .@y) == 0) .@n = getareaunits(BL_MOB, .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3);
+      if (.@n > 1) {
+         bonus2 bAddClass,Class_All,6;
+         bonus2 bMagicAddClass,Class_All,6;
+      }
+      autobonus "{ }",1000,100,BF_WEAPON|BF_MAGIC;
+  - Id: 73415
+    AegisName: Foil_Chapel_Candlewisp_Card
+    Name: Foil Chapel Candlewisp Card
+    Original: Chapel_Candlewisp_Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,36;
+  - Id: 73416
+    AegisName: Foil_Pew_Rot_Card
+    Name: Foil Pew Rot Card
+    Original: Pew_Rot_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bMaxHP,180;
+      bonus bVit,2;
+  - Id: 73417
+    AegisName: Foil_Butler_Graves_Card
+    Name: Foil Butler Graves Card
+    Original: Butler_Graves_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bCastrate,-6;
+      bonus2 bAddEff,Eff_Silence,600;
+  - Id: 73418
+    AegisName: Foil_Gnasher_Card
+    Name: Foil Gnasher Card
+    Original: Gnasher_Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bSpeedRate,6;
+      bonus2 bAddRace,RC_Brute,12;
+  - Id: 73419
+    AegisName: Foil_Lord_Corvin_Vane_Card
+    Name: Foil Lord Corvin Vane Card
+    Original: Lord_Corvin_Vane_Card
+    Type: Card
+    Buy: 9600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bAddRace,RC_DemiHuman,12;
+      bonus2 bAddRace,RC_Player_Human,12;
+      bonus2 bAddEle,Ele_Ghost,12;
+      autobonus2 "{ bonus2 bSubEle,Ele_All,100; }",12,2000,BF_WEAPON|BF_MAGIC|BF_MISC;
   - Id: 73420
     AegisName: Foil_Redline_Card
     Name: Foil Redline Card
@@ -166563,6 +168247,265 @@ Body:
     Script: |
       bonus bMaxHPrate,11;
       bonus bVit,11;
+  - Id: 83400
+    AegisName: Elite_Frozen_Guest_Card
+    Name: Elite Frozen Guest Card
+    Original: Frozen_Guest_Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,14;
+      bonus2 bResEff,Eff_Freeze,700;
+  - Id: 83401
+    AegisName: Elite_Footman_Card
+    Name: Elite Footman Card
+    Original: Footman_Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,14;
+      bonus2 bSubRace,RC_Player_Human,14;
+      bonus bMaxHP,140;
+  - Id: 83402
+    AegisName: Elite_Portrait_Watcher_Card
+    Name: Elite Portrait Watcher Card
+    Original: Portrait_Watcher_Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLongAtkRate,7;
+      bonus bDex,4;
+  - Id: 83403
+    AegisName: Elite_Lace_Moth_Card
+    Name: Elite Lace Moth Card
+    Original: Lace_Moth_Card
+    Type: Card
+    Buy: 7600
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Wind,14;
+      bonus2 bResEff,Eff_Blind,700;
+  - Id: 83404
+    AegisName: Elite_Cake_Rot_Card
+    Name: Elite Cake Rot Card
+    Original: Cake_Rot_Card
+    Type: Card
+    Buy: 7800
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAddItemHealRate,7;
+      bonus bVit,3;
+  - Id: 83405
+    AegisName: Elite_Wallcreeper_Card
+    Name: Elite Wallcreeper Card
+    Original: Wallcreeper_Card
+    Type: Card
+    Buy: 8000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus4 bAddEffWhenHit,SC_STOP,420,ATF_SHORT|ATF_WEAPON,1000;
+  - Id: 83406
+    AegisName: Elite_Glasswight_Card
+    Name: Elite Glasswight Card
+    Original: Glasswight_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Left_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bShortWeaponDamageReturn,5;
+  - Id: 83407
+    AegisName: Elite_Ladies_Maid_Card
+    Name: Elite Lady's Maid Card
+    Original: Ladies_Maid_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Stun,1400;
+      bonus bAgi,3;
+  - Id: 83408
+    AegisName: Elite_Valet_Card
+    Name: Elite Valet Card
+    Original: Valet_Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bCritAtkRate,7;
+      bonus bCritical,5;
+  - Id: 83409
+    AegisName: Elite_Music_Box_Dancer_Card
+    Name: Elite Music Box Dancer Card
+    Original: Music_Box_Dancer_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAspdRate,5;
+  - Id: 83410
+    AegisName: Elite_Mildew_Widow_Card
+    Name: Elite Mildew Widow Card
+    Original: Mildew_Widow_Card
+    Type: Card
+    Buy: 8200
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"AL_DECAGI",1,42;
+  - Id: 83411
+    AegisName: Elite_Hollow_Suit_Card
+    Name: Elite Hollow Suit Card
+    Original: Hollow_Suit_Card
+    Type: Card
+    Buy: 8400
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Undead,14;
+      bonus bStr,3;
+  - Id: 83412
+    AegisName: Elite_Mirespawn_Card
+    Name: Elite Mirespawn Card
+    Original: Mirespawn_Card
+    Type: Card
+    Buy: 8600
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,14;
+      bonus2 bResEff,Eff_Poison,700;
+  - Id: 83413
+    AegisName: Elite_Weeping_Bridesmaid_Card
+    Name: Elite Weeping Bridesmaid Card
+    Original: Weeping_Bridesmaid_Card
+    Type: Card
+    Buy: 8800
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bResEff,Eff_Silence,1400;
+      bonus bMaxSP,42;
+  - Id: 83414
+    AegisName: Elite_Choir_Echo_Card
+    Name: Elite Choir Echo Card
+    Original: Choir_Echo_Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      if (getmapxy(.@m$, .@x, .@y) == 0) .@n = getareaunits(BL_MOB, .@m$, .@x - 3, .@y - 3, .@x + 3, .@y + 3);
+      if (.@n > 1) {
+         bonus2 bAddClass,Class_All,7;
+         bonus2 bMagicAddClass,Class_All,7;
+      }
+      autobonus "{ }",1000,100,BF_WEAPON|BF_MAGIC;
+  - Id: 83415
+    AegisName: Elite_Chapel_Candlewisp_Card
+    Name: Elite Chapel Candlewisp Card
+    Original: Chapel_Candlewisp_Card
+    Type: Card
+    Buy: 9000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus3 bAutoSpell,"MG_FIREBOLT",3,42;
+  - Id: 83416
+    AegisName: Elite_Pew_Rot_Card
+    Name: Elite Pew Rot Card
+    Original: Pew_Rot_Card
+    Type: Card
+    Buy: 9200
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bMaxHP,210;
+      bonus bVit,3;
   - Id: 83422
     AegisName: Elite_Whitecap_Card
     Name: Elite Whitecap Card
@@ -179013,6 +180956,16 @@ Body:
       BuyingStore: true
     Script: |
       callfunc "F_AlbBook", 2, 147;
+  - Id: 62198
+    AegisName: Album_GloamhavenManor
+    Name: Gloamhaven Manor Album
+    Type: Usable
+    Buy: 20
+    Weight: 20
+    Flags:
+      BuyingStore: true
+    Script: |
+      callfunc "F_AlbBook", 2, 148;
   # End of card albums.
   # Socketed gear: the other gear players can get with more slots, from the Socket Shard
   # (npc/custom/sockets.txt).

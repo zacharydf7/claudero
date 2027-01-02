@@ -1,0 +1,355 @@
+//===== Gloamhaven Manor: the Chapel =======================
+//= What happens on the manor's top floor (a1_man3l, the Living Chapel, and a1_man3r, the Ruined Chapel, #269). A Choir
+//= Echo sings with the others around it, and each voice makes the rest hit harder. Lord Corvin Vane waits at the altar,
+//= in both chapels: every half minute he crosses to the other one, and his shadow goes first and shows where. As long
+//= as nobody's in the same chapel as he is, he heals. The mirror itself is in gloam_house.txt, the monsters' big blows
+//= are in act4_blows.txt, and what Isolde says afterward is in gloam_people.txt.
+//============================================================
+
+-	script	GloamChapel	-1,{
+OnInit:
+	setarray .Map$, "a1_man3l", "a1_man3r";
+	// Each Choir Echo within .Hears cells of another gives it .EachVoice percent more attack, up to .Voices of them.
+	.Hears = 6;
+	.EachVoice = 5;
+	.Voices = 5;
+	// Lord Corvin Vane. The middle of the altar, how far around it somebody counts as being with him, and his own place
+	.AltarX = 80;
+	.AltarY = 144;
+	.Around = 26;
+	.HomeX = 72;
+	.HomeY = 142;
+	// He crosses every .CrossEvery seconds, and his shadow falls .CrossWarns before. Whoever still stands in it is hit.
+	.CrossEvery = 30;
+	.CrossWarns = 3;
+	.CrossHurts = 14;
+	.Heals = 1;	// percent a second, while nobody's with him
+	// From 70% of his HP he calls guests to witness, every .GuestsEvery seconds. From 40% he reads the vows, every
+	// .VowEvery: three candles light up around the altar, and when all of them are out within .VowTakes seconds he
+	// loses his place. From 15% the clock strikes: he doesn't cross anymore, and at the twelfth stroke he's back at
+	// 40%.
+	.GuestsEvery = 20;
+	setarray .Guest, 31820, 31831;
+	.VowEvery = 18;
+	.VowTakes = 12;
+	.VowHurts = 15;
+	.LostFor = 6;
+	.LostTakes = 130;	// percent of the damage while he looks for his place
+	setarray .CandleX, 62, 72, 94;
+	setarray .CandleY, 150, 132, 150;
+	// A crack runs all the way through the ruined altar, and nobody walks around it. He steps over it, and in there the
+	// candles are all on the side of whoever's with him, this far from it.
+	.CrackX = 80;
+	setarray .AsideX, 22, 8, 6;
+	setarray .AsideY, 144, 130, 158;
+	.StrikeEvery = 8;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	for (.@m = 0; .@m < 2; .@m++)
+		if (getmapusers(.Map$[.@m]))
+			callsub S_Map, .Map$[.@m];
+	if (getmapusers(.Map$[0]) + getmapusers(.Map$[1]))
+		callsub S_Vane;
+	end;
+
+// S_Map <map>: a second for everybody on it, and for its choir
+S_Map:
+	.@n = getmapunits(BL_MOB, getarg(0), .@all);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@all[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31834 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE])
+			continue;
+		.@k = getarraysize(.@gid);
+		.@gid[.@k] = .@all[.@i];
+		.@x[.@k] = .@mob[UMOB_X];
+		.@y[.@k] = .@mob[UMOB_Y];
+		.@min[.@k] = .@mob[UMOB_ATKMIN];
+	}
+	for (.@i = 0; .@i < getarraysize(.@gid); .@i++) {
+		.@with = 0;
+		for (.@k = 0; .@k < getarraysize(.@gid); .@k++)
+			if (.@k != .@i && distance(.@x[.@i], .@y[.@i], .@x[.@k], .@y[.@k]) <= .Hears)
+				.@with++;
+		.@hits = 100 + .EachVoice * (.@with > .Voices ? .Voices : .@with);
+		if (.@min[.@i] == getmonsterinfo(31834, MOB_ATKMIN) * .@hits / 100)
+			continue;
+		setunitdata .@gid[.@i], UMOB_ATKMIN, getmonsterinfo(31834, MOB_ATKMIN) * .@hits / 100;
+		setunitdata .@gid[.@i], UMOB_ATKMAX, getmonsterinfo(31834, MOB_ATKMAX) * .@hits / 100;
+	}
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			getmapxy .@m$, .@px, .@py, BL_PC;
+			// Vane first: a blow rests for 6 seconds, whosever it was.
+			if (.Side == (.@m$ == .Map$[1]) && callfunc("F_Alive", .Vane))
+				callfunc "F_Blow", .Vane;
+			.@k = getareaunits(BL_MOB, .@m$, .@px - 11, .@py - 11, .@px + 11, .@py + 11, .@close);
+			for (.@j = 0; .@j < .@k; .@j++)
+				callfunc "F_Blow", .@close[.@j];
+		}
+		detachrid;
+	}
+	return;
+
+//===== Lord Corvin Vane =====================================
+// S_Vane: a second of his. .Side is the chapel he's in, 0 the living one. .Crosses is when he goes over, .Reads until
+// when he reads the vows, and .Lost until when he looks for his place. .Strikes counts the clock.
+S_Vane:
+	.@last = .Vane;
+	.Vane = callfunc("F_Boss", .Map$[0], 31839, .@last);
+	if (.Vane)
+		getunitdata .Vane, .@it;
+	if (.Vane != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callsub S_Calm, .@last;
+		// One that somebody has called back stands by his grave, in whichever chapel that is.
+		.@n = getmapunits(BL_MOB, .Map$[1], .@gids);
+		if (.@n)
+			.Side = inarray(.@gids, .Vane) >= 0;
+	}
+	if (.@it[UMOB_HP] <= 0) {
+		.Vane = 0;
+		return;
+	}
+	.@here = callfunc("F_Living", .Map$[.Side], .AltarX, .AltarY, .Around);
+	.@there = callfunc("F_Living", .Map$[!.Side], .AltarX, .AltarY, .Around);
+	if (!.@here && !.@there) {
+		if (.Fights && ++.Alone > 15) {
+			callsub S_Calm, .Vane;
+			setunitdata .Vane, UMOB_HP, .@it[UMOB_MAXHP];
+			unitwarp .Vane, .Map$[0], .HomeX, .HomeY;
+		}
+		return;
+	}
+	.Alone = 0;
+	if (!.Fights) {
+		if (!.@it[UMOB_TARGETID])
+			return;
+		.Fights = true;
+		.CrossAt = .Now + .CrossEvery;
+		.GuestsAt = .Now + 5;
+		.VowAt = .Now + 5;
+		.StrikeAt = 0;
+	}
+	.@part = .@it[UMOB_HP] * 100 / .@it[UMOB_MAXHP];
+	if (!.@here && !.Strikes && .@part < 100) {
+		.@most = .@it[UMOB_MAXHP];
+		setunitdata .Vane, UMOB_HP, min(.@most, .@it[UMOB_HP] + .@most / 100 * .Heals);
+		specialeffect EF_HEAL, AREA, .Vane;
+	}
+	if (.Lost && .Now >= .Lost) {
+		.Lost = 0;
+		setunitdata .Vane, UMOB_DAMAGETAKEN, 100;
+	}
+	if (.Reads) {
+		callsub S_Vows, .@here;
+		return;
+	}
+	if (.Side && .@here)
+		callsub S_StepOver, .@here, .@it[UMOB_X], .@it[UMOB_Y];
+	if (.Crosses) {
+		if (.Now >= .Crosses)
+			callsub S_Cross;
+		return;
+	}
+	if (.@part < 15 || .Strikes) {
+		callsub S_Midnight, .@it[UMOB_MAXHP];
+		if (!.Strikes)
+			return;
+	} else if (.Now >= .CrossAt) {
+		callsub S_Shadow, .@there, .@it[UMOB_X], .@it[UMOB_Y];
+		return;
+	}
+	if (.@part < 70 && .Now >= .GuestsAt) {
+		.GuestsAt = .Now + .GuestsEvery;
+		callsub S_Guests;
+	}
+	if (.@part < 40 && .Now >= .VowAt && .@here)
+		callsub S_Read, .@here;
+	return;
+
+// S_StepOver <somebody in the ruined chapel>, <x>, <y>: with nobody left on his side of the crack, he goes over to
+// theirs.
+S_StepOver:
+	.@left = getarg(1) < .CrackX;
+	if (getareaunits(BL_PC, .Map$[1], .@left ? .CrackX - .Around : .CrackX, .AltarY - .Around,
+		.@left ? .CrackX : .CrackX + .Around, .AltarY + .Around))
+		return;
+	.@at = callfunc("F_GlassCell", .Map$[1], .@left ? .CrackX + 8 : .CrackX - 8, getarg(2));
+	if (!.@at)
+		return;
+	unitslide .Vane, .@at / 1000, .@at % 1000;
+	unitattack .Vane, getarg(0);
+	return;
+
+// S_Calm <Vane>: no fight anymore. The candles, his shadow and his guests go.
+S_Calm:
+	for (.@i = 0; .@i < 2; .@i++)
+		lightground getnpcid(0, "Shade#gc" + .@i);
+	if (.Reads)
+		callsub S_CandlesOut;
+	callfunc "F_BroodLeft", getarg(0), true;
+	if (unitexists(getarg(0)))
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, 100;
+	.Fights = .Side = .Crosses = .Reads = .Lost = .Strikes = .Alone = 0;
+	return;
+
+// S_Shadow <somebody in the other chapel, or 0>, <x>, <y>: his shadow goes first, to them, or to where he stands now.
+S_Shadow:
+	.@to = !.Side;
+	.@x = getarg(1);
+	.@y = getarg(2);
+	if (getarg(0))
+		getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
+	// The crack through the ruined altar is in the way of some of it.
+	.@at = callfunc("F_GlassCell", .Map$[.@to], .@x, .@y);
+	if (!.@at)
+		.@at = .HomeX * 1000 + .HomeY;
+	.CrossX = .@at / 1000;
+	.CrossY = .@at % 1000;
+	.Crosses = .Now + .CrossWarns;
+	lightground getnpcid(0, "Shade#gc" + .@to), .CrossX, .CrossY, 2;
+	unittalk .Vane, getunitname(.Vane) + " : *his shadow goes first*";
+	mapannounce .Map$[.Side], "Vane's shadow leaves the room. In " + .CrossWarns + " seconds he goes after it.", bc_map,
+		0xBBAAFF;
+	if (getarg(0))
+		mapannounce .Map$[.@to], "A shadow falls where you stand, and nobody's there to cast it.", bc_map, 0xBBAAFF;
+	return;
+
+// S_Cross: and there he is.
+S_Cross:
+	.Crosses = 0;
+	.CrossAt = .Now + .CrossEvery;
+	.Side = !.Side;
+	unitwarp .Vane, .Map$[.Side], .CrossX, .CrossY;
+	.@id = getnpcid(0, "Shade#gc" + .Side);
+	callfunc "F_Burst", .Map$[.Side], .CrossX, .CrossY, 3, .CrossHurts, "He came out of his own shadow. When it " +
+		"falls on you, walk 3 cells.", .@id;
+	lightground .@id;
+	.@foe = callfunc("F_Living", .Map$[.Side], .CrossX, .CrossY, .Around);
+	if (.@foe)
+		unitattack .Vane, .@foe;
+	return;
+
+// S_Guests: somebody has to witness it.
+S_Guests:
+	if (callfunc("F_BroodLeft", .Vane) >= 4)
+		return;
+	callfunc "F_BroodCall", .Vane, .Map$[.Side], .Guest[.Side], 2;
+	if (!.Side)	// the guests from the hall, awake already
+		for (.@i = 0; .@i < 2; .@i++)
+			setunitdata $@mobid[.@i], UMOB_MODE, getmonsterinfo(31820, MOB_MODE) | MD_CANMOVE | MD_AGGRESSIVE;
+	unittalk .Vane, getunitname(.Vane) + " : We have guests. Sit. Sit down!";
+	return;
+
+// S_Read <somebody with him>: three candles light up, and he reads. .Burning has a bit for each that's still burning.
+S_Read:
+	.Reads = .Now + .VowTakes;
+	.Burning = 7;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(0);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.VowX[.@i] = !.Side ? .CandleX[.@i] : .CrackX + (.@x < .CrackX ? -.AsideX[.@i] : .AsideX[.@i]);
+		.VowY[.@i] = .Side ? .AsideY[.@i] : .CandleY[.@i];
+		lightground getnpcid(0, "Vow#gc" + (.Side * 3 + .@i)), .VowX[.@i], .VowY[.@i], 1, 0, 360, UNT_FIREWALK;
+	}
+	callfunc "F_BossHold", .Vane;
+	unittalk .Vane, getunitname(.Vane) + " : I, Corvin, take thee...";
+	mapannounce .Map$[.Side], "He's reading the vows. Walk up to each of the three candles around the altar to put " +
+		"it out!", bc_map, 0xFFDD88;
+	return;
+
+// S_Vows <somebody with him, or 0>: a second of them. Whoever stands at a candle puts it out.
+S_Vows:
+	for (.@i = 0; .@i < 3; .@i++) {
+		if (!(.Burning & (1 << .@i)))
+			continue;
+		if (!callfunc("F_Living", .Map$[.Side], .VowX[.@i], .VowY[.@i], 1))
+			continue;
+		.Burning &= ~(1 << .@i);
+		lightground getnpcid(0, "Vow#gc" + (.Side * 3 + .@i));
+	}
+	if (.Burning && .Now < .Reads)
+		return;
+	if (!.Burning) {
+		.Lost = .Now + .LostFor;
+		setunitdata .Vane, UMOB_DAMAGETAKEN, .LostTakes;
+		unittalk .Vane, getunitname(.Vane) + " : ...take thee... Where was I?";
+	} else {
+		unittalk .Vane, getunitname(.Vane) + " : ...till death.";
+		callfunc "F_Burst", .Map$[.Side], .AltarX, .AltarY, .Around, .VowHurts, "He got to the end of the vows. " +
+			"Stand at each of the three candles for a moment to put it out.";
+	}
+	callsub S_CandlesOut;
+	if (getarg(0))
+		unitattack .Vane, getarg(0);
+	return;
+
+// S_CandlesOut: he's done reading, one way or the other.
+S_CandlesOut:
+	for (.@i = 0; .@i < 6; .@i++)
+		lightground getnpcid(0, "Vow#gc" + .@i);
+	.Reads = .Burning = 0;
+	if (callfunc("F_Alive", .Vane))
+		setunitdata .Vane, UMOB_MODE, getmonsterinfo(31839, MOB_MODE);
+	.VowAt = .CrossAt = .Now + .VowEvery;
+	return;
+
+// S_Midnight <his Max HP>: the clock strikes, and at twelve it's the same evening again.
+S_Midnight:
+	if (.Now < .StrikeAt)
+		return;
+	if (!.Strikes)
+		mapannounce .Map$[.Side], "Midnight. Be done before the twelfth stroke!", bc_map, 0xFF8866;
+	.StrikeAt = .Now + .StrikeEvery;
+	.Strikes++;
+	specialeffect EF_SONICBLOWHIT, AREA, .Vane;
+	unittalk .Vane, "*the clock strikes " + .Strikes + "*";
+	if (.Strikes < 12)
+		return;
+	.Strikes = 0;
+	.VowAt = .Now + 3;
+	setunitdata .Vane, UMOB_HP, getarg(0) / 100 * 40;
+	unittalk .Vane, getunitname(.Vane) + " : From the beginning, then.";
+	return;
+}
+
+// His shadow, and the vows' candles: 0 to 2 in the living chapel, 3 to 5 in the ruined one
+a1_man3l,1,1,0	script	Shade#gc0	HIDDEN_NPC,{
+	end;
+}
+a1_man3r,1,1,0	duplicate(Shade#gc0)	Shade#gc1	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(Shade#gc0)	Vow#gc0	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(Shade#gc0)	Vow#gc1	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(Shade#gc0)	Vow#gc2	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(Shade#gc0)	Vow#gc3	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(Shade#gc0)	Vow#gc4	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(Shade#gc0)	Vow#gc5	HIDDEN_NPC
+
+// Where the big blows are marked (F_Blow)
+a1_man3l,1,1,0	script	#a1_man3lline0	HIDDEN_NPC,{
+	end;
+}
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lline1	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lline2	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot0	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot1	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot2	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot3	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot4	HIDDEN_NPC
+a1_man3l,1,1,0	duplicate(#a1_man3lline0)	#a1_man3lspot5	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rline0	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rline1	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rline2	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot0	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot1	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot2	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot3	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot4	HIDDEN_NPC
+a1_man3r,1,1,0	duplicate(#a1_man3lline0)	#a1_man3rspot5	HIDDEN_NPC

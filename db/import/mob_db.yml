@@ -25378,6 +25378,10 @@ Body:
     AegisName: ASHWING
     Name: Ashwing
     Level: 1
+  - Id: 30880
+    AegisName: WHITE_WOLF
+    Name: White Wolf
+    Level: 1
   - Id: 30850
     AegisName: SKYGLASS_SHARD
     Name: Skyglass Shard
@@ -37438,6 +37442,8 @@ Body:
     Name: Frozen Guest
     Level: 38
     Hp: 5300
+    BaseExp: 385
+    JobExp: 490
     Attack: 58
     Attack2: 12
     Defense: 37
@@ -37455,17 +37461,33 @@ Body:
     Race: Demon
     Element: Ghost
     ElementLevel: 1
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 200
+    AttackDelay: 1300
     AttackMotion: 600
-    ClientAttackMotion: 300
+    ClientAttackMotion: 400
     DamageMotion: 280
-    Ai: 04
+    Ai: 01
+    Modes:
+      CanMove: false
+    Drops:
+      - Item: Crystal_Flute_Shard
+        Rate: 3000
+      - Item: Ectoplasm
+        Rate: 2000
+      - Item: Blue_Gemstone
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 30
+      - Item: Frozen_Guest_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31821
     AegisName: A1_FOOTMAN
     Name: Footman
     Level: 39
     Hp: 5530
+    BaseExp: 388
+    JobExp: 493
     Attack: 61
     Attack2: 14
     Defense: 38
@@ -37483,17 +37505,31 @@ Body:
     Race: Demon
     Element: Neutral
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 600
-    ClientAttackMotion: 360
+    WalkSpeed: 180
+    AttackDelay: 1400
+    AttackMotion: 700
+    ClientAttackMotion: 466
     DamageMotion: 280
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Silver_Tray
+        Rate: 2500
+      - Item: Stolen_Silverware
+        Rate: 1500
+      - Item: Steel
+        Rate: 150
+      - Item: Oridecon_Stone
+        Rate: 60
+      - Item: Footman_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31822
     AegisName: A1_PORTRAIT_WATCHER
     Name: Portrait Watcher
     Level: 40
     Hp: 5770
+    BaseExp: 390
+    JobExp: 495
     Attack: 63
     Attack2: 16
     Defense: 39
@@ -37504,24 +37540,36 @@ Body:
     Int: 20
     Dex: 38
     Luk: 15
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
     Race: Formless
     Element: Ghost
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 1000
+    AttackDelay: 1600
     AttackMotion: 800
-    ClientAttackMotion: 480
+    ClientAttackMotion: 533
     DamageMotion: 320
-    Ai: 04
+    Ai: 10
+    Drops:
+      - Item: Old_Portrait
+        Rate: 1500
+      - Item: Zargon
+        Rate: 1000
+      - Item: Red_Gemstone
+        Rate: 150
+      - Item: Portrait_Watcher_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31823
     AegisName: A1_LACE_MOTH
     Name: Lace Moth
     Level: 38
     Hp: 5300
+    BaseExp: 385
+    JobExp: 490
     Attack: 58
     Attack2: 12
     Defense: 37
@@ -37539,17 +37587,31 @@ Body:
     Race: Insect
     Element: Wind
     ElementLevel: 1
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 700
-    ClientAttackMotion: 350
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 500
+    ClientAttackMotion: 333
     DamageMotion: 360
-    Ai: 04
+    Ai: 13
+    Drops:
+      - Item: Moth_Eaten_Lapel
+        Rate: 2000
+      - Item: Powder_Of_Butterfly
+        Rate: 3000
+      - Item: Rough_Wind
+        Rate: 20
+      - Item: Elunium_Stone
+        Rate: 30
+      - Item: Lace_Moth_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31824
     AegisName: A1_CAKE_ROT
     Name: Cake Rot
     Level: 39
     Hp: 5530
+    BaseExp: 388
+    JobExp: 493
     Attack: 61
     Attack2: 14
     Defense: 38
@@ -37569,15 +37631,29 @@ Body:
     ElementLevel: 2
     WalkSpeed: 250
     AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    AttackMotion: 700
+    ClientAttackMotion: 466
     DamageMotion: 360
     Ai: 04
+    Drops:
+      - Item: Sticky_Mucus
+        Rate: 3000
+      - Item: Sugar_Frosting
+        Rate: 1000
+      - Item: Honey
+        Rate: 200
+      - Item: Poison_Spore
+        Rate: 1500
+      - Item: Cake_Rot_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31825
     AegisName: A1_WALLCREEPER
     Name: Wallcreeper
     Level: 40
     Hp: 5770
+    BaseExp: 390
+    JobExp: 495
     Attack: 63
     Attack2: 16
     Defense: 39
@@ -37596,16 +37672,30 @@ Body:
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    AttackDelay: 1400
+    AttackMotion: 700
+    ClientAttackMotion: 466
     DamageMotion: 360
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Creeper_Vine
+        Rate: 2500
+      - Item: Stem
+        Rate: 2500
+      - Item: Root_Of_Maneater
+        Rate: 1500
+      - Item: Great_Nature
+        Rate: 20
+      - Item: Wallcreeper_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31826
     AegisName: A1_GLASSWIGHT
     Name: Glasswight
     Level: 41
     Hp: 6000
+    BaseExp: 390
+    JobExp: 495
     Attack: 66
     Attack2: 18
     Defense: 41
@@ -37623,17 +37713,31 @@ Body:
     Race: Formless
     Element: Neutral
     ElementLevel: 3
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 200
+    AttackDelay: 1300
     AttackMotion: 600
-    ClientAttackMotion: 300
+    ClientAttackMotion: 400
     DamageMotion: 280
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Mirror_Fragment
+        Rate: 2500
+      - Item: Zargon
+        Rate: 1500
+      - Item: Crystal_Blue
+        Rate: 20
+      - Item: Oridecon_Stone
+        Rate: 60
+      - Item: Glasswight_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31827
     AegisName: A1_LADIES_MAID
-    Name: Ladies' Maid
+    Name: Lady's Maid
     Level: 41
     Hp: 6000
+    BaseExp: 390
+    JobExp: 495
     Attack: 66
     Attack2: 18
     Defense: 41
@@ -37651,17 +37755,31 @@ Body:
     Race: Demon
     Element: Ghost
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 180
+    AttackDelay: 1300
     AttackMotion: 600
-    ClientAttackMotion: 300
+    ClientAttackMotion: 400
     DamageMotion: 280
     Ai: 04
+    Drops:
+      - Item: Lace_Ribbon
+        Rate: 3000
+      - Item: Transparent_Cloth
+        Rate: 2000
+      - Item: Stolen_Ribbon
+        Rate: 500
+      - Item: Elunium_Stone
+        Rate: 40
+      - Item: Ladies_Maid_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31828
     AegisName: A1_VALET
     Name: Valet
     Level: 42
     Hp: 6230
+    BaseExp: 393
+    JobExp: 499
     Attack: 69
     Attack2: 20
     Defense: 42
@@ -37679,17 +37797,31 @@ Body:
     Race: Demon
     Element: Neutral
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 600
-    ClientAttackMotion: 300
+    WalkSpeed: 150
+    AttackDelay: 1100
+    AttackMotion: 500
+    ClientAttackMotion: 333
     DamageMotion: 280
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Straight_Razor
+        Rate: 2500
+      - Item: Iron
+        Rate: 1000
+      - Item: Brigan
+        Rate: 1500
+      - Item: Oridecon_Stone
+        Rate: 70
+      - Item: Valet_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31829
     AegisName: A1_MUSIC_BOX_DANCER
     Name: Music Box Dancer
     Level: 43
     Hp: 6460
+    BaseExp: 395
+    JobExp: 502
     Attack: 72
     Attack2: 22
     Defense: 43
@@ -37707,17 +37839,31 @@ Body:
     Race: Formless
     Element: Ghost
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 600
-    ClientAttackMotion: 360
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    ClientAttackMotion: 333
     DamageMotion: 340
-    Ai: 04
+    Ai: 01
+    Drops:
+      - Item: Clockwork_Cog
+        Rate: 2500
+      - Item: Sparkling_Dust
+        Rate: 1500
+      - Item: Yellow_Gemstone
+        Rate: 150
+      - Item: Elunium_Stone
+        Rate: 50
+      - Item: Music_Box_Dancer_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31830
     AegisName: A1_MILDEW_WIDOW
     Name: Mildew Widow
     Level: 41
     Hp: 6000
+    BaseExp: 390
+    JobExp: 495
     Attack: 66
     Attack2: 18
     Defense: 41
@@ -37735,17 +37881,31 @@ Body:
     Race: Insect
     Element: Poison
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    WalkSpeed: 180
+    AttackDelay: 1300
+    AttackMotion: 600
+    ClientAttackMotion: 400
     DamageMotion: 360
     Ai: 04
+    Drops:
+      - Item: Mildew_Silk
+        Rate: 3000
+      - Item: Spiderweb
+        Rate: 2500
+      - Item: Insect_Feeler
+        Rate: 1500
+      - Item: Elunium_Stone
+        Rate: 40
+      - Item: Mildew_Widow_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31831
     AegisName: A1_HOLLOW_SUIT
     Name: Hollow Suit
     Level: 42
     Hp: 6230
+    BaseExp: 393
+    JobExp: 499
     Attack: 69
     Attack2: 20
     Defense: 42
@@ -37763,17 +37923,31 @@ Body:
     Race: Formless
     Element: Undead
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 600
-    ClientAttackMotion: 360
+    WalkSpeed: 200
+    AttackDelay: 1400
+    AttackMotion: 700
+    ClientAttackMotion: 466
     DamageMotion: 280
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Moth_Eaten_Lapel
+        Rate: 2500
+      - Item: Rotten_Bandage
+        Rate: 1000
+      - Item: Hood_
+        Rate: 5
+      - Item: Oridecon_Stone
+        Rate: 70
+      - Item: Hollow_Suit_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31832
     AegisName: A1_MIRESPAWN
     Name: Mirespawn
     Level: 43
     Hp: 6460
+    BaseExp: 395
+    JobExp: 502
     Attack: 72
     Attack2: 22
     Defense: 43
@@ -37784,24 +37958,38 @@ Body:
     Int: 20
     Dex: 38
     Luk: 15
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
     Race: Fish
     Element: Water
     ElementLevel: 3
-    WalkSpeed: 250
+    WalkSpeed: 200
     AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    AttackMotion: 700
+    ClientAttackMotion: 466
     DamageMotion: 360
     Ai: 04
+    Drops:
+      - Item: Gill
+        Rate: 2500
+      - Item: Fin
+        Rate: 1500
+      - Item: Mistic_Frozen
+        Rate: 30
+      - Item: Mud_Lump
+        Rate: 1000
+      - Item: Mirespawn_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31833
     AegisName: A1_WEEPING_BRIDESMAID
     Name: Weeping Bridesmaid
     Level: 44
     Hp: 6700
+    BaseExp: 398
+    JobExp: 505
     Attack: 74
     Attack2: 24
     Defense: 44
@@ -37819,17 +38007,31 @@ Body:
     Race: Demon
     Element: Ghost
     ElementLevel: 3
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    WalkSpeed: 200
+    AttackDelay: 1300
+    AttackMotion: 600
+    ClientAttackMotion: 400
     DamageMotion: 340
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Lace_Ribbon
+        Rate: 2500
+      - Item: Mourning_Veil
+        Rate: 1000
+      - Item: Holy_Water
+        Rate: 200
+      - Item: Elunium_Stone
+        Rate: 60
+      - Item: Weeping_Bridesmaid_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31834
     AegisName: A1_CHOIR_ECHO
     Name: Choir Echo
     Level: 45
     Hp: 6930
+    BaseExp: 400
+    JobExp: 508
     Attack: 77
     Attack2: 26
     Defense: 45
@@ -37847,17 +38049,31 @@ Body:
     Race: Demon
     Element: Ghost
     ElementLevel: 3
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    WalkSpeed: 200
+    AttackDelay: 1300
+    AttackMotion: 600
+    ClientAttackMotion: 400
     DamageMotion: 340
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Mirror_Fragment
+        Rate: 1500
+      - Item: Ectoplasm
+        Rate: 2500
+      - Item: Holy_Water
+        Rate: 300
+      - Item: Elunium_Stone
+        Rate: 60
+      - Item: Choir_Echo_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31835
     AegisName: A1_CHAPEL_CANDLEWISP
     Name: Chapel Candlewisp
     Level: 45
     Hp: 6930
+    BaseExp: 400
+    JobExp: 508
     Attack: 77
     Attack2: 26
     Defense: 45
@@ -37875,17 +38091,31 @@ Body:
     Race: Formless
     Element: Fire
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 700
-    ClientAttackMotion: 420
+    WalkSpeed: 150
+    AttackDelay: 1200
+    AttackMotion: 500
+    ClientAttackMotion: 333
     DamageMotion: 280
-    Ai: 04
+    Ai: 13
+    Drops:
+      - Item: Witchlight_Candle
+        Rate: 1500
+      - Item: Burning_Heart
+        Rate: 2000
+      - Item: Flame_Heart
+        Rate: 30
+      - Item: Live_Coal
+        Rate: 800
+      - Item: Chapel_Candlewisp_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31836
     AegisName: A1_PEW_ROT
     Name: Pew Rot
     Level: 46
     Hp: 7160
+    BaseExp: 405
+    JobExp: 514
     Attack: 80
     Attack2: 28
     Defense: 47
@@ -37903,19 +38133,33 @@ Body:
     Race: Formless
     Element: Earth
     ElementLevel: 3
-    WalkSpeed: 250
-    AttackDelay: 1500
-    AttackMotion: 750
-    ClientAttackMotion: 375
+    WalkSpeed: 300
+    AttackDelay: 1600
+    AttackMotion: 800
+    ClientAttackMotion: 533
     DamageMotion: 360
-    Ai: 04
+    Ai: 21
+    Drops:
+      - Item: Creeper_Vine
+        Rate: 2000
+      - Item: Wooden_Block
+        Rate: 2500
+      - Item: Resin
+        Rate: 1000
+      - Item: Great_Nature
+        Rate: 30
+      - Item: Pew_Rot_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31837
     AegisName: A1_BUTLER_GRAVES
     Name: Butler Graves
     Level: 44
-    Hp: 24000
-    Attack: 74
-    Attack2: 24
+    Hp: 110000
+    BaseExp: 1520
+    JobExp: 1930
+    Attack: 84
+    Attack2: 30
     Defense: 44
     MagicDefense: 12
     Str: 20
@@ -37931,20 +38175,36 @@ Body:
     Race: Demon
     Element: Ghost
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 180
+    AttackDelay: 1300
     AttackMotion: 600
-    ClientAttackMotion: 300
+    ClientAttackMotion: 400
     DamageMotion: 280
     Ai: 04
     Class: Boss
+    Drops:
+      - Item: Butlers_Ring_Of_Keys
+        Rate: 10000
+      - Item: Stolen_Silverware
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Bronze_Chest_Key
+        Rate: 2500
+      - Item: Midnight_Bell
+        Rate: 100
+      - Item: Butler_Graves_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31838
     AegisName: A1_GNASHER
     Name: Gnasher
     Level: 45
-    Hp: 27000
-    Attack: 77
-    Attack2: 26
+    Hp: 112000
+    BaseExp: 1530
+    JobExp: 1940
+    Attack: 88
+    Attack2: 28
     Defense: 45
     MagicDefense: 12
     Str: 20
@@ -37960,22 +38220,38 @@ Body:
     Race: Brute
     Element: Undead
     ElementLevel: 2
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 150
+    AttackDelay: 1200
     AttackMotion: 600
-    ClientAttackMotion: 360
+    ClientAttackMotion: 400
     DamageMotion: 280
     Ai: 04
     Class: Boss
+    Drops:
+      - Item: Gnashers_Collar
+        Rate: 10000
+      - Item: Claw_Of_Wolves
+        Rate: 5000
+      - Item: Oridecon_Stone
+        Rate: 300
+      - Item: Bronze_Chest_Key
+        Rate: 2500
+      - Item: Houndmasters_Whistle
+        Rate: 100
+      - Item: Gnasher_Card
+        Rate: 1
+        StealProtected: true
   - Id: 31839
     AegisName: A1_LORD_CORVIN_VANE
     Name: Lord Corvin Vane
     Level: 48
-    Hp: 90000
-    Attack: 85
-    Attack2: 32
-    Defense: 49
-    MagicDefense: 14
+    Hp: 430000
+    BaseExp: 9500
+    JobExp: 8500
+    Attack: 300
+    Attack2: 150
+    Defense: 62
+    MagicDefense: 28
     Str: 20
     Agi: 25
     Vit: 25
@@ -37989,13 +38265,31 @@ Body:
     Race: Demon
     Element: Dark
     ElementLevel: 3
-    WalkSpeed: 250
-    AttackDelay: 1500
+    WalkSpeed: 150
+    AttackDelay: 1100
     AttackMotion: 600
-    ClientAttackMotion: 420
+    ClientAttackMotion: 400
     DamageMotion: 280
-    Ai: 04
+    Ai: 21
     Class: Boss
+    Drops:
+      - Item: Wedding_Band_Of_Vane
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 2000
+      - Item: Elunium
+        Rate: 1500
+      - Item: Oridecon
+        Rate: 1000
+      - Item: Old_Blue_Box
+        Rate: 1500
+      - Item: Vanes_Rapier
+        Rate: 250
+      - Item: Shard_of_the_Gloaming_Mirror
+        Rate: 250
+      - Item: Lord_Corvin_Vane_Card
+        Rate: 1
+        StealProtected: true
   # The client's looks for those, and for the egg nobody has touched yet: their official entries are empty in db/re.
   - Id: 21522
     AegisName: EP19_CALMARING

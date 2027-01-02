@@ -1,5 +1,5 @@
 # Wolfrun Hills
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild03
 
 The hills of wolves and poachers, step by step: the Wolfrun Hunt, every side quest, the Moonrise Hunt, the Poacher Chief, Old
@@ -181,7 +181,7 @@ close.
 :::
 
 :::spoiler The Treasure Chest
-At 102, 70, at 188, 351 (in the north), at 250, 130 (east of the poachers' camp) or at 52, 231.
+At 102, 73, at 202, 342, at 68, 224 or at 252, 124.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

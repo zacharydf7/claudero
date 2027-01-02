@@ -67,8 +67,9 @@ class ActQuestTests(unittest.TestCase):
         # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages). Orla counts the clouds that
         # windscar.txt charges somebody under (A5Storms), and Hale what happens to somebody on the Ridge: the Storm Eyes
         # that lose them (A5Unseen) and the flags they pass (A5Path), both in cloudbreak.txt. Perrin is found and thanked
-        # in ember_people.txt, and walked home in ember_hollow.txt (A1Perrin).
-        shared = {'A1Pages', 'A1Perrin', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied',
+        # in ember_people.txt, and walked home in ember_hollow.txt (A1Perrin). The Lady's Debt (gloam_debt.txt) goes on in
+        # gloam_night.txt: the road Bran remembers (A1GlWolf) and the wedding (A1GlWed).
+        shared = {'A1GlWed', 'A1GlWolf', 'A1Pages', 'A1Perrin', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied',
                   'A4Heir', 'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen',
                   'A5Greed', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron',
                   'A6Since'}

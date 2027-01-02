@@ -226,16 +226,19 @@ a part of its own. One of your characters must have finished all of its quests, 
 beaten the Valkyrie Queen. For the Forge's Heart, that one also needs to have finished **Under Whose Rules** in
 [Skyfall](/guide/sky).
 
+In Hunter's Rest he also writes [Gloamhaven Manor](/guide/gloamhaven) with **The Lady's Debt**, for 2,000,000 zeny. The
+character he writes it for must have beaten the Moonlit Lady.
+
 In Selvage he writes four parts: the Unmade (with **Which Way Is Down** and **Roll Call**), the Standstill, the Vacancy
 and the Last Anvil. Here too, one of your characters must have finished all of a part's quests. He writes them in order,
 so the character he writes for needs one quest from the part before: **The Last Order** in the Forge's Heart for the
 Unmade, **The Gnawed Heart** for the Standstill, **Slack Water** for the Vacancy and **The Pen** for the Last Anvil. The
 way into Selvage itself only opens at level 200, for a fourth class.
 
-- **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each part after it: 5,000,000 for Act 5, then
-  6,000,000 for Emberfall up to 11,000,000 for the Forge's Heart, and 12,000,000 for the Unmade up to 15,000,000 for the
-  Last Anvil. That's for a character that hasn't finished any of it, and it's less for one that has. You only pay for
-  the quests that are left.
+- **The price:** 1,000,000 zeny for Act 1, and 1,000,000 more for each part after it: 5,000,000 for Act 5, then 6,000,000
+  for Emberfall up to 11,000,000 for the Forge's Heart, and 12,000,000 for the Unmade up to 15,000,000 for the Last Anvil.
+  Gloamhaven Manor is 2,000,000. That's for a character that hasn't finished any of it, and it's less for one that has. You
+  only pay for the quests that are left.
 - **What you get:** the quests are done, with everything they open, such as the road to the next act or an area's last
   maps. Finishing Act 5 counts as beating the Valkyrie Queen, so it also opens the six areas from Emberfall to
   the Forge's Heart. They're for level 105 and up, and everything there attacks on sight. The Forge's Heart doesn't let

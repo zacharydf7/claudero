@@ -1,5 +1,5 @@
 # Mirefen
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild08
 
 The drowned village in the marsh, step by step: all five parts of The Drowned Village, the side quests, the drums, the
@@ -137,7 +137,7 @@ You get a Silver Key and 2 Waterlogged Chests.
 ## What's hidden here
 
 :::spoiler The Treasure Chest
-At 318, 63, at 39, 223 (near Fenwarden Mira), at 186, 298 or at 152, 124.
+At 234, 241, at 40, 117, at 179, 44 or at 313, 145.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

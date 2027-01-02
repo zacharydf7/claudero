@@ -1,0 +1,2074 @@
+//===== The Lady's Debt ======================================
+//= Act 1's story after the Moonlit Lady (#269), for characters who have beaten her once: who she was, and whose wedding
+//= never ended. It goes back across every map of the act:
+//= - A Face in a Locket (91133): a locket in her court, and half a crest to find on Greenwood Road, for Pellam.
+//= - The Last Guests (91134) and What Cuthbert Saw (91135): the gate in the Haunted Woods, its keeper and four who
+//=   never arrived.
+//= - The White Wolf (91136): across Wolfrun Hills to a grave, and Bran's last night (gloam_night.txt).
+//= - Under the Shrine (91137): what Vane asked for in the Mirefen, and what came up when he had it.
+//= - Something Old (91138): a veil in Mossgate Gardens and a cake at Fallowfield Farms.
+//= - Three Shards (91139): a mirror, out of the Rotwood Den, Spore Hollow and Adderstone Gulch.
+//= - The Midnight Wedding (91140): the gate as it was, and the wedding itself (gloam_night.txt). It opens Gloamhaven
+//=   Manor, where the story ends (gloam_people.txt).
+//= The quests need no weapon: whatever follows, guards or chases does the same to a character of level 40 and of level
+//= 275. F_DebtMarks marks what they're about on each map, and shows the people and things only some see.
+//============================================================
+
+//===== A Face in a Locket ===================================
+a1_dun04,60,232,4	script	Something Shiny#gd	4_ENERGY_WHITE,{
+	if (!achievementexists(290003) || checkquest(91133) != -1)
+		end;
+	mes "^777777A locket, in the dust where she danced. The clasp's been broken, and mended, and broken again.^000000";
+	next;
+	mes "^777777Inside is half a crest, and across from it a portrait, no bigger than a thumbnail. It's a young " +
+		"woman, and she's laughing at somebody who isn't in the picture. She's nobody you know. But you've seen " +
+		"those ^0000FFeyes^777777. You were looking right into them when the Moonlit Lady fell.^000000";
+	next;
+	if (select("Take the locket:Leave it where it is") == 2)
+		close;
+	setquest 91133;
+	A1GlCrest = 0;
+	specialeffect2 EF_LIGHTSPHERE;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "^777777There's a man on ^0000FFGreenwood Road^777777 who reads crests for a living. He's by the camp's " +
+		"green, and he always says that he has a chair.^000000";
+	mes "^777777(" + callfunc("F_PowerLine", 38, 42) + ")^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "achievementexists(290003) && checkquest(91133) == -1";
+	end;
+}
+
+a1_fild01,52,86,5	script	Pellam	4_M_OLDSCHOLAR,{
+	mes "[Pellam]";
+	if (checkquest(91133) == -1) {
+		mes "Crests, seals and coats of arms, read while you wait. I have a chair. ^777777There's a folding chair " +
+			"next to him, and he's standing.^000000 No crest? Nobody ever has a crest.";
+		if (achievementexists(290003))
+			mes "You've been to see the Moonlit Lady. People say that something ^0000FFshines^000000 in her court " +
+				"now, in the northwest, where she fell. I'd go and look. I can't. Stairs.";
+		close;
+	}
+	if (checkquest(91133) == 2) {
+		mes "A lantern over a moon. I've drawn it eleven times now. ^777777He turns his notebook around for you, and " +
+			"then he turns it around again.^000000 The gate's past the ^0000FFgraveyard^000000, in the southeast of " +
+			"the Haunted Woods. If you find it, tell me what it looks like.";
+		close;
+	}
+	if (A1GlCrest == 7)
+		callsub S_Crest;
+	if (!A1GlCrest) {
+		mes "May I? ^777777He holds the locket as far away as his arm goes, and then right up to his nose.^000000 " +
+			"Half a crest. And somebody wanted the other half gone. That happens. But I've seen this one. I've seen " +
+			"it on ^0000FFthis road^000000.";
+		next;
+		mes "[Pellam]";
+		mes "It was carved on three things here, and there's a bit of it left on each. On a ^0000FFmilestone^000000, " +
+			"where the road goes south and the trees give up. On a ^0000FFsignpost^000000. The monkeys took that, " +
+			"and they keep what they take on a rock in the north. And on a stone at the far end of the ^0000FFold " +
+			"bridge^000000.";
+		next;
+		mes "[Pellam]";
+		mes "I'm not putting them on your map. I have a bad knee and a good memory, and one of those is no use to " +
+			"you. Look at the ^0000FFedges^000000. It was one piece once, so it'll tell you how it goes together.";
+		close;
+	}
+	mes "A ^0000FFmilestone^000000, south, where the trees give up. A ^0000FFsignpost^000000, on the monkeys' rock " +
+		"in the north. A stone at the far end of the ^0000FFold bridge^000000. ^777777(Found: " + callfunc("F_BitCount",
+		A1GlCrest) + " of 3.)^000000";
+	close;
+
+// S_Crest: the three pieces go together from the top down. Their edges tell the order, and a wrong one costs nothing.
+S_Crest:
+	mes "All three? Sit down. ^777777He puts the notebook on the chair, and there's no room left on it for " +
+		"you.^000000 Then let's see. From the top.";
+	setarray .@piece$, "The lantern", "The moon on its back", "The words";
+	for (.@k = 0; .@k < 2; .@k++) {
+		next;
+		mes "^777777You lay them out on the page: a ^0000FFlantern^777777 with two points sticking up at its broken " +
+			"lower edge, a ^0000FFmoon^777777 on its back that's broken off right through the tops of some letters, " +
+			"and ^0000FFthree words^777777 with nothing under them.^000000";
+		mes .@k ? "And under that?" : "What goes on top?";
+		if (select(.@piece$[0], .@piece$[1], .@piece$[2]) != .@k + 1) {
+			mes "[Pellam]";
+			mes "^777777He tilts his head.^000000 Then what's that, sticking out at the break? Look at the " +
+				"^0000FFedges^000000.";
+			.@k--;
+			continue;
+		}
+		.@piece$[.@k] = "";
+	}
+	next;
+	mes "[Pellam]";
+	if (!callfunc("F_QuestRoom")) {
+		mes "It fits. Now put some of that down, you're carrying too much for anybody to give you anything.";
+		close;
+	}
+	callfunc "F_ClueNotes", 97144, false;
+	completequest 91133;
+	setquest 91134;
+	A1GlGuests = A1GlGlove = A1GlQuiet = 0;
+	getexp 14000, 10000;
+	getitem 60023, 1;	// Silver Chest Key
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "A lantern, over a moon, and \"^0000FFFor whoever's behind^000000.\" That's ^0000FFGloam^000000. House " +
+		"Gloam. They had all the land south of here, back when you could still call it the woods and not mean " +
+		"anything by it. They hung lanterns along the road, for whoever came after them.";
+	next;
+	mes "[Pellam]";
+	mes "And then one night they were gone, and everybody in the county took a chisel to their crest. Nobody will " +
+		"tell me why. People say there's a ^0000FFgate^000000 in the Haunted Woods, past the graveyard in the " +
+		"southeast. I've looked. There's nothing there. ^777777He gives you the locket back.^000000 But I never had " +
+		"one of these on me.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91133) == 1 && (!A1GlCrest || A1GlCrest == 7)";
+	end;
+}
+
+// The three pieces of the crest (A1GlCrest has a bit for each). Finding them is the quest, so no mark shows them.
+a1_fild01,172,44,4	script	Milestone#gc0	1_JOURNEY_STONE_F,{
+	setarray .@short$, "A milestone, leaning. Whatever it said, somebody has been at it with a chisel.",
+		"A signpost, flat on its back. The monkeys have been using it as a plate.",
+		"The foot of the bridge, worn smooth. Every boot that ever crossed it stepped here first.";
+	setarray .@long$, "^777777A milestone, leaning. The distance has been chiseled off, and so has most of a shield. " +
+		"What's left is a ^0000FFmoon^777777, lying on its back with both horns up. The stone's broken off right " +
+		"under it, through the tops of some ^0000FFletters^777777.^000000",
+		"^777777A signpost, flat on its back. Under some apple cores there's the top of a shield: a " +
+		"^0000FFlantern^777777, burning. Below that the board's snapped, and at the break ^0000FFtwo points^777777 " +
+		"stick up, like horns.^000000",
+		"^777777The foot of the bridge. Somebody cut ^0000FFthree words^777777 into it, and a hundred years of boots " +
+		"have nearly had them out again: \"^0000FFFor whoever's behind^777777.\" There's nothing below them but the " +
+		"river.^000000";
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91133) != 1 || A1GlCrest & 1 << .@k) {
+		dispbottom .@short$[.@k], 0xCCCCCC;
+		end;
+	}
+	mes .@long$[.@k];
+	A1GlCrest |= 1 << .@k;
+	specialeffect EF_REFINEOK;
+	.@n = callfunc("F_BitCount", A1GlCrest);
+	dispbottom "A Face in a Locket: " + .@n + " of 3 pieces." + (.@n == 3 ? " Show Pellam, by the camp's green (52, " +
+		"86)." : ""), 0xFFE0A0;
+	callfunc "F_ClueNotes", 97144, .@n == 3;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	close;
+}
+a1_fild01,130,253,4	duplicate(Milestone#gc0)	Fallen Signpost#gc1	4_WOODPILE
+a1_fild01,219,92,4	duplicate(Milestone#gc0)	Bridge Stone#gc2	1_JOURNEY_STONE_F
+
+//===== The gate =============================================
+// Cuthbert has kept the gate since the night of the wedding. He has the next six quests, or hands them on.
+a1_fild04,348,88,5	script	Cuthbert#gd	4_M_TWOLDMAN,{
+	mes "[Cuthbert]";
+	if (checkquest(91133) != 2)
+		close;
+	if (checkquest(91134) != 2)
+		callsub S_Guests;
+	if (checkquest(91135) != 2)
+		callsub S_Saw;
+	if (checkquest(91136) != 2) {
+		mes "^0000FFBran^000000. The warden. He's buried up in the ^0000FFWolfrun Hills^000000, and only his wolves " +
+			"know where. There's a stone by the tarn there that he used to howl from. It worked, too. They'd come " +
+			"down off the hills like dogs.";
+		close;
+	}
+	if (checkquest(91137) != 2) {
+		mes "^777777He's read the journal. He's holding it by the corner.^000000 If his lordship went to the " +
+			"^0000FFshrine in the Mirefen^000000, then ^0000FFBrother Ancel^000000 saw it. Ancel sees everything. He " +
+			"just never thinks it's his business until afterward.";
+		close;
+	}
+	if (checkquest(91138) != 2)
+		callsub S_Old;
+	if (checkquest(91139) != 2)
+		callsub S_Shards;
+	if (checkquest(91140) != 2)
+		callsub S_Wedding;
+	if (!callfunc("F_Have", 60955)) {
+		if (!checkweight(60955, 1)) {
+			mes "You've come without your mirror, and you have no room for one. Put something down.";
+			close;
+		}
+		mes "You've come without your ^0000FFmirror^000000. ^777777He has it behind his back.^000000 The other one " +
+			"of you left it here. Don't ask me which.";
+		getitem 60955, 1;	// Gloaming Mirror
+		close;
+	}
+	mes "It's open. ^777777He says it as if he were still trying out the word.^000000 I'm in the hall as well, if " +
+		"you need me. I don't know how. I thought, I'll just go and look at the fire, and there I was, and here I am.";
+	close;
+
+// S_Guests: The Last Guests
+S_Guests:
+	if (A1GlGuests == 15) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You're carrying more than the guests were. Put some of it down and come back.";
+			close;
+		}
+		completequest 91134;
+		setquest 91135;
+		A1GlLies = 0;
+		getexp 16000, 12000;
+		getitem 60023, 1;	// Silver Chest Key
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "^777777He fits the four pieces together on his list, and it's an invitation again.^000000 Well. Then " +
+			"you're invited. ^777777He looks at the gate, and he doesn't open it.^000000 It doesn't open. I should " +
+			"have told you. It hasn't since.";
+		next;
+		mes "[Cuthbert]";
+		mes "Since the wedding. You must have heard about the wedding. No? Then I'll tell you, and you can go home. " +
+			"I was there. I saw all of it.";
+		next;
+		callsub S_Saw;
+	}
+	if (!@gdmet && !A1GlGuests) {
+		@gdmet = true;
+		mes "Invitation? ^777777He has a lantern in one hand and a list in the other. You can read the list through " +
+			"the hand.^000000 No invitation, no gate. I don't make the rules. I made that one. But I don't make them " +
+			"generally.";
+		next;
+		mes "[Cuthbert]";
+		mes "What's that around your neck? ^777777You hold up the locket. He looks at it for a long time, and then " +
+			"he looks at the list, and there's nothing on it that helps.^000000 Where did you... No. Put it away. " +
+			"Show me once more, and put it away.";
+		next;
+		mes "[Cuthbert]";
+		mes "I'm Cuthbert. Grounds and gate. There's four that never got here. ^0000FFWilfred, Cora, Ludo and " +
+			"Prudence^000000. One family, one invitation, and they tore it in four, so that they'd have to arrive " +
+			"together. And then they didn't. They're still out there, on the road, just about to.";
+		next;
+		mes "[Cuthbert]";
+	}
+	mes "Four pieces, from four guests. They're all along the road, ^0000FFwest and north^000000 of the graveyard. " +
+		"They'll each want something first. They always did. ^777777(Done: " + callfunc("F_BitCount", A1GlGuests) +
+		" of 4.)^000000";
+	close;
+
+// S_Saw: What Cuthbert Saw. He says six things, and three of them can't be true (A1GlLies has a bit for each that he
+// has taken back). Showing him the wrong thing costs nothing: he only says it again.
+S_Saw:
+	setarray .@says$, "It was a noon wedding. All decent weddings are. The sun was out, and there were larks. I " +
+		"remember the larks.",
+		"The old master stood right there, and he counted the carriages. He counted them twice. He was a worried " +
+		"man, that year.",
+		"It was Lord Vane's own house, and his own gate. He had it built for her. You can see what it cost him.",
+		"I stood here the whole night with my lantern. I never left. I've never been able to.",
+		"And she was happy. Anybody could see that. She only had eyes for his lordship.",
+		"So that's all there is. They went in, and the door shut, and I suppose they were very happy. Good night.";
+	setarray .@shows, 2, 0, 3, 0, 4, 0;	// what shows that one isn't true: the menu's second, third or fourth answer
+	setarray .@bit, 1, 0, 2, 0, 4, 0;
+	setarray .@owns$, "^777777You show him the invitation: \"...the pleasure of your company, at " +
+		"^0000FFmidnight^777777...\" He reads it, and his lips move.^000000 Ah. Yes. It was dark. It was pitch dark, " +
+		"and there weren't any larks. ^0000FFHe'd been told that it had to be midnight^000000. He never said who " +
+		"told him.", "",
+		"^777777You hold the crest up against the arch over his head. There's a lantern in it, and under the lantern " +
+		"a moon.^000000 I know what's up there. I oil it. It was the ^0000FFGloams'^000000 gate, and the Gloams' " +
+		"house. The old master owed Lord Vane money. Then he owed him the house. Then he owed him more than that.", "",
+		"^777777You open the locket. She's laughing, at somebody who isn't in the picture. On the back of it " +
+		"something's been scratched with a pin: \"^0000FFto B., who keeps the wolves^777777.\" He doesn't touch " +
+		"it.^000000 She never laughed like that in here.";
+	setarray .@thing$, "", "the invitation", "the crest", "the locket";
+	callfunc "F_ClueNotes", 97145, true;
+	mes A1GlLies ? "^777777He has his hands behind his back.^000000 From the beginning, then." : "^777777He clears " +
+		"his throat. He's told this before. You can hear where the pauses go.^000000";
+	for (.@k = 0; .@k < 6; .@k++) {
+		if (.@bit[.@k] && A1GlLies & .@bit[.@k])
+			continue;
+		next;
+		mes "[Cuthbert]";
+		mes .@says$[.@k];
+		.@show = select("Go on", "Show him the invitation", "Show him the crest", "Show him the locket");
+		if (.@show == 1)
+			continue;
+		mes "[Cuthbert]";
+		if (.@show != .@shows[.@k]) {
+			mes "^777777He looks at " + .@thing$[.@show - 1] + ", and he nods.^000000 Yes. That's " +
+				.@thing$[.@show - 1] + ". Where was I?";
+			.@k--;
+			continue;
+		}
+		mes .@owns$[.@k];
+		A1GlLies |= .@bit[.@k];
+		dispbottom "What Cuthbert Saw: " + callfunc("F_BitCount", A1GlLies) + " of 3.", 0xFFE0A0;
+		if (A1GlLies == 7)
+			break;
+	}
+	next;
+	mes "[Cuthbert]";
+	if (A1GlLies != 7) {
+		mes "^777777He's looking at a spot about a foot over your head.^000000 And that's how it was. If any of that " +
+			"isn't right, you'd have to ^0000FFshow me^000000. I'm only telling you what I've always told people.";
+		mes "^777777(Still to find: " + (3 - callfunc("F_BitCount", A1GlLies)) + " of the 3 things that can't be " +
+			"true.)^000000";
+		close;
+	}
+	if (!callfunc("F_QuestRoom")) {
+		mes "All right. I'll tell you. But not while you're standing there with all that. Put some of it down.";
+		close;
+	}
+	mes "All right. ^777777He puts the list down, and it goes right through the stool.^000000 She was the " +
+		"^0000FFdebt^000000. That's what we called it, downstairs. The lady's debt. Her father signed it, and nobody " +
+		"asked her. She was Isolde. She said good morning to people.";
+	next;
+	mes "[Cuthbert]";
+	mes "There was a warden in the hills. ^0000FFBran^000000. The night before, she ran to him. She went past me " +
+		"right here, and I never said a word to anybody. And then his lordship's men brought her back, and they were " +
+		"on that side, and I was on this one. And I ^0000FFopened^000000 it.";
+	next;
+	mes "[Cuthbert]";
+	mes "That's what I saw. I opened it for them. And I said, \"Good evening, miss.\"";
+	next;
+	callfunc "F_ClueNotes", 97145, false;
+	completequest 91135;
+	setquest 91136;
+	A1GlWolf = 0;
+	getexp 18000, 13000;
+	getitem 60004, 3;	// Turmoil Shard
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "[Cuthbert]";
+	mes "He's buried in the ^0000FFWolfrun Hills^000000, and only his wolves know where. There's a stone by the tarn " +
+		"that he used to howl from. Go and ask them. And if he has anything to say to me, I'd like to hear it. I'd " +
+		"like to hear it from you first.";
+	close;
+
+// S_Old: what the bride needs, once Ancel has said so
+S_Old:
+	if (A1GlOld == 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "I'd take that cake, but you don't have room for what I have for you. Clear out your bag first.";
+			close;
+		}
+		completequest 91138;
+		setquest 91139;
+		A1GlShards = 0;
+		getexp 24000, 18000;
+		getitem 60003, 2;	// Ascension Shard
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "^777777He holds the veil up by two corners, and he looks at it, and he looks through it. He doesn't " +
+			"look at the cake. He's been dead a hundred years, and it's that kind of cake.^000000 Lowe's girl had " +
+			"it. Well, I'll be.";
+		next;
+		callsub S_Shards;
+	}
+	mes "So you'd go in as ^0000FFher^000000. ^777777He thinks about that for a while.^000000 Then you need what she " +
+		"had. The ^0000FFveil^000000: one of the Lowes will have that. They always worked in the house, and they " +
+		"garden in ^0000FFMossgate^000000 now. And the ^0000FFcake^000000. It came from ^0000FFFallowfield^000000. " +
+		"They had to send two carts.";
+	mes "^777777(The veil: " + (A1GlOld & 1 ? "done" : "not yet") + ". The cake: " + (A1GlOld & 2 ? "done" : "not " +
+		"yet") + ".)^000000";
+	close;
+
+// S_Shards: the mirror
+S_Shards:
+	mes "[Cuthbert]";
+	if (A1GlShards == 7) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "Careful with those. Put the rest of what you're carrying down first.";
+			close;
+		}
+		completequest 91139;
+		setquest 91140;
+		A1GlWed = 0;
+		getexp 26000, 20000;
+		getitem 60005, 1;	// Radiant Shard
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "^777777He fits the three together on top of his stool. They don't quite meet. There's you in all three " +
+			"of them, and a gate behind you, and the gate's lamps are ^0000FFlit^777777. You turn around. They " +
+			"aren't.^000000";
+		next;
+		callsub S_Wedding;
+	}
+	mes "You won't get in through the gate. There's no house behind it. There's two, and the gate doesn't know " +
+		"which. But there was a ^0000FFmirror^000000 in the hall, and it broke at midnight with all of them in " +
+		"it. Three big pieces. People carried them off. Things did.";
+	next;
+	mes "[Cuthbert]";
+	mes "There's one in the ^0000FFRotwood Den^000000, under something that sleeps. One in ^0000FFSpore " +
+		"Hollow^000000, and the mushrooms have gotten to it, so they all look like one now. And one on the lake in " +
+		"^0000FFAdderstone Gulch^000000, out on the black ice. ^777777(Done: " + callfunc("F_BitCount", A1GlShards) +
+		" of 3.)^000000";
+	mes "And remember that a mirror ^0000FFnever gets your name right^000000.";
+	close;
+
+// S_Wedding: the gate as it was, the key on its hook, and the night behind it
+S_Wedding:
+	mes "[Cuthbert]";
+	if (A1GlWed == 3) {
+		if (!callfunc("F_QuestRoom")) {
+			mes "You have no room for this, and you'll want it. Put something down.";
+			close;
+		}
+		callfunc "F_ClueNotes", 97146, false;
+		completequest 91140;
+		setquest 91141;
+		callfunc "F_AreaLegacy", "#GloamLegacy", 1, 1000, "The Lady's Debt";
+		achievementcomplete 290044;	// Uninvited Guest
+		getexp 45000, 34000;
+		getitem 60955, 1;	// Gloaming Mirror
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "I heard it strike. ^777777He's holding on to the gatepost, and his hand hasn't gone through it.^000000 " +
+			"Twelve. It's been at four minutes to twelve for a hundred years, and I was standing right here, and it " +
+			"struck ^0000FFtwelve^000000.";
+		next;
+		mes "[Cuthbert]";
+		mes "That's yours now. ^777777The mirror's in one piece. It has an edge where there used to be three.^000000 " +
+			"Look into it in there, and you're in the other house. Same spot, other side. Whatever's locked in one " +
+			"of them is broken in the other. That's how you'll get around. It needs ten seconds between looks.";
+		next;
+		mes "[Cuthbert]";
+		mes "And the gate's ^0000FFopen^000000. He'll be in the chapel, right at the top, waiting for her to come " +
+			"back and say it properly. I think it's time that somebody told him no. To his face. I'd come. I'll come " +
+			"as far as the hall.";
+		close;
+	}
+	if (!A1GlWed) {
+		mes "See that? ^0000FFTwo of everything^000000. What's shut on this side doesn't have to be shut on that " +
+			"one. There's a stand by the gate, and I've put your glass on it. ^0000FFLook into it^000000, and you're " +
+			"standing in that night.";
+		mes "The gate's locked on both sides. But on that one, the ^0000FFkey's on its hook^000000. I hung it up " +
+			"myself. Take it, and look into the glass again, and it'll be in your hand here, too. And then watch " +
+			"yourself.";
+		close;
+	}
+	mes A1GlWed == 1 ? "You have the key. Don't try it on that side: I'm standing right there, and I'd take it back. " +
+		"^0000FFLook into the glass again^000000, and use it from here." : "It's unlocked. That isn't the house " +
+		"behind it. That's the ^0000FFnight^000000. You go in as her, and it'll try to go the way it went. Don't let " +
+		"it. Say what she'd have said. It's all in his ^0000FFjournal^000000.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91134) == 1 && (A1GlGuests == 15 || !A1GlGuests) || " +
+		"checkquest(91135) == 1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91138) == 1 && A1GlOld == 3 || checkquest(91139) == 1 && " +
+		"A1GlShards == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91140) == 1 && A1GlWed == 3";
+	end;
+}
+
+//===== The Last Guests ======================================
+a1_fild04,314,148,5	script	Wilfred#gg0	4_M_RACHOLD,{
+	mes "[Wilfred]";
+	if (A1GlGuests & 1 || checkquest(91134) != 1)
+		close;
+	if (@gdlamp) {
+		A1GlGuests |= 1;
+		@gdlamp = false;
+		mes "^777777He takes the light in both hands. It shows a face that's nearly smiling, and a wheelchair, and " +
+			"eleven yards of road that he's been looking at for a hundred years.^000000 There it is. I was nearly " +
+			"there. I was ^0000FFnearly there^000000.";
+		mes "Take this. It's my corner of it. I only ever wanted to see where I was going.";
+		callfunc "F_GuestDone";
+		close;
+	}
+	mes "Is somebody there? It got dark, and then it stayed. I had a light. I'd be there by now if I still had my " +
+		"light.";
+	mes "There's one in the ^0000FFgraveyard^000000, on the wall by the north way in (318, 90). Somebody has to " +
+		"carry it here. Watch out for the things in there: ^0000FFif anything hits you, it's out^000000. I know. " +
+		"That's what happened to mine.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// The light for Wilfred (@gdlamp). LadysDebt puts it out when its carrier is hit.
+a1_fild04,318,90,4	script	Grave Light#gd	4_ENERGY_YELLOW,{
+	if (checkquest(91134) != 1 || A1GlGuests & 1 || @gdlamp)
+		end;
+	@gdlamp = true;
+	@gdhp = Hp;
+	specialeffect2 EF_LIGHTSPHERE;
+	dispbottom "You have the light. Take it to Wilfred, on the road north of here (314, 148). If anything hits you, " +
+		"it goes out.", 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// A dance with Cora: a patch of light moves around her, and whoever dances stands in it when it moves on. She dances
+// with one at a time (.With), and somebody who misses a step gets another one in its place.
+a1_fild04,273,96,5	script	Cora#gg1	4_F_LEEDSH,{
+	mes "[Cora]";
+	if (A1GlGuests & 2 || checkquest(91134) != 1)
+		close;
+	mes "^777777She's counting under her breath. She's been on \"three\" for some time.^000000 One dance. I had one " +
+		"dance on my card, and he was already inside. I told him that I'd just tie my shoe.";
+	mes "You'd do. ^0000FFStep where the light is^000000. When it moves, you move. It's only ^0000FF8 steps^000000.";
+	next;
+	if (select("May I have this dance?:Not now") == 2)
+		close;
+	if (.With) {
+		mes "[Cora]";
+		mes "One at a time, please. I've waited this long.";
+		close;
+	}
+	.With = getcharid(3);
+	.Step = .Missed = 0;
+	close2;
+	callsub S_Light;
+	end;
+
+// S_Light: the next step, 2 to 3 cells from where the dancer stands, and not far from her. It waits for 2.5 seconds.
+S_Light:
+	getmapxy .@m$, .@x, .@y, BL_PC, .With;
+	if (distance(.@x, .@y, 273, 93) > 7) {
+		.@x = 273;
+		.@y = 93;
+	}
+	do {
+		.@a = rand(-3, 3);
+		.@b = rand(-3, 3);
+	} while (++.@tries < 40 && (distance(0, 0, .@a, .@b) < 2 || distance(.@x + .@a, .@y + .@b, 273, 93) > 7
+		|| !checkcell("a1_fild04", .@x + .@a, .@y + .@b, cell_chkpass)));
+	lightground getnpcid(0, "Dance Step#gd"), .@x + .@a, .@y + .@b, 1;
+	initnpctimer;
+	return;
+
+OnTimer2500:
+	stopnpctimer;
+	.@here = getunittype(.With) == BL_PC;
+	if (.@here) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .With;
+		.@here = .@m$ == "a1_fild04" && distance(.@x, .@y, 273, 96) < 16;
+	}
+	if (.@here && !isdead(.With))
+		.@here = attachrid(.With);
+	else
+		.@here = false;
+	if (!.@here || .Missed > 9) {
+		lightground getnpcid(0, "Dance Step#gd");
+		.With = 0;
+		end;
+	}
+	if (litground(getnpcid(0, "Dance Step#gd"), .@x, .@y)) {
+		.Step++;
+		specialeffect2 EF_LIGHTSPHERE;
+		showscript .Step + " of 8", getcharid(3), SELF;
+	} else {
+		.Missed++;
+		dispbottom "\"No, no. Where the light is!\"", 0xFFAA66;
+	}
+	if (.Step < 8) {
+		callsub S_Light;
+		end;
+	}
+	lightground getnpcid(0, "Dance Step#gd");
+	.With = 0;
+	if (checkquest(91134) == 1 && !(A1GlGuests & 2)) {
+		A1GlGuests |= 2;
+		unittalk getnpcid(0), "Cora : ...seven, eight. There. Now I can go in.";
+		dispbottom "Cora has tied her shoe. There's a corner of an invitation in your hand.", 0xFFE0A0;
+		callfunc "F_GuestDone";
+	}
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_fild04,1,1,0	script	Dance Step#gd	HIDDEN_NPC,{
+	end;
+}
+
+// F_GuestDone: another quarter of the invitation for the attached player
+function	script	F_GuestDone	{
+	.@n = callfunc("F_BitCount", A1GlGuests);
+	dispbottom "The Last Guests: " + .@n + " of 4 pieces." + (.@n == 4 ? " Take them to Cuthbert at the gate (348, " +
+		"88)." : ""), 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	return;
+}
+
+// Ludo's glove is at one of four spots (A1GlGlove, one of its own for each character), and LadysDebt tells whoever
+// looks for it how warm they are.
+a1_fild04,212,84,5	script	Ludo#gg2	4_EP16_WOLF,{
+	mes "[Ludo]";
+	if (A1GlGuests & 4 || checkquest(91134) != 1)
+		close;
+	if (A1GlGlove == 9) {
+		A1GlGuests |= 4;
+		mes "^777777He puts it on, one finger at a time, and holds both hands out in front of him.^000000 Two. " +
+			"There. ^777777He's so relieved that you can hardly see him.^000000 Here's my piece. Tell Prue that I " +
+			"didn't lose it. Tell her that I ^0000FFhad it in my pocket^000000.";
+		callfunc "F_GuestDone";
+		close;
+	}
+	if (!A1GlGlove) {
+		A1GlGlove = rand(1, 4);
+		callfunc "F_DebtMarks";
+	}
+	mes "I can't go in with one glove. With none, you've forgotten. With one, you've ^0000FFlost^000000 one. It's " +
+		"out here somewhere, not thirty yards off. I've looked everywhere that I can reach.";
+	mes "I can tell you when you're getting ^0000FFwarm^000000. I'm dead. It's about the only thing that I notice.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// A quiet minute with Prudence: LadysDebt counts the seconds (A1GlQuiet) in which nothing is after whoever sits with
+// her.
+a1_fild04,322,166,5	script	Prudence#gg3	4_F_DIENE,{
+	mes "[Prudence]";
+	if (A1GlGuests & 8 || checkquest(91134) != 1)
+		close;
+	mes "^777777She has one finger on her lips.^000000 They talked the whole way. All three of them, all at once, " +
+		"from the door to the crossroads. I thought: I'd like one ^0000FFquiet minute^000000 before we go in. And " +
+		"then I had rather more than one.";
+	mes "Stay here with me. Close by. If something comes, see to it, I don't mind. I'll only count the ^0000FFquiet " +
+		"ones^000000. ^777777(" + A1GlQuiet + " of 45 quiet seconds.)^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== The White Wolf =======================================
+// Bran's wolf comes to the stone by the tarn when somebody howls there, and it leads the way to his grave in three legs
+// (A1GlWolf counts those that somebody has come along for). It waits for whoever falls behind, and it starts from the
+// leg they've got to. It takes everybody along who's close.
+a1_fild03,212,214,4	script	Howling Stone#gw	1_JOURNEY_STONE_D,{
+	if (checkquest(91136) != 1 || A1GlWolf >= 3) {
+		dispbottom "A standing stone by the tarn. Somebody has sat on it, often, and there are paw marks all around " +
+			"it.", 0xCCCCCC;
+		end;
+	}
+	if (getvariableofnpc(.Goes, "WhiteWolf")) {
+		dispbottom "It has already come, and it's leading somebody. It's marked on your map: catch up with it.",
+			0xFFE0A0;
+		end;
+	}
+	mes "^777777A standing stone by the tarn. Somebody has sat on it, often, and there are paw marks all around " +
+		"it.^000000";
+	next;
+	if (select("Howl:Don't") == 2)
+		close;
+	close2;
+	specialeffect2 EF_ENERVATION;
+	unittalk getcharid(3), strcharinfo(0) + " : Awoooo!";
+	donpcevent "WhiteWolf::OnHowl";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91136) == 1 && A1GlWolf < 3";
+	end;
+}
+
+-	script	WhiteWolf	-1,{
+OnInit:
+	.Map$ = "a1_fild03";
+	.Wolf$ = "White Wolf#gw";
+	// Its way, and which points end a leg
+	setarray .WayX, 206, 196, 186, 176, 166, 154, 142, 130, 118, 106, 94, 82, 72, 62, 52, 42;
+	setarray .WayY, 214, 215, 213, 210, 208, 210, 212, 212, 212, 212, 212, 211, 208, 204, 201, 200;
+	setarray .Leg, 0, 6, 11, 15;
+	.Keeps = 12;	// how close somebody has to be for it to go on
+	.Waits = 40;	// seconds it waits for them
+	setarray .Says$, "", "It stops, and it looks back, and it looks at your feet. It seems to think that you're slow.",
+		"It stops by the road. There are wheel marks here, a hundred years old, and it won't step on them.",
+		"It lies down. There's a grave here, and it has lain beside it so often that there's a hollow.";
+	end;
+
+// Somebody has howled. It comes to where their last leg began, or it stays with those it's leading.
+OnHowl:
+	if (.Goes)
+		end;
+	.@n = getareaunits(BL_PC, .Map$, 200, 202, 224, 226, .@aids);
+	.@from = 3;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91136, .@cid) == 1)
+			.@from = min(.@from, getvar(A1GlWolf, .@cid) + 0);
+	}
+	if (.@from > 2)
+		end;
+	.At = .Leg[.@from];
+	.Goes = true;
+	.Alone = 0;
+	movenpc .Wolf$, .WayX[.At], .WayY[.At];
+	cloakoffnpc .Wolf$;
+	npcspeed 130, .Wolf$;
+	callsub S_Tell, .@from ? "Far off, something answers. It hasn't come back to the stone: it's waiting where you " +
+		"lost it." : "Something answers, from right behind you. Follow it!";
+	initnpctimer;
+	end;
+
+OnTimer500:
+	initnpctimer;
+	if (!.Goes) {
+		stopnpctimer;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC, .Wolf$;
+	// Whoever's close comes along.
+	.@n = getareaunits(BL_PC, .Map$, .@x - .Keeps, .@y - .Keeps, .@x + .Keeps, .@y + .Keeps, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91136, .@cid) == 1 && getvar(A1GlWolf, .@cid) < 3)
+			.@with[.@k++] = .@aids[.@i];
+	}
+	if (++.Tick % 4 == 0)
+		callsub S_Mark, 0, .@x, .@y;
+	if (!.@k) {
+		if (++.Alone == 4)
+			callsub S_Tell, "The white wolf has stopped to wait for you.";
+		if (.Alone > .Waits * 2)
+			callsub S_Home;
+		end;
+	}
+	.Alone = 0;
+	if (distance(.@x, .@y, .WayX[.At], .WayY[.At]) > 1) {
+		npcwalkto .WayX[.At], .WayY[.At], .Wolf$;
+		end;
+	}
+	.@leg = inarray(.Leg, .At);
+	if (.@leg > 0) {
+		for (.@i = 0; .@i < .@k; .@i++) {
+			attachrid .@with[.@i];
+			if (A1GlWolf < .@leg) {
+				A1GlWolf = .@leg;
+				dispbottom "The White Wolf: " + .@leg + " of 3. " + .Says$[.@leg], 0xFFE0A0;
+				callfunc "F_DebtMarks";
+				questinfo_refresh;
+			}
+			detachrid;
+		}
+		if (.@leg == 3) {
+			callsub S_Home;
+			end;
+		}
+	}
+	.At++;
+	end;
+
+// S_Home: it's gone again, and so is its mark.
+S_Home:
+	.Goes = false;
+	callsub S_Mark, 2, 1, 1;
+	specialeffect EF_TELEPORTATION, AREA, .Wolf$;
+	cloakonnpc .Wolf$;
+	movenpc .Wolf$, 1, 1;
+	return;
+
+// S_Mark <action>, <x>, <y>: shows everybody who's after it where it is
+S_Mark:
+	.@count = getmapunits(BL_PC, .Map$, .@all);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@cid = convertpcinfo(.@all[.@i], CPC_CHAR);
+		if (isbegin_quest(91136, .@cid) == 1)
+			viewpoint getarg(0), getarg(1), getarg(2), 918, 0xFFFFFF, .@cid;
+	}
+	return;
+
+// S_Tell <text>: to everybody who's after it
+S_Tell:
+	.@count = getmapunits(BL_PC, .Map$, .@all);
+	for (.@i = 0; .@i < .@count; .@i++) {
+		.@cid = convertpcinfo(.@all[.@i], CPC_CHAR);
+		if (isbegin_quest(91136, .@cid) == 1)
+			dispbottom getarg(0), 0xFFE0A0, .@cid;
+	}
+	return;
+}
+
+a1_fild03,1,1,4	script	White Wolf#gw	30880,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// Bran's grave. His journal, and the locket that shows his last night to whoever opens it here (gloam_night.txt)
+a1_fild03,36,202,4	script	Bran's Grave#gw	MOB_TOMB,{
+	if (checkquest(91136) == -1 || checkquest(91136) == 1 && A1GlWolf < 3) {
+		dispbottom "A heap of stones. Something white was lying beside it, and now there's only the hollow.", 0xCCCCCC;
+		end;
+	}
+	if (checkquest(91136) == 2) {
+		callfunc "F_BranGrave";
+		end;
+	}
+	if (A1GlWolf == 5)
+		callsub S_Done;
+	if (A1GlWolf == 3) {
+		mes "^777777There's no name on it, only a bow, scratched into the top stone by somebody who couldn't draw. " +
+			"Under that stone, in oilcloth, there's a ^0000FFjournal^777777.^000000";
+		next;
+		if (select("Read it:Put the stone back") == 2)
+			close;
+		mes "^777777The first half is wolves. Who had pups, and who had a cough. Then there's less about " +
+			"wolves.^000000";
+		next;
+		mes "^777777\"She says that if they ever ask whether she came of her own will, she'll say, ^0000FF'I was " +
+			"fetched.'^777777\"^000000";
+		mes "^777777\"I asked her what she'd bring to a house, if it were hers. She said, ^0000FF'A light, for " +
+			"whoever's behind me.'^777777 It's only the family motto. But she'd thought about it.\"^000000";
+		mes "^777777\"She won't say 'till death.' She says that it's a stupid thing to promise anybody. She says, " +
+			"^0000FF'Till morning.'^777777 Every night. And then it's morning, and she says it again.\"^000000";
+		next;
+		mes "^777777And on the last page there's only: \"^0000FFTonight^777777.\"^000000";
+		A1GlWolf = 4;
+		callfunc "F_ClueNotes", 97146, true;
+		dispbottom "The White Wolf: you keep the journal. What she said is in your quest log.", 0xFFE0A0;
+		callfunc "F_DebtMarks";
+		next;
+	}
+	mes "^777777The ^0000FFlocket^777777 is warm. The grave's the only other thing around here that is.^000000";
+	mes "^777777(You see that night as Bran did: the road east, with Isolde behind you and Lord Vane's men on it " +
+		"with ^0000FFlanterns^777777. Keep out of their light, and stay near the road. Click the ^0000FFwhite " +
+		"wolf^777777, and it howls, and every lantern turns away for 6 seconds. There's nothing to fight.)^000000";
+	next;
+	if (select("Open the locket:Not yet") == 2)
+		close;
+	close2;
+	callfunc "F_NightStart", "Bran's Last Night";
+	end;
+
+// S_Done: he's back from it.
+S_Done:
+	mes "^777777You're lying on your back beside the grave. The white wolf's lying on the other side of it. It looks " +
+		"at you over the stones, and then it puts its head down again.^000000";
+	next;
+	if (!callfunc("F_QuestRoom")) {
+		mes "^777777(You're carrying too much to take anything. Make some room and come back.)^000000";
+		close;
+	}
+	completequest 91136;
+	setquest 91137;
+	A1GlMire = 0;
+	getexp 20000, 15000;
+	getitem 60023, 1;	// Silver Chest Key
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "^777777There was something else in the oilcloth. It isn't his writing. It's a priest's, very neat, and very " +
+		"fast.^000000";
+	mes "^777777\"^0000FFHe went down to our shrine this evening, in the rain, to ask it for something. I think that " +
+		"it said yes. Don't wait until morning.^777777 - ^0000FFAncel^777777, at the ^0000FFBroken Shrine^777777 in " +
+		"the ^0000FFMirefen^777777.\" It's dated the day before the wedding. It's never been opened.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91136) == 1 && A1GlWolf >= 3";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91145) == 1 && !A1GlLetter";
+	end;
+}
+
+//===== Under the Shrine =====================================
+a1_fild08,306,78,5	script	Brother Ancel#gm	4_M_RACHOLD1,{
+	mes "[Brother Ancel]";
+	if (checkquest(91136) != 2)
+		close;
+	if (checkquest(91137) == 2) {
+		mes "I've been saying a blessing over it every evening. It's no good. It's just that somebody ought to. " +
+			"^777777He looks at the water, and the water looks at nothing.^000000 Do give Cuthbert my regards. Ask " +
+			"him whether he still oils that hinge.";
+		close;
+	}
+	if (!A1GlMire) {
+		mes "You have my letter. ^777777He can see the seal on it, and that it has only just been broken.^000000 Ah. " +
+			"So he didn't... No. No, I suppose that he couldn't have.";
+		next;
+		mes "[Brother Ancel]";
+		mes "I married them. I'd like you to know that first. I had the book open at the right page, and I said the " +
+			"words, and all the time I knew where he'd been the evening before. He'd been ^0000FFhere^000000. I saw " +
+			"him go in, up to his knees. I thought, that'll ruin his boots.";
+		next;
+		mes "[Brother Ancel]";
+		mes "There's something under the shrine. It isn't ours, we only built on top of it. If you want to know what " +
+			"he asked it for, go where he stood, in the ^0000FFdark water^000000 east of here. And open that locket. " +
+			"It likes to show people things. It isn't very careful which.";
+		close;
+	}
+	if (A1GlMire == 1) {
+		mes "So that's what he said. ^777777He shuts his eyes for a moment.^000000 And now it has heard you, too. " +
+			"^777777The reeds are bending, all of them, and they're bending this way.^000000";
+		next;
+		callsub S_Tide;
+	}
+	if (A1GlMire < 4)
+		callsub S_Tide;
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're wet through, and you're carrying too much. Put something down, and then I'll tell you.";
+		close;
+	}
+	completequest 91137;
+	setquest 91138;
+	A1GlOld = A1GlBeds = A1GlCake = 0;
+	getexp 22000, 16000;
+	getitem 60022, 2;	// Bronze Chest Key
+	getitem 60004, 3;	// Turmoil Shard
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "\"^0000FFThe debt is paid. She is his.^000000\" ^777777He's gone as gray as the shrine.^000000 That's what " +
+		"it said. At the altar, at midnight, with everybody looking. I thought that it was thunder. And then none of " +
+		"them moved anymore, and she did, and she wasn't... She went out through the window.";
+	next;
+	mes "[Brother Ancel]";
+	mes "It's still going on, you know. That's the trouble with it. I never got to the end of the page. Nobody can " +
+		"come in as a guest: the guests are all there. Nobody can come in as the groom. But the ^0000FFbride^000000 " +
+		"left.";
+	next;
+	mes "[Brother Ancel]";
+	mes "Something old, they say. You'll want her ^0000FFveil^000000, and there has to be a ^0000FFcake^000000, " +
+		"there's always a cake. ^0000FFWinifred Lowe^000000 in ^0000FFMossgate Gardens^000000 would know about the " +
+		"one, and ^0000FFDorothea^000000 at ^0000FFFallowfield Farms^000000 about the other. Then go and see Cuthbert.";
+	close;
+
+// S_Tide: the water comes for whoever has listened to it (MireTide).
+S_Tide:
+	mes "[Brother Ancel]";
+	mes "It'll come in ^0000FFthree waves^000000. Some of the stones stay dry. They're lit: I've had a hundred years " +
+		"to work out which. ^0000FFStand on a lit stone^000000 when it comes up, and there'll be fewer of them every " +
+		"time.";
+	mes "^777777(Waves behind you: " + (A1GlMire - 1) + " of 3. You don't have to fight what comes up with it.)^000000";
+	next;
+	if (select("I'm ready:Not yet") == 2)
+		close;
+	close2;
+	donpcevent "MireTide::OnCome";
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91137) == 1";
+	end;
+}
+
+// Where Vane stood. What he said was up to him, and what came of it wasn't: every way through it ends the same, with
+// other words. Whoever has done it can come back and say something else.
+a1_fild08,320,70,4	script	Dark Water#gm	4_ENERGY_BLACK,{
+	if (checkquest(91137) == -1)
+		end;
+	mes "^777777The water's black here, and it's perfectly still. It's raining, and it's still.^000000";
+	next;
+	if (select("Open the locket:Step back") == 2)
+		close;
+	transform 31839, 180000;
+	setarray .@asks$, "What do you ^0000FFwant^000000?", "And what does ^0000FFshe^000000 want?", "And what will you " +
+		"^0000FFpay^000000?";
+	setarray .@says$, "Her.", "What I'm owed.", "For her to stop looking at the hills.", "It doesn't matter.", "I " +
+		"never asked her.", "Somebody else.", "Anything.", "Whatever she has.", "The house. Take the house.";
+	setarray .@then$, "You said \"her.\" Then it's her you'll have.", "Owed. I like that word. I keep a book as well.",
+		"The hills. Very well. She won't see them.",
+		"It doesn't matter. No. You'll find that it does.", "You never asked. You could have asked. I'd have told you.",
+		"Somebody else. He'll be looking for her for a long time.",
+		"Anything. They all say that. And I take it.", "What she has. Then you'll have the moon, and not know what " +
+		"to do with it.", "The house, then. All of it. Twice.";
+	mes "^777777You're standing in it up to your knees, in very good boots. You're Corvin Vane, and tomorrow you'll " +
+		"be married, and she won't look at you. Somebody under the water clears its throat.^000000";
+	for (.@k = 0; .@k < 3; .@k++) {
+		next;
+		mes "[Under the Water]";
+		mes .@asks$[.@k];
+		.@said[.@k] = .@k * 3 + select(.@says$[.@k * 3], .@says$[.@k * 3 + 1], .@says$[.@k * 3 + 2]) - 1;
+		mes "[Corvin Vane]";
+		mes .@says$[.@said[.@k]];
+	}
+	next;
+	mes "[Under the Water]";
+	mes .@then$[.@said[0]];
+	mes .@then$[.@said[1]];
+	mes .@then$[.@said[2]];
+	next;
+	mes "[Under the Water]";
+	mes "^0000FFMidnight^000000. Say the words, and when you get to the end of them she's yours, and nobody else's, " +
+		"and you're hers. ^777777It laughs. It's only bubbles.^000000 Watch your step.";
+	sc_end SC_MONSTER_TRANSFORM;
+	if (checkquest(91137) == 1 && !A1GlMire) {
+		A1GlMire = 1;
+		dispbottom "Under the Shrine: you climb out. Your own boots are wet. Talk to Brother Ancel (306, 78).",
+			0xFFE0A0;
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+	}
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91137) == 1 && !A1GlMire";
+	end;
+}
+
+// The tide around the Broken Shrine: three waves of .WaveLasts seconds, each .WaveWarns after the last. Everybody close
+// who has listened at the water is in it, and for each wave that they get through they're one further (A1GlMire is 1
+// plus their waves). Off the lit stones, the water slows them and takes .WaveHurts percent of their Max HP a second.
+-	script	MireTide	-1,{
+OnInit:
+	.Map$ = "a1_fild08";
+	.MidX = 302;
+	.MidY = 66;
+	.Range = 26;
+	setarray .StoneX, 288, 296, 314, 320, 284, 302;
+	setarray .StoneY, 70, 54, 54, 80, 82, 84;
+	.WaveWarns = 8;
+	.WaveLasts = 22;
+	.WaveHurts = 5;
+	setarray .Dry, 3, 2, 1;	// stones a wave leaves dry
+	setarray .Comes, 3, 4, 5;	// Mirespawn that come up with it
+	end;
+
+OnCome:
+	if (.Wave)
+		end;
+	callsub S_In;
+	.Wave = 3;
+	for (.@i = 0; .@i < $@TideN; .@i++)
+		.Wave = min(.Wave, getvar(A1GlMire, convertpcinfo($@TideAid[.@i], CPC_CHAR)) + 0);
+	callsub S_Warn;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	callsub S_In;
+	if (!$@TideN) {
+		if (++.Empty > 5)
+			callsub S_Over;
+		end;
+	}
+	.Empty = 0;
+	.@now = gettimetick(2);
+	if (!.Up) {
+		if (.@now < .RisesAt)
+			end;
+		.Up = true;
+		.EndsAt = .@now + .WaveLasts;
+		callsub S_Tell, "The water's up!";
+		for (.@i = 0; .@i < .Comes[.Wave - 1]; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, $@TideAid[.@i % $@TideN];
+			areamonster .Map$, .@x - 6, .@y - 6, .@x + 6, .@y + 6, "--ja--", 31832, 1, "MireTide::OnSpawned";
+			callfunc "F_Lesser", $@mobid[0], 40;
+		}
+		end;
+	}
+	for (.@i = 0; .@i < $@TideN; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, $@TideAid[.@i];
+		.@dry = false;
+		for (.@k = 0; .@k < 6; .@k++)
+			if (.Lit & 1 << .@k && distance(.@x, .@y, .StoneX[.@k], .StoneY[.@k]) <= 2)
+				.@dry = true;
+		if (.@dry)
+			continue;
+		sc_start SC_SLOWDOWN, 2000, callfunc("F_WaterSlow", 100), 10000, SCSTART_NOAVOID, $@TideAid[.@i];
+		callfunc "F_Struck", $@TideAid[.@i], .WaveHurts, .@now % 4 ? "" : "The water has you by the knees. Get onto " +
+			"a lit stone.";
+	}
+	if (.@now < .EndsAt)
+		end;
+	// Through: whoever is still on their feet has one more behind them.
+	callsub S_In;
+	for (.@i = 0; .@i < $@TideN; .@i++) {
+		attachrid $@TideAid[.@i];
+		if (A1GlMire >= 1 && A1GlMire < 4) {
+			A1GlMire++;
+			dispbottom "Under the Shrine: " + (A1GlMire - 1) + " of 3 waves.", 0xFFE0A0;
+			if (A1GlMire == 4) {
+				dispbottom "The water goes down all at once, and something under it says, quite clearly: \"The debt " +
+					"is paid. She is his.\" Talk to Brother Ancel (306, 78).", 0xFFE0A0;
+				callfunc "F_DebtMarks";
+				questinfo_refresh;
+			} else
+				.@more = true;
+		}
+		detachrid;
+	}
+	if (.Wave == 3 || !.@more) {
+		callsub S_Over;
+		end;
+	}
+	.Wave++;
+	callsub S_Warn;
+	end;
+
+OnSpawned:
+	end;
+
+// S_In: everybody who's in it, $@TideN of them in $@TideAid[]
+S_In:
+	.@n = getareaunits(BL_PC, .Map$, .MidX - .Range, .MidY - .Range, .MidX + .Range, .MidY + .Range, .@aids);
+	$@TideN = 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91137, .@cid) != 1 || isdead(.@aids[.@i]))
+			continue;
+		.@at = getvar(A1GlMire, .@cid);
+		if (.@at < 1 || .@at > 3)
+			continue;
+		$@TideAid[$@TideN] = .@aids[.@i];
+		$@TideN++;
+	}
+	return;
+
+// S_Warn: the next wave is on its way, and its dry stones light up.
+S_Warn:
+	.Up = false;
+	.RisesAt = gettimetick(2) + .WaveWarns;
+	callsub S_Dark;
+	while (callfunc("F_BitCount", .Lit) < .Dry[.Wave - 1])
+		.Lit |= 1 << rand(6);
+	for (.@k = 0; .@k < 6; .@k++)
+		if (.Lit & 1 << .@k)
+			lightground getnpcid(0, "Dry Stone#gm" + .@k), .StoneX[.@k], .StoneY[.@k], 2;
+	callsub S_In;
+	callsub S_Tell, "Wave " + .Wave + " of 3 is coming. Get onto a lit stone! (" + .WaveWarns + " seconds, and " +
+		.Dry[.Wave - 1] + " stay" + (.Dry[.Wave - 1] == 1 ? "s" : "") + " dry)";
+	for (.@i = 0; .@i < $@TideN; .@i++)
+		for (.@k = 0; .@k < 6; .@k++)
+			viewpoint (.Lit & 1 << .@k) ? 1 : 2, .StoneX[.@k], .StoneY[.@k], 920 + .@k, 0xFFFF88,
+				convertpcinfo($@TideAid[.@i], CPC_CHAR);
+	return;
+
+// S_Dark: no stone is lit.
+S_Dark:
+	.Lit = 0;
+	for (.@k = 0; .@k < 6; .@k++)
+		lightground getnpcid(0, "Dry Stone#gm" + .@k);
+	return;
+
+// S_Over: it's over, one way or the other, and what came up goes back down.
+S_Over:
+	stopnpctimer;
+	.Wave = .Empty = .Up = 0;
+	callsub S_Dark;
+	killmonster .Map$, "MireTide::OnSpawned";
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		for (.@k = 0; .@k < 6; .@k++)
+			viewpoint 2, 1, 1, 920 + .@k, 0xFFFF88, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	return;
+
+// S_Tell <text>: to everybody who's in it
+S_Tell:
+	for (.@i = 0; .@i < $@TideN; .@i++)
+		dispbottom getarg(0), 0x99CCFF, convertpcinfo($@TideAid[.@i], CPC_CHAR);
+	return;
+}
+a1_fild08,1,1,0	script	Dry Stone#gm0	HIDDEN_NPC,{
+	end;
+}
+a1_fild08,1,1,0	duplicate(Dry Stone#gm0)	Dry Stone#gm1	HIDDEN_NPC
+a1_fild08,1,1,0	duplicate(Dry Stone#gm0)	Dry Stone#gm2	HIDDEN_NPC
+a1_fild08,1,1,0	duplicate(Dry Stone#gm0)	Dry Stone#gm3	HIDDEN_NPC
+a1_fild08,1,1,0	duplicate(Dry Stone#gm0)	Dry Stone#gm4	HIDDEN_NPC
+a1_fild08,1,1,0	duplicate(Dry Stone#gm0)	Dry Stone#gm5	HIDDEN_NPC
+
+//===== Something Old ========================================
+// Winifred Lowe has the veil, and she has to dig it up. Five beds first (A1GlBeds), each with a seed that's a little
+// wilder than the last: it jumps out of the ground, once more for every bed before it, and has to be stepped on. Then
+// the garden's thieves come for them (MossBeds), and after that A1GlBeds is 6.
+a1_fild06,116,276,5	script	Winifred Lowe#gm	4_F_BARYO_OLD,{
+	mes "[Winifred Lowe]";
+	if (checkquest(91138) != 1 || A1GlOld & 1) {
+		if (checkquest(91140) == 2)
+			mes "They tell me that the gate's open. I'll want to see what they've done to my great-grandmother's " +
+				"^0000FFroses^000000. ^777777She has her good gloves on already.^000000";
+		else
+			mes "If it's about the statue, it's in the middle, it's ^0000FFLady Mossgate^000000, and no, she isn't " +
+				"the other one. People are always mixing up their ladies.";
+		close;
+	}
+	if (A1GlBeds == 6) {
+		if (!checkweight(60022, 1)) {
+			mes "I have a veil here, and your bag's full. Clear some of it out first.";
+			close;
+		}
+		A1GlOld |= 1;
+		getitem 60022, 1;	// Bronze Chest Key
+		dispbottom "Something Old: you have the veil." + (A1GlOld == 3 ? " Take it to Cuthbert, with the cake " +
+			"(Haunted Woods 348, 88)." : " The cake's from Fallowfield Farms (226, 262)."), 0xFFE0A0;
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "There. That's how deep she put it. ^777777It comes up out of the last bed in an oiled cloth, folded " +
+			"very small. It's as white as on the day it was sewn. There's one leaf on it, a moonflower's.^000000";
+		next;
+		mes "[Winifred Lowe]";
+		mes "Great-grandmother picked it up off the floor. Everybody was running, or they weren't moving at all, and " +
+			"she thought, somebody will ^0000FFstep on that^000000. She kept it for eleven years in case the lady " +
+			"sent for it. ^777777She brushes the leaf off, and she keeps the leaf.^000000 Tell her it's been looked " +
+			"after.";
+		close;
+	}
+	if (!A1GlBeds) {
+		mes "The veil. ^777777She stops raking.^000000 My great-grandmother was a maid in that house. She said that " +
+			"one day somebody would come and ask for it, and that I'm to be polite. Nobody told me that it'd be " +
+			"today. I've just raked.";
+		next;
+		mes "[Winifred Lowe]";
+		mes "It's under there. She didn't trust houses after that, so she buried it, and we've grown things on it " +
+			"ever since. So you'll have to help me ^0000FFreplant^000000. Five beds, five seeds. I'm warning you, " +
+			"they get worse. When one jumps out, ^0000FFput your foot on it^000000.";
+		mes "^777777(Each bed's seed jumps out once more than the one before it did. The beds are marked on your " +
+			"map.)^000000";
+		close;
+	}
+	if (A1GlBeds < 5) {
+		mes "That's " + A1GlBeds + " of them in. When a seed jumps out, ^0000FFput your foot on it^000000. Don't " +
+			"argue with it. I've tried that.";
+		close;
+	}
+	mes "That's the five. ^777777She's holding the rake upside down now.^000000 And now they'll come. Fresh " +
+		"seed, and every ^0000FFNutthief^000000 in Mossgate can smell it. Keep them off for ^0000FF45 " +
+		"seconds^000000, and it'll have rooted. Any bed that they get at, I'll have to do again, and that takes me " +
+		"five.";
+	next;
+	if (select("Let them come:Not yet") == 2)
+		close;
+	close2;
+	donpcevent "MossBeds::OnCome";
+	end;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91138) == 1 && !(A1GlOld & 1) && (!A1GlBeds || A1GlBeds > 4)";
+	end;
+}
+
+// A bed. They're planted in order, and a second player can plant another bed meanwhile, but not the same one.
+a1_fild06,130,259,4	script	Seed Bed#gs0	4_ENERGY_BLACK,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91138) != 1 || A1GlOld & 1 || A1GlBeds > 4)
+		end;
+	if (A1GlBeds != .@k) {
+		dispbottom A1GlBeds > .@k ? "This one's planted. It's sulking." : "Winifred gave you the seed for another " +
+			"bed. It's marked on your map.", 0xCCCCCC;
+		end;
+	}
+	if (.With[.@k]) {
+		dispbottom "Somebody's planting this one. Give them a moment.", 0xCCCCCC;
+		end;
+	}
+	setarray .@seed$, "A daisy. It lies down in the hole, and it stays there.", "A snapdragon. It's looking at your " +
+		"thumb.", "A creeper. It's out of the packet before you've opened it.",
+		"Something in the thistle line. It hisses.", "There's no name on the packet. Winifred has drawn a skull on " +
+		"it, and a heart.";
+	dispbottom .@seed$[.@k], 0xCCFFAA;
+	if (!.@k) {
+		callsub S_Planted;
+		end;
+	}
+	.With[.@k] = getcharid(3);
+	.Hops[.@k] = .@k;
+	.Tries[.@k] = 0;
+	callsub S_Hop, .@k;
+	initnpctimer;
+	end;
+
+// S_Hop <bed>: the seed jumps out, and it lands 2 or 3 cells from the bed.
+S_Hop:
+	getmapxy .@m$, .@x, .@y, BL_NPC, "Seed Bed#gs" + getarg(0);
+	do {
+		.@a = rand(-3, 3);
+		.@b = rand(-3, 3);
+	} while (++.@n < 30 && (distance(0, 0, .@a, .@b) < 2 || !checkcell(.@m$, .@x + .@a, .@y + .@b, cell_chkpass)));
+	lightground getnpcid(0, "Seed Bed#gs" + getarg(0));
+	lightground getnpcid(0, "Seed Bed#gs" + getarg(0)), .@x + .@a, .@y + .@b, 1;
+	.Left[getarg(0)] = 8;	// half seconds, before it jumps again
+	return;
+
+OnTimer500:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!.With[.@k]) {
+		stopnpctimer;
+		end;
+	}
+	initnpctimer;
+	.@aid = .With[.@k];
+	.@gid = getnpcid(0, "Seed Bed#gs" + .@k);
+	.@here = getunittype(.@aid) == BL_PC;
+	if (.@here) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		getmapxy .@bed$, .@bx, .@by, BL_NPC, "Seed Bed#gs" + .@k;
+		.@here = .@m$ == .@bed$ && distance(.@x, .@y, .@bx, .@by) < 12;
+	}
+	if (!.@here || .Tries[.@k] > 12) {
+		lightground .@gid;
+		.With[.@k] = 0;
+		end;
+	}
+	if (!litground(.@gid, .@x, .@y)) {
+		.Left[.@k]--;
+		if (.Left[.@k] <= 0) {
+			.Tries[.@k]++;
+			callsub S_Hop, .@k;
+		}
+		end;
+	}
+	.Hops[.@k]--;
+	if (.Hops[.@k] > 0) {
+		dispbottom "It's in. It's out again. (" + .Hops[.@k] + " more)", 0xCCFFAA, convertpcinfo(.@aid, CPC_CHAR);
+		callsub S_Hop, .@k;
+		end;
+	}
+	lightground .@gid;
+	.With[.@k] = 0;
+	attachrid .@aid;
+	callsub S_Planted;
+	end;
+
+S_Planted:
+	A1GlBeds++;
+	specialeffect2 EF_HEAL2;
+	dispbottom "Something Old: " + A1GlBeds + " of 5 beds." + (A1GlBeds == 5 ? " Tell Winifred (116, 276)." : ""),
+		0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	return;
+}
+a1_fild06,142,262,4	duplicate(Seed Bed#gs0)	Seed Bed#gs1	4_ENERGY_BLACK
+a1_fild06,138,250,4	duplicate(Seed Bed#gs0)	Seed Bed#gs2	4_ENERGY_BLACK
+a1_fild06,126,248,4	duplicate(Seed Bed#gs0)	Seed Bed#gs3	4_ENERGY_BLACK
+a1_fild06,146,257,4	duplicate(Seed Bed#gs0)	Seed Bed#gs4	4_ENERGY_BLACK
+
+// The thieves come for the beds from all around, and whoever has planted all five keeps them off.
+-	script	MossBeds	-1,{
+OnInit:
+	.Map$ = "a1_fild06";
+	setarray .BedX, 130, 142, 138, 126, 146;
+	setarray .BedY, 259, 262, 250, 248, 257;
+	.MidX = 136;
+	.MidY = 255;
+	.Lasts = 45;	// seconds
+	.More = 5;	// for a bed that's eaten
+	.ComeEvery = 4;
+	.From = 14;	// cells from the middle
+	end;
+
+OnCome:
+	if (.Left)
+		end;
+	.Left = .Lasts;
+	.Empty = 0;
+	callsub S_Tell, "Here they come! Keep them off the beds.";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (callsub(S_With) == 0) {
+		if (++.Empty > 5)
+			callsub S_Over;
+		end;
+	}
+	.Empty = 0;
+	.Left--;
+	if (.Left <= 0) {
+		callsub S_Tell, "They've rooted, and you can hear it: it sounds like somebody cracking their knuckles. Talk " +
+			"to Winifred (116, 276).";
+		for (.@i = 0; .@i < $@BedsN; .@i++) {
+			attachrid $@BedsAid[.@i];
+			A1GlBeds = 6;
+			callfunc "F_DebtMarks";
+			questinfo_refresh;
+			detachrid;
+		}
+		callsub S_Over;
+		end;
+	}
+	if (.Left % .ComeEvery == 0) {
+		for (.@i = 0; .@i < 1 + $@BedsN; .@i++) {
+			.@side = rand(8);
+			setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+			setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+			.@x = .MidX + .@dx[.@side] * .From;
+			.@y = .MidY + .@dy[.@side] * .From;
+			areamonster .Map$, .@x - 3, .@y - 3, .@x + 3, .@y + 3, "--ja--", 31134, 1, "MossBeds::OnSpawned";
+			if (!$@mobid[0])
+				continue;
+			callfunc "F_Lesser", $@mobid[0], 100;
+			setunitdata $@mobid[0], UMOB_MODE, MD_CANMOVE;
+			setd ".Bed" + $@mobid[0], rand(5);
+		}
+	}
+	// They go straight for their bed, whoever hits them.
+	.@n = getareaunits(BL_MOB, .Map$, .MidX - 30, .MidY - 30, .MidX + 30, .MidY + 30, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@bed = getd(".Bed" + .@gids[.@i]);
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31134 || .@mob[UMOB_HP] <= 0 || (.@mob[UMOB_MODE] & MD_CANATTACK))
+			continue;
+		if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .BedX[.@bed], .BedY[.@bed]) > 1) {
+			unitwalk .@gids[.@i], .BedX[.@bed], .BedY[.@bed];
+			continue;
+		}
+		specialeffect EF_TELEPORTATION, AREA, .@gids[.@i];
+		unitkill .@gids[.@i];
+		.Left += .More;
+		callsub S_Tell, "It's got a seed, and it's gone. Winifred's down on her knees again. (" + .Left + " seconds " +
+			"left)";
+	}
+	if (.Left % 15 == 0)
+		callsub S_Tell, .Left + " seconds left.";
+	end;
+
+OnSpawned:
+	end;
+
+// S_With: how many are at it, $@BedsN of them in $@BedsAid[]
+S_With:
+	.@n = getareaunits(BL_PC, .Map$, .MidX - 24, .MidY - 24, .MidX + 24, .MidY + 24, .@aids);
+	$@BedsN = 0;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91138, .@cid) != 1 || isdead(.@aids[.@i]))
+			continue;
+		if (getvar(A1GlBeds, .@cid) != 5)
+			continue;
+		$@BedsAid[$@BedsN] = .@aids[.@i];
+		$@BedsN++;
+	}
+	return $@BedsN;
+
+S_Over:
+	stopnpctimer;
+	.Left = .Empty = 0;
+	killmonster .Map$, "MossBeds::OnSpawned";
+	return;
+
+S_Tell:
+	callsub S_With;
+	for (.@i = 0; .@i < $@BedsN; .@i++)
+		dispbottom getarg(0), 0xCCFFAA, convertpcinfo($@BedsAid[.@i], CPC_CHAR);
+	return;
+}
+
+// Dorothea's cake (A1GlCake: a bit for each of the four things, and 16 once she has said what it takes). She doesn't
+// name them, and the wrong thing gets out of the bowl by itself. Her riddles are in the quest log (97147).
+a1_fild05,226,262,5	script	Dorothea#gm	4_F_TWMIDWOMAN,{
+	mes "[Dorothea]";
+	if (checkquest(91138) != 1 || A1GlOld & 2) {
+		mes "Bread's gone. There's half a bun. ^777777She looks at it.^000000 There was half a bun.";
+		close;
+	}
+	if (!A1GlCake) {
+		A1GlCake = 16;
+		callfunc "F_ClueNotes", 97147, true;
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+		mes "A wedding cake, for the Gloams. ^777777She wipes her hands, and she doesn't ask who's getting " +
+			"married.^000000 We made that. My people did. Two carts, and it never got cut. That's been on our minds.";
+		next;
+		mes "[Dorothea]";
+		mes "I have the tin. I need ^0000FFfour things^000000, and they're all lying around here somewhere. I'm not " +
+			"telling you what. It isn't written down, and it isn't said out loud, either. There's other bakers " +
+			"around. It goes like this:";
+		next;
+		mes "^0000FF\"One's shouted about every morning, and it isn't the one who made it that shouts.\"^000000";
+		mes "^0000FF\"One went in gold and came out white, and it's been holding its breath in a sack since.\"^000000";
+		mes "^0000FF\"One has its hat on, and it's been waiting by the road since before you got up.\"^000000";
+		mes "^0000FF\"And one's from a house where everybody works, and nobody likes a visitor.\"^000000";
+		next;
+		mes "[Dorothea]";
+		mes "And nothing else. You put ^0000FFone wrong thing^000000 in that bowl, and it'll get up and leave. And " +
+			"it won't be nice about it. ^777777(The seven places worth a look are marked on your map, and the " +
+			"riddles are in your quest log.)^000000";
+		close;
+	}
+	if (A1GlCake != 31) {
+		mes "That's " + callfunc("F_BitCount", A1GlCake & 15) + " of the four. ^777777She taps the side of her nose, " +
+			"and it leaves flour there.^000000 No, I'm not saying them again. You have them written down. I saw you.";
+		close;
+	}
+	A1GlOld |= 2;
+	callfunc "F_ClueNotes", 97147, false;
+	dispbottom "Something Old: you have the cake." + (A1GlOld == 3 ? " Take it to Cuthbert, with the veil (Haunted " +
+		"Woods 348, 88)." : " The veil's in Mossgate Gardens (116, 276)."), 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	mes "^777777She breaks, sifts, pours and stirs, and she doesn't look at any of it. It goes into the oven for " +
+		"about as long as it takes her to tell you not to peek.^000000";
+	next;
+	mes "[Dorothea]";
+	mes "Just the ^0000FFtop tier^000000. That's the one they keep. ^777777It's about the size of a hat, and it's " +
+		"iced, and there are two sugar people on it. She has set them a bit closer together than they usually " +
+		"are.^000000 And this time somebody had better ^0000FFcut^000000 it.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91138) == 1 && !(A1GlOld & 2) && (!A1GlCake || A1GlCake == 31)";
+	end;
+}
+
+// What lies around the farms: the first four go into the cake, and the other three don't.
+a1_fild05,210,280,4	script	Hen's Nest#gk0	1047,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91138) != 1 || !A1GlCake || A1GlOld & 2 || .@k < 4 && A1GlCake & 1 << .@k)
+		end;
+	setarray .@look$, "^777777A nest, in the long grass. There are six eggs in it. The hen's out. On the fence a " +
+		"rooster's telling everybody about them.^000000",
+		"^777777A sack of flour that has come off a cart. It's tied so tight that it looks as if it might say " +
+		"something.^000000",
+		"^777777A pot of milk with its lid on, at the side of the road. There's a wet ring under it. It's been here " +
+		"since before sunrise.^000000",
+		"^777777A hive. Everybody in it is busy, and every one of them has noticed you.^000000",
+		"^777777Onions. The crate has been left in the sun, and you have tears in your eyes at three yards.^000000",
+		"^777777A barrel of salt, for the winter's bacon. It's white, and it's very fine.^000000",
+		"^777777A sack of turnips. They're large, and they're proud of it. You can tell, even through the sack.^000000";
+	setarray .@take$, "two eggs", "a bag of flour", "a jug of milk", "a comb of honey", "an onion", "a cup of salt",
+		"a turnip";
+	mes .@look$[.@k];
+	next;
+	if (select("Take " + .@take$[.@k] + ":Leave it") == 2)
+		close;
+	close2;
+	if (.@k > 3) {
+		// It's in the bowl, and it doesn't stay there.
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		monster .@m$, .@x, .@y, "--ja--", 31824, 1, strnpcinfo(3) + "::OnSpawned";
+		callfunc "F_Lesser", $@mobid[0], 50;
+		unitattack $@mobid[0], getcharid(3);
+		dispbottom "You put it into the bowl. The bowl disagrees.", 0xFFAA66;
+		end;
+	}
+	A1GlCake |= 1 << .@k;
+	specialeffect2 EF_HEAL2;
+	.@n = callfunc("F_BitCount", A1GlCake & 15);
+	dispbottom "Something Old: you have " + .@take$[.@k] + ". " + .@n + " of 4." + (.@n == 4 ? " Take it all to " +
+		"Dorothea (226, 262)." : ""), 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	end;
+
+OnSpawned:
+	end;
+}
+a1_fild05,182,316,4	duplicate(Hen's Nest#gk0)	Flour Sack#gk1	MORROW_SACKS
+a1_fild05,236,250,4	duplicate(Hen's Nest#gk0)	Milk Pot#gk2	MORROW_POT
+a1_fild05,150,268,4	duplicate(Hen's Nest#gk0)	Beehive#gk3	4_ROPEPILE
+a1_fild05,200,248,4	duplicate(Hen's Nest#gk0)	Onion Crate#gk4	MORROW_CRATE
+a1_fild05,226,222,4	duplicate(Hen's Nest#gk0)	Salt Barrel#gk5	MORROW_BARREL
+a1_fild05,168,292,4	duplicate(Hen's Nest#gk0)	Turnip Sack#gk6	MORROW_HAY
+
+//===== Three Shards =========================================
+// One lies beside something that sleeps, in a hollow off the Rotwood Den's west tunnel. LadysDebt counts the noise that
+// everybody makes near it.
+a1_den,101,87,3	script	Something Asleep#gr	1060,{
+	dispbottom "It's the size of a shed, and it's snoring. There's glass under its arm.", 0xCCCCCC;
+	end;
+
+OnInit:
+	setunitdata getnpcid(0), UNPC_DEADSIT, 1;
+	end;
+}
+
+a1_den,99,88,4	script	Glass#gr	4_ENERGY_WHITE,{
+	if (checkquest(91139) != 1 || A1GlShards & 1)
+		end;
+	mes "^777777It has one arm across the glass, the way that you'd hold a doll. Every time it breathes in, there's " +
+		"about an inch.^000000";
+	next;
+	if (select("Breathe in with it:Leave it") == 2)
+		close;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (distance(.@x, .@y, 99, 88) > 2) {
+		mes "^777777You can't reach it from here. You'll have to get right up to it, and quietly.^000000";
+		close;
+	}
+	A1GlShards |= 1;
+	@gdnoise = 0;
+	callfunc "F_ShardGot";
+	mes "^777777It smacks its lips, and it turns over onto the place where the glass was. You're holding a piece of " +
+		"a mirror. Behind you in it, the thing's smiling.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// F_ShardGot: the attached player has one more piece of the mirror.
+function	script	F_ShardGot	{
+	.@n = callfunc("F_BitCount", A1GlShards);
+	specialeffect2 EF_LIGHTSPHERE;
+	dispbottom "Three Shards: " + .@n + " of 3." + (.@n == 3 ? " Take them to Cuthbert (Haunted Woods 348, 88)." : ""),
+		0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	return;
+}
+
+// Five in Spore Hollow, and four of them are mushrooms. The real one is a mirror, so it has the name backward and lifts
+// the other hand. A wrong one puffs, and they all change places (@gdglass: which one it is, plus 1).
+a1_fild02,164,277,4	script	Glass#gs0	4_ENERGY_WHITE,{
+	if (checkquest(91139) != 1 || A1GlShards & 2)
+		end;
+	if (!@gdglass)
+		@gdglass = rand(1, 5);
+	.@kind = (atoi(charat(strnpcinfo(2), 2)) + 6 - @gdglass) % 5;
+	.@name$ = strcharinfo(0);
+	if (.@kind == 0 || .@kind == 1 || .@kind == 4) {
+		for (.@i = getstrlen(.@name$) - 1; .@i >= 0; .@i--)
+			.@back$ += charat(.@name$, .@i);
+		.@name$ = .@back$;
+	}
+	mes "^777777A piece of glass, as tall as your hand, stuck upright in the moss. You're in it. You have your name " +
+		"on your collar, and in there it says ^0000FF\"" + .@name$ + "\"^777777.^000000";
+	mes "^777777You lift your ^0000FFright^777777 hand. In the glass, you lift your ^0000FF" + (.@kind == 0 ||
+		.@kind == 2 ? "left" : "right") + "^777777.^000000" + (.@kind == 4 ? " ^777777You're also smiling. You " +
+		"aren't.^000000" : "");
+	next;
+	if (select("Take this one:Look at another") == 2)
+		close;
+	if (.@kind) {
+		@gdglass = rand(1, 5);
+		specialeffect EF_POISONHIT;
+		sc_start SC_BLIND, 4000, 0, 10000, SCSTART_NOAVOID;
+		mes "^777777It's a mushroom. It was a very good likeness, and it's hurt. When the spores settle, there are " +
+			"five pieces of glass again, and you couldn't say which one it was.^000000";
+		close;
+	}
+	A1GlShards |= 2;
+	callfunc "F_ShardGot";
+	mes "^777777It's cold, and it's sharp, and it's glass. Around you, four mushrooms let their breath out.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_fild02,169,273,4	duplicate(Glass#gs0)	Glass#gs1	4_ENERGY_WHITE
+a1_fild02,167,267,4	duplicate(Glass#gs0)	Glass#gs2	4_ENERGY_WHITE
+a1_fild02,161,267,4	duplicate(Glass#gs0)	Glass#gs3	4_ENERGY_WHITE
+a1_fild02,159,273,4	duplicate(Glass#gs0)	Glass#gs4	4_ENERGY_WHITE
+
+// The black ice in Adderstone Gulch: whoever pushes off from one stone slides until the next one in that row or column
+// stops them. Nobody gets to the last one on foot. @gdstone is the stone that somebody's holding on to, plus 1.
+a1_fild07,208,74,4	script	Ice Stone#gi0	1_JOURNEY_STONE_D,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91139) != 1 || A1GlShards & 4) {
+		dispbottom "A stone, frozen into the lake. The ice around it is black, and as smooth as glass.", 0xCCCCCC;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	// Still at the one they slid to?
+	if (@gdstone) {
+		if (distance(.@x, .@y, .X[@gdstone - 1], .Y[@gdstone - 1] - 1) > 1)
+			@gdstone = 0;
+	}
+	if (!@gdstone) {
+		if (.@k) {
+			dispbottom "You can't get a hold on the black ice from here. Start at the first stone, by the west " +
+				"shore. It's marked on your map.", 0xAADDFF;
+			end;
+		}
+		if (distance(.@x, .@y, .X[0], .Y[0]) > 4) {
+			dispbottom "Walk up to it.", 0xAADDFF;
+			end;
+		}
+		unitslide getcharid(3), .X[0], .Y[0] - 1;
+		@gdstone = 1;
+		dispbottom "You're holding on to the first stone. Click another one that's in line with it, and push off. " +
+			"The first stone in your way will stop you. The glass is at the stone that sparkles.", 0xAADDFF;
+		end;
+	}
+	.@from = @gdstone - 1;
+	if (.@k == .@from)
+		end;
+	if (.X[.@k] != .X[.@from] && .Y[.@k] != .Y[.@from]) {
+		dispbottom "It isn't in line with yours. You'd go past it, and you'd keep going.", 0xAADDFF;
+		end;
+	}
+	// The first stone that way
+	.@to = .@k;
+	.@far = distance(.X[.@from], .Y[.@from], .X[.@k], .Y[.@k]);
+	for (.@i = 0; .@i < .Stones; .@i++) {
+		if (.@i == .@from || .X[.@i] != .X[.@from] && .Y[.@i] != .Y[.@from])
+			continue;
+		.@d = distance(.X[.@from], .Y[.@from], .X[.@i], .Y[.@i]);
+		if (.@d < .@far && .@d + distance(.X[.@i], .Y[.@i], .X[.@k], .Y[.@k]) == .@far) {
+			.@to = .@i;
+			.@far = .@d;
+		}
+	}
+	unitslide getcharid(3), .X[.@to], .Y[.@to] - 1;
+	@gdstone = .@to + 1;
+	if (.@to != .@k)
+		dispbottom "Another stone was in the way, and it stopped you.", 0xAADDFF;
+	if (.@to != 6)
+		end;
+	A1GlShards |= 4;
+	@gdstone = 0;
+	callfunc "F_ShardGot";
+	dispbottom "It's frozen to the stone, and it comes off with a sound like a bell. The ice is already warming up " +
+		"around your boots: you can walk off.", 0xAADDFF;
+	end;
+
+OnInit:
+	// The seventh has the glass. The last three only look useful.
+	setarray .X, 208, 220, 220, 232, 232, 226, 214, 238, 238, 208;
+	setarray .Y, 74, 74, 80, 80, 68, 68, 68, 74, 68, 80;
+	.Stones = 10;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91139) == 1 && !(A1GlShards & 4)";
+	end;
+}
+a1_fild07,220,74,4	duplicate(Ice Stone#gi0)	Ice Stone#gi1	1_JOURNEY_STONE_D
+a1_fild07,220,80,4	duplicate(Ice Stone#gi0)	Ice Stone#gi2	1_JOURNEY_STONE_D
+a1_fild07,232,80,4	duplicate(Ice Stone#gi0)	Ice Stone#gi3	1_JOURNEY_STONE_D
+a1_fild07,232,68,4	duplicate(Ice Stone#gi0)	Ice Stone#gi4	1_JOURNEY_STONE_D
+a1_fild07,226,68,4	duplicate(Ice Stone#gi0)	Ice Stone#gi5	1_JOURNEY_STONE_D
+a1_fild07,214,68,4	duplicate(Ice Stone#gi0)	Ice Stone#gi6	1_JOURNEY_STONE_D
+a1_fild07,238,74,4	duplicate(Ice Stone#gi0)	Ice Stone#gi7	1_JOURNEY_STONE_D
+a1_fild07,238,68,4	duplicate(Ice Stone#gi0)	Ice Stone#gi8	1_JOURNEY_STONE_D
+a1_fild07,208,80,4	duplicate(Ice Stone#gi0)	Ice Stone#gi9	1_JOURNEY_STONE_D
+a1_fild07,214,69,4	script	Glass#gi	4_ENERGY_WHITE,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== The Midnight Wedding =================================
+// The gate on that night, as the glass shows it to one player (@past): its lamps are lit, and the key's on its hook.
+// A1GlWed: 1 they have the key, 2 the gate's unlocked, 3 the wedding's over.
+a1_fild04,356,91,4	script	Gate Glass#gd	4_ENERGY_WHITE,{
+	if (checkquest(91140) != 1 || A1GlWed == 3)
+		end;
+	@past = !@past;
+	specialeffect2 EF_TELEPORTATION;
+	if (@past)
+		dispbottom A1GlWed ? "The lamps are lit, and the gravel's raked. The hook's empty." : "The lamps are lit, " +
+			"and the gravel's raked. There's music a long way off. And the key's on its hook.", 0xFFE0A0;
+	else
+		dispbottom "The lamps go out. It's cold.", 0xBBCCDD;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91140) == 1 && (!A1GlWed && !@past || A1GlWed == 1 && @past)";
+	end;
+}
+
+a1_fild04,346,92,4	script	Gate Key#gd	4_ENERGY_YELLOW,{
+	if (checkquest(91140) != 1 || A1GlWed || !@past)
+		end;
+	A1GlWed = 1;
+	dispbottom "The Midnight Wedding: you have the key to the gate. It's still warm from his pocket. Look into the " +
+		"glass again (356, 91).", 0xFFE0A0;
+	callfunc "F_DebtMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91140) == 1 && !A1GlWed && @past";
+	end;
+}
+
+a1_fild04,343,91,4	script	Gate Lamp#gd0	4_ENERGY_RED,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_fild04,359,91,4	duplicate(Gate Lamp#gd0)	Gate Lamp#gd1	4_ENERGY_RED
+
+a1_fild04,351,95,4	script	Gate#gd	CLEAR_NPC,{
+	if (checkquest(91140) == 2) {
+		dispbottom "It's open.", 0xFFE0A0;
+		end;
+	}
+	if (checkquest(91140) != 1 || !A1GlWed) {
+		dispbottom checkquest(91133) == 2 ? "It's locked. Through the bars there's grass, and fog, and no house." :
+			"An iron gate, shut, with nothing behind it but trees. You could walk around it. There'd be no point.",
+			0xCCCCCC;
+		end;
+	}
+	if (@past) {
+		dispbottom "On this side the gatekeeper's looking right at you, and it's his key. Look into the glass again " +
+			"(356, 91), and open the gate from there.", 0xFFE0A0;
+		end;
+	}
+	if (A1GlWed == 3) {
+		dispbottom "It's open. Cuthbert has something for you first (348, 88).", 0xFFE0A0;
+		end;
+	}
+	if (A1GlWed == 1) {
+		A1GlWed = 2;
+		callfunc "F_DebtMarks";
+		questinfo_refresh;
+	}
+	mes "^777777The key turns, and it goes on turning for a while. Behind the gate it's night, and every window's " +
+		"lit. It's ^0000FFfour minutes to twelve^777777.^000000";
+	mes "^777777(You see the wedding as Isolde did. There's nothing to fight. ^0000FFWalk up the aisle^777777 when " +
+		"the guests sit back, ^0000FFanswer^777777 what she'd have answered, and then ^0000FFstay on your " +
+		"feet^777777 for twelve strokes of the clock.)^000000";
+	next;
+	if (select("Go in:Not yet") == 2)
+		close;
+	close2;
+	callfunc "F_NightStart", "The Midnight Wedding";
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91140) == 1 && (A1GlWed == 1 && !@past || A1GlWed == 2)";
+	end;
+}
+
+// The way in, once the story's over
+a1_fild04,351,96,0	script	Gate Way#gd	WARPNPC,1,1,{
+	end;
+
+OnTouch:
+	if (checkquest(91140) == 2)
+		warp "a1_man1l", 127, 18;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== What runs by the second ==============================
+// The four guests' light, glove and quiet minute in the Haunted Woods, and the noise in the Rotwood Den
+-	script	LadysDebt	-1,{
+OnInit:
+	setarray .GloveX, 186, 240, 172, 232;
+	setarray .GloveY, 70, 96, 82, 68;
+	.Quiet = 45;	// seconds with Prudence
+	.Wakes = 100;	// noise at which it wakes up
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Tick++;
+	if (getmapusers("a1_fild04"))
+		callsub S_Woods;
+	if (getmapusers("a1_den"))
+		callsub S_Den;
+	end;
+
+S_Woods:
+	.@n = getmapunits(BL_PC, "a1_fild04", .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91134, .@cid) != 1)
+			continue;
+		if (isdead(.@aids[.@i]))
+			continue;
+		attachrid .@aids[.@i];
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (@gdlamp) {
+			if (Hp < @gdhp) {
+				@gdlamp = false;
+				specialeffect2 EF_SMOKE;
+				dispbottom "The light's out. There's another one in the graveyard (318, 90).", 0xFFAA66;
+				callfunc "F_DebtMarks";
+			} else if (.Tick % 4 == 0)
+				specialeffect2 EF_LIGHTSPHERE;
+			@gdhp = Hp;
+		}
+		if (A1GlGlove && A1GlGlove < 9) {
+			.@k = A1GlGlove - 1;
+			.@d = distance(.@x, .@y, .GloveX[.@k], .GloveY[.@k]);
+			.@warm = .@d < 3 ? 5 : .@d < 7 ? 4 : .@d < 13 ? 3 : .@d < 22 ? 2 : .@d < 40 ? 1 : 0;
+			if (.@warm == 5) {
+				A1GlGlove = 9;
+				specialeffect2 EF_LIGHTSPHERE;
+				dispbottom "A white glove, for a left hand, under the leaves. Take it to Ludo (212, 84).", 0xFFE0A0;
+				callfunc "F_DebtMarks";
+			} else if (.@warm != @gdwarm && .@warm)
+				showscript "(Ludo, from far off: \"" + (.@warm == 1 ? "Cold." : .@warm == 2 ? "Not so cold." :
+					.@warm == 3 ? "Warm!" : "Hot! Hot!") + "\")", getcharid(3), SELF;
+			@gdwarm = .@warm;
+		}
+		if (!(A1GlGuests & 8) && distance(.@x, .@y, 322, 166) < 6)
+			callsub S_Quiet, .@aids[.@i], .@x, .@y;
+		detachrid;
+	}
+	return;
+
+// S_Quiet <player>, <x>, <y>: the attached player sits with Prudence. The second counts if nothing's after them.
+S_Quiet:
+	.@n = getareaunits(BL_MOB, "a1_fild04", getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_TARGETID] == getarg(0) && .@mob[UMOB_HP] > 0)
+			return;
+	}
+	A1GlQuiet++;
+	if (A1GlQuiet < .Quiet) {
+		if (A1GlQuiet % 5 == 0)
+			showscript A1GlQuiet + " of " + .Quiet + " quiet seconds", getcharid(3), SELF;
+		return;
+	}
+	A1GlGuests |= 8;
+	unittalk getnpcid(0, "Prudence#gg3"), "Prudence : Thank you. You have no idea. All right. Now they can start " +
+		"talking again.";
+	dispbottom "Prudence has had her minute. There's a corner of an invitation in your hand.", 0xFFE0A0;
+	callfunc "F_GuestDone";
+	return;
+
+// S_Den: how loud everybody is who's close to the thing in the hollow. Two cells a second it doesn't hear.
+S_Den:
+	.@n = getareaunits(BL_PC, "a1_den", 94, 74, 116, 91, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91139, .@cid) != 1)
+			continue;
+		if (getvar(A1GlShards, .@cid) & 1)
+			continue;
+		attachrid .@aids[.@i];
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@d = @gdx ? distance(.@x, .@y, @gdx, @gdy) : 0;
+		@gdx = .@x;
+		@gdy = .@y;
+		@gdnoise += .@d == 0 ? -12 : .@d < 3 ? 5 : .@d < 5 ? 15 : 35;
+		@gdnoise = cap_value(@gdnoise, 0, .Wakes);
+		if (@gdnoise >= .Wakes) {
+			@gdnoise = @gdx = 0;
+			specialeffect2 EF_NPC_EARTHQUAKE;
+			unittalk getnpcid(0, "Something Asleep#gr"), "Something Asleep : ...hrrm?";
+			unitslide .@aids[.@i], 119, 70;
+			dispbottom "It opened one eye, and you were back out in the tunnel before it opened the other. Go " +
+				"slower: a step or two, and then stand still.", 0xFFAA66;
+		} else if (@gdnoise || .@d)
+			showscript "Noise " + @gdnoise + "%", getcharid(3), SELF;
+		detachrid;
+	}
+	return;
+}
+
+// Each of the story's maps marks what it's about when somebody comes in.
+-	script	DebtMarks	-1,{
+OnPCLoadMapEvent:
+	if (compare(",a1_dun04,a1_fild01,a1_fild02,a1_fild03,a1_fild04,a1_fild05,a1_fild06,a1_fild07,a1_fild08,a1_den,",
+		"," + strcharinfo(3) + ",")) {
+		if (@gdmap$ != strcharinfo(3)) {
+			@gdmap$ = strcharinfo(3);
+			@past = @gdlamp = @gdstone = @gdx = @gdnoise = 0;
+		}
+		callfunc "F_DebtMarks";
+	}
+	end;
+}
+
+// F_DebtMark <whether it's on>, <x>, <y>, <mark>, <color>{, "<NPC>"}: a mark on the attached player's minimap, and
+// whether they see that NPC
+function	script	F_DebtMark	{
+	viewpoint getarg(0) ? 1 : 2, getarg(1), getarg(2), getarg(3), getarg(4);
+	if (getarg(5, "") == "")
+		return;
+	if (getarg(0))
+		cloakoffnpc getarg(5), getcharid(0);
+	else
+		cloakonnpc getarg(5), getcharid(0);
+	return;
+}
+
+// F_DebtMarks: marks what the story's about on the attached player's map, and shows what only some see (marks 910-950)
+function	script	F_DebtMarks	{
+	.@map$ = strcharinfo(3);
+	.@story = 0xFFCC44;
+	.@thing = 0xFF9933;
+	if (.@map$ == "a1_dun04")
+		callfunc "F_DebtMark", achievementexists(290003) && checkquest(91133) == -1, 60, 232, 910, .@thing,
+			"Something Shiny#gd";
+	if (.@map$ == "a1_den")
+		callfunc "F_DebtMark", checkquest(91139) == 1 && !(A1GlShards & 1), 99, 88, 944, .@thing, "Glass#gr";
+	if (!compare(.@map$, "a1_fild"))
+		return;
+	switch (atoi(substr(.@map$, 7, 8))) {
+	case 1:
+		callfunc "F_DebtMark", checkquest(91133) == 1 && (!A1GlCrest || A1GlCrest == 7), 52, 86, 911, .@story;
+		break;
+	case 2:
+		.@on = checkquest(91139) == 1 && !(A1GlShards & 2);
+		callfunc "F_DebtMark", .@on, 164, 271, 945, .@thing;
+		for (.@k = 0; .@k < 5; .@k++) {
+			if (.@on)
+				cloakoffnpc "Glass#gs" + .@k, getcharid(0);
+			else
+				cloakonnpc "Glass#gs" + .@k, getcharid(0);
+		}
+		break;
+	case 3:
+		callfunc "F_DebtMark", checkquest(91136) == 1 && A1GlWolf < 3, 212, 214, 917, .@thing;
+		callfunc "F_DebtMark", checkquest(91136) == 1 && A1GlWolf >= 3 || checkquest(91145) == 1 && !A1GlLetter, 36,
+			202, 919, .@thing;
+		break;
+	case 4:
+		.@on = checkquest(91134) == 1;
+		.@met = checkquest(91133) == 2;
+		.@due = .@on && (!A1GlGuests || A1GlGuests == 15) || checkquest(91135) == 1 ||
+			checkquest(91138) == 1 && A1GlOld == 3;
+		if (checkquest(91139) == 1 && A1GlShards == 7 || checkquest(91140) == 1 && A1GlWed == 3)
+			.@due = true;
+		callfunc "F_DebtMark", .@due, 348, 88, 911, .@story;
+		if (.@met)
+			cloakoffnpc "Cuthbert#gd", getcharid(0);
+		setarray .@who$, "Wilfred", "Cora", "Ludo", "Prudence";
+		setarray .@x, 314, 273, 212, 322;
+		setarray .@y, 148, 96, 84, 166;
+		for (.@k = 0; .@k < 4; .@k++)
+			callfunc "F_DebtMark", .@on && !(A1GlGuests & 1 << .@k), .@x[.@k], .@y[.@k], 912 + .@k, .@story,
+				.@who$[.@k] + "#gg" + .@k;
+		callfunc "F_DebtMark", .@on && !(A1GlGuests & 1) && !@gdlamp, 318, 90, 916, .@thing, "Grave Light#gd";
+		.@on = checkquest(91140) == 1;
+		callfunc "F_DebtMark", .@on && (!A1GlWed && !@past || A1GlWed == 1 && @past), 356, 91, 917, .@thing;
+		callfunc "F_DebtMark", .@on && !A1GlWed && @past, 346, 92, 918, .@thing, "Gate Key#gd";
+		callfunc "F_DebtMark", .@on && (A1GlWed == 1 && !@past || A1GlWed == 2), 351, 95, 919, .@thing;
+		if (.@on && A1GlWed < 3)
+			cloakoffnpc "Gate Glass#gd", getcharid(0);
+		else
+			cloakonnpc "Gate Glass#gd", getcharid(0);
+		for (.@k = 0; .@k < 2; .@k++) {
+			if (@past)
+				cloakoffnpc "Gate Lamp#gd" + .@k, getcharid(0);
+			else
+				cloakonnpc "Gate Lamp#gd" + .@k, getcharid(0);
+		}
+		if (checkquest(91140) == 2)
+			cloakoffnpc "Gate Way#gd", getcharid(0);
+		break;
+	case 5:
+		.@on = checkquest(91138) == 1 && !(A1GlOld & 2);
+		callfunc "F_DebtMark", .@on && (!A1GlCake || A1GlCake == 31), 226, 262, 936, .@story;
+		setarray .@x, 210, 182, 236, 150, 200, 226, 168;
+		setarray .@y, 280, 316, 250, 268, 248, 222, 292;
+		for (.@k = 0; .@k < 7; .@k++)
+			callfunc "F_DebtMark", .@on && A1GlCake && A1GlCake != 31 && !(.@k < 4 && A1GlCake & 1 << .@k), .@x[.@k],
+				.@y[.@k], 937 + .@k, .@thing;
+		break;
+	case 6:
+		.@on = checkquest(91138) == 1 && !(A1GlOld & 1);
+		callfunc "F_DebtMark", .@on && (!A1GlBeds || A1GlBeds > 4), 116, 276, 930, .@story;
+		callfunc "F_SpotMarks", "Seed Bed#gs", 5, .@on ? 1 << A1GlBeds : 0, 931, .@thing;
+		break;
+	case 7:
+		callfunc "F_DebtMark", checkquest(91139) == 1 && !(A1GlShards & 4), 208, 74, 946, .@thing, "Glass#gi";
+		break;
+	case 8:
+		callfunc "F_DebtMark", checkquest(91137) == 1 && A1GlMire != 0, 306, 78, 929, .@story;
+		callfunc "F_DebtMark", checkquest(91137) == 1 && !A1GlMire, 320, 70, 928, .@thing;
+		if (checkquest(91136) == 2)
+			cloakoffnpc "Brother Ancel#gm", getcharid(0);
+		if (checkquest(91137) != -1)
+			cloakoffnpc "Dark Water#gm", getcharid(0);
+	}
+	return;
+}

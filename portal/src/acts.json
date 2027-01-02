@@ -1941,6 +1941,240 @@
      "later": 6
     },
     {
+     "id": 91133,
+     "title": "The Lady's Debt: A Face in a Locket",
+     "kind": "side",
+     "daily": null,
+     "giver": "Something Shiny",
+     "place": "Moonlit Hollows F4",
+     "area": "Gloamhaven Manor",
+     "description": "The locket from the Moonlit Lady's court has half a crest in it. Show it to Pellam, by the camp's green on Greenwood Road (52, 86). The same crest was carved on 3 things along that road: a milestone in the south, where the trees give up, a signpost that the monkeys keep on a rock in the north, and a stone at the far end of the old bridge. They aren't marked on your map: Pellam wants you to look. Then put the pieces in order for him.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91134,
+     "title": "The Lady's Debt: The Last Guests",
+     "kind": "side",
+     "daily": null,
+     "giver": "Pellam",
+     "place": "Greenwood Road",
+     "area": "Gloamhaven Manor",
+     "description": "Cuthbert keeps a gate past the graveyard, in the southeast of the Haunted Woods (348, 88), and he wants to see an invitation. Get a quarter of it from each of the 4 guests on the road, who are marked on your minimap: carry a light from the graveyard (318, 90) to Wilfred without being hit, dance 8 steps with Cora, find Ludo's other glove, and sit with Prudence for 45 quiet seconds. Then return to Cuthbert.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91135,
+     "title": "The Lady's Debt: What Cuthbert Saw",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cuthbert",
+     "place": "Haunted Woods",
+     "area": "Gloamhaven Manor",
+     "description": "Listen to Cuthbert tell about the wedding (348, 88). He says 6 things, and 3 of them can't be true. Show him what proves it: the invitation, the crest or the locket. Showing him the wrong thing costs nothing.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91136,
+     "title": "The Lady's Debt: The White Wolf",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cuthbert",
+     "place": "Haunted Woods",
+     "area": "Gloamhaven Manor",
+     "description": "Howl at the standing stone by the tarn in Wolfrun Hills (212, 214), and follow the white wolf to Bran's grave in the west (36, 202). It waits when you fall behind, and if you lose it, howl again. Read what's under the stone, and open the locket there. It shows you Bran's last night: keep out of the lanterns' light all the way east, and click the wolf when you need the men to look away.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91137,
+     "title": "The Lady's Debt: Under the Shrine",
+     "kind": "side",
+     "daily": null,
+     "giver": "Bran's Grave",
+     "place": "Wolfrun Hills",
+     "area": "Gloamhaven Manor",
+     "description": "Find Brother Ancel at the Broken Shrine in the Mirefen (306, 78). Open the locket in the dark water next to it (320, 70), and answer as Lord Vane did. Then stand on the lit stones while the water comes up, 3 times, and talk to Brother Ancel.",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91138,
+     "title": "The Lady's Debt: Something Old",
+     "kind": "side",
+     "daily": null,
+     "giver": "Brother Ancel",
+     "place": "Mirefen",
+     "area": "Gloamhaven Manor",
+     "description": "Get what the bride had. The veil's in Mossgate Gardens: plant Winifred Lowe's 5 seed beds (116, 276), put your foot on each seed when it jumps out, and keep the Nutthieves off the beds for 45 seconds. The cake's from Fallowfield Farms: find the 4 things in Dorothea's riddles (226, 262). Then bring both to Cuthbert in the Haunted Woods (348, 88).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlOld",
+       "count": 2,
+       "label": "glold",
+       "bits": true
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91139,
+     "title": "The Lady's Debt: Three Shards",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cuthbert",
+     "place": "Haunted Woods",
+     "area": "Gloamhaven Manor",
+     "description": "Find the 3 pieces of the mirror from the manor's hall. One's in the Rotwood Den, beside something that's asleep (99, 88): go a step or two at a time, and stand still in between. One's in Spore Hollow (164, 271), among 4 mushrooms that look like it, and a mirror never gets your name right. One's on the black ice in Adderstone Gulch: push off from stone to stone, starting by the west shore (208, 74). Then return to Cuthbert in the Haunted Woods (348, 88).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlShards",
+       "count": 3,
+       "label": "glshards",
+       "bits": true
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91140,
+     "title": "The Lady's Debt: The Midnight Wedding",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cuthbert",
+     "place": "Haunted Woods",
+     "area": "Gloamhaven Manor",
+     "description": "Look into the glass by the gate (356, 91), and you're standing in the night of the wedding. Take the key from its hook there (346, 92), look into the glass again, and open the gate (351, 95). Then go to the wedding as Isolde: walk up the aisle when the guests sit back, answer Brother Ancel what she'd have answered, and stay on your feet for 12 strokes of the clock. Then talk to Cuthbert (348, 88).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlWed",
+       "count": 3,
+       "label": "glwed",
+       "bits": false
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91141,
+     "title": "The Lady's Debt: Till Death",
+     "kind": "side",
+     "daily": null,
+     "giver": "Cuthbert",
+     "place": "Haunted Woods",
+     "area": "Gloamhaven Manor",
+     "description": "Defeat Lord Corvin Vane at the altar of Gloamhaven Manor, on its top floor (80, 144). He crosses from one chapel to the other every 30 seconds, and his shadow shows where he comes out: follow him with the Gloaming Mirror, or he heals. If he isn't there, read from the open book next to the altar. Then go to the chapel's porch (80, 26).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31839
+      }
+     ],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
+     "id": 91142,
+     "title": "The Bride's Room",
+     "kind": "side",
+     "daily": null,
+     "giver": "Rowan",
+     "place": "Gloamhaven Manor: The Living Wings",
+     "area": "Gloamhaven Manor",
+     "description": "Find what Isolde wrote about Rowan. The key hangs at the end of the servants' passage in the Ruined Wings (236, 146), the desk is in the bride's room in the Living Wings (206, 142), and the rest of the page is up the chimney of the same room in the Ruined Wings (192, 123). Then return to Rowan in the Living Wings (112, 24).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlRoom",
+       "count": 3,
+       "label": "glroom",
+       "bits": true
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91143,
+     "title": "A Garden Again",
+     "kind": "side",
+     "daily": null,
+     "giver": "Winifred Lowe",
+     "place": "Gloamhaven Manor: The Ruined Hall",
+     "area": "Gloamhaven Manor",
+     "description": "Plant the 6 flower beds in the garden in the northwest of the Hall. Water a bed in the Living Hall, use the Gloaming Mirror, and plant it in the Ruined Hall within 40 seconds. Then return to Winifred Lowe in the Ruined Hall (140, 34).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlGarden",
+       "count": 6,
+       "label": "glgarden",
+       "bits": true
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91144,
+     "title": "Every Lock in the House",
+     "kind": "side",
+     "daily": null,
+     "giver": "Jasper",
+     "place": "Gloamhaven Manor: The Living Hall",
+     "area": "Gloamhaven Manor",
+     "description": "Defeat Butler Graves in the dining room of the Living Hall (198, 82) for his keys. If he isn't there, ring the bell pull by the head of the table (206, 82). Then open the 4 strongboxes in the living house, in rooms without a door: the cellar (234, 30) and the glasshouse (198, 200) in the Hall, the kennels in the Wings (62, 30), and the sacristy in the Chapel (130, 150). Use the Gloaming Mirror to get in. Then return to Jasper in the Living Hall (140, 34).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31837
+      }
+     ],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1GlBoxes",
+       "count": 4,
+       "label": "glboxes",
+       "bits": true
+      }
+     ],
+     "later": 16
+    },
+    {
+     "id": 91145,
+     "title": "Two Letters",
+     "kind": "side",
+     "daily": null,
+     "giver": "Isolde",
+     "place": "Gloamhaven Manor: The Living Chapel",
+     "area": "Gloamhaven Manor",
+     "description": "Take Isolde's letter to Bran's grave in the west of Wolfrun Hills (36, 202), and put it under the top stone. Then return to Isolde in the porch of Gloamhaven Manor's chapel (80, 26).",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 16
+    },
+    {
      "id": 98001,
      "title": "The Under-Gardener: The Packet",
      "kind": "side",
@@ -2416,6 +2650,36 @@
      "map": "a1_ember03",
      "place": "Forgefall Crater",
      "mob": 31503,
+     "amount": 1,
+     "minutes": [
+      20,
+      20
+     ]
+    },
+    {
+     "map": "a1_man1l",
+     "place": "Gloamhaven Manor: The Living Hall",
+     "mob": 31837,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a1_man2r",
+     "place": "Gloamhaven Manor: The Ruined Wings",
+     "mob": 31838,
+     "amount": 1,
+     "minutes": [
+      15,
+      15
+     ]
+    },
+    {
+     "map": "a1_man3l",
+     "place": "Gloamhaven Manor: The Living Chapel",
+     "mob": 31839,
      "amount": 1,
      "minutes": [
       20,
@@ -13614,6 +13878,12 @@
    "act": 6,
    "name": "The Last Anvil",
    "after": "The Pen"
+  },
+  {
+   "part": 16,
+   "act": 1,
+   "name": "Gloamhaven Manor",
+   "cost": 2000000
   }
  ]
 }

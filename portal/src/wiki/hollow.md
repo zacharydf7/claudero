@@ -1,5 +1,5 @@
 # Spore Hollow
-Updated: 2027-01-01
+Updated: 2027-01-02
 Maps: a1_fild02
 
 The glowing hollow past Greenwood Road, step by step: the Mycologist's Survey, every side quest, the Glow Bloom, the
@@ -146,7 +146,7 @@ At 60, 338, in the northwest. Three Capspores may jump you when you open it.
 :::
 
 :::spoiler The Treasure Chest
-At 67, 37 (near the way to Mirefen), at 286, 313, at 357, 56 or at 43, 302.
+At 61, 44, at 286, 313, at 357, 56 or at 51, 327.
 
 It moves between these spots at midnight, and fills again. It takes a Bronze Key.
 :::

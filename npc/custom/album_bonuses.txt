@@ -1254,6 +1254,26 @@ OnInit:
 	callsub S_Card, 63394, 32, 1, 2, 3, 4, 5, 33, 1, 2, 3, 4, 5;	// Gap Card
 	callsub S_Card, 63395, 8, 1, 2, 3, 4, 5, 2, 1, 2, 3, 4, 5;	// Bellyache Card
 	callsub S_Card, 63396, 121, 1, 2, 3, 4, 5;	// Gnawer Card
+	callsub S_Card, 63400, 105, 1, 2, 3, 4, 5, 135, 50, 100, 150, 200, 250;	// Frozen Guest Card
+	callsub S_Card, 63401, 74, 1, 2, 3, 4, 5, 82, 1, 2, 3, 4, 5, 7, 10, 20, 30, 40, 50;	// Footman Card
+	callsub S_Card, 63402, 24, 1, 2, 3, 4, 5, 4, 1, 2, 2, 2, 2;	// Portrait Watcher Card
+	callsub S_Card, 63403, 111, 1, 2, 3, 4, 5, 131, 50, 100, 150, 200, 250;	// Lace Moth Card
+	callsub S_Card, 63404, 40, 1, 2, 3, 4, 5, 2, 1, 1, 1, 1, 1;	// Cake Rot Card
+	callsub S_Card, 63405, 8, 1, 2, 3, 4, 5;	// Wallcreeper Card
+	callsub S_Card, 63406, 35, 1, 2, 3, 3, 3;	// Glasswight Card
+	callsub S_Card, 63407, 140, 100, 200, 300, 400, 500, 1, 1, 1, 1, 1, 1;	// Lady's Maid Card
+	callsub S_Card, 63408, 20, 1, 2, 3, 4, 5, 18, 1, 2, 3, 3, 3;	// Valet Card
+	callsub S_Card, 63409, 21, 1, 2, 3, 3, 3;	// Music Box Dancer Card
+	callsub S_Card, 63410, 17, 1, 2, 3, 4, 5;	// Mildew Widow Card
+	callsub S_Card, 63411, 109, 1, 2, 3, 4, 5, 0, 1, 1, 1, 1, 1;	// Hollow Suit Card
+	callsub S_Card, 63412, 110, 1, 2, 3, 4, 5, 136, 50, 100, 150, 200, 250;	// Mirespawn Card
+	callsub S_Card, 63413, 137, 100, 200, 300, 400, 500, 9, 3, 6, 9, 12, 15;	// Weeping Bridesmaid Card
+	callsub S_Card, 63414, 120, 1, 2, 3, 4, 5;	// Choir Echo Card
+	callsub S_Card, 63415, 95, 1, 2, 3, 4, 5;	// Chapel Candlewisp Card
+	callsub S_Card, 63416, 7, 15, 30, 45, 60, 75, 2, 1, 1, 1, 1, 1;	// Pew Rot Card
+	callsub S_Card, 63417, 25, -1, -2, -3, -4, -5, 148, 50, 100, 150, 200, 250;	// Butler Graves Card
+	callsub S_Card, 63418, 37, 1, 2, 3, 4, 5, 49, 1, 2, 3, 4, 5;	// Gnasher Card
+	callsub S_Card, 63419, 50, 1, 2, 3, 4, 5, 58, 1, 2, 3, 4, 5, 87, 1, 2, 3, 4, 5;	// Lord Corvin Vane Card
 	callsub S_Card, 63420, 14, 1, 2, 3, 4, 4, 16, 1, 2, 3, 4, 4, 8, 1, 2, 3, 4, 5;	// Redline Card
 	callsub S_Card, 63421, 123, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// The Other End Card
 	callsub S_Card, 63422, 8, 1, 2, 3, 4, 5, 110, 2, 3, 5, 6, 8, 2, 1, 2, 3, 4, 5;	// Whitecap Card

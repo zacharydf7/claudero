@@ -1,0 +1,231 @@
+//===== Gloamhaven Manor ====================================
+//= The house itself (#269). Each of its three floors is two maps on one plan: the Living one (a1_man1l, a1_man2l,
+//= a1_man3l), on the night of the wedding, and the Ruined one (...r), as it is today. The Gloaming Mirror moves whoever
+//= uses it to the same spot in the other one, and that's the way around every door that's open in only one of them. An
+//= Echo that's after them comes along (.Echoes), and an elite of the manor, Mirrored, steps through by itself. What
+//= happens on each floor is in gloam_hall.txt, gloam_wings.txt and gloam_chapel.txt. The people are in
+//= gloam_people.txt, the story that leads here in gloam_debt.txt and gloam_night.txt, and the monsters' big blows in
+//= act4_blows.txt.
+//============================================================
+
+// F_OtherHouse <map>: the same floor in the other version, or "" on a map that has none
+function	script	F_OtherHouse	{
+	if (compare(getarg(0), "a1_man") == 0)
+		return "";
+	return substr(getarg(0), 0, 6) + (charat(getarg(0), 7) == "l" ? "r" : "l");
+}
+
+// F_GlassCell <map>, <x>, <y>: the open cell closest to that spot, as x * 1000 + y, or 0 if there's none within 3
+// cells. Farther than that, it could be in another room, and every floor would take fewer flips than it has doors
+// (deploy/test_manor.py counts them).
+function	script	F_GlassCell	{
+	for (.@far = 0; .@far <= 3; .@far++) {
+		for (.@i = -.@far; .@i <= .@far; .@i++) {
+			for (.@k = -.@far; .@k <= .@far; .@k++) {
+				if (distance(0, 0, .@i, .@k) != .@far)
+					continue;
+				.@x = getarg(1) + .@i;
+				.@y = getarg(2) + .@k;
+				if (checkcell(getarg(0), .@x, .@y, cell_chkpass))
+					return .@x * 1000 + .@y;
+			}
+		}
+	}
+	return 0;
+}
+
+// F_Mirror: the attached player looks into the Gloaming Mirror (item 60955).
+function	script	F_Mirror	{
+	.@now = gettimetick(2);
+	if (callfunc("F_OtherHouse", strcharinfo(3)) == "") {
+		dispbottom "It shows you, and what's behind you. It only does the other thing in Gloamhaven Manor.", 0xBBCCDD;
+		return;
+	}
+	if (@glass)
+		return;
+	if (.@now < @glassrest) {
+		dispbottom "The glass is still fogged over. (Seconds left: " + (@glassrest - .@now) + ".)", 0xBBCCDD;
+		return;
+	}
+	@glass = true;
+	specialeffect2 EF_TELEPORTATION;
+	addtimer 1500, "GloamHouse::OnGlass";
+	return;
+}
+
+-	script	GloamHouse	-1,{
+OnInit:
+	.Rests = 10;	// seconds until the mirror works again
+	// Echoes follow whoever they're after through the mirror, .EchoAfter seconds later.
+	setarray .Echoes, 31826, 31833, 31834;
+	.EchoAfter = 2;
+	// A Mirrored elite in a fight steps through the glass every .SideStays seconds, and back again, and it says so
+	// .SideWarns before. It stops when whoever it's after is more than .SideLoses away.
+	.SideStays = 15;
+	.SideWarns = 2;
+	.SideLoses = 20;	// cells
+	setarray .Maps$, "a1_man1l", "a1_man1r", "a1_man2l", "a1_man2r", "a1_man3l", "a1_man3r";
+	initnpctimer;
+	end;
+
+// The attached player goes through.
+OnGlass:
+	@glass = false;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@to$ = callfunc("F_OtherHouse", .@m$);
+	if (Hp <= 0 || .@to$ == "")
+		end;
+	.@at = callfunc("F_GlassCell", .@to$, .@x, .@y);
+	if (!.@at) {
+		dispbottom "There's something in the way on the other side. Try it a few steps from here.", 0xBBCCDD;
+		end;
+	}
+	@glassrest = gettimetick(2) + (isequipped(61899) ? .Rests / 2 : .Rests);	// Shard of the Gloaming Mirror
+	.@me = playerattached();
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_TARGETID] == .@me && inarray(.Echoes, .@mob[UMOB_MOBID]) >= 0)
+			callfunc "F_Follow", .@gids[.@i], .@to$, .@me, .EchoAfter;
+	}
+	$@GlassBy = .@me;
+	$@GlassFrom$ = .@m$;
+	$@GlassX = .@x;
+	$@GlassY = .@y;
+	donpcevent "GloamHall::OnGlass";
+	donpcevent "GloamWings::OnGlass";
+	warp .@to$, .@at / 1000, .@at % 1000;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	for (.@i = getarraysize(.FollowGid) - 1; .@i >= 0; .@i--) {
+		if (.Now < .FollowAt[.@i])
+			continue;
+		callsub S_Through, .FollowGid[.@i], .FollowTo$[.@i], .FollowAid[.@i];
+		deletearray .FollowGid[.@i], 1;
+		deletearray .FollowTo$[.@i], 1;
+		deletearray .FollowAid[.@i], 1;
+		deletearray .FollowAt[.@i], 1;
+	}
+	// One that has gone to an empty house still has to come back from there.
+	for (.@m = 0; .@m < getarraysize(.Maps$); .@m++)
+		if (getmapusers(.Maps$[.@m]) + getmapusers(callfunc("F_OtherHouse", .Maps$[.@m])))
+			callsub S_Elites, .Maps$[.@m];
+	end;
+
+// F_Follow: $@FollowGid goes after the player $@FollowAid to $@FollowTo$ in $@FollowIn seconds.
+OnFollow:
+	.@k = getarraysize(.FollowGid);
+	.FollowGid[.@k] = $@FollowGid;
+	.FollowTo$[.@k] = $@FollowTo$;
+	.FollowAid[.@k] = $@FollowAid;
+	.FollowAt[.@k] = gettimetick(2) + $@FollowIn;
+	end;
+
+// So that F_GloamKill can count them
+OnCrumb:
+	end;
+
+// S_Through <monster>, <map>, <player>: the monster comes out of the glass beside the player, if they went through and
+// are still there.
+S_Through:
+	if (!callfunc("F_Alive", getarg(0)) || getunittype(getarg(2)) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(2);
+	if (.@m$ != getarg(1))
+		return;
+	.@at = callfunc("F_GlassCell", .@m$, .@x + rand(-1, 1), .@y + rand(-1, 1));
+	if (!.@at)
+		return;
+	unitwarp getarg(0), .@m$, .@at / 1000, .@at % 1000;
+	specialeffect EF_TELEPORTATION, AREA, getarg(0);
+	unitattack getarg(0), getarg(2);
+	return;
+
+// S_Elites <map>: a second of its Mirrored elites. .Side<GID> is when one goes through, and .SideOf<GID> whom it's
+// after: it stops once they're gone, in both houses.
+S_Elites:
+	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (callfunc("F_EliteName", .@gid, "Mirrored"))
+			setd ".Side" + .@gid, 0;
+		.@at = getd(".Side" + .@gid);
+		if (!.@at) {
+			if (!.@mob[UMOB_TARGETID])
+				continue;
+			if (getunittype(.@mob[UMOB_TARGETID]) == BL_PC) {
+				setd ".Side" + .@gid, .Now + .SideStays;
+				setd ".SideOf" + .@gid, .@mob[UMOB_TARGETID];
+			}
+			continue;
+		}
+		if (.Now == .@at - .SideWarns) {
+			unittalk .@gid, getunitname(.@gid) + " : *looks past you, at a mirror*";
+			continue;
+		}
+		if (.Now < .@at)
+			continue;
+		setd ".Side" + .@gid, .Now + .SideStays;
+		.@to$ = callfunc("F_OtherHouse", getarg(0));
+		.@aid = getd(".SideOf" + .@gid);
+		.@m$ = "";
+		if (getunittype(.@aid) == BL_PC)
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		if ((.@m$ != .@to$ && .@m$ != getarg(0)) || distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .SideLoses) {
+			setd ".Side" + .@gid, 0;
+			continue;
+		}
+		.@spot = callfunc("F_GlassCell", .@to$, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (!.@spot)
+			continue;
+		specialeffect EF_TELEPORTATION, AREA, .@gid;
+		unitwarp .@gid, .@to$, .@spot / 1000, .@spot % 1000;
+		if (.@m$ == .@to$)
+			unitattack .@gid, .@aid;
+		else
+			dispbottom "It went through the mirror. Go after it, or wait for it: it'll be back in " + .SideStays +
+				" seconds.", 0xBBCCDD, convertpcinfo(.@aid, CPC_CHAR);
+	}
+	return;
+}
+
+// F_Follow <monster>, "<map>", <player>, <seconds>: it comes through the mirror after them, to that map.
+function	script	F_Follow	{
+	$@FollowGid = getarg(0);
+	$@FollowTo$ = getarg(1);
+	$@FollowAid = getarg(2);
+	$@FollowIn = getarg(3);
+	donpcevent "GloamHouse::OnFollow";
+	return;
+}
+
+// F_GloamKill (a kill hook, killhook.txt): a Mirrored elite had one more Mirror Fragment for everyone who helped, and a
+// Cake Rot falls into two crumbs. A kill while the music rests is heard (gloam_wings.txt).
+function	script	F_GloamKill	{
+	.@m$ = strcharinfo(3);
+	if (compare(.@m$, "a1_man") == 0)
+		return;
+	if (.@m$ == "a1_man2l") {
+		$@GloamLoud = playerattached();
+		donpcevent "GloamWings::OnLoud";
+	}
+	if (getarg(0) == 31824 && getarg(9)) {
+		if (mobcount(.@m$, "GloamHouse::OnCrumb") < 12) {
+			areamonster .@m$, getarg(1) - 1, getarg(2) - 1, getarg(1) + 1, getarg(2) + 1, "Cake Crumb", 31824, 2,
+				"GloamHouse::OnCrumb", Size_Small;
+			copyarray .@crumb, $@mobid, 2;
+			for (.@i = 0; .@i < 2; .@i++)
+				callfunc "F_Lesser", .@crumb[.@i], 30;
+		}
+	}
+	if (getarg(3) == 1)
+		callfunc "F_EliteGood", 60958, getarg(4), getarg(5);
+	return;
+}

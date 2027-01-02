@@ -16,7 +16,7 @@ Each card pays 2 Marks, or 5 for a boss, MVP or rare card.
 
 Every place you hunt in the five acts and in the areas after them, from Emberfall to the Last Anvil, has a set of the
 cards its monsters drop. The Memory Rifts' cards have sets too, the [Rift Collections](#rift-collections). That makes
-147 sets in all: 93 for the areas and 54 for the rifts. A set pays Marks as you fill in its regular cards:
+148 sets in all: 94 for the areas and 54 for the rifts. A set pays Marks as you fill in its regular cards:
 
 - **A quarter:** 5 Marks.
 - **Half:** 10 Marks.

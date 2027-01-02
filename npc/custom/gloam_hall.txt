@@ -1,0 +1,377 @@
+//===== Gloamhaven Manor: the Hall ==========================
+//= What happens on the manor's first floor (a1_man1l, the Living Hall, and a1_man1r, the Ruined Hall, #269). The guests
+//= of the reception have been standing there since just before midnight, and one that somebody passes within 3 cells
+//= turns its head, and a moment later it's awake. Butler Graves has the dining room: his bell wakes every guest who
+//= hears it, and when he's losing he locks the doors, and the only way out is through the mirror. Whoever rings the
+//= dinner gong in the foyer starts the dance (OnDinner). The mirror itself is in gloam_house.txt.
+//============================================================
+
+-	script	GloamHall	-1,{
+OnInit:
+	.Live$ = "a1_man1l";
+	.Ruin$ = "a1_man1r";
+	// A Frozen Guest can't walk until it wakes: when somebody comes this close, a second after it turns its head
+	// (.Wakes<GID>), or when it's hit.
+	.Hears = 3;
+	// Butler Graves in the dining room: its middle, and how far he goes from it. He rings every .BellEvery seconds, and
+	// every guest within .BellReach wakes. At half his HP he locks the doors (.DoorX[], .DoorY[], .DoorLong cells each)
+	// for .LockStays seconds.
+	.HomeX = 198;
+	.HomeY = 82;
+	.Strays = 24;
+	.BellEvery = 15;
+	.BellReach = 14;
+	setarray .DoorX, 170, 193;
+	setarray .DoorY, 81, 50;
+	.DoorLong = 6;
+	.LockStays = 30;
+	.LeavesIn = 5;	// seconds until he follows somebody through the mirror
+	// The dance: .Songs songs of .SongLasts seconds, with .Couples couples each, around the middle of the floor.
+	// Somebody whose partner falls pulls them back up .PullsIn seconds later.
+	.DanceX = 127;
+	.DanceY = 84;
+	.Songs = 6;
+	.SongLasts = 40;
+	.Couples = 3;
+	.PullsIn = 5;
+	.Enough = 12;	// couples that the whole dinner needs for the Silver Chest Key
+	.WaitsFor = 30;	// seconds that the dinner goes on with nobody in the living hall
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (getmapusers(.Live$)) {
+		.Deserted = 0;
+		if (.Song)
+			callsub S_Dance;
+		callsub S_Graves;
+		callsub S_Map, .Live$;
+	} else if (.Song) {
+		// Somebody may only have stepped through the mirror. Without anybody it's over, and it can start again soon.
+		if (++.Deserted > .WaitsFor) {
+			callsub S_DinnerEnds;
+			$@GloamDinner = .Now + 300;
+		}
+	}
+	if (getmapusers(.Ruin$)) {
+		if (.Away)
+			callsub S_Graves;
+		callsub S_Map, .Ruin$;
+	}
+	end;
+
+// S_Map <map>: a second for everybody on it
+S_Map:
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	return;
+
+// S_Player: a second for what's close to the attached player. Graves first: a blow rests for 6 seconds, whosever it
+// was. A guest who can't walk forgets at once whoever hits it from afar, so its HP tells.
+S_Player:
+	.@me = playerattached();
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.Graves)
+		callfunc "F_Blow", .Graves;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MOBID] != 31820 || (.@mob[UMOB_MODE] & MD_CANMOVE)) {
+			callfunc "F_Blow", .@gid;
+			continue;
+		}
+		if (.@mob[UMOB_TARGETID] || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP]) {
+			callsub S_Wake, .@gid, .@mob[UMOB_TARGETID] ? .@mob[UMOB_TARGETID] : .@me;
+			continue;
+		}
+		if (distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) > .Hears)
+			continue;
+		if (getd(".Wakes" + .@gid) < .Now - 2) {
+			setd ".Wakes" + .@gid, .Now + 1;
+			unittalk .@gid, "*turns its head*";
+		} else if (.Now >= getd(".Wakes" + .@gid))
+			callsub S_Wake, .@gid, .@me;
+	}
+	return;
+
+// S_Wake <guest>, <whom it's after>
+S_Wake:
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(31820, MOB_MODE) | MD_CANMOVE | MD_AGGRESSIVE;
+	unitattack getarg(0), getarg(1);
+	return;
+
+//===== Butler Graves ========================================
+// S_Graves: a second of the butler. He rings (.RingsAt), and the guests who hear him wake. At half his HP he locks the
+// dining room for a while (.Locked, until when): walls stand in its doors, and the only way out is through the mirror.
+// He comes after whoever takes it (.Away), and goes home from there once he has nobody left to see to.
+S_Graves:
+	.@last = .Graves;
+	.Graves = callfunc("F_Boss", .Live$, 31837, .@last);
+	if (.Graves)
+		getunitdata .Graves, .@it;
+	if (.Graves != .@last || .@it[UMOB_HP] <= 0) {
+		if (.Locked)
+			callsub S_Unlock;
+		.Rings = .Shut = .Away = .Alone = 0;
+	}
+	if (.@it[UMOB_HP] <= 0) {
+		.Graves = 0;
+		return;
+	}
+	if (.Locked && .Now >= .Locked)
+		callsub S_Unlock;
+	if (!.@it[UMOB_TARGETID]) {
+		.RingsAt = .Now + 5;
+		.Rings = 0;
+		if (!.Away) {
+			if (++.Alone > 15)
+				.Shut = false;
+			callfunc "F_BossHome", .Graves, .Live$, .HomeX, .HomeY, .Strays;
+		} else if (++.Alone > 8) {
+			.Away = .Alone = 0;
+			unitwarp .Graves, .Live$, .HomeX, .HomeY;
+		}
+		return;
+	}
+	.Alone = 0;
+	if (!.Away) {
+		if (callfunc("F_BossHome", .Graves, .Live$, .HomeX, .HomeY, .Strays))
+			return;
+		if (!.Shut && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+			callsub S_Lock;
+			return;
+		}
+	}
+	if (.Rings) {
+		if (.Now < .Rings)
+			return;
+		.Rings = 0;
+		callsub S_Ring, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID];
+		return;
+	}
+	if (.Now < .RingsAt)
+		return;
+	.RingsAt = .Now + .BellEvery;
+	.Rings = .Now + 2;
+	unittalk .Graves, getunitname(.Graves) + " : *lifts a small brass bell*";
+	return;
+
+S_Lock:
+	.Shut = true;
+	.Locked = .Now + .LockStays;
+	for (.@d = 0; .@d < 2; .@d++)
+		setwall .Live$, .DoorX[.@d], .DoorY[.@d], .DoorLong, .@d ? DIR_EAST : DIR_NORTH, false, "gmdine" + .@d;
+	unittalk .Graves, getunitname(.Graves) + " : Nobody leaves before the toast.";
+	areaannounce .Live$, .HomeX - 30, .HomeY - 36, .HomeX + 30, .HomeY + 36, "Keys turn in both doors of the dining " +
+		"room. In the other house, there are no doors anymore.", bc_area, 0xBBCCDD;
+	return;
+
+S_Unlock:
+	.Locked = 0;
+	for (.@d = 0; .@d < 2; .@d++)
+		delwall "gmdine" + .@d;
+	return;
+
+// S_Ring <x>, <y>, <whom he's after>: whoever hears the bell wakes. In the other house it's cracked, and nobody comes.
+S_Ring:
+	if (.Away) {
+		unittalk .Graves, getunitname(.Graves) + " : *rings, and it only clacks*";
+		return;
+	}
+	specialeffect EF_SONICBLOWHIT, AREA, .Graves;
+	.@n = getareaunits(BL_MOB, .Live$, getarg(0) - .BellReach, getarg(1) - .BellReach, getarg(0) + .BellReach,
+		getarg(1) + .BellReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31820 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID])
+			continue;
+		unittalk .@gids[.@i], "*turns its head*";
+		callsub S_Wake, .@gids[.@i], getarg(2);
+	}
+	return;
+
+// Somebody went through the mirror ($@GlassBy, from $@GlassFrom$). Graves comes after whoever he was after.
+OnGlass:
+	if (!callfunc("F_Alive", .Graves))
+		end;
+	getunitdata .Graves, .@it;
+	if (.@it[UMOB_TARGETID] != $@GlassBy || $@GlassFrom$ != (.Away ? .Ruin$ : .Live$))
+		end;
+	.Away = !.Away;
+	.Alone = -.LeavesIn;
+	unittalk .Graves, getunitname(.Graves) + " : *puts his watch away*";
+	callfunc "F_Follow", .Graves, .Away ? .Ruin$ : .Live$, $@GlassBy, .LeavesIn;
+	end;
+
+//===== Dinner ===============================================
+// Somebody has rung the gong (gloam_people.txt). Three couples dance around the floor, and when one of a couple falls,
+// the other pulls them back up, so both have to go within .PullsIn seconds of each other. A couple that's gone before
+// the song ends leaves a Mirror Fragment for everybody who's close. Those who are left then are cross about it.
+OnDinner:
+	if (.Song)
+		end;
+	.Song = 1;
+	.Gone = 0;
+	mapannounce .Live$, "The gong rings through the house, and in the hall the music starts again. Dinner is served!",
+		bc_map,
+		0xFFDD88;
+	callsub S_Song;
+	end;
+
+// S_Song: the next couples take the floor. .Who[] has a couple's two in a row, .Pulls[] when one pulls the other up,
+// and .Left[] whether the couple is still dancing.
+S_Song:
+	.SongEnds = gettimetick(2) + .SongLasts;
+	.Turn = 0;
+	for (.@c = 0; .@c < .Couples; .@c++) {
+		.SpotX[.@c] = .DanceX + 15 * callsub(S_Sin, .@c * 8 + 6) / 100;
+		.SpotY[.@c] = .DanceY + 15 * callsub(S_Sin, .@c * 8) / 100;
+		for (.@k = 0; .@k < 2; .@k++)
+			.Who[.@c * 2 + .@k] = callsub(S_Dancer, .@c);
+		.Pulls[.@c] = 0;
+		.Left[.@c] = true;
+	}
+	return;
+
+// S_Dancer <couple>: somebody new for it, where it is now (.SpotX[], .SpotY[])
+S_Dancer:
+	monster .Live$, .SpotX[getarg(0)], .SpotY[getarg(0)], "Dancing Guest", 31820, 1, "GloamHall::OnDancer";
+	.@gid = $@mobid[0];
+	callfunc "F_Lesser", .@gid, 60;
+	setunitdata .@gid, UMOB_MODE, getmonsterinfo(31820, MOB_MODE) | MD_CANMOVE | MD_NORANDOMWALK;
+	return .@gid;
+
+// S_Sin <step>: the sine of <step> / 24 of a circle, times 100
+S_Sin:
+	.@s = getarg(0) % 24;
+	.@sign = .@s < 12 ? 1 : -1;
+	.@s %= 12;
+	if (.@s > 6)
+		.@s = 12 - .@s;
+	setarray .@sin, 0, 26, 50, 71, 87, 97, 100;
+	return .@sin[.@s] * .@sign;
+
+OnDancer:
+	end;
+
+// S_Dance: a second of the dance
+S_Dance:
+	if (.Now >= .SongEnds) {
+		callsub S_SongEnds;
+		return;
+	}
+	.Turn++;
+	for (.@c = 0; .@c < .Couples; .@c++) {
+		if (!.Left[.@c])
+			continue;
+		.@up = 0;
+		for (.@k = 0; .@k < 2; .@k++) {
+			.@gid = .Who[.@c * 2 + .@k];
+			if (!callfunc("F_Alive", .@gid))
+				continue;
+			.@up++;
+			getunitdata .@gid, .@mob;
+			.@x = .@mob[UMOB_X];
+			.@y = .@mob[UMOB_Y];
+			.SpotX[.@c] = .@x;
+			.SpotY[.@c] = .@y;
+			if (.@mob[UMOB_TARGETID])
+				continue;
+			.@at = (.Turn + .@c * 8) % 24;
+			unitwalk .@gid, .DanceX + (15 - 2 * .@k) * callsub(S_Sin, .@at + 6) / 100,
+				.DanceY + (15 - 2 * .@k) * callsub(S_Sin, .@at) / 100;
+		}
+		if (!.@up) {
+			.Left[.@c] = false;
+			.Gone++;
+			.@n = getareaunits(BL_PC, .Live$, .SpotX[.@c] - 14, .SpotY[.@c] - 14, .SpotX[.@c] + 14, .SpotY[.@c] + 14,
+				.@aids);
+			callfunc "F_EliteGood", 60958, .@aids, .@n;
+			for (.@i = 0; .@i < .@n; .@i++)
+				showscript "Couples: " + .Gone, .@aids[.@i], SELF;
+			if (.@n)
+				detachrid;
+		} else if (.@up == 1) {
+			.@gone = callfunc("F_Alive", .Who[.@c * 2]) ? 1 : 0;
+			.@stays = .Who[.@c * 2 + !.@gone];
+			if (!.Pulls[.@c]) {
+				.Pulls[.@c] = .Now + .PullsIn;
+				unittalk .@stays, "Dancing Guest : *reaches down to pull the other one up*";
+			} else if (.Now >= .Pulls[.@c]) {
+				.Pulls[.@c] = 0;
+				.Who[.@c * 2 + .@gone] = callsub(S_Dancer, .@c);
+				unittalk .@stays, "Dancing Guest : Up you get. We're not done.";
+			}
+		}
+	}
+	return;
+
+// S_SongEnds: whoever still dances goes after the nearest player, half again as strong, and the next song starts.
+S_SongEnds:
+	.@foe = callfunc("F_Living", .Live$, .DanceX, .DanceY, 40);
+	for (.@i = 0; .@i < .Couples * 2; .@i++) {
+		if (!.Left[.@i / 2] || !callfunc("F_Alive", .Who[.@i]))
+			continue;
+		setunitdata .Who[.@i], UMOB_ATKMIN, getmonsterinfo(31820, MOB_ATKMIN) * 3 / 2;
+		setunitdata .Who[.@i], UMOB_ATKMAX, getmonsterinfo(31820, MOB_ATKMAX) * 3 / 2;
+		if (.@foe)
+			callsub S_Wake, .Who[.@i], .@foe;
+	}
+	if (++.Song > .Songs) {
+		callsub S_DinnerEnds;
+		return;
+	}
+	mapannounce .Live$, "The song ends, and another one starts. " + (.Songs - .Song + 1) + " to go.", bc_map, 0xFFDD88;
+	callsub S_Song;
+	return;
+
+// S_DinnerEnds: the couples stop where they are. Everybody in the hall gets a Bronze Chest Key, or a silver one for
+// enough couples.
+S_DinnerEnds:
+	.Song = 0;
+	killmonster .Live$, "GloamHall::OnDancer";
+	.@key = .Gone >= .Enough ? 60023 : 60022;
+	.@n = getareaunits(BL_PC, .Live$, 88, 12, 167, 115, .@aids);
+	if (.Gone)
+		callfunc "F_EliteGood", .@key, .@aids, .@n;
+	if (.@n && .Gone)
+		detachrid;
+	mapannounce .Live$, "The music breaks off, just before midnight. Couples that got to leave: " + .Gone + "." +
+		(.Gone ? " Something falls off a tray: a " + getitemname(.@key) + " for everybody here." : ""), bc_map,
+			0xFFDD88;
+	return;
+}
+
+// Where the big blows are marked (F_Blow)
+a1_man1l,1,1,0	script	#a1_man1lline0	HIDDEN_NPC,{
+	end;
+}
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lline1	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lline2	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot0	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot1	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot2	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot3	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot4	HIDDEN_NPC
+a1_man1l,1,1,0	duplicate(#a1_man1lline0)	#a1_man1lspot5	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rline0	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rline1	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rline2	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot0	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot1	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot2	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot3	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot4	HIDDEN_NPC
+a1_man1r,1,1,0	duplicate(#a1_man1lline0)	#a1_man1rspot5	HIDDEN_NPC

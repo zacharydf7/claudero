@@ -13,6 +13,7 @@ sys.path[:0] = [str(ROOT / 'deploy'), str(ROOT / 'deploy/wiki')]
 from garden import build as garden  # noqa: E402
 import pictures  # noqa: E402
 import scene  # noqa: E402
+import test_manor  # noqa: E402
 
 PAGE = ' '.join((ROOT / 'portal/src/wiki/garden.md').read_text(encoding='utf-8').split())
 RULES = garden.rules()
@@ -62,6 +63,8 @@ class PictureTests(unittest.TestCase):
             placed = {tuple(at) for line in scripts if maps[1] in line or 'mobhole' in line
                       for at in re.findall(r'(?<=,)(\d+),\s?(\d+)', line)}
             placed |= {at for name, spots in CHESTS.items() if name.startswith(maps[1]) for at in spots}
+            if page.stem == 'gloamhaven':
+                placed |= {(str(x), str(y)) for x, y in test_manor.spots()}
             self.assertEqual({at for at in re.findall(r'\b(\d{1,3}), (\d{1,3})\b', text)} - placed, set(), page.stem)
 
     def test_pages_should_give_every_spot_a_treasure_chest_moves_between_when_given_a_maps_walkthrough(self):

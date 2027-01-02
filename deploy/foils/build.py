@@ -93,8 +93,9 @@ ELITE = Kind('Elite', ((range(4001, 5000), 80000), (range(63001, 64000), 20000),
              'each regular card, with its bonuses about two fifths stronger, from elites')
 # Chances, by bonus and argument count: the index of the chance among the arguments after the bonus's name.
 CHANCES = {('bAddEff', 2): 1, ('bAddEff', 3): 1, ('bAddEff2', 2): 1, ('bAddEff2', 3): 1, ('bAddEffWhenHit', 2): 1,
-           ('bAddEffWhenHit', 3): 1, ('bAddEffOnSkill', 3): 2, ('bAddEffOnSkill', 4): 2, ('bAutoSpell', 3): 2,
-           ('bAutoSpell', 4): 2, ('bAutoSpell', 5): 2, ('bAutoSpellWhenHit', 3): 2, ('bAutoSpellWhenHit', 4): 2,
+           ('bAddEffWhenHit', 3): 1, ('bAddEffWhenHit', 4): 1, ('bAddEffOnSkill', 3): 2, ('bAddEffOnSkill', 4): 2,
+           ('bAutoSpell', 3): 2, ('bAutoSpell', 4): 2, ('bAutoSpell', 5): 2, ('bAutoSpellWhenHit', 3): 2,
+           ('bAutoSpellWhenHit', 4): 2,
            ('bAutoSpellWhenHit', 5): 2, ('bAutoSpellOnSkill', 4): 3, ('bAutoSpellOnSkill', 5): 3,
            ('bAddMonsterDropItem', 2): 1, ('bAddMonsterDropItem', 3): 2, ('bAddMonsterDropItemGroup', 2): 1,
            ('bHPDrainRate', 2): 0, ('bSPDrainRate', 2): 0, ('bDoubleRate', 1): 0, ('bClassChange', 1): 0,
@@ -105,8 +106,8 @@ CHANCE_DIVISOR = {'bAutoSpell': 10, 'bAutoSpellWhenHit': 10, 'bAutoSpellOnSkill'
                   'bSPDrainRate': 10, 'bDoubleRate': 1, 'bMagicDamageReturn': 1}
 # The bonuses whose amount has a ceiling, full resistance or all of a target's DEF or MDEF ignored: an amount at its
 # ceiling stays, and one below it rises no further.
-FULL = {'bResEff': 10000, 'bIgnoreDefRaceRate': 100, 'bIgnoreMdefRaceRate': 100, 'bIgnoreDefClassRate': 100,
-        'bIgnoreMdefClassRate': 100}
+FULL = {'bResEff': 10000, 'bSubEle': 100, 'bIgnoreDefRaceRate': 100, 'bIgnoreMdefRaceRate': 100,
+        'bIgnoreDefClassRate': 100, 'bIgnoreMdefClassRate': 100}
 # These stay as the card has them, in the copy's description too: a longer cast is a drawback. bCastrate rises like any
 # other amount.
 CAST = re.compile(r'\bb(?:Variable|Fixed)Castrate\b')

@@ -102,7 +102,7 @@ EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600)
 # The areas with a script of their own that gives quests, by act
 AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_hollow.txt', 'haunted_woods.txt',
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
-                    'emberfall.txt', 'ember_people.txt'),
+                    'emberfall.txt', 'ember_people.txt', 'gloam_debt.txt', 'gloam_people.txt'),
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt', 'bitter_wells.txt',
                     'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt',
                     'kings_road.txt', 'descent.txt', 'sanctum.txt', 'into_the_sun.txt'),
@@ -284,15 +284,16 @@ def board_jobs(names):
 
 @cache
 def written_later():
-    """The parts the Ghostwriter writes after the acts, each with the quest that has to come first if there is one, and the
-    part of each quest that opens after the Valkyrie Queen: 0 for one he leaves to the player, as he does the daily ones,
-    which have it too."""
+    """The parts the Ghostwriter writes besides the acts, each with the quest that has to come first if there is one and what
+    he asks if it isn't 1,000,000 zeny times its number, and the part of each quest that's in one of those: 0 for one he
+    leaves to the player, as he does the daily ones, which have it too."""
     text = (ROOT / 'npc/custom/ghostwriter.txt').read_text(encoding='utf-8')
     numbers = lambda name: [int(n) for n in re.search(rf'setarray \.{name}, ([\d,\s]+);', text)[1].split(',')]
     strings = lambda name: re.findall(r'"([^"]*)"', re.search(rf'setarray \.{name}, ([^;]+);', text)[1])
     camps, after = numbers(r'Camp\[1\]'), dict(enumerate(strings(r'After\$\[11\]'), 11))
+    costs = {int(part): int(zeny) for part, zeny in re.findall(r'\.Costs\[(\d+)\] = (\d+);', text)}
     parts = [{'part': part, 'act': camps[part - 1], 'name': name[0].upper() + name[1:],
-              **({'after': after[part]} if after.get(part) else {})}
+              **({'after': after[part]} if after.get(part) else {}), **({'cost': costs[part]} if part in costs else {})}
              for part, name in enumerate(strings(r'Area\$\[6\]'), 6)]
     return parts, {**dict.fromkeys(numbers('Leaves'), 0),
                    **{qid: part['part'] for part in parts for qid in numbers(f'Quests{part["part"]}')}}
