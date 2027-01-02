@@ -41,7 +41,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Cowboy Hat:** 20 Horseshoe, 30 Scorpion Tail and 30 Snake Scale, plus 60,000 zeny.
 - **Panda Hat:** 50 Tough Scalelike Stem, 20 Frill and 30 Sprout, plus 60,000 zeny.
 - **Wandering Minstrel Hat:** 30 Fabric, 30 Frill and 20 Strider Plume, plus 80,000 zeny.
-- **Romantic Leaf:** 5 Huge Leaf, 30 Soft Blade of Grass and 30 Stem, plus 60,000 zeny.
+- **Romantic Leaf:** 5 Huge Leaf, 30 Soft Blade of Grass and 30 Maneater Root, plus 60,000 zeny.
 - **Angled Glasses:** 25 Glass Barb and 20 Grit, plus 40,000 zeny.
 - **Sombrero:** 30 Grit and 20 Whirlwind Grit, plus 50,000 zeny.
 - **Elven Sunglasses:** 30 Sunscale Plate, 25 Mirage Frost and 30 Frill, plus 60,000 zeny.

@@ -166,10 +166,13 @@ def unguarded_indexes(text):
 
 
 def busy_checks(text):
-    """The subroutines called on the right of && or || that do something, and don't only look: both sides always run."""
+    """The subroutines called on the right of && or || that do something, or take 1 off a variable for an index without
+    asking about it: both sides always run."""
     called = re.findall(r'(?:&&|\|\|)\s+!?callsub\((\w+)', re.sub(r'"(?:[^"\\\n]|\\.)*"|//.*', '""', text))
     return [name for name in called for body in re.findall(rf'^{name}:\n(.*?)(?=^\w+:|\Z)', text, re.M | re.S)
-            if re.search(r'^\t+(?:areamonster|callfunc|callsub|monster|movenpc|setd|setunitdata|unit\w+) ', body, re.M)]
+            if re.search(r'^\t+(?:areamonster|callfunc|callsub|monster|movenpc|setd|setunitdata|unit\w+) ', body, re.M)
+            or any(not re.search(rf'if \({re.escape(index)}\b', body)
+                   for index in re.findall(r"\[([$@.'\w]+) - \d+\]", body))]
 
 
 def stale_bonuses(text):
@@ -258,6 +261,31 @@ def lasting_statuses():
     statuses = (ROOT / 'db/re/status.yml').read_text(encoding='utf-8').split('\n  - Status: ')[1:]
     return {'SC_' + status.split('\n')[0].upper() for status in statuses
             if 'NoClearbuff: true' in status and 'NoForcedEnd: true' in status}
+
+
+def endless_statuses(text):
+    """The statuses started without an end on the attached player: a sixth argument would be somebody else."""
+    return [name for name, rest in re.findall(r'sc_start (SC_\w+), INFINITE_TICK([^;]*);', text)
+            if rest.count(',') < 4]
+
+
+def killed_by_others(text):
+    """The functions that ask what the attached player killed after attaching somebody else, which is whatever that one
+    killed last. .@me is the killer."""
+    code = re.sub(r'//[^\n]*', '', text)
+    return [name for name, body in re.findall(r'^function\tscript\t(\w+)\t[^{]*\{\n(.*?)^\}', code, re.M | re.S)
+            if re.search(r'\battachrid\b(?![ (]\.@me\b)(?:(?!\breturn;|\bend;|\battachrid[ (]\.@me\b).)*?'
+                         r'\bkilled[gr]id\b', body, re.S)]
+
+
+def parked_effects(text):
+    """The NPCs an effect is shown on that stand at 1, 1 and never move: nobody sees it there. A function that's given
+    their name moves them."""
+    text = re.sub(r'getnpcid\([^)]*\)', '', text)
+    parked = set(re.findall(r'^\w+,1,1,\d\t(?:script|duplicate\([^)]*\))\t([^\t#]*#[a-z]+)\d*\t', text, re.M))
+    shown = re.findall(r'specialeffect \w+, AREA, "([^"#]*#[a-z]+)\d*"', text)
+    return sorted({name for name in shown if name in parked
+                   and not re.search(rf'(?:movenpc|callfunc)\b[^;]*"{re.escape(name)}', text)})
 
 
 def lost_steps(text, counter):
@@ -433,6 +461,10 @@ class ScriptTrapTests(unittest.TestCase):
         self.assertEqual(busy_checks('\tif (.@n < 3 &&\n\t\t!callsub(S_Call, 1))\n\t\tend;\n' + subs), ['S_Call'])
         self.assertEqual(busy_checks('\tif (.@n < 3 && callsub(S_Look))\n\t\tend;\n' + subs), [])
         self.assertEqual(busy_checks('\tif (callsub(S_Call, 1) && .@n)\n\t\tend;\n' + subs), [])
+        self.assertEqual(busy_checks('\tif (.Up && callsub(S_Spot))\n\t\tend;\nS_Spot:\n\tif (.UpWas)\n'
+                                     '\t\treturn 1;\n\treturn .X[.Up - 1];\n'), ['S_Spot'])
+        self.assertEqual(busy_checks('\tif (.Up && callsub(S_Spot))\n\t\tend;\nS_Spot:\n\tif (.Up)\n'
+                                     '\t\treturn .X[.Up - 1];\n\treturn 0;\n'), [])
 
     def test_scripts_should_not_act_on_the_right_of_a_condition_when_loaded(self):
         for path in SCRIPTS:
@@ -618,6 +650,38 @@ class ScriptTrapTests(unittest.TestCase):
     def test_duplicates_should_not_read_the_sources_arrays_on_init_when_loaded(self):
         for path in SCRIPTS:
             self.assertEqual(late_arrays(path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_scripts_should_not_leave_a_status_on_the_player_when_they_change_maps(self):
+        rows = (ROOT / 'db/import/status.yml').read_text(encoding='utf-8').split('\n  - Status: ')[1:]
+        ending = {'SC_' + row.split('\n')[0].upper() for row in rows if 'RemoveOnMapWarp: true' in row}
+        # What a unique gives for as long as it's worn, and the owner's own switches for testing
+        kept = {'SC_INCREASEAGI', 'SC_EXPBOOST', 'SC_ITEMBOOST'}
+        self.assertEqual(endless_statuses('sc_start SC_A, INFINITE_TICK, 0, 10000, SCSTART_NOAVOID;\n'
+                                          'sc_start SC_B, INFINITE_TICK, 0, 10000, SCSTART_NOAVOID, .@gid;'), ['SC_A'])
+        for path in SCRIPTS:
+            with self.subTest(script=path.name):
+                self.assertEqual(set(endless_statuses(path.read_text(encoding='utf-8'))) - ending - kept, set())
+
+    def test_scripts_should_ask_what_was_killed_first_when_they_attach_the_rest_of_the_party(self):
+        self.assertEqual(killed_by_others('function\tscript\tF_A\t{\n\tattachrid .@a;\n'
+                                          '\tif (@b == killedgid)\n\t\tend;\n}\n'
+                                          'function\tscript\tF_B\t{\n\tattachrid .@a;\n\treturn;\n\t.@b = killedgid;\n}\n'
+                                          'function\tscript\tF_C\t{\n\tattachrid .@a;\n\tattachrid(.@me);\n'
+                                          '\t.@b = killedgid;\n}\n'),
+                         ['F_A'])
+        for path in SCRIPTS:
+            with self.subTest(script=path.name):
+                self.assertEqual(killed_by_others(path.read_text(encoding='utf-8')), [])
+
+    def test_effects_should_show_where_the_attack_lands_when_their_npc_waits_in_the_corner(self):
+        self.assertEqual(parked_effects('a_map,1,1,0\tscript\tFire#a0\tHIDDEN_NPC,{\n}\n'
+                                        'a_map,9,9,0\tscript\tFire#b0\t1,{\n}\n'
+                                        '\tspecialeffect EF_A, AREA, "Fire#a" + .@i;\n'
+                                        '\tspecialeffect EF_A, AREA, "Fire#b0";'), ['Fire#a'])
+        moved = {'#fusedkeg', '#hallw'}   # by unitwarp, and with the name in a variable
+        for path in SCRIPTS:
+            with self.subTest(script=path.name):
+                self.assertEqual(set(parked_effects(path.read_text(encoding='utf-8'))) - moved, set())
 
 
 def spot_marks(source):

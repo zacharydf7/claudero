@@ -1,0 +1,758 @@
+//===== Emberfall Road =======================================
+//= What happens on Emberfall Road (a1_ember01, act1.txt, #214 and #352). Nothing there has finished cooling: two of a
+//= kind in the same fight melt into one (the welds), and sooner in a fire. Wildfires start along the slag and spread. A
+//= Slagback Beetle leaves a heap that puts one out, a boar that runs through one is Blazing, and sometimes something's
+//= left where one burned down. The Emberweaver spins burning webs in the nest in the northeast, and only a fire melts
+//= the armor of the Slag Tusker in the southeast. The quests are in ember_people.txt, and the monsters' big blows in
+//= act4_blows.txt.
+//============================================================
+
+-	script	EmberRoad	-1,{
+OnInit:
+	.Map$ = "a1_ember01";
+	// The welds: two of a kind in the same fight within 2 cells of each other for .WeldAfter seconds melt into one, or
+	// for .MeltAfter in a wildfire, with the HP both had left. It takes in more of its kind the same way, up to five.
+	// The spawned monsters that went into it go back to where their kind lives.
+	.WeldAfter = 5;
+	.MeltAfter = 2;
+	setarray .Kind, 31487, 31488, 31489, 31490, 31497;
+	setarray .Stage$[2], "Double", "Triple", "Fourfold", "Fivefold";
+	// Where the kinds that keep to a zone live (act1.txt): up to five places each. The boars are everywhere.
+	setarray .HomeX[5], 176, 148, 225, 232;
+	setarray .HomeY[5], 178, 136, 159, 88;
+	setarray .HomeX[10], 246, 250, 246, 274;
+	setarray .HomeY[10], 236, 208, 170, 232;
+	setarray .HomeX[15], 92, 150, 172, 62;
+	setarray .HomeY[15], 262, 282, 240, 246;
+	setarray .HomeX[20], 62, 90, 56;
+	setarray .HomeY[20], 112, 88, 68;
+	// The wildfires (Wildfire#er0 to 5): where one can start, how often one does, how far it gets, a cell every 3
+	// seconds, how long it burns, and what a second in it takes of a player's Max HP, and of a monster's in a fight
+	.Fires = 6;
+	setarray .SeamX, 134, 146, 158, 172, 186, 198, 198, 228, 222, 198, 222, 198, 214, 250, 258, 232;
+	setarray .SeamY, 228, 196, 160, 166, 130, 172, 150, 176, 140, 103, 101, 64, 46, 66, 46, 74;
+	.FireEvery = 30;
+	.FireReach = 3;
+	.FireStays = 90;
+	.FireHurts = 4;
+	.FireBurns = 3;
+	// What a Slagback Beetle leaves (Slag Heap#er0 to 9), and for how long
+	.Heaps = 10;
+	.HeapStays = 60;
+	// A boar that runs through a fire hits so much harder for so long
+	.BlazeMore = 15;
+	.BlazeStays = 10;
+	// One fire in four leaves a cache (Scorched Cache#er0 to 3)
+	.Caches = 4;
+	.CacheStays = 60;
+	// The Emberweaver's nest, and the Slag Tusker's wallow, and how far from there each one fights
+	.NestX = 256;
+	.NestY = 272;
+	.WallowX = 258;
+	.WallowY = 62;
+	.Strays = 17;
+	.Webs = 12;
+	.WebEvery = 12;
+	.WebStays = 15;
+	.ArmorOff = 15;
+	.TremorEvery = 20;
+	.TossEvery = 12;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty < 5)	// a Fly Wing takes whoever uses it off the map for a moment
+			end;
+		for (.@k = 0; .@k < .Fires; .@k++)
+			if (.FireAt[.@k])
+				callsub S_FireOut, .@k;
+		end;
+	}
+	.Empty = 0;
+	.Tick++;
+	callsub S_Welds;
+	callsub S_Fires;
+	callsub S_Weaver;
+	callsub S_Tusker;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player, and for what's close to them.
+S_Player:
+	callfunc "F_EmberTrail";
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (callsub(S_Burning, .@x, .@y) && !isequipped(62319, 62320, 62321)) {	// the Emberworn set
+		specialeffect2 EF_FIREHIT;
+		percentheal -.FireHurts, 0;
+		if (!@burntold) {
+			@burntold = 1;
+			dispbottom "You're standing in a wildfire. It takes " + .FireHurts + "% of your HP a second.", 0xFFAA66;
+		}
+		if (Hp <= 0)
+			return;
+	}
+	// The bosses before anybody else here, or they'd take every turn from them
+	if (.Weaver)
+		callfunc "F_Blow", .Weaver;
+	if (.Tusker)
+		callfunc "F_Blow", .Tusker;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		callfunc "F_Blow", .@gid;
+		if (getd(".Second" + .@gid) == .Tick)	// it's close to somebody else, too
+			continue;
+		setd ".Second" + .@gid, .Tick;
+		if (getd(".Blaze" + .@gid)) {
+			if (.Now >= getd(".Blaze" + .@gid))
+				callsub S_BlazeOut, .@gid;
+		}
+		if (!.@mob[UMOB_TARGETID] || .@mob[UMOB_MODE] & MD_STATUSIMMUNE)
+			continue;
+		if (!callsub(S_Burning, .@mob[UMOB_X], .@mob[UMOB_Y]))
+			continue;
+		setunitdata .@gid, UMOB_HP, max(1, .@mob[UMOB_HP] - .@mob[UMOB_MAXHP] / 100 * .FireBurns);
+		if (.@mob[UMOB_MOBID] == 31487 && !getd(".Blaze" + .@gid))	// Ember Boar
+			callsub S_Blaze, .@gid, .@mob[UMOB_ATKMIN], .@mob[UMOB_ATKMAX];
+	}
+	return;
+
+// S_Blaze <boar>, <attack>, <most attack>: it has run through a fire, and some of it came along. .Blaze<GID> is until
+// when, and .BlazeMin<GID> and .BlazeMax<GID> what it has without.
+S_Blaze:
+	setd ".Blaze" + getarg(0), .Now + .BlazeStays;
+	setd ".BlazeMin" + getarg(0), getarg(1);
+	setd ".BlazeMax" + getarg(0), getarg(2);
+	setunitdata getarg(0), UMOB_ATKMIN, getarg(1) * (100 + .BlazeMore) / 100;
+	setunitdata getarg(0), UMOB_ATKMAX, getarg(2) * (100 + .BlazeMore) / 100;
+	specialeffect EF_FIREHIT, AREA, getarg(0);
+	unittalk getarg(0), getunitname(getarg(0)) + " : *is on fire, and doesn't mind*";
+	return;
+
+S_BlazeOut:
+	setd ".Blaze" + getarg(0), 0;
+	setunitdata getarg(0), UMOB_ATKMIN, getd(".BlazeMin" + getarg(0));
+	setunitdata getarg(0), UMOB_ATKMAX, getd(".BlazeMax" + getarg(0));
+	return;
+
+//===== The welds ============================================
+S_Welds:
+	.@players = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@p = 0; .@p < .@players; .@p++) {
+		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@p];
+		callsub S_Touching, .@px, .@py;
+	}
+	// A weld that nobody's fighting for a minute falls apart.
+	if (.Tick % 10)
+		return;
+	for (.@i = getarraysize(.Welds) - 1; .@i >= 0; .@i--) {
+		.@gid = .Welds[.@i];
+		.@idle = 6;
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_HP] > 0)
+				.@idle = .@mob[UMOB_TARGETID] ? 0 : getd(".Idle" + .@gid) + 1;
+		}
+		setd ".Idle" + .@gid, .@idle % 6;
+		if (.@idle < 6)
+			continue;
+		removemonster .@gid;
+		setd "$@Weld" + .@gid, 0;
+		deletearray .Welds[.@i], 1;
+	}
+	return;
+
+// S_Touching <x>, <y>: welds one pair in the fight around the point, if two have touched for long enough.
+S_Touching:
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 9, getarg(1) - 9, getarg(0) + 9, getarg(1) + 9, .@gids);
+	for (.@i = 0; .@i < .@n && .@c < 16; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID] || .@mob[UMOB_ELITE])
+			continue;
+		if (inarray(.Kind, .@mob[UMOB_MOBID]) < 0 || getd(".Seen" + .@gids[.@i]) == .Tick)
+			continue;
+		// A count from before it was last out of a fight, or before it respawned, doesn't carry on.
+		if (getd(".Seen" + .@gids[.@i]) != .Tick - 1)
+			setd ".Touch" + .@gids[.@i], 0;
+		setd ".Seen" + .@gids[.@i], .Tick;
+		.@gid[.@c] = .@gids[.@i];
+		.@id[.@c] = .@mob[UMOB_MOBID];
+		.@x[.@c] = .@mob[UMOB_X];
+		.@y[.@c] = .@mob[UMOB_Y];
+		.@c++;
+	}
+	for (.@i = 0; .@i < .@c; .@i++) {
+		.@with = 0;
+		for (.@j = 0; .@j < .@c; .@j++) {
+			if (.@i == .@j || .@id[.@i] != .@id[.@j])
+				continue;
+			if (distance(.@x[.@i], .@y[.@i], .@x[.@j], .@y[.@j]) > 2)
+				continue;
+			.@one = getd("$@Weld" + .@gid[.@i]);
+			.@other = getd("$@Weld" + .@gid[.@j]);
+			if (max(.@one, 1) + max(.@other, 1) > 5)
+				continue;
+			.@with = .@gid[.@j];
+			if (getd(".Touch" + .@with) >= .WeldAfter)
+				break;
+		}
+		.@touch = .@with ? getd(".Touch" + .@gid[.@i]) + 1 : 0;
+		setd ".Touch" + .@gid[.@i], .@touch;
+		if (!.@with)
+			continue;
+		.@after = callsub(S_Burning, .@x[.@i], .@y[.@i]) ? .MeltAfter : .WeldAfter;
+		if (.@touch <= .@after || getd(".Touch" + .@with) < .@after)
+			continue;
+		callsub S_Weld, .@gid[.@i], .@with;
+		return;
+	}
+	return;
+
+// S_Weld <unit>, <unit>: the two become one, on the first one's spot.
+S_Weld:
+	getunitdata getarg(0), .@a;
+	getunitdata getarg(1), .@b;
+	.@one = getd("$@Weld" + getarg(0));
+	.@other = getd("$@Weld" + getarg(1));
+	.@stage = max(.@one, 1) + max(.@other, 1);
+	.@id = .@a[UMOB_MOBID];
+	explode(.@word$, getmonsterinfo(.@id, MOB_NAME), " ");
+	.@name$ = .Stage$[.@stage] + " " + .@word$[getarraysize(.@word$) - 1];
+	areamonster .Map$, .@a[UMOB_X] - 1, .@a[UMOB_Y] - 1, .@a[UMOB_X] + 1, .@a[UMOB_Y] + 1, .@name$, .@id, 1, "",
+		Size_Large;
+	.@weld = $@mobid[0];
+	setunitdata .@weld, UMOB_MAXHP, .@a[UMOB_MAXHP] + .@b[UMOB_MAXHP];
+	setunitdata .@weld, UMOB_HP, .@a[UMOB_HP] + .@b[UMOB_HP];
+	setunitdata .@weld, UMOB_ATKMIN, getmonsterinfo(.@id, MOB_ATKMIN) * (85 + 15 * .@stage) / 100;
+	setunitdata .@weld, UMOB_ATKMAX, getmonsterinfo(.@id, MOB_ATKMAX) * (85 + 15 * .@stage) / 100;
+	setunitdata .@weld, UMOB_EXPRATE, 120 * .@stage;
+	setunitdata .@weld, UMOB_DROPRATE, 100 * .@stage;
+	setd "$@Weld" + .@weld, .@stage;
+	.Welds[getarraysize(.Welds)] = .@weld;
+	callsub S_Home, getarg(0), .@id;
+	callsub S_Home, getarg(1), .@id;
+	unitattack .@weld, .@a[UMOB_TARGETID];
+	unittalk .@weld, .@name$ + " : *melts together with a hiss*";
+	return;
+
+// S_Home <unit>, <monster>: a monster that went into a weld is gone, and a spawned one is back where its kind lives.
+S_Home:
+	setd ".Touch" + getarg(0), 0;
+	setd "$@Weld" + getarg(0), 0;
+	if (removemonster(getarg(0)))
+		return;
+	getunitdata getarg(0), .@mob;
+	setunitdata getarg(0), UMOB_HP, .@mob[UMOB_MAXHP];
+	.@k = inarray(.Kind, getarg(1));
+	for (.@n = 0; .@n < 5; .@n++) {
+		if (!.HomeX[.@k * 5 + .@n])
+			break;
+	}
+	.@x = -1;
+	.@y = -1;
+	if (.@n) {
+		.@at = .@k * 5 + rand(.@n);
+		do {
+			.@x = .HomeX[.@at] + rand(-7, 7);
+			.@y = .HomeY[.@at] + rand(-7, 7);
+		} while (!checkcell(.Map$, .@x, .@y, cell_chkpass) && ++.@try < 20);
+		if (.@try == 20) {
+			.@x = .HomeX[.@at];
+			.@y = .HomeY[.@at];
+		}
+	}
+	unitwarp getarg(0), .Map$, .@x, .@y;
+	return;
+
+//===== Wildfires ============================================
+// S_Fires: a second of the wildfires. .FireX[] and .FireY[] are where each burns, .FireAt[] since when (0 when it
+// doesn't), and .FireSize[] how far it has got. One that reaches a heap of slag goes out (.HeapX[], .HeapY[],
+// .HeapEnds[]). .CacheEnds[] is until when a cache is there.
+S_Fires:
+	if (.Now >= .FireNext) {
+		.FireNext = .Now + .FireEvery;
+		callsub S_Spark;
+	}
+	for (.@h = 0; .@h < .Heaps; .@h++) {
+		if (!.HeapEnds[.@h] || .Now < .HeapEnds[.@h])
+			continue;
+		.HeapEnds[.@h] = 0;
+		cloakonnpc "Slag Heap#er" + .@h;
+	}
+	for (.@c = 0; .@c < .Caches; .@c++) {
+		if (!.CacheEnds[.@c] || .Now < .CacheEnds[.@c])
+			continue;
+		.CacheEnds[.@c] = 0;
+		cloakonnpc "Scorched Cache#er" + .@c;
+	}
+	for (.@k = 0; .@k < .Fires; .@k++) {
+		if (!.FireAt[.@k])
+			continue;
+		if (.Now >= .FireAt[.@k] + .FireStays) {
+			callsub S_Left, .FireX[.@k], .FireY[.@k];
+			callsub S_FireOut, .@k;
+			continue;
+		}
+		.@out = false;
+		for (.@h = 0; .@h < .Heaps; .@h++) {
+			if (!.HeapEnds[.@h])
+				continue;
+			if (distance(.HeapX[.@h], .HeapY[.@h], .FireX[.@k], .FireY[.@k]) <= .FireSize[.@k] + 1)
+				.@out = true;
+		}
+		if (.@out) {
+			specialeffect EF_SMOKE, AREA, "Wildfire#er" + .@k;
+			callsub S_FireOut, .@k;
+			continue;
+		}
+		.@size = min(.FireReach, (.Now - .FireAt[.@k]) / 3);
+		if (.@size == .FireSize[.@k] && .@size)
+			continue;
+		.FireSize[.@k] = .@size;
+		lightground getnpcid(0, "Wildfire#er" + .@k), .FireX[.@k], .FireY[.@k], .@size, 0, 360, UNT_FIREWALK;
+	}
+	return;
+
+// S_Spark: a fire starts beside the slag, at the place closest to somebody, or at one of the others one time in three.
+S_Spark:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	if (!.@n)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aids[rand(.@n)];
+	.@at = rand(getarraysize(.SeamX));
+	if (rand(3)) {
+		.@best = 999;
+		for (.@i = 0; .@i < getarraysize(.SeamX); .@i++) {
+			.@far = distance(.@x, .@y, .SeamX[.@i], .SeamY[.@i]) + rand(12);
+			if (.@far >= .@best)
+				continue;
+			.@best = .@far;
+			.@at = .@i;
+		}
+	}
+	callsub S_Light, .SeamX[.@at], .SeamY[.@at];
+	return;
+
+// S_Light <x>, <y>: a fire starts there, unless one burns within 5 cells already or there are enough of them.
+S_Light:
+	.@free = -1;
+	for (.@k = 0; .@k < .Fires; .@k++) {
+		if (!.FireAt[.@k])
+			.@free = .@k;
+		else if (distance(.FireX[.@k], .FireY[.@k], getarg(0), getarg(1)) <= 5)
+			return;
+	}
+	if (.@free < 0 || !checkcell(.Map$, getarg(0), getarg(1), cell_chkpass))
+		return;
+	.FireX[.@free] = getarg(0);
+	.FireY[.@free] = getarg(1);
+	.FireAt[.@free] = gettimetick(2);
+	.FireSize[.@free] = 0;
+	movenpc "Wildfire#er" + .@free, getarg(0), getarg(1);
+	lightground getnpcid(0, "Wildfire#er" + .@free), getarg(0), getarg(1), 0, 0, 360, UNT_FIREWALK;
+	soundeffectall "effect\\ef_firewall.wav", 0, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14;
+	return;
+
+S_FireOut:
+	.FireAt[getarg(0)] = .FireSize[getarg(0)] = 0;
+	lightground getnpcid(0, "Wildfire#er" + getarg(0));
+	return;
+
+// S_Left <x>, <y>: what's left where a fire burned down by itself
+S_Left:
+	if (rand(4))
+		return;
+	for (.@c = 0; .@c < .Caches; .@c++) {
+		if (.CacheEnds[.@c])
+			continue;
+		.CacheEnds[.@c] = .Now + .CacheStays;
+		movenpc "Scorched Cache#er" + .@c, getarg(0), getarg(1);
+		cloakoffnpc "Scorched Cache#er" + .@c;
+		return;
+	}
+	return;
+
+// S_Burning <x>, <y>: whether that cell's in a wildfire.
+S_Burning:
+	for (.@k = 0; .@k < .Fires; .@k++) {
+		if (!.FireAt[.@k] || distance(.FireX[.@k], .FireY[.@k], getarg(0), getarg(1)) > .FireSize[.@k])
+			continue;
+		if (litground(getnpcid(0, "Wildfire#er" + .@k), getarg(0), getarg(1)))
+			return true;
+	}
+	return false;
+
+// A Slagback Beetle fell at $@SlagX, $@SlagY (F_EmberKill), and leaves a heap.
+OnSlag:
+	.Heap = (.Heap + 1) % .Heaps;
+	.HeapX[.Heap] = $@SlagX;
+	.HeapY[.Heap] = $@SlagY;
+	.HeapEnds[.Heap] = gettimetick(2) + .HeapStays;
+	movenpc "Slag Heap#er" + .Heap, $@SlagX, $@SlagY;
+	cloakoffnpc "Slag Heap#er" + .Heap;
+	end;
+
+// Somebody's taken the heap $@SlagHeap along, or the cache $@SlagCache.
+OnHeapTaken:
+	.HeapEnds[$@SlagHeap] = 0;
+	cloakonnpc "Slag Heap#er" + $@SlagHeap;
+	end;
+
+OnCacheTaken:
+	.CacheEnds[$@SlagCache] = 0;
+	cloakonnpc "Scorched Cache#er" + $@SlagCache;
+	end;
+
+// A Scorched Ape's coal has hit somebody at $@CoalX, $@CoalY (act4_blows.txt).
+OnCoal:
+	callsub S_Light, $@CoalX, $@CoalY;
+	end;
+
+// The boar $@BoarRan has charged from $@BoarWay[0], [1] to [2], [3] (act4_blows.txt): any fire on the way goes with it.
+OnRan:
+	if (!callfunc("F_Alive", $@BoarRan) || getd(".Blaze" + $@BoarRan))
+		end;
+	.@dx = $@BoarWay[2] - $@BoarWay[0];
+	.@dy = $@BoarWay[3] - $@BoarWay[1];
+	.@far = distance(0, 0, .@dx, .@dy);
+	for (.@i = 1; .@i <= .@far; .@i++) {
+		if (!callsub(S_Burning, $@BoarWay[0] + .@dx * .@i / .@far, $@BoarWay[1] + .@dy * .@i / .@far))
+			continue;
+		getunitdata $@BoarRan, .@mob;
+		callsub S_Blaze, $@BoarRan, .@mob[UMOB_ATKMIN], .@mob[UMOB_ATKMAX];
+		end;
+	}
+	end;
+
+//===== The Emberweaver ======================================
+// S_Weaver: a second of the Emberweaver. She draws a line of webs toward whoever's farthest from her (.WebX[], .WebY[],
+// .WebEnds[]), which are only marks for the first two seconds (.WebSpun[]). At half her HP she sets them all alight
+// (.Ablaze, until when).
+S_Weaver:
+	.@last = .Weaver;
+	.Weaver = callfunc("F_Boss", .Map$, 31499, .@last);
+	if (.Weaver)
+		getunitdata .Weaver, .@it;
+	if (.Weaver != .@last || .@it[UMOB_HP] <= 0) {
+		if (.WebsOut)
+			callsub S_WebsGone;
+		.Ablaze = .Burned = 0;
+	}
+	if (.WebsOut)
+		callsub S_Webs;
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (callfunc("F_BossHome", .Weaver, .Map$, .NestX, .NestY, .Strays))
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.WebAt = max(.Ablaze, .Now + 4);
+		return;
+	}
+	if (!.Burned && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Burned = 1;
+		if (!.WebsOut)
+			callsub S_Spin, .@it[UMOB_X], .@it[UMOB_Y];
+		.Ablaze = .WebAt = .Now + 10;	// no new thread before the fire is out, or it'd catch and not burn anybody
+		for (.@i = 0; .@i < .Webs; .@i++) {
+			if (!.WebEnds[.@i])
+				continue;
+			.WebEnds[.@i] = .Ablaze;
+			.WebSpun[.@i] = 0;
+		}
+		unittalk .Weaver, getunitname(.Weaver) + " : *strikes two of her legs together, and all of it's on fire*";
+		return;
+	}
+	if (.Now < .WebAt)
+		return;
+	.WebAt = .Now + .WebEvery;
+	callsub S_Spin, .@it[UMOB_X], .@it[UMOB_Y];
+	unittalk .Weaver, getunitname(.Weaver) + " : *draws a thread*";
+	return;
+
+// S_Spin <x>, <y>: a line of six webs from her toward whoever's farthest away, and on past them
+S_Spin:
+	.@foe = callfunc("F_Farthest", .Map$, getarg(0), getarg(1), 15);
+	if (!.@foe)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@foe;
+	.@far = max(1, distance(getarg(0), getarg(1), .@x, .@y));
+	for (.@i = 0; .@i < 6; .@i++) {
+		.@w = (.NextWeb + .@i) % .Webs;
+		.@tx = getarg(0) + (.@x - getarg(0)) * (2 + 3 * .@i) / .@far;
+		.@ty = getarg(1) + (.@y - getarg(1)) * (2 + 3 * .@i) / .@far;
+		if (!checkcell(.Map$, .@tx, .@ty, cell_chkpass))
+			continue;
+		.WebX[.@w] = .@tx;
+		.WebY[.@w] = .@ty;
+		.WebEnds[.@w] = .Now + .WebStays;
+		.WebSpun[.@w] = .Now + 2;
+		lightground getnpcid(0, "Web#er" + .@w), .@tx, .@ty, 1;
+	}
+	.NextWeb = (.NextWeb + 6) % .Webs;
+	.WebsOut = true;
+	return;
+
+// S_Webs: a second of the webs, and of whoever stands in one
+S_Webs:
+	.@fire = .Now < .Ablaze;
+	.WebsOut = false;
+	for (.@i = 0; .@i < .Webs; .@i++) {
+		if (!.WebEnds[.@i])
+			continue;
+		if (.Now >= .WebEnds[.@i]) {
+			.WebEnds[.@i] = 0;
+			lightground getnpcid(0, "Web#er" + .@i);
+			continue;
+		}
+		.WebsOut = true;
+		if (.WebSpun[.@i] < 0 || .Now < .WebSpun[.@i])
+			continue;
+		// It changes its picture once: to a web, or to fire
+		.WebSpun[.@i] = -1;
+		lightground getnpcid(0, "Web#er" + .@i);
+		lightground getnpcid(0, "Web#er" + .@i), .WebX[.@i], .WebY[.@i], 1, 0, 360, .@fire ? UNT_FIREWALK :
+			UNT_SPIDERWEB;
+	}
+	.@n = getareaunits(BL_PC, .Map$, .NestX - 24, .NestY - 24, .NestX + 24, .NestY + 24, .@aids);
+	for (.@p = 0; .@p < .@n; .@p++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@p];
+		.@in = false;
+		for (.@i = 0; .@i < .Webs; .@i++) {
+			if (!.WebEnds[.@i] || .WebSpun[.@i] >= 0)
+				continue;
+			if (litground(getnpcid(0, "Web#er" + .@i), .@x, .@y))
+				.@in = true;
+		}
+		if (!.@in)
+			continue;
+		if (.@fire) {
+			callfunc "F_Struck", .@aids[.@p], 5, "Burning silk. Get off the webs.";
+			continue;
+		}
+		if (!attachrid(.@aids[.@p]))
+			continue;
+		if (Hp > 0 && .Now >= @webrest) {
+			@webrest = .Now + 5;
+			sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF;
+			dispbottom "You're stuck. When the Emberweaver draws a thread, get off the cells that light up.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+S_WebsGone:
+	.WebsOut = false;
+	for (.@i = 0; .@i < .Webs; .@i++) {
+		.WebEnds[.@i] = 0;
+		lightground getnpcid(0, "Web#er" + .@i);
+	}
+	return;
+
+//===== The Slag Tusker ======================================
+// S_Tusker: a second of the Slag Tusker. The slag on him takes half of every hit, until he stands in a wildfire: then
+// it runs off him for a while (.Bare, until when). He stamps (.TremorLands), which shakes coals loose, and there's
+// another fire, and he tosses whoever's in front of him.
+S_Tusker:
+	.@last = .Tusker;
+	.Tusker = callfunc("F_Boss", .Map$, 31498, .@last);
+	if (.Tusker)
+		getunitdata .Tusker, .@it;
+	if (.Tusker != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.Bare = .TremorLands = .Called = .TossEnds = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (.Bare) {
+		if (.Now >= .Bare) {
+			.Bare = 0;
+			unittalk .Tusker, "*the slag on him goes dull, and hard*";
+		}
+	} else if (callsub(S_Burning, .@it[UMOB_X], .@it[UMOB_Y])) {
+		.Bare = .Now + .ArmorOff;
+		specialeffect EF_FIREPILLARBOMB, AREA, .Tusker;
+		unittalk .Tusker, "*the slag runs off him in strings*";
+	}
+	.@takes = .Bare ? 100 : 50;
+	if (.@it[UMOB_DAMAGETAKEN] != .@takes)
+		setunitdata .Tusker, UMOB_DAMAGETAKEN, .@takes;
+	if (.TremorLands) {
+		if (.Now < .TremorLands)
+			return;
+		.TremorLands = 0;
+		setunitdata .Tusker, UMOB_MODE, getmonsterinfo(31498, MOB_MODE);
+		specialeffect EF_NPC_EARTHQUAKE, AREA, .Tusker;
+		callfunc "F_Burst", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 3, 14, "The ground came up to meet you. When the " +
+			"Tusker rears up, get 4 cells away from him.";
+		// What he shakes loose lands close to him, and he can be led into it.
+		.@most = .Called ? 2 : 1;
+		for (.@i = 0; .@i < 12 && .@most; .@i++) {
+			.@x = .@it[UMOB_X] + rand(-6, 6);
+			.@y = .@it[UMOB_Y] + rand(-6, 6);
+			if (distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]) < 4 || !checkcell(.Map$, .@x, .@y, cell_chkpass))
+				continue;
+			.@most--;
+			callsub S_Light, .@x, .@y;
+		}
+		if (unitexists(.Foe))
+			unitattack .Tusker, .Foe;
+		return;
+	}
+	if (.Now < .TossEnds)
+		return;
+	if (callfunc("F_BossHome", .Tusker, .Map$, .WallowX, .WallowY, .Strays))
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.TremorAt = .Now + 8;
+		.TossAt = .Now + 4;
+		return;
+	}
+	if (getunittype(.@it[UMOB_TARGETID]) != BL_PC)
+		return;
+	.Foe = .@it[UMOB_TARGETID];
+	if (!.Called && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Called = 1;
+		callfunc "F_BroodCall", .Tusker, .Map$, 31487, 4, .Foe;
+		unittalk .Tusker, getunitname(.Tusker) + " : *bellows, and it's answered*";
+		return;
+	}
+	if (.Now >= .TremorAt) {
+		.TremorAt = .Now + .TremorEvery;
+		.TremorLands = .Now + 2;
+		callfunc "F_BossHold", .Tusker;
+		unittalk .Tusker, getunitname(.Tusker) + " : *rears up*";
+		return;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC, .Foe;
+	if (.Now < .TossAt || distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]) > 3)
+		return;
+	.TossAt = .Now + .TossEvery;
+	.TossEnds = .Now + 2;
+	.Dir = callfunc("F_Dir", .@x - .@it[UMOB_X], .@y - .@it[UMOB_Y]);
+	donpcevent "Toss#er::OnToss";
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_EmberMarks";
+	end;
+}
+
+// The Tusker's toss
+a1_ember01,1,1,0	script	Toss#er	HIDDEN_NPC,{
+	end;
+
+OnToss:
+	callfunc "F_Cone", getvariableofnpc(.Tusker, "EmberRoad"), "*dips his head*", getvariableofnpc(.Dir, "EmberRoad"),
+		3,
+		false, 1000, 9, 3, "Up, and over, and down. When the Tusker dips his head, step around behind him.";
+	end;
+}
+
+// The wildfires
+a1_ember01,1,1,0	script	Wildfire#er0	HIDDEN_NPC,{
+	end;
+}
+a1_ember01,1,1,0	duplicate(Wildfire#er0)	Wildfire#er1	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Wildfire#er0)	Wildfire#er2	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Wildfire#er0)	Wildfire#er3	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Wildfire#er0)	Wildfire#er4	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Wildfire#er0)	Wildfire#er5	HIDDEN_NPC
+
+// The Emberweaver's webs
+a1_ember01,1,1,0	script	Web#er0	HIDDEN_NPC,{
+	end;
+}
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er1	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er2	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er3	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er4	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er5	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er6	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er7	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er8	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er9	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er10	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Web#er0)	Web#er11	HIDDEN_NPC
+
+// What a Slagback Beetle leaves. Oswin's firebreaks (ember_people.txt) are made of it.
+a1_ember01,1,1,4	script	Slag Heap#er0	4_ENERGY_BLACK,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (getvariableofnpc(getd(".HeapEnds[" + .@k + "]"), "EmberRoad") && callfunc("F_SlagTaken")) {
+		$@SlagHeap = .@k;
+		donpcevent "EmberRoad::OnHeapTaken";
+	}
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er1	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er2	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er3	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er4	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er5	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er6	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er7	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er8	4_ENERGY_BLACK
+a1_ember01,1,1,0	duplicate(Slag Heap#er0)	Slag Heap#er9	4_ENERGY_BLACK
+
+// What's sometimes left where a wildfire burned down
+a1_ember01,1,1,4	script	Scorched Cache#er0	4_TREASURE_BOX,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!getvariableofnpc(getd(".CacheEnds[" + .@k + "]"), "EmberRoad"))
+		end;
+	setarray .@id, 60178, rand(2) ? 60401 : 60402;	// Forge Heartcoal, and Smoldering Hide or Slag Chitin
+	setarray .@amount, 2, 4;
+	if (!checkweight2(.@id, .@amount)) {
+		dispbottom "The lid's warm, and your bag's full.", 0xFFAA66;
+		end;
+	}
+	$@SlagCache = .@k;
+	donpcevent "EmberRoad::OnCacheTaken";
+	for (.@i = 0; .@i < 2; .@i++)
+		getitem .@id[.@i], .@amount[.@i];
+	dispbottom "Somebody buried this by the road, and the fire dug it up.", 0xFFE0A0;
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_ember01,1,1,0	duplicate(Scorched Cache#er0)	Scorched Cache#er1	4_TREASURE_BOX
+a1_ember01,1,1,0	duplicate(Scorched Cache#er0)	Scorched Cache#er2	4_TREASURE_BOX
+a1_ember01,1,1,0	duplicate(Scorched Cache#er0)	Scorched Cache#er3	4_TREASURE_BOX
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a1_ember01,1,1,0	script	#a1_ember01line0	HIDDEN_NPC,{
+	end;
+}
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01line1	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01line2	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot0	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot1	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot2	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot3	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot4	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(#a1_ember01line0)	#a1_ember01spot5	HIDDEN_NPC

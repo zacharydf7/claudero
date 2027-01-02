@@ -837,8 +837,8 @@ a1_fild01,50,291,5	script	Scout Ylva	4_F_JOB_HUNTER,{
 		next;
 		mes "[Scout Ylva]";
 		mes "The boars and beetles you grew up hunting came back forged, bigger and burning. And the Einherjar " +
-			"she never finished fell with it. They walk the burned road, still looking for their Queen.";
-		mes "Go through the scorched trail and thin them out: 15 Ember Boars and 15 Unfinished Einherjar.";
+			"she never finished fell with it. They're farther in, where it came down, still looking for their Queen.";
+		mes "Go through the scorched trail and thin them out: 15 Ember Boars and 15 Slagback Beetles.";
 		mes "^777777(" + callfunc("F_PowerLine", 95, 97) + ")^000000";
 		next;
 		if (select("I'll go:Not now") == 2)
@@ -849,7 +849,7 @@ a1_fild01,50,291,5	script	Scout Ylva	4_F_JOB_HUNTER,{
 		close;
 	case 1:
 		if (checkquest(91018, HUNTING) != 2) {
-			mes "15 Ember Boars and 15 Unfinished Einherjar, down this trail. I'll be here.";
+			mes "15 Ember Boars and 15 Slagback Beetles, down this trail. I'll be here.";
 			close;
 		}
 		completequest 91018;

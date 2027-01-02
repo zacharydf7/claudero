@@ -405,10 +405,14 @@ class ThirdClassUniqueTests(unittest.TestCase):
         choices = re.findall(r'"F_QuestChoice", (\d+), (\d+), (\d+)\)', scripts)
         self.assertGreater(len(choices), 7)
         self.assertIn('callfunc("F_QuestPool", getarg(1), getarg(2), false, .@pool, true);', scripts)
+        self.assertEqual({quest for quest, lowest, _ in choices if int(lowest) <= 99}, {quest for quest, *_ in choices})
         for quest, lowest, highest in choices:
             offered = [items[i] for i, level in pairs
                        if int(lowest) <= level <= int(highest) and i not in bosses]
             for job in uniques.audit.JOBS:
+                if int(lowest) > 99 and job in ('Swordman', 'Mage', 'Archer', 'Acolyte', 'Merchant', 'Thief', 'Taekwon',
+                                                'Gunslinger', 'Ninja'):    # none of them gets past level 99
+                    continue
                 with self.subTest(quest=quest, job=job):
                     self.assertGreaterEqual(sum(job in uniques.audit.wearers(item) for item in offered), 3)
 

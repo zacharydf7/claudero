@@ -165,7 +165,9 @@ PLACES = {
     'rimeholt-brannoc': ('rimeholt_people', 'Brannoc'), 'rimeholt-rimesmith': ('act5_side', 'Rimesmith'),
     'rimeholt-reader': ('act5_side', 'Rune-Reader'),
     'valhall-sigrun': ('temple_people', 'Sigrun'), 'valhall-skald': ('act5_side', 'Skald'),
-    'einherjar-sigrun': ('einherjar_people', 'Sigrun#ef0'),
+    'einherjar-sigrun': ('einherjar_people', 'Sigrun#ef0'), 'ember-sigrun': ('ember_people', 'Sigrun#er'),
+    'ember-oswin': ('ember_people', 'Oswin'), 'ember-perrin': ('ember_people', 'Perrin#eh1'),
+    'ember-tova': ('ember_people', 'Tova'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -265,6 +267,11 @@ def pictures():
     all_of['einherjar-ottar'] = wild('a5_forge', 147, 130, '30862')
     all_of['einherjar-warlord'] = wild('a5_forge', 140, 212, '30858')
     all_of['einherjar-queen'] = wild('a5_dun04', 48, 54, '30857')
+    all_of['ember-weaver'] = wild('a1_ember01', 256, 272, '1100')
+    all_of['ember-tusker'] = wild('a1_ember01', 258, 62, '1310')
+    all_of['ember-regent'] = wild('a1_ember02', 104, 199, '20678')
+    all_of['ember-ashwing'] = wild('a1_ember03', 201, 176, '30849')
+    all_of['ember-heartfire'] = wild('a1_ember03', 130, 130, '22682')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

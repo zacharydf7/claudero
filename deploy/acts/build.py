@@ -102,7 +102,7 @@ EVENTS = {'christmas': {'script': 'christmas.txt', 'quests': range(90501, 90600)
 # The areas with a script of their own that gives quests, by act
 AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_hollow.txt', 'haunted_woods.txt',
                     'wolfrun_hills.txt', 'adderstone.txt', 'mirefen.txt', 'hangmans_grove.txt', 'rotwood_den.txt', 'moonlit_hollows.txt',
-                    'emberfall.txt'),
+                    'emberfall.txt', 'ember_people.txt'),
                 2: ('mirage_oasis.txt', 'glassfall.txt', 'sunscorch.txt', 'whistling_spires.txt', 'bitter_wells.txt',
                     'embalmers_crypt.txt', 'canyon.txt', 'burrow.txt', 'wastes.txt', 'valley_of_kings.txt',
                     'kings_road.txt', 'descent.txt', 'sanctum.txt', 'into_the_sun.txt'),

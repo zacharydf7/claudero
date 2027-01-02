@@ -16,7 +16,7 @@ ACTS = {act['act']: act['quests']
 WRITTEN = range(1, 6)
 # The parts after the acts: what the names of their areas start with, and for those before Selvage's the scripts their
 # quests are in
-LATER = {6: (('Emberfall', 'Forgefall'), ('emberfall',)),
+LATER = {6: (('Emberfall', 'Forgefall'), ('emberfall', 'ember_people', 'ember_crater')),
          7: (('Glass', 'The Sealed Tomb'), ('glassfall',)),
          8: (('Tidefall', 'Rotmire', 'Stormtide', 'The Coral'), ('tidefall',)),
          9: (('Wakeful Heath', 'Burdened Fields', 'Listening Shore', 'Pale Crypt'), ('soulfall', 'pale_crypt')),

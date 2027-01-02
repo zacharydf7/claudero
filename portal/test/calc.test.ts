@@ -354,11 +354,11 @@ test("magicDamage_ShouldRaiseFirePillarsFlatDamageByCards_WhenGivenAMagicRaceBon
 });
 
 test("fieldMix_ShouldWeighEachOrdinaryMonsterOfItsMap_WhenGivenAMapsMonster", () => {
-  // a1_ember02 spawns 75 Soulcaps, 63 Kindleflies, 44 Coal Roaches, 36 Blazeroots and 14 Cinderdrops, and a boss on a
+  // a1_ember02 spawns 62 Soulcaps, 48 Kindleflies, 40 Coal Roaches, 34 Blazeroots and 22 Cinderdrops, and a boss on a
   // long timer.
   const mix = new Map(fieldMix(game, game.monster(31492)).map(({ monster, weight }) => [monster.id, weight]));
   assert.deepEqual([...mix].sort((a, b) => a[0] - b[0]),
-    [[31492, 75], [31493, 63], [31494, 44], [31495, 36], [31500, 14]]);
+    [[31492, 62], [31493, 48], [31494, 40], [31495, 34], [31500, 22]]);
 });
 
 test("power_ShouldAverageSecondsAndTakeTheHardestHit_WhenGivenAMixOfMonsters", () => {

@@ -19,7 +19,7 @@ OnInit:
 	// The bosses, by band.
 	setarray .Band$, "Emberfall", "The Glassfall", "The Tidefall", "Soulfall", "Skyfall", "The Forge's Heart",
 		"The Unmade";
-	setarray .Mob, 31501, 31498, 31499, 31502, 31503,	// Ashwing, Slag Tusker, Emberweaver, Kindled Queen, Heartfire
+	setarray .Mob, 31501, 31498, 31499, 31502, 31503,	// Ashwing, Slag Tusker, Emberweaver, Kindled Regent, Heartfire
 		31516, 31517, 31519, 31520, 31525,	// Glasshide Mammoth, Glassmaw, Old Stormfang, Glasstorm Serpent, the king
 		31539, 31540, 31542, 31543, 31548,	// Old Mudjaw, Drowned Banyan, Ironclaw, Keelbreaker, Gorgon Matriarch
 		31572, 31578, 31584, 31590, 31596,	// Thrice-Hanged Jack, Toll-Taker, Captain Hark, Broker, Chooser

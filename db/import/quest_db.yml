@@ -168,7 +168,7 @@ Body:
     Targets:
       - Mob: A1_EMBER_BOAR
         Count: 15
-      - Mob: A1_UNFINISHED_EINHERJAR
+      - Mob: A1_SLAGBACK_BEETLE
         Count: 15
   - Id: 91019
     Title: Unfinished Business
@@ -481,6 +481,37 @@ Body:
     Title: A Tree With Nobody In It
   - Id: 91120
     Title: Exhibits
+  # Emberfall (npc/custom/ember_people.txt)
+  - Id: 91121
+    Title: "Embers from the Sky: Firebreak"
+  - Id: 91122
+    Title: "Embers from the Sky: The Trail"
+  - Id: 91123
+    Title: "Embers from the Sky: Into the Dark"
+  - Id: 91124
+    Title: "Embers from the Sky: The Swarm's Heart"
+    Targets:
+      - Mob: A1_KINDLED_QUEEN
+        Count: 1
+  - Id: 91125
+    Title: "Embers from the Sky: Quench the Unfinished"
+  - Id: 91126
+    Title: "Embers from the Sky: The Heart of the Forge"
+    Targets:
+      - Mob: A1_HEARTFIRE
+        Count: 1
+  - Id: 91127
+    Title: Runaway Hares
+  - Id: 91128
+    Title: The Weaver's Nests
+  - Id: 91129
+    Title: Spore Samples
+  - Id: 91130
+    Title: Relight the Pools
+  - Id: 91131
+    Title: Overdone
+  - Id: 91132
+    Title: Grounded
   # Greenwood's Duckling Days, which was 91031, is gone (#199), and Gourd Gathering took its number so the Act 1 side
   # quests stay numbered without a gap (npc/custom/acts.txt).
   - Id: 91031

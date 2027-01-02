@@ -25373,6 +25373,35 @@ Body:
     AegisName: LODESTONE_GOLEM
     Name: Lodestone Golem
     Level: 1
+  # Looks of our own for Emberfall (deploy/sprites, #352)
+  - Id: 30849
+    AegisName: ASHWING
+    Name: Ashwing
+    Level: 1
+  - Id: 30850
+    AegisName: SKYGLASS_SHARD
+    Name: Skyglass Shard
+    Level: 1
+  - Id: 30851
+    AegisName: UNFINISHED_ARCHER
+    Name: Unfinished Archer
+    Level: 1
+  - Id: 30852
+    AegisName: UNFINISHED_EINHERJAR
+    Name: Unfinished Einherjar
+    Level: 1
+  - Id: 30853
+    AegisName: SCORCHED_APE
+    Name: Scorched Ape
+    Level: 1
+  - Id: 30854
+    AegisName: MOLTEN_HARE
+    Name: Molten Hare
+    Level: 1
+  - Id: 30855
+    AegisName: EMBER_BOAR
+    Name: Ember Boar
+    Level: 1
   # Looks of our own for the Einherjar Forge (deploy/sprites, #351)
   - Id: 30856
     AegisName: FORGE_ANVIL
@@ -28191,6 +28220,10 @@ Body:
     AegisName: ECO_MAJORUROS
     Name: Majoruros
     Level: 199
+  - Id: 20611
+    AegisName: INGRID
+    Name: Ingrid
+    Level: 199
   - Id: 20822
     AegisName: 4JOB_WRAITH
     Name: Wraith
@@ -28198,6 +28231,10 @@ Body:
   - Id: 22370
     AegisName: EP21_MD_CAPTAIN
     Name: Captain
+    Level: 199
+  - Id: 22446
+    AegisName: CH1_VULRING
+    Name: Vulring
     Level: 199
   - Id: 22447
     AegisName: CH1_FIRELOOP
@@ -42235,7 +42272,7 @@ Body:
     Int: 30
     Dex: 128
     Luk: 60
-    AttackRange: 1
+    AttackRange: 7
     SkillRange: 10
     ChaseRange: 12
     Size: Small
@@ -42593,8 +42630,8 @@ Body:
     Drops:
       - Item: Slag_Chitin
         Rate: 10000
-      - Item: Smoldering_Hide
-        Rate: 5000
+      - Item: Slag_Tusk
+        Rate: 10000
       - Item: Forge_Heartcoal
         Rate: 3000
       - Item: Gold_Chest_Key
@@ -42616,9 +42653,9 @@ Body:
     AegisName: A1_EMBER_MATRON
     Name: Emberweaver
     Level: 109
-    Hp: 483400
-    BaseExp: 12050
-    JobExp: 15530
+    Hp: 360000
+    BaseExp: 9000
+    JobExp: 11600
     Attack: 1155
     Attack2: 303
     Defense: 142
@@ -42646,22 +42683,22 @@ Body:
     Drops:
       - Item: Smoldering_Hide
         Rate: 10000
-      - Item: Slag_Chitin
-        Rate: 5000
+      - Item: Emberweave_Silk
+        Rate: 10000
       - Item: Forge_Heartcoal
         Rate: 3000
       - Item: Gold_Chest_Key
-        Rate: 3000
-      - Item: Elunium
         Rate: 1500
+      - Item: Elunium
+        Rate: 750
       - Item: Oridecon
-        Rate: 1000
+        Rate: 500
       - Item: Old_Violet_Box
-        Rate: 1000
+        Rate: 500
       - Item: Embersilk_Shawl
-        Rate: 150
+        Rate: 100
       - Item: Briarmothers_Wreath
-        Rate: 150
+        Rate: 100
       - Item: Ember_Matron_Card
         Rate: 1
         StealProtected: true
@@ -42721,9 +42758,9 @@ Body:
     AegisName: A1_ASHWING
     Name: Ashwing
     Level: 108
-    Hp: 161100
-    BaseExp: 6410
-    JobExp: 8240
+    Hp: 320000
+    BaseExp: 9000
+    JobExp: 11600
     Attack: 1065
     Attack2: 189
     Defense: 120
@@ -42746,12 +42783,13 @@ Body:
     AttackMotion: 576
     ClientAttackMotion: 288
     DamageMotion: 384
-    Ai: 04
+    Ai: 21
+    Class: Boss
     Drops:
       - Item: Kindled_Wing
         Rate: 10000
-      - Item: Soulfire_Spore
-        Rate: 3000
+      - Item: Ashwing_Membrane
+        Rate: 10000
       - Item: Forge_Heartcoal
         Rate: 2000
       - Item: Oridecon
@@ -42761,21 +42799,21 @@ Body:
       - Item: Old_Violet_Box
         Rate: 200
       - Item: Ashwing_Bow
-        Rate: 70
+        Rate: 100
       - Item: Veil_of_the_Last_Encore
-        Rate: 70
+        Rate: 100
       - Item: Halo_of_the_Ninth_Choir
-        Rate: 70
+        Rate: 100
       - Item: Ashwing_Card
         Rate: 1
         StealProtected: true
   - Id: 31502
     AegisName: A1_KINDLED_QUEEN
-    Name: Kindled Queen
+    Name: Kindled Regent
     Level: 109
-    Hp: 506500
-    BaseExp: 12580
-    JobExp: 16190
+    Hp: 700000
+    BaseExp: 17400
+    JobExp: 22400
     Attack: 1125
     Attack2: 377
     Defense: 147
@@ -42805,8 +42843,8 @@ Body:
         Rate: 10000
       - Item: Soulfire_Spore
         Rate: 5000
-      - Item: Blazeroot_Fiber
-        Rate: 3000
+      - Item: Regents_Ember
+        Rate: 10000
       - Item: Gold_Chest_Key
         Rate: 3000
       - Item: Elunium
@@ -42863,8 +42901,8 @@ Body:
         Rate: 2500
       - Item: Elunium
         Rate: 2500
-      - Item: Old_Violet_Box
-        Rate: 2000
+      - Item: Star_Iron_Core
+        Rate: 10000
       - Item: Heartfire_Plate
         Rate: 150
       - Item: Dawnbreakers_Vow
@@ -42876,6 +42914,107 @@ Body:
       - Item: Heartfire_Card
         Rate: 1
         StealProtected: true
+  # What came down with the Heartfire (npc/custom/ember_crater.txt, #352)
+  - Id: 29601
+    AegisName: A1_CRUCIBLE_SLAG
+    Name: Crucible Slag
+    Level: 108
+    Hp: 128000
+    BaseExp: 4500
+    JobExp: 5790
+    Attack: 1020
+    Attack2: 189
+    Defense: 135
+    MagicDefense: 60
+    Str: 150
+    Agi: 110
+    Vit: 86
+    Int: 60
+    Dex: 139
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Fire
+    ElementLevel: 3
+    WalkSpeed: 170
+    AttackDelay: 1288
+    AttackMotion: 288
+    ClientAttackMotion: 288
+    DamageMotion: 384
+    Ai: 13
+    Drops:
+      - Item: Crucible_Dross
+        Rate: 3000
+      - Item: Forge_Heartcoal
+        Rate: 1000
+      - Item: Star_Iron_Nugget
+        Rate: 200
+      - Item: Crucible_Slag_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 29602
+    AegisName: A1_SKYGLASS_SHARD
+    Name: Skyglass Shard
+    Level: 107
+    Hp: 118000
+    BaseExp: 4250
+    JobExp: 5460
+    Attack: 985
+    Attack2: 189
+    Defense: 135
+    MagicDefense: 60
+    Str: 150
+    Agi: 110
+    Vit: 86
+    Int: 60
+    Dex: 139
+    Luk: 50
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 160
+    AttackDelay: 1100
+    AttackMotion: 384
+    ClientAttackMotion: 384
+    DamageMotion: 288
+    Ai: 13
+    Drops:
+      - Item: Skyglass_Sliver
+        Rate: 3000
+      - Item: Forge_Heartcoal
+        Rate: 1000
+      - Item: Star_Iron_Nugget
+        Rate: 200
+      - Item: Skyglass_Shard_Card
+        Rate: 1
+        StealProtected: true
+  # Perrin, on his way out of Emberfall Hollow (npc/custom/ember_hollow.txt)
+  - Id: 29603
+    AegisName: A1_PERRIN
+    Name: Perrin
+    Level: 91
+    Hp: 50000
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
   # The Sealing Totem of the act instances' Totems objective (npc/custom/instances.txt, #176). It neither moves nor
   # attacks, gives no EXP or loot, and the objective sets its HP.
   - Id: 31504

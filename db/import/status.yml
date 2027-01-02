@@ -514,7 +514,8 @@ Body:
     Script: |
       bonus2 bDropAddRace,RC_All,getstatus(SC_GREED, 1) * 3;
       bonus2 bSubRace,RC_All,-getstatus(SC_GREED, 2);
-  # The Elder Wyrm spreads his wings (npc/custom/roost.txt): the client's night
+  # The Elder Wyrm spreads his wings (npc/custom/roost.txt), or somebody has no light in the Kindled Hollow
+  # (npc/custom/ember_hollow.txt): the client's night
   - Status: Gloom
     Icon: EFST_SKE
     Flags:
@@ -522,6 +523,7 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+      RemoveOnMapWarp: true
   # Somebody who has lost too much of their Warmth, and somebody at a fire (npc/custom/warmth.txt)
   - Status: Chilled
     Icon: EFST_FROSTMISTY
@@ -586,6 +588,15 @@ Body:
     Script: |
       bonus2 bAddRace,RC_All,getstatus(SC_TEMPERED, 1);
       bonus2 bMagicAddRace,RC_All,getstatus(SC_TEMPERED, 1);
+  # Carries val1 lights through Emberfall Hollow (npc/custom/ember_people.txt)
+  - Status: Kindled
+    Icon: EFST_TRUESIGHT
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

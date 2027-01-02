@@ -312,10 +312,6 @@ S_Heralds:
 
 S_Horns:
 	mes "[Sigrun]";
-	if (!checkweight(60022, 1)) {
-		mes "You're carrying too much to take your reward. Make some room and come back.";
-		close;
-	}
 	callfunc "F_SideDone", 95067, "#TempleLegacy", 4, 100, "Silence the Horns";
 	callfunc "F_GetUnique", 61877;	// Herald's Bell
 	getexp 540000, 450000;

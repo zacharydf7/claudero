@@ -438,72 +438,75 @@ a1_fild09,228,150,9,18	monster	Hollow Elder	31105,7,7000,15000
 a1_fild09,304,254,14,16	monster	Forest Wraith	31111,8,10000,20000
 a1_fild09,312,176,8,24	monster	Forest Wraith	31111,8,10000,20000
 
-// Emberfall Road (105-107): Greenwood Road's beasts, forged by the fallen fire, and the unfinished Einherjar who fell
-// with it (db/import/mob_db.yml). Everything in Emberfall attacks on sight, and its maps are crowded. Ember Boars and
-// Cinderwasps are everywhere, and come to their own kind's aid. Slagback Beetles keep to the slag in the south,
-// Scorched Apes to the woods in the north, the Einherjar to the middle of the road, and Molten Hares to the meadow in
-// the west. The Slag Tusker and the Emberweaver come back together, in the north-east, 25 minutes after they fall. How
-// two of a kind become one, and how the pair fights, is in emberfall.txt, with everything else that happens in
-// Emberfall (#214).
-a1_ember01,0,0	monster	Ember Boar	31487,57
-a1_ember01,0,0	monster	Cinderwasp	31489,47
-a1_ember01,244,70,8,8	monster	Slagback Beetle	31488,7,6000,12000
-a1_ember01,222,67,8,8	monster	Slagback Beetle	31488,7,6000,12000
-a1_ember01,170,50,8,8	monster	Slagback Beetle	31488,7,6000,12000
-a1_ember01,112,74,8,8	monster	Slagback Beetle	31488,7,6000,12000
-a1_ember01,68,78,8,8	monster	Slagback Beetle	31488,7,6000,12000
-a1_ember01,112,282,8,8	monster	Scorched Ape	31490,9,6000,12000
-a1_ember01,92,254,8,8	monster	Scorched Ape	31490,9,6000,12000
-a1_ember01,172,240,8,8	monster	Scorched Ape	31490,9,6000,12000
-a1_ember01,246,214,8,8	monster	Scorched Ape	31490,9,6000,12000
-a1_ember01,152,172,8,8	monster	Unfinished Einherjar	31491,7,7000,15000
-a1_ember01,134,142,8,8	monster	Unfinished Einherjar	31491,7,7000,15000
-a1_ember01,174,140,8,8	monster	Unfinished Einherjar	31491,7,7000,15000
-a1_ember01,188,162,8,8	monster	Unfinished Einherjar	31491,7,7000,15000
-a1_ember01,64,150,8,8	monster	Molten Hare	31497,4,20000,40000
-a1_ember01,70,192,8,8	monster	Molten Hare	31497,3,20000,40000
-a1_ember01,58,236,8,8	monster	Molten Hare	31497,3,20000,40000
-a1_ember01,256,270,6,6	boss_monster	Slag Tusker	31498,1,1500000
-a1_ember01,256,270,6,6	boss_monster	Emberweaver	31499,1,1500000
+// Emberfall Road (105-107, #352): Greenwood Road's beasts, forged by the fallen fire (db/import/mob_db.yml). Everything in
+// Emberfall attacks on sight, and its maps are crowded. Ember Boars are everywhere. Slagback Beetles keep to the slag down
+// the middle, Cinderwasps to the woods in the north-east, Scorched Apes, the only ones who throw anything, to those in the
+// north and west, and Molten Hares to the thickets in the south-west. The Emberweaver has the nest in the north-east,
+// every 12 minutes, and the Slag Tusker the wallow in the south-east, every 20. What they all do is in ember_road.txt.
+a1_ember01,0,0	monster	Ember Boar	31487,56
+a1_ember01,176,178,6,6	monster	Slagback Beetle	31488,9,20000,30000
+a1_ember01,148,136,6,6	monster	Slagback Beetle	31488,9,20000,30000
+a1_ember01,225,159,6,6	monster	Slagback Beetle	31488,9,20000,30000
+a1_ember01,232,88,6,6	monster	Slagback Beetle	31488,9,20000,30000
+a1_ember01,246,236,7,7	monster	Cinderwasp	31489,10,15000,30000
+a1_ember01,250,208,7,7	monster	Cinderwasp	31489,10,15000,30000
+a1_ember01,246,170,7,7	monster	Cinderwasp	31489,10,15000,30000
+a1_ember01,274,232,7,7	monster	Cinderwasp	31489,10,15000,30000
+a1_ember01,92,262,7,7	monster	Scorched Ape	31490,9,20000,30000
+a1_ember01,150,282,7,7	monster	Scorched Ape	31490,9,20000,30000
+a1_ember01,172,240,7,7	monster	Scorched Ape	31490,9,20000,30000
+a1_ember01,62,246,7,7	monster	Scorched Ape	31490,9,20000,30000
+a1_ember01,62,112,7,7	monster	Molten Hare	31497,8,15000,30000
+a1_ember01,90,88,7,7	monster	Molten Hare	31497,8,15000,30000
+a1_ember01,56,68,7,7	monster	Molten Hare	31497,8,15000,30000
+a1_ember01,256,272,3,3	boss_monster	Emberweaver	31499,1,720000
+a1_ember01,258,62,3,3	boss_monster	Slag Tusker	31498,1,1200000
 
-// Emberfall Hollow (106-109): Spore Hollow's growths and swarms, kindled by soul-fire. Soulcaps, which put their prey to
-// sleep, and Kindleflies, which blind it, are everywhere. Coal Roaches, which pick up loot, keep to the north-east;
-// Blazeroots, rooted, casting Fire Ball and silencing whoever comes close, to the south-west; and Cinderdrops, which
-// may be gone before they can be finished, to the south-east. The hollow's boss, the Kindled Queen, puts her prey to
-// sleep, brings Kindleflies, and walks behind the walking fire (emberfall.txt), every 22 to 30 minutes.
-a1_ember02,0,0	monster	Soulcap	31492,75
-a1_ember02,0,0	monster	Kindlefly	31493,63
-a1_ember02,346,318,9,9	monster	Coal Roach	31494,11,6000,12000
-a1_ember02,300,330,9,9	monster	Coal Roach	31494,11,6000,12000
-a1_ember02,330,268,9,9	monster	Coal Roach	31494,11,6000,12000
-a1_ember02,256,256,9,9	monster	Coal Roach	31494,11,6000,12000
-a1_ember02,60,120,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,60,160,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,92,74,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,138,66,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,96,104,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,60,200,8,8	monster	Blazeroot	31495,6,10000,20000
-a1_ember02,216,128,8,8	monster	Cinderdrop	31500,4,20000,40000
-a1_ember02,250,104,8,8	monster	Cinderdrop	31500,3,20000,40000
-a1_ember02,326,142,8,8	monster	Cinderdrop	31500,4,20000,40000
-a1_ember02,232,210,8,8	monster	Cinderdrop	31500,3,20000,40000
-a1_ember02,0,0	boss_monster	Kindled Queen	31502,1,1350000,450000
+// Emberfall Hollow (106-109, #352): Spore Hollow's growths and swarms, kindled by soul-fire, in the dark. Soulcaps and
+// Kindleflies are everywhere, Coal Roaches, which pick up loot, in the north, Blazeroots, the only ones who spit, in the
+// south, and Cinderdrops around the pools. The Kindled Regent holds court at the largest pool, in the west, every 20 to
+// 25 minutes. What they all do is in ember_hollow.txt.
+a1_ember02,0,0	monster	Soulcap	31492,62
+a1_ember02,0,0	monster	Kindlefly	31493,48
+a1_ember02,340,318,9,9	monster	Coal Roach	31494,10,20000,30000
+a1_ember02,220,318,9,9	monster	Coal Roach	31494,10,20000,30000
+a1_ember02,260,258,9,9	monster	Coal Roach	31494,10,20000,30000
+a1_ember02,120,314,9,9	monster	Coal Roach	31494,10,20000,30000
+a1_ember02,60,120,7,7	monster	Blazeroot	31495,6,30000,30000
+a1_ember02,60,160,7,7	monster	Blazeroot	31495,5,30000,30000
+a1_ember02,96,104,7,7	monster	Blazeroot	31495,6,30000,30000
+a1_ember02,92,72,7,7	monster	Blazeroot	31495,5,30000,30000
+a1_ember02,276,92,7,7	monster	Blazeroot	31495,6,30000,30000
+a1_ember02,330,112,7,7	monster	Blazeroot	31495,6,30000,30000
+a1_ember02,216,126,7,7	monster	Cinderdrop	31500,6,30000,30000
+a1_ember02,328,146,7,7	monster	Cinderdrop	31500,5,30000,30000
+a1_ember02,232,214,7,7	monster	Cinderdrop	31500,6,30000,30000
+a1_ember02,140,172,7,7	monster	Cinderdrop	31500,5,30000,30000
+a1_ember02,104,199,3,3	boss_monster	Kindled Regent	31502,1,1200000,300000
 
-// Forgefall Crater (107-109): the Einherjar and the archers who fell with the forge guard what's left of it. Cinderwasps
-// have the outer ring by the way in, and Coal Roaches its north and east. The Ashwing, which drains blood and brings Coal
-// Roaches, has the north-east, and comes back after 10 minutes. In the middle the Heartfire, the forge's living fire,
-// sleeps until its furnace mouths are fed (emberfall.txt). Awake, it casts Meteor Storm and calls
-// Unfinished Einherjar when hurt. It's back, asleep, 30 minutes after it dies.
-a1_ember03,0,0	monster	Unfinished Einherjar	31491,68
-a1_ember03,0,0	monster	Unfinished Archer	31496,50
-a1_ember03,80,56,6,6	monster	Cinderwasp	31489,14,6000,12000
-a1_ember03,51,88,6,6	monster	Cinderwasp	31489,12,6000,12000
-a1_ember03,42,118,6,6	monster	Cinderwasp	31489,10,6000,12000
-a1_ember03,60,185,6,6	monster	Coal Roach	31494,9,6000,12000
-a1_ember03,97,213,6,6	monster	Coal Roach	31494,9,6000,12000
-a1_ember03,216,152,6,6	monster	Coal Roach	31494,9,6000,12000
-a1_ember03,200,185,5,5	boss_monster	Ashwing	31501,1,600000
-a1_ember03,130,130,6,6	boss_monster	Heartfire	31503,1,1800000
+// Forgefall Crater (107-109, #352): the Unfinished Einherjar who fell with the forge are everywhere in what's left of it,
+// and their Archers keep to the outer ring. Crucible Slags run along the three spokes, and Skyglass Shards, what's left of
+// the temple's windows, lie around the inner ring. The Ashwing flies around the rim, and comes back after 10 minutes. In
+// the middle the Heartfire, the forge's living fire, sleeps until its furnace mouths are fed, and it's back, asleep, 20
+// minutes after it dies. What they all do is in ember_crater.txt.
+a1_ember03,0,0	monster	Unfinished Einherjar	31491,60
+a1_ember03,52,90,6,6	monster	Unfinished Archer	31496,7,20000,30000
+a1_ember03,60,185,6,6	monster	Unfinished Archer	31496,7,20000,30000
+a1_ember03,116,214,6,6	monster	Unfinished Archer	31496,7,20000,30000
+a1_ember03,213,112,6,6	monster	Unfinished Archer	31496,7,20000,30000
+a1_ember03,45,140,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,76,137,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,164,206,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,156,177,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,194,78,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,170,94,6,6	monster	Crucible Slag	29601,6,15000,30000
+a1_ember03,84,105,6,6	monster	Skyglass Shard	29602,6,20000,30000
+a1_ember03,92,165,6,6	monster	Skyglass Shard	29602,6,20000,30000
+a1_ember03,122,183,6,6	monster	Skyglass Shard	29602,7,20000,30000
+a1_ember03,178,148,6,6	monster	Skyglass Shard	29602,7,20000,30000
+a1_ember03,140,82,6,6	monster	Skyglass Shard	29602,6,20000,30000
+a1_ember03,201,176,3,3	boss_monster	Ashwing	31501,1,600000
+a1_ember03,130,130,6,6	boss_monster	Heartfire	31503,1,1200000
 
 //===== Areas ================================================
 // Act 1's areas and waypoints, for the area banners and waypoints in acts.txt.

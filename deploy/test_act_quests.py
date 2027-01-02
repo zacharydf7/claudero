@@ -66,10 +66,12 @@ class ActQuestTests(unittest.TestCase):
         # court counts for them in another (pale_throne.txt: A4Calls and A4Defied). Their last parts end in the
         # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages). Orla counts the clouds that
         # windscar.txt charges somebody under (A5Storms), and Hale what happens to somebody on the Ridge: the Storm Eyes
-        # that lose them (A5Unseen) and the flags they pass (A5Path), both in cloudbreak.txt.
-        shared = {'A1Pages', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir',
-                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen', 'A5Greed',
-                  'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+        # that lose them (A5Unseen) and the flags they pass (A5Path), both in cloudbreak.txt. Perrin is found and thanked
+        # in ember_people.txt, and walked home in ember_hollow.txt (A1Perrin).
+        shared = {'A1Pages', 'A1Perrin', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied',
+                  'A4Heir', 'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen',
+                  'A5Greed', 'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron',
+                  'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))
@@ -79,7 +81,8 @@ class ActQuestTests(unittest.TestCase):
         self.assertEqual({name for name, files in scripts.items() if len(files) > 1}, shared)
 
     def test_quest_rewards_should_wait_for_room_when_a_script_gives_one(self):
-        # A reward that doesn't fit is lost, and it's given once for each account. The cases of a switch share one check.
+        # A reward that doesn't fit is lost, and it's given once for each account. The cases of a switch share one check,
+        # and so do both sides of an else.
         # F_QuestReward rolls one, and F_QuestChoice lets the player pick.
         found = 0
         for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
@@ -89,7 +92,7 @@ class ActQuestTests(unittest.TestCase):
                     found += 1
                     guard = re.search('"F_QuestRoom"|"F_SideDone"', before)
                     with self.subTest(path.name, quest=re.findall(r'completequest ([^;]+);', before)[-1:]):
-                        self.assertTrue(guard or checked and '\tcase ' in before)
+                        self.assertTrue(guard or checked and re.search(r'\t(?:case |else\n)', before))
                     checked = checked or bool(guard)
         self.assertGreater(found, 40)
 
@@ -106,6 +109,41 @@ class ActQuestTests(unittest.TestCase):
                     with self.subTest(path.name, quest=after.split(';')[0]):
                         self.assertRegex(before, 'checkweight|F_QuestRoom')
         self.assertGreater(found, 5)
+
+    def test_rewards_should_fit_when_somebody_has_just_the_room_that_the_script_asks_for(self):
+        # F_QuestRoom asks for room for a unique and three other things.
+        found = 0
+        for path in sorted((ROOT / 'npc/custom').glob('*.txt')):
+            for part in re.split(r'(?m)^(?:}|\S+:)$|^\t+(?:case .+|default):$', path.read_text(encoding='utf-8')):
+                for after in re.split('completequest |"F_SideDone"', part)[1:]:
+                    given = re.findall(r'\bgetitem ([^,;]+)', re.split(r'\b(?:close|break|return|end);', after)[0])
+                    if not re.search('"F_(?:GetUnique|QuestReward)"', after) or not given:
+                        continue
+                    found += 1
+                    with self.subTest(path.name, quest=after.split(';')[0]):
+                        self.assertLessEqual(len(set(given)), 3)
+        self.assertGreater(found, 10)
+        room = (ROOT / 'npc/custom/acts.txt').read_text(encoding='utf-8')
+        self.assertIn('return checkweight(.@heaviest, 1, 2601, 3);', room)
+
+    def test_hats_should_take_what_their_own_act_drops_when_it_drops_anywhere_in_the_acts(self):
+        hatter = (ROOT / 'npc/custom/hatter.txt').read_text(encoding='utf-8')
+        listed = {name: re.sub(r'//.*', '', re.search(r'setarray \.%s,\s*(.*?);' % re.escape(name), hatter, re.S)[1])
+                  for name in ('Where$', 'Mats$')}
+        where, mats = ([row for row in re.findall(r'"([^"]*)"', rows)] for rows in listed.values())
+        mobs = hunt.bestiary.monsters()
+        drops = {}
+        for at, spawns in hunt.spawn_table(mobs).items():
+            act = re.match(r'a(\d)_(?!rift)', at)
+            if act:
+                drops.setdefault(act[1], set()).update(
+                    drop['Item'].lower() for mob, _ in spawns for drop in mobs[mob].get('Drops') or [])
+        names = {i: item['AegisName'].lower() for i, item in hunt.item_table()[0].items()}
+        for act, recipe in zip(where, mats, strict=True):
+            for item in map(int, recipe.split(',')[::2]):
+                with self.subTest(act, item=names[item]):
+                    self.assertTrue(names[item] in drops[act[-1]]
+                                    or not any(names[item] in dropped for dropped in drops.values()))
 
     def test_fetch_quests_should_take_at_most_35_kills_when_hunting_the_monster_that_drops_most(self):
         mobs, settings = hunt.bestiary.monsters(), hunt.battle_settings()

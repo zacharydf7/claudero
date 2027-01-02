@@ -1375,6 +1375,25 @@ OnNPCKillEvent:
 				sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@circle[.@c];
 		}
 	}
+	// Emberweave Gloves
+	if (isequipped(61893)) {
+		if (rand(100) < 20) {
+			.@wider = callfunc("F_UniqueStep", 61893);
+			.@caught = callfunc("F_UniqueFoes", .@x, .@y, 3 + 2 * .@wider, 4 + 4 * .@wider, 1, .@web, killedgid);
+			for (.@w = 0; .@w < .@caught; .@w++)
+				sc_start SC_STOP, 4000, 1, 10000, SCSTART_NONE, .@web[.@w];
+		}
+	}
+	// Tova's Quench Tongs
+	if (isequipped(61895)) {
+		if (++@quenchkills >= 12 - 4 * callfunc("F_UniqueStep", 61895)) {
+			@quenchkills = 0;
+			bonus_script "{ " + callfunc("F_Grows", 61895) + "bonus2 bIgnoreDefRaceRate,RC_All,20; bonus2 bIgnoreMdefRaceRate,RC_All,20; bonus bAtkRate,12; " +
+				"bonus bMatkRate,12; }", 10, 1|8|1024, 1;
+			specialeffect2 EF_SMOKE;
+			showscript "Quenched!", getcharid(3), SELF;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -6126,6 +6145,41 @@ function	script	F_UniqueEvent	{
 			bonus_script "{ " + callfunc("F_Grows", 61888) + "bonus2 bSubRace,RC_All,80; }", 4, 1|8|1024, 1;
 			specialeffect2 EF_GUARD;
 			showscript "The gap!", getcharid(3);
+		}
+		break;
+	case 61892:	// Oswin's Fire Cloak
+		if (@uniquecast)
+			break;
+		bonus_script "{ " + callfunc("F_Grows", 61892) + "bonus2 bSubEle,Ele_Fire,30; bonus bAtkRate,15; bonus bMatkRate,15; }",
+			6 + 4 * callfunc("F_UniqueStep", 61892), 1|8|1024, 1;
+		specialeffect2 EF_FIREHIT;
+		break;
+	case 61894:	// Perrin's Spore Mask
+		if (@uniquecast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61894);
+		if (gettimetick(0) >= @sporesout) {
+			@sporesout = gettimetick(0) + 5000 - 2000 * .@up;
+			percentheal 6, 6;
+			specialeffect2 EF_SLEEPATTACK;
+			getmapxy .@map$, .@x, .@y;
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@gid[.@i];
+		}
+		break;
+	case 61896:	// The Straight Edge
+		if (@uniquecast)
+			break;
+		uniquecast "RK_IGNITIONBREAK", 5 + 5 * callfunc("F_UniqueStep", 61896), getcharid(3);
+		break;
+	case 61897:	// Long Breath
+		if (@uniquecast || !@skillcast)
+			break;
+		.@up = callfunc("F_UniqueStep", 61897);
+		if (++@n61897 >= 4 - .@up) {
+			@n61897 = 0;
+			uniquecast "RL_R_TRIP", 5, getcharid(3);
 		}
 		break;
 	case 61192:	// Second Wind Sash

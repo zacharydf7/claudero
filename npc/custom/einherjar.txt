@@ -550,10 +550,12 @@ S_Warlord:
 		.RanksAt = .Now + .RanksEvery;
 		.RanksLand = .Now + 3;
 		.Gap = rand(4);
-		for (.@i = 0; .@i < 4; .@i++)
-			for (.@k = 0; .@k < 4; .@k++)
-				if (.@i != .Gap)
-					lightground getnpcid(0, "Rank#ef" + (.@i * 4 + .@k)), .LaneX[.@i], .LaneY[.@k], 5;
+		for (.@k = 0; .@k < 16; .@k++) {
+			if (.@k / 4 == .Gap)
+				continue;
+			movenpc "Rank#ef" + .@k, .LaneX[.@k / 4], .LaneY[.@k % 4];	// its spears show where it stands
+			lightground getnpcid(0, "Rank#ef" + .@k), .LaneX[.@k / 4], .LaneY[.@k % 4], 5;
+		}
 		unittalk .Warlord, getunitname(.Warlord) + " : FALL IN!";
 		soundeffectall "gate_horn.wav", 0, .Map$, .HomeX - 24, .HomeY - 24, .HomeX + 24, .HomeY + 30;
 		return;

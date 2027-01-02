@@ -90,7 +90,7 @@ QuestInfoList[91017] = {
 QuestInfoList[91018] = {
 	Title = "The Falling Star",
 	Description = {
-		"A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva by the trail."
+		"A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Slagback Beetles on Emberfall Road, then return to Scout Ylva by the trail."
 	},
 	Summary = "Emberfall Road"
 }
@@ -622,6 +622,91 @@ QuestInfoList[91120] = {
 		"Find the five exhibits scattered around the edges of the Hangman's Grove: in the far west beside the Gallows Walk, at the southern tip, in the southwest by the water, at the northern edge east of the gallows, and in a hollow east of the village. Then bring them to Barnaby Strix, Esq., in the far east."
 	},
 	Summary = "Hangman's Grove"
+}
+-- Emberfall (npc/custom/ember_people.txt)
+QuestInfoList[91121] = {
+	Title = "Embers from the Sky: Firebreak",
+	Description = {
+		"Close the 3 gaps around Oswin's cottage in the west of Emberfall Road with slag: (92, 224), (74, 224) and (66, 184). Slagback Beetles leave it where they die, down the middle of the map. You can carry 3 at a time. Then talk to Oswin (76, 194)."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91122] = {
+	Title = "Embers from the Sky: The Trail",
+	Description = {
+		"Pick up the 6 star-iron shards along Emberfall Road, one after the other, before they go cold: you have 90 seconds from the first, by the hole in the north (116, 236). Each one lights up when it's its turn, and it's marked on your minimap. If they go cold, start again at the first. Then return to Oswin (76, 194)."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91123] = {
+	Title = "Embers from the Sky: Into the Dark",
+	Description = {
+		"Find Perrin in the south of Emberfall Hollow (143, 38), and lead him to Scout Eir's camp in the east (361, 205). He only walks while you stand in the light, or carry some: Kindleflies leave lights behind where they die, and the pools and the walking fire light up what's around them. If you leave him, he waits where he is."
+	},
+	Summary = "Emberfall Hollow"
+}
+QuestInfoList[91124] = {
+	Title = "Embers from the Sky: The Swarm's Heart",
+	Description = {
+		"Defeat the Kindled Regent on the north bank of the big pool in the west of Emberfall Hollow (104, 199). If she isn't there, touch the bed of embers that she sleeps on (104, 202). Then return to Perrin at Scout Eir's camp (361, 205)."
+	},
+	Summary = "Emberfall Hollow"
+}
+QuestInfoList[91125] = {
+	Title = "Embers from the Sky: Quench the Unfinished",
+	Description = {
+		"In Forgefall Crater, lead 5 of the Unfinished within 3 cells of a cold vent, where they hiss and get soft, and defeat them before they dry. The vents glow blue all around the ring, and they're marked on your minimap. Then return to Tova in the southwest (40, 46)."
+	},
+	Summary = "Forgefall Crater"
+}
+QuestInfoList[91126] = {
+	Title = "Embers from the Sky: The Heart of the Forge",
+	Description = {
+		"Hold Tova's spark to the 3 furnace mouths around the middle of Forgefall Crater, in the west, in the north and in the southeast, and defeat the Heartfire that they wake. If it isn't there, blow on its bed in the middle (130, 138). Then return to Tova (40, 46)."
+	},
+	Summary = "Forgefall Crater"
+}
+QuestInfoList[91127] = {
+	Title = "Runaway Hares",
+	Description = {
+		"Catch 5 of Oswin's Singed Hares north and south of his cottage. Each one hops away from you 3 times, and then it's out of breath and you can pick it up. Then return to Oswin (76, 194)."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91128] = {
+	Title = "The Weaver's Nests",
+	Description = {
+		"Burn the 4 nests around the Emberweaver's clearing in the northeast of Emberfall Road with Oswin's torch. Webs turn around each of them, with one gap: walk in with the gap. A web holds you for a moment and puts your torch out. Then return to Oswin (76, 194)."
+	},
+	Summary = "Emberfall Road"
+}
+QuestInfoList[91129] = {
+	Title = "Spore Samples",
+	Description = {
+		"Collect the spores of 5 Soulcaps in Emberfall Hollow: wait until one puffs itself up, hit it then, and be at least 4 cells away when it goes off. Then return to Perrin at Scout Eir's camp (361, 205)."
+	},
+	Summary = "Emberfall Hollow"
+}
+QuestInfoList[91130] = {
+	Title = "Relight the Pools",
+	Description = {
+		"Carry 3 Kindle-lights at once to each of the 4 dim pools in Emberfall Hollow. Kindleflies leave the lights behind where they die, and a light lasts 30 seconds. The pools are marked on your minimap. Then return to Perrin at Scout Eir's camp (361, 205)."
+	},
+	Summary = "Emberfall Hollow"
+}
+QuestInfoList[91131] = {
+	Title = "Overdone",
+	Description = {
+		"Defeat 10 Finished Einherjar or Archers in Forgefall Crater. The Unfinished get harder every time the forge beats, every 45 seconds, and after 5 beats they're finished. A cold vent starts them over. Then return to Tova (40, 46)."
+	},
+	Summary = "Forgefall Crater"
+}
+QuestInfoList[91132] = {
+	Title = "Grounded",
+	Description = {
+		"Bring the Ashwing down 3 times. It flies around the rim of Forgefall Crater: shoot it, or stand still where it can see you until it comes down. If it isn't there, whistle at the perch in the northeast (203, 183). Then return to Tova (40, 46)."
+	},
+	Summary = "Forgefall Crater"
 }
 QuestInfoList[91013] = {
 	Title = "The Last Shift: Laid to Rest",

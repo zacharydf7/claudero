@@ -1300,15 +1300,15 @@ Body:
   - Mob: VEN_ABBEY_SPIRIT_FIRST
     Sprite: DARK_PRIEST
   - Mob: A1_EMBER_BOAR
-    Sprite: SAVAGE
+    Sprite: EMBER_BOAR
   - Mob: A1_SLAGBACK_BEETLE
     Sprite: HORN
   - Mob: A1_CINDERWASP
     Sprite: HORNET
   - Mob: A1_SCORCHED_APE
-    Sprite: YOYO
+    Sprite: SCORCHED_APE
   - Mob: A1_UNFINISHED_EINHERJAR
-    Sprite: SEYREN
+    Sprite: UNFINISHED_EINHERJAR
   - Mob: A1_SOULCAP
     Sprite: SPORE
   - Mob: A1_KINDLEFLY
@@ -1318,21 +1318,27 @@ Body:
   - Mob: A1_BLAZEROOT
     Sprite: GEOGRAPHER
   - Mob: A1_UNFINISHED_ARCHER
-    Sprite: SHECIL
+    Sprite: UNFINISHED_ARCHER
   - Mob: A1_MOLTEN_HARE
-    Sprite: ECLIPSE
+    Sprite: MOLTEN_HARE
   - Mob: A1_SLAG_TUSKER
     Sprite: MAJORUROS
   - Mob: A1_EMBER_MATRON
     Sprite: ARGOS
   - Mob: A1_CINDERDROP
-    Sprite: MAGMARING
+    Sprite: CH1_VULRING
   - Mob: A1_ASHWING
-    Sprite: DRAINLIAR
+    Sprite: ASHWING
   - Mob: A1_KINDLED_QUEEN
-    Sprite: MAYA
+    Sprite: MD_ARIES_H
   - Mob: A1_HEARTFIRE
-    Sprite: IFRIT
+    Sprite: SOLLITH
+  - Mob: A1_CRUCIBLE_SLAG
+    Sprite: LAVA_GOLEM_H
+  - Mob: A1_SKYGLASS_SHARD
+    Sprite: SKYGLASS_SHARD
+  - Mob: A1_PERRIN
+    Sprite: 4_M_NOVELIST
   - Mob: A2_GLASSBACK_CRAWLER
     Sprite: FIRE_SAND_MAN
   - Mob: A2_GLASSFIRE_SALAMANDER

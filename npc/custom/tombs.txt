@@ -53,7 +53,7 @@ OnInit:
 	setarray .Cost31498, 60402, 20;	// Slag Tusker
 	setarray .Cost31499, 60401, 20;	// Emberweaver
 	setarray .Cost31501, 60404, 10;	// Ashwing
-	setarray .Cost31502, 60405, 20;	// Kindled Queen
+	setarray .Cost31502, 60405, 20;	// Kindled Regent
 	setarray .Cost31503, 60178, 25;	// Heartfire
 	// a2_fild01: Sunscale Plate, Mirror Brass
 	setarray .Cost31181, 60075, 15;	// Sunback Packleader

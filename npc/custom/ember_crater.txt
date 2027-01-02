@@ -1,0 +1,916 @@
+//===== Forgefall Crater ======================================
+//= What happens in Forgefall Crater (a1_ember03, act1.txt, #214 and #352), where the heart of the Valkyrie Queen's
+//= forge came down. It still beats: with every beat the Unfinished are a little closer to being finished, and fire runs
+//= down the three spokes. Every second beat is a breath, and then only the cold vents are safe. An Unfinished that's
+//= fought at one of them is quenched. The Ashwing flies around the rim until somebody brings it down, and in the middle
+//= the Heartfire sleeps until its three furnace mouths burn. Brandr's and Tova's quests are in emberfall.txt and
+//= ember_people.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+-	script	EmberCrater	-1,{
+OnInit:
+	.Map$ = "a1_ember03";
+	// The beat. In the second half of the Heartfire's fight it's faster, but the breaths aren't.
+	.BeatEvery = 45;
+	.FastEvery = 25;
+	.BeatWarns = 3;
+	.BeatHurts = 18;
+	.BreathEvery = 90;
+	.BreathWarns = 8;
+	.BreathHurts = 20;
+	.BreathBurns = 25;
+	// Where the spokes cross the inner ring (Spoke#ec0 to 2)
+	setarray .SpokeX, 76, 156, 170;
+	setarray .SpokeY, 137, 177, 94;
+	.SpokeReach = 4;
+	// Each beat makes the Unfinished stronger, by so many percent of their HP and attack, and so many times.
+	setarray .Grows, 31491, 31496;
+	.GrowsBy = 5;
+	.Grown = 5;
+	// One that's fought this close to a cold vent is as weak as on the first day, and takes more damage for a while.
+	.VentReach = 3;
+	.WetTakes = 120;
+	.WetFor = 10;
+	// The Heartfire's chamber, with its quench basins (Quench Basin#ec0 to 3)
+	.HeartX = 130;
+	.HeartY = 130;
+	.Chamber = 27;
+	setarray .BasinX, 112, 148, 120, 124;
+	setarray .BasinY, 125, 127, 148, 113;
+	.StoneEvery = 20;
+	.StoneReach = 5;
+	.StoneTakes = 125;
+	.StoneFor = 10;
+	.RingEvery = 15;
+	.FastRing = 10;
+	.RingHurts = 22;
+	.RaisesEvery = 20;
+	.CoolStays = 12;	// a basin stays cool for so long once the whole chamber burns
+	.CoolReach = 4;
+	.HotHurts = 5;
+	.WakesFor = 1800;	// seconds the Heartfire stays awake if nobody beats it
+	.ShieldEvery = 20;	// seconds between two of Brandr's shields
+	// The Ashwing's way around the rim (x * 1000 + y), there and back
+	setarray .Rim, 104046, 95046, 86051, 77060, 68069, 59078, 55087, 51096, 46105, 44114, 44123, 44132, 43141, 43150,
+		43159, 47168, 56177, 65186, 74195, 83201, 92206, 101210, 110211, 119212, 128217, 137217, 146217, 155217, 164217,
+		173212, 182203, 189194, 192185, 201176, 206167, 209158, 212149, 217140, 218131, 218122, 218113, 218104, 216095,
+		209086, 201077, 192069, 183061, 174052, 166048;
+	.Hovers = 8;	// cells from a player within which it stays where it is, and looks at them
+	.Waits = 3;	// seconds somebody has to stand still there
+	.AshEvery = 9;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.Now = gettimetick(2);
+	callsub S_Beating;
+	callsub S_Heartfire;
+	callsub S_Ashwing;
+	callsub S_Dry;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player: what burns under them, the stone they carry, whether they stand still,
+// and the monsters close by.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.Now < .SpokesBurn) {
+		for (.@k = 0; .@k < 3; .@k++)
+			if (litground(getnpcid(0, "Spoke#ec" + .@k), .@x, .@y))
+				callsub S_Singed, 5, "The spoke's still burning. Get off it.";
+	}
+	for (.@k = 0; .@k < 6; .@k++)
+		if (.Now < .PuddleEnds[.@k] && distance(.@x, .@y, .PuddleX[.@k], .PuddleY[.@k]) <= 1)
+			callsub S_Singed, 3, "You're standing in what a Crucible Slag left behind.";
+	if (.Hot && distance(.@x, .@y, .HeartX, .HeartY) <= .Chamber) {
+		if (!callsub(S_Cool, .@x, .@y))
+			callsub S_Singed, .HotHurts, "The whole chamber burns. Stand where the light is, at the basin that's " +
+				"still cool.";
+	}
+	if (Hp <= 0)
+		return;
+	if (@stone && .Fights && .Now >= .Quenched) {
+		getunitdata .Heart, .@it;
+		if (distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]) <= .StoneReach)
+			callsub S_Throw;
+	}
+	@still = @stillat == .@x * 1000 + .@y ? @still + 1 : 0;
+	@stillat = .@x * 1000 + .@y;
+	if (.Air && @still >= .Waits) {
+		getunitdata .Wing, .@it;
+		if (distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]) <= .Hovers)
+			.Bait = playerattached();
+	}
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		callfunc "F_Blow", .@gid;
+		if (!.@mob[UMOB_TARGETID] || .Now < getd(".Wet" + .@gid) || inarray(.Grows, .@mob[UMOB_MOBID]) < 0)
+			continue;
+		if (callsub(S_Vent, .@mob[UMOB_X], .@mob[UMOB_Y], .VentReach))
+			callsub S_Quench, .@gid;
+	}
+	return;
+
+// S_Singed <percent>, <text>: the attached player stands in something that burns. They're told why when they step in.
+S_Singed:
+	specialeffect2 EF_FIREHIT;
+	percentheal -getarg(0), 0;
+	if (.Now >= @singed)
+		dispbottom getarg(1), 0xFFAA66;
+	@singed = .Now + 5;
+	return;
+
+//===== The beat =============================================
+// S_Beating: .Beat is how long ago the last beat was, and .SinceBreath the last breath.
+S_Beating:
+	.Beat++;
+	.SinceBreath++;
+	if (.SpokesBurn && .Now >= .SpokesBurn) {
+		.SpokesBurn = 0;
+		callsub S_Spokes, 0;
+	}
+	.@left = (.Fast ? .FastEvery : .BeatEvery) - .Beat;
+	if (.@left == .BreathWarns && .SinceBreath + .@left >= .BreathEvery - 5) {
+		.Breathes = true;
+		mapannounce .Map$, "The bellows draw in, and the air runs back down the tunnels. Get to a cold vent!", bc_map,
+			0xFF8844;
+		soundeffectall "effect\\ef_firewall.wav", 0, .Map$;
+	}
+	if (.@left == .BeatWarns)
+		callsub S_Spokes, 1;
+	if (.@left > 0)
+		return;
+	.Beat = 0;
+	for (.@k = 0; .@k < 3; .@k++) {
+		specialeffect EF_FIREPILLARBOMB, AREA, "Spoke#ec" + .@k;
+		callfunc "F_Burst", .Map$, .SpokeX[.@k], .SpokeY[.@k], .SpokeReach, .BeatHurts, "The heart beat, and you " +
+			"stood on a spoke. They light up 3 seconds before each beat.", getnpcid(0, "Spoke#ec" + .@k);
+	}
+	if (.Fast) {
+		.SpokesBurn = .Now + 5;
+		callsub S_Spokes, 2;
+	} else
+		callsub S_Spokes, 0;
+	if (.Breathes)
+		callsub S_Breath;
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && inarray(.Grows, .@mob[UMOB_MOBID]) >= 0 && .Now >= getd(".Wet" + .@gids[.@i]))
+			callsub S_Finish, .@gids[.@i], callsub(S_Stacks, .@gids[.@i], .@mob[UMOB_MAXHP]) + 1;
+	}
+	return;
+
+// S_Spokes <0 dark, 1 lit, 2 burning>: where the spokes cross the ring
+S_Spokes:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (getarg(0) == 1) {
+			lightground getnpcid(0, "Spoke#ec" + .@k), .SpokeX[.@k], .SpokeY[.@k], .SpokeReach;
+			continue;
+		}
+		lightground getnpcid(0, "Spoke#ec" + .@k);	// out first, or the fire would keep the light's picture
+		if (getarg(0))
+			lightground getnpcid(0, "Spoke#ec" + .@k), .SpokeX[.@k], .SpokeY[.@k], .SpokeReach, 0, 360, UNT_FIREWALK;
+	}
+	return;
+
+// S_Breath: the forge breathes out, through every tunnel.
+S_Breath:
+	.Breathes = .SinceBreath = 0;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		.@safe = callsub(S_Safe, .@x, .@y);
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			if (.@safe) {
+				dispbottom "The tunnel roars past you. The breath doesn't reach you here.", 0x88CCFF;
+			} else {
+				specialeffect2 EF_FIREPILLARBOMB;
+				percentheal -.BreathHurts, 0;
+				dispbottom "The forge breathes out, and you're in the way of it. The cold vents are the blue " +
+					"lights.", 0xFFAA66;
+			}
+		}
+		detachrid;
+	}
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		// Only monsters in a fight: they don't regenerate, so the breath would wear the whole map down.
+		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID] || .@mob[UMOB_MOBID] == 31501 || .@mob[UMOB_MOBID] == 31503)
+			continue;
+		if (callsub(S_Safe, .@mob[UMOB_X], .@mob[UMOB_Y]))
+			continue;
+		.@hp = .@mob[UMOB_HP] - .@mob[UMOB_MAXHP] * .BreathBurns / 100;
+		setunitdata .@gids[.@i], UMOB_HP, .@hp > 0 ? .@hp : 1;
+	}
+	for (.@i = 0; .@i < 26; .@i++)
+		specialeffect EF_FIREPILLARBOMB, AREA, "#efire" + .@i;
+	return;
+
+// S_Safe <x>, <y>: whether the breath can't get there: by a cold vent, by the way in, or in the Heartfire's chamber.
+S_Safe:
+	if (distance(getarg(0), getarg(1), 32, 29) <= 21 || distance(getarg(0), getarg(1), .HeartX, .HeartY) <= .Chamber)
+		return true;
+	return callsub(S_Vent, getarg(0), getarg(1), 4);
+
+// S_Vent <x>, <y>, <cells>: whether a cold vent is that close
+S_Vent:
+	for (.@v = 0; .@v < $@EmberVents; .@v++)
+		if (distance(getarg(0), getarg(1), $@EmberVentX[.@v], $@EmberVentY[.@v]) <= getarg(2))
+			return true;
+	return false;
+
+//===== The Unfinished =======================================
+// S_Stacks <monster>, <its Max HP>: how many beats it has lived through. One that respawned has its own Max HP again.
+S_Stacks:
+	return getd(".Full" + getarg(0)) == getarg(1) ? getd(".Stacks" + getarg(0)) : 0;
+
+// S_Finish <monster>, <beats>: it's that much stronger than on its first day. With .Grown of them it's Finished.
+S_Finish:
+	.@gid = getarg(0);
+	getunitdata .@gid, .@mob;
+	.@had = callsub(S_Stacks, .@gid, .@mob[UMOB_MAXHP]);
+	.@has = getarg(1) > .Grown ? .Grown : getarg(1);
+	if (.@has == .@had)
+		return;
+	if (!.@had) {
+		setd ".Hp" + .@gid, .@mob[UMOB_MAXHP];
+		setd ".Min" + .@gid, .@mob[UMOB_ATKMIN];
+		setd ".Max" + .@gid, .@mob[UMOB_ATKMAX];
+	}
+	.@each = getd(".Hp" + .@gid) * .GrowsBy / 100;
+	.@hp = .@mob[UMOB_HP] + .@each * (.@has - .@had);
+	setunitdata .@gid, UMOB_MAXHP, getd(".Hp" + .@gid) + .@each * .@has;
+	setunitdata .@gid, UMOB_HP, .@hp > 0 ? .@hp : 1;
+	setunitdata .@gid, UMOB_ATKMIN, getd(".Min" + .@gid) * (100 + .GrowsBy * .@has) / 100;
+	setunitdata .@gid, UMOB_ATKMAX, getd(".Max" + .@gid) * (100 + .GrowsBy * .@has) / 100;
+	setd ".Full" + .@gid, getd(".Hp" + .@gid) + .@each * .@has;
+	setd ".Stacks" + .@gid, .@has;
+	if (.@mob[UMOB_ELITE])	// it has a name of its own
+		return;
+	if (.@has == .Grown) {
+		setunitname .@gid, .@mob[UMOB_MOBID] == 31491 ? "Finished Einherjar" : "Finished Archer";
+		specialeffect EF_REFINEOK, AREA, .@gid;
+	} else if (.@had == .Grown)
+		setunitname .@gid, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+	return;
+
+// S_Quench <monster>: it's been in cold water. .Soaked[] are those that still are, and .Wet<GID> is until when.
+S_Quench:
+	callsub S_Finish, getarg(0), 0;
+	getunitdata getarg(0), .@mob;
+	if (.@mob[UMOB_DAMAGETAKEN] == 100)
+		setunitdata getarg(0), UMOB_DAMAGETAKEN, .WetTakes;
+	setd ".Wet" + getarg(0), .Now + .WetFor;
+	if (inarray(.Soaked, getarg(0)) < 0)
+		.Soaked[getarraysize(.Soaked)] = getarg(0);
+	specialeffect EF_FROSTDIVER2, AREA, getarg(0);
+	unittalk getarg(0), getunitname(getarg(0)) + " : *hisses, all over*";
+	return;
+
+// S_Dry: whatever was quenched long enough ago, or has died, is itself again.
+S_Dry:
+	for (.@i = getarraysize(.Soaked) - 1; .@i >= 0; .@i--) {
+		.@gid = .Soaked[.@i];
+		if (.Now < getd(".Wet" + .@gid))
+			continue;
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			if (.@mob[UMOB_DAMAGETAKEN] == .WetTakes)
+				setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+		}
+		deletearray .Soaked[.@i], 1;
+	}
+	return;
+
+// A Crucible Slag came down at $@PuddleX, $@PuddleY (act4_blows.txt), and some of it stays there.
+OnPuddle:
+	.Puddle = (.Puddle + 1) % 6;
+	.PuddleX[.Puddle] = $@PuddleX;
+	.PuddleY[.Puddle] = $@PuddleY;
+	.PuddleEnds[.Puddle] = gettimetick(2) + 6;
+	.@id = getnpcid(0, "Puddle#ec" + .Puddle);
+	.@end = .PuddleEnds[.Puddle];
+	.@k = .Puddle;
+	lightground .@id, $@PuddleX, $@PuddleY, 1, 0, 360, UNT_FIREWALK;
+	sleep 6000;
+	if (.PuddleEnds[.@k] == .@end)
+		lightground .@id;
+	end;
+
+//===== The Heartfire ========================================
+// S_Heartfire: it sleeps, and nothing hurts it, until all three furnace mouths have been fed (.Awake, until when). The
+// mouths go cold again when it dies, or .WakesFor seconds later, once nobody's fighting it. One that was called at its
+// gravestone or at its bed is always awake.
+S_Heartfire:
+	.@last = .Heart;
+	.Heart = callfunc("F_Boss", .Map$, 31503, .@last);
+	if (.Heart)
+		getunitdata .Heart, .@it;
+	$@EmberHeart = .@it[UMOB_HP] > 0;
+	if (.Heart != .@last || !$@EmberHeart) {
+		if (!$@EmberHeart && .Awake)
+			callsub S_Cold;
+		.Asleep = 0;
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_Calm;
+	}
+	if (!$@EmberHeart)
+		return;
+	if (!.Awake && .Heart != $@TombSummon[31503]) {
+		if (.Asleep == .Heart)
+			return;
+		.Asleep = .Heart;
+		setunitdata .Heart, UMOB_DMGIMMUNE, 1;
+		callfunc "F_BossHold", .Heart;
+		return;
+	}
+	if (.Awake && .Now >= .Awake && !.Fights && !.@it[UMOB_TARGETID]) {
+		callsub S_Cold;
+		return;
+	}
+	if (++.Shield % .ShieldEvery == 0)
+		callsub S_Shield, .@it[UMOB_X], .@it[UMOB_Y];
+	.@mark = .Fast ? .@it[UMOB_MAXHP] / 4 : .@it[UMOB_MAXHP] / 2;
+	if (!.Hot && .@it[UMOB_HPMARK] != .@mark)
+		setunitdata .Heart, UMOB_HPMARK, .@mark;
+	if (callfunc("F_BossHome", .Heart, .Map$, .HeartX, .HeartY, .Chamber))
+		return;
+	if (.@it[UMOB_TARGETID])
+		.LastFoe = .Now;
+	else if (.Fights) {
+		// Somebody at the cool basin may be too far away for it to keep them in sight.
+		if (callfunc("F_Living", .Map$, .HeartX, .HeartY, .Chamber))
+			.LastFoe = .Now;
+		else if (.Now > .LastFoe + 15) {	// everybody has left, or fallen
+			setunitdata .Heart, UMOB_HP, .@it[UMOB_MAXHP];
+			callfunc "F_BroodLeft", .Heart, true;
+			callsub S_Calm;
+		}
+	}
+	if (!.@it[UMOB_TARGETID])
+		return;
+	if (!.Fights) {
+		.Fights = true;
+		.RingAt = .Now + 6;
+		.RaisesAt = .Now + 10;
+	}
+	if (.Quenched && .Now >= .Quenched) {
+		.Quenched = 0;
+		setunitdata .Heart, UMOB_DAMAGETAKEN, 100;
+	}
+	if (!.Fast && .@it[UMOB_HP] <= .@it[UMOB_MAXHP] / 2) {
+		.Fast = true;
+		.Beat = .Beat > .FastEvery - 10 ? .FastEvery - 10 : .Beat;	// so that the next one is announced, too
+		mapannounce .Map$, "The Heartfire beats faster, and so does the whole crater.", bc_map, 0xFF4422;
+	} else if (.Fast && !.Hot && .@it[UMOB_HP] <= .@it[UMOB_MAXHP] / 4) {
+		.Hot = true;
+		.CoolAt = 0;
+		setunitdata .Heart, UMOB_HPMARK, 0;
+		mapannounce .Map$, "The Heartfire can't hold it anymore. The chamber burns! Get to the basin that stays cool.",
+			bc_map, 0xFF4422;
+	}
+	if (.Hot && .Now >= .CoolAt)
+		callsub S_Cools;
+	if (.CoolWas && .Now >= .CoolEnds) {
+		lightground getnpcid(0, "Quench Basin#ec" + (.CoolWas - 1));
+		.CoolWas = 0;
+	}
+	if (.RingLands) {
+		if (.Now >= .RingLands)
+			callsub S_Ring;
+		return;
+	}
+	if (.Now >= .RingAt) {
+		.RingAt = .Now + (.Fast ? .FastRing : .RingEvery);
+		.RingLands = .Now + 2;
+		.@gap = rand(8) * 45;
+		lightground .Heart, .@it[UMOB_X], .@it[UMOB_Y], 6, .@gap + 35, .@gap + 325;
+		unittalk .Heart, getunitname(.Heart) + " : *beats*";
+		return;
+	}
+	if (.Now < .RaisesAt)
+		return;
+	.RaisesAt = .Now + .RaisesEvery;
+	if (callfunc("F_BroodLeft", .Heart) > 3)
+		return;
+	callfunc "F_BroodCall", .Heart, .Map$, 31491, 2;
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@up[.@i] = $@mobid[.@i];
+		specialeffect EF_FIREPILLARBOMB, AREA, .@up[.@i];
+	}
+	for (.@i = 0; .@i < 2; .@i++) {
+		callfunc "F_Lesser", .@up[.@i], 60;
+		callsub S_Finish, .@up[.@i], .Grown;
+	}
+	unittalk .Heart, getunitname(.Heart) + " : *two of them climb out of the slag, still dripping*";
+	return;
+
+// S_Ring: the ring goes out from it. There was one gap.
+S_Ring:
+	.RingLands = 0;
+	specialeffect EF_FIREPILLARBOMB, AREA, .Heart;
+	callfunc "F_Burst", .Map$, .HeartX, .HeartY, 36, .RingHurts, "When the Heartfire beats, its ring has one gap, " +
+		"and that's where the floor stays dark.", .Heart;
+	lightground .Heart;
+	return;
+
+// S_Cools: another basin stays cool. The last one does for 4 more seconds.
+S_Cools:
+	.CoolAt = .Now + .CoolStays;
+	.CoolWas = .Cool;
+	.CoolEnds = .Now + 4;
+	.@next = rand(1, 3);
+	.Cool = (.Cool + .@next + 3) % 4 + 1;
+	lightground getnpcid(0, "Quench Basin#ec" + (.Cool - 1)), .BasinX[.Cool - 1], .BasinY[.Cool - 1], .CoolReach;
+	return;
+
+// S_Cool <x>, <y>: whether a basin keeps that cell cool
+S_Cool:
+	if (distance(getarg(0), getarg(1), .BasinX[.Cool - 1], .BasinY[.Cool - 1]) <= .CoolReach)
+		return true;
+	if (.CoolWas) {
+		if (distance(getarg(0), getarg(1), .BasinX[.CoolWas - 1], .BasinY[.CoolWas - 1]) <= .CoolReach)
+			return true;
+	}
+	return false;
+
+// S_Throw: the attached player throws their quench stone (@stone).
+S_Throw:
+	@stone = 0;
+	.Quenched = .Now + .StoneFor;
+	setunitdata .Heart, UMOB_DAMAGETAKEN, .StoneTakes;
+	specialeffect EF_FROSTDIVER2, AREA, .Heart;
+	unittalk .Heart, getunitname(.Heart) + " : *cracks*";
+	dispbottom "The stone goes in, and half the light goes out. The Heartfire takes " + (.StoneTakes - 100) + "% " +
+		"more damage for " + .StoneFor + " seconds.", 0x88CCFF;
+	return;
+
+// S_Calm: nothing of a fight is left.
+S_Calm:
+	.Fights = .Fast = .Hot = .Quenched = .RingLands = .Cool = .CoolWas = 0;
+	if (unitexists(.Heart)) {
+		lightground .Heart;
+		setunitdata .Heart, UMOB_DAMAGETAKEN, 100;
+	}
+	for (.@k = 0; .@k < 4; .@k++)
+		lightground getnpcid(0, "Quench Basin#ec" + .@k);
+	return;
+
+S_Cold:
+	.Awake = 0;
+	.Asleep = 0;
+	for (.@k = 0; .@k < 3; .@k++) {
+		$@EmberFed[.@k] = false;
+		setnpcdisplay "Furnace Mouth#ef" + .@k, 4_ENERGY_BLACK;
+	}
+	return;
+
+// S_Shield <x>, <y>: Brandr stands with everybody on his last task (91113), or who had him stay, and lends them his
+// guard.
+S_Shield:
+	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0 && (checkquest(91113) == 1 || A1Brandr == 1)) {
+			sc_start SC_ASSUMPTIO, 8000, 3;
+			dispbottom "Brandr steps in front of you with half a shield. It's the good half.", 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+// OnFed: a furnace mouth has been fed. The third one wakes the Heartfire.
+OnFed:
+	for (.@k = 0; .@k < 3; .@k++) {
+		if ($@EmberFed[.@k])
+			.@fed++;
+	}
+	if (.@fed < 3) {
+		mapannounce .Map$, "A furnace mouth catches. " + .@fed + " of 3 lit.", bc_map, 0xFF8844;
+		end;
+	}
+	.Awake = gettimetick(2) + .WakesFor;
+	.Shield = 0;
+	if (.Asleep) {
+		setunitdata .Asleep, UMOB_DMGIMMUNE, 0;
+		setunitdata .Asleep, UMOB_MODE, getmonsterinfo(31503, MOB_MODE);
+		.Asleep = 0;
+	}
+	mapannounce .Map$, "All three mouths are burning. In the middle of the crater, the Heartfire opens " +
+		"its eyes.", bc_map, 0xFF4422;
+	soundeffectall "earth_quake.wav", 0, .Map$;
+	end;
+
+//===== The Ashwing ==========================================
+// S_Ashwing: a second of the Ashwing. It flies around the rim (.Air), toward .Rim[.To], and comes down when something
+// hits it, or to whoever stands still close to it (.Bait). In a fight it takes off again each time it has lost a
+// quarter of its HP (.Mark percent is the next), and at half it dives at people first (.Dives are left).
+S_Ashwing:
+	.@last = .Wing;
+	.Wing = callfunc("F_Boss", .Map$, 31501, .@last);
+	if (.Wing)
+		getunitdata .Wing, .@it;
+	if (.Wing != .@last || .@it[UMOB_HP] <= 0) {
+		lightground getnpcid(0, "Shadow#ec");
+		.Air = .Dives = .DiveLands = .ConeEnds = 0;
+		.Mark = 100;
+		if (.@it[UMOB_HP] > 0)
+			callsub S_Up;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (!.Air) {
+		.Idle = .@it[UMOB_TARGETID] ? 0 : .Idle + 1;
+		if (.Idle >= 15) {
+			setunitdata .Wing, UMOB_HP, .@it[UMOB_MAXHP] + 0;
+			.Mark = 100;
+			callsub S_Up;
+			return;
+		}
+		if (.Now < .ConeEnds || !.@it[UMOB_TARGETID])
+			return;
+		if (.Mark && .@it[UMOB_HP] <= .@it[UMOB_MAXHP] / 100 * .Mark) {
+			callsub S_Up;
+			return;
+		}
+		if (.Now < .AshAt)
+			return;
+		.AshAt = .Now + .AshEvery;
+		.ConeEnds = .Now + 3;
+		.Tail = !.Tail;
+		.Dir = .@it[UMOB_LOOKDIR];
+		if (getunittype(.@it[UMOB_TARGETID]) == BL_PC) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@it[UMOB_TARGETID];
+			.Dir = callfunc("F_Dir", .@x - .@it[UMOB_X], .@y - .@it[UMOB_Y]);
+		}
+		donpcevent "Ash#ec::OnAsh";
+		return;
+	}
+	if (.Dives) {
+		callsub S_Dive, .@it[UMOB_X], .@it[UMOB_Y];
+		return;
+	}
+	.@near = callfunc("F_Living", .Map$, .@it[UMOB_X], .@it[UMOB_Y], .Hovers);
+	if (.@near && (.Bait || .@it[UMOB_HP] < .AirHp)) {
+		callsub S_Down, .Bait ? .Bait : .@near;
+		return;
+	}
+	if (.@it[UMOB_HP] < .AirHp) {	// from farther away
+		.@near = callfunc("F_Living", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 18);
+		if (.@near) {
+			callsub S_Down, .@near;
+			return;
+		}
+	}
+	.Bait = 0;
+	if (.@near)
+		return;
+	.@to = .Rim[.To];
+	if (distance(.@it[UMOB_X], .@it[UMOB_Y], .@to / 1000, .@to % 1000) <= 2) {
+		if (.To + .Turn < 0 || .To + .Turn >= getarraysize(.Rim))
+			.Turn = -.Turn;
+		.To += .Turn;
+		.@to = .Rim[.To];
+		.Late = 0;
+	} else if (++.Late > 8) {
+		.Late = 0;
+		unitwarp .Wing, .Map$, .@to / 1000, .@to % 1000;
+		return;
+	}
+	callfunc "F_WalkTo", .Wing, .@to / 1000, .@to % 1000;
+	return;
+
+// S_Up: it takes off, from wherever it is, and flies on to the closest point of its way. It can only be grazed up
+// there.
+S_Up:
+	getunitdata .Wing, .@it;
+	.Air = true;
+	.Bait = .Idle = .Late = 0;
+	.Turn = .Turn ? .Turn : 1;
+	.@best = 999;
+	for (.@k = 0; .@k < getarraysize(.Rim); .@k++) {
+		.@far = distance(.@it[UMOB_X], .@it[UMOB_Y], .Rim[.@k] / 1000, .Rim[.@k] % 1000);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.To = .@k;
+		}
+	}
+	if (.Mark == 50)
+		.Dives = 3;
+	.Mark -= 25;
+	unitstopattack .Wing;
+	setunitdata .Wing, UMOB_MODE, getmonsterinfo(31501, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST |
+		MD_CASTSENSORIDLE | MD_CASTSENSORCHASE) | MD_NORANDOMWALK;
+	.AirHp = .@it[UMOB_HP];
+	setunitdata .Wing, UMOB_HPMARK, .@it[UMOB_HP] - .@it[UMOB_MAXHP] / 100;
+	specialeffect EF_DUST, AREA, .Wing;
+	unittalk .Wing, getunitname(.Wing) + " : *takes off, and the ash goes with it*";
+	return;
+
+// S_Down <player>: it has come down, for them.
+S_Down:
+	getunitdata .Wing, .@it;
+	.Air = .Bait = .Idle = 0;
+	.AshAt = .Now + 4;
+	setunitdata .Wing, UMOB_HPMARK, .@it[UMOB_MAXHP] / 100 * .Mark;
+	setunitdata .Wing, UMOB_MODE, getmonsterinfo(31501, MOB_MODE);
+	if (getarg(0))
+		unitattack .Wing, getarg(0);
+	specialeffect EF_CRASHEARTH, AREA, .Wing;
+	unittalk .Wing, getunitname(.Wing) + " : *comes down*";
+	callfunc "F_CountNear", .Map$, .@it[UMOB_X], .@it[UMOB_Y], 91132, "A1Grounded", 3, "Grounded",
+		"Return to Tova (40, 46).", "F_EmberMarks";
+	return;
+
+// S_Dive <x>, <y>: a shadow falls on somebody, and two seconds later the Ashwing does. After the third it stays down.
+S_Dive:
+	if (.DiveLands) {
+		if (.Now < .DiveLands)
+			return;
+		.DiveLands = 0;
+		unitwarp .Wing, .Map$, .DiveX, .DiveY;
+		.@id = getnpcid(0, "Shadow#ec");
+		callfunc "F_Burst", .Map$, .DiveX, .DiveY, 3, 15, "It came straight down. When the Ashwing's shadow falls on " +
+			"you, get out of it.", .@id;
+		lightground .@id;
+		specialeffect EF_CRASHEARTH, AREA, .Wing;
+		if (!--.Dives)
+			callsub S_Down, callfunc("F_Living", .Map$, .DiveX, .DiveY, 18);
+		return;
+	}
+	.@aid = callfunc("F_Living", .Map$, getarg(0), getarg(1), 16);
+	if (!.@aid) {
+		.Dives = 0;	// there's nobody left to dive at
+		return;
+	}
+	getmapxy .@m$, .DiveX, .DiveY, BL_PC, .@aid;
+	lightground getnpcid(0, "Shadow#ec"), .DiveX, .DiveY, 2;
+	.DiveLands = .Now + 2;
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@stone = @still = 0;
+	callfunc "F_EmberMarks";
+	end;
+}
+
+// The three furnace mouths: each takes 10 Forge Heartcoal, from anybody. Brandr feeds one a day for those who had him
+// stay, and for Tova's last task (91126) they light for nothing.
+-	script	FurnaceMouth	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	mes "[Furnace Mouth]";
+	if ($@EmberFed[.@k]) {
+		mes "^777777It's burning, and it sounds pleased about it.^000000";
+		close;
+	}
+	if (!$@EmberHeart) {
+		mes "^777777Cold. Whatever was at the end of this pipe is gone. You can hear it coming back, though, very " +
+			"slowly, like water filling a bath.^000000";
+		if (checkquest(91113) == 1 && checkquest(91113, HUNTING) != 2 || checkquest(91126) == 1 &&
+			checkquest(91126, HUNTING) != 2)
+			mes "^777777(You can wake it at its bed in the middle of the crater, at ^0000FF130, 138^777777.)^000000";
+		close;
+	}
+	mes "^777777A stone mouth as wide as a cart, choked with ash. It'd take 10 " + getitemname(60178) + " to get it " +
+		"going. There are three of these, and they all feed the same fire.^000000";
+	next;
+	.@have = callfunc("F_Have", 60178);
+	.@brandr = A1Brandr == 1 && A1BrandrDay != gettime(DT_YYYYMMDD);
+	.@tova = checkquest(91126) == 1 && checkquest(91126, HUNTING) != 2;
+	switch (select(.@tova ? "" : "Feed it 10 " + getitemname(60178) + " (you have " + .@have + ")",
+		.@brandr && !.@tova ? "Let Brandr do it" : "", "Leave it", .@tova ? "Use Tova's spark" : "")) {
+	case 1:
+		if (.@have < 10) {
+			mes "[Furnace Mouth]";
+			mes "^777777That isn't enough to warm your hands.^000000";
+			close;
+		}
+		if ($@EmberFed[.@k])
+			close;
+		callfunc "F_Take", 60178, 10;
+		break;
+	case 2:
+		if ($@EmberFed[.@k])
+			close;
+		A1BrandrDay = gettime(DT_YYYYMMDD);
+		mes "[Brandr]";
+		mes "Stand back. I know where she liked it lit.";
+		break;
+	case 3:
+		close;
+	case 4:
+		if ($@EmberFed[.@k])
+			close;
+		mes "[Furnace Mouth]";
+		mes "^777777You hold Tova's spark to the ash, and it remembers what it was.^000000";
+		break;
+	}
+	$@EmberFed[.@k] = true;
+	setnpcdisplay strnpcinfo(3), 4_BONFIRE;
+	specialeffect EF_FIREPILLARBOMB;
+	donpcevent "EmberCrater::OnFed";
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "(checkquest(91113) == 1 && checkquest(91113, HUNTING) != 2 || " +
+			"checkquest(91126) == 1 && checkquest(91126, HUNTING) != 2) && $@EmberHeart && !$@EmberFed[" +
+			charat(strnpcinfo(2), 2) + "]";
+	end;
+}
+a1_ember03,34,143,4	duplicate(FurnaceMouth)	Furnace Mouth#ef0	4_ENERGY_BLACK
+a1_ember03,175,215,4	duplicate(FurnaceMouth)	Furnace Mouth#ef1	4_ENERGY_BLACK
+a1_ember03,202,65,4	duplicate(FurnaceMouth)	Furnace Mouth#ef2	4_ENERGY_BLACK
+
+// The Heartfire's bed. It comes back to whoever a quest sends to it.
+a1_ember03,130,138,4	script	The Heart's Bed#ec	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31503, 130, 130, checkquest(91113) == 1 && checkquest(91113, HUNTING) != 2 ||
+		checkquest(91126) == 1 && checkquest(91126, HUNTING) != 2, "^777777A bowl of white ash as wide as a room. " +
+		"It's warm, and it isn't quite still.^000000", "The Heartfire gets up again.",
+		"Blow on the ashes";
+}
+
+// The basins in its chamber: a quench stone each, for whoever fights it (@stone).
+a1_ember03,112,125,4	script	Quench Basin#ec0	4_ENERGY_BLUE,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!getvariableofnpc(.Fights, "EmberCrater")) {
+		dispbottom "Cold water, and a stone at the bottom that's colder. You won't need it while nothing in here is " +
+			"awake.", 0x88CCFF;
+		end;
+	}
+	if (@stone) {
+		dispbottom "You already carry one. Get within 5 cells of the Heartfire, and it goes in.", 0x88CCFF;
+		end;
+	}
+	.@now = gettimetick(2);
+	if (.@now < .Filled[.@k]) {
+		dispbottom "It's empty. It takes " + (.Filled[.@k] - .@now) + " more seconds to fill up.", 0x88CCFF;
+		end;
+	}
+	.Filled[.@k] = .@now + getvariableofnpc(.StoneEvery, "EmberCrater");
+	@stone = 1;
+	specialeffect2 EF_FROSTDIVER2;
+	dispbottom "A quench stone. Get within 5 cells of the Heartfire, and it goes in.", 0x88CCFF;
+	end;
+}
+a1_ember03,148,127,4	duplicate(Quench Basin#ec0)	Quench Basin#ec1	4_ENERGY_BLUE
+a1_ember03,120,148,4	duplicate(Quench Basin#ec0)	Quench Basin#ec2	4_ENERGY_BLUE
+a1_ember03,124,113,4	duplicate(Quench Basin#ec0)	Quench Basin#ec3	4_ENERGY_BLUE
+
+// The cold vents, where the breath can't reach. The first four have the forge's marks on the wall (91112): A1Marks has
+// a bit for each.
+-	script	ColdVent	-1,{
+	.@k = atoi(charat(strnpcinfo(2), 2) + charat(strnpcinfo(2), 3));
+	if (.@k > 3 || checkquest(91112) != 1) {
+		dispbottom "Cold air comes up out of a crack in the rock. The forge's breath doesn't reach in here.", 0x88CCFF;
+		end;
+	}
+	mes "[Maker's Mark]";
+	mes "^777777" + .Mark$[.@k] + "^000000";
+	if (!(A1Marks & 1 << .@k)) {
+		A1Marks |= 1 << .@k;
+		questinfo_refresh;
+		mes "(" + callfunc("F_BitCount", A1Marks) + " of 4 marks read)";
+	}
+	callfunc "F_ClueNotes", 97002, A1Marks == 15;
+	close;
+
+OnInit:
+	setarray .Mark$, "Cut into the rock with a chisel, very neat: \"On the rack, in order: Sten, Egil, Ragnar, " +
+		"Halvard.\"",
+		"\"First on the rack. Finished. Sent up. Broke his sword on the first day.\"",
+		"\"Second on the rack. Finished. Sent up, came back, finished again.\" Then, smaller: \"Third one cracked in " +
+			"the water. Melted down.\"",
+		"\"Last on the rack. Chest, head and one arm. She says hurry. I say you can't hurry an arm.\"";
+	if (strnpcinfo(2) != "") {
+		.@k = atoi(charat(strnpcinfo(2), 2) + charat(strnpcinfo(2), 3));
+		getmapxy .@m$, $@EmberVentX[.@k], $@EmberVentY[.@k], BL_NPC, strnpcinfo(3);
+		$@EmberVents = max($@EmberVents, .@k + 1);
+		if (.@k < 4)
+			questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91112) == 1 && !(A1Marks & " + (1 << .@k) + ")";
+	}
+	end;
+}
+a1_ember03,36,168,4	duplicate(ColdVent)	Cold Vent#cv0	4_ENERGY_BLUE
+a1_ember03,144,230,4	duplicate(ColdVent)	Cold Vent#cv1	4_ENERGY_BLUE
+a1_ember03,230,119,4	duplicate(ColdVent)	Cold Vent#cv2	4_ENERGY_BLUE
+a1_ember03,143,89,4	duplicate(ColdVent)	Cold Vent#cv3	4_ENERGY_BLUE
+a1_ember03,95,35,4	duplicate(ColdVent)	Cold Vent#cv4	4_ENERGY_BLUE
+a1_ember03,34,99,4	duplicate(ColdVent)	Cold Vent#cv5	4_ENERGY_BLUE
+a1_ember03,65,207,4	duplicate(ColdVent)	Cold Vent#cv6	4_ENERGY_BLUE
+a1_ember03,102,227,4	duplicate(ColdVent)	Cold Vent#cv7	4_ENERGY_BLUE
+a1_ember03,207,195,4	duplicate(ColdVent)	Cold Vent#cv8	4_ENERGY_BLUE
+a1_ember03,225,165,4	duplicate(ColdVent)	Cold Vent#cv9	4_ENERGY_BLUE
+a1_ember03,222,89,4	duplicate(ColdVent)	Cold Vent#cv10	4_ENERGY_BLUE
+a1_ember03,185,45,4	duplicate(ColdVent)	Cold Vent#cv11	4_ENERGY_BLUE
+a1_ember03,89,115,4	duplicate(ColdVent)	Cold Vent#cv12	4_ENERGY_BLUE
+a1_ember03,106,166,4	duplicate(ColdVent)	Cold Vent#cv13	4_ENERGY_BLUE
+a1_ember03,139,173,4	duplicate(ColdVent)	Cold Vent#cv14	4_ENERGY_BLUE
+a1_ember03,172,141,4	duplicate(ColdVent)	Cold Vent#cv15	4_ENERGY_BLUE
+a1_ember03,170,114,4	duplicate(ColdVent)	Cold Vent#cv16	4_ENERGY_BLUE
+
+// Where the breath shows, between the vents.
+a1_ember03,84,57,0	script	#efire0	HIDDEN_NPC,{
+	end;
+}
+a1_ember03,59,82,0	duplicate(#efire0)	#efire1	HIDDEN_NPC
+a1_ember03,45,115,0	duplicate(#efire0)	#efire2	HIDDEN_NPC
+a1_ember03,44,130,0	duplicate(#efire0)	#efire3	HIDDEN_NPC
+a1_ember03,47,154,0	duplicate(#efire0)	#efire4	HIDDEN_NPC
+a1_ember03,64,185,0	duplicate(#efire0)	#efire5	HIDDEN_NPC
+a1_ember03,87,204,0	duplicate(#efire0)	#efire6	HIDDEN_NPC
+a1_ember03,118,215,0	duplicate(#efire0)	#efire7	HIDDEN_NPC
+a1_ember03,157,212,0	duplicate(#efire0)	#efire8	HIDDEN_NPC
+a1_ember03,181,200,0	duplicate(#efire0)	#efire9	HIDDEN_NPC
+a1_ember03,204,173,0	duplicate(#efire0)	#efire10	HIDDEN_NPC
+a1_ember03,215,142,0	duplicate(#efire0)	#efire11	HIDDEN_NPC
+a1_ember03,213,109,0	duplicate(#efire0)	#efire12	HIDDEN_NPC
+a1_ember03,201,82,0	duplicate(#efire0)	#efire13	HIDDEN_NPC
+a1_ember03,185,64,0	duplicate(#efire0)	#efire14	HIDDEN_NPC
+a1_ember03,168,53,0	duplicate(#efire0)	#efire15	HIDDEN_NPC
+a1_ember03,84,101,0	duplicate(#efire0)	#efire16	HIDDEN_NPC
+a1_ember03,76,124,0	duplicate(#efire0)	#efire17	HIDDEN_NPC
+a1_ember03,91,168,0	duplicate(#efire0)	#efire18	HIDDEN_NPC
+a1_ember03,121,183,0	duplicate(#efire0)	#efire19	HIDDEN_NPC
+a1_ember03,169,168,0	duplicate(#efire0)	#efire20	HIDDEN_NPC
+a1_ember03,184,132,0	duplicate(#efire0)	#efire21	HIDDEN_NPC
+a1_ember03,173,97,0	duplicate(#efire0)	#efire22	HIDDEN_NPC
+a1_ember03,36,133,0	duplicate(#efire0)	#efire23	HIDDEN_NPC
+a1_ember03,165,217,0	duplicate(#efire0)	#efire24	HIDDEN_NPC
+a1_ember03,206,75,0	duplicate(#efire0)	#efire25	HIDDEN_NPC
+
+// Where the spokes cross the inner ring
+a1_ember03,76,137,0	script	Spoke#ec0	HIDDEN_NPC,{
+	end;
+}
+a1_ember03,156,177,0	duplicate(Spoke#ec0)	Spoke#ec1	HIDDEN_NPC
+a1_ember03,170,94,0	duplicate(Spoke#ec0)	Spoke#ec2	HIDDEN_NPC
+
+// What a Crucible Slag leaves behind
+a1_ember03,1,1,0	script	Puddle#ec0	HIDDEN_NPC,{
+	end;
+}
+a1_ember03,1,1,0	duplicate(Puddle#ec0)	Puddle#ec1	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Puddle#ec0)	Puddle#ec2	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Puddle#ec0)	Puddle#ec3	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Puddle#ec0)	Puddle#ec4	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Puddle#ec0)	Puddle#ec5	HIDDEN_NPC
+
+// Where the Ashwing comes down
+a1_ember03,1,1,0	script	Shadow#ec	HIDDEN_NPC,{
+	end;
+}
+
+// The Ashwing's ash in front of it, and its tail behind it, by turns (.Tail)
+a1_ember03,1,1,0	script	Ash#ec	HIDDEN_NPC,{
+	end;
+
+OnAsh:
+	.@tail = getvariableofnpc(.Tail, "EmberCrater");
+	callfunc "F_Cone", getvariableofnpc(.Wing, "EmberCrater"), .@tail ? "*its tail curls up*" : "*beats its wings, " +
+		"and the ash comes up*", getvariableofnpc(.Dir, "EmberCrater"), .@tail ? 4 : 6, .@tail, .@tail ? 1000 : 1500,
+		.@tail ? 11 : 13, .@tail ? 3 : 0, .@tail ? "That was its tail. When it curls up, don't stand behind the " +
+			"Ashwing." :
+		"You've got ash in everything. When the Ashwing beats its wings, don't stand in front of it.";
+	end;
+}
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a1_ember03,1,1,0	script	#a1_ember03line0	HIDDEN_NPC,{
+	end;
+}
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03line1	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03line2	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot0	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot1	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot2	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot3	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot4	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(#a1_ember03line0)	#a1_ember03spot5	HIDDEN_NPC

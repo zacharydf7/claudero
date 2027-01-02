@@ -1,28 +1,32 @@
 //===== Emberfall ============================================
-//= What happens in Emberfall (act1.txt), the three areas where a piece of the Valkyrie Queen's forge came down (#214).
-//= On Emberfall Road (a1_ember01) nothing has finished cooling, so two of a kind that touch for too long become one,
-//= and the Slag Tusker and the Emberweaver only fall together (EmberRoad below). In Emberfall Hollow (a1_ember02) a
-//= fire walks a loop around the map, and the Kindled Queen walks with it (EmberFire). In Forgefall Crater (a1_ember03)
-//= the forge breathes, and the Heartfire sleeps until its furnace mouths are fed (EmberCrater). Brandr the Unfinished's
-//= quest, Finishing Brandr, goes through all three, and Scout Eir's Roots of Fire uses the walking fire. Scout Ylva and
-//= the cooling slag are in act1_side.txt. The quests' text is in deploy/client/quests.lua and their kill counts in
-//= db/import/quest_db.yml. deploy/acts/build.py reads the questinfo lines for the portal's Quests page.
+//= The quests that came down with the forge (#214), in the three areas where a piece of it fell: Finishing Brandr goes
+//= through all three, and Scout Eir's Roots of Fire uses the fire that walks around Emberfall Hollow. What happens on
+//= the maps is in ember_road.txt, ember_hollow.txt and ember_crater.txt, and the quests of Embers from the Sky are in
+//= ember_people.txt. Scout Ylva and the cooling slag are in act1_side.txt. The quests' text is in
+//= deploy/client/quests.lua and their kill counts in db/import/quest_db.yml. deploy/acts/build.py reads the questinfo
+//= lines for the portal's Quests page.
 //============================================================
 
-// F_EmberKill (a kill hook, killhook.txt): a weld gives back what went into it, a big one is what Brandr asked for, and
-// Scout Eir counts the Blazeroots that burned.
+// F_EmberKill (a kill hook, killhook.txt): what something leaves behind when it falls, and what the quests count. A
+// weld gives back what went into it, and a big one is what Brandr asked for.
 function	script	F_EmberKill	{
 	.@map$ = strcharinfo(3);
+	.@mob = getarg(0);
+	copyarray .@aids, getarg(4), getarg(5);
 	if (.@map$ == "a1_ember01") {
+		if (.@mob == 31488) {	// Slagback Beetle
+			$@SlagX = getarg(1);
+			$@SlagY = getarg(2);
+			donpcevent "EmberRoad::OnSlag";
+		}
 		.@stage = getd("$@Weld" + killedgid);
 		if (!.@stage)
 			return;
 		setd "$@Weld" + killedgid, 0;
-		.@material = (getarg(0) == 31488 || getarg(0) == 31489) ? 60402 : 60401;	// Slag Chitin, Smoldering Hide
+		.@material = (.@mob == 31488 || .@mob == 31489) ? 60402 : 60401;	// Slag Chitin, Smoldering Hide
 		makeitem .@material, .@stage - 1, .@map$, getarg(1), getarg(2);
 		if (.@stage < 3)
 			return;
-		copyarray .@aids, getarg(4), getarg(5);
 		for (.@i = 0; .@i < getarg(5); .@i++) {
 			attachrid .@aids[.@i];
 			if (checkquest(91110) == 1 && !A1Weld) {
@@ -34,719 +38,60 @@ function	script	F_EmberKill	{
 		}
 		return;
 	}
-	if (.@map$ != "a1_ember02" || getarg(0) != 31495 || strpos(getunitname(killedgid), "Charred ") != 0)
-		return;
-	copyarray .@aids, getarg(4), getarg(5);
-	for (.@i = 0; .@i < getarg(5); .@i++) {
-		attachrid .@aids[.@i];
-		if (checkquest(91020) != 1 || A1Roots >= 8)
-			continue;
-		A1Roots++;
-		dispbottom "Charred Blazeroots beaten: " + A1Roots + " of 8.", 0xFFAA66;
-		if (A1Roots == 8)
-			questinfo_refresh;
-	}
-	return;
-}
-
-//===== Emberfall Road =======================================
-// The welds: two of a kind in the same fight within 2 cells of each other for .WeldAfter seconds melt into one, with
-// the HP both had left. It takes in more of its kind the same way, up to five. The spawned monsters that went into it
-// go back to where their kind lives.
--	script	EmberRoad	-1,{
-OnInit:
-	.Map$ = "a1_ember01";
-	.WeldAfter = 5;
-	setarray .Kind, 31487, 31488, 31489, 31490, 31491, 31497;
-	setarray .Stage$[2], "Double", "Triple", "Fourfold", "Fivefold";
-	// Where the kinds that keep to a zone live (act1.txt): up to five places each. The others are everywhere.
-	setarray .HomeX[5], 244, 222, 170, 112, 68;
-	setarray .HomeY[5], 70, 67, 50, 74, 78;
-	setarray .HomeX[15], 112, 92, 172, 246;
-	setarray .HomeY[15], 282, 254, 240, 214;
-	setarray .HomeX[20], 152, 134, 174, 188;
-	setarray .HomeY[20], 172, 142, 140, 162;
-	setarray .HomeX[25], 64, 70, 58;
-	setarray .HomeY[25], 150, 192, 236;
-	.MeltsFor = 20;	// seconds one of the pair stays down before it's back
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	initnpctimer;
-	if (!getmapusers(.Map$))
-		end;
-	freeloop(1);
-	.Tick++;
-	callsub S_Welds;
-	callsub S_Pair;
-	end;
-
-S_Welds:
-	.@players = getmapunits(BL_PC, .Map$, .@aids);
-	for (.@p = 0; .@p < .@players; .@p++) {
-		getmapxy .@m$, .@px, .@py, BL_PC, .@aids[.@p];
-		callsub S_Touching, .@px, .@py;
-	}
-	// A weld that nobody's fighting for a minute falls apart.
-	if (.Tick % 10)
-		return;
-	for (.@i = getarraysize(.Welds) - 1; .@i >= 0; .@i--) {
-		.@gid = .Welds[.@i];
-		.@idle = 6;
-		if (unitexists(.@gid)) {
-			getunitdata .@gid, .@mob;
-			if (.@mob[UMOB_HP] > 0)
-				.@idle = .@mob[UMOB_TARGETID] ? 0 : getd(".Idle" + .@gid) + 1;
-		}
-		setd ".Idle" + .@gid, .@idle % 6;
-		if (.@idle < 6)
-			continue;
-		removemonster .@gid;
-		setd "$@Weld" + .@gid, 0;
-		deletearray .Welds[.@i], 1;
-	}
-	return;
-
-// S_Touching <x>, <y>: welds one pair in the fight around the point, if two have touched for long enough.
-S_Touching:
-	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 9, getarg(1) - 9, getarg(0) + 9, getarg(1) + 9, .@gids);
-	for (.@i = 0; .@i < .@n && .@c < 16; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID] || .@mob[UMOB_ELITE])
-			continue;
-		if (inarray(.Kind, .@mob[UMOB_MOBID]) < 0 || getd(".Seen" + .@gids[.@i]) == .Tick)
-			continue;
-		// A count from before it was last out of a fight, or before it respawned, doesn't carry on.
-		if (getd(".Seen" + .@gids[.@i]) != .Tick - 1)
-			setd ".Touch" + .@gids[.@i], 0;
-		setd ".Seen" + .@gids[.@i], .Tick;
-		.@gid[.@c] = .@gids[.@i];
-		.@id[.@c] = .@mob[UMOB_MOBID];
-		.@x[.@c] = .@mob[UMOB_X];
-		.@y[.@c] = .@mob[UMOB_Y];
-		.@c++;
-	}
-	for (.@i = 0; .@i < .@c; .@i++) {
-		.@with = 0;
-		for (.@j = 0; .@j < .@c; .@j++) {
-			if (.@i == .@j || .@id[.@i] != .@id[.@j])
-				continue;
-			if (distance(.@x[.@i], .@y[.@i], .@x[.@j], .@y[.@j]) > 2)
-				continue;
-			.@one = getd("$@Weld" + .@gid[.@i]);
-			.@other = getd("$@Weld" + .@gid[.@j]);
-			if (max(.@one, 1) + max(.@other, 1) > 5)
-				continue;
-			.@with = .@gid[.@j];
-			if (getd(".Touch" + .@with) >= .WeldAfter)
-				break;
-		}
-		.@touch = .@with ? getd(".Touch" + .@gid[.@i]) + 1 : 0;
-		setd ".Touch" + .@gid[.@i], .@touch;
-		if (.@touch <= .WeldAfter || getd(".Touch" + .@with) < .WeldAfter)
-			continue;
-		callsub S_Weld, .@gid[.@i], .@with;
-		return;
-	}
-	return;
-
-// S_Weld <unit>, <unit>: the two become one, on the first one's spot.
-S_Weld:
-	getunitdata getarg(0), .@a;
-	getunitdata getarg(1), .@b;
-	.@one = getd("$@Weld" + getarg(0));
-	.@other = getd("$@Weld" + getarg(1));
-	.@stage = max(.@one, 1) + max(.@other, 1);
-	.@id = .@a[UMOB_MOBID];
-	explode(.@word$, getmonsterinfo(.@id, MOB_NAME), " ");
-	.@name$ = .Stage$[.@stage] + " " + .@word$[getarraysize(.@word$) - 1];
-	areamonster .Map$, .@a[UMOB_X] - 1, .@a[UMOB_Y] - 1, .@a[UMOB_X] + 1, .@a[UMOB_Y] + 1, .@name$, .@id, 1, "",
-		Size_Large;
-	.@weld = $@mobid[0];
-	setunitdata .@weld, UMOB_MAXHP, .@a[UMOB_MAXHP] + .@b[UMOB_MAXHP];
-	setunitdata .@weld, UMOB_HP, .@a[UMOB_HP] + .@b[UMOB_HP];
-	setunitdata .@weld, UMOB_ATKMIN, getmonsterinfo(.@id, MOB_ATKMIN) * (85 + 15 * .@stage) / 100;
-	setunitdata .@weld, UMOB_ATKMAX, getmonsterinfo(.@id, MOB_ATKMAX) * (85 + 15 * .@stage) / 100;
-	setunitdata .@weld, UMOB_EXPRATE, 120 * .@stage;
-	setunitdata .@weld, UMOB_DROPRATE, 100 * .@stage;
-	setd "$@Weld" + .@weld, .@stage;
-	.Welds[getarraysize(.Welds)] = .@weld;
-	callsub S_Home, getarg(0), .@id;
-	callsub S_Home, getarg(1), .@id;
-	unitattack .@weld, .@a[UMOB_TARGETID];
-	unittalk .@weld, .@name$ + " : *melts together with a hiss*";
-	return;
-
-// S_Home <unit>, <monster>: a monster that went into a weld is gone, and a spawned one is back where its kind lives.
-S_Home:
-	setd ".Touch" + getarg(0), 0;
-	setd "$@Weld" + getarg(0), 0;
-	if (removemonster(getarg(0)))
-		return;
-	getunitdata getarg(0), .@mob;
-	setunitdata getarg(0), UMOB_HP, .@mob[UMOB_MAXHP];
-	.@k = inarray(.Kind, getarg(1));
-	for (.@n = 0; .@n < 5; .@n++) {
-		if (!.HomeX[.@k * 5 + .@n])
-			break;
-	}
-	.@x = -1;
-	.@y = -1;
-	if (.@n) {
-		.@at = .@k * 5 + rand(.@n);
-		do {
-			.@x = .HomeX[.@at] + rand(-7, 7);
-			.@y = .HomeY[.@at] + rand(-7, 7);
-		} while (!checkcell(.Map$, .@x, .@y, cell_chkpass) && ++.@try < 20);
-		if (.@try == 20) {
-			.@x = .HomeX[.@at];
-			.@y = .HomeY[.@at];
-		}
-	}
-	unitwarp getarg(0), .Map$, .@x, .@y;
-	return;
-
-// S_Pair: the Slag Tusker and the Emberweaver were forged side by side. The first one down to a quarter of its HP melts
-// down, and can't be hurt. Unless the other one's down as well within .MeltsFor seconds, it's back with half its HP.
-// Once both have been down, or one is dead, there's no more melting.
-S_Pair:
-	setarray .@mobs, 31498, 31499;
-	for (.@k = 0; .@k < 2; .@k++) {
-		.@gid[.@k] = callfunc("F_Boss", .Map$, .@mobs[.@k]);
-		if (!.@gid[.@k])
-			continue;
-		getunitdata .@gid[.@k], .@mob;
-		.@hp[.@k] = .@mob[UMOB_HP];
-		.@max[.@k] = .@mob[UMOB_MAXHP];
-		.@mode[.@k] = .@mob[UMOB_MODE];
-		.@x[.@k] = .@mob[UMOB_X];
-		.@y[.@k] = .@mob[UMOB_Y];
-		.@low[.@k] = .@hp[.@k] * 4 <= .@max[.@k];
-	}
-	if (.@hp[0] <= 0 || .@hp[1] <= 0 || (.@low[0] && .@low[1])) {
-		for (.@k = 0; .@k < 2; .@k++) {
-			if (.Down[.@k] && .Down[.@k] == .@gid[.@k])
-				callsub S_Up, .@k, .@gid[.@k];
-		}
-		// Alive with both low: they can be finished now. A new pair starts over.
-		.Spent = .@hp[0] > 0 && .@hp[1] > 0;
-		return;
-	}
-	if (.Spent)
-		return;
-	.@now = gettimetick(2);
-	for (.@k = 0; .@k < 2; .@k++) {
-		if (.Down[.@k] && .Down[.@k] == .@gid[.@k]) {
-			if (.@now < .UpAt[.@k])
-				continue;
-			callsub S_Up, .@k, .@gid[.@k];
-			setunitdata .@gid[.@k], UMOB_HP, .@max[.@k] / 2;
-			movenpc "#ermelt", .@x[.@k], .@y[.@k];
-			specialeffect EF_FIREPILLARBOMB, AREA, "#ermelt";
-			unittalk .@gid[.@k], getunitname(.@gid[.@k]) + " : *pulls itself back together*";
-			continue;
-		}
-		if (!.@low[.@k])
-			continue;
-		.Down[.@k] = .@gid[.@k];
-		.DownMode[.@k] = .@mode[.@k];
-		.UpAt[.@k] = .@now + .MeltsFor;
-		setunitdata .@gid[.@k], UMOB_DMGIMMUNE, 1;
-		setunitdata .@gid[.@k], UMOB_MODE, .@mode[.@k] & ~(MD_CANATTACK | MD_CANMOVE | MD_AGGRESSIVE);
-		unitstopattack .@gid[.@k];
-		unittalk .@gid[.@k], getunitname(.@gid[.@k]) + " : *melts down into a glowing heap*";
-	}
-	return;
-
-// S_Up <which>, <unit>: one of the pair is solid again.
-S_Up:
-	setunitdata getarg(1), UMOB_DMGIMMUNE, 0;
-	setunitdata getarg(1), UMOB_MODE, .DownMode[getarg(0)];
-	.Down[getarg(0)] = 0;
-	return;
-}
-a1_ember01,1,1,0	script	#ermelt	HIDDEN_NPC,{
-	end;
-}
-
-//===== Emberfall Hollow =====================================
-// The walking fire: twelve flames in a line that goes round the map on .Path (x * 1000 + y, .Stride cells apart; one
-// step every 2 seconds, a lap in about 11 minutes). Each step, the last flame moves to the front. It burns whoever
-// stands in it, and the monsters it passes are Charred for .CharredFor seconds: they take more damage and drop more.
--	script	EmberFire	-1,{
-OnInit:
-	.Map$ = "a1_ember02";
-	.Flames = 12;
-	.BurnHurt = 4;	// percent of Max HP a second
-	.CharredFor = 60;
-	.CharredTakes = 130;	// percent of the damage, and of the drop chances
-	.CharredDrops = 120;
-	setarray .Burns, 31492, 31493, 31494, 31495, 31500;
-	setarray .Path, 252210, 257210, 262207, 267207, 272207, 277206, 282203, 287203, 292203, 297203, 302203, 307204,
-		312204, 317204, 322204, 327204, 332204, 337204, 342204, 343209, 338214, 336219, 336224, 336229, 336234, 337239,
-		335244, 335249, 330254, 325259, 322264, 322269, 322274, 322279, 322284, 322289, 322294, 322299, 322304, 322309,
-		326314, 331319, 331324, 333329, 328329, 323329, 318330, 313330, 308326, 303326, 302321, 304316, 309313, 314312,
-		319307, 320302, 322297, 322292, 322287, 322282, 322277, 317276, 312276, 307274, 302269, 297265, 292267, 287268,
-		282268, 277269, 273264, 271259, 266256, 261256, 256256, 251258, 246259, 241263, 239268, 239273, 239278, 235283,
-		232288, 230293, 225298, 220303, 215308, 210312, 205312, 200312, 195312, 190315, 185319, 180319, 175319, 170319,
-		165319, 160322, 155322, 150322, 145322, 140322, 135319, 130315, 125315, 120315, 115317, 110318, 105318, 100318,
-		95318, 90318, 85318, 80318, 75318, 70317, 65317, 62312, 62307, 62302, 62297, 62292, 61287, 60282, 60277, 62272,
-		63267, 68262, 70257, 70252, 65247, 60242, 56237, 56232, 56227, 56222, 57217, 62212, 67212, 72212, 77212, 82211,
-		87210, 92205, 97204, 102204, 107204, 112204, 117202, 122202, 127202, 132202, 137202, 142202, 147202, 152202,
-		157202, 162204, 157199, 155194, 155189, 152184, 147184, 142180, 142175, 142170, 140165, 138160, 137155, 136150,
-		131145, 126143, 121141, 116141, 111136, 109131, 109126, 106121, 101116, 97111, 97106, 94101, 93096, 98093,
-		93092, 88092, 83092, 78087, 73085, 68085, 63088, 59093, 59098, 59103, 59108, 59113, 60118, 60123, 60128, 60133,
-		60138, 60143, 55148, 54143, 54138, 57133, 60128, 60123, 60118, 59113, 59108, 59103, 59098, 59093, 64088, 69085,
-		74085, 79088, 84090, 89092, 90087, 90082, 90077, 94072, 99072, 104071, 109071, 114070, 119070, 124070, 129069,
-		134068, 139067, 144066, 149066, 154066, 159066, 164068, 169071, 174072, 179074, 184076, 189077, 194078, 199079,
-		204079, 209079, 214079, 219079, 224079, 229079, 234078, 239078, 244078, 249078, 253083, 253088, 258091, 263091,
-		258093, 253093, 248096, 243101, 238104, 233107, 228109, 225114, 225119, 220124, 219119, 223114, 228111, 233108,
-		238106, 243106, 248106, 253106, 258105, 263103, 268098, 273098, 278098, 283098, 288098, 293098, 298098, 303098,
-		308100, 313104, 318109, 323113, 326118, 326123, 326128, 326133, 326138, 326143, 331147, 333152, 334157, 334162,
-		334167, 334172, 331177, 331182, 331187, 331192, 332197, 337202, 342204, 337206, 332206, 327206, 322206, 317206,
-		312206, 307205, 302204, 297204, 292204, 287203, 282203, 277203, 272203, 267203, 262205, 257210;
-	.Points = getarraysize(.Path);
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	initnpctimer;
-	if (!getmapusers(.Map$))
-		end;
-	freeloop(1);
-	if (++.Tick % 2 == 0)
-		callsub S_Step;
-	callsub S_Burn;
-	callsub S_Queen;
-	end;
-
-S_Step:
-	.At = (.At + 1) % .Points;
-	.@x = .Path[.At] / 1000;
-	.@y = .Path[.At] % 1000;
-	movenpc "Walking Fire#" + (.At % .Flames), .@x, .@y;
-	// The fire is marked for whoever has to follow it: with Brandr's plate to temper (91111) or for Eir's roots (91020).
-	// Nobody is attached, since that would keep an idle dialog open.
-	.@n = getmapunits(BL_PC, .Map$, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
-		.@marked = (isbegin_quest(91111, .@cid) == 1 && !getvar(A1Temper, .@cid)) ||
-			(isbegin_quest(91020, .@cid) == 1 && getvar(A1Roots, .@cid) < 8);
-		if (.@marked || getvar(@FireMark, .@cid))
-			viewpoint .@marked ? 1 : 2, .@x, .@y, 90, 0xFF6622, .@cid;
-		set @FireMark, .@marked, .@cid;
-	}
-	.@now = gettimetick(2);
-	// Whatever has been Charred for long enough, or has died, is itself again.
-	for (.@i = getarraysize(.Charred) - 1; .@i >= 0; .@i--) {
-		.@gid = .Charred[.@i];
-		if (unitexists(.@gid)) {
-			getunitdata .@gid, .@mob;
-			// One that respawned is itself already, and may be an elite with a name of its own.
-			if (.@mob[UMOB_DAMAGETAKEN] == .CharredTakes) {
-				if (.@mob[UMOB_HP] > 0 && getd(".Until" + .@gid) > .@now)
-					continue;
-				setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
-				setunitdata .@gid, UMOB_DROPRATE, 100;
-				setunitname .@gid, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
-			}
-		}
-		setd ".Until" + .@gid, 0;
-		deletearray .Charred[.@i], 1;
-	}
-	.@n = getareaunits(BL_MOB, .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		.@gid = .@gids[.@i];
-		getunitdata .@gid, .@mob;
-		// An elite has its own name and drop rate.
-		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || inarray(.Burns, .@mob[UMOB_MOBID]) < 0)
-			continue;
-		if (!getd(".Until" + .@gid)) {
-			.Charred[getarraysize(.Charred)] = .@gid;
-			setunitdata .@gid, UMOB_DAMAGETAKEN, .CharredTakes;
-			setunitdata .@gid, UMOB_DROPRATE, .CharredDrops;
-			setunitname .@gid, "Charred " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
-		}
-		setd ".Until" + .@gid, .@now + .CharredFor;
-	}
-	return;
-
-// S_Burn: hurts every player in the flames, and tempers Brandr's plate (91111) for those who stay near the fire but out
-// of it.
-S_Burn:
-	.@n = getmapunits(BL_PC, .Map$, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
-		.@near = 99;
-		for (.@k = 0; .@k < .Flames; .@k++) {
-			.@at = .Path[(.At - .@k + .Points) % .Points];
-			.@far = distance(.@x, .@y, .@at / 1000, .@at % 1000);
-			if (.@far < .@near)
-				.@near = .@far;
-		}
-		if (.@near > 6)
-			continue;
-		attachrid .@aids[.@i];
-		if (!Hp) {
-			detachrid;
-			continue;
-		}
-		if (.@near <= 1) {
-			specialeffect2 EF_FIREHIT;
-			percentheal -.BurnHurt, 0;
-		} else if (checkquest(91111) == 1 && @temper < 40) {
-			@temper++;
-			if (@temper == 40) {
-				A1Temper = 1;
-				questinfo_refresh;
-				dispbottom "The plate's gone the color of a plum. It's tempered. Take it back to Brandr.", 0xFFAA66;
-			} else if (@temper % 10 == 0) {
-				dispbottom "The plate's heating through: " + @temper + " of 40 seconds.", 0xFFAA66;
-			}
-		}
-		detachrid;
-	}
-	return;
-
-// S_Queen: the Kindled Queen walks behind the fire while nobody's near her. After a fight she goes back to it.
-S_Queen:
-	.@queen = callfunc("F_Boss", .Map$, 31502);
-	if (!.@queen)
-		return;
-	getunitdata .@queen, .@mob;
-	if (.@mob[UMOB_HP] <= 0)
-		return;
-	.@near = getareaunits(BL_PC, .Map$, .@mob[UMOB_X] - 11, .@mob[UMOB_Y] - 11, .@mob[UMOB_X] + 11, .@mob[UMOB_Y] + 11);
-	if (.@near || .@mob[UMOB_TARGETID]) {
-		// unitwalk holds her to the walk, so she'd ignore them until it ended.
-		if (.Walking)
-			unitstopwalk .@queen, USW_FORCE_STOP;
-		.Walking = false;
-		return;
-	}
-	.@at = .Path[(.At - 3 + .Points) % .Points];
-	.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], .@at / 1000, .@at % 1000);
-	if (.@far > 12) {
-		unitstopwalk .@queen, USW_FORCE_STOP;
-		unitwarp .@queen, .Map$, .@at / 1000, .@at % 1000;
-	} else if (.@far > 2 && .Tick % 2 == 0) {
-		if (.Walking)
-			unitstopwalk .@queen, USW_FORCE_STOP;
-		.Walking = true;
-		if (!unitwalk(.@queen, .@at / 1000, .@at % 1000))
-			unitstopwalk .@queen, USW_FORCE_STOP;
-	}
-	return;
-}
-
-a1_ember02,1,1,0	script	Walking Fire#0	4_BONFIRE,{
-	end;
-}
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#1	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#2	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#3	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#4	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#5	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#6	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#7	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#8	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#9	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#10	4_BONFIRE
-a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#11	4_BONFIRE
-
-//===== Forgefall Crater =====================================
-// The bellows: every .BreathEvery seconds the forge draws breath, and .BreathWarns seconds later fire fills the
-// tunnels. It takes .BreathHurts% of the Max HP of every player outside a cold vent (ColdVent below), and .BreathBurns%
-// of a monster's. The Heartfire's chamber in the middle stays clear.
--	script	EmberCrater	-1,{
-OnInit:
-	.Map$ = "a1_ember03";
-	.BreathEvery = 90;
-	.BreathWarns = 8;
-	.BreathHurts = 20;
-	.BreathBurns = 25;
-	.WakesFor = 1800;	// seconds the Heartfire stays awake if nobody beats it
-	.ShieldEvery = 20;	// seconds between two of Brandr's shields
-	initnpctimer;
-	end;
-
-OnTimer1000:
-	initnpctimer;
-	if (!getmapusers(.Map$))
-		end;
-	freeloop(1);
-	callsub S_Bellows;
-	callsub S_Heartfire;
-	end;
-
-S_Bellows:
-	.Breath++;
-	if (.Breath == .BreathEvery - .BreathWarns) {
-		mapannounce .Map$, "The bellows draw in, and the air runs back down the tunnels. Get to a cold vent!", bc_map,
-			0xFF8844;
-		soundeffectall "effect\\ef_firewall.wav", 0, .Map$;
-		return;
-	}
-	if (.Breath < .BreathEvery)
-		return;
-	.Breath = 0;
-	.@n = getmapunits(BL_PC, .Map$, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
-		.@safe = callsub(S_Safe, .@x, .@y);
-		attachrid .@aids[.@i];
-		if (!Hp) {
-			detachrid;
-			continue;
-		}
-		if (.@safe) {
-			dispbottom "The tunnel roars past you. In here, the air stays cold.", 0x88CCFF;
-		} else {
-			specialeffect2 EF_FIREPILLARBOMB;
-			percentheal -.BreathHurts, 0;
-			dispbottom "The forge breathes out, and you're in the way of it. The cold vents are the blue " +
-				"lights.", 0xFFAA66;
-		}
-		detachrid;
-	}
-	.@n = getmapunits(BL_MOB, .Map$, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		// Only monsters in a fight: they don't regenerate, so the breath would wear the whole map down.
-		if (.@mob[UMOB_HP] <= 0 || !.@mob[UMOB_TARGETID] || .@mob[UMOB_MOBID] == 31501 || .@mob[UMOB_MOBID] == 31503)
-			continue;
-		if (callsub(S_Safe, .@mob[UMOB_X], .@mob[UMOB_Y]))
-			continue;
-		.@hp = .@mob[UMOB_HP] - .@mob[UMOB_MAXHP] * .BreathBurns / 100;
-		setunitdata .@gids[.@i], UMOB_HP, .@hp > 0 ? .@hp : 1;
-	}
-	for (.@i = 0; .@i < 26; .@i++)
-		specialeffect EF_FIREPILLARBOMB, AREA, "#efire" + .@i;
-	return;
-
-// S_Safe <x>, <y>: whether the fire can't get there: by a cold vent, by the way in, or in the Heartfire's chamber.
-S_Safe:
-	if (distance(getarg(0), getarg(1), 32, 29) <= 19 || distance(getarg(0), getarg(1), 130, 130) <= 26)
-		return true;
-	for (.@v = 0; .@v < $@EmberVents; .@v++) {
-		if (distance(getarg(0), getarg(1), $@EmberVentX[.@v], $@EmberVentY[.@v]) <= 4)
-			return true;
-	}
-	return false;
-
-// S_Heartfire: it sleeps, and nothing hurts it, until all three furnace mouths have been fed. The mouths go cold again
-// when it dies, or when it's been awake for .WakesFor seconds. One summoned at a gravestone is always awake.
-S_Heartfire:
-	.@fire = callfunc("F_Boss", .Map$, 31503);
-	if (!.@fire || .@fire == $@TombSummon[31503])
-		return;
-	getunitdata .@fire, .@mob;
-	$@EmberHeart = .@mob[UMOB_HP] > 0;
-	if (.@mob[UMOB_HP] <= 0) {
-		if (.Awake)
-			callsub S_Cold;
-		.Asleep = 0;
-		return;
-	}
-	if (.Awake) {
-		if (gettimetick(2) >= .Awake && !.@mob[UMOB_TARGETID]) {
-			callsub S_Cold;
+	if (.@map$ == "a1_ember02") {
+		if (.@mob == 31493) {	// Kindlefly
+			$@KindleX = getarg(1);
+			$@KindleY = getarg(2);
+			donpcevent "EmberHollow::OnMote";
 			return;
 		}
-		if (++.Shield % .ShieldEvery == 0)
-			callsub S_Shield, .@mob[UMOB_X], .@mob[UMOB_Y];
+		if (.@mob != 31492 && .@mob != 31495)
+			return;
+		.@gid = killedgid;	// the killer's: everybody else's is whatever they killed last
+		.@charred = strpos(getunitname(.@gid), "Charred ") == 0;
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			attachrid .@aids[.@i];
+			if (.@mob == 31492) {	// a Soulcap that had puffed itself up
+				if (@blow == .@gid)
+					callfunc "F_Spores";
+				continue;
+			}
+			if (!.@charred || checkquest(91020) != 1 || A1Roots >= 8)
+				continue;
+			A1Roots++;
+			dispbottom "Charred Blazeroots beaten: " + A1Roots + " of 8.", 0xFFAA66;
+			if (A1Roots == 8)
+				questinfo_refresh;
+		}
 		return;
 	}
-	if (.Asleep == .@fire)
+	if (.@map$ != "a1_ember03" || (.@mob != 31491 && .@mob != 31496))
 		return;
-	.Asleep = .@fire;
-	.Mode = .@mob[UMOB_MODE];
-	setunitdata .@fire, UMOB_DMGIMMUNE, 1;
-	setunitdata .@fire, UMOB_MODE, .Mode & ~(MD_CANATTACK | MD_CANMOVE | MD_AGGRESSIVE | MD_CASTSENSORIDLE);
+	// An Unfinished is worth something cold, and something else when it's finished
+	.@wet = getvariableofnpc(getd(".Wet" + killedgid), "EmberCrater") > gettimetick(2);
+	.@done = !.@wet && getunitname(killedgid) == (.@mob == 31491 ? "Finished Einherjar" : "Finished Archer");
+	if (!.@wet && !.@done)
+		return;
+	if (.@wet)
+		callfunc "F_QuestCount", .@aids, getarg(5), 91125, "A1Quenched", 5, "Quench the Unfinished",
+			"Return to Tova (40, 46).", "F_EmberMarks";
+	else
+		callfunc "F_QuestCount", .@aids, getarg(5), 91131, "A1Overdone", 10, "Overdone", "Return to Tova (40, 46).",
+			"F_EmberMarks";
 	return;
-
-S_Cold:
-	.Awake = 0;
-	.Asleep = 0;
-	for (.@k = 0; .@k < 3; .@k++) {
-		$@EmberFed[.@k] = false;
-		setnpcdisplay "Furnace Mouth#ef" + .@k, 4_ENERGY_BLACK;
-	}
-	return;
-
-// S_Shield <x>, <y>: Brandr stands with everybody on his last task (91113), or who had him stay, and lends them his
-// guard.
-S_Shield:
-	.@n = getareaunits(BL_PC, .Map$, getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		attachrid .@aids[.@i];
-		if (Hp && (checkquest(91113) == 1 || A1Brandr == 1)) {
-			sc_start SC_ASSUMPTIO, 8000, 3;
-			dispbottom "Brandr steps in front of you with half a shield. It's the good half.", 0xFFAA66;
-		}
-		detachrid;
-	}
-	return;
-
-// OnFed: a furnace mouth has been fed. The third one wakes the Heartfire.
-OnFed:
-	for (.@k = 0; .@k < 3; .@k++) {
-		if ($@EmberFed[.@k])
-			.@fed++;
-	}
-	if (.@fed < 3) {
-		mapannounce .Map$, "A furnace mouth catches. " + .@fed + " of 3 lit.", bc_map, 0xFF8844;
-		end;
-	}
-	.Awake = gettimetick(2) + .WakesFor;
-	.Shield = 0;
-	setunitdata .Asleep, UMOB_DMGIMMUNE, 0;
-	setunitdata .Asleep, UMOB_MODE, .Mode;
-	mapannounce .Map$, "All three mouths are burning. In the middle of the crater, the Heartfire opens " +
-		"its eyes.", bc_map, 0xFF4422;
-	soundeffectall "earth_quake.wav", 0, .Map$;
-	end;
 }
 
-// The three furnace mouths: each takes 10 Forge Heartcoal, from anybody. Brandr feeds one a day for those who had him
-// stay.
--	script	FurnaceMouth	-1,{
-	.@k = atoi(charat(strnpcinfo(2), 2));
-	mes "[Furnace Mouth]";
-	if ($@EmberFed[.@k]) {
-		mes "^777777It's burning, and it sounds pleased about it.^000000";
-		close;
-	}
-	if (!$@EmberHeart) {
-		mes "^777777Cold. Whatever was at the end of this pipe is gone. You can hear it coming back, though, very " +
-			"slowly, like water filling a bath.^000000";
-		close;
-	}
-	mes "^777777A stone mouth as wide as a cart, choked with ash. It'd take 10 " + getitemname(60178) + " to get it " +
-		"going. There are three of these, and they all feed the same fire.^000000";
-	next;
-	.@have = callfunc("F_Have", 60178);
-	.@brandr = A1Brandr == 1 && A1BrandrDay != gettime(DT_YYYYMMDD);
-	switch (select("Feed it 10 " + getitemname(60178) + " (you have " + .@have + ")",
-		.@brandr ? "Let Brandr do it" : "", "Leave it")) {
-	case 1:
-		if (.@have < 10) {
-			mes "[Furnace Mouth]";
-			mes "^777777That isn't enough to warm your hands.^000000";
-			close;
-		}
-		if ($@EmberFed[.@k])
-			close;
-		callfunc "F_Take", 60178, 10;
-		break;
-	case 2:
-		if ($@EmberFed[.@k])
-			close;
-		A1BrandrDay = gettime(DT_YYYYMMDD);
-		mes "[Brandr]";
-		mes "Stand back. I know where she liked it lit.";
-		break;
-	case 3:
-		close;
-	}
-	$@EmberFed[.@k] = true;
-	setnpcdisplay strnpcinfo(3), 4_BONFIRE;
-	specialeffect EF_FIREPILLARBOMB;
-	donpcevent "EmberCrater::OnFed";
-	close;
-
-OnInit:
-	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91113) == 1 && checkquest(91113, HUNTING) != 2 && " +
-			"$@EmberHeart && !$@EmberFed[" + charat(strnpcinfo(2), 2) + "]";
-	end;
-}
-a1_ember03,34,143,4	duplicate(FurnaceMouth)	Furnace Mouth#ef0	4_ENERGY_BLACK
-a1_ember03,175,215,4	duplicate(FurnaceMouth)	Furnace Mouth#ef1	4_ENERGY_BLACK
-a1_ember03,202,65,4	duplicate(FurnaceMouth)	Furnace Mouth#ef2	4_ENERGY_BLACK
-
-// The cold vents, where the breath can't reach. The first four have the forge's marks on the wall (91112): A1Marks has
-// a bit for each.
--	script	ColdVent	-1,{
-	.@k = atoi(charat(strnpcinfo(2), 2) + charat(strnpcinfo(2), 3));
-	if (.@k > 3 || checkquest(91112) != 1) {
-		dispbottom "Cold air comes up out of a crack in the rock. The forge's breath doesn't reach in here.", 0x88CCFF;
-		end;
-	}
-	mes "[Maker's Mark]";
-	mes "^777777" + .Mark$[.@k] + "^000000";
-	if (!(A1Marks & 1 << .@k)) {
-		A1Marks |= 1 << .@k;
+// F_Temper: another second with the walking fire for Brandr's plate (91111), for the attached player. @temper counts.
+function	script	F_Temper	{
+	@temper++;
+	if (@temper == 40) {
+		A1Temper = 1;
 		questinfo_refresh;
-		mes "(" + callfunc("F_BitCount", A1Marks) + " of 4 marks read)";
-	}
-	callfunc "F_ClueNotes", 97002, A1Marks == 15;
-	close;
-
-OnInit:
-	setarray .Mark$, "Cut into the rock with a chisel, very neat: \"On the rack, in order: Sten, Egil, Ragnar, " +
-		"Halvard.\"",
-		"\"First on the rack. Finished. Sent up. Broke his sword on the first day.\"",
-		"\"Second on the rack. Finished. Sent up, came back, finished again.\" Then, smaller: \"Third one cracked in " +
-			"the water. Melted down.\"",
-		"\"Last on the rack. Chest, head and one arm. She says hurry. I say you can't hurry an arm.\"";
-	if (strnpcinfo(2) != "") {
-		.@k = atoi(charat(strnpcinfo(2), 2) + charat(strnpcinfo(2), 3));
-		getmapxy .@m$, $@EmberVentX[.@k], $@EmberVentY[.@k], BL_NPC, strnpcinfo(3);
-		$@EmberVents = max($@EmberVents, .@k + 1);
-		if (.@k < 4)
-			questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91112) == 1 && !(A1Marks & " + (1 << .@k) + ")";
-	}
-	end;
+		dispbottom "The plate's gone the color of a plum. It's tempered. Take it back to Brandr.", 0xFFAA66;
+	} else if (@temper % 10 == 0)
+		dispbottom "The plate's heating through: " + @temper + " of 40 seconds.", 0xFFAA66;
+	return;
 }
-a1_ember03,36,168,4	duplicate(ColdVent)	Cold Vent#cv0	4_ENERGY_BLUE
-a1_ember03,144,230,4	duplicate(ColdVent)	Cold Vent#cv1	4_ENERGY_BLUE
-a1_ember03,230,119,4	duplicate(ColdVent)	Cold Vent#cv2	4_ENERGY_BLUE
-a1_ember03,143,89,4	duplicate(ColdVent)	Cold Vent#cv3	4_ENERGY_BLUE
-a1_ember03,95,35,4	duplicate(ColdVent)	Cold Vent#cv4	4_ENERGY_BLUE
-a1_ember03,34,99,4	duplicate(ColdVent)	Cold Vent#cv5	4_ENERGY_BLUE
-a1_ember03,65,207,4	duplicate(ColdVent)	Cold Vent#cv6	4_ENERGY_BLUE
-a1_ember03,102,227,4	duplicate(ColdVent)	Cold Vent#cv7	4_ENERGY_BLUE
-a1_ember03,207,195,4	duplicate(ColdVent)	Cold Vent#cv8	4_ENERGY_BLUE
-a1_ember03,225,165,4	duplicate(ColdVent)	Cold Vent#cv9	4_ENERGY_BLUE
-a1_ember03,222,89,4	duplicate(ColdVent)	Cold Vent#cv10	4_ENERGY_BLUE
-a1_ember03,185,45,4	duplicate(ColdVent)	Cold Vent#cv11	4_ENERGY_BLUE
-a1_ember03,89,115,4	duplicate(ColdVent)	Cold Vent#cv12	4_ENERGY_BLUE
-a1_ember03,106,166,4	duplicate(ColdVent)	Cold Vent#cv13	4_ENERGY_BLUE
-a1_ember03,139,173,4	duplicate(ColdVent)	Cold Vent#cv14	4_ENERGY_BLUE
-a1_ember03,172,141,4	duplicate(ColdVent)	Cold Vent#cv15	4_ENERGY_BLUE
-a1_ember03,170,114,4	duplicate(ColdVent)	Cold Vent#cv16	4_ENERGY_BLUE
-
-// Where the breath shows, between the vents.
-a1_ember03,84,57,0	script	#efire0	HIDDEN_NPC,{
-	end;
-}
-a1_ember03,59,82,0	duplicate(#efire0)	#efire1	HIDDEN_NPC
-a1_ember03,45,115,0	duplicate(#efire0)	#efire2	HIDDEN_NPC
-a1_ember03,44,130,0	duplicate(#efire0)	#efire3	HIDDEN_NPC
-a1_ember03,47,154,0	duplicate(#efire0)	#efire4	HIDDEN_NPC
-a1_ember03,64,185,0	duplicate(#efire0)	#efire5	HIDDEN_NPC
-a1_ember03,87,204,0	duplicate(#efire0)	#efire6	HIDDEN_NPC
-a1_ember03,118,215,0	duplicate(#efire0)	#efire7	HIDDEN_NPC
-a1_ember03,157,212,0	duplicate(#efire0)	#efire8	HIDDEN_NPC
-a1_ember03,181,200,0	duplicate(#efire0)	#efire9	HIDDEN_NPC
-a1_ember03,204,173,0	duplicate(#efire0)	#efire10	HIDDEN_NPC
-a1_ember03,215,142,0	duplicate(#efire0)	#efire11	HIDDEN_NPC
-a1_ember03,213,109,0	duplicate(#efire0)	#efire12	HIDDEN_NPC
-a1_ember03,201,82,0	duplicate(#efire0)	#efire13	HIDDEN_NPC
-a1_ember03,185,64,0	duplicate(#efire0)	#efire14	HIDDEN_NPC
-a1_ember03,168,53,0	duplicate(#efire0)	#efire15	HIDDEN_NPC
-a1_ember03,84,101,0	duplicate(#efire0)	#efire16	HIDDEN_NPC
-a1_ember03,76,124,0	duplicate(#efire0)	#efire17	HIDDEN_NPC
-a1_ember03,91,168,0	duplicate(#efire0)	#efire18	HIDDEN_NPC
-a1_ember03,121,183,0	duplicate(#efire0)	#efire19	HIDDEN_NPC
-a1_ember03,169,168,0	duplicate(#efire0)	#efire20	HIDDEN_NPC
-a1_ember03,184,132,0	duplicate(#efire0)	#efire21	HIDDEN_NPC
-a1_ember03,173,97,0	duplicate(#efire0)	#efire22	HIDDEN_NPC
-a1_ember03,36,133,0	duplicate(#efire0)	#efire23	HIDDEN_NPC
-a1_ember03,165,217,0	duplicate(#efire0)	#efire24	HIDDEN_NPC
-a1_ember03,206,75,0	duplicate(#efire0)	#efire25	HIDDEN_NPC
 
 //===== Finishing Brandr =====================================
 // Brandr, one of the Einherjar who fell with the forge, woke before she finished him and kept his wits. Five tasks for

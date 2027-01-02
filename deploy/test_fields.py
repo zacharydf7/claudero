@@ -28,7 +28,7 @@ SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['
          'a1_fild07': ('adderstone', ['$@GulchWarm', '$@GulchFire']),
          'a1_fild08': ('mirefen', ['.Drum', '.Route', '.Ambush']),
          'a1_dun03': ('moonlit_hollows', ['.Route']), 'a1_dun04': ('moonlit_hollows', ['.Lantern']),
-         'a1_ember01': ('emberfall', ['.Home']),
+         'a1_ember01': ('ember_road', ['.Home']),
          'a2_fild01': ('sunscorch', ['.Glint']), 'a2_hive02': ('burrow', ['.Water']), 'a2_glass01': ('glassfall', ['.']),
          'a3_root01': ('rootdeep', ['$@RootHole', '$@RootFree']), 'a3_root02': ('rootdeep', ['.Vein']),
          'a3_nest': ('grotto', ['$@Captive', '$@Dig', '$@EggWalk', '.Egg', '.End', '.Mid', '.Mouth']),

@@ -1043,7 +1043,7 @@ OnInit:
 	callsub S_Card, 63183, 104, 3, 5, 8, 10, 13, 30, 2, 3, 5, 6, 8, 8, 1, 2, 3, 4, 5, 95, 1, 2, 3, 4, 5;	// Emberweaver Card
 	callsub S_Card, 63184, 56, 2, 3, 5, 6, 8, 85, 2, 3, 5, 6, 8, 13, 2, 3, 5, 6, 8, 16, 1, 2, 3, 4, 5;	// Cinderdrop Card
 	callsub S_Card, 63185, 1, 1, 2, 3, 4, 4, 30, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5, 102, 2, 3, 5, 6, 8;	// Ashwing Card
-	callsub S_Card, 63186, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5, 138, 1000, 2000, 3000, 4000, 5000;	// Kindled Queen Card
+	callsub S_Card, 63186, 3, 1, 2, 3, 4, 4, 95, 2, 3, 5, 6, 8, 25, -1, -2, -3, -4, -5, 138, 1000, 2000, 3000, 4000, 5000;	// Kindled Regent Card
 	callsub S_Card, 63187, 6, 1, 2, 3, 3, 3, 14, 1, 2, 3, 3, 3, 16, 1, 2, 3, 3, 3;	// Heartfire Card
 	callsub S_Card, 63188, 28, 1, 2, 3, 4, 5, 33, 2, 3, 4, 5, 6, 8, 1, 2, 3, 4, 5;	// Glassback Crawler Card
 	callsub S_Card, 63189, 8, 1, 2, 3, 4, 5, 104, 2, 3, 5, 6, 8, 0, 1, 2, 3, 3, 3;	// Glassfire Salamander Card
@@ -1439,6 +1439,8 @@ OnInit:
 	callsub S_Card, 63603, 2, 1, 2, 3, 3, 3, 28, 2, 3, 5, 6, 8, 103, 1, 2, 3, 4, 5;	// Permafrost Beetle Card
 	callsub S_Card, 63604, 3, 1, 2, 3, 3, 3, 27, -1, -2, -3, -4, -5;	// Memory Raven Card
 	callsub S_Card, 63605, 14, 1, 2, 3, 4, 5, 16, 1, 2, 3, 4, 5, 8, 1, 2, 3, 4, 5;	// Valkyrie Queen Card
+	callsub S_Card, 63606, 13, 2, 3, 5, 6, 8, 54, 2, 4, 6, 8, 10, 66, 2, 4, 6, 8, 10, 143, 50, 100, 150, 200, 250;	// Crucible Slag Card
+	callsub S_Card, 63607, 5, 1, 2, 3, 3, 3, 18, 1, 2, 3, 4, 5, 20, 1, 2, 3, 4, 5;	// Skyglass Shard Card
 	callsub S_Card, 63786, 8, 2, 3, 4, 5, 6, 2, 1, 2, 2, 2, 2;	// Withered Willow Card
 	callsub S_Card, 63787, 83, 4, 7, 11, 14, 18, 7, 30, 60, 90, 120, 150;	// Lost Woodsman Card
 	callsub S_Card, 63788, 13, 2, 4, 6, 8, 10, 147, 150, 300, 450, 600, 750;	// Grave Spore Card

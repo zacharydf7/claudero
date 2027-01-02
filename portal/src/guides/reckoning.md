@@ -28,7 +28,7 @@ boss chooses them.
 | Thirst | Nobody uses items. They're locked until the fight ends. |
 | Frailty | The boss hits half again as hard. |
 | One Breath | Nobody falls. Being revived on the spot by Kaizel doesn't break it. |
-| Haste | Finish it in time: 40 seconds to 4 and a half minutes, by the boss's HP. |
+| Haste | Finish it in time: 45 seconds to 4 and a half minutes, by the boss's HP. |
 | Light | Nobody spends 5 seconds more than 9 cells from the lantern in the middle. |
 | Motion | Nobody stands on one spot for 5 seconds. |
 

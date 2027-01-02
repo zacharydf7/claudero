@@ -719,10 +719,10 @@ function	script	F_QuestChoice	{
 	return true;
 }
 
-// F_QuestRoom {<heaviest>}: whether the attached player has a free slot and room for the weight of the heaviest unique
-// or set item, or with <heaviest> true, that item's ID, for a check of several items at once. An item that doesn't
-// fit is lost, and with it the account's one F_QuestReward for that quest, so the quest givers won't take a finished
-// quest until there's room.
+// F_QuestRoom {<heaviest>}: whether the attached player has room for the heaviest unique or set item, and three more
+// free slots for the keys and the pages that come along, or with <heaviest> true, that item's ID, for a check of several
+// items at once. An item that doesn't fit is lost, and with it the account's one F_QuestReward for that quest, so the
+// quest givers won't take a finished quest until there's room.
 function	script	F_QuestRoom	{
 	// Looping over every unique and set item takes more jumps than one script run allows.
 	freeloop(1);
@@ -744,7 +744,7 @@ function	script	F_QuestRoom	{
 	}
 	if (getarg(0, 0))
 		return .@heaviest;
-	return checkweight(.@heaviest, 1);
+	return checkweight(.@heaviest, 1, 2601, 3);	// a Ring is light, and it doesn't stack
 }
 
 // @act {<act>}: how far the player has come in an act: the one they're in, or the act they name. Waypoints, map stars,
@@ -758,7 +758,7 @@ OnInit:
 	// How many main and side quests each act has, numbered from 1 (F_MainQuest), those that are gone (QuestsGone)
 	// included. deploy/test_act_quests.py checks them against db/import/quest_db.yml.
 	setarray .Main[1], 12, 4, 4, 4, 4, 29;
-	setarray .Side[1], 120, 70, 75, 77, 79, 24;
+	setarray .Side[1], 132, 70, 75, 77, 79, 24;
 	end;
 
 OnCommand:

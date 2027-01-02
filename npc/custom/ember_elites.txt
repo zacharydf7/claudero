@@ -1,0 +1,119 @@
+//===== Emberfall's elites ===================================
+//= Emberfall's elite trait (#352): every elite is Smoldering. Once it has lost half of its HP, it glows for 2 seconds
+//= and then bursts into flames around it, and where it falls, the ground burns for a while. It gives everyone who
+//= helped one more of the map's common material, as Act 5's do (act5_elites.txt).
+//============================================================
+
+-	script	Smoldering	-1,{
+OnInit:
+	setarray $@SmolderMaps$, "a1_ember01", "a1_ember02", "a1_ember03";
+	setarray $@SmolderGoods, 60401, 60403, 60953;	// Smoldering Hide, Soulfire Spore, Crucible Dross
+	.Reach = 3;
+	.Hurts = 14;
+	// Where the last ones fell (Smolder#sm<map>0 to 2): .PatchEnds[<map> * .Patches + <patch>] is until when it burns
+	.Patches = 3;
+	.PatchStays = 10;
+	.PatchHurts = 4;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	freeloop(1);
+	.Now = gettimetick(2);
+	for (.@m = 0; .@m < getarraysize($@SmolderMaps$); .@m++) {
+		if (!getmapusers($@SmolderMaps$[.@m]))
+			continue;
+		callsub S_Map, $@SmolderMaps$[.@m];
+		for (.@k = .@m * .Patches; .@k < (.@m + 1) * .Patches; .@k++)
+			if (.PatchEnds[.@k])
+				callsub S_Patch, .@k, $@SmolderMaps$[.@m];
+	}
+	end;
+
+// S_Map <map>: a second of its elites. .Glows<GID> is when one bursts, and -1 once it has.
+S_Map:
+	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_ELITE] != 1 || .@mob[UMOB_HP] <= 0)
+			continue;
+		if (callfunc("F_EliteName", .@gid, "Smoldering"))
+			setd ".Glows" + .@gid, 0;
+		.@at = getd(".Glows" + .@gid);
+		if (.@at < 0 || .@mob[UMOB_HP] * 2 > .@mob[UMOB_MAXHP])
+			continue;
+		if (!.@at) {
+			setd ".Glows" + .@gid, .Now + 2;
+			unittalk .@gid, getunitname(.@gid) + " : *glows, all the way through*";
+			specialeffect EF_FIREHIT, AREA, .@gid;
+		} else if (.Now >= .@at) {
+			setd ".Glows" + .@gid, -1;
+			specialeffect EF_FIREPILLARBOMB, AREA, .@gid;
+			callfunc "F_Burst", getarg(0), .@mob[UMOB_X], .@mob[UMOB_Y], .Reach, .Hurts,
+				"It had been waiting to do that. When a Smoldering elite glows, get " + (.Reach + 1) +
+				" cells away, or finish it first.";
+		}
+	}
+	return;
+
+// S_Patch <patch>, <map>: a second of the burning ground where one fell
+S_Patch:
+	.@id = getnpcid(0, "Smolder#sm" + getarg(0));
+	if (.Now >= .PatchEnds[getarg(0)]) {
+		.PatchEnds[getarg(0)] = 0;
+		lightground .@id;
+		return;
+	}
+	.@x = .PatchX[getarg(0)];
+	.@y = .PatchY[getarg(0)];
+	.@n = getareaunits(BL_PC, getarg(1), .@x - 2, .@y - 2, .@x + 2, .@y + 2, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@px, .@py, BL_PC;
+		if (Hp > 0 && litground(.@id, .@px, .@py)) {
+			specialeffect2 EF_FIREHIT;
+			percentheal -.PatchHurts, 0;
+		}
+		detachrid;
+	}
+	return;
+
+// One fell at $@SmolderX, $@SmolderY on the map $@SmolderMap (F_SmolderKill).
+OnFell:
+	.Last[$@SmolderMap] = (.Last[$@SmolderMap] + 1) % .Patches;
+	.@k = $@SmolderMap * .Patches + .Last[$@SmolderMap];
+	.PatchX[.@k] = $@SmolderX;
+	.PatchY[.@k] = $@SmolderY;
+	.PatchEnds[.@k] = gettimetick(2) + .PatchStays;
+	lightground getnpcid(0, "Smolder#sm" + .@k), $@SmolderX, $@SmolderY, 2, 0, 360, UNT_FIREWALK;
+	end;
+}
+
+// Where they fell, three to a map
+a1_ember01,1,1,0	script	Smolder#sm0	HIDDEN_NPC,{
+	end;
+}
+a1_ember01,1,1,0	duplicate(Smolder#sm0)	Smolder#sm1	HIDDEN_NPC
+a1_ember01,1,1,0	duplicate(Smolder#sm0)	Smolder#sm2	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(Smolder#sm0)	Smolder#sm3	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(Smolder#sm0)	Smolder#sm4	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(Smolder#sm0)	Smolder#sm5	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Smolder#sm0)	Smolder#sm6	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Smolder#sm0)	Smolder#sm7	HIDDEN_NPC
+a1_ember03,1,1,0	duplicate(Smolder#sm0)	Smolder#sm8	HIDDEN_NPC
+
+// F_SmolderKill (a kill hook, killhook.txt): what it was carrying goes to everybody who helped, and the ground burns.
+function	script	F_SmolderKill	{
+	.@k = inarray($@SmolderMaps$, strcharinfo(3));
+	if (getarg(3) != 1 || .@k < 0)
+		return;
+	$@SmolderMap = .@k;
+	$@SmolderX = getarg(1);
+	$@SmolderY = getarg(2);
+	donpcevent "Smoldering::OnFell";
+	callfunc "F_EliteGood", $@SmolderGoods[.@k], getarg(4), getarg(5);
+	return;
+}

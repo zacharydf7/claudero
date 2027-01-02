@@ -1,0 +1,1184 @@
+//===== Embers from the Sky ==================================
+//= The people and the quests of Emberfall (ember_road.txt, ember_hollow.txt, ember_crater.txt, #352), for characters
+//= who have finished The Chooser of the Slain in the Hall of the Slain:
+//= - Embers from the Sky in six parts: Firebreak (91121) from Sigrun, or from her herald when she keeps the Hall, The
+//=   Trail (91122) and Into the Dark (91123) from Oswin the road warden, The Swarm's Heart (91124) from Perrin the
+//=   scout, and Quench the Unfinished (91125) and The Heart of the Forge (91126) from Tova the smith.
+//= - Oswin's Runaway Hares (91127) and The Weaver's Nests (91128), Perrin's Spore Samples (91129) and Relight the Pools
+//=   (91130), and Tova's Overdone (91131) and Grounded (91132).
+//= Oswin and Tova also make things. F_EmberMarks marks what the quests are about and shows the people only some see.
+//= #EmberLegacy's bits keep which quests have given Legacy XP (1 is Finishing Brandr, in emberfall.txt).
+//============================================================
+
+//===== The Road =============================================
+// Whoever has come down from the Hall: Sigrun herself, or her herald when she keeps it (A5Throne 1). That's Hrist, when
+// she was spared in the temple (A5Sister 1), and otherwise Hild.
+a1_ember01,66,284,5	script	Sigrun#er	4_CH1_GRAY_VALKYRIE,{
+	callfunc "F_EmberHerald", "Sigrun";
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95075) == 2 && checkquest(91121) == -1";
+	end;
+}
+a1_ember01,66,284,5	duplicate(Sigrun#er)	Hrist#er	4_F_VALKYRIE
+a1_ember01,66,284,5	duplicate(Sigrun#er)	Hild#er	20611
+
+// F_EmberHerald: what they have to say
+function	script	F_EmberHerald	{
+	.@who$ = strnpcinfo(1);
+	mes "[" + .@who$ + "]";
+	if (checkquest(91126) == 2) {
+		if (.@who$ == "Sigrun")
+			mes "I've been counting. That forge was as long as a street. What you put out was as big as a cart. " +
+				"^777777She looks up, and not at anything.^000000 I'm no good with numbers. Tell me that I'm no " +
+				"good with numbers.";
+		else
+			mes "I told her that it's out. She asked how much of it. ^777777" + .@who$ + " looks up, and not at " +
+				"anything.^000000 I said that I'd ask you.";
+		close;
+	}
+	if (checkquest(91121) == 2) {
+		mes "He's ^0000FFopen^000000, he told me. There's a door, and there isn't a wall on either side of it, and " +
+			"he went around behind it and ^0000FFunlocked^000000 it for me. Go and do what he says.";
+		close;
+	}
+	if (checkquest(91121) == 1) {
+		mes "Three gaps, around the cottage in the west. Take ^0000FFslag^000000 out of the heaps that the " +
+			"^0000FFSlagback Beetles^000000 leave. Three at most, or you'll be walking on your knees.";
+		mes "^777777(Closed: " + callfunc("F_BitCount", A1Breaks) + " of 3. You carry " + @slag + ".)^000000";
+		close;
+	}
+	switch (.@who$ == "Sigrun" ? 0 : .@who$ == "Hrist" ? 1 : 2) {
+	case 0:
+		mes "It's one of ours. ^777777She hasn't said hello. She's holding her spear as if somebody had handed it to " +
+			"her.^000000 The ember. I said that it wasn't. I went and looked, and there's a maker's mark on it.";
+		next;
+		mes "[Sigrun]";
+		mes "When the Queen went down, the first time, the ^0000FFforge^000000 came apart. Not the one that you " +
+			"walked through. The big one, under it, that made the fire. And a piece of it came down here, on " +
+			"somebody's ^0000FFroad^000000.";
+		break;
+	case 1:
+		mes "Sigrun sent me. She keeps the chair, so I do the stairs. ^777777Hrist has the lantern with her. It " +
+			"hasn't shaken once since you came up.^000000 It's one of ours, she says. The ember. There's a maker's " +
+			"mark on it.";
+		next;
+		mes "[Hrist]";
+		mes "The forge came apart when the Queen went down the first time. The one that made the fire, under the " +
+			"hall. I carried four thousand people past it, and I never once asked what it ^0000FFstood on^000000. It " +
+			"was standing over a road.";
+		break;
+	default:
+		mes "Are you the one? She said, \"You'll know them, they'll be standing closer to it than anybody should.\" " +
+			"I'm ^0000FFHild^000000. I'm her herald. ^777777She tries out how that sounds, and she likes it.^000000";
+		next;
+		mes "[Hild]";
+		mes "Sigrun can't come. She has the chair to mind, and there was a man at the door who wanted to know " +
+			"whether we have ^0000FFsoup^000000. So I came. It's one of ours. The piece that fell on this road. " +
+			"There's a maker's mark on it.";
+		break;
+	}
+	next;
+	mes "[" + .@who$ + "]";
+	mes "So it's ours to put out. But first: there's a ^0000FFman^000000, in the cottage in the west, and the fire's " +
+		"on its way to him, and he won't leave. I told him that it's coming. He said that he's ^0000FFopen^000000.";
+	mes "Slag doesn't burn. It has already. The beetles leave heaps of it, and there are ^0000FFthree gaps^000000 " +
+		"that he hasn't filled. I'd carry it myself, but I'm told that I make people nervous.";
+	mes "^777777(" + callfunc("F_PowerLine", 104, 106) + ")^000000";
+	next;
+	if (select("I'll close them:Not now") == 2)
+		close;
+	A1Breaks = 0;
+	setquest 91121;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "[" + .@who$ + "]";
+	mes "Tell him that you're from the ^0000FFcouncil^000000. I don't know what that is. He asked me whether I was.";
+	close;
+}
+
+// F_SlagTaken: whether the attached player takes a Slagback Beetle's slag along for Firebreak (@slag, three at most)
+function	script	F_SlagTaken	{
+	if (checkquest(91121) != 1 || A1Breaks == 7) {
+		dispbottom "A heap of slag, ticking while it cools. No fire gets past it.", 0xFFAA66;
+		return false;
+	}
+	if (@slag + callfunc("F_BitCount", A1Breaks) >= 3) {
+		dispbottom "You have all that you need. Take it to the gaps around the cottage.", 0xFFAA66;
+		return false;
+	}
+	@slag++;
+	specialeffect2 EF_EARTHHIT;
+	dispbottom "Firebreak: you pick up a slab of it. It's only hot. (" + @slag + " carried, " +
+		callfunc("F_BitCount", A1Breaks) + " of 3 gaps closed)", 0xFFE0A0;
+	callfunc "F_EmberMarks";
+	return true;
+}
+
+// The three gaps in Oswin's firebreak (A1Breaks has a bit for each)
+a1_ember01,92,224,4	script	Gap#eb0	4_ENERGY_RED,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91121) != 1 || A1Breaks & 1 << .@k)
+		close;
+	mes "^777777Somebody has raked a line around the cottage, down to the stones. Here it stops. There's a rake " +
+		"lying in it, and half of it is charcoal.^000000";
+	if (!@slag) {
+		mes "^777777(You need ^0000FFslag^777777 from a beetle's heap.)^000000";
+		close;
+	}
+	next;
+	if (select("Put the slag down:Leave it") == 2)
+		close;
+	@slag--;
+	A1Breaks |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A1Breaks);
+	specialeffect EF_HEAVENSDRIVE;
+	dispbottom "Firebreak: " + .@n + " of 3 gaps closed." + (.@n == 3 ? " Tell the man in the cottage (76, 194)." : ""),
+		0xFFE0A0;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91121) == 1 && @slag && !(A1Breaks & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_ember01,74,224,4	duplicate(Gap#eb0)	Gap#eb1	4_ENERGY_RED
+a1_ember01,66,184,4	duplicate(Gap#eb0)	Gap#eb2	4_ENERGY_RED
+
+a1_ember01,76,194,5	script	Oswin	4_M_TUFFOLD,{
+	mes "[Oswin]";
+	if (checkquest(95075) != 2) {
+		mes "Shut. There's a fire on. Come back when you've been up the mountain and come down again.";
+		close;
+	}
+	if (checkquest(91121) != 2) {
+		if (checkquest(91121) == 1 && A1Breaks == 7)
+			callsub S_Breaks;
+		mes "Mind the door. ^777777There's a door. It's standing in its frame, and its frame is standing in some " +
+			"ash.^000000 Oswin. Road warden. We're open. There's no beds, and there's no roof, and there's no soup, " +
+			"because of the kitchen.";
+		mes checkquest(91121) == 1 ? "If that's for my ^0000FFfirebreak^000000, it goes in the gaps. Two north of " +
+			"here, and one south." : "There's a lady with wings by the way in. She says it's hers, all this. I said " +
+			"she'd want to sign for it.";
+		close;
+	}
+	if (checkquest(91122) == 1 && A1Shards)
+		callsub S_Trail;
+	mes "Mind the door. ^777777There's a path worn through the ash, from the door to where the counter was.^000000";
+	switch (select(checkquest(91123) == 2 ? "" : "Embers from the Sky",
+		checkquest(91127) == 2 ? "" : "Runaway Hares", checkquest(91128) == 2 ? "" : "The Weaver's Nests",
+		"Have something made", "Leave")) {
+	case 1:
+		callsub S_Next;
+	case 2:
+		callsub S_Hares;
+	case 3:
+		callsub S_Nests;
+	case 4:
+		mes "[Oswin]";
+		mes "I walked this road forty years in the same boots. Then it caught fire, and I thought: right. ^777777He " +
+			"shows you his feet. They aren't smoking. Everything around them is.^000000 Bring me what walks around " +
+			"in it, and I'll make you some.";
+		next;
+		.@g = callfunc("F_TradeFor", "Oswin", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Oswin]";
+		mes "No charge. It says so on the sign. ^777777There isn't a sign. (It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	default:
+		close;
+	}
+
+S_Next:
+	mes "[Oswin]";
+	if (checkquest(91122) == -1) {
+		mes "Before it all burned I saw it come down. Everybody did. Nobody watched where the ^0000FFbits^000000 " +
+			"went. I did. That's the job. It came over the ridge, and it dropped them in a line, neat as you please, " +
+			"like a man with a hole in his pocket.";
+		mes "The first one's by the hole in the north, where it bounced. Pick that up, and the next one lights up. " +
+			"They do that, for each other. But only while it's ^0000FFwarm^000000, and it's warm for a minute and a " +
+			"half.";
+		next;
+		mes "[Oswin]";
+		mes "^0000FFFive^000000 more, each one farther down the road than the last. I'd like to know where it's " +
+			"pointing. I have a feeling about where it's pointing.";
+		next;
+		if (select("I'll follow it:Not now") == 2)
+			close;
+		A1Shards = false;
+		setquest 91122;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "[Oswin]";
+		mes "If it goes cold on you, go back to the first. It doesn't mind.";
+		close;
+	}
+	if (checkquest(91122) == 1) {
+		mes "The first one's in the north, at ^0000FF116, 236^000000. Then five more, in a minute and a half. They " +
+			"light up when it's their turn, and they're on your map.";
+		close;
+	}
+	if (checkquest(91123) == -1)
+		callsub S_Dark;
+	mes "He's in the ^0000FFhollow^000000, in the south of it, as far in as it goes (143, 38). He can't find his way " +
+		"in the dark. Nobody can. So ^0000FFbring some light^000000. What the Kindleflies leave behind is the only " +
+		"kind that comes along with you. On the way out there's a pool or two, and the fire that walks.";
+	close;
+
+S_Breaks:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	completequest 91121;
+	getexp 560000, 460000;
+	getitem 60006, 8;	// Shard Dust
+	getitem 60003, 2;	// Ascension Shard
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "^777777You both watch it come. It comes through the trees as if it were late for something, and it gets to " +
+		"the line, and it looks left, and it looks right. And then it goes around.^000000";
+	next;
+	mes "[Oswin]";
+	mes "Well. ^777777He shuts the door, and then he opens it again.^000000 That's the first thing around here " +
+		"that's gone ^0000FFaround^000000. Everybody else goes straight through. Have a seat. I mean, don't. There " +
+		"isn't one.";
+	close;
+
+S_Trail:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	completequest 91122;
+	getexp 560000, 460000;
+	getitem 60005, 1;	// Radiant Shard
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "^777777You put six pieces of star-iron on what used to be the counter. He lines them up with one finger. " +
+		"They turn, all of them, a little, like a dog's ears.^000000";
+	mes "^0000FFEast^000000. And down. That's the hollow. ^777777He doesn't say anything for a bit.^000000 I had a " +
+		"guest who went into the hollow.";
+	next;
+	callsub S_Dark;
+
+S_Dark:
+	mes "[Oswin]";
+	mes "^0000FFPerrin^000000. A scout. He draws maps. He sat right there, and he had the soup, when there was soup, " +
+		"and he said, \"I'll be back for breakfast.\" That was nine breakfasts ago. I've kept him an egg.";
+	mes "It's dark in there. It isn't night. It's just that nobody has told it. You see as far as your feet, unless " +
+		"there's something lit.";
+	next;
+	mes "[Oswin]";
+	mes "He'll be where he always says you go if you're lost: ^0000FFas far south as it goes^000000, with your back " +
+		"to a wall. If you find him, keep him ^0000FFin the light^000000. He won't walk out of it. He's very brave. " +
+		"He just doesn't like not seeing his hands.";
+	next;
+	if (select("I'll bring him out:Not now") == 2)
+		close;
+	A1Perrin = A1PerrinAt = 0;
+	setquest 91123;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "[Oswin]";
+	mes "Tell him it's still warm. ^777777He puts his hand flat on the egg.^000000 It is, you know.";
+	close;
+
+S_Hares:
+	mes "[Oswin]";
+	if (checkquest(91127) == 1 && A1Hares >= 5) {
+		callfunc "F_SideDone", 91127, "#EmberLegacy", 2, 150, "Runaway Hares";
+		callfunc "F_GetUnique", 61892;	// Oswin's Fire Cloak
+		getexp 620000, 520000;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "^777777He takes them one by one, by the scruff, and he puts them down behind the door. They stay there. " +
+			"It's a good door.^000000";
+		mes "They were here before I was, or their grandmothers were. They've just caught fire. That's no reason to " +
+			"leave home. Have the cloak. I have another one. I don't, but I never go out.";
+		close;
+	}
+	if (checkquest(91127) == -1) {
+		mes "I had ^0000FFhares^000000. Out back. They weren't mine, they only ate my cabbages. And now they're " +
+			"smoking, and they bolt at anything, and one of these days one's going to bolt the ^0000FFwrong " +
+			"way^000000.";
+		mes "They hop off when you get close. ^0000FFThree times^000000, and then they're out of breath, and they " +
+			"sit. That's when you pick one up. By the scruff.";
+		mes "^777777(" + callfunc("F_PowerLine", 104, 106) + ")^000000";
+		next;
+		if (select("I'll catch them:Not now") == 2)
+			close;
+		A1Hares = 0;
+		setquest 91127;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "[Oswin]";
+	}
+	mes "^0000FFFive^000000. They'll be somewhere around here, north and south of the cottage. ^777777(Done: " +
+		A1Hares +
+		" of 5.)^000000";
+	close;
+
+S_Nests:
+	mes "[Oswin]";
+	if (checkquest(91128) == 1 && A1Nests == 15) {
+		callfunc "F_SideDone", 91128, "#EmberLegacy", 4, 150, "The Weaver's Nests";
+		callfunc "F_GetUnique", 61893;	// Emberweave Gloves
+		getexp 620000, 520000;
+		getitem 60022, 1;	// Bronze Key
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "You smell of spider. ^777777He says it as if it were a medal.^000000 My wife made gloves out of that, " +
+			"before. You'd burn your hands on anything else, and then you'd put those on, and you could pick up a " +
+			"kettle.";
+		mes "She's at her sister's. She said that she'd come home when it ^0000FFstopped^000000. So take them. I " +
+			"can't look at them without picking something up.";
+		close;
+	}
+	if (checkquest(91128) == -1) {
+		mes "There's a ^0000FFspider^000000 in the northeast, in the clearing. She used to be about so big. " +
+			"^777777He shows you. Then he remembers, and he has to stand up to show you the rest.^000000 She's built " +
+			"^0000FFfour nests^000000 around hers, and when those hatch, I'm closing.";
+		mes "Take my torch. But she's strung ^0000FFwebs^000000 around each of them, and they ^0000FFturn^000000, " +
+			"with one gap. Walk in with the gap. If one gets you, you'll stand there for a bit, and the torch goes " +
+			"out.";
+		mes "^777777(" + callfunc("F_PowerLine", 104, 107) + ")^000000";
+		next;
+		if (select("I'll burn them:Not now") == 2)
+			close;
+		A1Nests = 0;
+		setquest 91128;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "[Oswin]";
+	}
+	mes "Four nests, in the ^0000FFnortheast^000000, around the big one. Follow the gap in. ^777777(Burned: " +
+		callfunc("F_BitCount", A1Nests) + " of 4.)^000000";
+	close;
+
+OnInit:
+	// The Emberworn set: Smoldering Hide, Slag Chitin and Blazeroot Fiber, and the Weaver's, the Tusker's and the
+	// Regent's own
+	setarray .Gear, 62319, 62320, 62321;
+	setarray .Recipe$, "60401 30 60949 2", "60402 30 60948 3", "60405 30 60950 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91121) == 1 && A1Breaks == 7";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91121) == 2 && checkquest(91122) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91122) == 1 && A1Shards";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91122) == 2 && checkquest(91123) == -1";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91127) == 1 && A1Hares >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91128) == 1 && A1Nests == 15";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91121) == 2 && (checkquest(91127) == -1 || checkquest(91128) == " +
+		"-1)";
+	end;
+}
+
+// The trail of the falling star: the first shard is always there for whoever follows it, and each of the others once
+// it's their turn (@trail is how many they have, and @trailends until when it's warm).
+a1_ember01,116,236,4	script	Star-Iron Shard#et0	4_ENERGY_YELLOW,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91122) != 1 || A1Shards || .@k != (@trail < 6 ? @trail : 0))
+		end;
+	if (!.@k)
+		@trailends = gettimetick(2) + 90;
+	@trail++;
+	specialeffect EF_REFINEOK;
+	if (@trail < 6) {
+		dispbottom "The Trail: " + (.@k ? .@k + " of 5" : "it's warm, and something down the road answers") + ". " +
+			(@trailends - gettimetick(2)) + " seconds left.", 0xFFE0A0;
+	} else {
+		A1Shards = true;
+		@trail = 0;
+		dispbottom "The Trail: all of them, and they're all pulling the same way. Show Oswin (76, 194).", 0xFFE0A0;
+		questinfo_refresh;
+	}
+	callfunc "F_EmberMarks";
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_ember01,146,226,4	duplicate(Star-Iron Shard#et0)	Star-Iron Shard#et1	4_ENERGY_YELLOW
+a1_ember01,150,196,4	duplicate(Star-Iron Shard#et0)	Star-Iron Shard#et2	4_ENERGY_YELLOW
+a1_ember01,184,138,4	duplicate(Star-Iron Shard#et0)	Star-Iron Shard#et3	4_ENERGY_YELLOW
+a1_ember01,206,142,4	duplicate(Star-Iron Shard#et0)	Star-Iron Shard#et4	4_ENERGY_YELLOW
+a1_ember01,246,128,4	duplicate(Star-Iron Shard#et0)	Star-Iron Shard#et5	4_ENERGY_YELLOW
+
+// F_EmberTrail: a second on the Road for the attached player: whether the trail has gone cold
+function	script	F_EmberTrail	{
+	if (!@trail || gettimetick(2) < @trailends)
+		return;
+	@trail = 0;
+	dispbottom "The trail's gone cold. Start again at the first shard (116, 236). You know the way now.", 0xFFAA66;
+	callfunc "F_EmberMarks";
+	return;
+}
+
+// The hares around Oswin's cottage. One hops away from whoever wants to catch it, three times, and then it sits for a
+// while. .Hops[] are those it has done, .Sits[] until when it sits, and .Gone[] when a caught one is back.
+-	script	SingedHares	-1,{
+OnInit:
+	.Map$ = "a1_ember01";
+	setarray .HareX, 60, 48, 66, 70, 56, 52;
+	setarray .HareY, 160, 171, 140, 232, 214, 150;
+	.Hares = 6;
+	.NoPuff = 3;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.Now = gettimetick(2);
+	for (.@k = 0; .@k < .Hares; .@k++) {
+		.@name$ = "Singed Hare#eo" + .@k;
+		if (.Gone[.@k]) {
+			if (.Now < .Gone[.@k])
+				continue;
+			.Gone[.@k] = .Hops[.@k] = .Sits[.@k] = 0;
+			movenpc .@name$, .HareX[.@k], .HareY[.@k];
+			cloakoffnpc .@name$;
+		}
+		if (.Now < .Sits[.@k])
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_NPC, .@name$;
+		callsub S_Hop, .@k, .@name$, .@x, .@y;
+	}
+	end;
+
+// S_Hop <hare>, <name>, <x>, <y>
+S_Hop:
+	.@n = getareaunits(BL_PC, .Map$, getarg(2) - 4, getarg(3) - 4, getarg(2) + 4, getarg(3) + 4, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91127, .@cid) == 1 && getvar(A1Hares, .@cid) < 5)
+			.@from = .@aids[.@i];
+	}
+	if (!.@from)
+		return;
+	if (.Hops[getarg(0)] >= .NoPuff) {
+		.Hops[getarg(0)] = 0;
+		.Sits[getarg(0)] = .Now + 7;
+		npctalk "*flops down, and smokes a little*", getarg(1);
+		return;
+	}
+	getmapxy .@m$, .@px, .@py, BL_PC, .@from;
+	for (.@i = 0; .@i < 20; .@i++) {
+		.@tx = getarg(2) + rand(-7, 7);
+		.@ty = getarg(3) + rand(-7, 7);
+		if (distance(.@tx, .@ty, .@px, .@py) < 6 || distance(.@tx, .@ty, .HareX[getarg(0)], .HareY[getarg(0)]) > 14)
+			continue;
+		if (!checkcell(.Map$, .@tx, .@ty, cell_chkpass))
+			continue;
+		npcspeed 90, getarg(1);
+		npcwalkto .@tx, .@ty, getarg(1);
+		.Hops[getarg(0)]++;
+		return;
+	}
+	.Hops[getarg(0)]++;	// it's in a corner
+	return;
+
+OnCaught:
+	.Gone[$@HareCaught] = gettimetick(2) + 20;
+	cloakonnpc "Singed Hare#eo" + $@HareCaught;
+	end;
+}
+
+a1_ember01,60,160,4	script	Singed Hare#eo0	30854,{
+	if (checkquest(91127) != 1 || A1Hares >= 5) {
+		dispbottom "It looks at you with one eye. The ear on that side is smoking.", 0xFFAA66;
+		end;
+	}
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (distance(.@x, .@y, .@px, .@py) > 2 || getvariableofnpc(.Gone[.@k], "SingedHares"))
+		end;
+	$@HareCaught = .@k;
+	donpcevent "SingedHares::OnCaught";
+	A1Hares++;
+	dispbottom "Runaway Hares: " + A1Hares + " of 5." + (A1Hares == 5 ? " Take them to Oswin (76, 194)." :
+		" By the scruff. It sighs."), 0xFFE0A0;
+	if (A1Hares == 5) {
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+	}
+	end;
+}
+a1_ember01,48,171,4	duplicate(Singed Hare#eo0)	Singed Hare#eo1	30854
+a1_ember01,66,140,4	duplicate(Singed Hare#eo0)	Singed Hare#eo2	30854
+a1_ember01,70,232,4	duplicate(Singed Hare#eo0)	Singed Hare#eo3	30854
+a1_ember01,56,214,4	duplicate(Singed Hare#eo0)	Singed Hare#eo4	30854
+a1_ember01,52,150,4	duplicate(Singed Hare#eo0)	Singed Hare#eo5	30854
+
+// The Emberweaver's four other nests (A1Nests has a bit for each). Webs turn around each one while somebody who has to
+// burn it is close, with one gap.
+-	script	WebNests	-1,{
+OnInit:
+	.Map$ = "a1_ember01";
+	setarray .NestX, 232, 280, 264, 236;
+	setarray .NestY, 276, 270, 252, 262;
+	.Reach = 4;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	.Turn++;
+	for (.@k = 0; .@k < 4; .@k++)
+		callsub S_Nest, .@k, getnpcid(0, "Web Nest#eo" + .@k);
+	end;
+
+// S_Nest <nest>, <its GID>
+S_Nest:
+	.@n = getareaunits(BL_PC, .Map$, .NestX[getarg(0)] - 12, .NestY[getarg(0)] - 12, .NestX[getarg(0)] + 12,
+		.NestY[getarg(0)] + 12, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(91128, .@cid) != 1 || getvar(A1Nests, .@cid) & 1 << getarg(0))
+			continue;
+		.@any = true;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+		if (!.Spun[getarg(0)] || isdead(.@aids[.@i]) || !litground(getarg(1), .@x, .@y))
+			continue;
+		if (gettimetick(2) < getvar(@webbed, .@cid))
+			continue;
+		set @webbed, gettimetick(2) + 5, .@cid;
+		sc_start SC_ANKLE, 2000, 0, 10000, SCSTART_NOTICKDEF, .@aids[.@i];
+		dispbottom "You're stuck, and the torch is out. Wait for the gap, and walk in with it.", 0xFFAA66, .@cid;
+	}
+	.@gap = .Turn / 2 % 8 * 45;	// it moves on every other second
+	if (.@any && (!.Spun[getarg(0)] || .Turn % 2 == 0))
+		lightground getarg(1), .NestX[getarg(0)], .NestY[getarg(0)], .Reach, .@gap + 90, .@gap + 360, UNT_SPIDERWEB;
+	else if (!.@any && .Spun[getarg(0)])
+		lightground getarg(1);
+	.Spun[getarg(0)] = .@any;
+	return;
+}
+
+a1_ember01,232,276,4	script	Web Nest#eo0	4_ENERGY_WHITE,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(91128) != 1 || A1Nests & 1 << .@k)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	getmapxy .@m$, .@px, .@py, BL_PC;
+	if (distance(.@x, .@y, .@px, .@py) > 2 || gettimetick(2) < @webbed) {
+		dispbottom gettimetick(2) < @webbed ? "The torch is out. It catches again in a few seconds." :
+			"Get closer, and mind the webs.", 0xFFAA66;
+		end;
+	}
+	A1Nests |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A1Nests);
+	specialeffect EF_FIREPILLARBOMB;
+	dispbottom "The Weaver's Nests: " + .@n + " of 4." + (.@n == 4 ? " Return to Oswin (76, 194)." : ""), 0xFFE0A0;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91128) == 1 && !(A1Nests & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_ember01,280,270,4	duplicate(Web Nest#eo0)	Web Nest#eo1	4_ENERGY_WHITE
+a1_ember01,264,252,4	duplicate(Web Nest#eo0)	Web Nest#eo2	4_ENERGY_WHITE
+a1_ember01,236,262,4	duplicate(Web Nest#eo0)	Web Nest#eo3	4_ENERGY_WHITE
+
+//===== The Hollow ===========================================
+// Perrin, where he waited for somebody with a light. From there S_Scouts (ember_hollow.txt) walks him home.
+a1_ember02,143,38,4	script	Perrin#eh0	4_M_NOVELIST,{
+	if (checkquest(91123) != 1 || A1Perrin)
+		close;
+	mes "[Perrin]";
+	mes "^777777He's sitting with his back against the rock. He has a map on his knees, and it's quite a good one, " +
+		"up to here.^000000 Is that a ^0000FFlight^000000? Is that a real one?";
+	if (!@emberlit) {
+		mes "...No. ^777777You can hear him sit down again.^000000";
+		mes "^777777(He won't go anywhere without a light. Kill a ^0000FFKindlefly^777777, and walk through what it " +
+			"leaves.)^000000";
+		close;
+	}
+	next;
+	mes "[Perrin]";
+	mes "It's two hundred and six steps to the last thing that I could see. I counted. I've been back and forth over " +
+		"them, so that I wouldn't lose them. ^777777He folds the map up, very small, and he puts it in his " +
+		"boot.^000000";
+	mes "I'm not afraid of the dark. I just like to know ^0000FFwhere I've put myself^000000.";
+	next;
+	if (select("Stay close. We're leaving.:In a minute") == 2)
+		close;
+	A1Perrin = 1;
+	A1PerrinAt = 143038;
+	cloakonnpcself strnpcinfo(3);
+	dispbottom "Into the Dark: Perrin follows you while you have a light. Take him to the camp in the east (361, 205).",
+		0xFFE0A0;
+	callfunc "F_EmberMarks";
+	close2;
+	doevent "EmberHollow::OnPerrin";
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// At Scout Eir's camp, once he's out
+a1_ember02,361,205,3	script	Perrin#eh1	4_M_NOVELIST,{
+	mes "[Perrin]";
+	if (checkquest(91123) == 1 && A1Perrin == 2)
+		callsub S_Out;
+	if (checkquest(91124) == 1 && checkquest(91124, HUNTING) == 2)
+		callsub S_Regent;
+	mes checkquest(91124) == 2 ? "It's lighter, isn't it? It isn't. I checked. But it's ^0000FFquieter^000000." :
+		"I'm putting it all in. The dark bits, too. They're most of it.";
+	switch (select(checkquest(91124) == 2 ? "" : "Embers from the Sky", checkquest(91129) == 2 ? "" : "Spore Samples",
+		checkquest(91130) == 2 ? "" : "Relight the Pools", "Leave")) {
+	case 1:
+		mes "[Perrin]";
+		if (checkquest(91124) == -1)
+			callsub S_Court;
+		mes "The ^0000FFKindled Regent^000000, on the north bank of the big pool, in the west (104, 199). If she " +
+			"isn't there, put your hand in the ^0000FFembers^000000 that she sleeps on.";
+		close;
+	case 2:
+		callsub S_Spores;
+	case 3:
+		callsub S_Pools;
+	default:
+		close;
+	}
+
+S_Out:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	completequest 91123;
+	getexp 560000, 460000;
+	getitem 60006, 8;	// Shard Dust
+	getitem 60003, 2;	// Ascension Shard
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "Four hundred and eleven. I'd have been at it for a ^0000FFyear^000000. ^777777He's looking at his hands. He " +
+		"seems to be very glad about them.^000000";
+	mes "An ^0000FFegg^000000? He kept me an egg? ^777777He has to go and look at a tree for a moment.^000000";
+	next;
+	callsub S_Court;
+
+S_Court:
+	mes "[Perrin]";
+	mes "I can tell you where it went. The star. I sat in there for nine days, and there was nothing to look at but " +
+		"^0000FFflies^000000. And they all go the same way. To the big pool, and around it, and around " +
+		"^0000FFher^000000.";
+	mes "There's one that's been sleeping on a piece of it. You should see the size of her. They treat her as if she " +
+		"were somebody, and now she thinks so, too. I call her the ^0000FFRegent^000000. It seemed polite.";
+	next;
+	mes "[Perrin]";
+	mes "Her swarm's in the way, but every one that you put out makes her ^0000FFfaster^000000. When she opens her " +
+		"hands, get off whatever lights up. And when she breathes in, she takes all the light that there is, and " +
+		"it's dark for a bit. I ^0000FFdidn't^000000 care for that.";
+	mes "And when it gets bad for her, there are three of her. Only the real one leaves a glow where she walks.";
+	mes "^777777(" + callfunc("F_PowerLine", 105, 108) + ")^000000";
+	next;
+	if (select("I'll go and see her:Not now") == 2)
+		close;
+	setquest 91124;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "[Perrin]";
+	mes "I'll be here. I've put a stick in the ground, and I'm standing next to it.";
+	close;
+
+S_Regent:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	completequest 91124;
+	getexp 900000, 750000;
+	getitem 60005, 1;	// Radiant Shard
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "^777777He wants to know everything, and he writes it down. How tall. How many steps across. Whether she " +
+		"said anything.^000000 \"^0000FFWhich?^000000\" ^777777He looks at it for a while.^000000 I'll put that in " +
+		"small.";
+	next;
+	mes "[Perrin]";
+	mes "Now look. All of this runs ^0000FFdown^000000. The stream, the slag, the lot. Into the cleft by the big " +
+		"pool. There's a ^0000FFsmith^000000 down there, of all people. She walked through here last week with a " +
+		"hammer and a sandwich. ^0000FFTova^000000. I told her that it's on fire, and she said, \"I should hope so.\"";
+	mes "^777777(The cleft in the southwest leads down to Forgefall Crater, once Scout Ylva knows where the fire " +
+		"fell.)^000000";
+	close;
+
+S_Spores:
+	mes "[Perrin]";
+	if (checkquest(91129) == 1 && A1Spores >= 5) {
+		callfunc "F_SideDone", 91129, "#EmberLegacy", 8, 150, "Spore Samples";
+		callfunc "F_GetUnique", 61894;	// Perrin's Spore Mask
+		getexp 620000, 520000;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "^777777He holds each one up to the light, and then he holds his breath, and then he writes down a " +
+			"number.^000000 They ^0000FFaim^000000. Did you see? They breathe in, and they wait for you to come " +
+			"closer. I don't think that they did that before.";
+		mes "You should have my mask. I've been wearing it the whole time, and I've only just noticed that I'm " +
+			"outdoors.";
+		close;
+	}
+	if (checkquest(91129) == -1) {
+		mes "The ^0000FFSoulcaps^000000. Somebody has to write down how far the spores go, and I got as far as " +
+			"\"far.\" I need some that were hit while they were ^0000FFpuffed up^000000. Afterward there's nothing " +
+			"in them.";
+		mes "So: wait until one puffs itself up, and hit it ^0000FFthen^000000. And be somewhere else when it goes " +
+			"off. If it gets you, it's no good to me. It'll have bits of you in it.";
+		mes "^777777(" + callfunc("F_PowerLine", 104, 107) + ")^000000";
+		next;
+		if (select("I'll get some:Not now") == 2)
+			close;
+		A1Spores = 0;
+		setquest 91129;
+		questinfo_refresh;
+		mes "[Perrin]";
+	}
+	mes "^0000FFFive^000000, from anywhere in here. ^777777(Done: " + A1Spores + " of 5.)^000000";
+	close;
+
+S_Pools:
+	mes "[Perrin]";
+	if (checkquest(91130) == 1 && A1Pools == 15) {
+		callfunc "F_SideDone", 91130, "#EmberLegacy", 16, 150, "Relight the Pools";
+		getexp 620000, 520000;
+		getitem 60022, 1;	// Bronze Key
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "I can see them from here. All four. ^777777You can't. He's looking at the map.^000000 That's two " +
+			"hundred steps that somebody doesn't have to count.";
+		mes "Let me show you how I fold it. It's the same with a light, really. You don't hold it. You hold your " +
+			"hand ^0000FFaround^000000 it. ^777777(From now on your Kindle-lights last 45 seconds.)^000000";
+		close;
+	}
+	if (checkquest(91130) == -1) {
+		mes "There are four ^0000FFpools^000000 that have gone out. They've only forgotten. If somebody took them a " +
+			"good bit of light, all at once, I think they'd remember.";
+		mes "^0000FFThree^000000 Kindle-lights. Fewer, and it only hisses. They last half a minute, so get them " +
+			"close by, and then walk quickly. The pools are on your map.";
+		mes "^777777(" + callfunc("F_PowerLine", 104, 107) + ")^000000";
+		next;
+		if (select("I'll light them:Not now") == 2)
+			close;
+		A1Pools = 0;
+		setquest 91130;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "[Perrin]";
+	}
+	mes "Three lights at once, and then into the pool. ^777777(Lit: " + callfunc("F_BitCount", A1Pools) + " of " +
+		"4.)^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91123) == 1 && A1Perrin == 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91123) == 2 && checkquest(91124) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91124) == 1 && checkquest(91124, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91129) == 1 && A1Spores >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91130) == 1 && A1Pools == 15";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(91123) == 2 && (checkquest(91129) == -1 || checkquest(91130) == " +
+		"-1)";
+	end;
+}
+
+// The Regent's bed of embers. She comes back to whoever a quest sends to her.
+a1_ember02,104,202,4	script	Bed of Embers#eh	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31502, 104, 199, checkquest(91124) == 1 && checkquest(91124, HUNTING) != 2, "^777777A " +
+		"heap of embers, with a hollow in the middle that's just her size. It's still warm.^000000", "The Kindled " +
+		"Regent comes to see who's in her bed.",
+		"Put your hand in";
+}
+
+// The four pools that have gone out (A1Pools has a bit for each). One burns for ten minutes, for everybody
+// (.Relit[] in ember_hollow.txt).
+a1_ember02,312,132,4	script	Dim Pool#eh0	4_ENERGY_BLACK,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (getvariableofnpc(.Relit[.@k], "EmberHollow") > gettimetick(2) && (checkquest(91130) != 1 || A1Pools &
+		1 << .@k)) {
+		dispbottom "It remembers. It'll be a while before it forgets again.", 0xFFE0A0;
+		end;
+	}
+	if (getstatus(SC_KINDLED, 1) < 3) {
+		dispbottom "A pool that has gone out. Three Kindle-lights at once might do it. You have " +
+			getstatus(SC_KINDLED, 1) + ".", 0xFFAA66;
+		end;
+	}
+	sc_end SC_KINDLED;
+	$@DimPool = .@k;
+	donpcevent "EmberHollow::OnRelit";
+	specialeffect EF_LIGHTSPHERE;
+	dispbottom "The light goes in, and it goes around, and the whole pool comes up.", 0xFFE0A0;
+	if (checkquest(91130) != 1 || A1Pools & 1 << .@k)
+		end;
+	A1Pools |= 1 << .@k;
+	.@n = callfunc("F_BitCount", A1Pools);
+	dispbottom "Relight the Pools: " + .@n + " of 4." + (.@n == 4 ? " Return to Perrin (361, 205)." : ""), 0xFFE0A0;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	end;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(91130) == 1 && !(A1Pools & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a1_ember02,234,140,4	duplicate(Dim Pool#eh0)	Dim Pool#eh1	4_ENERGY_BLACK
+a1_ember02,166,250,4	duplicate(Dim Pool#eh0)	Dim Pool#eh2	4_ENERGY_BLACK
+a1_ember02,76,84,4	duplicate(Dim Pool#eh0)	Dim Pool#eh3	4_ENERGY_BLACK
+
+// F_Kindle: the attached player picks up what a Kindlefly left: another light (SC_KINDLED, three at most), and as much
+// time for all of them. Perrin's fold makes it last longer (#EmberLegacy's bit 16).
+function	script	F_Kindle	{
+	.@has = min(3, getstatus(SC_KINDLED, 1) + 1);
+	sc_end SC_KINDLED;
+	sc_start SC_KINDLED, #EmberLegacy & 16 ? 45000 : 30000, .@has, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF;
+	specialeffect2 EF_BLESSING;
+	return;
+}
+
+//===== The Crater ===========================================
+a1_ember03,40,46,5	script	Tova	4_F_KHWOMAN,{
+	mes "[Tova]";
+	if (checkquest(95075) != 2) {
+		mes "Hot, isn't it? ^777777She doesn't look around. She's listening to a wall.^000000 Come back when you " +
+			"know whose this is. I don't like to explain it twice.";
+		close;
+	}
+	if (checkquest(91125) == 1 && A1Quenched >= 5)
+		callsub S_Quenched;
+	if (checkquest(91126) == 1 && checkquest(91126, HUNTING) == 2)
+		callsub S_Heart;
+	mes checkquest(91126) == 2 ? "It rings, now. Before, it only ^0000FFhummed^000000." : "Mind your eyebrows.";
+	switch (select(checkquest(91126) == 2 ? "" : "Embers from the Sky", checkquest(91131) == 2 ? "" : "Overdone",
+		checkquest(91132) == 2 ? "" : "Grounded", checkquest(91126) == 2 ? "Work the star-iron" : "", "Leave")) {
+	case 1:
+		mes "[Tova]";
+		if (checkquest(91124) != 2) {
+			mes "There's a scout in the hollow who's lost, and a man on the road who's on fire. See to them first. " +
+				"This'll still be hot.";
+			close;
+		}
+		if (checkquest(91125) == -1)
+			callsub S_Water;
+		if (checkquest(91125) == 1) {
+			mes "Lead one of the ^0000FFUnfinished^000000 to a ^0000FFcold vent^000000. Blue lights, all around the " +
+				"ring. Within 3 cells, and it hisses. Then beat it, before it dries. ^777777(Done: " + A1Quenched +
+				" of 5.)^000000";
+			close;
+		}
+		if (checkquest(91126) == -1)
+			callsub S_Mouths;
+		mes "Three ^0000FFfurnace mouths^000000, west, north and southeast. Hold my spark to each of them, and the " +
+			"^0000FFHeartfire^000000 gets up. If there's nothing there to get up, blow on its ^0000FFbed^000000, in " +
+			"the middle (130, 138).";
+		close;
+	case 2:
+		callsub S_Overdone;
+	case 3:
+		callsub S_Grounded;
+	case 4:
+		mes "[Tova]";
+		mes "Two sorts of smith up there. One sort hits it until it does as it's told. The other sort asks what it " +
+			"used to be. ^777777She knocks on a nugget, and holds it to her ear.^000000 Bring me enough of it.";
+		next;
+		.@g = callfunc("F_TradeFor", "Tova", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Tova]";
+		mes "Don't thank me. It wanted to. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		close;
+	}
+
+S_Water:
+	mes "^0000FFTova^000000. I do horseshoes, and hinges, and once a bell. I heard it come down, from nine miles " +
+		"off, and I thought: that's ^0000FFiron^000000. I've never heard iron like it. So I brought lunch.";
+	mes "And then one of ^0000FFthem^000000 got up, and looked at me, with half a face. And it waited. As if I had " +
+		"the other half in my apron.";
+	next;
+	mes "[Tova]";
+	mes "It beats. Have you felt it? Every ^0000FF45 seconds^000000. And each time, they're a bit more " +
+		"^0000FFdone^000000. They get harder, and they hit harder. Five beats, and there's nothing left to finish.";
+	mes "I want to look at some that are ^0000FFcold^000000. You know what a quench is? In the water, all at once, " +
+		"and it stays what it is. Those ^0000FFblue vents^000000 would do.";
+	next;
+	mes "[Tova]";
+	mes "And don't stand on a ^0000FFspoke^000000 when it beats. Where they cross the ring, they burn. And on " +
+		"every other beat it breathes out, and then you want to be at a vent ^0000FFyourself^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 106, 109) + ")^000000";
+	next;
+	if (select("I'll quench some:Not now") == 2)
+		close;
+	A1Quenched = 0;
+	setquest 91125;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "[Tova]";
+	mes "Five. Try not to break the faces. I'd like to see whether they look the same.";
+	close;
+
+S_Quenched:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	completequest 91125;
+	getexp 900000, 750000;
+	getitem 60006, 8;	// Shard Dust
+	getitem 60003, 2;	// Ascension Shard
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "^777777She has five helmets in a row. She hasn't touched them. She has put a bit of her lunch next to " +
+		"each.^000000 They don't. Look the same. This one had a ^0000FFbeard^000000 coming.";
+	mes "It isn't making soldiers. It never got told that it can stop. It's only got ^0000FFone thing^000000 that it " +
+		"knows, and nobody's come to say \"that's enough.\"";
+	next;
+	callsub S_Mouths;
+
+S_Mouths:
+	mes "[Tova]";
+	mes "It's in the middle: the ^0000FFHeartfire^000000. And it's asleep, if you can call it that, and you can't do " +
+		"anything to a fire that's asleep. You have to let it ^0000FFbreathe^000000 first. There are three mouths.";
+	mes "They take a lot of coal. But I have a ^0000FFspark^000000, from the first fire I ever lit, and they like " +
+		"it. I don't know why. Hold it to each of them.";
+	next;
+	mes "[Tova]";
+	mes "When it beats, there's a ring, and the ring has ^0000FFone gap^000000. There are four basins in there, with " +
+		"a ^0000FFquench stone^000000 in each: carry it close, and it goes in by itself. And near the " +
+		"end, the whole room burns, except around ^0000FFone basin^000000, and it isn't the same one for long. Keep " +
+		"up with it.";
+	mes "^777777(" + callfunc("F_PowerLine", 108, 112) + ")^000000";
+	next;
+	if (select("I'll tell it that's enough:Not now") == 2)
+		close;
+	setquest 91126;
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	mes "[Tova]";
+	mes "Be kind about it. ^777777She thinks.^000000 And be quick about it.";
+	close;
+
+S_Heart:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	mes "^777777It fits in her two hands. It was as big as a cart, and now it's a lump, and it's gray, and it's " +
+		"warm.^000000 There. There. That's ^0000FFenough^000000. ^777777She isn't talking to you.^000000";
+	next;
+	mes "[Tova]";
+	mes "^777777She turns it around, and then she turns it around again, and she runs her thumb along one " +
+		"side.^000000 Look at this. Round, and round, and round, and here it's ^0000FFstraight^000000.";
+	mes "That's a break. Somebody's forge was a lot bigger than this. ^777777She looks up, at where it came from, " +
+		"and then along the sky, as if there were a road there.^000000 So where's the ^0000FFrest^000000?";
+	next;
+	mes "[Tova]";
+	mes "Well. That part's done. I can ^0000FFwork^000000 it. Bring me star-iron, and I'll show you what it wanted " +
+		"to be. And have something from what fell off.";
+	next;
+	// What's made for level 105 is no use to somebody who isn't past 99.
+	if (BaseLevel > 99)
+		.@chose = callfunc("F_QuestChoice", 91126, 100, 105);
+	else
+		.@chose = callfunc("F_QuestChoice", 91126, 93, 99);
+	if (!.@chose)
+		close;
+	completequest 91126;
+	getexp 1200000, 1000000;
+	callfunc "F_AreaLegacy", "#EmberLegacy", 32, 1000, "Embers from the Sky";
+	callfunc "F_EmberMarks";
+	questinfo_refresh;
+	close;
+
+S_Overdone:
+	mes "[Tova]";
+	if (checkquest(91131) == 1 && A1Overdone >= 10) {
+		callfunc "F_SideDone", 91131, "#EmberLegacy", 64, 200, "Overdone";
+		callfunc "F_GetUnique", 61895;	// Tova's Quench Tongs
+		getexp 900000, 750000;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "^777777She knocks on one. It doesn't ring. It doesn't do anything.^000000 See? Hard all the way " +
+			"through. You could stand it in a field for a thousand years. What a ^0000FFwaste^000000.";
+		mes "Have my tongs. I'm done with the long ones. I keep picking things up by ^0000FFhand^000000.";
+		close;
+	}
+	if (checkquest(91131) == -1) {
+		mes "You can leave a thing in the fire too long. Anybody'll tell you that. I want to know what they're like " +
+			"when they're ^0000FFdone^000000. Right through. Five beats, that takes.";
+		mes "So find one that's been left alone. They're called ^0000FFFinished^000000 then, and you'll see why. " +
+			"They have half again as much of everything... no. A quarter. It only feels like half.";
+		mes "^777777(" + callfunc("F_PowerLine", 107, 110) + ")^000000";
+		next;
+		if (select("I'll find some:Not now") == 2)
+			close;
+		A1Overdone = 0;
+		setquest 91131;
+		questinfo_refresh;
+		mes "[Tova]";
+	}
+	mes "^0000FFTen^000000 that have lived through five beats, Einherjar or Archers. Stay away from the vents with " +
+		"them, or you start again with that one. The Heartfire pulls up ^0000FFfinished^000000 ones, too. " +
+		"^777777(Done: " +
+		A1Overdone + " of 10.)^000000";
+	close;
+
+S_Grounded:
+	mes "[Tova]";
+	if (checkquest(91132) == 1 && A1Grounded >= 3) {
+		callfunc "F_SideDone", 91132, "#EmberLegacy", 128, 200, "Grounded";
+		getexp 900000, 750000;
+		getitem 60023, 1;	// Silver Key
+		achievementcomplete 290043;	// the title Forgefallen
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "^777777She has a hand in her hair, and it comes out gray. She looks at it, and then at you, and you're " +
+			"gray, too, all over.^000000 Well. You look as if you'd been ^0000FFmade^000000 here.";
+		mes "^777777(A new title: Forgefallen.)^000000";
+		close;
+	}
+	if (checkquest(91132) == -1) {
+		mes "There's a thing that goes around the ^0000FFrim^000000. Around and around, with its mouth open. It's " +
+			"eating the ash. I don't mind that. It's that it ^0000FFflaps^000000, and then the ash is in my lunch.";
+		mes "Bring it down. ^0000FFShoot^000000 it, or stand where it can see you, and ^0000FFdon't move^000000. It " +
+			"can't help itself. And when it's hurt it goes up again, so do it again.";
+		mes "^777777(" + callfunc("F_PowerLine", 105, 108) + ")^000000";
+		next;
+		if (select("I'll bring it down:Not now") == 2)
+			close;
+		A1Grounded = 0;
+		setquest 91132;
+		callfunc "F_EmberMarks";
+		questinfo_refresh;
+		mes "[Tova]";
+	}
+	mes "^0000FFThree times^000000, and it'll think about it. It flies all the way around, so wait for it. If " +
+		"there's nothing up there, there's a ^0000FFperch^000000 in the northeast (203, 183). Whistle. ^777777(Done: " +
+		A1Grounded +
+		" of 3.)^000000";
+	close;
+
+OnInit:
+	// Star-Iron Cores, and what the Crucible Slags, the Ashwing and the Skyglass Shards leave
+	setarray .Gear, 61896, 61897;
+	setarray .Recipe$, "60952 4 60953 40", "60952 2 60951 4 60954 40";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91124) == 2 && checkquest(91125) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91125) == 1 && A1Quenched >= 5";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(91125) == 2 && checkquest(91126) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(91126) == 1 && checkquest(91126, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91131) == 1 && A1Overdone >= 10";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(91132) == 1 && A1Grounded >= 3";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95075) == 2 && (checkquest(91131) == -1 || checkquest(91132) == " +
+		"-1)";
+	end;
+}
+
+// The Ashwing's perch. It comes back to whoever has Grounded.
+a1_ember03,203,183,4	script	Ash-Covered Perch#ec	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31501, 201, 176, checkquest(91132) == 1 && A1Grounded < 3, "^777777A ledge, white with " +
+		"ash. There are marks on it, as if somebody had dragged a harrow over it, and then sat down.^000000", "The " +
+		"Ashwing comes to see who's whistling.",
+		"Whistle";
+}
+
+//===== Counts and marks =====================================
+// F_Spores: a Soulcap was hit while it was puffed up, and the spores missed the attached player (act4_blows.txt, and
+// F_EmberKill in emberfall.txt).
+function	script	F_Spores	{
+	setarray .@me, playerattached();
+	callfunc "F_QuestCount", .@me, 1, 91129, "A1Spores", 5, "Spore Samples", "Return to Perrin (361, 205).",
+		"F_EmberMarks";
+	return;
+}
+
+// F_EmberMarks: where the quests lead on the attached player's map, and the people and things only some see.
+function	script	F_EmberMarks	{
+	.@map$ = strcharinfo(3);
+	.@cid = getcharid(0);
+	.@on = checkquest(95075) == 2;
+	if (.@map$ == "a1_ember01") {
+		setarray .@who$, "Sigrun#er", "Hrist#er", "Hild#er";
+		.@is = A5Throne != 1 ? 0 : A5Sister == 1 ? 1 : 2;
+		for (.@k = 0; .@k < 3; .@k++) {
+			if (.@on && .@k == .@is)
+				cloakoffnpc .@who$[.@k], .@cid;
+			else
+				cloakonnpc .@who$[.@k], .@cid;
+		}
+		.@breaks = checkquest(91121) == 1;
+		for (.@k = 0; .@k < 3; .@k++) {
+			if (.@breaks && !(A1Breaks & 1 << .@k))
+				cloakoffnpc "Gap#eb" + .@k, .@cid;
+			else
+				cloakonnpc "Gap#eb" + .@k, .@cid;
+		}
+		callfunc "F_SpotMarks", "Gap#eb", 3, .@breaks && @slag ? ~A1Breaks : 0, 861, 0xFFE0A0;
+		.@slag = .@breaks && @slag + callfunc("F_BitCount", A1Breaks) < 3;
+		viewpoint .@slag ? 1 : 2, 148, 136, 864, 0xFFAA66;	// where the beetles are
+		viewpoint .@slag ? 1 : 2, 176, 176, 865, 0xFFAA66;
+		.@trail = checkquest(91122) == 1 && !A1Shards;
+		for (.@k = 0; .@k < 6; .@k++) {
+			if (.@trail && .@k == @trail)
+				cloakoffnpc "Star-Iron Shard#et" + .@k, .@cid;
+			else
+				cloakonnpc "Star-Iron Shard#et" + .@k, .@cid;
+		}
+		callfunc "F_SpotMarks", "Star-Iron Shard#et", 6, .@trail ? 1 << @trail : 0, 866, 0xFFFF88;
+		.@hares = checkquest(91127) == 1 && A1Hares < 5;
+		viewpoint .@hares ? 1 : 2, 58, 156, 872, 0xC8A0FF;
+		viewpoint .@hares ? 1 : 2, 62, 224, 873, 0xC8A0FF;
+		.@nests = checkquest(91128) == 1;
+		for (.@k = 0; .@k < 4; .@k++) {
+			if (.@nests && !(A1Nests & 1 << .@k))
+				cloakoffnpc "Web Nest#eo" + .@k, .@cid;
+			else
+				cloakonnpc "Web Nest#eo" + .@k, .@cid;
+		}
+		callfunc "F_SpotMarks", "Web Nest#eo", 4, .@nests ? ~A1Nests : 0, 874, 0xC8A0FF;
+	} else if (.@map$ == "a1_ember02") {
+		if (checkquest(91123) == 1 && !A1Perrin)
+			cloakoffnpc "Perrin#eh0", .@cid;
+		else
+			cloakonnpc "Perrin#eh0", .@cid;
+		if (checkquest(91123) == 2 || checkquest(91123) == 1 && A1Perrin == 2)
+			cloakoffnpc "Perrin#eh1", .@cid;
+		else
+			cloakonnpc "Perrin#eh1", .@cid;
+		viewpoint checkquest(91123) == 1 && !A1Perrin ? 1 : 2, 143, 38, 878, 0xFFE0A0;
+		viewpoint checkquest(91123) == 1 && A1Perrin ? 1 : 2, 361, 205, 879, 0xFFE0A0;
+		viewpoint checkquest(91124) == 1 && checkquest(91124, HUNTING) != 2 ? 1 : 2, 104, 199, 880, 0xFF9966;
+		callfunc "F_SpotMarks", "Dim Pool#eh", 4, checkquest(91130) == 1 ? ~A1Pools : 0, 881, 0xC8A0FF;
+	} else if (.@map$ == "a1_ember03") {
+		.@vents = checkquest(91125) == 1 && A1Quenched < 5;
+		callfunc "F_SpotMarks", "Cold Vent#cv", 17, .@vents ? ~0 : 0, 886, 0x88CCFF;
+		.@heart = checkquest(91126) == 1 && checkquest(91126, HUNTING) != 2;
+		callfunc "F_SpotMarks", "Furnace Mouth#ef", 3, .@heart ? ~0 : 0, 903, 0xFF9966;
+		viewpoint .@heart ? 1 : 2, 130, 138, 906, 0xFF9966;
+		viewpoint checkquest(91132) == 1 && A1Grounded < 3 ? 1 : 2, 203, 183, 907, 0xC8A0FF;
+	}
+	return;
+}

@@ -459,13 +459,19 @@ function	script	F_AllyPower	{
 	return;
 }
 
-// F_Burst <map>, <x>, <y>, <range>, <percent>, <text>: an attack that hits every living player within <range> cells of
-// the point for <percent> of their Max HP, and tells them why.
+// F_Burst <map>, <x>, <y>, <range>, <percent>, <text>{, <unit>}: an attack that hits every living player within <range>
+// cells of the point for <percent> of their Max HP, and tells them why. With <unit>, only whoever stands in its light.
 function	script	F_Burst	{
 	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
 		getarg(2) + getarg(3), .@aids);
-	for (.@i = 0; .@i < .@n; .@i++)
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (getarg(6, 0)) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (!litground(getarg(6), .@x, .@y))
+				continue;
+		}
 		callfunc "F_Struck", .@aids[.@i], getarg(4), getarg(5);
+	}
 	return;
 }
 

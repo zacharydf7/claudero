@@ -8374,6 +8374,71 @@ if (.@toughest) {
 	for (.@c = 0; .@c < .@inside; .@c++)
 		sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@circle[.@c];
 }''', exclusive=True, look=1473),
+    # Emberfall (npc/custom/ember_people.txt): Oswin gives the cloak for his hares and the gloves for the Weaver's nests,
+    # Perrin the mask for his spores, and Tova the tongs for what was left in the fire too long. She also makes the sword
+    # and the Gatling gun out of star-iron.
+    Unique(61892, "Oswin's Fire Cloak", 2501, 105, [], "He has another one. He doesn't, but he never goes out.",
+           fixed('garment', 'VIT', 'AGI') + [
+        ('Damage taken from Fire attacks -20%', 'bonus2 bSubEle,Ele_Fire,20;'),
+        ("When you're hit, a 10% chance that it catches fire: for 6 seconds ATK and MATK +15%, and damage taken from Fire "
+         'attacks -30%', 'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='for 10 seconds',
+        event='''bonus_script "{ bonus2 bSubEle,Ele_Fire,30; bonus bAtkRate,15; bonus bMatkRate,15; }",
+	6 + 4 * callfunc("F_UniqueStep", 61892), 1|8|1024, 1;
+specialeffect2 EF_FIREHIT;''', exclusive=True, look=20735),
+    Unique(61893, 'Emberweave Gloves', 2613, 105, [], 'You could pick up a kettle in these. She always did.',
+           fixed('accessory', 'DEX', 'INT') + [
+        ('ASPD +8%, cast time -8%', 'bonus bAspdRate,8; bonus bVariableCastrate,-8;'),
+        ('Each kill has a 20% chance to leave a web: up to 4 monsters within 3 cells are stuck for 4 seconds (not bosses)',
+         None),
+    ], step='up to 8 within 5 cells',
+        kill='''if (rand(100) < 20) {
+	.@wider = callfunc("F_UniqueStep", 61893);
+	.@caught = callfunc("F_UniqueFoes", .@x, .@y, 3 + 2 * .@wider, 4 + 4 * .@wider, 1, .@web, killedgid);
+	for (.@w = 0; .@w < .@caught; .@w++)
+		sc_start SC_STOP, 4000, 1, 10000, SCSTART_NONE, .@web[.@w];
+}''', exclusive=True, look=2604),
+    Unique(61894, "Perrin's Spore Mask", 2241, 105, [], 'It smells of nine days in the dark, and of soup.',
+           fixed('head', 'INT', 'VIT') + [
+        ("Poison, Sleep, Blind and Silence can't touch you", 'bonus2 bResEff,Eff_Poison,10000; '
+         'bonus2 bResEff,Eff_Sleep,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Silence,10000;'),
+        ("When you're hit, a 12% chance to breathe the spores out again: up to 5 monsters within 3 cells fall asleep for 4 "
+         'seconds, and you recover 6% of your HP and SP, at most once every 5 seconds',
+         'autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], step='every 3 seconds', event=ground(61894, 'sporesout', 5, 3, '''percentheal 6, 6;
+specialeffect2 EF_SLEEPATTACK;
+getmapxy .@map$, .@x, .@y;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, 0, .@gid);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@gid[.@i];'''), exclusive=True, look=5005),
+    Unique(61895, "Tova's Quench Tongs", 2613, 105, [], 'For whatever you should not be holding.',
+           fixed('accessory', 'STR', 'INT') + [
+        ('Damage against Fire monsters +10%', 'bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;'),
+        ('Every 12 kills, you quench your weapon: for 10 seconds ATK and MATK +12%, and 20% of DEF and MDEF is ignored',
+         None),
+    ], step='every 8 kills',
+        kill='''if (++@quenchkills >= 12 - 4 * callfunc("F_UniqueStep", 61895)) {
+	@quenchkills = 0;
+	bonus_script "{ bonus2 bIgnoreDefRaceRate,RC_All,20; bonus2 bIgnoreMdefRaceRate,RC_All,20; bonus bAtkRate,12; " +
+		"bonus bMatkRate,12; }", 10, 1|8|1024, 1;
+	specialeffect2 EF_SMOKE;
+	showscript "Quenched!", getcharid(3), SELF;
+}''', exclusive=True, look=1000827),
+    Unique(61896, 'The Straight Edge', 1129, 105, [], 'The only side of it that was ever straight. That is where it broke.',
+           fixed('weapon', 'STR', 'DEX') + [
+        ('Does full damage against every size', 'bonus bNoSizeFix;'),
+        ('Attacks have a 10% chance to break the ground open around you (Ignition Break Lv 5)',
+         'autobonus "{}",100,1,BF_WEAPON,EVENT;'),
+    ], step='Ignition Break Lv 10',
+        event='uniquecast "RK_IGNITIONBREAK", 5 + 5 * callfunc("F_UniqueStep", 61896), getcharid(3);', exclusive=True,
+        look=1148),
+    Unique(61897, 'Long Breath', 13157, 105, ['RL_FIRE_RAIN'],
+           'She built it like a bellows: it breathes in once, and then it breathes out for a very long time.',
+           fixed('weapon', 'DEX', 'AGI') + [
+        ('Fire Rain damage +30%', 'bonus2 bSkillAtk,"RL_FIRE_RAIN",30;'),
+        ('Every 4th Fire Rain ends with Round Trip Lv 5 around you', on_skills(['RL_FIRE_RAIN'])),
+    ], step='every 3rd', event=every(61897, 4, 3, 'uniquecast "RL_R_TRIP", 5, getcharid(3);'), exclusive=True,
+        look=13158),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -9101,6 +9166,24 @@ if (.@up)
             ('Damage against Demon and Demi-Human monsters +8%', 'bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; '
              'bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8;'),
             ("The edge that an anvil in the Einherjar Forge puts on your weapon lasts 15 minutes instead of 5", None)],
+    }, jobs='nonovice', crafted=True),
+    # Oswin makes it from what walks around in the fire on Emberfall Road and in Emberfall Hollow (npc/custom/
+    # ember_people.txt), and its full set keeps that fire off.
+    Set('Emberworn', 105, [
+        Piece(62319, 'Emberworn Coat', 2322, 'It has been on fire so often that it stopped minding.',
+              fixed('body', 'STR', 'INT') + [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')],
+              look=15378),
+        Piece(62320, 'Emberworn Boots', 2405, 'Forty years on one road, and the road gave up first.',
+              fixed('shoes', 'VIT', 'AGI') + [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')],
+              look=22199),
+        Piece(62321, 'Emberworn Cloak', 2505, 'What grew in the dark does not burn. It only glows.',
+              fixed('garment', 'DEX', 'INT') + [('Damage taken from Fire attacks -10%', 'bonus2 bSubEle,Ele_Fire,10;')],
+              look=20935),
+    ], {
+        2: [('Max HP +6%', 'bonus bMaxHPrate,6;')],
+        3: [('ATK +8%, MATK +8%', 'bonus bAtkRate,8; bonus bMatkRate,8;'),
+            ("Wildfires on Emberfall Road and the walking fire in Emberfall Hollow can't hurt you, and in the Hollow's dark "
+             'you see as far as with one more light', None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

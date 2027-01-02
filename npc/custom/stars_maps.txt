@@ -593,25 +593,25 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[588], 131, 7, 14; setarray $@StarSpotY[588], 250, 20, 102; $@StarSpots[147] = 3;
 	$@StarMaps$[74] = "a1_ember01"; $@StarNames$[74] = "Emberfall Road";
 	$@StarRegion[74] = 7; $@StarHunt[74] = 500; $@StarTier[74] = 3;
-	$@StarMobs$[74] = " 31487 31489 31488 31490 31491 31497 ";
-	$@StarBosses$[74] = " 31498 31499 ";
-	$@StarQuests$[74] = "91018 91019 91110"; $@StarQuestCount[74] = 3;
+	$@StarMobs$[74] = " 31487 31488 31489 31490 31497 ";
+	$@StarBosses$[74] = " 31499 31498 ";
+	$@StarQuests$[74] = "91018 91019 91110 91121 91122 91127 91128"; $@StarQuestCount[74] = 7;
 	$@StarChests[74] = 1;
-	setarray $@StarSpotX[592], 264, 150, 24, 234; setarray $@StarSpotY[592], 47, 291, 126, 183; $@StarSpots[148] = 4;
+	setarray $@StarSpotX[592], 237, 135, 47, 247; setarray $@StarSpotY[592], 69, 264, 127, 296; $@StarSpots[148] = 4;
 	$@StarMaps$[75] = "a1_ember02"; $@StarNames$[75] = "Emberfall Hollow";
 	$@StarRegion[75] = 7; $@StarHunt[75] = 500; $@StarTier[75] = 3;
 	$@StarMobs$[75] = " 31492 31493 31494 31495 31500 ";
 	$@StarBosses$[75] = " 31502 ";
-	$@StarQuests$[75] = "91020 91021 91111"; $@StarQuestCount[75] = 3;
+	$@StarQuests$[75] = "91020 91021 91111 91123 91124 91129 91130"; $@StarQuestCount[75] = 7;
 	$@StarChests[75] = 1;
-	setarray $@StarSpotX[600], 77, 294, 64, 350; setarray $@StarSpotY[600], 123, 315, 330, 92; $@StarSpots[150] = 4;
+	setarray $@StarSpotX[600], 55, 294, 58, 350; setarray $@StarSpotY[600], 49, 315, 322, 92; $@StarSpots[150] = 4;
 	$@StarMaps$[76] = "a1_ember03"; $@StarNames$[76] = "Forgefall Crater";
 	$@StarRegion[76] = 7; $@StarHunt[76] = 500; $@StarTier[76] = 3;
-	$@StarMobs$[76] = " 31491 31496 31489 31494 ";
-	$@StarBosses$[76] = " 31503 ";
-	$@StarQuests$[76] = "91112 91113"; $@StarQuestCount[76] = 2;
+	$@StarMobs$[76] = " 31491 31496 29601 29602 ";
+	$@StarBosses$[76] = " 31501 31503 ";
+	$@StarQuests$[76] = "91112 91113 91125 91126 91131 91132"; $@StarQuestCount[76] = 6;
 	$@StarChests[76] = 1;
-	setarray $@StarSpotX[608], 126, 195, 212, 61; setarray $@StarSpotY[608], 141, 63, 184, 196; $@StarSpots[152] = 4;
+	setarray $@StarSpotX[608], 118, 166, 195, 218; setarray $@StarSpotY[608], 133, 224, 61, 159; $@StarSpots[152] = 4;
 	$@StarMaps$[77] = "a2_glass01"; $@StarNames$[77] = "Glassrain Flats";
 	$@StarRegion[77] = 8; $@StarHunt[77] = 500; $@StarTier[77] = 3;
 	$@StarMobs$[77] = " 31505 31507 31506 31508 31509 31515 ";
@@ -2221,6 +2221,18 @@ function	script	F_StarData	{
 	$@StarQuestName$[91118] = "Dead to Rights: The Verdict";
 	$@StarQuestName$[91119] = "A Tree With Nobody In It";
 	$@StarQuestName$[91120] = "Exhibits";
+	$@StarQuestName$[91121] = "Embers from the Sky: Firebreak";
+	$@StarQuestName$[91122] = "Embers from the Sky: The Trail";
+	$@StarQuestName$[91123] = "Embers from the Sky: Into the Dark";
+	$@StarQuestName$[91124] = "Embers from the Sky: The Swarm's Heart";
+	$@StarQuestName$[91125] = "Embers from the Sky: Quench the Unfinished";
+	$@StarQuestName$[91126] = "Embers from the Sky: The Heart of the Forge";
+	$@StarQuestName$[91127] = "Runaway Hares";
+	$@StarQuestName$[91128] = "The Weaver's Nests";
+	$@StarQuestName$[91129] = "Spore Samples";
+	$@StarQuestName$[91130] = "Relight the Pools";
+	$@StarQuestName$[91131] = "Overdone";
+	$@StarQuestName$[91132] = "Grounded";
 	$@StarQuestName$[92001] = "The Silted Well";
 	$@StarQuestName$[92002] = "Light the Crypt";
 	$@StarQuestName$[92003] = "The Tanner's Hides";
@@ -2653,9 +2665,9 @@ xm_toy01,14,199,0	duplicate(StarChest)	Treasure Chest#xm_toy01_0	1324,8,8
 xm_toy01,247,142,0	duplicate(StarChest)	Treasure Chest#xm_toy01_1	1324,8,8
 xm_toy02,41,46,0	duplicate(StarChest)	Treasure Chest#xm_toy02_0	1324,8,8
 xm_toy02,131,250,0	duplicate(StarChest)	Treasure Chest#xm_toy02_1	1324,8,8
-a1_ember01,264,47,0	duplicate(StarChest)	Treasure Chest#a1_ember01_0	1324,8,8
-a1_ember02,77,123,0	duplicate(StarChest)	Treasure Chest#a1_ember02_0	1324,8,8
-a1_ember03,126,141,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
+a1_ember01,237,69,0	duplicate(StarChest)	Treasure Chest#a1_ember01_0	1324,8,8
+a1_ember02,55,49,0	duplicate(StarChest)	Treasure Chest#a1_ember02_0	1324,8,8
+a1_ember03,118,133,0	duplicate(StarChest)	Treasure Chest#a1_ember03_0	1324,8,8
 a2_glass01,263,57,0	duplicate(StarChest)	Treasure Chest#a2_glass01_0	1324,8,8
 a2_glass02,221,302,0	duplicate(StarChest)	Treasure Chest#a2_glass02_0	1324,8,8
 a2_sealed,106,162,0	duplicate(StarChest)	Treasure Chest#a2_sealed_0	1324,8,8

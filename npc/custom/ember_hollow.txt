@@ -1,0 +1,565 @@
+//===== Emberfall Hollow =====================================
+//= What happens in Emberfall Hollow (a1_ember02, act1.txt, #214 and #352). It's dark in there: a Blazeroot can't be
+//= seen until some light falls on it, and a Coal Roach hits harder from where there's none. The glowing pools give
+//= light, and so does the fire that walks around the map, and whatever it passes comes out Charred. A Kindlefly leaves
+//= a light of its own, and whoever picks up a few sees farther (SC_KINDLED). The Kindled Regent holds court at the
+//= largest pool, in the west. The quests are in ember_people.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+-	script	EmberHollow	-1,{
+OnInit:
+	.Map$ = "a1_ember02";
+	// The walking fire: twelve flames in a line that goes round the map on .Path (x * 1000 + y, about 5 cells apart;
+	// one step every 2 seconds, a lap in about 11 minutes). Each step, the last flame moves to the front. It burns
+	// whoever stands in it, and the monsters it passes are Charred for .CharredFor seconds: they take more damage and
+	// drop more.
+	.Flames = 12;
+	.BurnHurt = 4;	// percent of Max HP a second
+	.CharredFor = 60;
+	.CharredTakes = 130;	// percent of the damage, and of the drop chances
+	.CharredDrops = 120;
+	setarray .Burns, 31492, 31493, 31494, 31495, 31500;
+	setarray .Path, 252210, 257210, 262207, 267207, 272207, 277206, 282203, 287203, 292203, 297203, 302203, 307204,
+		312204, 317204, 322204, 327204, 332204, 337204, 342204, 343209, 338214, 336219, 336224, 336229, 336234, 337239,
+		335244, 335249, 330254, 325259, 322264, 322269, 322274, 322279, 322284, 322289, 322294, 322299, 322304, 322309,
+		326314, 331319, 331324, 333329, 328329, 323329, 318330, 313330, 308326, 303326, 302321, 304316, 309313, 314312,
+		319307, 320302, 322297, 322292, 322287, 322282, 322277, 317276, 312276, 307274, 302269, 297265, 292267, 287268,
+		282268, 277269, 273264, 271259, 266256, 261256, 256256, 251258, 246259, 241263, 239268, 239273, 239278, 235283,
+		232288, 230293, 225298, 220303, 215308, 210312, 205312, 200312, 195312, 190315, 185319, 180319, 175319, 170319,
+		165319, 160322, 155322, 150322, 145322, 140322, 135319, 130315, 125315, 120315, 115317, 110318, 105318, 100318,
+		95318, 90318, 85318, 80318, 75318, 70317, 65317, 62312, 62307, 62302, 62297, 62292, 61287, 60282, 60277, 62272,
+		63267, 68262, 70257, 70252, 65247, 60242, 56237, 56232, 56227, 56222, 57217, 62212, 67212, 72212, 77212, 82211,
+		87210, 92205, 97204, 102204, 107204, 112204, 117202, 122202, 127202, 132202, 137202, 142202, 147202, 152202,
+		157202, 162204, 157199, 155194, 155189, 152184, 147184, 142180, 142175, 142170, 140165, 138160, 137155, 136150,
+		131145, 126143, 121141, 116141, 111136, 109131, 109126, 106121, 101116, 97111, 97106, 94101, 93096, 98093,
+		93092, 88092, 83092, 78087, 73085, 68085, 63088, 59093, 59098, 59103, 59108, 59113, 60118, 60123, 60128, 60133,
+		60138, 60143, 55148, 54143, 54138, 57133, 60128, 60123, 60118, 59113, 59108, 59103, 59098, 59093, 64088, 69085,
+		74085, 79088, 84090, 89092, 90087, 90082, 90077, 94072, 99072, 104071, 109071, 114070, 119070, 124070, 129069,
+		134068, 139067, 144066, 149066, 154066, 159066, 164068, 169071, 174072, 179074, 184076, 189077, 194078, 199079,
+		204079, 209079, 214079, 219079, 224079, 229079, 234078, 239078, 244078, 249078, 253083, 253088, 258091, 263091,
+		258093, 253093, 248096, 243101, 238104, 233107, 228109, 225114, 225119, 220124, 219119, 223114, 228111, 233108,
+		238106, 243106, 248106, 253106, 258105, 263103, 268098, 273098, 278098, 283098, 288098, 293098, 298098, 303098,
+		308100, 313104, 318109, 323113, 326118, 326123, 326128, 326133, 326138, 326143, 331147, 333152, 334157, 334162,
+		334167, 334172, 331177, 331182, 331187, 331192, 332197, 337202, 342204, 337206, 332206, 327206, 322206, 317206,
+		312206, 307205, 302204, 297204, 292204, 287203, 282203, 277203, 272203, 267203, 262205, 257210;
+	.Points = getarraysize(.Path);
+	// Where there's light without anybody bringing any: the pools, the stream, the camp by the way in and the cleft
+	setarray .GlowX, 112, 226, 158, 186, 372, 141;
+	setarray .GlowY, 165, 193, 181, 187, 208, 133;
+	setarray .GlowReach, 26, 24, 15, 15, 16, 8;
+	// The pools that somebody has to light again (Dim Pool#eh0 to 3), and how long one burns then (.Relit[], until
+	// when)
+	setarray .DimX, 312, 234, 166, 76;
+	setarray .DimY, 132, 140, 250, 84;
+	.DimReach = 12;
+	.DimStays = 600;
+	// How far somebody sees in the dark, and how much farther with each light. A light lasts so long, and so does the
+	// mote of a Kindlefly that nobody picks up (Kindle-light#eh0 to 11). What a blow lights up is seen for .Flares.
+	.Sees = 5;
+	.SeesMore = 3;
+	.MoteStays = 20;
+	.Motes = 12;
+	.Flares = 3;
+	.FromTheDark = 20;	// percent more damage from a Coal Roach
+	// The Kindled Regent's court, on the north bank of the largest pool
+	.HomeX = 104;
+	.HomeY = 199;
+	.Strays = 18;
+	.Around = 30;	// how far she drinks the light
+	.BloomEvery = 9;
+	.DrinkEvery = 30;
+	.DrinkStays = 8;
+	.SwarmEvery = 40;
+	.ShapesStay = 25;
+	// Scout Eir's camp, where Perrin wants to go (91123), and how fast he walks
+	.CampX = 361;
+	.CampY = 205;
+	.ScoutWalks = 130;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!getmapusers(.Map$))
+		end;
+	.Tick++;
+	if (.Tick % 2 == 0)
+		callsub S_Step;
+	for (.@i = 0; .@i < .Motes; .@i++) {
+		if (!.MoteEnds[.@i] || .Now < .MoteEnds[.@i])
+			continue;
+		callsub S_MoteOut, .@i;
+	}
+	callsub S_Regent;
+	callsub S_Scouts;
+	deletearray .Roots[0];
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	// A Blazeroot that nobody has any light on can't be seen, as long as nobody has hurt it.
+	for (.@i = 0; .@i < getarraysize(.Roots); .@i++) {
+		.@gid = .Roots[.@i];
+		.@hide = getd(".Lit" + .@gid) != .Tick && .Now >= getd(".Flare" + .@gid) ? OPTION_CLOAK : 0;
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_SCOPTION] != .@hide)
+			setunitdata .@gid, UMOB_SCOPTION, .@hide;
+	}
+	end;
+
+// S_Player: a second for the attached player: the flames, the light they have, and what's close to them.
+S_Player:
+	.@me = playerattached();
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@fire = callsub(S_ToFire, .@x, .@y);
+	if (.@fire <= 1 && !isequipped(62319, 62320, 62321)) {	// the Emberworn set
+		specialeffect2 EF_FIREHIT;
+		percentheal -.BurnHurt, 0;
+		if (Hp <= 0)
+			return;
+	}
+	if (.@fire > 1 && .@fire <= 6 && checkquest(91111) == 1 && @temper < 40)
+		callfunc "F_Temper";
+	for (.@i = 0; .@i < .Motes; .@i++) {
+		if (!.MoteEnds[.@i] || distance(.@x, .@y, .MoteX[.@i], .MoteY[.@i]) > 1)
+			continue;
+		callsub S_MoteOut, .@i;
+		callfunc "F_Kindle";
+	}
+	.@lights = getstatus(SC_KINDLED, 1);
+	.@drunk = .Now < .DarkUntil && distance(.@x, .@y, .HomeX, .HomeY) <= .Around;
+	@emberlit = !.@drunk && (.@lights || .@fire <= 6 || callsub(S_Glow, .@x, .@y));
+	if (@emberlit) {
+		if (getstatus(SC_GLOOM))
+			sc_end SC_GLOOM;
+	} else if (!getstatus(SC_GLOOM))
+		sc_start SC_GLOOM, INFINITE_TICK, 0, 10000, SCSTART_NOAVOID;
+	.@sees = .Sees + .SeesMore * (.@lights + isequipped(62319, 62320, 62321));
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@far <= 11)
+			callfunc "F_Blow", .@gid;
+		if (.@mob[UMOB_MOBID] == 31495) {	// Blazeroot
+			if (inarray(.Roots, .@gid) < 0)
+				.Roots[getarraysize(.Roots)] = .@gid;
+			if (@blow == .@gid)
+				setd ".Flare" + .@gid, .Now + .Flares;
+			if (.@far <= .@sees || .@mob[UMOB_HP] < .@mob[UMOB_MAXHP] || getd(".Until" + .@gid))
+				setd ".Lit" + .@gid, .Tick;
+			else if (getd(".Lit" + .@gid) != .Tick) {
+				if (callsub(S_Glow, .@mob[UMOB_X], .@mob[UMOB_Y]))
+					setd ".Lit" + .@gid, .Tick;
+			}
+		} else if (.@mob[UMOB_MOBID] == 31494 && .@mob[UMOB_TARGETID] == .@me && !.@mob[UMOB_ELITE]) {	// Coal Roach
+			// It hits harder while whoever it's after has no light.
+			.@hits = @emberlit ? 100 : 100 + .FromTheDark;
+			.@min = getmonsterinfo(31494, MOB_ATKMIN) * .@hits / 100;
+			if (.@mob[UMOB_ATKMIN] != .@min) {
+				setunitdata .@gid, UMOB_ATKMIN, .@min;
+				setunitdata .@gid, UMOB_ATKMAX, getmonsterinfo(31494, MOB_ATKMAX) * .@hits / 100;
+			}
+		}
+	}
+	return;
+
+// S_ToFire <x>, <y>: how many cells that is from the closest of the flames
+S_ToFire:
+	.@near = 99;
+	for (.@k = 0; .@k < .Flames; .@k++) {
+		.@at = .Path[(.At - .@k + .Points) % .Points];
+		.@far = distance(getarg(0), getarg(1), .@at / 1000, .@at % 1000);
+		if (.@far < .@near)
+			.@near = .@far;
+	}
+	return .@near;
+
+// S_Glow <x>, <y>: whether there's light there that nobody had to bring: a pool, or one that somebody lit again.
+S_Glow:
+	for (.@k = 0; .@k < getarraysize(.GlowX); .@k++)
+		if (distance(getarg(0), getarg(1), .GlowX[.@k], .GlowY[.@k]) <= .GlowReach[.@k])
+			return true;
+	for (.@k = 0; .@k < getarraysize(.DimX); .@k++)
+		if (.Now < .Relit[.@k] && distance(getarg(0), getarg(1), .DimX[.@k], .DimY[.@k]) <= .DimReach)
+			return true;
+	return false;
+
+//===== The walking fire =====================================
+S_Step:
+	.At = (.At + 1) % .Points;
+	.@x = .Path[.At] / 1000;
+	.@y = .Path[.At] % 1000;
+	movenpc "Walking Fire#" + (.At % .Flames), .@x, .@y;
+	// The fire is marked for whoever has to follow it: with Brandr's plate to temper (91111) or for Eir's roots
+	// (91020). Nobody is attached, since that would keep an idle dialog open.
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		.@marked = (isbegin_quest(91111, .@cid) == 1 && !getvar(A1Temper, .@cid)) ||
+			(isbegin_quest(91020, .@cid) == 1 && getvar(A1Roots, .@cid) < 8);
+		if (.@marked || getvar(@FireMark, .@cid))
+			viewpoint .@marked ? 1 : 2, .@x, .@y, 90, 0xFF6622, .@cid;
+		set @FireMark, .@marked, .@cid;
+	}
+	// Whatever has been Charred for long enough, or has died, is itself again.
+	for (.@i = getarraysize(.Charred) - 1; .@i >= 0; .@i--) {
+		.@gid = .Charred[.@i];
+		if (unitexists(.@gid)) {
+			getunitdata .@gid, .@mob;
+			// One that respawned is itself already, and may be an elite with a name of its own.
+			if (.@mob[UMOB_DAMAGETAKEN] == .CharredTakes) {
+				if (.@mob[UMOB_HP] > 0 && getd(".Until" + .@gid) > .Now)
+					continue;
+				setunitdata .@gid, UMOB_DAMAGETAKEN, 100;
+				setunitdata .@gid, UMOB_DROPRATE, 100;
+				setunitname .@gid, getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+			}
+		}
+		setd ".Until" + .@gid, 0;
+		deletearray .Charred[.@i], 1;
+	}
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 5, .@y - 5, .@x + 5, .@y + 5, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		// An elite has its own name and drop rate.
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_ELITE] || inarray(.Burns, .@mob[UMOB_MOBID]) < 0)
+			continue;
+		if (!getd(".Until" + .@gid)) {
+			.Charred[getarraysize(.Charred)] = .@gid;
+			setunitdata .@gid, UMOB_DAMAGETAKEN, .CharredTakes;
+			setunitdata .@gid, UMOB_DROPRATE, .CharredDrops;
+			setunitname .@gid, "Charred " + getmonsterinfo(.@mob[UMOB_MOBID], MOB_NAME);
+		}
+		setd ".Until" + .@gid, .Now + .CharredFor;
+	}
+	return;
+
+//===== Kindle-lights ========================================
+// A Kindlefly went out at $@KindleX, $@KindleY (F_EmberKill), and leaves its light.
+OnMote:
+	.Mote = (.Mote + 1) % .Motes;
+	.MoteX[.Mote] = $@KindleX;
+	.MoteY[.Mote] = $@KindleY;
+	.MoteEnds[.Mote] = gettimetick(2) + .MoteStays;
+	movenpc "Kindle-light#eh" + .Mote, $@KindleX, $@KindleY;
+	cloakoffnpc "Kindle-light#eh" + .Mote;
+	end;
+
+S_MoteOut:
+	.MoteEnds[getarg(0)] = 0;
+	cloakonnpc "Kindle-light#eh" + getarg(0);
+	return;
+
+// Somebody has lit the pool $@DimPool again (ember_people.txt).
+OnRelit:
+	.Relit[$@DimPool] = gettimetick(2) + .DimStays;
+	end;
+
+//===== The Kindled Regent ===================================
+// S_Regent: a second of the Kindled Regent. Her swarm flies with her, and every one that goes out makes her faster
+// (.Lost). Fire blooms where people stand (.BloomLands). Every half minute she drinks the light (.DrinkLands), and it's
+// dark for everybody around her, whatever they carry (.DarkUntil). At half her HP there are three of her (.Shapes,
+// until when): only the real one leaves a glow where she walks, and no hit takes her any lower until the other two are
+// gone.
+S_Regent:
+	.@last = .Regent;
+	.Regent = callfunc("F_Boss", .Map$, 31502, .@last);
+	if (.Regent)
+		getunitdata .Regent, .@it;
+	if (.Regent != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_BloomsOut;
+		callsub S_ShapesGone;
+		.Split = .Lost = .Flies = .Delay = .DrinkLands = .DarkUntil = .Swarm = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (!.Split && .@it[UMOB_HPMARK] != .@it[UMOB_MAXHP] / 2)
+		setunitdata .Regent, UMOB_HPMARK, .@it[UMOB_MAXHP] / 2;
+	if (.BloomLands) {
+		if (.Now >= .BloomLands)
+			callsub S_Bloom;
+	}
+	if (.Shapes) {
+		lightground .Regent, .@it[UMOB_X], .@it[UMOB_Y], 1;
+		.@left = false;
+		for (.@i = 0; .@i < 2; .@i++)
+			if (callfunc("F_Alive", .Shape[.@i]))
+				.@left = true;
+		if (!.@left || .Now >= .Shapes)
+			callsub S_ShapesGone;
+	}
+	if (callfunc("F_BossHome", .Regent, .Map$, .HomeX, .HomeY, .Strays))
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.BloomAt = .Now + 4;
+		.DrinkAt = .Now + 15;
+		.Swarm = .Now + 2;
+		return;
+	}
+	.@flies = callfunc("F_BroodLeft", .Regent);
+	if (.Flies > .@flies) {
+		if (!.Delay)
+			.Delay = .@it[UMOB_ADELAY];
+		.Lost = min(10, .Lost + .Flies - .@flies);
+		// The delay can't be shorter than the motion
+		setunitdata .Regent, UMOB_AMOTION, .Delay * (100 - 5 * .Lost) / 100;
+		setunitdata .Regent, UMOB_ADELAY, .Delay * (100 - 5 * .Lost) / 100;
+	}
+	.Flies = .@flies;
+	if (.Now >= .Swarm) {
+		.Swarm = .Now + .SwarmEvery;
+		if (.@flies < 3) {
+			callfunc "F_BroodCall", .Regent, .Map$, 31493, 4;
+			.Flies += 4;
+		}
+	}
+	if (!.Split && .@it[UMOB_HP] <= .@it[UMOB_MAXHP] / 2) {
+		callsub S_Split, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID];
+		return;
+	}
+	if (.DrinkLands) {
+		if (.Now < .DrinkLands)
+			return;
+		.DrinkLands = 0;
+		.DarkUntil = .Now + .DrinkStays;
+		.@n = getareaunits(BL_PC, .Map$, .HomeX - .Around, .HomeY - .Around, .HomeX + .Around, .HomeY + .Around,
+			.@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			sc_end SC_KINDLED, .@aids[.@i];
+			dispbottom "She has drunk every light, yours too. It's dark around her for " + .DrinkStays + " seconds.",
+				0xFFAA66, convertpcinfo(.@aids[.@i], CPC_CHAR);
+		}
+		return;
+	}
+	if (.Now >= .DrinkAt) {
+		.DrinkAt = .Now + .DrinkEvery;
+		.DrinkLands = .Now + 2;
+		specialeffect EF_LIGHTSPHERE, AREA, .Regent;
+		unittalk .Regent, getunitname(.Regent) + " : *breathes in, and every light leans toward her*";
+		return;
+	}
+	if (.Now < .BloomAt)
+		return;
+	.BloomAt = .Now + .BloomEvery;
+	.@n = getareaunits(BL_PC, .Map$, .@it[UMOB_X] - 14, .@it[UMOB_Y] - 14, .@it[UMOB_X] + 14, .@it[UMOB_Y] + 14,
+		.@aids);
+	if (!.@n)
+		return;
+	.BloomLands = .Now + 2;
+	for (.@i = 0; .@i < 3; .@i++) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i % .@n];
+		if (.@i >= .@n) {	// the others open next to somebody
+			.@x += rand(2) ? 4 : -4;
+			.@y += rand(-3, 3);
+		}
+		movenpc "Bloom#eh" + .@i, .@x, .@y;	// its fire shows where it stands
+		lightground getnpcid(0, "Bloom#eh" + .@i), .@x, .@y, 2;
+	}
+	unittalk .Regent, getunitname(.Regent) + " : *opens her hands*";
+	return;
+
+// S_Bloom: the fire blooms, on whoever stands in the light.
+S_Bloom:
+	for (.@i = 0; .@i < 3; .@i++) {
+		specialeffect EF_FIREPILLARBOMB, AREA, "Bloom#eh" + .@i;
+		callfunc "F_Burst", .Map$, .HomeX, .HomeY, 34, 14, "It came up through the floor. When the Regent opens her " +
+			"hands, get off the cells that light up.", getnpcid(0, "Bloom#eh" + .@i);
+	}
+	callsub S_BloomsOut;
+	return;
+
+S_BloomsOut:
+	.BloomLands = 0;
+	for (.@i = 0; .@i < 3; .@i++)
+		lightground getnpcid(0, "Bloom#eh" + .@i);
+	return;
+
+// S_Split <x>, <y>, <her target>: there are three of her. Two are Kindleflies who only look like her.
+S_Split:
+	.Split = 1;
+	.Shapes = .Now + .ShapesStay;
+	for (.@i = 0; .@i < 2; .@i++) {
+		areamonster .Map$, getarg(0) - 5, getarg(1) - 5, getarg(0) + 5, getarg(1) + 5, getunitname(.Regent), 31493, 1;
+		.Shape[.@i] = $@mobid[0];
+		callfunc "F_Lesser", .Shape[.@i], 60;
+		setunitdata .Shape[.@i], UMOB_CLASS, 31502;
+		setunitdata .Shape[.@i], UMOB_SIZE, Size_Large;
+		if (getarg(2))
+			unitattack .Shape[.@i], getarg(2);
+	}
+	specialeffect EF_LIGHTSPHERE, AREA, .Regent;
+	unittalk .Regent, getunitname(.Regent) + " : Which?";
+	return;
+
+// S_ShapesGone: there's only one of her again, and she can be finished.
+S_ShapesGone:
+	for (.@i = 0; .@i < 2; .@i++) {
+		if (callfunc("F_Alive", .Shape[.@i]))
+			removemonster .Shape[.@i];
+		.Shape[.@i] = 0;
+	}
+	if (.Shapes) {
+		if (unitexists(.Regent)) {
+			lightground .Regent;
+			setunitdata .Regent, UMOB_HPMARK, 0;
+		}
+	}
+	.Shapes = 0;
+	return;
+
+//===== Perrin ===============================================
+// S_Scouts: a second of everybody's Perrin (91123). Each follows whoever brings him out (.Scout[], .ScoutOf[]) while
+// they have some light and he's within 14 cells of them, and waits where he is otherwise (.ScoutWaits[]). That place is
+// kept in A1PerrinAt (x * 1000 + y), for when they've been away.
+S_Scouts:
+	for (.@i = getarraysize(.ScoutOf) - 1; .@i >= 0; .@i--) {
+		.@aid = .ScoutOf[.@i];
+		.@m$ = "";
+		if (isloggedin(.@aid))
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		if (.@m$ == .Map$ && callfunc("F_Alive", .Scout[.@i])) {
+			if (!callsub(S_Scout, .@i, .@aid, .@x, .@y))
+				continue;
+		}
+		if (callfunc("F_Alive", .Scout[.@i]))
+			removemonster .Scout[.@i];
+		deletearray .Scout[.@i], 1;
+		deletearray .ScoutOf[.@i], 1;
+		deletearray .ScoutWaits[.@i], 1;
+	}
+	return;
+
+// S_Scout <number>, <player>, <x>, <y>: whether he's home
+S_Scout:
+	.@cid = convertpcinfo(getarg(1), CPC_CHAR);
+	getunitdata .Scout[getarg(0)], .@he;
+	if (distance(.@he[UMOB_X], .@he[UMOB_Y], .CampX, .CampY) <= 6) {
+		attachrid getarg(1);
+		if (checkquest(91123) == 1 && A1Perrin == 1) {
+			A1Perrin = 2;
+			dispbottom "Into the Dark: he's out. Talk to Perrin by Scout Eir's fire (361, 205).", 0xFFE0A0;
+			callfunc "F_EmberMarks";
+			questinfo_refresh;
+		}
+		detachrid;
+		return true;
+	}
+	.@far = distance(.@he[UMOB_X], .@he[UMOB_Y], getarg(2), getarg(3));
+	if (.@far > 14 || !getvar(@emberlit, .@cid)) {
+		if (!.ScoutWaits[getarg(0)]) {
+			unittalk .Scout[getarg(0)], "Perrin : " + (.@far > 14 ? "Wait! I can't see you anymore!" :
+				"Where's the light? I'll stand right here.");
+			// He's marked while he's alone
+			viewpoint 1, .@he[UMOB_X], .@he[UMOB_Y], 878, 0xFFE0A0, .@cid;
+		}
+		.ScoutWaits[getarg(0)] = true;
+		return false;
+	}
+	if (.ScoutWaits[getarg(0)]) {
+		unittalk .Scout[getarg(0)], "Perrin : There you are.";
+		viewpoint 2, .@he[UMOB_X], .@he[UMOB_Y], 878, 0xFFE0A0, .@cid;
+	}
+	.ScoutWaits[getarg(0)] = false;
+	set A1PerrinAt, .@he[UMOB_X] * 1000 + .@he[UMOB_Y], .@cid;
+	if (.@far > 2)
+		callfunc "F_WalkTo", .Scout[getarg(0)], getarg(2), getarg(3);
+	return false;
+
+// S_Comes: the attached player's Perrin is where they left him.
+S_Comes:
+	if (checkquest(91123) != 1 || A1Perrin != 1 || inarray(.ScoutOf, getcharid(3)) >= 0)
+		return;
+	.@i = getarraysize(.ScoutOf);
+	monster .Map$, A1PerrinAt / 1000, A1PerrinAt % 1000, "Perrin", 29603, 1;
+	.Scout[.@i] = $@mobid[0];
+	.ScoutOf[.@i] = getcharid(3);
+	.ScoutWaits[.@i] = false;
+	setunitdata .Scout[.@i], UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	setunitdata .Scout[.@i], UMOB_DMGIMMUNE, 1;
+	setunitdata .Scout[.@i], UMOB_SPEED, .ScoutWalks;
+	return;
+
+// OnPerrin: the attached player has told him to come along.
+OnPerrin:
+	callsub S_Comes;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	callfunc "F_EmberMarks";
+	callsub S_Comes;
+	end;
+}
+
+a1_ember02,1,1,0	script	Walking Fire#0	4_BONFIRE,{
+	end;
+}
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#1	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#2	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#3	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#4	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#5	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#6	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#7	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#8	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#9	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#10	4_BONFIRE
+a1_ember02,1,1,0	duplicate(Walking Fire#0)	Walking Fire#11	4_BONFIRE
+
+// What Kindleflies leave
+a1_ember02,1,1,0	script	Kindle-light#eh0	4_ENERGY_YELLOW,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh1	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh2	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh3	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh4	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh5	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh6	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh7	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh8	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh9	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh10	4_ENERGY_YELLOW
+a1_ember02,1,1,0	duplicate(Kindle-light#eh0)	Kindle-light#eh11	4_ENERGY_YELLOW
+
+// Where the Regent's fire blooms
+a1_ember02,1,1,0	script	Bloom#eh0	HIDDEN_NPC,{
+	end;
+}
+a1_ember02,1,1,0	duplicate(Bloom#eh0)	Bloom#eh1	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(Bloom#eh0)	Bloom#eh2	HIDDEN_NPC
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a1_ember02,1,1,0	script	#a1_ember02line0	HIDDEN_NPC,{
+	end;
+}
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02line1	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02line2	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot0	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot1	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot2	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot3	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot4	HIDDEN_NPC
+a1_ember02,1,1,0	duplicate(#a1_ember02line0)	#a1_ember02spot5	HIDDEN_NPC

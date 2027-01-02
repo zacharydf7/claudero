@@ -304,7 +304,7 @@
      "giver": "Scout Ylva",
      "place": "Greenwood Road",
      "area": "Emberfall Road",
-     "description": "A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Unfinished Einherjar on Emberfall Road, then return to Scout Ylva by the trail.",
+     "description": "A burning piece of the Valkyrie Queen's forge fell into the Greenwood's northwest corner, and the woods there burn without burning out. Go through the scorched trail at the top of Greenwood Road, defeat 15 Ember Boars and 15 Slagback Beetles on Emberfall Road, then return to Scout Ylva by the trail.",
      "targets": [
       {
        "count": 15,
@@ -312,7 +312,7 @@
       },
       {
        "count": 15,
-       "mob": 31491
+       "mob": 31488
       }
      ],
      "items": [],
@@ -1700,6 +1700,247 @@
      ]
     },
     {
+     "id": 91121,
+     "title": "Embers from the Sky: Firebreak",
+     "kind": "side",
+     "daily": null,
+     "giver": "Sigrun",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "Close the 3 gaps around Oswin's cottage in the west of Emberfall Road with slag: (92, 224), (74, 224) and (66, 184). Slagback Beetles leave it where they die, down the middle of the map. You can carry 3 at a time. Then talk to Oswin (76, 194).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Breaks",
+       "count": 3,
+       "label": "breaks",
+       "bits": true
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91122,
+     "title": "Embers from the Sky: The Trail",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oswin",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "Pick up the 6 star-iron shards along Emberfall Road, one after the other, before they go cold: you have 90 seconds from the first, by the hole in the north (116, 236). Each one lights up when it's its turn, and it's marked on your minimap. If they go cold, start again at the first. Then return to Oswin (76, 194).",
+     "targets": [],
+     "items": [],
+     "counters": [],
+     "later": 6
+    },
+    {
+     "id": 91123,
+     "title": "Embers from the Sky: Into the Dark",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oswin",
+     "place": "Emberfall Road",
+     "area": "Emberfall Hollow",
+     "description": "Find Perrin in the south of Emberfall Hollow (143, 38), and lead him to Scout Eir's camp in the east (361, 205). He only walks while you stand in the light, or carry some: Kindleflies leave lights behind where they die, and the pools and the walking fire light up what's around them. If you leave him, he waits where he is.",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Perrin",
+       "count": 2,
+       "label": "perrin",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91124,
+     "title": "Embers from the Sky: The Swarm's Heart",
+     "kind": "side",
+     "daily": null,
+     "giver": "Perrin",
+     "place": "Emberfall Hollow",
+     "area": "Emberfall Hollow",
+     "description": "Defeat the Kindled Regent on the north bank of the big pool in the west of Emberfall Hollow (104, 199). If she isn't there, touch the bed of embers that she sleeps on (104, 202). Then return to Perrin at Scout Eir's camp (361, 205).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31502
+      }
+     ],
+     "items": [],
+     "counters": [],
+     "later": 6
+    },
+    {
+     "id": 91125,
+     "title": "Embers from the Sky: Quench the Unfinished",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tova",
+     "place": "Forgefall Crater",
+     "area": "Forgefall Crater",
+     "description": "In Forgefall Crater, lead 5 of the Unfinished within 3 cells of a cold vent, where they hiss and get soft, and defeat them before they dry. The vents glow blue all around the ring, and they're marked on your minimap. Then return to Tova in the southwest (40, 46).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Quenched",
+       "count": 5,
+       "label": "quenched",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91126,
+     "title": "Embers from the Sky: The Heart of the Forge",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tova",
+     "place": "Forgefall Crater",
+     "area": "Forgefall Crater",
+     "description": "Hold Tova's spark to the 3 furnace mouths around the middle of Forgefall Crater, in the west, in the north and in the southeast, and defeat the Heartfire that they wake. If it isn't there, blow on its bed in the middle (130, 138). Then return to Tova (40, 46).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31503
+      }
+     ],
+     "items": [],
+     "counters": [],
+     "later": 6
+    },
+    {
+     "id": 91127,
+     "title": "Runaway Hares",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oswin",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "Catch 5 of Oswin's Singed Hares north and south of his cottage. Each one hops away from you 3 times, and then it's out of breath and you can pick it up. Then return to Oswin (76, 194).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Hares",
+       "count": 5,
+       "label": "hares",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91128,
+     "title": "The Weaver's Nests",
+     "kind": "side",
+     "daily": null,
+     "giver": "Oswin",
+     "place": "Emberfall Road",
+     "area": "Emberfall Road",
+     "description": "Burn the 4 nests around the Emberweaver's clearing in the northeast of Emberfall Road with Oswin's torch. Webs turn around each of them, with one gap: walk in with the gap. A web holds you for a moment and puts your torch out. Then return to Oswin (76, 194).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Nests",
+       "count": 4,
+       "label": "nests",
+       "bits": true
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91129,
+     "title": "Spore Samples",
+     "kind": "side",
+     "daily": null,
+     "giver": "Perrin",
+     "place": "Emberfall Hollow",
+     "area": "Emberfall Hollow",
+     "description": "Collect the spores of 5 Soulcaps in Emberfall Hollow: wait until one puffs itself up, hit it then, and be at least 4 cells away when it goes off. Then return to Perrin at Scout Eir's camp (361, 205).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Spores",
+       "count": 5,
+       "label": "spores",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91130,
+     "title": "Relight the Pools",
+     "kind": "side",
+     "daily": null,
+     "giver": "Perrin",
+     "place": "Emberfall Hollow",
+     "area": "Emberfall Hollow",
+     "description": "Carry 3 Kindle-lights at once to each of the 4 dim pools in Emberfall Hollow. Kindleflies leave the lights behind where they die, and a light lasts 30 seconds. The pools are marked on your minimap. Then return to Perrin at Scout Eir's camp (361, 205).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Pools",
+       "count": 4,
+       "label": "pools",
+       "bits": true
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91131,
+     "title": "Overdone",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tova",
+     "place": "Forgefall Crater",
+     "area": "Forgefall Crater",
+     "description": "Defeat 10 Finished Einherjar or Archers in Forgefall Crater. The Unfinished get harder every time the forge beats, every 45 seconds, and after 5 beats they're finished. A cold vent starts them over. Then return to Tova (40, 46).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Overdone",
+       "count": 10,
+       "label": "overdone",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
+     "id": 91132,
+     "title": "Grounded",
+     "kind": "side",
+     "daily": null,
+     "giver": "Tova",
+     "place": "Forgefall Crater",
+     "area": "Forgefall Crater",
+     "description": "Bring the Ashwing down 3 times. It flies around the rim of Forgefall Crater: shoot it, or stand still where it can see you until it comes down. If it isn't there, whistle at the perch in the northeast (203, 183). Then return to Tova (40, 46).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A1Grounded",
+       "count": 3,
+       "label": "grounded",
+       "bits": false
+      }
+     ],
+     "later": 6
+    },
+    {
      "id": 98001,
      "title": "The Under-Gardener: The Packet",
      "kind": "side",
@@ -2134,21 +2375,21 @@
     {
      "map": "a1_ember01",
      "place": "Emberfall Road",
-     "mob": 31498,
+     "mob": 31499,
      "amount": 1,
      "minutes": [
-      25,
-      25
+      12,
+      12
      ]
     },
     {
      "map": "a1_ember01",
      "place": "Emberfall Road",
-     "mob": 31499,
+     "mob": 31498,
      "amount": 1,
      "minutes": [
-      25,
-      25
+      20,
+      20
      ]
     },
     {
@@ -2157,8 +2398,8 @@
      "mob": 31502,
      "amount": 1,
      "minutes": [
-      22,
-      30
+      20,
+      25
      ]
     },
     {
@@ -2177,8 +2418,8 @@
      "mob": 31503,
      "amount": 1,
      "minutes": [
-      30,
-      30
+      20,
+      20
      ]
     },
     {

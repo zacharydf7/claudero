@@ -94,7 +94,8 @@ title_tbl = {
 	[1138] = "Hearthkeeper",
 	[1139] = "Seer",
 	[1140] = "Einherjar",
-	[1141] = "Chosen of the Slain"
+	[1141] = "Chosen of the Slain",
+	[1142] = "Forgefallen"
 }
 
 GetTitleString = function(titleID)

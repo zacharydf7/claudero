@@ -920,44 +920,65 @@ to the next, so a new player always knows where to go and never has to look up a
   same corner of the burned road. Only characters who have beaten the Valkyrie Queen get through or travel there by
   waypoint (F_ActLocked in acts.txt, from $@A1Unlock), and everyone else is turned back by the heat. Scout Ylva, a
   Skyreach scout beside the trail, turns everyone else away and sends those who have beaten the Queen in (The Falling
-  Star: 15 Ember Boars and 15 Unfinished Einherjar). The road has forged versions of Greenwood Road's beasts (Ember
-  Boars, Slagback Beetles, Cinderwasps and Scorched Apes) and the Unfinished Einherjar who fell with the forge; the
+  Star: 15 Ember Boars and 15 Slagback Beetles). The road has forged versions of Greenwood Road's beasts (Ember
+  Boars, Slagback Beetles, Cinderwasps, Scorched Apes and Molten Hares); the
   hollow has Soulcaps, Kindleflies, Coal Roaches, Cinderdrops and rooted Blazeroots that cast Fire Ball. Fire mixes with
   Earth and Ghost, so no one weapon element answers everything. Each has a card; the chase cards are the Slagback
-  Beetle's and the Unfinished Einherjar's on the road and the Blazeroot's and the Kindled Queen's in the hollow, and
-  each map has a three-card set. They drop Smoldering Hide, Slag Chitin, Soulfire Spores, Kindled Wings and Blazeroot
-  Fiber, and all of them Forge Heartcoal, the Einherjar most often. Map Stars gives Emberfall a region of its own after
-  Lutie, so mastering Act 1 never waits on it; @act 1 does count its waypoints, monsters and side quests, so Act 1 shows
-  what's left for after Act 5. Once The Falling Star is done, Ylva sends players after three pieces of cooling slag, one
-  on the road and two in the hollow (Where the Fire Fell). Finishing it opens a cleft in the hollow's south-west roots
-  into Forgefall Crater (levels 107 to 109), the cave where the piece came down, with Unfinished Einherjar, Unfinished
-  Archers, Cinderwasps, Coal Roaches and its own waypoint. Hunter's Rest's Camp Cook makes two dishes from Emberfall
-  drops for characters who have beaten the Queen (meals.txt): a forgefire roast (ATK and MATK +5%) and an ashcap broth
-  (10% less damage from bosses). The camp's Hatter sews those characters a Camp Fire Hat from Emberfall drops (VIT, Max
-  HP, ATK and MATK, fire resistance and a Fire Ball when hit). The card album lists two Emberfall sets, Emberfall Road
-  and Emberfall Hollow (which takes in the crater's cards), under an Emberfall heading after Act 5: they belong to no
-  act, so they don't hold back Act 1's title and bonus. Emberfall's unfound monsters already show as ??? in the
-  Bestiary, like every area's. What happens on the three maps is the next item's.
-- Emberfall's three maps were reworked together (#214, npc/custom/emberfall.txt), each with its own pace, and none has a
-  scheduled event, an elite trait or map tokens. Every monster attacks on sight. On the road, two of a kind in the same
-  fight within 2 cells of each other for 5 seconds melt into one (EmberRoad), up to five: it has the HP they had left,
-  +15% ATK and 120% of a normal kill's EXP and 100% of its drop chances for each, and gives a material back for each one
-  after the first ($@Weld<unit>, F_EmberKill). The spawned monsters that went into it are sent home at full HP, so the
-  map never empties. The Slag Tusker, a boss now, and the Emberweaver (the Ember Matron until #214) spawn as a pair
-  every 25 minutes, and the first one down to 25% HP melts down for 20 seconds and is back at 50% unless the other is
-  down too. In the hollow, twelve flames walk a loop of the map in about 11 minutes (EmberFire, .Path). They burn
-  whoever stands in them, and leave what they pass Charred for a minute (30% more damage taken, 20% more drops). The
-  Kindled Queen follows them. In the crater, the bellows (EmberCrater) breathe fire down the tunnels every 90 seconds,
-  after 8 seconds' warning: 20% of a player's Max HP and 25% of a monster's in a fight, except by the 17 cold vents, by
-  the way in and in the Heartfire's chamber. The Heartfire sleeps, immune, until its three furnace mouths have each been
-  fed 10 Forge Heartcoal, and again after 30 minutes. The Ashwing, moved here from the hollow, is the crater's
-  mini-boss. The Molten Hare and the Cinderdrop, rare spawns until #214, are regular monsters in a corner of the road
-  and of the hollow with their rare drops cut to match. The uniques they and the bosses carried drop from the same
-  monsters as before. Finishing Brandr (quests 91019 and 91110 to 91113) goes through all three maps: Brandr's
-  breastplate needs materials, a plate from a melted monster of three or more (A1Weld), 40 seconds beside the walking
-  fire (A1Temper), his name, from four maker's marks in the vents (A1Marks), and the Heartfire. Then he stays in the
-  crater (A1Brandr 1: Assumptio in the Heartfire's fight, and a furnace mouth fed for free once a day, A1BrandrDay) or
-  goes (2: two pieces of gear). Scout Eir's Roots of Fire counts Blazeroots beaten while Charred (A1Roots).
+  Beetle's on the road, the Blazeroot's and the Kindled Regent's in the hollow and the Unfinished Einherjar's in the
+  crater, and each map has a three-card set. They drop Smoldering Hide, Slag Chitin, Soulfire Spores, Kindled Wings and
+  Blazeroot Fiber, and all of them Forge Heartcoal, the Einherjar most often. Map Stars gives Emberfall a region of its
+  own after Lutie, so mastering Act 1 never waits on it; @act 1 does count its waypoints, monsters and side quests, so
+  Act 1 shows what's left for after Act 5. Once The Falling Star is done, Ylva sends players after three pieces of
+  cooling slag, one on the road and two in the hollow (Where the Fire Fell). Finishing it opens a cleft in the hollow's
+  south-west roots into Forgefall Crater (levels 107 to 112), the cave where the piece came down, with the Unfinished
+  Einherjar who fell with the forge, Unfinished Archers, Crucible Slags, Skyglass Shards and its own waypoint. Hunter's
+  Rest's Camp Cook makes two dishes from Emberfall drops for characters who have beaten the Queen (meals.txt): a
+  forgefire roast (ATK and MATK +5%) and an ashcap broth (10% less damage from bosses). The camp's Hatter sews those
+  characters a Camp Fire Hat from Emberfall drops (VIT, Max HP, ATK and MATK, fire resistance and a Fire Ball when hit).
+  The card album lists two Emberfall sets, Emberfall Road and Emberfall Hollow (which takes in the crater's cards),
+  under an Emberfall heading after Act 5: they belong to no act, so they don't hold back Act 1's title and bonus.
+  Emberfall's unfound monsters already show as ??? in the Bestiary, like every area's. What happens on the three maps is
+  the next item's.
+- Emberfall's three maps were reworked together (#214) and rebuilt in #352, each with one idea of its own. On the road
+  (npc/custom/ember_road.txt) it's fire. Wildfires start along the slag every 30 seconds, grow to 3 cells, burn whoever
+  stands in them, monsters included, and don't get past the slag that a Beetle leaves. Two of a kind in the same fight
+  melt into one after 5 seconds next to each other, or after 2 in a fire, up to five: the HP they had left, 15% more
+  attack for each, 120% of a kill's EXP and 100% of its drop chances for each, and a material back for each one after
+  the first ($@Weld<unit>, F_EmberKill). The spawned monsters that went into it are sent home at full HP, so the map
+  never empties.
+- The Emberweaver (12 minutes) strings webs toward whoever's farthest away and burns them all at half her HP. The Slag
+  Tusker (20 minutes) takes half damage until somebody leads him into a wildfire, and his own stamping always starts one
+  close by.
+- Emberfall Hollow (ember_hollow.txt) is dark (SC_GLOOM), and light is what people carry: a Kindlefly leaves a
+  Kindle-light, three at most (SC_KINDLED). The pools and the walking fire give light, too. Twelve flames walk a loop of
+  the map in about 11 minutes and leave what they pass Charred for a minute (30% more damage taken, 20% more drops).
+  Blazeroots can't be seen without light, and Coal Roaches hit harder from the dark. The Kindled Regent (20 to 25
+  minutes) drinks every light around her, and at half her HP there are three of her.
+- Forgefall Crater (ember_crater.txt) has a heartbeat every 45 seconds. Each one makes the Unfinished 5% stronger, up to
+  five times, and sends fire down the three spokes. Every second one is a breath: 20% of a player's Max HP, and 25% of a
+  monster's in a fight, except by the 17 cold vents, by the way in and in the Heartfire's chamber. An Unfinished that's
+  fought by a vent is quenched: it loses what the beats gave it and takes 20% more damage. The Ashwing (10 minutes)
+  flies around the rim until it's shot down, or until somebody stands still for it.
+- The Heartfire (20 minutes, 1,740,000 HP) sleeps until each of its three furnace mouths has been fed 10 Forge
+  Heartcoal, and again after 30 minutes. It sends out rings with one gap, people throw quench stones from its basins at
+  it, and for the last quarter the whole chamber burns but for one basin. Somebody on The Heart of the Forge wakes it
+  with Tova's spark instead of coal.
+- Finishing Brandr (quests 91019 and 91110 to 91113) goes through all three maps: Brandr's breastplate needs materials,
+  a plate from a melted monster of three or more (A1Weld), 40 seconds beside the walking fire (A1Temper), his name, from
+  four maker's marks in the vents (A1Marks), and the Heartfire. Then he stays in the crater (A1Brandr 1: a shield in the
+  Heartfire's fight, and a furnace mouth fed for free once a day, A1BrandrDay) or goes (2: two pieces of gear). Scout
+  Eir's Roots of Fire counts Blazeroots beaten while Charred (A1Roots).
+- Embers from the Sky (quests 91121 to 91126, ember_people.txt) goes on from The Chooser of the Slain. Whoever keeps the
+  Hall comes to put the fire out: Sigrun herself, or her herald if she sits in the chair (Hrist, if she was spared, or
+  else Hild). Oswin, Perrin and Tova each have one map and two side quests (91127 to 91132). At the end Tova holds the
+  Heartfire in two hands: it has one straight side, so it broke off something bigger.
+- The elites of all three maps are Smoldering (ember_elites.txt): at half their HP they glow and then burst, and the
+  ground burns where they fall. Three kinds of gear are made from what only bosses and elites leave: the Emberworn set
+  (Oswin), The Straight Edge and Long Breath (Tova).
+- Two rules for every map came with #352. A monster that winds up a blow around itself stands still until it lands
+  (act4_blows.txt), or nobody could step away from it. And a script that shortens a monster's attack delay (UMOB_ADELAY)
+  shortens its attack motion (UMOB_AMOTION) as much: the engine never lets the delay go below the motion, and a third of
+  our monsters would get no faster, or only a little.
 - The Glassfall (#191) is Act 2's second part, for third classes at levels 112 to 125, built like Emberfall. When the
   Valkyrie Queen fell, the forge's fire rained on the desert too and fused the sand into glass. Glassrain Flats (levels
   112 to 115) and the Glasstorm Wastes (116 to 118) are Sunscorch Flats and the Windswept Wastes where it fell, with

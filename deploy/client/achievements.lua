@@ -651,3 +651,19 @@ achievement_tbl[290042] = {
 	reward = { title = 1141 },
 	score = 20
 }
+
+-- The title for Grounded (npc/custom/ember_people.txt)
+achievement_tbl[290043] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Forgefallen",
+	content = {
+		summary = "Gray all over, and it suits you.",
+		details = "Finish Grounded for Tova in Forgefall Crater."
+	},
+	resource = { [1] = { text = "Finish Grounded" } },
+	reward = { title = 1142 },
+	score = 20
+}

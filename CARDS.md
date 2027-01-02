@@ -943,7 +943,7 @@ rules above:
 | Slagback Beetle (chase) | Emberfall Road | Shield | DEF +4; Reflects 15% of melee physical damage taken; Max HP +5% |
 | Cinderwasp | Emberfall Road | Weapon | ATK +20; Attacks have a 10% chance to cast Fire Bolt level 5 on the target |
 | Scorched Ape | Emberfall Road | Accessory | AGI +3; DEX +2; ASPD +5% |
-| Unfinished Einherjar (chase) | Emberfall Road | Weapon | ATK +25; Damage against Demon monsters +20%; Attacks have a 5% chance to turn 5% of the damage dealt into HP |
+| Unfinished Einherjar (chase) | Forgefall Crater | Weapon | ATK +25; Damage against Demon monsters +20%; Attacks have a 5% chance to turn 5% of the damage dealt into HP |
 | Molten Hare | Emberfall Road | Footgear | LUK +6; Perfect Dodge +6; Critical +5; When hit, 5% chance to gain movement speed +25% and FLEE +30 for 5 seconds |
 | Slag Tusker | Emberfall Road | Armor | Max HP +15%; VIT +4; Cannot be knocked back; Damage taken from Fire attacks -10% |
 | Emberweaver | Emberfall Road | Garment | Damage taken from Fire attacks -25%; FLEE +15; Max HP +8%; When hit, 10% chance to cast Fire Bolt level 5 on the attacker |
@@ -951,10 +951,12 @@ rules above:
 | Kindlefly | Emberfall Hollow | Footgear | Max HP +6%; AGI +3; Damage taken from Fire attacks -10% |
 | Coal Roach | Emberfall Hollow | Garment | Damage taken from Fire attacks -20%; FLEE +10; Max HP +3% |
 | Blazeroot (chase) | Emberfall Hollow | Accessory | INT +3; MATK +7%; Magic attacks have a 5% chance to cast Fire Ball level 5 on the target |
-| Unfinished Archer | Emberfall Hollow | Weapon | Ranged physical damage +10%; DEX +3; HIT +10 |
+| Unfinished Archer | Forgefall Crater | Weapon | Ranged physical damage +10%; DEX +3; HIT +10 |
+| Crucible Slag | Forgefall Crater | Weapon | ATK +15; Damage against Formless monsters +20%, also with magic; Attacks have a 5% chance to inflict Burning |
+| Skyglass Shard | Forgefall Crater | Headgear | LUK +3; Critical +8; Critical damage +8% |
 | Cinderdrop | Emberfall Hollow | Weapon | Damage against Plant and Earth monsters +15%; ATK +15; MATK +5% |
-| Ashwing | Emberfall Hollow | Footgear | AGI +4; FLEE +10; Max HP +5%; Damage taken from Dark attacks -15% |
-| Kindled Queen (chase) | Emberfall Hollow | Headgear | INT +4; Fire magic damage +15%; Cast time -8%; Immune to Sleep |
+| Ashwing | Forgefall Crater | Footgear | AGI +4; FLEE +10; Max HP +5%; Damage taken from Dark attacks -15% |
+| Kindled Regent (chase) | Emberfall Hollow | Headgear | INT +4; Fire magic damage +15%; Cast time -8%; Immune to Sleep |
 | Heartfire (chase) | Forgefall Crater | Accessory | All stats +3; ATK +3%; MATK +3% |
 
 The Glassfall, Act 2's areas for third classes (#191), has cards a step above Emberfall's:

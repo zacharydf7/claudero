@@ -14741,6 +14741,64 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Emberfall (npc/custom/ember_people.txt, #352): what its bosses and the crater's monsters leave. Oswin makes the
+  # Emberworn set from some of it, and Tova works the rest with star-iron.
+  - Id: 60948
+    AegisName: Slag_Tusk
+    Name: Slag Tusk
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60949
+    AegisName: Emberweave_Silk
+    Name: Emberweave Silk
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60950
+    AegisName: Regents_Ember
+    Name: Regent's Ember
+    Type: Etc
+    Buy: 10000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60951
+    AegisName: Ashwing_Membrane
+    Name: Ashwing Membrane
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60952
+    AegisName: Star_Iron_Core
+    Name: Star-Iron Core
+    Type: Etc
+    Buy: 12000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60953
+    AegisName: Crucible_Dross
+    Name: Crucible Dross
+    Type: Etc
+    Buy: 1300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60954
+    AegisName: Skyglass_Sliver
+    Name: Skyglass Sliver
+    Type: Etc
+    Buy: 1300
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14911,6 +14969,36 @@ Body:
       bonus bAtkRate,5;
       bonus bMatkRate,5;
       bonus bMaxHPrate,6;
+  # Forgefall Crater (npc/custom/ember_crater.txt, #352)
+  - Id: 63606
+    AegisName: Crucible_Slag_Card
+    Name: Crucible Slag Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bBaseAtk,15;
+      bonus2 bAddRace,RC_Formless,20;
+      bonus2 bMagicAddRace,RC_Formless,20;
+      bonus2 bAddEff,Eff_Burning,500;
+  - Id: 63607
+    AegisName: Skyglass_Shard_Card
+    Name: Skyglass Shard Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus bCritical,8;
+      bonus bCritAtkRate,8;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -21721,7 +21809,7 @@ Body:
       bonus2 bSubEle,Ele_Dark,15;
   - Id: 63186
     AegisName: Kindled_Queen_Card
-    Name: Kindled Queen Card
+    Name: Kindled Regent Card
     Type: Card
     Buy: 19800
     Weight: 10
@@ -45138,6 +45226,140 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61892
+    AegisName: Oswins_Fire_Cloak
+    Name: Oswin's Fire Cloak
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,20;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61892; }";
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 61893
+    AegisName: Emberweave_Gloves
+    Name: Emberweave Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus bAspdRate,8; bonus bVariableCastrate,-8;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 61894
+    AegisName: Perrins_Spore_Mask
+    Name: Perrin's Spore Mask
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 91
+    EquipLevelMin: 105
+    Refineable: true
+    Defense: 14
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bResEff,Eff_Poison,10000; bonus2 bResEff,Eff_Sleep,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Silence,10000;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61894; }";
+  - Id: 61895
+    AegisName: Tovas_Quench_Tongs
+    Name: Tova's Quench Tongs
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      bonus bAllStats,3; // Tier bonus
+  - Id: 61896
+    AegisName: The_Straight_Edge
+    Name: The Straight Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus bNoSizeFix;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61896; }";
+      bonus bAtkRate,7; // Tier bonus
+  - Id: 61897
+    AegisName: Long_Breath
+    Name: Long Breath
+    Type: Weapon
+    SubType: Gatling
+    Buy: 80000
+    Weight: 2300
+    Attack: 85
+    Range: 9
+    Slots: 1
+    Jobs:
+      Rebellion: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
+      autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
+      bonus bAtkRate,13; // Tier bonus
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -48490,6 +48712,85 @@ Body:
       .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62316) && !isequipped(62317)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62319
+    AegisName: Emberworn_Coat
+    Name: Emberworn Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 86
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,20; bonus bInt,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62320
+    AegisName: Emberworn_Boots
+    Name: Emberworn Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62321
+    AegisName: Emberworn_Cloak
+    Name: Emberworn Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,20; bonus bInt,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319) && !isequipped(62320)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -105442,6 +105743,392 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688921
+    AegisName: Oswins_Fire_Cloak_S1
+    Original: Oswins_Fire_Cloak
+    Name: Oswin's Fire Cloak
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,20;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61892; }";
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 688922
+    AegisName: Oswins_Fire_Cloak_S2
+    Original: Oswins_Fire_Cloak
+    Name: Oswin's Fire Cloak
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 28
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,20;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61892; }";
+      bonus bMaxHPrate,2; // Tier bonus
+  - Id: 688931
+    AegisName: Emberweave_Gloves_S1
+    Original: Emberweave_Gloves
+    Name: Emberweave Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus bAspdRate,8; bonus bVariableCastrate,-8;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 688932
+    AegisName: Emberweave_Gloves_S2
+    Original: Emberweave_Gloves
+    Name: Emberweave Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus bAspdRate,8; bonus bVariableCastrate,-8;
+      bonus bAllStats,2; // Tier bonus
+  - Id: 688941
+    AegisName: Perrins_Spore_Mask_S1
+    Original: Perrins_Spore_Mask
+    Name: Perrin's Spore Mask
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 91
+    EquipLevelMin: 105
+    Refineable: true
+    Defense: 14
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bResEff,Eff_Poison,10000; bonus2 bResEff,Eff_Sleep,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Silence,10000;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61894; }";
+  - Id: 688942
+    AegisName: Perrins_Spore_Mask_S2
+    Original: Perrins_Spore_Mask
+    Name: Perrin's Spore Mask
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 91
+    EquipLevelMin: 105
+    Refineable: true
+    Defense: 14
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,20; bonus bVit,15;
+      bonus bMaxHP,1500; bonus bMaxSP,250;
+      bonus2 bResEff,Eff_Poison,10000; bonus2 bResEff,Eff_Sleep,10000; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Silence,10000;
+      autobonus2 "{}",120,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61894; }";
+  - Id: 688951
+    AegisName: Tovas_Quench_Tongs_S1
+    Original: Tovas_Quench_Tongs
+    Name: Tova's Quench Tongs
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      bonus bAllStats,3; // Tier bonus
+  - Id: 688952
+    AegisName: Tovas_Quench_Tongs_S2
+    Original: Tovas_Quench_Tongs
+    Name: Tova's Quench Tongs
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 105
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bInt,20;
+      bonus bMaxHP,1500;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10;
+      bonus bAllStats,3; // Tier bonus
+  - Id: 688961
+    AegisName: The_Straight_Edge_S1
+    Original: The_Straight_Edge
+    Name: The Straight Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 1
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus bNoSizeFix;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61896; }";
+      bonus bAtkRate,7; // Tier bonus
+  - Id: 688962
+    AegisName: The_Straight_Edge_S2
+    Original: The_Straight_Edge
+    Name: The Straight Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus bNoSizeFix;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61896; }";
+      bonus bAtkRate,7; // Tier bonus
+  - Id: 688963
+    AegisName: The_Straight_Edge_S3
+    Original: The_Straight_Edge
+    Name: The Straight Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus bNoSizeFix;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61896; }";
+      bonus bAtkRate,7; // Tier bonus
+  - Id: 688964
+    AegisName: The_Straight_Edge_S4
+    Original: The_Straight_Edge
+    Name: The Straight Edge
+    Type: Weapon
+    SubType: 1hSword
+    Buy: 60000
+    Weight: 1500
+    Attack: 190
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Assassin: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Rogue: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,25; bonus bDex,20;
+      bonus bBaseAtk,120;
+      bonus bNoSizeFix;
+      autobonus "{}",100,1,BF_WEAPON,"{ callfunc \"F_UniqueEvent\",61896; }";
+      bonus bAtkRate,7; // Tier bonus
+  - Id: 688972
+    AegisName: Long_Breath_S2
+    Original: Long_Breath
+    Name: Long Breath
+    Type: Weapon
+    SubType: Gatling
+    Buy: 80000
+    Weight: 2300
+    Attack: 85
+    Range: 9
+    Jobs:
+      Rebellion: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
+      autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 688973
+    AegisName: Long_Breath_S3
+    Original: Long_Breath
+    Name: Long Breath
+    Type: Weapon
+    SubType: Gatling
+    Buy: 80000
+    Weight: 2300
+    Attack: 85
+    Range: 9
+    Jobs:
+      Rebellion: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
+      autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
+      bonus bAtkRate,13; // Tier bonus
+  - Id: 688974
+    AegisName: Long_Breath_S4
+    Original: Long_Breath
+    Name: Long Breath
+    Type: Weapon
+    SubType: Gatling
+    Buy: 80000
+    Weight: 2300
+    Attack: 85
+    Range: 9
+    Jobs:
+      Rebellion: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 5
+    Refineable: true
+    EquipLevelMin: 105
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,25; bonus bAgi,20;
+      bonus bBaseAtk,120;
+      bonus2 bSkillAtk,"RL_FIRE_RAIN",30;
+      autobonus3 "{}",1000,1,"RL_FIRE_RAIN","{ callfunc \"F_UniqueEvent\",61897; }";
+      bonus bAtkRate,13; // Tier bonus
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -113469,6 +114156,174 @@ Body:
       .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62316) && !isequipped(62317)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693192
+    AegisName: Emberworn_Coat_S2
+    Original: Emberworn_Coat
+    Name: Emberworn Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 86
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,20; bonus bInt,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693193
+    AegisName: Emberworn_Coat_S3
+    Original: Emberworn_Coat
+    Name: Emberworn Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 86
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,20; bonus bInt,20;
+      bonus bMaxHP,2000; bonus bMdef,15;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693201
+    AegisName: Emberworn_Boots_S1
+    Original: Emberworn_Boots
+    Name: Emberworn Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693202
+    AegisName: Emberworn_Boots_S2
+    Original: Emberworn_Boots
+    Name: Emberworn Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 27
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,20; bonus bAgi,15;
+      bonus bMaxHP,2000; bonus bSpeedRate,10;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693211
+    AegisName: Emberworn_Cloak_S1
+    Original: Emberworn_Cloak
+    Name: Emberworn Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,20; bonus bInt,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319) && !isequipped(62320)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693212
+    AegisName: Emberworn_Cloak_S2
+    Original: Emberworn_Cloak
+    Name: Emberworn Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 28
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 100
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,20; bonus bInt,15;
+      bonus bMaxHP,1500; bonus bFlee,30;
+      bonus2 bSubEle,Ele_Fire,10;
+      norefinescale;
+      .@n = isequipped(62319) + isequipped(62320) + isequipped(62321);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62319) && !isequipped(62320)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62319,62321,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62319,62321,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62319,62321,3)); bonus bAtkRate,8; bonus bMatkRate,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -137064,7 +137919,7 @@ Body:
       bonus2 bSubEle,Ele_Dark,18;
   - Id: 73186
     AegisName: Foil_Kindled_Queen_Card
-    Name: Foil Kindled Queen Card
+    Name: Foil Kindled Regent Card
     Original: Kindled_Queen_Card
     Type: Card
     Buy: 19800
@@ -143462,6 +144317,39 @@ Body:
       bonus bAtkRate,6;
       bonus bMatkRate,6;
       bonus bMaxHPrate,7;
+  - Id: 73606
+    AegisName: Foil_Crucible_Slag_Card
+    Name: Foil Crucible Slag Card
+    Original: Crucible_Slag_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bBaseAtk,18;
+      bonus2 bAddRace,RC_Formless,24;
+      bonus2 bMagicAddRace,RC_Formless,24;
+      bonus2 bAddEff,Eff_Burning,600;
+  - Id: 73607
+    AegisName: Foil_Skyglass_Shard_Card
+    Name: Foil Skyglass Shard Card
+    Original: Skyglass_Shard_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus bCritical,9;
+      bonus bCritAtkRate,9;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -163244,23 +164132,6 @@ Body:
       bonus2 bAddEle,Ele_Earth,21;
       bonus bBaseAtk,21;
       bonus bMatkRate,7;
-  - Id: 83185
-    AegisName: Elite_Ashwing_Card
-    Name: Elite Ashwing Card
-    Original: Ashwing_Card
-    Type: Card
-    Buy: 19600
-    Weight: 10
-    Locations:
-      Shoes: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bAgi,6;
-      bonus bFlee,14;
-      bonus bMaxHPrate,7;
-      bonus2 bSubEle,Ele_Dark,21;
   - Id: 83188
     AegisName: Elite_Glassback_Crawler_Card
     Name: Elite Glassback Crawler Card
@@ -168258,6 +169129,39 @@ Body:
     Script: |
       bonus bInt,5;
       bonus bUseSPrate,-7;
+  - Id: 83606
+    AegisName: Elite_Crucible_Slag_Card
+    Name: Elite Crucible Slag Card
+    Original: Crucible_Slag_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bBaseAtk,21;
+      bonus2 bAddRace,RC_Formless,28;
+      bonus2 bMagicAddRace,RC_Formless,28;
+      bonus2 bAddEff,Eff_Burning,700;
+  - Id: 83607
+    AegisName: Elite_Skyglass_Shard_Card
+    Name: Elite Skyglass Shard Card
+    Original: Skyglass_Shard_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus bCritical,11;
+      bonus bCritAtkRate,11;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

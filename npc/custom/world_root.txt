@@ -56,7 +56,7 @@ OnInit:
 		31867, 31869, 31872, 31873, 31879, 31880, 31898, 31901;
 	setarray $@RootKnock, 31263, 31207, 31531, 31882;	// Rootborer, Ironclaw Scorpion, Tideborn Kapha, Barnstormer
 	$@RootBosses = 4;
-	setarray $@RootBoss, 31002, 31113, 31152, 31502,	// Pack Leader, Headless Horseman, Brood Queen, Kindled Queen
+	setarray $@RootBoss, 31002, 31113, 31152, 31502,	// Pack Leader, Headless Horseman, Brood Queen, Kindled Regent
 		31183, 31004, 31517, 31525,	// Dune Wyrm, Hive Regent, Glassmaw, the Sealed King
 		31020, 31542, 31543, 31548,	// Captain Saltbones, Ironclaw, Keelbreaker, the Gorgon Matriarch
 		31871, 31877, 31883, 31896;	// Landfall, the Grand Finale, Aftershock, Someday

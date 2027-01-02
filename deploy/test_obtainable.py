@@ -26,7 +26,7 @@ class ObtainableTests(unittest.TestCase):
         self.assertLessEqual({66001, 66002, 66003, 66004}, self.HIDDEN_ITEMS)   # none drops yet (MYTHICS.md)
 
     def test_written_file_should_hide_items_nothing_gives_when_given_the_walking_fires_cells(self):
-        # emberfall.txt's .Path holds cells as x * 1000 + y, and these are also the IDs of official items.
+        # ember_hollow.txt's .Path holds cells as x * 1000 + y, and these are also the IDs of official items.
         self.assertLessEqual({312204, 312206, 313330}, self.HIDDEN_ITEMS)
 
     def test_written_file_should_hide_items_nothing_gives_when_given_round_amounts_of_exp_and_zeny(self):
