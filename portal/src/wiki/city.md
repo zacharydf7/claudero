@@ -140,8 +140,8 @@ you've finished one, go back to Fennick and ask for the next. It gives **Fennick
 ![Ysolde the Unbeaten, at 96, 70.](/img/wiki/city-ysolde.webp)
 
 Win a duel while 5 Crowd Shades cheer for the other one, within 8 cells of the ring's middle. They come closer while you
-fight, and they stay. So fight two or three duels in the same place, and leave the crowd alone. While you have the quest, no
-duelist falls in his first 10 seconds, however hard you hit.
+fight, and they stay. So fight two or three duels in the same place. A Shade that falls during a duel counts for that
+one and for your next ones. While you have the quest, no duelist falls in his first 10 seconds, however hard you hit.
 
 It gives a Silver Key and the title **Unbeaten**.
 

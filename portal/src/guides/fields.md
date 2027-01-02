@@ -72,7 +72,7 @@ into it.
   account. While you have the part with the Barghest or the light, neither keeps you waiting.
 - **Mourning Clothes,** from Isaura, too: bring down three Gravebound elites that each take two others with them, anywhere in the
   act. It gives a Silver Key and the title **Chief Mourner**.
-- **Willow Wood,** from Corran, the coffin maker, at 128,238: twelve branches from Grief Willows that fall within 5
+- **Willow Wood,** from Corran, the coffin maker, at 128,238: twelve branches from Grief Willows that fall within 10
   seconds of your first hit. It gives **Corran's Coffin Nail**, whose attacks sometimes nail a monster to the spot.
 - **The Last Letter,** from Hester on the east side, at 274,210: read it to her husband in four places around the pool. The ink
   only shows while you carry 2 Sorrow. It gives **Hester's Shawl**, which wraps itself around you when you're badly hurt.

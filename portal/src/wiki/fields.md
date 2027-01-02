@@ -113,7 +113,7 @@ Do it three times. You get a Silver Key, the title **Chief Mourner**, EXP and, o
 
 ![Corran, at 128, 238.](/img/wiki/fields-corran.webp)
 
-Bring down twelve Grief Willows in the Willow Walk, each within 5 seconds of your first hit. They have 29,900 HP, and
+Bring down twelve Grief Willows in the Willow Walk, each within 10 seconds of your first hit. They have 29,900 HP, and
 Fire hurts them most. Get Catharsis first if you're a little too slow. You get **Corran's Coffin Nail**, EXP and 100
 Legacy XP.
 

@@ -1,6 +1,6 @@
 //===== The Hall of the Slain ================================
 //= What happens in the Hall of the Slain (a5_dun04, act5.txt, #351): ten Knights stand along the carpet, and each of
-//= them fights alone for as long as nobody breaks that rule. While one of them stands, nothing reaches the Valkyrie
+//= them fights alone, with the others out of reach. While one of them stands, nothing reaches the Valkyrie
 //= Queen. She fights with what the mountain below her is made of: Valor (valor.txt), a storm (F_Static in
 //= windscar.txt), the cold (warmth.txt), and then she chooses. The quests are in einherjar_people.txt, and the
 //= monsters' big blows in act4_blows.txt.
@@ -111,18 +111,20 @@ S_Posts:
 	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
 		monster .Map$, .PostX[.@k], .PostY[.@k], "Honor Guard", 31046, 1;
 		.Guard[.@k] = $@mobid[0];
-		callsub S_AtEase, .@k;
+		callsub S_AtEase, .@k, false;
 	}
 	.Standing = getarraysize(.PostX);
-	.Duel = .Broken = .GuardBack = 0;
+	.Duel = .GuardBack = 0;
 	return;
 
+// S_AtEase <k>, <watches>: that one waits to be hit, or only watches, and then nothing reaches it.
 S_AtEase:
-	setunitdata .Guard[getarg(0)], UMOB_MODE, MD_CANATTACK | MD_CANMOVE | MD_NORANDOMWALK;
+	setunitdata .Guard[getarg(0)], UMOB_MODE, MD_NORANDOMWALK | (getarg(1) ? 0 : MD_CANATTACK | MD_CANMOVE);
+	setunitdata .Guard[getarg(0)], UMOB_DMGIMMUNE, getarg(1);
 	return;
 
-// S_Guard: a second of the ten. .Duel is who's fighting, and .Broken is set once somebody has hit a second one: then
-// they all come, and none of it counts as a duel.
+// S_Guard: a second of the ten. .Duel is who's fighting. Until that's over the others watch, and one that was hit along
+// with it goes back to its place, as good as new. Two can still fall to one blow.
 S_Guard:
 	if (!.Standing) {
 		if (!.GuardBack) {
@@ -144,49 +146,27 @@ S_Guard:
 		return;
 	}
 	.Standing = 0;
+	.@was = .Duel;
+	.Duel = 0;
 	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
 		if (!callfunc("F_Alive", .Guard[.@k]))
 			continue;
 		.Standing++;
 		getunitdata .Guard[.@k], .@mob;
-		if (!.@mob[UMOB_TARGETID]) {
-			// Nobody's fighting it anymore: back to its place, as good as new
-			if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] ||
-				distance(.@mob[UMOB_X], .@mob[UMOB_Y], .PostX[.@k], .PostY[.@k]) > 1)
-				.@idle[.@idles++] = .@k;
-			continue;
-		}
-		.@busy++;
-		if (getunittype(.@mob[UMOB_TARGETID]) == BL_PC)
-			.@foe = .@mob[UMOB_TARGETID];
-		if (!.Duel)
+		if (.@mob[UMOB_TARGETID] && (!.Duel || .Guard[.@k] == .@was))
 			.Duel = .Guard[.@k];
-		else if (.Duel != .Guard[.@k] && !.Broken && callfunc("F_Alive", .Duel))
-			.@breaks = true;
 	}
-	if (!.@busy) {
-		.Duel = .Broken = 0;
-		for (.@i = 0; .@i < .@idles; .@i++) {
-			.@k = .@idle[.@i];
-			getunitdata .Guard[.@k], .@mob;
+	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
+		if (.Guard[.@k] == .Duel || !callfunc("F_Alive", .Guard[.@k]))
+			continue;
+		getunitdata .Guard[.@k], .@mob;
+		if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] ||
+			distance(.@mob[UMOB_X], .@mob[UMOB_Y], .PostX[.@k], .PostY[.@k]) > 1) {
 			setunitdata .Guard[.@k], UMOB_HP, .@mob[UMOB_MAXHP] + 0;
 			unitwarp .Guard[.@k], .Map$, .PostX[.@k], .PostY[.@k];
-			callsub S_AtEase, .@k;
 		}
-		return;
-	}
-	if (.Duel && !callfunc("F_Alive", .Duel))
-		.Duel = 0;
-	if (!.@breaks)
-		return;
-	.Broken = true;
-	mapannounce .Map$, "That was two at once. They don't stand for that: here they all come.", bc_map, 0xFFAA66;
-	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
-		if (!callfunc("F_Alive", .Guard[.@k]))
-			continue;
-		setunitdata .Guard[.@k], UMOB_MODE, getmonsterinfo(31046, MOB_MODE);
-		if (.@foe)
-			unitattack .Guard[.@k], .@foe;
+		if (.@mob[UMOB_DMGIMMUNE] != (.Duel != 0))
+			callsub S_AtEase, .@k, .Duel != 0;
 	}
 	return;
 

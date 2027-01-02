@@ -75,11 +75,11 @@ ranks is where his son marched.
 
 Sigrun waits inside the door of the Hall, at 45, 13. Beat six of the ten Knights along the carpet, one at a time.
 
-1. Hit one, and only that one. The others watch.
-2. Finish it before you touch the next.
+1. Hit one. If you hit others along with it, they go back to their places a second later. From then on nothing reaches
+   them until yours is down.
+2. Finish it, and then hit the next.
 
-If you hit a second one too soon, they all come, and that fight doesn't count. The ones before it still do. Walk away, and
-they go back to their places. Leave your area skills alone in here, and mind what your pets and your homunculus hit.
+Area skills are fine in here. Walk away, and whoever's fighting you goes back to its place, too.
 
 ## The Chooser of the Slain: The Queen
 

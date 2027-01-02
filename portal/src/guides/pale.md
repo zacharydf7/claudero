@@ -24,11 +24,11 @@ for 4 seconds: every monster on the floor but him and the King stands still, and
 | --- | --- | --- | --- |
 | [Throne Guard](/database/monsters/31379) | Everywhere | It raises its sword | Step around to its side within a second |
 | [Pallid Shade](/database/monsters/31380) | Everywhere | It reaches out, and takes 10% of your SP | Get 3 cells away within a second |
-| [Keening Dowager](/database/monsters/31378) | Both sides of the cloister | She breathes in | Kill her within 6 seconds |
+| [Keening Dowager](/database/monsters/31378) | Both sides of the cloister | She breathes in | Kill her within 10 seconds |
 | [Knight of the Pale](/database/monsters/31092) | The galleries | It lowers its lance | Step 2 cells out of its line within 1.5 seconds |
 | [Despair](/database/monsters/31381) | The throne hall | It looks up | Walk 2 cells from where you stand within 1.5 seconds |
 
-A Keening Dowager who has noticed you keens after 6 seconds, and then up to three Pallid Shades from around her come for you.
+A Keening Dowager who has noticed you keens after 10 seconds, and then up to three Pallid Shades from around her come for you.
 Nobody starts a blow just before a bow or during one. Every elite here is [Gravebound](/guide/heath).
 
 ## The Pale Chamberlain

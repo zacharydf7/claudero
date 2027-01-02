@@ -332,8 +332,8 @@ a4_dun04,281,88,2	script	Man with a Number	4_M_NFDEADMAN2,{
 			mes "I saw that. That one ^0000FFdoesn't count^000000.";
 		else
 			mes "I can see it all from ^0000FFhere^000000. Go on.";
-		mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He has to make at " +
-			"least one. If you kneel to him, that fight doesn't count. The Visitors' Book at (262, 101) calls him " +
+		mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He won't fall before " +
+			"the first. If you kneel to him, that fight doesn't count. The Visitors' Book at (262, 101) calls him " +
 			"back, but after a win that didn't count he'll have nothing on him.)^000000";
 		close;
 	}
@@ -359,8 +359,8 @@ a4_dun04,281,88,2	script	Man with a Number	4_M_NFDEADMAN2,{
 	questinfo_refresh;
 	mes "[Man with a Number]";
 	mes "You're not joking? Hang on, hang on. I want to get ^0000FFround^000000 this pillar.";
-	mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He has to make at least " +
-		"one, and he makes one every 30 seconds. The Visitors' Book at (262, 101) calls him back.)^000000";
+	mes "^777777(Defeat the Pale Chamberlain and refuse every call he makes in the fight. He won't fall before the " +
+		"first, and he makes one every 30 seconds. The Visitors' Book at (262, 101) calls him back.)^000000";
 	close;
 
 OnInit:

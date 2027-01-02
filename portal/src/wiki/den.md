@@ -149,11 +149,12 @@ Either way you get Costume Wick's Bandana.
 
 ### Triage
 
-The Salve-Maker is at 178, 14, by the way out to the hills. Defeat 8 Brood Nurses before they start to heal. A nurse starts
-a heal when another ant within 7 cells of her is below 70% of its HP. She never heals herself.
+The Salve-Maker is at 178, 14, by the way out to the hills. Defeat 8 Brood Nurses before they heal anyone. A nurse starts a
+heal when another ant within 7 cells of her is below 70% of its HP. It takes her a second, and a hit stops it. She never heals
+herself.
 
 1. Look for a nurse with no hurt ants around her.
-2. Hit only her, and leave the other ants alone until she's down.
+2. Hit only her. If your attacks hit everything around you, keep hitting her along with the rest.
 
 You get 15 Brood Salves and a Bronze Key, and she makes more salve for you from then on.
 

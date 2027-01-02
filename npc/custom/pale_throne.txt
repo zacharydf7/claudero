@@ -25,7 +25,7 @@ OnInit:
 	$@DefianceFor = 150;
 	// A Keening Dowager keens $@KeenIn seconds after she has noticed somebody, and brings them so many Pallid Shades at
 	// most from .KeenRange cells around her.
-	$@KeenIn = 6;
+	$@KeenIn = 10;
 	.KeenRange = 12;
 	.KeenBrings = 3;
 	// The Pale Chamberlain: his antechamber, and the calls he makes in a fight there
@@ -224,6 +224,8 @@ S_Knelt:
 // S_Lash: the bow's over, and whoever hasn't knelt has refused.
 S_Lash:
 	.LashAt = 0;
+	if (.Busy && .CallRange)
+		.Lashed = .Fight;
 	.@n = getmapunits(BL_PC, .Map$, .@aids);
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (.CallRange) {
@@ -292,7 +294,8 @@ OnBell:
 
 //===== The Pale Chamberlain =================================
 // S_Voice: a second of him. In a fight (.Busy, and .Fight is its number) he calls only those around him, and he calls
-// more often. At half his HP two Knights of the Pale come to him.
+// more often. At half his HP two Knights of the Pale come to him. He doesn't fall before the first lash of a fight
+// (.Lashed, .Fight's number) as long as somebody near wants to stand up to him (94077), however hard they hit.
 S_Voice:
 	.@last = .Voice;
 	.Voice = callfunc("F_Boss", .Map$, 31412, .@last);
@@ -306,6 +309,14 @@ S_Voice:
 	}
 	if (.Voice != .@last)
 		.Busy = .Came = 0;
+	.@n = .Busy && .Lashed == .Fight ? 0 : getareaunits(BL_PC, .Map$, .@him[UMOB_X] - .DoorRange,
+		.@him[UMOB_Y] - .DoorRange, .@him[UMOB_X] + .DoorRange, .@him[UMOB_Y] + .DoorRange, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+		if (isbegin_quest(94077, .@cid) == 1 && getvar(A4Unbowed, .@cid) != 1)
+			.@waits = true;
+	}
+	setunitdata .Voice, UMOB_HPMARK, .@waits ? 2 : 0;	// an elite's 1 is act4_elites.txt's
 	if (!.@him[UMOB_TARGETID]) {
 		if (.Busy && !callfunc("F_Living", .Map$, .@him[UMOB_X], .@him[UMOB_Y], .DoorRange)) {
 			callfunc "F_BroodLeft", .Voice, true;

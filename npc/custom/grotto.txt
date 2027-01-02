@@ -243,7 +243,7 @@ S_Buzz:
 	return;
 
 // S_Eggs <x>, <y>: a second of Leave the Eggs (93049) for the attached player: from one end of the Brood Chamber to the
-// other on foot, mark by mark, without a sac breaking near them (F_GrottoKill). A3EggMarks is how many of the
+// other on foot, mark by mark, without a sac breaking beside them (F_GrottoKill). A3EggMarks is how many of the
 // five they've reached. @eggleg says they're on the way to the next one: a broken sac, a wing or logging out ends that,
 // and it starts again at the last mark they reached.
 S_Eggs:
@@ -260,8 +260,8 @@ S_Eggs:
 	A3EggMarks = .@mark + 1;
 	@eggleg = true;
 	if (A3EggMarks < 5) {
-		dispbottom A3EggMarks == 1 ? "Leave the Eggs: from mark to mark to the far end, on foot. Don't break a single one." :
-			"Leave the Eggs: mark " + A3EggMarks + " of 5. On to the next one.", 0xC8D0A0;
+		dispbottom A3EggMarks == 1 ? "Leave the Eggs: from mark to mark to the far end, on foot. Don't break any near " +
+			"you." : "Leave the Eggs: mark " + A3EggMarks + " of 5. On to the next one.", 0xC8D0A0;
 		callfunc "F_GrottoMarks";
 		return;
 	}
@@ -685,7 +685,7 @@ a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore2	HIDDEN_NPC
 a3_nest,1,1,0	duplicate(#gnroll0)	#gnspore3	HIDDEN_NPC
 
 // F_GrottoKill: a hook of killhook.txt. A sac lets its spiderlings out, wakes the Brood Crawlers around it and ends
-// Leave the Eggs for whoever is close. A spore bursts. The two bosses count for Into the Nest.
+// a leg of Leave the Eggs for whoever is right beside it. A spore bursts. The two bosses count for Into the Nest.
 function	script	F_GrottoKill	{
 	if (strcharinfo(3) != "a3_nest")
 		return;
@@ -705,7 +705,7 @@ function	script	F_GrottoKill	{
 			if (.@mob[UMOB_MOBID] == 31286 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && !.@mob[UMOB_ELITE])
 				unitattack .@gids[.@i], .@who;
 		}
-		.@n = getareaunits(BL_PC, "a3_nest", .@x - 14, .@y - 14, .@x + 14, .@y + 14, .@near);
+		.@n = getareaunits(BL_PC, "a3_nest", .@x - 4, .@y - 4, .@x + 4, .@y + 4, .@near);
 		for (.@i = 0; .@i < .@n; .@i++) {
 			attachrid .@near[.@i];
 			if (checkquest(93049) == 1 && @eggleg && A3EggMarks < 5)
@@ -1091,8 +1091,10 @@ a3_nest,252,247,3	script	Squire Dalla#gn	4_F_JOB_KNIGHT,{
 		callfunc "F_GrottoMarks";
 		questinfo_refresh;
 		mes "[Squire Dalla]";
-		mes "The start's on your map. On ^0000FFfoot^000000, please. If one breaks anywhere near you, go back to " +
-			"the last mark and walk that bit again. It doesn't matter who broke it. They won't ask, either.";
+		mes "The start's on your map. On ^0000FFfoot^000000, please. If one breaks ^0000FFright beside " +
+			"you^000000, go back to the last mark and walk that bit again. It doesn't matter who broke it. They won't " +
+			"ask, either.";
+		mes "^777777(That's within 4 cells. What you break farther away doesn't matter.)^000000";
 		close;
 	case 4:
 		mes "[Squire Dalla]";

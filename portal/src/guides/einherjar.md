@@ -64,10 +64,9 @@ back after 10 minutes, or sooner if you call him at his gravestone for Forge Hea
 
 In the Hall ten Knights stand along the carpet, and they leave you alone until you hit one.
 
-- **They fight one at a time.** Hit one, and the others watch. Hit a second one before the first is down, and they all come.
+- **They fight one at a time.** Hit one, and the others watch. Nothing reaches them until it's down, so area skills are fine.
 - **While one of them stands, nothing reaches the Queen.** A minute after the last one falls, they're back if she's dead, or if
   somebody there needs them for The Honor Guard.
-- **Watch your area skills.** Hitting two at once counts as hitting a second one.
 
 ## The Valkyrie Queen
 

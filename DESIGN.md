@@ -2222,7 +2222,7 @@ to the next, so a new player always knows where to go and never has to look up a
   the heath and the moor came on the Bosun's ship with him, and only he walked up the beach. Players tell them apart by
   their hands under twelve sheets, take the strongbox's key from Inkmaw, get the manifest past three Deckhands who only
   see what's in front of them, and account for the Bosun. B. went ashore at the cathedral's steps, to collect something.
-  Ottilie also wants five Gravebound elites put down with Holy or Fire (a title), Gravedigger Orla three of the dead
+  Ottilie also wants five Gravebound elites put down and salted (a title), Gravedigger Orla three of the dead
   carried to her yard (an accessory that learns from each kill), and Old Ned his son walked home (a garment that nets
   monsters). Orla makes the Shoreline set, the Inkstained Dagger and Crake's Boathook from what the two bosses always
   leave.
@@ -2318,7 +2318,7 @@ to the next, so a new player always knows where to go and never has to look up a
   minutes, and can't do anything for 4 seconds. A player who sits down meanwhile is safe. One who doesn't is lashed
   for 20% of Max HP and gets Defiance, 6% more damage for 150 seconds, up to five times. A bell in the cloister has
   the call made at once.
-- Keening Dowagers, in the cloister, keen 6 seconds after they notice somebody and bring Pallid Shades, which are
+- Keening Dowagers, in the cloister, keen 10 seconds after they notice somebody and bring Pallid Shades, which are
   everywhere like the Throne Guards. Knights of the Pale ride the galleries, and the Despairs, who drop the map's
   chase card, are in the throne hall.
 - The Pale Chamberlain (15 minutes) makes calls of his own in a fight, and two Knights join him at half his HP. The
@@ -2479,7 +2479,7 @@ to the next, so a new player always knows where to go and never has to look up a
   at half his HP he hammers himself back together unless he's hurt or the anvil is struck in time. Hitting it also calls
   him for the quest.
 - The Hall of the Slain (level 99, npc/custom/hall_of_the_slain.txt) has one rule: one at a time. Ten Knights along the
-  carpet fight alone for as long as nobody hits a second one, and while one stands, nothing reaches the Valkyrie Queen.
+  carpet fight alone: while one does, nothing reaches the others, and while one stands, nothing reaches the Queen.
   Sentinels are on the porches and on the upper terrace.
 - The Valkyrie Queen (20 minutes, 1,200,000 HP) is the sum of her mountain in four parts, and no hit takes her past the
   next: the temple's Valor, the Heights' storm and Static, Rimeholt's cold and its fires, and at last she chooses. A

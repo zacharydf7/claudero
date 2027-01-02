@@ -10,7 +10,7 @@ are stays hidden until you click.
   crypt.
 - Take **The Burning Faith** from Sister Ilse at 104, 302 first. **Saints in Ash** starts at Brother Tam, at 323, 137, and
   you pass him during part 2.
-- In the crypt, a Fire or Holy weapon keeps the dead from getting up. During part 4, take it off.
+- In the crypt, a Fire or Holy weapon keeps the dead from getting up. During part 4, what it kills counts as burned.
 - When a boss isn't there and you need him for a quest, look for the purple mark near where he stands.
 :::
 
@@ -69,7 +69,7 @@ He always leaves an Abbot's Charred Rosary. At his gravestone you can call him f
 The stair to the crypt is at 321, 102. Sister Ilse waits at the bottom, at 143, 14.
 
 Burn 20 bodies. Everything down here leaves one for 15 seconds, so kill a few, and then click each and stand still for a second.
-Fire and Holy attacks leave nothing behind, so they don't help you here. Everybody in the party within 9 cells gets the count.
+What falls to a Fire or Holy attack leaves no body, and counts at once. Everybody within 14 cells gets the count.
 
 ## The Burning Faith: The Bishop
 
@@ -98,7 +98,7 @@ them come to you. They take 30% more damage there, so it's the quicker way anywa
 
 ![Brother Tam, at 323, 137.](/img/wiki/cathedral-tam.webp)
 
-10 Ashen Saints, before they're free. Have your skill ready 4 cells away, step closer, and hit it while it cracks: you have 5
+10 Ashen Saints, before they're free. Have your skill ready 4 cells away, step closer, and hit it while it cracks: you have 10
 seconds, and it takes 50% more damage. Ranged attacks wake it just as well.
 
 There's one in nearly every cell, and three stand in corners of the cloister. They come back after one to three minutes. It

@@ -116,11 +116,8 @@ Ottilie then gives you a random unique from monsters of level 74 to 82, EXP and,
 ## Salt and Silence
 
 Ottilie gives you this one when you ask her why it's so loud here. Five Gravebound elites, anywhere in the act but in
-Soulfall, and the last blow has to be Holy or Fire. That counts for everybody who helped.
-
-1. Wear the elite down with whatever you like.
-2. Switch before the end: an Aspersio or a Fire or Holy weapon, or a Fire or Holy spell.
-3. What the elite holds on to doesn't matter. Only the blow that brings down the elite itself does.
+Soulfall. Her salt keeps them down, so any attack will do, and it counts for everybody in your party on the map. What the elite
+holds on to doesn't count, only the elite itself.
 
 You get a Silver Key, the title **Namekeeper's Aide**, EXP and, once for your account, 100 Legacy XP.
 

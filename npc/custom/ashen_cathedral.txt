@@ -28,7 +28,7 @@ OnInit:
 	// what percent of the damage it takes meanwhile
 	setarray .Cells, 180, 50, 332, 184;
 	.SaintNear = 3;
-	.SaintIn = 5;
+	.SaintIn = 10;
 	.SaintTakes = 150;
 	// The Pyre Abbot: his line of fire, and how many seconds he needs at most to get to his circle
 	.FireFirst = 5;
@@ -794,7 +794,15 @@ function	script	F_LayBody	{
 }
 
 //===== Last rites ==========================================
-// A body, for a second of the attached player's time. It's burned for everybody near who has Last Rites (94048).
+// F_LastRites <x>, <y>: something has burned there, for everybody near who has Last Rites (94048): a body, or what fell
+// to fire or something holy and left none.
+function	script	F_LastRites	{
+	callfunc "F_CountNear", "a4_abbey02", getarg(0), getarg(1), 94048, "A4Rites", $@RitesNeed, "Last Rites",
+		"Tell Sister Ilse, at the foot of the stair (143, 14).", "F_AbbeyMarks";
+	return;
+}
+
+// A body, for a second of the attached player's time (F_LastRites).
 a4_abbey02,1,1,4	script	A Body#ab0	4_M_DIEMAN,{
 	.@k = atoi(replacestr(strnpcinfo(2), "ab", ""));
 	.@till = $@BodyTill[.@k];
@@ -807,18 +815,7 @@ a4_abbey02,1,1,4	script	A Body#ab0	4_M_DIEMAN,{
 	specialeffect EF_FIREHIT;
 	getmapxy .@m$, .@x, .@y, BL_NPC;
 	disablenpc strnpcinfo(0);
-	.@n = getareaunits(BL_PC, .@m$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@aids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		if (!attachrid(.@aids[.@i]))
-			continue;
-		if (checkquest(94048) != 1 || A4Rites >= $@RitesNeed)
-			continue;
-		A4Rites++;
-		dispbottom "Last Rites: " + A4Rites + " of " + $@RitesNeed + "." + (A4Rites < $@RitesNeed ? "" :
-			" Tell Sister Ilse, at the foot of the stair (143, 14)."), 0xFFE0A0;
-		if (A4Rites >= $@RitesNeed)
-			questinfo_refresh;
-	}
+	callfunc "F_LastRites", .@x, .@y;
 	end;
 
 OnInit:
@@ -942,8 +939,8 @@ function	script	F_AbbeyKill	{
 		return;
 	}
 	getunitdata killedgid, .@mob;
-	if (.@mob[UMOB_HITELEMENT] != Ele_Fire && .@mob[UMOB_HITELEMENT] != Ele_Holy)
-		callfunc "F_LayBody", getarg(1), getarg(2);
+	callfunc .@mob[UMOB_HITELEMENT] == Ele_Fire || .@mob[UMOB_HITELEMENT] == Ele_Holy ? "F_LastRites" : "F_LayBody",
+		getarg(1), getarg(2);
 	return;
 }
 
@@ -1266,9 +1263,8 @@ a4_abbey02,143,14,4	script	Sister Ilse#ab2	4_F_SISTER,{
 		setquest 94048;
 		questinfo_refresh;
 		mes "[Sister Ilse]";
-		mes "^0000FFTwenty^000000, and I can get through to the altar. Mind, if it's ^0000FFfire^000000 that puts " +
-			"them down, or something holy, there's nothing left to do it to. That's the best way, but it doesn't help " +
-			"me.";
+		mes "^0000FFTwenty^000000, and I can get through to the altar. If it's ^0000FFfire^000000 that puts them " +
+			"down, or something holy, that's the whole service in one. I'll count those, too.";
 		mes "^777777(What falls down here leaves a body for " + $@BodyStays + " seconds. Click it, and stand still " +
 			"for a second.)^000000";
 		close;

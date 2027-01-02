@@ -352,7 +352,7 @@ QuestInfoList[91079] = {
 QuestInfoList[91080] = {
 	Title = "Triage",
 	Description = {
-		"Beat 8 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out."
+		"Beat 8 Brood Nurses in the Rotwood Den's hatchery before they heal anyone. A hit stops a heal. Then return to the Salve-Maker by the den's back way out."
 	},
 	Summary = "Rotwood Den"
 }
@@ -1034,7 +1034,7 @@ QuestInfoList[92030] = {
 QuestInfoList[92031] = {
 	Title = "Oil and Fire",
 	Description = {
-		"Brother Halim says the dead only stay down if they burn. Finish 20 Crypt Mummies with a Fire attack, and 3 Embalmed elites with Fire or Holy. Only the last blow counts. Halim sells Flame Converters."
+		"Brother Halim says the dead only stay down if they burn. Finish 20 Crypt Mummies with a Fire attack, and 3 Embalmed elites with Fire or Holy. Only the last blow counts. Halim sells Flame Converters for weapons, and lamp oil that makes any attack burn."
 	},
 	Summary = "Embalmer's Crypt"
 }
@@ -1703,7 +1703,7 @@ QuestInfoList[93048] = {
 QuestInfoList[93049] = {
 	Title = "Leave the Eggs",
 	Description = {
-		"Walk through the Brood Chamber from mark to mark, from (210, 246) to (114, 264), without an egg sac breaking near you. Your minimap shows the next mark. If a sac breaks, or if you teleport, go back to the last mark you reached and walk on from there. Then return to Squire Dalla (252, 247)."
+		"Walk through the Brood Chamber from mark to mark, from (210, 246) to (114, 264), without an egg sac breaking within 4 cells of you. Your minimap shows the next mark. If a sac breaks, or if you teleport, go back to the last mark you reached and walk on from there. Then return to Squire Dalla (252, 247)."
 	},
 	Summary = "Spider Grotto"
 }
@@ -2016,7 +2016,7 @@ QuestInfoList[94010] = {
 QuestInfoList[94011] = {
 	Title = "The Last List: Slow March",
 	Description = {
-		"Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker or slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel."
+		"Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker one doesn't count, a slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel."
 	},
 	Summary = "Listening Shore"
 }
@@ -2173,7 +2173,7 @@ QuestInfoList[94031] = {
 QuestInfoList[94032] = {
 	Title = "Willow Wood",
 	Description = {
-		"Corran on the Weeping Fields (128, 238) needs 12 willow branches for his coffins. Bring down Grief Willows within 5 seconds of your first hit. Slower than that, and the wood is all knots. Then return to Corran."
+		"Corran on the Weeping Fields (128, 238) needs 12 willow branches for his coffins. Bring down Grief Willows within 10 seconds of your first hit. Slower than that, and the wood is all knots. Then return to Corran."
 	},
 	Summary = "Weeping Fields"
 }
@@ -2248,7 +2248,7 @@ QuestInfoList[94041] = {
 QuestInfoList[94042] = {
 	Title = "Salt and Silence",
 	Description = {
-		"Bring down five Gravebound elites with a Holy or Fire attack as the last blow, anywhere in Act 4 outside Soulfall. Then return to Namekeeper Ottilie (166, 178) on the Nameless Shore."
+		"Bring down five Gravebound elites for Namekeeper Ottilie, anywhere in Act 4 outside Soulfall. Her salt keeps them down, whatever you hit them with. Then return to her (166, 178) on the Nameless Shore."
 	},
 	Summary = "Nameless Shore"
 }
@@ -2294,7 +2294,7 @@ QuestInfoList[94047] = {
 QuestInfoList[94048] = {
 	Title = "The Burning Faith: Last Rites",
 	Description = {
-		"What falls in the crypt under the Ashen Cathedral (F2) leaves a body for 15 seconds, unless fire or something holy killed it. Click 20 of them to burn them before they get up. Then return to Sister Ilse, at the foot of the stair (143, 14)."
+		"What falls in the crypt under the Ashen Cathedral (F2) leaves a body for 15 seconds. Click 20 of them to burn them before they get up. What you finish with fire or something holy leaves no body, and counts as burned. Then return to Sister Ilse, at the foot of the stair (143, 14)."
 	},
 	Summary = "Ashen Cathedral"
 }
@@ -2315,7 +2315,7 @@ QuestInfoList[94050] = {
 QuestInfoList[94051] = {
 	Title = "Saints in Ash",
 	Description = {
-		"Defeat 10 Ashen Saints before they get free. They stand in the cells around the cloister on the first floor of the Ashen Cathedral, start to crack when you come within 3 cells, and are free after 5 seconds. Then return to Brother Tam (323, 137)."
+		"Defeat 10 Ashen Saints before they get free. They stand in the cells around the cloister on the first floor of the Ashen Cathedral, start to crack when you come within 3 cells, and are free after 10 seconds. Then return to Brother Tam (323, 137)."
 	},
 	Summary = "Ashen Cathedral"
 }
@@ -2387,7 +2387,7 @@ QuestInfoList[94060] = {
 QuestInfoList[94061] = {
 	Title = "By Proxy",
 	Description = {
-		"Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. Then return to Ysolde the Unbeaten (96, 70)."
+		"Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. A Shade that falls during a duel counts for that one and for your next ones. Then return to Ysolde the Unbeaten (96, 70)."
 	},
 	Summary = "Damned City"
 }
@@ -2496,14 +2496,14 @@ QuestInfoList[94075] = {
 QuestInfoList[94076] = {
 	Title = "Silence the Keening",
 	Description = {
-		"Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 6 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236)."
+		"Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 10 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236)."
 	},
 	Summary = "Pale Throne"
 }
 QuestInfoList[94077] = {
 	Title = "No Bended Knee",
 	Description = {
-		"Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He has to make at least one call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88)."
+		"Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He won't fall before his first call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88)."
 	},
 	Summary = "Pale Throne"
 }
@@ -2823,7 +2823,7 @@ QuestInfoList[95072] = {
 QuestInfoList[95073] = {
 	Title = "The Chooser of the Slain: The Honor Guard",
 	Description = {
-		"In the Hall of the Slain, beat 6 of the 10 Knights along the carpet, one at a time. Hit a second one before the first is down, and they all come, and that fight doesn't count. The way there is in the southeast of the Forge (239, 78). Then return to Sigrun (45, 13)."
+		"In the Hall of the Slain, beat 6 of the 10 Knights along the carpet, one at a time. While one fights you, nothing reaches the others. The way there is in the southeast of the Forge (239, 78). Then return to Sigrun (45, 13)."
 	},
 	Summary = "Hall of the Slain"
 }
@@ -2946,7 +2946,7 @@ QuestInfoList[95012] = {
 QuestInfoList[95013] = {
 	Title = "An Empty Chair: Three Seals",
 	Description = {
-		"The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something that slips and slides into a seal can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers slip once they've lost half their HP: your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals."
+		"The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something heavy that slides into a seal, or is beaten within 4 cells of it, can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers are heavy enough. They slip once they've lost half their HP, and your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals."
 	},
 	Summary = "Rimeholt Asunder"
 }

@@ -74,8 +74,8 @@ Dead Delvers.
 
 - **The Thieving Worker:** the Miner's Ghost in the first tunnel says a worker stole his wedding ring. Whom you give it
   to is up to you. It pays a costume, Wick's Bandana.
-- **Triage:** the Salve-Maker, by the back way out, wants 8 Brood Nurses beaten before they start healing anyone. After
-  that she makes Brood Salve, which heals and cures Poison, from Nurse Nectar.
+- **Triage:** the Salve-Maker, by the back way out, wants 8 Brood Nurses beaten before they heal anyone. After that
+  she makes Brood Salve, which heals and cures Poison, from Nurse Nectar.
 - **Thief in the Den:** the Salvager's Apprentice, next to the way in, wants a stolen toolbox back. It pays in shards.
 
 The first two open up once you've balanced the Mine Clerk's ledger or reached level 16. The [Quests page](/quests) tracks

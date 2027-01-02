@@ -24,7 +24,7 @@ in the Pyre Abbot's chapel.
 | [Ember Skull](/database/monsters/31025) | The Bell Corridor, along the north and east walls | It glows | Walk 2 cells from where you stand within 1.5 seconds |
 | [Ashen Saint](/database/monsters/31365) | The saints' cells, around the cloister in the south | It raises both fists | Get 3 cells away within 1.5 seconds |
 
-**Ashen Saints** are statues until you come within 3 cells or hit them. Then they crack for 5 seconds, can't do anything, and
+**Ashen Saints** are statues until you come within 3 cells or hit them. Then they crack for 10 seconds, can't do anything, and
 take 50% more damage. After that they walk.
 
 ## The Pyre Abbot

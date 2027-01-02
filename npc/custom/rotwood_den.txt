@@ -10,7 +10,7 @@
 
 // F_DenKill (a kill hook, killhook.txt): a Broodcaller drops three Brood Morsels and now and then an Amber Shard; a
 // laden Brood Worker drops what it carries, which may be the ring of The Thieving Worker; a Corpse Bloom leaves a cloud
-// of spores (RotwoodDen's S_Clouds); and a Brood Nurse beaten before it started a heal counts for Triage.
+// of spores (RotwoodDen's S_Clouds); and a Brood Nurse beaten before she healed anybody counts for Triage.
 function	script	F_DenKill	{
 	if (strcharinfo(3) != "a1_den")
 		return;
@@ -43,6 +43,8 @@ function	script	F_DenKill	{
 		}
 		return;
 	case 31146:
+		// The next one here gets the same GID, so what was noted about this one goes.
+		set getvariableofnpc(getd(".HealHp" + killedgid), "RotwoodDen"), 0;
 		.@i = inarray($@DenHealed, killedgid);
 		.@healed = .@i >= 0;
 		if (.@healed)
@@ -64,11 +66,11 @@ function	script	F_DenKill	{
 			}
 		} else if (checkquest(91080) == 1 && A1Triage < 8) {
 			if (.@healed) {
-				dispbottom "Triage: that nurse had already started a heal, so it doesn't count.", 0xFFAA66;
+				dispbottom "Triage: that nurse had already healed somebody, so she doesn't count.", 0xFFAA66;
 			} else {
 				A1Triage++;
 				questinfo_refresh;
-				dispbottom "Triage: " + A1Triage + " of 8 nurses beaten before they started healing.", 0xE0B060;
+				dispbottom "Triage: " + A1Triage + " of 8 nurses beaten before they healed anybody.", 0xE0B060;
 			}
 		}
 	}
@@ -202,12 +204,22 @@ S_Broodcaller:
 	return;
 
 // S_Nurse <nurse>: every .HealEvery seconds, a Brood Nurse spends a second healing another hurt ant within 7 cells, the
-// Queen first. A hit stops it, but even a heal it only started keeps it out of Triage ($@DenHealed).
+// Queen first. A hit stops it. Once one has gone through, she's out of Triage ($@DenHealed): the next time she's asked,
+// two seconds later, the ant (.HealWho<GID>) has more HP than it had (.HealHp<GID>), but isn't a new one with all of it,
+// and she hasn't been hit herself (.HealOwn<GID>), which would have stopped her.
 S_Nurse:
 	.@gid = getarg(0);
+	getunitdata .@gid, .@mob;
+	if (getd(".HealHp" + .@gid)) {
+		if (unitexists(getd(".HealWho" + .@gid)))
+			getunitdata getd(".HealWho" + .@gid), .@ant;
+		if (.@ant[UMOB_HP] > getd(".HealHp" + .@gid) && .@ant[UMOB_HP] < .@ant[UMOB_MAXHP] &&
+			.@mob[UMOB_HP] >= getd(".HealOwn" + .@gid) && inarray($@DenHealed, .@gid) < 0)
+			$@DenHealed[getarraysize($@DenHealed)] = .@gid;
+		setd ".HealHp" + .@gid, 0;
+	}
 	if (gettimetick(2) < getd(".HealAt" + .@gid))
 		return;
-	getunitdata .@gid, .@mob;
 	.@n = getareaunits(BL_MOB, .Map$, .@mob[UMOB_X] - 7, .@mob[UMOB_Y] - 7, .@mob[UMOB_X] + 7, .@mob[UMOB_Y] + 7,
 		.@near);
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -216,14 +228,17 @@ S_Nurse:
 			continue;
 		if (.@near[.@i] == .@gid || inarray(.Ants, .@ant[UMOB_MOBID]) < 0)
 			continue;
-		if (!.@hurt || .@ant[UMOB_MOBID] == 31152)
+		if (!.@hurt || .@ant[UMOB_MOBID] == 31152) {
 			.@hurt = .@near[.@i];
+			.@hp = .@ant[UMOB_HP];
+		}
 	}
 	if (!.@hurt)
 		return;
 	setd ".HealAt" + .@gid, gettimetick(2) + .HealEvery;
-	if (inarray($@DenHealed, .@gid) < 0)
-		$@DenHealed[getarraysize($@DenHealed)] = .@gid;
+	setd ".HealWho" + .@gid, .@hurt;
+	setd ".HealHp" + .@gid, .@hp;
+	setd ".HealOwn" + .@gid, .@mob[UMOB_HP];
 	unitskilluseid .@gid, "AL_HEAL", 2, .@hurt, 1, true;
 	return;
 
@@ -1183,19 +1198,20 @@ S_Triage:
 	case -1:
 		mes "Have you watched a Brood Nurse work? One breath, and the ant's back on its feet. I want what's in the " +
 			"gland.";
-		mes "But once she starts on a heal, it's empty. Get to 8 nurses before that. Pick one whose friends aren't " +
-			"hurt, or be quick.";
+		mes "But once she's healed somebody, it's empty. Get to 8 nurses before that. Pick one whose friends aren't " +
+			"hurt, or keep hitting her. A hit stops a heal.";
 		mes "^777777(" + callfunc("F_PowerLine", 17, 21) + ")^000000";
 		next;
 		if (select("I'll get to them first:Not now") == 2)
 			return;
 		setquest 91080;
 		mes "[Salve-Maker]";
-		mes "They're all up in the hatchery. Leave the wounded alone until the nurse is down.";
+		mes "They're all up in the hatchery. If you've got to hit everybody, make sure you hit ^0000FFthe " +
+			"nurse^000000, too.";
 		return;
 	case 1:
 		if (A1Triage < 8) {
-			mes A1Triage + " of 8. Only the ones who haven't started healing.";
+			mes A1Triage + " of 8. Only the ones who haven't healed anybody.";
 			return;
 		}
 		callfunc "F_SideDone", 91080, "#DenLegacy", 4, 100, "Triage";

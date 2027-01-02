@@ -593,7 +593,7 @@ function	script	F_CryptKill	{
 //   94009 Torn Strips: five strips on the Wakeful Heath, each saying where the wind took the next (A4Strips counts
 //         them), ending at Ingrid Vael, who picked up the last
 //   94010 Forty Souls: Sergeant Crane in the Burdened Fields wants 40 souls laid down at once, his whole company
-//   94011 Slow March: Old Sorrel on the shore wants six kills in slow time, .Slow to .Late milliseconds apart (A4March)
+//   94011 Slow March: Old Sorrel on the shore wants six kills in slow time, 4 to 12 seconds apart (A4March)
 //   94012 A Name in Hock: Oona Oake sold her name to the Black Broker: pay him, kill 40 holding three bargains
 //         (A4Oona), or make him go away (A4Oona -1)
 //   94013 The One Who Chose: the False Chooser, then A4List: 1 Nib keeps the list, 2 it's burned, 3 the Ferryman has it
@@ -658,11 +658,13 @@ function	script	F_ListKill	{
 		.@map$ = strcharinfo(3);
 		if (.@map$ == "a4_soul03" && checkquest(94011) == 1 && A4March < 6) {
 			.@since = .@now - @MarchAt;
-			@MarchAt = .@now;
 			if (A4March && .@since < 4000) {
-				A4March = 1;
-				dispbottom "Too quick! Old Sorrel starts the count again. One.", 0xEECC88;
-			} else if (A4March && .@since > 12000) {
+				if (.@since > 1000)	// what fell to the same blow was the same beat
+					dispbottom "Too quick! Old Sorrel doesn't count that one.", 0xEECC88;
+				continue;
+			}
+			@MarchAt = .@now;
+			if (A4March && .@since > 12000) {
 				A4March = 1;
 				dispbottom "The beat's gone cold. Old Sorrel starts the count again. One.", 0xEECC88;
 			} else if (++A4March == 6) {
@@ -959,7 +961,7 @@ a4_soul03,178,248,4	script	Old Sorrel	4_M_NFDEADMAN,{
 		mes "I've got one bit of that list. The clerk dropped it on my drum. I'll swap it for a tune.";
 		mes "I want the ^0000FFslow march^000000. I've no sticks, so you'll have to be the drum. Put one down. Wait. " +
 			"Then the next. ^0000FFSix of them, each 4 to 12 seconds after the last^000000. Any quicker and it's a " +
-			"jig.";
+			"jig, and I don't count jigs.";
 		mes "^777777Kills by your party on this map count too.^000000";
 		close;
 	}

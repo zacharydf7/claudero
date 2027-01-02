@@ -202,7 +202,7 @@ S_Duel:
 	callsub S_KeepOut, .RingX[.@k], .RingY[.@k], .Shot, 31371;
 	if (.Tick % 2 == 0)
 		callsub S_Crowd, .RingX[.@k], .RingY[.@k];
-	.@cheer = min(.CheerMost, callsub(S_Cheering, .RingX[.@k], .RingY[.@k]));
+	.@cheer = min(.CheerMost, callfunc("F_PitCheering", .RingX[.@k], .RingY[.@k], .CheerReach));
 	if (.@cheer == $@PitCheers[.@k])
 		return;
 	if (.@cheer > $@PitCheers[.@k])
@@ -295,17 +295,6 @@ S_Crowd:
 			callfunc "F_WalkTo", .@gids[.@i], .@x, .@y;
 	}
 	return;
-
-// S_Cheering <x>, <y>: how many of the crowd are near enough to cheer.
-S_Cheering:
-	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - .CheerReach, getarg(1) - .CheerReach, getarg(0) + .CheerReach,
-		getarg(1) + .CheerReach, .@gids);
-	for (.@i = 0; .@i < .@n; .@i++) {
-		getunitdata .@gids[.@i], .@mob;
-		if (.@mob[UMOB_MOBID] == 31815 && .@mob[UMOB_HP] > 0)
-			.@found++;
-	}
-	return .@found;
 
 // OnWon: the duelist of duel .Won is dead. Whoever won has been told (F_PitKill).
 OnWon:
@@ -518,14 +507,45 @@ OnPCDieEvent:
 	end;
 }
 
+// F_PitCheering <x>, <y>, <reach>: how many of the crowd are near enough to cheer.
+function	script	F_PitCheering	{
+	.@n = getareaunits(BL_MOB, "a4_dun03", getarg(0) - getarg(2), getarg(1) - getarg(2), getarg(0) + getarg(2),
+		getarg(1) + getarg(2), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31815 && .@mob[UMOB_HP] > 0)
+			.@found++;
+	}
+	return .@found;
+}
+
 // F_PitKill <monster>, <x>, <y>, <account ids>, <count>: an Ash Duelist in a duel is a win for whoever he was in it
 // with (Renown, 94057, A4Duels, and By Proxy, 94061, A4Proxy), and the Pit Champion has somebody's betting slip on him.
-// A duelist who gets to somebody and falls before he can salute is a win as well, if they beat him alone.
+// A duelist who gets to somebody and falls before he can salute is a win as well, if they beat him alone. One of the
+// crowd who falls near a duel still counts for By Proxy, then and later (A4ProxyFell), since some can't help hitting
+// everybody around them.
 function	script	F_PitKill	{
+	.@reach = getvariableofnpc(.CheerReach, "DamnedPit");
+	if (getarg(0) == 31815) {
+		for (.@k = 0; .@k < getvariableofnpc(.Duels, "DamnedPit"); .@k++) {
+			if (!$@PitDuelist[.@k] || distance(getarg(1), getarg(2), getvariableofnpc(.RingX[.@k], "DamnedPit"),
+				getvariableofnpc(.RingY[.@k], "DamnedPit")) > .@reach)
+				continue;
+			if (!attachrid($@PitDueling[.@k]))
+				continue;
+			if (checkquest(94061) != 1 || A4Proxy)
+				continue;
+			A4ProxyFell++;
+			dispbottom "By Proxy: Crowd Shades that fell at your duels: " + A4ProxyFell + ". They still count.",
+				0xFFE0A0;
+		}
+		return;
+	}
 	if (getarg(0) == 31369) {
 		.@k = inarray($@PitDuelist, killedgid);
 		if (.@k >= 0) {
-			.@cheer = $@PitCheers[.@k];
+			.@cheer = callfunc("F_PitCheering", getvariableofnpc(.RingX[.@k], "DamnedPit"),
+				getvariableofnpc(.RingY[.@k], "DamnedPit"), .@reach);
 			.@aid = $@PitDueling[.@k];
 			set getvariableofnpc(.Won, "DamnedPit"), .@k;
 			donpcevent "DamnedPit::OnWon";
@@ -551,6 +571,7 @@ function	script	F_PitKill	{
 		setarray .@aids, .@aid;
 		callfunc "F_QuestCount", .@aids, 1, 94057, "A4Duels", $@PitDuels, "Duels won", "Tell Sister Ilse (262, 178).",
 			"F_CityMarks";
+		.@cheer += A4ProxyFell;
 		if (checkquest(94061) != 1 || A4Proxy || .@cheer < $@ProxyCheer)
 			return;
 		A4Proxy = true;
@@ -815,8 +836,8 @@ a4_dun03,96,70,4	script	Ysolde the Unbeaten	4_F_JOB_KNIGHT,{
 			"think they would.";
 	else if (checkquest(94061) == 1)
 		mes "With " + $@ProxyCheer + " of them cheering. For ^0000FFhim^000000, not for you. ^777777(Crowd Shades " +
-			"come to watch a duel, and they stay. Fight more than one in the same place, and don't kill the " +
-			"crowd.)^000000";
+			"come to watch a duel, and they stay. Fight more than one in the same place. A Shade that falls " +
+			"during a duel counts for that one and for your next ones.)^000000";
 	else
 		mes "Look who it is. Unbeaten.";
 	next;
@@ -840,7 +861,8 @@ a4_dun03,96,70,4	script	Ysolde the Unbeaten	4_F_JOB_KNIGHT,{
 		mes "Let them ^0000FFcome^000000, then. Don't chase them off. They want to see you lose.";
 		mes "^777777(Win a duel against an Ash Duelist while " + $@ProxyCheer + " Crowd Shades within 8 cells of the " +
 			"ring's middle cheer for him. They come to watch a duel and stay, so fight more than one in the same " +
-			"place. Until you've done it, no duelist falls in his first " + $@ProxyFor + " seconds.)^000000";
+			"place. A Shade that falls during a duel counts for that one and for your next ones. Until you've " +
+			"done it, no duelist falls in his first " + $@ProxyFor + " seconds.)^000000";
 		close;
 	case 2:
 		.@g = callfunc("F_TradeFor", "Ysolde the Unbeaten", .Gear, .Recipe$);

@@ -667,7 +667,7 @@ function	script	F_JarKill	{
 	.@y = getarg(2);
 	.@elite = getarg(3) == 1;
 	getunitdata killedgid, .@unit;
-	.@fire = .@unit[UMOB_HITELEMENT] == Ele_Fire;
+	.@fire = .@unit[UMOB_HITELEMENT] == Ele_Fire || @cryptoil > gettimetick(2);	// Halim's lamp oil
 	.@burned = .@fire || .@unit[UMOB_HITELEMENT] == Ele_Holy;
 	if (.@x && strpos(getunitname(killedgid), "Wrapped ") == 0)
 		makeitem 60079, 1, "this", .@x, .@y, false, getcharid(0);	// Embalming Resin
@@ -822,8 +822,8 @@ S_Menu:
 	.@oil = checkquest(92031);
 	.@lamps = checkquest(92002);
 	switch (select("Which jar is which?", "Swap jars", "Trade what the dead left behind",
-		"Buy a Flame Converter (500 zeny)", .@oil == 2 ? "" : "Oil and Fire", .@lamps == 2 ? "" : "The braziers",
-		"Nothing")) {
+		"Buy a Flame Converter (500 zeny)", "Buy lamp oil (500 zeny)", .@oil == 2 ? "" : "Oil and Fire",
+		.@lamps == 2 ? "" : "The braziers", "Nothing")) {
 	case 1:
 		mes "[Brother Halim]";
 		mes "There are four of them, and each keeps one thing for its owner. ^0000FFThe jackal keeps the " +
@@ -860,8 +860,20 @@ S_Menu:
 		mes "Rub it on whatever you hit them with. The wraps are soaked in resin, so they go up like a candle.";
 		close;
 	case 5:
-		callsub S_Oil, .@oil;
+		mes "[Brother Halim]";
+		if (Zeny < 500) {
+			mes "Five hundred. I'm not a priest anymore, so I have to eat.";
+			close;
+		}
+		Zeny -= 500;
+		@cryptoil = gettimetick(2) + 1800;
+		mes "Hold out your hands. ^777777He pours.^000000 There. It doesn't matter what you do to them now, spells or " +
+			"sticks or harsh words. ^0000FFThey'll burn.^000000";
+		mes "^777777(For 30 minutes, whatever you finish off in the crypt burns. Logging out ends it.)^000000";
+		close;
 	case 6:
+		callsub S_Oil, .@oil;
+	case 7:
 		callsub S_Lamps, .@lamps;
 	}
 	close;
@@ -923,13 +935,14 @@ S_Oil:
 		setquest 92031;
 		questinfo_refresh;
 		mes "[Brother Halim]";
-		mes "It's the ^0000FFlast blow^000000 that has to burn. If you've got no fire of your own, I sell it.";
+		mes "It's the ^0000FFlast blow^000000 that has to burn. If you've got no fire of your own, I sell two kinds. " +
+			"The converter's for weapons. The ^0000FFlamp oil^000000 works with anything.";
 		close;
 	}
 	if (A2Burned < 20 || A2Unwrapped < 3) {
 		mes "Crypt Mummies burned: ^0000FF" + A2Burned + " of 20^000000.";
 		mes "Embalmed burned with Fire or Holy: ^0000FF" + A2Unwrapped + " of 3^000000.";
-		mes "It's the ^0000FFlast blow^000000 that has to burn.";
+		mes "It's the ^0000FFlast blow^000000 that has to burn. My lamp oil sees to that, whatever you hit them with.";
 		close;
 	}
 	callfunc "F_SideDone", 92031, "#LocksLegacy", 2, 100, "Oil and Fire";

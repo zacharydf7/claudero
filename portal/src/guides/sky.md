@@ -203,7 +203,7 @@ after another.
 - **Whose Side of the Door:** bring one army's march through on Cloudbreak Coil. You choose a side by doing it, and it
   can't be changed.
 - **Three Seals:** the Rune-Reader in Rimeholt has found a slab he can't read until its three seals are broken. Slide
-  something heavy into each of them.
+  something heavy into each of them, or beat it right beside one.
 - **Under Whose Rules:** beat the Armsbearer after he has taken at least two relics.
 - **Say It Yourself:** on the Vault's second floor, do what the voice says once, and the opposite once.
 - **An Empty Chair:** sit in it, and beat what comes.

@@ -1037,7 +1037,7 @@
      "giver": "Salve-Maker",
      "place": "Rotwood Den",
      "area": "Rotwood Den",
-     "description": "Beat 8 Brood Nurses in the Rotwood Den's hatchery before they start healing anyone, then return to the Salve-Maker by the den's back way out.",
+     "description": "Beat 8 Brood Nurses in the Rotwood Den's hatchery before they heal anyone. A hit stops a heal. Then return to the Salve-Maker by the den's back way out.",
      "targets": [],
      "items": [],
      "counters": [
@@ -5178,7 +5178,7 @@
      "giver": "Brother Halim",
      "place": "Embalmer's Crypt",
      "area": "Embalmer's Crypt",
-     "description": "Brother Halim says the dead only stay down if they burn. Finish 20 Crypt Mummies with a Fire attack, and 3 Embalmed elites with Fire or Holy. Only the last blow counts. Halim sells Flame Converters.",
+     "description": "Brother Halim says the dead only stay down if they burn. Finish 20 Crypt Mummies with a Fire attack, and 3 Embalmed elites with Fire or Holy. Only the last blow counts. Halim sells Flame Converters for weapons, and lamp oil that makes any attack burn.",
      "targets": [],
      "items": [],
      "counters": [
@@ -7590,7 +7590,7 @@
      "giver": "Squire Dalla",
      "place": "Spider Grotto",
      "area": "Spider Grotto",
-     "description": "Walk through the Brood Chamber from mark to mark, from (210, 246) to (114, 264), without an egg sac breaking near you. Your minimap shows the next mark. If a sac breaks, or if you teleport, go back to the last mark you reached and walk on from there. Then return to Squire Dalla (252, 247).",
+     "description": "Walk through the Brood Chamber from mark to mark, from (210, 246) to (114, 264), without an egg sac breaking within 4 cells of you. Your minimap shows the next mark. If a sac breaks, or if you teleport, go back to the last mark you reached and walk on from there. Then return to Squire Dalla (252, 247).",
      "targets": [],
      "items": [],
      "counters": [
@@ -9016,7 +9016,7 @@
      "giver": "Sergeant Crane",
      "place": "Burdened Fields",
      "area": "Listening Shore",
-     "description": "Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker or slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel.",
+     "description": "Old Sorrel, the drummer on the Listening Shore, wants to hear the slow march. Defeat six monsters there in slow time, each 4 to 12 seconds after the last. A quicker one doesn't count, a slower one starts the count again, and your party's kills count too. Then talk to Old Sorrel.",
      "targets": [],
      "items": [],
      "counters": [
@@ -9397,7 +9397,7 @@
      "giver": "Corran",
      "place": "Weeping Fields",
      "area": "Weeping Fields",
-     "description": "Corran on the Weeping Fields (128, 238) needs 12 willow branches for his coffins. Bring down Grief Willows within 5 seconds of your first hit. Slower than that, and the wood is all knots. Then return to Corran.",
+     "description": "Corran on the Weeping Fields (128, 238) needs 12 willow branches for his coffins. Bring down Grief Willows within 10 seconds of your first hit. Slower than that, and the wood is all knots. Then return to Corran.",
      "targets": [],
      "items": [],
      "counters": [
@@ -9572,7 +9572,7 @@
      "giver": "Namekeeper Ottilie",
      "place": "Nameless Shore",
      "area": "Nameless Shore",
-     "description": "Bring down five Gravebound elites with a Holy or Fire attack as the last blow, anywhere in Act 4 outside Soulfall. Then return to Namekeeper Ottilie (166, 178) on the Nameless Shore.",
+     "description": "Bring down five Gravebound elites for Namekeeper Ottilie, anywhere in Act 4 outside Soulfall. Her salt keeps them down, whatever you hit them with. Then return to her (166, 178) on the Nameless Shore.",
      "targets": [],
      "items": [],
      "counters": [
@@ -9688,7 +9688,7 @@
      "giver": "Sister Ilse",
      "place": "Ashen Cathedral F2",
      "area": "Ashen Cathedral",
-     "description": "What falls in the crypt under the Ashen Cathedral (F2) leaves a body for 15 seconds, unless fire or something holy killed it. Click 20 of them to burn them before they get up. Then return to Sister Ilse, at the foot of the stair (143, 14).",
+     "description": "What falls in the crypt under the Ashen Cathedral (F2) leaves a body for 15 seconds. Click 20 of them to burn them before they get up. What you finish with fire or something holy leaves no body, and counts as burned. Then return to Sister Ilse, at the foot of the stair (143, 14).",
      "targets": [],
      "items": [],
      "counters": [
@@ -9746,7 +9746,7 @@
      "giver": "Brother Tam",
      "place": "Ashen Cathedral F1",
      "area": "Ashen Cathedral",
-     "description": "Defeat 10 Ashen Saints before they get free. They stand in the cells around the cloister on the first floor of the Ashen Cathedral, start to crack when you come within 3 cells, and are free after 5 seconds. Then return to Brother Tam (323, 137).",
+     "description": "Defeat 10 Ashen Saints before they get free. They stand in the cells around the cloister on the first floor of the Ashen Cathedral, start to crack when you come within 3 cells, and are free after 10 seconds. Then return to Brother Tam (323, 137).",
      "targets": [],
      "items": [],
      "counters": [
@@ -9933,7 +9933,7 @@
      "giver": "Ysolde the Unbeaten",
      "place": "Damned City F3",
      "area": "Damned City",
-     "description": "Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. Then return to Ysolde the Unbeaten (96, 70).",
+     "description": "Win a duel against an Ash Duelist on the Damned City's third floor while 5 Crowd Shades cheer for him, within 8 cells of the middle of the ring. They come to watch a duel, and they stay: fight more than one in the same place. A Shade that falls during a duel counts for that one and for your next ones. Then return to Ysolde the Unbeaten (96, 70).",
      "targets": [],
      "items": [],
      "counters": []
@@ -10205,7 +10205,7 @@
      "giver": "Prince Florian",
      "place": "Pale Throne",
      "area": "Pale Throne",
-     "description": "Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 6 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236).",
+     "description": "Defeat 5 Keening Dowagers in the cloister of the Pale Throne before they keen, which they do 10 seconds after they notice you. Nothing takes back what you have, and your party's kills count. Then return to Prince Florian (14, 236).",
      "targets": [],
      "items": [],
      "counters": [
@@ -10225,7 +10225,7 @@
      "giver": "Man with a Number",
      "place": "Pale Throne",
      "area": "Pale Throne",
-     "description": "Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He has to make at least one call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88).",
+     "description": "Defeat the Pale Chamberlain in the antechamber of the Pale Throne, at (270, 95), without kneeling to him. He calls every 30 seconds in the fight: stay on your feet each time. He won't fall before his first call. If you kneel, that fight doesn't count. The Visitors' Book (262, 101) calls him back. Then return to the Man with a Number (281, 88).",
      "targets": [],
      "items": [],
      "counters": [
@@ -11088,7 +11088,7 @@
      "giver": "Rune-Reader",
      "place": "Rimeholt Asunder",
      "area": "Rimeholt Asunder",
-     "description": "The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something that slips and slides into a seal can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers slip once they've lost half their HP: your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals.",
+     "description": "The Rune-Reader in Rimeholt Asunder has found a slab with giants' runes in the basin, behind three seals of ice. Only something heavy that slides into a seal, or is beaten within 4 cells of it, can break it. Frostfoals, Glimmerdrifts, Hoarhorns and Snowbell Anglers are heavy enough. They slip once they've lost half their HP, and your next hit sends them directly away from you. Break all three, read the slab and tell the Rune-Reader what it says. Your mini-map marks the seals.",
      "targets": [],
      "items": [],
      "counters": [
@@ -12174,7 +12174,7 @@
      "giver": "Sigrun",
      "place": "Hall of the Slain",
      "area": "Hall of the Slain",
-     "description": "In the Hall of the Slain, beat 6 of the 10 Knights along the carpet, one at a time. Hit a second one before the first is down, and they all come, and that fight doesn't count. The way there is in the southeast of the Forge (239, 78). Then return to Sigrun (45, 13).",
+     "description": "In the Hall of the Slain, beat 6 of the 10 Knights along the carpet, one at a time. While one fights you, nothing reaches the others. The way there is in the southeast of the Forge (239, 78). Then return to Sigrun (45, 13).",
      "targets": [],
      "items": [],
      "counters": [

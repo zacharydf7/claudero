@@ -572,17 +572,13 @@ function	script	F_NamelessKill	{
 	return;
 }
 
-// F_ShoreQuiet <element>, <account ids>, <count>: an elite has fallen to a blow of that element (F_GraveKill,
-// act4_elites.txt), for Salt and Silence (94042, A4Quiet).
+// F_ShoreQuiet <account ids>, <count>: an elite has fallen (F_GraveKill, act4_elites.txt), and whoever has Salt and
+// Silence (94042, A4Quiet) has salt for it.
 function	script	F_ShoreQuiet	{
-	for (.@i = 0; .@i < getarg(2); .@i++) {
-		attachrid getelementofarray(getarg(1), .@i);
+	for (.@i = 0; .@i < getarg(1); .@i++) {
+		attachrid getelementofarray(getarg(0), .@i);
 		if (checkquest(94042) != 1 || A4Quiet >= 5)
 			continue;
-		if (getarg(0) != Ele_Holy && getarg(0) != Ele_Fire) {
-			dispbottom "Salt and Silence: that one won't stay down. The last blow has to be Holy or Fire.", 0xFFAA66;
-			continue;
-		}
 		A4Quiet++;
 		dispbottom "Salt and Silence: that one stays down. " + A4Quiet + " of 5." +
 			(A4Quiet == 5 ? " Tell Namekeeper Ottilie." : ""), 0xFFE0A0;
@@ -786,21 +782,23 @@ a4_shore,166,178,4	script	Namekeeper Ottilie	4_F_RUSWOMAN1,{
 		case 3:
 			mes "[Namekeeper Ottilie]";
 			if (checkquest(94042) == 1) {
-				mes "You've put down " + A4Quiet + " of the 5. ^0000FFHoly^000000 or ^0000FFFire^000000 for the last " +
-					"blow, or they get up again, and then they start over from the beginning.";
+				mes "You've put down " + A4Quiet + " of the 5. ^0000FFA handful of salt^000000 for each, or they get " +
+					"up again, and then they start over from the beginning.";
 				break;
 			}
 			mes "It's the ^0000FFGravebound^000000 ones. They still know who they were, and they won't stop saying it. " +
 				"Day and night. I can't hear the others.";
-			mes "Put five of them down, anywhere between Lanternhold and the Throne. But with something " +
-				"^0000FFHoly^000000, or with ^0000FFFire^000000, for the last blow. Otherwise they're only resting.";
+			mes "Put five of them down, anywhere between Lanternhold and the Throne. And then salt them. Otherwise " +
+				"they're only resting.";
 			if (select("I'll put five of them down:Not now") == 2)
 				break;
 			A4Quiet = 0;
 			setquest 94042;
 			questinfo_refresh;
 			mes "[Namekeeper Ottilie]";
-			mes "Thank you. Tell them I have them written down. They don't need to keep ^0000FFsaying^000000 it.";
+			mes "Here's the ^0000FFsalt^000000. It doesn't matter what you hit them with, as long as they get some.";
+			mes "^777777(You salt each one as it falls. There's nothing to click, and any attack will do.)^000000";
+			mes "And thank you. Tell them I have them written down. They don't need to keep ^0000FFsaying^000000 it.";
 			break;
 		case 4:
 			mes "[Namekeeper Ottilie]";

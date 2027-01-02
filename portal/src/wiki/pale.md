@@ -38,7 +38,7 @@ to ring it: without you, the call comes every 2 minutes.
 
 ## The Pale Crown: The Dowagers' Grief
 
-Defeat 10 Keening Dowagers. They're on both sides of the cloister. Each keens 6 seconds after she has noticed you, and brings up
+Defeat 10 Keening Dowagers. They're on both sides of the cloister. Each keens 10 seconds after she has noticed you, and brings up
 to three Pallid Shades from around her, so fight them one at a time.
 
 :::spoiler What they leave behind
@@ -145,10 +145,10 @@ It gives the **Prince's Signet**.
 
 ## Silence the Keening
 
-Defeat 5 Keening Dowagers before they keen. You have 6 seconds from when she notices you. Your party's kills count, and nothing
+Defeat 5 Keening Dowagers before they keen. You have 10 seconds from when she notices you. Your party's kills count, and nothing
 takes back what you have.
 
-:::spoiler If you can't do it in 6 seconds
+:::spoiler If you can't do it in 10 seconds
 Refuse a few calls first: 5 Defiance are 30% more damage. Or wait until the court bows. A Dowager who's bowing doesn't
 breathe in, and you get up to 4 more seconds.
 :::
@@ -159,9 +159,9 @@ It gives the **Dowager's Mourning Veil**.
 
 ![The Man with a Number, at 281, 88.](/img/wiki/pale-number.webp)
 
-Defeat the Pale Chamberlain and refuse every call he makes. He has to make at least one, and his first comes 10 seconds
-into the fight, so don't kill him before that. If you sit down during a call, that fight doesn't count. You can sign the
-Visitors' Book and try again, but then he leaves nothing behind.
+Defeat the Pale Chamberlain and refuse every call he makes. His first comes 10 seconds into the fight. While you
+have the quest, nothing finishes him before the lash of that first call has fallen. If you sit down during a call, that
+fight doesn't count. You can sign the Visitors' Book and try again, but then he leaves nothing behind.
 
 It gives the title **Unbowed** and a Silver Key.
 

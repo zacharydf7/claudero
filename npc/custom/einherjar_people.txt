@@ -551,9 +551,8 @@ S_Next:
 	if (checkquest(95073) == -1)
 		callsub S_Ten;
 	if (checkquest(95073) == 1) {
-		mes "Six of the ^0000FFten^000000, one at a time. Hit a second one before the first is down, and they all " +
-			"come, and that fight doesn't count. The ones before it still do. They go back to their places when you " +
-			"leave them alone. ^777777(Done: " + A5Duels + " of 6.)^000000";
+		mes "Six of the ^0000FFten^000000, one at a time. While one fights you, nothing you do reaches the others. " +
+			"It goes back to its place if you leave it alone. ^777777(Done: " + A5Duels + " of 6.)^000000";
 		close;
 	}
 	if (checkquest(95074) == -1)
@@ -574,11 +573,10 @@ S_Ten:
 	mes "Ten of them, along the carpet. That's the ^0000FFHonor Guard^000000. They used to stand behind his chair " +
 		"and laugh at his jokes. They still stand.";
 	mes "They have one rule, and it's the last thing in this house that nobody has ever written down: ^0000FFone at " +
-		"a time^000000. Hit one, and the others watch. Hit a second one, and they all come, and I wouldn't blame them.";
+		"a time^000000. Hit one, and the others watch. Swing as wide as you like. It won't reach them.";
 	next;
 	mes "[Sigrun]";
-	mes "Give me ^0000FFsix^000000, the way it's done. If you hit everything around you when you fight, don't. Not " +
-		"in here.";
+	mes "Give me ^0000FFsix^000000, the way it's done.";
 	mes "And while any of the ten is standing, nothing you do reaches ^0000FFher^000000.";
 	next;
 	if (select("I'll fight them one by one:Not now") == 2)
@@ -954,7 +952,7 @@ function	script	F_ForgeToads	{
 }
 
 // F_EinherjarKill (a kill hook, killhook.txt): whoever falls in the Forge lies there until a Smith comes, and in the
-// Hall a Knight of the Honor Guard counts when it was the only one fighting.
+// Hall each Knight of the Honor Guard counts.
 function	script	F_EinherjarKill	{
 	.@map$ = strcharinfo(3);
 	if (.@map$ != "a5_forge" && .@map$ != "a5_dun04")
@@ -986,12 +984,7 @@ function	script	F_EinherjarKill	{
 			for (.@k = 0; .@k < 10; .@k++)
 				if (getvariableofnpc(.Guard[.@k], "Slain") == .@gid)
 					.@guard = true;
-			.@duel = getvariableofnpc(.Duel, "Slain");
-			.@ago = gettimetick(0) - $@GuardFell;
-			$@GuardFell = gettimetick(0);
-			// Two that fall to the same blow weren't a duel.
-			if (.@guard && (!.@duel || .@duel == .@gid) && !getvariableofnpc(.Broken, "Slain") && (.@ago > 300 ||
-				.@ago < 0))
+			if (.@guard)
 				callfunc "F_CountNear", .@map$, getarg(1), getarg(2), 95073, "A5Duels", 6, "The Honor Guard",
 					"Return to Sigrun (45, 13).", "F_ForgeMarks";
 			break;

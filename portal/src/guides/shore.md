@@ -68,8 +68,8 @@ around the bell.
   with the man with the hatbox. It ends with a random unique from monsters of level 74 to 82, and 600 Legacy XP once for
   each account. Neither boss keeps you waiting in its part: pull at the purser's boot, at 98,118, and
   Inkmaw comes back up, and the Bosun's bell works for you at once.
-- **Salt and Silence,** from Ottilie, too: bring down five Gravebound elites with a Holy or Fire attack as the last blow,
-  anywhere in the act outside Soulfall. It gives a Silver Key and the title **Namekeeper's Aide**.
+- **Salt and Silence,** from Ottilie, too: bring down five Gravebound elites anywhere in the act outside
+  Soulfall. It gives a Silver Key and the title **Namekeeper's Aide**.
 - **Proper Graves,** from Gravedigger Orla at 108,166, once your account knows three names: carry three of the dead up to
   her yard. It gives **The Short Epitaph**, which makes you better at whatever you've just killed.
 - **The Fisherman's Son,** from Old Ned at 234,152, once your account knows the Brinewalkers' name: walk his boy home. It gives

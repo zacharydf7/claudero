@@ -21,6 +21,8 @@ OnInit:
 	.KeenEvery = 20;
 	.KeenReach = 6;
 	.KeenIn = 2;
+	// How many seconds a Grief Willow's wood stays sound after the first hit (Willow Wood, 94032)
+	$@WillowIn = 10;
 	// The causeway and the island, and where the drowned put back whoever they don't let over
 	setarray .Over, 176, 162, 217, 222;
 	setarray .Shore, 190, 136;
@@ -527,7 +529,7 @@ function	script	F_WeepKill	{
 		return;
 	if (.@mob == 31348) {
 		.@since = getd("$@WeepHit" + killedgid);	// 0 when it was over before anybody saw
-		.@quick = !.@since || .@now - .@since <= 5;
+		.@quick = !.@since || .@now - .@since <= $@WillowIn;
 		setd "$@WeepHit" + killedgid, 0;
 	}
 	for (.@i = 0; .@i < getarg(5); .@i++) {
@@ -547,8 +549,8 @@ function	script	F_WeepKill	{
 	return;
 }
 
-// F_WeepWood <quick>: what a Grief Willow leaves the attached player: a sound branch for Corran if it went down within 5
-// seconds (94032, A4Wood), and every other one a blossom for the four clerks (94028, A4Blossoms).
+// F_WeepWood <quick>: what a Grief Willow leaves the attached player: a sound branch for Corran if it went down within
+// $@WillowIn seconds (94032, A4Wood), and every other one a blossom for the four clerks (94028, A4Blossoms).
 function	script	F_WeepWood	{
 	if (checkquest(94032) == 1 && A4Wood < 12) {
 		if (getarg(0)) {
@@ -558,8 +560,8 @@ function	script	F_WeepWood	{
 			if (A4Wood == 12)
 				questinfo_refresh;
 		} else
-			dispbottom "Willow Wood: it has had time to clench, and the wood's all knots. Bring one down within 5 " +
-				"seconds of your first hit.", 0xFFAA66;
+			dispbottom "Willow Wood: it has had time to clench, and the wood's all knots. Bring one down within " +
+				$@WillowIn + " seconds of your first hit.", 0xFFAA66;
 	}
 	if (checkquest(94028) == 1 && A4Blossoms + callfunc("F_BitCount", A4Clerks) < 4 && rand(2)) {
 		A4Blossoms++;
@@ -1024,7 +1026,7 @@ OnInit:
 }
 
 //===== Corran ===============================================
-// Willow Wood (94032, A4Wood): branches from Grief Willows that go down within 5 seconds (F_WeepWood).
+// Willow Wood (94032, A4Wood): branches from Grief Willows that go down within $@WillowIn seconds (F_WeepWood).
 a4_fild02,128,238,6	script	Corran	1_M_SMITH,{
 	mes "[Corran]";
 	if (checkquest(94032) == 1 && A4Wood >= 12) {
@@ -1039,8 +1041,8 @@ a4_fild02,128,238,6	script	Corran	1_M_SMITH,{
 		close;
 	}
 	if (checkquest(94032) == 1) {
-		mes "You have " + A4Wood + " of 12. Quickly, mind. ^0000FFFive seconds^000000. They clench when they're " +
-			"hurt, and then you can't get a plank out of them.";
+		mes "You have " + A4Wood + " of 12. Quickly, mind. ^0000FF" + $@WillowIn + " seconds^000000. They clench when " +
+			"they're hurt, and then you can't get a plank out of them.";
 		close;
 	}
 	if (checkquest(94032) == 2) {
@@ -1054,7 +1056,8 @@ a4_fild02,128,238,6	script	Corran	1_M_SMITH,{
 	mes "[Corran]";
 	mes "I've run out of willow. And I'm a carpenter, not a fighter: when I go at one with the saw, it sees me " +
 		"coming. Then it ^0000FFclenches^000000, and the wood's nothing but knots.";
-	mes "It has to be over before it knows. Five seconds from the first blow. I'd want ^0000FFtwelve^000000 branches.";
+	mes "It has to be over before it knows: " + $@WillowIn + " seconds from the first blow. I'd want " +
+		"^0000FFtwelve^000000 branches.";
 	next;
 	if (select("I'll get you twelve:Not now") == 2)
 		close;
