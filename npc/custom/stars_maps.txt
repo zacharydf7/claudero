@@ -494,19 +494,20 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[480], 92, 242, 331, 114; setarray $@StarSpotY[480], 292, 73, 242, 130; $@StarSpots[120] = 4;
 	$@StarMaps$[61] = "a5_wyrm01"; $@StarNames$[61] = "Wyrm's Roost F1";
 	$@StarRegion[61] = 5; $@StarHunt[61] = 500; $@StarTier[61] = 3;
-	$@StarMobs$[61] = " 31040 31041 31389 ";
-	$@StarQuests$[61] = "90403 95007"; $@StarQuestCount[61] = 2;
+	$@StarMobs$[61] = " 31040 31389 31041 31096 ";
+	$@StarBosses$[61] = " 31418 ";
+	$@StarQuests$[61] = "90403 95007 95043 95044 95045 95046 95047 95048 95049 95050"; $@StarQuestCount[61] = 10;
 	$@StarChests[61] = 2;
-	setarray $@StarSpotX[488], 40, 282, 124, 231; setarray $@StarSpotY[488], 73, 187, 272, 71; $@StarSpots[122] = 4;
-	setarray $@StarSpotX[492], 128, 23, 102; setarray $@StarSpotY[492], 39, 170, 80; $@StarSpots[123] = 3;
+	setarray $@StarSpotX[488], 85, 282, 112, 259; setarray $@StarSpotY[488], 66, 198, 237, 30; $@StarSpots[122] = 4;
+	setarray $@StarSpotX[492], 24, 137, 58; setarray $@StarSpotY[492], 163, 31, 115; $@StarSpots[123] = 3;
 	$@StarMaps$[62] = "a5_wyrm02"; $@StarNames$[62] = "Wyrm's Roost F2";
 	$@StarRegion[62] = 5; $@StarHunt[62] = 500; $@StarTier[62] = 3;
-	$@StarMobs$[62] = " 31041 31040 31390 31391 ";
-	$@StarBosses$[62] = " 31054 ";
-	$@StarQuests$[62] = "90403 95007"; $@StarQuestCount[62] = 2;
+	$@StarMobs$[62] = " 31390 31041 31391 31097 ";
+	$@StarBosses$[62] = " 31419 31054 ";
+	$@StarQuests$[62] = "90403 95007 95043 95044 95045 95046 95047 95048 95049 95050"; $@StarQuestCount[62] = 10;
 	$@StarChests[62] = 2;
-	setarray $@StarSpotX[496], 131, 43, 168, 25; setarray $@StarSpotY[496], 170, 47, 53, 145; $@StarSpots[124] = 4;
-	setarray $@StarSpotX[500], 181, 74, 107; setarray $@StarSpotY[500], 155, 162, 157; $@StarSpots[125] = 3;
+	setarray $@StarSpotX[496], 120, 27, 181, 99; setarray $@StarSpotY[496], 175, 57, 70, 90; $@StarSpots[124] = 4;
+	setarray $@StarSpotX[500], 47, 184, 87; setarray $@StarSpotY[500], 163, 156, 157; $@StarSpots[125] = 3;
 	$@StarMaps$[63] = "a5_ice01"; $@StarNames$[63] = "Rimeholt F1";
 	$@StarRegion[63] = 5; $@StarHunt[63] = 500; $@StarTier[63] = 3;
 	$@StarMobs$[63] = " 31037 31038 31385 31386 ";
@@ -2465,6 +2466,14 @@ function	script	F_StarData	{
 	$@StarQuestName$[95040] = "Crest and Feather";
 	$@StarQuestName$[95041] = "Pearl Diver";
 	$@StarQuestName$[95042] = "The Strider's Path";
+	$@StarQuestName$[95043] = "Scales in the Nest: Smell Like a Wyrm";
+	$@StarQuestName$[95044] = "Scales in the Nest: Stolen Futures";
+	$@StarQuestName$[95045] = "Scales in the Nest: The Clutchkeeper";
+	$@StarQuestName$[95046] = "Scales in the Nest: A Lock Made of Greed";
+	$@StarQuestName$[95047] = "Orphans of the Roost";
+	$@StarQuestName$[95048] = "Tail the Thief";
+	$@StarQuestName$[95049] = "Crowns for the Scholar";
+	$@StarQuestName$[95050] = "Hoardbreaker";
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
 	$@StarQuestName$[99003] = "The Blank Half";
@@ -2580,10 +2589,10 @@ a4_ford,25,61,0	duplicate(StarChest)	Treasure Chest#a4_ford_0	1324,8,8
 a4_ford,182,45,0	duplicate(StarChest)	Treasure Chest#a4_ford_1	1324,8,8
 a5_fild01,111,44,0	duplicate(StarChest)	Treasure Chest#a5_fild01_0	1324,8,8
 a5_fild02,92,292,0	duplicate(StarChest)	Treasure Chest#a5_fild02_0	1324,8,8
-a5_wyrm01,40,73,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_0	1324,8,8
-a5_wyrm01,128,39,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_1	1324,8,8
-a5_wyrm02,131,170,0	duplicate(StarChest)	Treasure Chest#a5_wyrm02_0	1324,8,8
-a5_wyrm02,181,155,0	duplicate(StarChest)	Treasure Chest#a5_wyrm02_1	1324,8,8
+a5_wyrm01,85,66,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_0	1324,8,8
+a5_wyrm01,24,163,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_1	1324,8,8
+a5_wyrm02,120,175,0	duplicate(StarChest)	Treasure Chest#a5_wyrm02_0	1324,8,8
+a5_wyrm02,47,163,0	duplicate(StarChest)	Treasure Chest#a5_wyrm02_1	1324,8,8
 a5_ice01,141,249,0	duplicate(StarChest)	Treasure Chest#a5_ice01_0	1324,8,8
 a5_ice01,21,236,0	duplicate(StarChest)	Treasure Chest#a5_ice01_1	1324,8,8
 a5_ice02,25,261,0	duplicate(StarChest)	Treasure Chest#a5_ice02_0	1324,8,8

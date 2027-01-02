@@ -907,9 +907,11 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Roost Drake | Wyrm's Roost | Armor | Max HP +5%; Damage taken from Fire attacks -15%; DEF +2 |
 | Venom Wyrm | Wyrm's Roost | Garment | Damage taken from Poison attacks -15%; Resistance to Poison +30%; Flee +5; AGI +2 |
 | Roost Wyrmling | Wyrm's Roost | Footgear | Max HP +6%; AGI +2; VIT +2; Flee +6 |
+| Eggthief Skulk | Wyrm's Roost | Footgear | AGI +3; Flee +10; Max HP +3%; Damage taken from Shadow attacks -10% |
+| Gilded Coinswarm | Wyrm's Roost | Garment | LUK +3; Damage taken from Neutral attacks -8%; Damage taken from Ghost attacks -15% |
 | Goldscale Drake | Wyrm's Roost | Shield | Damage taken from Dragon monsters -15%; DEF +2; Max HP +5% |
 | Roost Tyrant (chase) | Wyrm's Roost | Weapon | Damage against Dragon monsters +15%; Damage against large monsters +10%; STR +2; ATK +15 |
-| Greenscale Broodmother | Wyrm's Roost | Headgear | STR +3; VIT +3; Damage taken from Earth attacks -15%; Damage taken from Dragon monsters -10%; Max HP +9% |
+| Greenscale Clutchkeeper | Wyrm's Roost | Headgear | STR +3; VIT +3; Damage taken from Earth attacks -15%; Damage taken from Dragon monsters -10%; Max HP +9% |
 | Thrice-Crowned Wyrm | Wyrm's Roost | Shield | Damage taken from Fire attacks -15%; Damage taken from Water attacks -15%; Damage taken from Wind attacks -15%; Max HP +8%; DEF +1; MDEF +1 |
 | Einherjar Thrall | Allfather's Temple | Armor | Max HP +6%; VIT +3; DEF +2 |
 | Shieldmaiden | Allfather's Temple | Shield | Damage taken from Demon monsters -15%; DEF +2; Max HP +5% |

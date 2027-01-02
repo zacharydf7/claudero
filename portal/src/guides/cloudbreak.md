@@ -3,9 +3,9 @@
 A ring of snowy islands with rope bridges between them, and in the middle nothing but cloud. Levels 88 to 90, and the second
 stop on the way up the mountain.
 
-The way in is the long bridge in the far west of [Windscar Heights](/guide/heights), and the waypoint is next to the Mountain
-Guide. The ice gate in the north leads on to Rimeholt, and the hole in the northwest down to the Wyrm's Roost. Most of what
-lives here is Wind, so bring Earth. The Cloud Rays are Water, and Wind hurts them most.
+The way in is the long bridge in the far west of [Windscar Heights](/guide/heights), and the waypoint is next to the
+Mountain Guide. The ice gate in the north leads on to Rimeholt, and the hole in the northwest down to the [Wyrm's
+Roost](/guide/roost). Most of what lives here is Wind, so bring Earth. The Cloud Rays are Water, and Wind hurts them most.
 
 ## The cloud
 

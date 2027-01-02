@@ -87,7 +87,7 @@ OnPCLoadMapEvent:
 // a Red Potion cheaper than a Health Potion. Those four potions sell to NPCs for less than their ingredients cost here
 // (db/import/item_db.yml), so brewing them to sell makes no zeny. The Herb Pouch (item 60273) makes monsters drop herbs
 // for an hour (F_HerbKill below).
-market,121,98,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,643:-1,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1,6284:100000,6285:100000,11022:100000,11023:100000,11024:100000,6248:-1,6250:-1,6251:-1,6255:-1,6261:-1,6262:-1,6297:-1,6098:-1,6104:-1,6108:-1,6112:-1,6115:-1,12040:-1
+market,121,98,2	shop	Alchemy Supplier#mk	4_F_ALCHE_A,507:-1,508:150,509:350,510:800,511:-1,60273:-1,713:-1,1093:-1,1092:-1,7134:-1,1000275:-1,7144:-1,7127:-1,7128:-1,7129:-1,7130:-1,7131:-1,7132:-1,7133:-1,7434:-1,7142:85000,643:-1,537:-1,910:-1,911:-1,912:-1,905:-1,7033:-1,6284:100000,6285:100000,11022:100000,11023:100000,11024:100000,6248:-1,6250:-1,6251:-1,6255:-1,6261:-1,6262:-1,6297:-1,6098:-1,6104:-1,6108:-1,6112:-1,6115:-1,12040:-1
 
 // The Catalyst Supplier sells what the classes' skills use up or need on hand that the official towns' shops sell, as
 // those towns are out of reach: the Black Marketeer's cannonballs, Magic Gear Fuel, Mado ammunition, repair items and

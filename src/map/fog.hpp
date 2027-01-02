@@ -15,6 +15,9 @@ struct block_list;
 constexpr int32 FOG_SEES = 2;
 constexpr t_tick FOG_SHOWS = 3000;
 
+/// Somebody who smells like a wyrm (SC_SCENTED) is one of them to every dragon but a boss, however near, until they hit
+/// something. That ends it.
+
 /// The look of a bank of cloud (client-patch's CLOUD_BANK). Like a thundercloud's (storm.hpp), nobody can click it.
 constexpr int32 CLOUD_BANK_LOOK = 30998;
 

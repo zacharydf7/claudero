@@ -1,0 +1,702 @@
+//===== The Wyrm's Roost =====================================
+//= What happens in the Wyrm's Roost (a5_wyrm01 and a5_wyrm02, act5.txt, #348):
+//= - Upstairs twelve clutches of eggs lie by the nests. One that's hit, or has something die next to it, hatches.
+//=   Eggthief Skulks carry eggs off to their tunnels. Who wears Veyra's scent goes unnoticed (src/map/fog.hpp).
+//= - Downstairs every heap of gold makes whoever takes from it greedier (A5Greed, 0 to 10): monsters drop more for them
+//=   and hit them harder, and the drakes, the Coinswarms and the Elder Wyrm go for whoever has the most.
+//= - The Clutchkeeper, the Thrice-Crowned Wyrm and the Elder Wyrm, who never go far from their places.
+//= The quests are in roost_people.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	WyrmsRoost	-1,{
+OnInit:
+	setarray .Map$, "a5_wyrm01", "a5_wyrm02";
+	// The clutches: where each lies, how long until there's a new one, how many hatchlings are about at most, and for
+	// how long one without a fight stays. .ClutchHole is the tunnel, from 1, that a Skulk can carry an egg to from
+	// there, or 0 if there's none close enough.
+	setarray .ClutchX, 206, 238, 190, 223, 276, 212, 176, 257, 34, 39, 157, 106;
+	setarray .ClutchY, 238, 238, 192, 176, 186, 118, 118, 41, 84, 154, 264, 220;
+	setarray .ClutchHole, 0, 0, 0, 0, 1, 0, 2, 3, 4, 5, 6, 0;
+	.Clutches = getarraysize(.ClutchX);
+	.Regrows = 180;
+	.YoungMost = 16;
+	.YoungStays = 45;
+	// The Skulks' tunnels, how far one goes for an egg, how long a clutch has none to take after that, and how long a
+	// Skulk stays in its tunnel
+	setarray .HoleX, 284, 168, 266, 27, 27, 168;
+	setarray .HoleY, 192, 126, 30, 96, 156, 264;
+	.SkulkSmells = 14;
+	.EggAgain = 20;
+	.SkulkHides = 12;
+	// Greed: the most of it, how much harder each makes monsters hit, in percent, and how far the hoard's wyrms smell
+	// it. What it's worth in drops is in db/import/status.yml.
+	.GreedMost = 10;
+	.GreedHurts = 3;
+	.GreedSmells = 9;
+	.LostStays = 300;
+	// Where the three have their places, and how far from those they go
+	setarray .HomeX, 222, 178, 100;
+	setarray .HomeY, 192, 132, 150;
+	.Strays = 16;
+	// The Clutchkeeper: her coil, her call, and how long she lies on the nest
+	setarray .Nest, 223, 201;
+	.CoilEvery = 12;
+	.CallEvery = 20;
+	.CurlStays = 40;
+	// The Thrice-Crowned Wyrm: how long each crown glows, with three heads, with two and with one
+	setarray .GlowFor, 8, 6, 4;
+	setarray .BreaksAt, 66, 33;
+	// The Elder Wyrm: his breath and his tail, in the light and in the dark, and how long he's under the gold, and how
+	// long the lair is dark
+	setarray .Lair, 100, 150;
+	.BreathEvery = 14;
+	.TailEvery = 11;
+	.GeyserEvery = 3;
+	.UnderStays = 24;
+	.DarkStays = 15;
+	.DarkBreath = 5;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	freeloop(1);
+	if (getmapusers(.Map$[0])) {
+		callsub S_Clutches;
+		callsub S_Young;
+		callsub S_Keeper;
+	}
+	if (getmapusers(.Map$[1])) {
+		callsub S_Crowned;
+		callsub S_Elder;
+	}
+	for (.@floor = 0; .@floor < 2; .@floor++) {
+		.@n = getmapunits(BL_PC, .Map$[.@floor], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			if (Hp > 0)
+				callsub S_Player, .@floor;
+			detachrid;
+		}
+	}
+	end;
+
+//===== Clutches =============================================
+// S_Clutches: each one that's broken hatches, and comes back later. .Clutch[] has the GIDs of those that lie there.
+S_Clutches:
+	for (.@k = 0; .@k < .Clutches; .@k++) {
+		if (.Clutch[.@k]) {
+			if (callfunc("F_Alive", .Clutch[.@k]))
+				continue;
+			.Clutch[.@k] = 0;
+			.BackAt[.@k] = .Now + .Regrows;
+			callsub S_Hatch, .ClutchX[.@k], .ClutchY[.@k], 2;
+			// Too close to the Clutchkeeper, and she coils at once.
+			if (.Keeper && distance(.KeeperX, .KeeperY, .ClutchX[.@k], .ClutchY[.@k]) <= 10)
+				.CoilAt = .Now;
+		} else if (.Now >= .BackAt[.@k]) {
+			monster .Map$[0], .ClutchX[.@k], .ClutchY[.@k], "--ja--", 31598, 1;
+			.Clutch[.@k] = $@mobid[0];
+		}
+	}
+	return;
+
+// S_Hatch <x>, <y>, <how many>: hatchlings, and they go for whoever is near.
+S_Hatch:
+	movenpc "Shell#wr", getarg(0), getarg(1);
+	specialeffect EF_HIT1, AREA, "Shell#wr";
+	if (getarraysize(.Young) + getarg(2) > .YoungMost)
+		return;
+	monster .Map$[0], getarg(0), getarg(1), "--ja--", 31098, getarg(2);
+	copyarray .@gids, $@mobid, getarg(2);
+	.@aid = callfunc("F_Living", .Map$[0], getarg(0), getarg(1), 12);
+	for (.@i = 0; .@i < getarg(2); .@i++) {
+		.@at = getarraysize(.Young);
+		.Young[.@at] = .@gids[.@i];
+		.YoungUntil[.@at] = .Now + .YoungStays;
+		if (.@aid)
+			unitattack .@gids[.@i], .@aid;
+	}
+	return;
+
+// S_Young: the hatchlings that have nobody left to fight crawl away.
+S_Young:
+	for (.@i = getarraysize(.Young) - 1; .@i >= 0; .@i--) {
+		if (callfunc("F_Alive", .Young[.@i])) {
+			getunitdata .Young[.@i], .@mob;
+			if (.@mob[UMOB_TARGETID])
+				.YoungUntil[.@i] = .Now + .YoungStays;
+			if (.Now < .YoungUntil[.@i])
+				continue;
+			removemonster .Young[.@i];
+		}
+		deletearray .Young[.@i], 1;
+		deletearray .YoungUntil[.@i], 1;
+	}
+	return;
+
+// Something died at $@RoostX, $@RoostY (F_RoostKill in roost_people.txt): a clutch within 2 cells of it breaks, and if
+// it was a Skulk ($@RoostGid) with an egg, the egg is on the ground now.
+OnDied:
+	if ($@RoostGid && getd(".Egg" + $@RoostGid)) {
+		setd ".Egg" + $@RoostGid, 0;
+		makeitem 60917, 1, .Map$[0], $@RoostX, $@RoostY;	// Stolen Egg
+	}
+	for (.@k = 0; .@k < .Clutches; .@k++)
+		if (.Clutch[.@k] && distance($@RoostX, $@RoostY, .ClutchX[.@k], .ClutchY[.@k]) <= 2)
+			unitkill .Clutch[.@k];
+	end;
+
+//===== Skulks ===============================================
+// S_Skulk <Skulk>, <x>, <y>, <its target>, <its mode>: it goes to the nearest clutch with a tunnel for an egg, and with
+// that to the tunnel. .Egg<GID> is the tunnel it runs to, plus 1, and .In<GID> how long it stays inside. It only fights
+// while it has no egg, so one that can fight and has an egg is a new one with an old one's GID.
+S_Skulk:
+	if (getd(".Seen" + getarg(0)) == .Now)	// another player near it was first
+		return;
+	setd ".Seen" + getarg(0), .Now;
+	if (getarg(4) & MD_CANATTACK)
+		setd ".Egg" + getarg(0), 0;
+	.@egg = getd(".Egg" + getarg(0));
+	if (getd(".In" + getarg(0))) {
+		if (.Now < getd(".In" + getarg(0)))
+			return;
+		setd ".In" + getarg(0), 0;
+		callfunc "F_BossShow", getarg(0), .Map$[0], getarg(1), getarg(2);
+		setunitdata getarg(0), UMOB_SPEED, getmonsterinfo(31096, MOB_SPEED);
+		return;
+	}
+	if (.@egg) {
+		.@h = .@egg - 1;
+		if (distance(getarg(1), getarg(2), .HoleX[.@h], .HoleY[.@h]) > 2) {
+			callfunc "F_WalkTo", getarg(0), .HoleX[.@h], .HoleY[.@h];
+			return;
+		}
+		setd ".Egg" + getarg(0), 0;
+		setd ".In" + getarg(0), .Now + .SkulkHides;
+		unittalk getarg(0), "*and it's gone*";
+		callfunc "F_MobHide", getarg(0);
+		return;
+	}
+	if (getarg(3))
+		return;
+	.@best = .SkulkSmells + 1;
+	for (.@k = 0; .@k < .Clutches; .@k++) {
+		.@far = distance(getarg(1), getarg(2), .ClutchX[.@k], .ClutchY[.@k]);
+		if (.Clutch[.@k] && .ClutchHole[.@k] && .Now >= .EggAt[.@k] && .@far < .@best) {
+			.@best = .@far;
+			.@at = .@k + 1;
+		}
+	}
+	if (!.@at)
+		return;
+	.@k = .@at - 1;
+	if (.@best > 1) {
+		callfunc "F_WalkTo", getarg(0), .ClutchX[.@k], .ClutchY[.@k];
+		return;
+	}
+	.EggAt[.@k] = .Now + .EggAgain;
+	setd ".Egg" + getarg(0), .ClutchHole[.@k];
+	unittalk getarg(0), "*stuffs an egg into its coat*";
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(31096, MOB_MODE) & ~MD_CANATTACK;
+	setunitdata getarg(0), UMOB_SPEED, 130;
+	return;
+
+//===== Players ==============================================
+// S_Player <floor>: a second for the attached player.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (getarg(0)) {
+		callsub S_Greed, .@x, .@y;
+		setd ".Greed" + getcharid(3), A5Greed;
+		if (A5Greed >= 5 && distance(.@x, .@y, .Lair[0], .Lair[1]) <= 14) {
+			if (callfunc("F_Alive", .Elder))
+				callfunc "F_HeSmellsIt";
+		}
+	}
+	callfunc "F_RoostSecond", .@x, .@y;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		switch (.@mob[UMOB_MOBID]) {
+		case 31096:	// Eggthief Skulk
+			callsub S_Skulk, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID], .@mob[UMOB_MODE];
+			break;
+		case 31097:	// Gilded Coinswarm
+		case 31390:	// Goldscale Drake
+			if (.@mob[UMOB_TARGETID] != getcharid(3) && distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]) <=
+				.GreedSmells && A5Greed > getd(".Greed" + .@mob[UMOB_TARGETID]))
+				unitattack .@gid, getcharid(3);
+			break;
+		}
+		callfunc "F_Blow", .@gid;
+	}
+	return;
+
+// S_Greed <x>, <y>: what the gold in their pockets does to them (SC_GREED), and the gold they lost, if they stand on
+// it.
+S_Greed:
+	if (@lost) {
+		if (.Now >= @lostuntil) {
+			@lost = 0;
+			viewpoint 2, 0, 0, 797, 0xFFD966;
+			dispbottom "Something has taken the gold you lost.", 0xFFAA66;
+		} else if (distance(getarg(0), getarg(1), @lostx, @losty) <= 2) {
+			A5Greed = A5Greed + @lost < .GreedMost ? A5Greed + @lost : .GreedMost;
+			@lost = 0;
+			viewpoint 2, 0, 0, 797, 0xFFD966;
+			specialeffect2 EF_STEAL;
+			dispbottom "You've got your gold back. Greed: " + A5Greed + " of " + .GreedMost + ".", 0xFFD966;
+			callfunc "F_RoostMarks";
+		}
+	}
+	if (!A5Greed) {
+		sc_end SC_GREED;
+		return;
+	}
+	if (getstatus(SC_SCENTED)) {
+		sc_end SC_SCENTED;
+		dispbottom "The gold has a smell of its own. Nothing's fooled by the musk anymore.", 0xFFAA66;
+	}
+	.@hurts = A5Greed * .GreedHurts;
+	if (isequipped(62307, 62308, 62309))	// the Wyrmhide set
+		.@hurts /= 2;
+	if (getstatus(SC_GREED, 1) != A5Greed || getstatus(SC_GREED, 2) != .@hurts) {
+		sc_end SC_GREED;
+		sc_start2 SC_GREED, 3600000, A5Greed, .@hurts, 10000, SCSTART_NOAVOID;
+	}
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$[0] && strcharinfo(3) != .Map$[1])
+		end;
+	@roostfloor = strcharinfo(3) == .Map$[1];
+	if (@lost && @roostfloor)
+		viewpoint 1, @lostx, @losty, 797, 0xFFD966;
+	callfunc "F_RoostMarks";
+	end;
+
+OnPCDieEvent:
+	if (strcharinfo(3) != .Map$[1] || !A5Greed)
+		end;
+	getmapxy .@m$, @lostx, @losty, BL_PC;
+	@lost = A5Greed;
+	@lostuntil = gettimetick(2) + .LostStays;
+	A5Greed = 0;
+	setd ".Greed" + getcharid(3), 0;
+	viewpoint 1, @lostx, @losty, 797, 0xFFD966;
+	dispbottom "Your gold lies where you fell, and it's marked on your minimap. You have 5 minutes to get it back.",
+		0xFFD966;
+	end;
+
+//===== The three ============================================
+// S_Home(<which>, <boss>, <x>, <y>, <its target>): whether it was too far from its place, in a fight or with nobody
+// left to fight for 5 seconds, and is back there now.
+S_Home:
+	if (getarg(4))
+		.FoughtAt[getarg(0)] = .Now;
+	.@far = distance(getarg(2), getarg(3), .HomeX[getarg(0)], .HomeY[getarg(0)]);
+	if (.@far <= (.Now < .FoughtAt[getarg(0)] + 5 ? .Strays : 3))
+		return false;
+	unitstopattack getarg(1);
+	unitwarp getarg(1), .Map$[getarg(0) > 0], .HomeX[getarg(0)], .HomeY[getarg(0)];
+	return true;
+
+//===== The Clutchkeeper =====================================
+// S_Keeper: a second of her. .Curled is 1 while she lies on the great nest, at half her HP, and 2 after it. She takes
+// half the damage there, until somebody breaks the cold egg next to her (.Cold) or she's had enough.
+S_Keeper:
+	.@last = .Keeper;
+	.Keeper = callfunc("F_Boss", .Map$[0], 31418, .@last);
+	if (.Keeper)
+		getunitdata .Keeper, .@it;
+	if (.Keeper != .@last || .@it[UMOB_HP] <= 0) {
+		if (.Cold)
+			removemonster .Cold;
+		.Cold = .Curled = .KeeperBusy = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	.KeeperX = .@it[UMOB_X];
+	.KeeperY = .@it[UMOB_Y];
+	if (.Curled == 1) {
+		.@broken = !callfunc("F_Alive", .Cold);
+		if (!.@broken && .Now < .CurlUntil)
+			return;
+		if (!.@broken)
+			removemonster .Cold;
+		.Cold = 0;
+		.Curled = 2;
+		setunitdata .Keeper, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Keeper, UMOB_MODE, getmonsterinfo(31418, MOB_MODE);
+		unittalk .Keeper, .@broken ? "*the cold one hatches, and she gets up to see*" : "*gets up*";
+		if (unitexists(.KeeperFoe))
+			unitattack .Keeper, .KeeperFoe;
+		if (.@broken)
+			callsub S_Hatch, .Nest[0], .Nest[1], 1;
+		.CoilAt = .Now + 3;
+		return;
+	}
+	if (.Now < .KeeperBusy)
+		return;
+	if (callsub(S_Home, 0, .Keeper, .KeeperX, .KeeperY, .@it[UMOB_TARGETID]))
+		return;
+	if (!.Curled && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Curled = 1;
+		.KeeperFoe = .@it[UMOB_TARGETID];
+		.CurlUntil = .Now + .CurlStays;
+		callfunc "F_BossHold", .Keeper;
+		unitwarp .Keeper, .Map$[0], .Nest[0] - 2, .Nest[1];
+		setunitdata .Keeper, UMOB_DAMAGETAKEN, 50;
+		monster .Map$[0], .Nest[0], .Nest[1], "--ja--", 31599, 1;
+		.Cold = $@mobid[0];
+		unittalk .Keeper, "*curls up around the one egg that's gone cold*";
+		areaannounce .Map$[0], .Nest[0] - 20, .Nest[1] - 20, .Nest[0] + 20, .Nest[1] + 20, "The Clutchkeeper lies " +
+			"down around a cold egg, and takes half the damage. Three hits hatch it.", bc_area, 0x99DD88;
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.CoilAt = .CoilAt < .Now + 3 ? .Now + 3 : .CoilAt;
+		.CallAt = .CallAt < .Now + 8 ? .Now + 8 : .CallAt;
+		return;
+	}
+	if (.Now >= .CoilAt) {
+		.CoilAt = .Now + .CoilEvery;
+		.KeeperBusy = .Now + 2;
+		callsub S_Aim, .Keeper, .KeeperX, .KeeperY, .@it[UMOB_TARGETID];
+		donpcevent "Coil#wr::OnCoil";
+	} else if (.Now >= .CallAt) {
+		.CallAt = .Now + .CallEvery;
+		unittalk .Keeper, "*calls to the nests*";
+		.@best = 25;
+		for (.@k = 0; .@k < .Clutches; .@k++) {
+			.@far = distance(.KeeperX, .KeeperY, .ClutchX[.@k], .ClutchY[.@k]);
+			if (.Clutch[.@k] && .@far < .@best) {
+				.@best = .@far;
+				.@egg = .Clutch[.@k];
+			}
+		}
+		if (.@egg)
+			unitkill .@egg;
+		else
+			callsub S_Hatch, .Nest[0], .Nest[1], 2;
+	}
+	return;
+
+// S_Aim <boss>, <x>, <y>, <target>: .Dir is the way from it to its target, or to a player near it if its target isn't
+// one, for what it does next.
+S_Aim:
+	.@aid = getarg(3);
+	if (getunittype(.@aid) != BL_PC)
+		.@aid = callfunc("F_Living", .Map$[getarg(0) != .Keeper], getarg(1), getarg(2), 12);
+	if (!.@aid)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	.Dir = callfunc("F_Dir", .@x - getarg(1), .@y - getarg(2));
+	return;
+
+//===== The Thrice-Crowned Wyrm ==============================
+// S_Crowned: a second of it. .Crowns has a bit for each crown that's whole: 1 fire, 2 frost, 4 storm. .Head is the one
+// that glows, if .Lit, and .Broken how many are gone. At two thirds and at a third of its HP the one that glows breaks,
+// and no hit takes it lower before that (UMOB_HPMARK). It has no target while it breathes fire, until .CrownBusy.
+// .Order is which ones broke, for Crowns for the Scholar: 12 is right.
+S_Crowned:
+	.@last = .Crowned;
+	.Crowned = callfunc("F_Boss", .Map$[1], 31419, .@last);
+	if (.Crowned)
+		getunitdata .Crowned, .@it;
+	if (.Crowned != .@last || .@it[UMOB_HP] <= 0) {
+		.Crowns = 7;
+		.Head = 2;
+		.Broken = .Order = .GlowAt = .Lit = .CrownBusy = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (!.@it[UMOB_EXPRATE] && !.@it[UMOB_TARGETID] && .Now >= .CrownBusy && .Tick % 5 == 0) {
+		if (callfunc("F_Spare", .Map$[1], 31419, "F_CountsCrowns")) {
+			removemonster .Crowned;
+			return;
+		}
+	}
+	if (.Now >= .GlowAt) {
+		if (callsub(S_Home, 1, .Crowned, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+			return;
+	}
+	if (.Broken < 2) {
+		.@mark = .@it[UMOB_MAXHP] / 100 * .BreaksAt[.Broken];
+		if (.@it[UMOB_HPMARK] != .@mark)
+			setunitdata .Crowned, UMOB_HPMARK, .@mark;
+		if (.@it[UMOB_HP] <= .@mark && .Lit) {
+			.Lit = false;
+			.Crowns &= ~(1 << .Head);
+			.Order = .Order * 10 + .Head + 1;
+			.Broken++;
+			setunitdata .Crowned, UMOB_HPMARK, .Broken < 2 ? .@it[UMOB_MAXHP] / 100 * .BreaksAt[.Broken] : 0;
+			setarray .@crown$, "fire", "frost", "the storm";
+			unittalk .Crowned, "*the crown of " + .@crown$[.Head] + " breaks, and that head hangs down*";
+			movenpc "Crown#wr", .@it[UMOB_X], .@it[UMOB_Y];
+			specialeffect EF_STONECURSE, AREA, "Crown#wr";
+			.GlowAt = .Now + 2;
+			return;
+		}
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		if (.Now >= .CrownBusy) {
+			.Lit = false;
+			.GlowAt = .Now + 1;
+		}
+		return;
+	}
+	if (.Now < .GlowAt)
+		return;
+	for (.@i = 1; .@i <= 3; .@i++)
+		if (.Crowns & 1 << (.Head + .@i) % 3)
+			break;
+	.Head = (.Head + .@i) % 3;
+	.Lit = true;
+	.GlowAt = .Now + .GlowFor[.Broken];
+	if (!.Head)
+		.CrownBusy = .Now + 3;
+	callsub S_Aim, .Crowned, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID];
+	donpcevent "Crown#wr::OnGlow";
+	return;
+
+//===== The Elder Wyrm =======================================
+// S_Elder: a second of him. He goes for whoever near him has the most gold. .Stage is 1 while he's under the gold, at
+// half his HP, 2 after it, 3 while it's dark, at a quarter, and 4 after that. No hit takes him past a stage.
+S_Elder:
+	.@last = .Elder;
+	.Elder = callfunc("F_Boss", .Map$[1], 31054, .@last);
+	if (.Elder)
+		getunitdata .Elder, .@it;
+	if (.Elder != .@last || .@it[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Stage = .ElderBusy = 0;
+	}
+	if (.@it[UMOB_HP] <= 0 || .Now < .ElderBusy)
+		return;
+	if (.Stage == 1) {
+		if (.Now < .UnderUntil) {
+			if (.Now >= .GeyserAt) {
+				.GeyserAt = .Now + .GeyserEvery;
+				donpcevent "Geyser#wr0::OnErupt";
+			}
+			return;
+		}
+		.Stage = 2;
+		callfunc "F_BossRise", .Elder, .Map$[1], .Lair[0], .Lair[1], "Heart#wr";
+		setunitdata .Elder, UMOB_HPMARK, .@it[UMOB_MAXHP] / 4;
+		if (unitexists(.ElderFoe))
+			unitattack .Elder, .ElderFoe;
+		return;
+	}
+	if (.Stage == 3 && .Now >= .DarkUntil) {
+		.Stage = 4;
+		unittalk .Elder, "*folds his wings*";
+	}
+	if (callsub(S_Home, 2, .Elder, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+		return;
+	.@aid = callsub(S_Greediest, .@it[UMOB_X], .@it[UMOB_Y]);
+	if (!.Stage) {
+		if (!.@it[UMOB_HPMARK])
+			setunitdata .Elder, UMOB_HPMARK, .@it[UMOB_MAXHP] / 2;
+		else if (.@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+			.Stage = 1;
+			.ElderFoe = .@it[UMOB_TARGETID];
+			.UnderUntil = .Now + .UnderStays;
+			.GeyserAt = .Now + 2;
+			unittalk .Elder, "*goes down into the gold, and the gold closes over him*";
+			callfunc "F_BossHide", .Elder, .Map$[1], .Lair[0], .Lair[1];
+			return;
+		}
+	} else if (.Stage == 2 && .@it[UMOB_HP] * 4 <= .@it[UMOB_MAXHP]) {
+		.Stage = 3;
+		.DarkUntil = .Now + .DarkStays;
+		.BreathAt = .Now + 2;
+		setunitdata .Elder, UMOB_HPMARK, 0;
+		unittalk .Elder, "*spreads his wings, and there's no light left but his eyes*";
+		callsub S_Dark;
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.BreathAt = .Now + 5;
+		.TailAt = .Now + 9;
+		if (!.@aid)
+			return;
+	}
+	if (.@aid && .@aid != .@it[UMOB_TARGETID]) {
+		unitattack .Elder, .@aid;
+		.@it[UMOB_TARGETID] = .@aid;
+	}
+	callsub S_Aim, .Elder, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID];
+	if (.Now >= .BreathAt) {
+		.BreathAt = .Now + (.Stage == 3 ? .DarkBreath : .BreathEvery);
+		.ElderBusy = .Now + 2;
+		donpcevent "Heart#wr::OnBreath";
+	} else if (.Now >= .TailAt) {
+		.TailAt = .Now + .TailEvery;
+		.ElderBusy = .Now + 2;
+		donpcevent "Heart#wr::OnTail";
+	}
+	return;
+
+// S_Greediest(<x>, <y>): the account ID of the player within 14 cells who has the most gold, or 0 if nobody has
+S_Greediest:
+	.@n = getareaunits(BL_PC, .Map$[1], getarg(0) - 14, getarg(1) - 14, getarg(0) + 14, getarg(1) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@greed = getd(".Greed" + .@aids[.@i]);
+		if (.@greed > .@most) {
+			.@most = .@greed;
+			.@aid = .@aids[.@i];
+		}
+	}
+	return .@aid;
+
+// S_Dark: the lair goes dark for everybody near it (SC_GLOOM, which has the client's night).
+S_Dark:
+	.@n = getareaunits(BL_PC, .Map$[1], .Lair[0] - 25, .Lair[1] - 25, .Lair[0] + 25, .Lair[1] + 25, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		sc_start SC_GLOOM, .DarkStays * 1000, 0, 10000, SCSTART_NOAVOID, .@aids[.@i];
+	return;
+}
+
+// What's left of a clutch
+a5_wyrm01,1,1,0	script	Shell#wr	HIDDEN_NPC,{
+	end;
+}
+
+// The Clutchkeeper's tail
+a5_wyrm01,1,1,0	script	Coil#wr	HIDDEN_NPC,{
+	end;
+
+OnCoil:
+	callfunc "F_Cone", getvariableofnpc(.Keeper, "WyrmsRoost"), "*coils*", getvariableofnpc(.Dir, "WyrmsRoost"),
+		5, true, 1500, 13, 4,
+		"Her tail, and it goes a long way back. When the Clutchkeeper coils, get out from behind her.";
+	end;
+}
+
+// The crown that glows, and what its head does 2 seconds later: fire breathes at everybody in front of it, frost goes
+// along a line and slows, and the storm bites where somebody stood.
+a5_wyrm02,1,1,0	script	Crown#wr	HIDDEN_NPC,{
+	end;
+
+OnGlow:
+	.@wyrm = getvariableofnpc(.Crowned, "WyrmsRoost");
+	.@head = getvariableofnpc(.Head, "WyrmsRoost");
+	.@dir = getvariableofnpc(.Dir, "WyrmsRoost");
+	getunitdata .@wyrm, .@it;
+	movenpc strnpcinfo(0), .@it[UMOB_X], .@it[UMOB_Y];
+	setarray .@glow, EF_FIREHIT, EF_FREEZE, EF_THUNDERSTORM;
+	specialeffect .@glow[.@head];
+	if (.@head == 0) {
+		callfunc "F_Cone", .@wyrm, "*the crown of fire glows, and that head draws breath*", .@dir, 7, false, 2000,
+			14, 0, "Fire, all in front of it. When the crown of fire glows, get beside it or behind it.";
+		end;
+	}
+	if (.@head == 1) {
+		setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+		setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+		unittalk .@wyrm, "*the crown of frost glows, and that head draws breath*";
+		.@to = callfunc("F_LineMark", "a5_wyrm02", .@it[UMOB_X], .@it[UMOB_Y], .@dx[.@dir], .@dy[.@dir], 12,
+			"Frost#wr");
+		sleep 2000;
+		if (callfunc("F_Alive", .@wyrm)) {
+			.@n = callfunc("F_Line", "a5_wyrm02", .@it[UMOB_X], .@it[UMOB_Y], .@to / 1000, .@to % 1000, 10,
+				"Frost, in a line. When the crown of frost glows, step 2 cells out of its way.", false, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_SLOWDOWN, 4000, 40, 10000, SCSTART_NOAVOID, .@aids[.@i];
+		}
+		end;
+	}
+	.@aid = callfunc("F_Living", "a5_wyrm02", .@it[UMOB_X], .@it[UMOB_Y], 12);
+	if (!.@aid)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	unittalk .@wyrm, "*the crown of the storm crackles over " + rid2name(.@aid) + "*";
+	strikeground .@wyrm, .@x, .@y, 2, 2000, 14;
+	end;
+}
+a5_wyrm02,1,1,0	script	Frost#wr0	HIDDEN_NPC,{
+	end;
+}
+a5_wyrm02,1,1,0	duplicate(Frost#wr0)	Frost#wr1	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(Frost#wr0)	Frost#wr2	HIDDEN_NPC
+
+// The Elder Wyrm's breath and his tail
+a5_wyrm02,1,1,0	script	Heart#wr	HIDDEN_NPC,{
+	end;
+
+OnBreath:
+	callfunc "F_Cone", getvariableofnpc(.Elder, "WyrmsRoost"), "*rears up, and draws a long breath*",
+		getvariableofnpc(.Dir, "WyrmsRoost"), 9, false, 2000, 16, 0,
+		"His breath, and it's cold, all in front of him. When the Elder Wyrm rears up, get beside him or behind him.";
+	end;
+
+OnTail:
+	callfunc "F_Cone", getvariableofnpc(.Elder, "WyrmsRoost"), "*his tail draws in*",
+		getvariableofnpc(.Dir, "WyrmsRoost"), 5, true, 1000, 11, 4,
+		"His tail. When it draws in, get out from behind him.";
+	end;
+}
+
+// Gold that's about to come up, while he's under it: at up to three of those in the lair, and a Coinswarm out of the
+// first, as long as he has fewer than three.
+a5_wyrm02,1,1,0	script	Geyser#wr0	HIDDEN_NPC,{
+	end;
+
+OnErupt:
+	.@elder = getvariableofnpc(.Elder, "WyrmsRoost");
+	.@n = callfunc("F_MarkPlayers", "a5_wyrm02", 100, 150, 16, "Geyser#wr", .@x, .@y);
+	for (.@i = 0; .@i < .@n; .@i++)
+		strikeground .@elder, .@x[.@i], .@y[.@i], 1, 1500, 12;
+	sleep 1500;
+	if (!.@n || !callfunc("F_Alive", .@elder))
+		end;
+	for (.@i = 0; .@i < .@n; .@i++)
+		specialeffect EF_COIN, AREA, "Geyser#wr" + .@i;
+	if (callfunc("F_BroodLeft", .@elder) < 3) {
+		callfunc "F_BroodCall", .@elder, strnpcinfo(4), 31097, 1;
+		.@swarm = $@mobid[0];
+		callfunc "F_Lesser", .@swarm, 60;
+		unitwarp .@swarm, "a5_wyrm02", .@x[0], .@y[0];
+	}
+	end;
+}
+a5_wyrm02,1,1,0	duplicate(Geyser#wr0)	Geyser#wr1	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(Geyser#wr0)	Geyser#wr2	HIDDEN_NPC
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_wyrm01,1,1,0	script	#a5_wyrm01line0	HIDDEN_NPC,{
+	end;
+}
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01line1	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01line2	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot0	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot1	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot2	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot3	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot4	HIDDEN_NPC
+a5_wyrm01,1,1,0	duplicate(#a5_wyrm01line0)	#a5_wyrm01spot5	HIDDEN_NPC
+a5_wyrm02,1,1,0	script	#a5_wyrm02line0	HIDDEN_NPC,{
+	end;
+}
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02line1	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02line2	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot0	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot1	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot2	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot3	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot4	HIDDEN_NPC
+a5_wyrm02,1,1,0	duplicate(#a5_wyrm02line0)	#a5_wyrm02spot5	HIDDEN_NPC

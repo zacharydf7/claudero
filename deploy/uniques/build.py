@@ -94,7 +94,7 @@ BASE_TEXT = [
     (r'bonus2 bSubEle,Ele_(\w+),(\d+);', lambda m: 'Damage taken from the %s element -%s%%' % (m[1], m[2])),
     (r'bonus bLongAtkRate,(\d+);', lambda m: 'Ranged physical damage +%s%%' % m[1]),
     (r'bonus bSplashRange,(\d+);', lambda m: 'Normal attacks splash %s cell around the target' % m[1]),
-    (r'bonus bHit,(\d+);', lambda m: 'HIT +%s' % m[1]),
+    (r'bonus bHit,(-?\d+);', lambda m: 'HIT %+d' % int(m[1])),
     (r'bonus bCritical,(\d+);', lambda m: 'Critical +%s' % m[1]),
     (r'bonus bUnbreakableWeapon;', lambda m: 'Indestructible'),
     (r'bonus2 bAddEff,Eff_(\w+),(\d+);', lambda m: '%d%% chance to cause %s when attacking'

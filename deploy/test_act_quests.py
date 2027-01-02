@@ -68,7 +68,7 @@ class ActQuestTests(unittest.TestCase):
         # windscar.txt charges somebody under (A5Storms), and Hale what happens to somebody on the Ridge: the Storm Eyes
         # that lose them (A5Unseen) and the flags they pass (A5Path), both in cloudbreak.txt.
         shared = {'A1Pages', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir',
-                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen',
+                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen', 'A5Greed',
                   'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):

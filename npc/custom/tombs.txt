@@ -223,11 +223,11 @@ OnInit:
 	// a5_fild02: Cloud Ray Veil, Stormquill
 	setarray .Cost31414, 60911, 10;	// Squall Strider
 	setarray .Cost31052, 60166, 15;	// Stormwing
-	// a5_wyrm01: Hatchling Tooth
-	setarray .Cost31418, 60172, 10;	// Greenscale Broodmother
-	// a5_wyrm02: Goldscale Pearl, Hatchling Tooth
+	// a5_wyrm01: Skulk's Trinket
+	setarray .Cost31418, 60918, 15;	// Greenscale Clutchkeeper
+	// a5_wyrm02: Goldscale Pearl, Hoard Coin
 	setarray .Cost31419, 60173, 15;	// Thrice-Crowned Wyrm
-	setarray .Cost31054, 60172, 5;	// Elder Wyrm
+	setarray .Cost31054, 60915, 20;	// Elder Wyrm
 	// a5_ice01: Winter Tear
 	setarray .Cost31415, 60170, 10;	// Frostvein Mineral
 	// a5_ice02: Tusk Sliver

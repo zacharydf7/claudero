@@ -8,6 +8,7 @@ import os
 import re
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -38,7 +39,8 @@ class BuildPatchTests(unittest.TestCase):
             self.assertTrue(taken)
             left = [name for name in left if name not in taken]
 
-        self.assertLess(sum((DATA.parent / name).stat().st_size for name in left), 50_000_000)
+        # The rest stays in patch.grf, packed: sprites shrink to a third of their size there, and pictures hardly.
+        self.assertLess(sum(len(zlib.compress((DATA.parent / name).read_bytes())) for name in left), 35_000_000)
 
     @unittest.skipUnless(LuaRuntime, "needs Lua: python -m pip install lupa")
     def test_our_quests_and_achievements_should_load_when_the_client_reads_them(self):

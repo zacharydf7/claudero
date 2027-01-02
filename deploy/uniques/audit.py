@@ -90,7 +90,7 @@ CLASS_ONLY = {
        for item in (61560, 61561, 61562, 61605, 61649)},
 }
 # Uniques made for a skill that they cast by themselves, so it works for everyone.
-SELF_CAST = {61162}
+SELF_CAST = {61162, 61863}
 
 
 def usable(job, skill, worn, needs):

@@ -342,6 +342,38 @@ function	script	F_Facing	{
 	return .@found;
 }
 
+// F_Cone <boss>, "<what it does>", <direction>, <cells>, <behind>, <ms>, <percent>, <push>, "<text>": a blow that
+// hits everybody in front of a boss within that many cells, or everybody behind it, after as long. Only for a marker of
+// its map (getnpcid(0)), which nobody is attached to.
+function	script	F_Cone	{
+	getunitdata getarg(0), .@it;
+	callfunc "F_BossHold", getarg(0);
+	.@x = .@it[UMOB_X];
+	.@y = .@it[UMOB_Y];
+	getmapxy .@m$, .@nx, .@ny, BL_NPC;
+	movenpc strnpcinfo(0), .@x, .@y;
+	setunitdata getarg(0), UMOB_LOOKDIR, getarg(2);
+	unittalk getarg(0), getarg(1);
+	.@from = (8 - getarg(2)) % 8 * 45 + (getarg(4) ? 113 : 293);
+	lightground getnpcid(0), .@x, .@y, getarg(3), .@from, .@from + 135;
+	sleep getarg(5);
+	lightground getnpcid(0);
+	if (!callfunc("F_Alive", getarg(0)))
+		return;
+	.@n = callfunc("F_Facing", getarg(0), .@m$, getarg(3), getarg(4), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		getmapxy .@m$, .@px, .@py, BL_PC;
+		if (getarg(7))
+			pushpc callfunc("F_Dir", .@px - .@x, .@py - .@y), getarg(7);
+		callfunc "F_Struck", .@aids[.@i], getarg(6), getarg(8);
+	}
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(.@it[UMOB_MOBID], MOB_MODE);
+	if (.@it[UMOB_TARGETID])	// it stopped for the blow, and not to let go of them
+		unitattack getarg(0), .@it[UMOB_TARGETID];
+	return;
+}
+
 // F_Ahead <x>, <y>, <direction>, <x2>, <y2>: whether the second point is in front of somebody who stands at the first and
 // looks that way.
 function	script	F_Ahead	{
@@ -600,4 +632,25 @@ function	script	F_CallBoss	{
 		setunitdata $@mobid[0], UMOB_DROPRATE, 0;
 	}
 	end;
+}
+
+// F_Spare(<map>, <monster>, "<function>"): whether nobody needs the boss anymore that F_CallBoss has called for
+// nothing: the spawned one is back and waits its turn (F_Boss), or that function returns true for no player on the map.
+function	script	F_Spare	{
+	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == getarg(1) && .@mob[UMOB_HP] > 0 && .@mob[UMOB_DMGIMMUNE])
+			return true;
+	}
+	.@n = getmapunits(BL_PC, getarg(0), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		.@needs = callfunc(getarg(2));
+		detachrid;
+		if (.@needs)
+			return false;
+	}
+	return true;
 }

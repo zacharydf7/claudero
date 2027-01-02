@@ -8,25 +8,34 @@
 #include "path.hpp"
 #include "status.hpp"
 
-/// Whether a monster makes out somebody in the cloud
+/// Whether a monster makes out somebody in the cloud, or takes somebody for what they smell like
 bool fog_sees(const block_list &src, const block_list &target)
 {
 	if (src.type != BL_MOB || target.type != BL_PC)
 		return true;
 
 	const status_change *sc = status_get_sc(&target);
-	const status_change_entry *fog = sc == nullptr ? nullptr : sc->getSCE(SC_FOGGED);
+
+	if (sc == nullptr || status_get_class_(&src) == CLASS_BOSS)
+		return true;
+	if (sc->getSCE(SC_SCENTED) != nullptr && status_get_race(&src) == RC_DRAGON)
+		return false;
+
+	const status_change_entry *fog = sc->getSCE(SC_FOGGED);
 
 	// Its first value says that they've given themselves away.
-	return fog == nullptr || fog->val1 > 0 || check_distance_bl(&src, &target, FOG_SEES)
-		|| status_get_class_(&src) == CLASS_BOSS;
+	return fog == nullptr || fog->val1 > 0 || check_distance_bl(&src, &target, FOG_SEES);
 }
 
-/// A player in the cloud hit something, which gives them away.
+/// A player hit something, which gives them away.
 void fog_shows(block_list &src)
 {
-	const status_change *sc = src.type == BL_PC ? status_get_sc(&src) : nullptr;
+	status_change *sc = src.type == BL_PC ? status_get_sc(&src) : nullptr;
 
-	if (sc != nullptr && sc->getSCE(SC_FOGGED) != nullptr)
+	if (sc == nullptr)
+		return;
+	if (sc->getSCE(SC_SCENTED) != nullptr)
+		status_change_end(&src, SC_SCENTED);
+	if (sc->getSCE(SC_FOGGED) != nullptr)
 		sc_start(&src, &src, SC_FOGGED, 100, 1, FOG_SHOWS);
 }

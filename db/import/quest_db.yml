@@ -1242,6 +1242,26 @@ Body:
     Title: Pearl Diver
   - Id: 95042
     Title: The Strider's Path
+  # The Wyrm's Roost (npc/custom/roost_people.txt)
+  - Id: 95043
+    Title: "Scales in the Nest: Smell Like a Wyrm"
+  - Id: 95044
+    Title: "Scales in the Nest: Stolen Futures"
+  - Id: 95045
+    Title: "Scales in the Nest: The Clutchkeeper"
+    Targets:
+      - Mob: A5_GREENSCALE_BROOD
+        Count: 1
+  - Id: 95046
+    Title: "Scales in the Nest: A Lock Made of Greed"
+  - Id: 95047
+    Title: Orphans of the Roost
+  - Id: 95048
+    Title: Tail the Thief
+  - Id: 95049
+    Title: Crowns for the Scholar
+  - Id: 95050
+    Title: Hoardbreaker
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward

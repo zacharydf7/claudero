@@ -256,3 +256,9 @@ Body:
     Rewards:
       TitleId: 1136
     Score: 20
+  # The title for Hoardbreaker (npc/custom/roost_people.txt)
+  - Id: 290038
+    Name: Hoardbreaker
+    Rewards:
+      TitleId: 1137
+    Score: 20

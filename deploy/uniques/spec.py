@@ -4064,7 +4064,7 @@ for (.@i = 0; .@i < .@n; .@i++)
          'EF_ENERGYCOAT; }";'),
     ], [(6, 12, 24), (2, 160, 320), (21, 10, 16)], exclusive=True),
     # The Wyrm's Roost (npc/custom/act5.txt): the Roost Drakes drop the greatsword, the Venom Wyrms the bow, the Roost
-    # Wyrmlings the dirk and the Goldscale Drakes the buckler. The Greenscale Broodmother drops the mantle and the
+    # Wyrmlings the dirk and the Goldscale Drakes the buckler. The Greenscale Clutchkeeper drops the mantle and the
     # Thrice-Crowned Wyrm the sallet. The Roost Tyrants drop none, since they drop the Roost's chase card.
     Unique(61446, 'Drakeflame Greatsword', 1158, 92, [], 'Still warm from the last breath it caught.', [
         ('STR +3, ATK +18', 'bonus bStr,3; bonus bBaseAtk,18;'),
@@ -8013,6 +8013,98 @@ if (!@runnersdrum) {
 for (.@i = 0; .@i < .@n; .@i++)
 	sc_start SC_STUN, 2000, 0, 10000, SCSTART_NONE, .@near[.@i];
 specialeffect2 EF_WIND;''', exclusive=True, look=2580),
+    # The Wyrm's Roost (npc/custom/roost_people.txt): Veyra gives the gloves for Orphans of the Roost and the crownpiece
+    # for Crowns for the Scholar, and makes the coat from the Clutchkeeper's plates and the staff from the
+    # Thrice-Crowned Wyrm's shards. Latch has the coin for the Elder Wyrm's cold gold. The Skulks drop the revolver, the
+    # Coinswarms the book and the Roost Tyrants the shuriken.
+    Unique(61860, "Veyra's Nest Gloves", 2613, 91, [], 'Four dragons learned to bite on these.', [
+        ('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('Each kill has a 10% chance to bring a Roost Wyrmling to your side for 25 seconds (at most 2)', None),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        kill='''if (rand(100) < 10)
+	callfunc "F_UniqueSummon", "@nestlings", 2, 31389, 25000;''', exclusive=True, look=2604),
+    Unique(61861, "Veyra's Crownpiece", 2220, 95, [], 'Three heads, and every one of them has an opinion.', [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('With each kill the next head has its say for 10 seconds: fire for ATK +8% and MATK +8%, frost for 12% less '
+         'damage from monsters, and then the storm for attack speed +15%', None),
+    ], [(3, 12, 24), (6, 12, 24), (18, 30, 60)],
+        kill='''@crownpiece = (@crownpiece + 1) % 3;
+switch (@crownpiece) {
+case 1:
+	bonus_script "{ bonus bAtkRate,8; bonus bMatkRate,8; }", 10, 1|8|1024, 1;
+	specialeffect2 EF_FIREHIT;
+	break;
+case 2:
+	bonus_script "{ bonus2 bSubRace,RC_All,12; }", 10, 1|8|1024, 1;
+	specialeffect2 EF_FREEZE;
+	break;
+default:
+	bonus_script "{ bonus bAspdRate,15; }", 10, 1|8|1024, 1;
+	specialeffect2 EF_THUNDERSTORM;
+}''', exclusive=True, look=2235),
+    Unique(61862, 'The Late Visitor', 13105, 91, [], 'Somebody else came for the gold, once. The Skulks kept this.', [
+        ('DEX +5', 'bonus bDex,5;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Dragon monsters +12%', 'bonus2 bAddRace,RC_Dragon,12;'),
+        ('Attacks have a 16% chance to cast Rapid Shower Lv 10 on the target',
+         'bonus3 bAutoSpell,"GS_RAPIDSHOWER",10,160;'),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 110}),
+    Unique(61863, 'Ledger of the Hoard', 1551, 94, ['MG_SOULSTRIKE'], 'Every coin is in it. By now, so are you.', [
+        ('INT +3, STR +3', 'bonus bInt,3; bonus bStr,3;'),
+        ('ATK +12%, MATK +12%', 'bonus bAtkRate,12; bonus bMatkRate,12;'),
+        ('Damage against Dragon and Formless monsters +10%',
+         'bonus2 bAddRace,RC_Dragon,10; bonus2 bMagicAddRace,RC_Dragon,10; bonus2 bAddRace,RC_Formless,10; '
+         'bonus2 bMagicAddRace,RC_Formless,10;'),
+        ('Each kill has a 20% chance to collect what the others owe: Soul Strike Lv 10 on up to 4 monsters within 4 '
+         'cells', None),
+    ], [(6, 12, 24), (17, 60, 120), (3, 12, 24)],
+        kill='''if (rand(100) < 20)
+	callfunc "F_UniqueAreaCast", "MG_SOULSTRIKE", 10, .@x, .@y, 4, 4, killedgid;''', exclusive=True,
+        stats={'Attack': 150}),
+    Unique(61864, 'Coilguard', 2305, 93, [], 'It has no buckles. It closes when it has to.', [
+        ('VIT +5', 'bonus bVit,5;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Earth and Poison attacks -10%',
+         'bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Poison,10;'),
+        ('When hit below 50% HP, it coils around you for 6 seconds, at most once a minute: 30% less damage from '
+         'monsters', 'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''if (Hp * 2 < MaxHp && gettimetick(2) >= @coilguard) {
+	@coilguard = gettimetick(2) + 60;
+	bonus_script "{ bonus2 bSubRace,RC_All,30; }", 6, 1|8|1024, 1;
+	specialeffect2 EF_STEELBODY;
+	showscript "Coiled!", getcharid(3);
+}''', exclusive=True, look=2304),
+    Unique(61865, 'Third Opinion', 1610, 95, [], 'You ask it once. It answers three times.', [
+        ('INT +5', 'bonus bInt,5;'),
+        ('MATK +12%', 'bonus bMatkRate,12;'),
+        ('Fire, Water and Wind magic damage +8%', 'bonus2 bMagicAtkEle,Ele_Fire,8; bonus2 bMagicAtkEle,Ele_Water,8; '
+         'bonus2 bMagicAtkEle,Ele_Wind,8;'),
+        ('Fire Bolt, Cold Bolt and Lightning Bolt Lv 10 each have an 8% chance to answer your spell on its target',
+         'bonus5 bAutoSpell,"MG_FIREBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_COLDBOLT",10,80,BF_MAGIC,1; '
+         'bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,80,BF_MAGIC,1;'),
+    ], [(6, 12, 24), (18, 60, 120), (21, 10, 16)], exclusive=True),
+    Unique(61866, "Tyrant's Claw", 13302, 95, [], 'It was thrown once, by something that did not let go first.', [
+        ('STR +3, DEX +3', 'bonus bStr,3; bonus bDex,3;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
+        ('Each kill has a 20% chance to come down like a foot: up to 5 monsters within 3 cells are stunned for 2 '
+         'seconds', None),
+    ], [(3, 12, 24), (17, 60, 120), (7, 12, 24)],
+        kill='''if (rand(100) < 20) {
+	.@under = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, false, .@foot, killedgid);
+	for (.@u = 0; .@u < .@under; .@u++)
+		sc_start SC_STUN, 2000, 0, 10000, SCSTART_NONE, .@foot[.@u];
+}''', exclusive=True, stats={'Attack': 195}),
+    Unique(61867, 'The Last Warm Coin', 2611, 95, [], 'He slept on it for nine hundred years. It still remembers.', [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('Damage taken from Water attacks -10%', 'bonus2 bSubEle,Ele_Water,10;'),
+        ('Each kill warms it: ATK +2% and MATK +2% for 20 seconds, stacking up to 5 times',
+         'bonus bAtkRate,2*@charge61867; bonus bMatkRate,2*@charge61867;'),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='callfunc "F_UniqueCharge", 61867, 5, 20, "Warm";', exclusive=True),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8679,6 +8771,20 @@ if (.@up)
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Brute monsters +12%', 'bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12;'),
             ("The cloud on Cloudbreak Ridge doesn't slow you down", None)],
+    }, jobs='nonovice', crafted=True),
+    # Veyra makes it from what the Roost's monsters leave (npc/custom/roost_people.txt).
+    Set('Wyrmhide', 92, [
+        Piece(62307, 'Wyrmhide Coat', 2322, 'It was shed, and not skinned. Veyra wants you to know that.',
+              [('VIT +3, STR +3', 'bonus bVit,3; bonus bStr,3;')], look=15012),
+        Piece(62308, 'Wyrmhide Cloak', 2505, 'The gold slides off it. Nearly all of it.',
+              [('Damage taken from Fire attacks -8%', 'bonus2 bSubEle,Ele_Fire,8;')], look=2515),
+        Piece(62309, 'Wyrmhide Boots', 2405, 'Soft underneath, so that nothing wakes up.',
+              [('DEX +3, INT +3', 'bonus bDex,3; bonus bInt,3;')], look=2423),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Dragon monsters +12%', 'bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12;'),
+            ("The extra damage you take for carrying gold in the Wyrm's Roost is halved", None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

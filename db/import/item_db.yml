@@ -14451,6 +14451,84 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Wyrm's Roost (npc/custom/roost.txt, #348): what its monsters, its eggs and its gold leave. Veyra works most of it,
+  # and Latch takes the coins.
+  - Id: 60915
+    AegisName: Hoard_Coin
+    Name: Hoard Coin
+    Type: Etc
+    Buy: 1500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60916
+    AegisName: Wyrmling_Musk
+    Name: Wyrmling Musk
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60917
+    AegisName: Stolen_Egg
+    Name: Stolen Egg
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60918
+    AegisName: Skulk_Trinket
+    Name: Skulk's Trinket
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60919
+    AegisName: Greenscale_Plate
+    Name: Greenscale Plate
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60920
+    AegisName: Triple_Crown_Shard
+    Name: Triple Crown Shard
+    Type: Etc
+    Buy: 7000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60921
+    AegisName: Scent_Pouch
+    Name: Scent Pouch
+    Type: Usable
+    Weight: 10
+    Delay:
+      Duration: 2000
+    Flags:
+      NoConsume: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      callfunc "F_WyrmScent";
+  - Id: 60922
+    AegisName: Cold_Gold
+    Name: Cold Gold
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14545,6 +14623,36 @@ Body:
       bonus bFlee,10;
       bonus bMaxHPrate,4;
       bonus2 bSubEle,Ele_Water,10;
+  # The Wyrm's Roost (npc/custom/roost.txt, #348)
+  - Id: 63601
+    AegisName: Eggthief_Skulk_Card
+    Name: Eggthief Skulk Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,10;
+      bonus bMaxHPrate,3;
+      bonus2 bSubEle,Ele_Dark,10;
+  - Id: 63602
+    AegisName: Gilded_Coinswarm_Card
+    Name: Gilded Coinswarm Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bLuk,3;
+      bonus2 bSubEle,Ele_Neutral,8;
+      bonus2 bSubEle,Ele_Ghost,15;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -20248,8 +20356,8 @@ Body:
       bonus bMaxHPrate,7;
       bonus2 bResEff,Eff_Freeze,5000;
   - Id: 63164
-    AegisName: Greenscale_Broodmother_Card
-    Name: Greenscale Broodmother Card
+    AegisName: Greenscale_Clutchkeeper_Card
+    Name: Greenscale Clutchkeeper Card
     Type: Card
     Buy: 18600
     Weight: 10
@@ -38545,7 +38653,7 @@ Body:
     SubType: Book
     Buy: 60000
     Weight: 1000
-    Attack: 145
+    Attack: 150
     Range: 1
     Slots: 2
     Jobs:
@@ -39529,7 +39637,7 @@ Body:
     SubType: Huuma
     Buy: 40000
     Weight: 2500
-    Attack: 105
+    Attack: 195
     Range: 1
     Slots: 4
     Jobs:
@@ -40111,7 +40219,7 @@ Body:
     SubType: Huuma
     Buy: 40000
     Weight: 2500
-    Attack: 105
+    Attack: 195
     Range: 1
     Slots: 4
     Jobs:
@@ -41469,7 +41577,7 @@ Body:
     SubType: Huuma
     Buy: 40000
     Weight: 2500
-    Attack: 140
+    Attack: 195
     Range: 1
     Slots: 4
     Jobs:
@@ -43961,6 +44069,209 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bSubEle,Ele_Wind,10;
       autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61859; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61860
+    AegisName: Veyras_Nest_Gloves
+    Name: Veyra's Nest Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 91
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61861
+    AegisName: Veyras_Crownpiece
+    Name: Veyra's Crownpiece
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61862
+    AegisName: The_Late_Visitor
+    Name: The Late Visitor
+    Type: Weapon
+    SubType: Revolver
+    Buy: 48000
+    Weight: 500
+    Attack: 110
+    Range: 7
+    Slots: 2
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,-10;
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"GS_RAPIDSHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61863
+    AegisName: Ledger_of_the_Hoard
+    Name: Ledger of the Hoard
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 150
+    Range: 1
+    Slots: 2
+    Jobs:
+      Priest: true
+      Sage: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bStr,3;
+      bonus bAtkRate,12; bonus bMatkRate,12;
+      bonus2 bAddRace,RC_Dragon,10; bonus2 bMagicAddRace,RC_Dragon,10; bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61864
+    AegisName: Coilguard
+    Name: Coilguard
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 75
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Poison,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61864; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61865
+    AegisName: Third_Opinion
+    Name: Third Opinion
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Fire,8; bonus2 bMagicAtkEle,Ele_Water,8; bonus2 bMagicAtkEle,Ele_Wind,8;
+      bonus5 bAutoSpell,"MG_FIREBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_COLDBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,80,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61866
+    AegisName: Tyrants_Claw
+    Name: Tyrant's Claw
+    Type: Weapon
+    SubType: Huuma
+    Buy: 40000
+    Weight: 2500
+    Attack: 195
+    Range: 1
+    Slots: 4
+    Jobs:
+      KagerouOboro: true
+      Ninja: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus2 bAddEff,Eff_Bleeding,100;
+      bonus bStr,3; bonus bDex,3;
+      bonus bAtkRate,14;
+      bonus2 bAddSize,Size_Large,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61867
+    AegisName: The_Last_Warm_Coin
+    Name: The Last Warm Coin
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bAtkRate,2*@charge61867; bonus bMatkRate,2*@charge61867;
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
@@ -47022,6 +47333,79 @@ Body:
       .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62304) && !isequipped(62305)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62307
+    AegisName: Wyrmhide_Coat
+    Name: Wyrmhide Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62308
+    AegisName: Wyrmhide_Cloak
+    Name: Wyrmhide Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62309
+    AegisName: Wyrmhide_Boots
+    Name: Wyrmhide Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307) && !isequipped(62308)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -89512,7 +89896,7 @@ Body:
     SubType: Book
     Buy: 60000
     Weight: 1000
-    Attack: 145
+    Attack: 150
     Range: 1
     Jobs:
       StarGladiator: true
@@ -89539,7 +89923,7 @@ Body:
     SubType: Book
     Buy: 60000
     Weight: 1000
-    Attack: 145
+    Attack: 150
     Range: 1
     Jobs:
       StarGladiator: true
@@ -102207,6 +102591,439 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688601
+    AegisName: Veyras_Nest_Gloves_S1
+    Original: Veyras_Nest_Gloves
+    Name: Veyra's Nest Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 91
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688602
+    AegisName: Veyras_Nest_Gloves_S2
+    Original: Veyras_Nest_Gloves
+    Name: Veyra's Nest Gloves
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 91
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688611
+    AegisName: Veyras_Crownpiece_S1
+    Original: Veyras_Crownpiece
+    Name: Veyra's Crownpiece
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688612
+    AegisName: Veyras_Crownpiece_S2
+    Original: Veyras_Crownpiece
+    Name: Veyra's Crownpiece
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 45
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688623
+    AegisName: The_Late_Visitor_S3
+    Original: The_Late_Visitor
+    Name: The Late Visitor
+    Type: Weapon
+    SubType: Revolver
+    Buy: 48000
+    Weight: 500
+    Attack: 110
+    Range: 7
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,-10;
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"GS_RAPIDSHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688624
+    AegisName: The_Late_Visitor_S4
+    Original: The_Late_Visitor
+    Name: The Late Visitor
+    Type: Weapon
+    SubType: Revolver
+    Buy: 48000
+    Weight: 500
+    Attack: 110
+    Range: 7
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,-10;
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddRace,RC_Dragon,12;
+      bonus3 bAutoSpell,"GS_RAPIDSHOWER",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688633
+    AegisName: Ledger_of_the_Hoard_S3
+    Original: Ledger_of_the_Hoard
+    Name: Ledger of the Hoard
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 150
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bStr,3;
+      bonus bAtkRate,12; bonus bMatkRate,12;
+      bonus2 bAddRace,RC_Dragon,10; bonus2 bMagicAddRace,RC_Dragon,10; bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688634
+    AegisName: Ledger_of_the_Hoard_S4
+    Original: Ledger_of_the_Hoard
+    Name: Ledger of the Hoard
+    Type: Weapon
+    SubType: Book
+    Buy: 60000
+    Weight: 1000
+    Attack: 150
+    Range: 1
+    Jobs:
+      Priest: true
+      Sage: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 94
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,2;
+      bonus bInt,3; bonus bStr,3;
+      bonus bAtkRate,12; bonus bMatkRate,12;
+      bonus2 bAddRace,RC_Dragon,10; bonus2 bMagicAddRace,RC_Dragon,10; bonus2 bAddRace,RC_Formless,10; bonus2 bMagicAddRace,RC_Formless,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688641
+    AegisName: Coilguard_S1
+    Original: Coilguard
+    Name: Coilguard
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 75
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Poison,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61864; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688642
+    AegisName: Coilguard_S2
+    Original: Coilguard
+    Name: Coilguard
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 75
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Poison,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61864; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688643
+    AegisName: Coilguard_S3
+    Original: Coilguard
+    Name: Coilguard
+    Type: Armor
+    Buy: 1000
+    Weight: 300
+    Defense: 75
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Poison,10;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61864; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688652
+    AegisName: Third_Opinion_S2
+    Original: Third_Opinion
+    Name: Third Opinion
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Fire,8; bonus2 bMagicAtkEle,Ele_Water,8; bonus2 bMagicAtkEle,Ele_Wind,8;
+      bonus5 bAutoSpell,"MG_FIREBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_COLDBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,80,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688653
+    AegisName: Third_Opinion_S3
+    Original: Third_Opinion
+    Name: Third Opinion
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Fire,8; bonus2 bMagicAtkEle,Ele_Water,8; bonus2 bMagicAtkEle,Ele_Wind,8;
+      bonus5 bAutoSpell,"MG_FIREBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_COLDBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,80,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688654
+    AegisName: Third_Opinion_S4
+    Original: Third_Opinion
+    Name: Third Opinion
+    Type: Weapon
+    SubType: Staff
+    Buy: 45000
+    Weight: 400
+    Attack: 60
+    MagicAttack: 170
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3;
+      bonus bInt,5;
+      bonus bMatkRate,12;
+      bonus2 bMagicAtkEle,Ele_Fire,8; bonus2 bMagicAtkEle,Ele_Water,8; bonus2 bMagicAtkEle,Ele_Wind,8;
+      bonus5 bAutoSpell,"MG_FIREBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_COLDBOLT",10,80,BF_MAGIC,1; bonus5 bAutoSpell,"MG_LIGHTNINGBOLT",10,80,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688671
+    AegisName: The_Last_Warm_Coin_S1
+    Original: The_Last_Warm_Coin
+    Name: The Last Warm Coin
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bAtkRate,2*@charge61867; bonus bMatkRate,2*@charge61867;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688672
+    AegisName: The_Last_Warm_Coin_S2
+    Original: The_Last_Warm_Coin
+    Name: The Last Warm Coin
+    Type: Armor
+    Buy: 20000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus2 bSubEle,Ele_Water,10;
+      bonus bAtkRate,2*@charge61867; bonus bMatkRate,2*@charge61867;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -109606,6 +110423,162 @@ Body:
       .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62304) && !isequipped(62305)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693072
+    AegisName: Wyrmhide_Coat_S2
+    Original: Wyrmhide_Coat
+    Name: Wyrmhide Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693073
+    AegisName: Wyrmhide_Coat_S3
+    Original: Wyrmhide_Coat
+    Name: Wyrmhide Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693081
+    AegisName: Wyrmhide_Cloak_S1
+    Original: Wyrmhide_Cloak
+    Name: Wyrmhide Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693082
+    AegisName: Wyrmhide_Cloak_S2
+    Original: Wyrmhide_Cloak
+    Name: Wyrmhide Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Fire,8;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693091
+    AegisName: Wyrmhide_Boots_S1
+    Original: Wyrmhide_Boots
+    Name: Wyrmhide Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307) && !isequipped(62308)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693092
+    AegisName: Wyrmhide_Boots_S2
+    Original: Wyrmhide_Boots
+    Name: Wyrmhide Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62307) && !isequipped(62308)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -132822,9 +133795,9 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Freeze,6000;
   - Id: 73164
-    AegisName: Foil_Greenscale_Broodmother_Card
-    Name: Foil Greenscale Broodmother Card
-    Original: Greenscale_Broodmother_Card
+    AegisName: Foil_Greenscale_Clutchkeeper_Card
+    Name: Foil Greenscale Clutchkeeper Card
+    Original: Greenscale_Clutchkeeper_Card
     Type: Card
     Buy: 18600
     Weight: 10
@@ -139517,6 +140490,39 @@ Body:
       bonus bFlee,12;
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Water,12;
+  - Id: 73601
+    AegisName: Foil_Eggthief_Skulk_Card
+    Name: Foil Eggthief Skulk Card
+    Original: Eggthief_Skulk_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,12;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Dark,12;
+  - Id: 73602
+    AegisName: Foil_Gilded_Coinswarm_Card
+    Name: Foil Gilded Coinswarm Card
+    Original: Gilded_Coinswarm_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bLuk,4;
+      bonus2 bSubEle,Ele_Neutral,9;
+      bonus2 bSubEle,Ele_Ghost,18;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -159156,45 +160162,6 @@ Body:
       bonus2 bSubRace,RC_Demon,21;
       bonus bMaxHPrate,9;
       bonus2 bResEff,Eff_Freeze,7000;
-  - Id: 83164
-    AegisName: Elite_Greenscale_Broodmother_Card
-    Name: Elite Greenscale Broodmother Card
-    Original: Greenscale_Broodmother_Card
-    Type: Card
-    Buy: 18600
-    Weight: 10
-    Locations:
-      Head_Top: true
-      Head_Mid: true
-      Head_Low: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,5;
-      bonus bVit,5;
-      bonus2 bSubEle,Ele_Earth,21;
-      bonus2 bSubRace,RC_Dragon,14;
-      bonus bMaxHPrate,12;
-  - Id: 83165
-    AegisName: Elite_Thrice_Crowned_Wyrm_Card
-    Name: Elite Thrice-Crowned Wyrm Card
-    Original: Thrice_Crowned_Wyrm_Card
-    Type: Card
-    Buy: 19000
-    Weight: 10
-    Locations:
-      Left_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus2 bSubEle,Ele_Fire,21;
-      bonus2 bSubEle,Ele_Water,21;
-      bonus2 bSubEle,Ele_Wind,21;
-      bonus bMaxHPrate,11;
-      bonus bDef,3;
-      bonus bMdef,3;
   - Id: 83166
     AegisName: Elite_Valhall_Warden_Card
     Name: Elite Valhall Warden Card
@@ -164414,6 +165381,39 @@ Body:
       bonus bFlee,14;
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Water,14;
+  - Id: 83601
+    AegisName: Elite_Eggthief_Skulk_Card
+    Name: Elite Eggthief Skulk Card
+    Original: Eggthief_Skulk_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,5;
+      bonus bFlee,14;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Dark,14;
+  - Id: 83602
+    AegisName: Elite_Gilded_Coinswarm_Card
+    Name: Elite Gilded Coinswarm Card
+    Original: Gilded_Coinswarm_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bLuk,5;
+      bonus2 bSubEle,Ele_Neutral,11;
+      bonus2 bSubEle,Ele_Ghost,21;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

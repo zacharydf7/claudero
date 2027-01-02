@@ -571,3 +571,19 @@ achievement_tbl[290037] = {
 	reward = { title = 1136 },
 	score = 20
 }
+
+-- The title for Hoardbreaker in the Wyrm's Roost (npc/custom/roost_people.txt)
+achievement_tbl[290038] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Hoardbreaker",
+	content = {
+		summary = "He'll say it was eleven.",
+		details = "Finish Hoardbreaker for Latch in the Wyrm's Roost."
+	},
+	resource = { [1] = { text = "Finish Hoardbreaker" } },
+	reward = { title = 1137 },
+	score = 20
+}

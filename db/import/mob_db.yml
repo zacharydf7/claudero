@@ -5256,15 +5256,15 @@ Body:
         Rate: 3000
       - Item: Old_Blue_Box
         Rate: 1000
-  # The Elder Wyrm, Detardeurus scaled down to the bottom of the Wyrm's Roost: calls Roost Drakes.
+  # The Elder Wyrm, Detardeurus scaled down to the bottom of the Wyrm's Roost. What he does is in npc/custom/roost.txt.
   - Id: 31054
     AegisName: A5_ELDER_WYRM
     Name: Elder Wyrm
     Level: 95
-    Hp: 131600
-    BaseExp: 2500
-    JobExp: 3300
-    Attack: 710
+    Hp: 800000
+    BaseExp: 23000
+    JobExp: 21500
+    Attack: 490
     Attack2: 280
     Defense: 124
     MagicDefense: 70
@@ -5286,9 +5286,13 @@ Body:
     AttackMotion: 936
     ClientAttackMotion: 240
     DamageMotion: 360
-    Ai: 21
+    Ai: 03
     Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
+      - Item: Cold_Gold
+        Rate: 10000
       - Item: Elder_Wyrms_Scale
         Rate: 250
       - Item: Elunium
@@ -9460,6 +9464,79 @@ Body:
       - Item: The_Black_Broker_Card
         Rate: 1
         StealProtected: true
+  # The clutches upstairs, the cold egg the Clutchkeeper lies on, and the thief somebody follows (npc/custom/roost.txt
+  # and roost_people.txt, #348)
+  - Id: 31598
+    AegisName: A5_CLUTCH
+    Name: Clutch
+    Level: 91
+    Hp: 1
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
+  - Id: 31599
+    AegisName: A5_COLD_EGG
+    Name: Cold Egg
+    Level: 91
+    Hp: 3
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
+  - Id: 31600
+    AegisName: A5_SKULK_THIEF
+    Name: Skulk with a Coin
+    Level: 92
+    Hp: 1000
+    BaseExp: 0
+    JobExp: 0
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 190
+    AttackDelay: 900
+    AttackMotion: 540
+    ClientAttackMotion: 270
+    DamageMotion: 360
+    Ai: 06
+    Modes:
+      CanMove: true
+      NoRandomWalk: true
   - Id: 31591
     AegisName: A4_PARDONED_PILGRIM
     Name: Pardoned Pilgrim
@@ -23560,6 +23637,8 @@ Body:
         Rate: 100
       - Item: Hatchling_Tooth
         Rate: 3000
+      - Item: Wyrmling_Musk
+        Rate: 2500
       - Item: Hoard_Gold
         Rate: 350
       - Item: Roost_Wyrmling_Card
@@ -23664,9 +23743,138 @@ Body:
         Rate: 1500
       - Item: Tyrant_Scale
         Rate: 3000
+      - Item: Hoard_Gold
+        Rate: 350
       - Item: Roost_Tyrant_Card
         Rate: 1
         StealProtected: true
+      - Item: Tyrants_Claw
+        Rate: 5
+  # Who steals the Roost's eggs, and what its gold does by itself (npc/custom/roost.txt, #348)
+  - Id: 31096
+    AegisName: A5_EGGTHIEF_SKULK
+    Name: Eggthief Skulk
+    Level: 91
+    Hp: 38500
+    BaseExp: 1250
+    JobExp: 1450
+    Attack: 520
+    Attack2: 95
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Brute
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 900
+    AttackMotion: 540
+    ClientAttackMotion: 270
+    DamageMotion: 360
+    Ai: 01
+    Drops:
+      - Item: Skulk_Trinket
+        Rate: 3500
+      - Item: Skel_Bone
+        Rate: 1500
+      - Item: Elunium
+        Rate: 100
+      - Item: Oridecon
+        Rate: 100
+      - Item: Hoard_Gold
+        Rate: 350
+      - Item: Eggthief_Skulk_Card
+        Rate: 1
+        StealProtected: true
+      - Item: The_Late_Visitor
+        Rate: 5
+  - Id: 31097
+    AegisName: A5_GILDED_COINSWARM
+    Name: Gilded Coinswarm
+    Level: 94
+    Hp: 47000
+    BaseExp: 1500
+    JobExp: 1650
+    Attack: 560
+    Attack2: 120
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 01
+    Modes:
+      NoRandomWalk: true
+    Drops:
+      - Item: Goldscale_Pearl
+        Rate: 3000
+      - Item: Gold
+        Rate: 20
+      - Item: Elunium
+        Rate: 100
+      - Item: Oridecon
+        Rate: 100
+      - Item: Hoard_Gold
+        Rate: 600
+      - Item: Gilded_Coinswarm_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Ledger_of_the_Hoard
+        Rate: 5
+  - Id: 31098
+    AegisName: A5_ROOST_HATCHLING
+    Name: Roost Hatchling
+    Level: 90
+    Hp: 8200
+    BaseExp: 130
+    JobExp: 140
+    Attack: 410
+    Attack2: 40
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Dragon
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 160
+    AttackDelay: 900
+    AttackMotion: 600
+    ClientAttackMotion: 300
+    DamageMotion: 300
+    Ai: 04
   # The Allfather's Temple (npc/custom/act5.txt): its own monsters for levels 92 to 96, runeblades on the
   # first and second floors and temple heralds on the second and third, with a rarer greedwolf on the third
   # (mob_avail.yml, mob_skill_db.txt), each with its own card. Einherjar Thralls, Shieldmaidens, Storm
@@ -24921,6 +25129,43 @@ Body:
     AegisName: LODESTONE_GOLEM
     Name: Lodestone Golem
     Level: 1
+  # Looks of our own for the Wyrm's Roost (deploy/sprites, #348)
+  - Id: 30890
+    AegisName: COINSWARM
+    Name: Coinswarm
+    Level: 1
+  - Id: 30891
+    AegisName: EGGTHIEF_SKULK
+    Name: Eggthief Skulk
+    Level: 1
+  - Id: 30892
+    AegisName: ELDER_WYRM
+    Name: Elder Wyrm
+    Level: 1
+  - Id: 30893
+    AegisName: THRICE_CROWNED
+    Name: Thrice-Crowned Wyrm
+    Level: 1
+  - Id: 30894
+    AegisName: CLUTCHKEEPER
+    Name: Clutchkeeper
+    Level: 1
+  - Id: 30895
+    AegisName: ROOST_TYRANT
+    Name: Roost Tyrant
+    Level: 1
+  - Id: 30896
+    AegisName: GOLDSCALE_DRAKE
+    Name: Goldscale Drake
+    Level: 1
+  - Id: 30897
+    AegisName: VENOM_WYRM
+    Name: Venom Wyrm
+    Level: 1
+  - Id: 30898
+    AegisName: ROOST_DRAKE
+    Name: Roost Drake
+    Level: 1
   # Looks of our own for Cloudbreak Ridge (deploy/sprites, #347)
   - Id: 30899
     AegisName: STORM_EYE
@@ -25489,17 +25734,16 @@ Body:
         StealProtected: true
       - Item: Fimbulwinter_Circlet
         Rate: 100
-  # The rare monsters of the Wyrm's Roost (npc/custom/act5.txt). The Greenscale Broodmother strikes with earth,
-  # breathes acid and calls Roost Wyrmlings at half HP; the Thrice-Crowned Wyrm breathes fire, ice and lightning and
-  # calls Goldscale Drakes at half HP (mob_skill_db.txt).
+  # The rare monsters of the Wyrm's Roost (npc/custom/act5.txt), the Greenscale Clutchkeeper and the Thrice-Crowned
+  # Wyrm. What they do is in npc/custom/roost.txt.
   - Id: 31418
     AegisName: A5_GREENSCALE_BROOD
-    Name: Greenscale Broodmother
+    Name: Greenscale Clutchkeeper
     Level: 93
-    Hp: 48100
-    BaseExp: 830
-    JobExp: 1820
-    Attack: 535
+    Hp: 320000
+    BaseExp: 13500
+    JobExp: 11500
+    Attack: 340
     Attack2: 136
     Defense: 128
     MagicDefense: 60
@@ -25514,40 +25758,41 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Dragon
-    Element: Earth
-    ElementLevel: 3
+    Element: Poison
+    ElementLevel: 2
     WalkSpeed: 170
     AttackDelay: 1000
     AttackMotion: 576
     ClientAttackMotion: 384
     DamageMotion: 432
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Dragon's_Mane
+      - Item: Greenscale_Plate
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Helm_
-        Rate: 50
+        Rate: 500
       - Item: Hatchling_Tooth
-        Rate: 3000
+        Rate: 5000
       - Item: Hoard_Gold
         Rate: 10000
-      - Item: Greenscale_Broodmother_Card
+      - Item: Greenscale_Clutchkeeper_Card
         Rate: 1
         StealProtected: true
       - Item: Broodmothers_Mantle
-        Rate: 100
+        Rate: 200
   - Id: 31419
     AegisName: A5_THRICE_CROWNED_WYRM
     Name: Thrice-Crowned Wyrm
     Level: 95
-    Hp: 45500
-    BaseExp: 800
-    JobExp: 1800
-    Attack: 585
+    Hp: 340000
+    BaseExp: 14500
+    JobExp: 12500
+    Attack: 370
     Attack2: 205
     Defense: 134
     MagicDefense: 70
@@ -25569,25 +25814,26 @@ Body:
     AttackMotion: 864
     ClientAttackMotion: 648
     DamageMotion: 432
-    Ai: 04
+    Ai: 21
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Dragon_Scale
+      - Item: Triple_Crown_Shard
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Elunium_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Shield_
-        Rate: 50
+        Rate: 500
       - Item: Goldscale_Pearl
-        Rate: 3000
+        Rate: 5000
       - Item: Hoard_Gold
         Rate: 10000
       - Item: Thrice_Crowned_Wyrm_Card
         Rate: 1
         StealProtected: true
       - Item: Thrice_Crowned_Sallet
-        Rate: 100
+        Rate: 200
   # The rare monsters of the Allfather's Temple (npc/custom/act5.txt). The Valhall Warden strikes with holy power, heals
   # itself and calls Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and
   # calls Runeblades at half HP; the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple

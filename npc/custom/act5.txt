@@ -175,22 +175,33 @@ a5_fild02,126,284,12,5	monster	Cloud Ray	31095,5,15000,30000
 a5_fild02,108,146	boss_monster	Squall Strider	31414,1,720000
 a5_fild02,201,334	boss_monster	Stormwing	31052,1,1200000
 
-// Wyrm's Roost (91-95), with the Elder Wyrm every 5 minutes in the second floor's great cave at its
-// north end. Roost Drakes breathe fire and Venom Wyrms breathe acid. Roost Wyrmlings pierce armor on the
-// first floor, and Goldscale Drakes stun on the second, where the rarer Roost Tyrants cast Magnum Break and
-// Fire Ball.
-a5_wyrm01,0,0	monster	Roost Drake	31040,52
-a5_wyrm01,0,0	monster	Venom Wyrm	31041,34
-a5_wyrm01,0,0	monster	Roost Wyrmling	31389,44
-// A rare one respawns slowly, every 10 minutes.
-a5_wyrm01,0,0	boss_monster	Greenscale Broodmother	31418,1,600000
-a5_wyrm02,0,0	monster	Venom Wyrm	31041,38
-a5_wyrm02,0,0	monster	Roost Drake	31040,24
-a5_wyrm02,0,0	monster	Goldscale Drake	31390,34
-a5_wyrm02,0,0	monster	Roost Tyrant	31391,4
-// A rare one respawns slowly, every 15 minutes.
-a5_wyrm02,0,0	boss_monster	Thrice-Crowned Wyrm	31419,1,900000
-a5_wyrm02,100,150,15,10	boss_monster	Elder Wyrm	31054,1,300000
+// Wyrm's Roost (91-95, #348). Roost Drakes and Roost Wyrmlings all over the first floor, Venom Wyrms, the only ones who
+// shoot, at the pools and the old nests, and Eggthief Skulks by their six tunnels. On the second floor Goldscale Drakes
+// all over, Venom Wyrms by the pools, Roost Tyrants in the aisle up the middle and Gilded Coinswarms in the deepest
+// gold. The Clutchkeeper has the great nest of the first floor, the Thrice-Crowned Wyrm the cave in the east of the
+// second, and the Elder Wyrm the north of it. What the eggs, the gold and those three do is in roost.txt.
+a5_wyrm01,0,0	monster	Roost Drake	31040,48
+a5_wyrm01,0,0	monster	Roost Wyrmling	31389,40
+a5_wyrm01,134,62,30,22	monster	Venom Wyrm	31041,16,20000,30000
+a5_wyrm01,48,90,13,14	monster	Venom Wyrm	31041,8,20000,30000
+a5_wyrm01,284,192,8,8	monster	Eggthief Skulk	31096,4,15000,30000
+a5_wyrm01,168,126,8,8	monster	Eggthief Skulk	31096,4,15000,30000
+a5_wyrm01,266,30,8,8	monster	Eggthief Skulk	31096,3,15000,30000
+a5_wyrm01,27,96,8,8	monster	Eggthief Skulk	31096,3,15000,30000
+a5_wyrm01,27,156,8,8	monster	Eggthief Skulk	31096,4,15000,30000
+a5_wyrm01,168,264,8,8	monster	Eggthief Skulk	31096,4,15000,30000
+a5_wyrm01,222,192	boss_monster	Greenscale Clutchkeeper	31418,1,600000
+a5_wyrm02,0,0	monster	Goldscale Drake	31390,40
+a5_wyrm02,46,62,12,12	monster	Venom Wyrm	31041,7,20000,30000
+a5_wyrm02,152,82,12,12	monster	Venom Wyrm	31041,7,20000,30000
+a5_wyrm02,48,150,12,12	monster	Venom Wyrm	31041,6,20000,30000
+a5_wyrm02,154,158,12,12	monster	Venom Wyrm	31041,6,20000,30000
+a5_wyrm02,102,100,10,40	monster	Roost Tyrant	31391,18,40000,50000
+a5_wyrm02,22,132,12,14	monster	Gilded Coinswarm	31097,7,20000,40000
+a5_wyrm02,178,58,12,14	monster	Gilded Coinswarm	31097,7,20000,40000
+a5_wyrm02,68,56,10,12	monster	Gilded Coinswarm	31097,6,20000,40000
+a5_wyrm02,178,132	boss_monster	Thrice-Crowned Wyrm	31419,1,900000
+a5_wyrm02,100,150	boss_monster	Elder Wyrm	31054,1,1200000
 
 // Rimeholt (89-93), with Rimefang every 5 minutes in the third floor's great hall. Every monster here
 // strikes with water. Frost Trolls cast Hammer Fall, Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast

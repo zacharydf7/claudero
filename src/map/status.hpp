@@ -1581,6 +1581,9 @@ enum sc_type : int16 {
 	SC_BRITTLE,
 	SC_STATIC,	// storm.hpp
 	SC_FOGGED,	// fog.hpp
+	SC_SCENTED,	// fog.hpp
+	SC_GREED,	// npc/custom/roost.txt
+	SC_GLOOM,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

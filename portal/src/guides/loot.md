@@ -86,7 +86,7 @@ most maps around it do:
 | Act 2: The Kings' Road | 42 to 50 | Looted Grave Gold | 8,000 | 10% from Dune Runners, Burial Dolls and Tomb Chargers |
 | Act 3: Smugglers' Cove | 66 to 69 | Smuggled Silks | 11,000 | 10% from Drowned Pirates, Drowned Smugglers, Cargo Brutes and Smuggler Lookouts |
 | Act 4: Nameless Shore | 77 to 80 | Unclaimed Dowry | 16,000 | 10% from Brinewalkers, Shore Ghouls, Wailing Wives and Salt Wights |
-| Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 7% from drakes and wyrms |
+| Act 5: Wyrm's Roost F1 and F2 | 91 to 95 | Hoard Gold | 17,000 | 7% from every monster but the Hatchlings, and 12% from Gilded Coinswarms. On F2, [Greed](/guide/roost) raises both |
 | Emberfall: Forgefall Crater | 105 to 108 | Star-Iron Nugget | 18,000 | 8% from Unfinished Einherjar and Unfinished Archers |
 | Glassfall: The Sealed Tomb | 120 to 123 | Obsidian Death Mask | 19,000 | 5.4% from every monster |
 | Tidefall: The Coral Sanctum | 135 to 138 | Votive Pearls | 20,000 | 5.4% from every monster |

@@ -2363,21 +2363,30 @@ to the next, so a new player always knows where to go and never has to look up a
   Frost Trolls, the Hoarfrost Shroud from the Hoarfrost Wraiths, the Rimehide Coat from the Rime Giants, the Hagthorn
   Staff from the Frost Hags, the Tuskbreaker Trident from the Rime Mammoths, the Frostvein Earring from the Frostvein
   Mineral, the Rimemane Jamadhar from the Rimemane Prowler and the Fimbulwinter Circlet from the Fimbul Shade.
-- Wyrm's Roost (levels 91 to 95) keeps its Roost Drakes and Venom Wyrms, whose cards are now their own, and has monsters
-  of its own besides. Roost Drakes strike with fire and breathe it, and Venom Wyrms strike with poison and breathe acid;
-  both now attack about once a second, a little less often than before. Roost Wyrmlings on the first floor pierce armor,
-  and Goldscale Drakes on the second strike with holy power and stun. Roost Tyrants spawn in smaller numbers on the
-  second floor and drop the Roost's chase card; they cast Magnum Break and Fire Ball. The Roost Drake, Venom Wyrm and
-  Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these monsters dropped before still drop in
-  the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls and Tyrant Scales, which Arrow
-  Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows. A rare monster on each floor respawns
-  slowly: the Greenscale Broodmother on the first every 10 minutes and the Thrice-Crowned Wyrm on the second every
-  15. The Greenscale Broodmother strikes with earth, breathes acid and calls Roost Wyrmlings at half HP; the
-  Thrice-Crowned Wyrm breathes fire, ice and lightning, one from each head, and calls Goldscale Drakes at half HP. Each
-  has a card of its own. Six uniques drop only there: the Drakeflame Greatsword from the Roost Drakes, the Venomscale
-  Bow from the Venom Wyrms, the Hatchling-Tooth Dirk from the Roost Wyrmlings, the Goldscale Buckler from the Goldscale
-  Drakes, the Broodmother's Mantle from the Greenscale Broodmother and the Thrice-Crowned Sallet from the Thrice-Crowned
-  Wyrm.
+- Wyrm's Roost (levels 91 to 95, npc/custom/roost.txt, #348) is the nests upstairs and the hoard below. Twelve clutches
+  of eggs lie on the first floor, and one that's hit, or has something die next to it, hatches. Eggthief Skulks carry
+  eggs off to their tunnels, and one that's caught drops a Stolen Egg. With Veyra's Scent Pouch no wyrm but a boss
+  notices a player for a minute, until they hit something (SC_SCENTED, src/map/fog.hpp). On the second floor each
+  handful from a heap of gold is a point of Greed, up to ten: monsters drop 3% more for that player and hit them 3%
+  harder (SC_GREED), and Goldscale Drakes, Coinswarms and the Elder Wyrm go for whoever has the most. Latch's Strongbox
+  turns it into Hoard Coins, with five more for ten at once, and somebody who dies has five minutes to get theirs back.
+- Roost Drakes and Roost Wyrmlings are all over the first floor, Goldscale Drakes all over the second. Venom Wyrms, the
+  only ones who shoot, live at the pools on both, Skulks at the tunnels, Roost Tyrants in the middle of the second
+  floor, and Gilded Coinswarms lie between the heaps. The elites are Stormborn, as on the maps above.
+- The Greenscale Clutchkeeper (10 minutes) coils, calls hatchlings and at half her HP lies down around a cold egg. The
+  Thrice-Crowned Wyrm (15 minutes) has a crown each for fire, frost and storm. The one that glows attacks, and the one
+  that glows at two thirds and at one third of its HP breaks. The Elder Wyrm (20 minutes) goes under the gold at half
+  his HP and takes the light away at a quarter.
+- Scales in the Nest (roost_people.txt) says who threw Stormwing out: the wyrms always lived on the gold, which kept
+  warm, but this year it went cold, and they brought their eggs up to where she used to sleep. The cold comes through
+  the back wall, and that wall is Rimeholt's.
+- The Roost Drake, Venom Wyrm and Roost Wyrmling cards make the Roostbound set. The Ferus and Acidus cards these
+  monsters dropped before still drop in the rifts. The Roost's own monsters also drop Hatchling Teeth, Goldscale Pearls
+  and Tyrant Scales, which Arrow Crafting turns into 35 Steel Arrows, 20 Holy Arrows and 20 Oridecon Arrows.
+- Nine uniques drop only there: the Drakeflame Greatsword from the Roost Drakes, the Venomscale Bow from the Venom
+  Wyrms, the Hatchling-Tooth Dirk from the Roost Wyrmlings, The Late Visitor from the Skulks, the Goldscale Buckler from
+  the Goldscale Drakes, Tyrant's Claw from the Roost Tyrants, the Ledger of the Hoard from the Coinswarms, the
+  Broodmother's Mantle from the Clutchkeeper and the Thrice-Crowned Sallet from the Thrice-Crowned Wyrm.
 - The Allfather's Temple (levels 92 to 96) keeps its Einherjar Thralls, Shieldmaidens, Storm Spirits and Valkyrie
   Sentinels, and has monsters of its own besides. The Thrall, Shieldmaiden and Storm Spirit cards are now their own, and
   the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,

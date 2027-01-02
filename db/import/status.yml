@@ -491,6 +491,37 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+  # Somebody who smells like a wyrm (src/map/fog.hpp)
+  - Status: Scented
+    Icon: EFST_CLOAKING
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+  # Somebody with the hoard's gold on them (npc/custom/roost.txt): how much of it, and how much harder they're hit
+  - Status: Greed
+    Icon: EFST_AID_PERIOD_RECEIVEITEM
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
+      SendVal1: true
+    Script: |
+      bonus2 bDropAddRace,RC_All,getstatus(SC_GREED, 1) * 3;
+      bonus2 bSubRace,RC_All,-getstatus(SC_GREED, 2);
+  # The Elder Wyrm spreads his wings (npc/custom/roost.txt): the client's night
+  - Status: Gloom
+    Icon: EFST_SKE
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

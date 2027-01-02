@@ -527,7 +527,7 @@ class ProcFloorTests(unittest.TestCase):
     EXCEPTIONS = {61011, 62025, 62026, 62027}
     # Procs that come from base items' scripts, which every unique keeps as they are.
     BASE_PROCS = {'61169: Eff_Bleeding at 100', '61178: AL_INCAGI Lv 1 at 50', '61601: Eff_Bleeding at 100',
-                  '61645: Eff_Bleeding at 100', '61752: Eff_Bleeding at 100'}
+                  '61645: Eff_Bleeding at 100', '61752: Eff_Bleeding at 100', '61866: Eff_Bleeding at 100'}
     # Autospells on arrow attacks fire at half their rate (src/map/skill.cpp), so these weapons need twice the floor.
     ARROW_WEAPONS = {'Bow', 'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
 

@@ -11130,6 +11130,143 @@
        "bits": false
       }
      ]
+    },
+    {
+     "id": 95043,
+     "title": "Scales in the Nest: Smell Like a Wyrm",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Bring Veyra 5 Wyrmling Musk. The Roost Wyrmlings have it. Then use the Scent Pouch she makes you, and look at the Winter Bed in the Warm Hall (91, 248). For a minute no wyrm but a boss notices you, as long as you don't hit anything. Then return to Veyra (258, 264).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Scent",
+       "count": 2,
+       "label": "scent",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95044,
+     "title": "Scales in the Nest: Stolen Futures",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Bring Veyra 3 Stolen Eggs. Eggthief Skulks take them from the clutches on the first floor of the Wyrm's Roost. Defeat one while it runs for its tunnel with an egg. Then return to Veyra (258, 264).",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95045,
+     "title": "Scales in the Nest: The Clutchkeeper",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Defeat the Greenscale Clutchkeeper at the Great Clutch on the first floor of the Wyrm's Roost (222, 192). If she isn't there, knock on one of her eggs. Then return to Veyra (258, 264).",
+     "targets": [
+      {
+       "count": 1,
+       "mob": 31418
+      }
+     ],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95046,
+     "title": "Scales in the Nest: A Lock Made of Greed",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Take gold from 5 heaps on the second floor of the Wyrm's Roost, and stand in front of the Elder Wyrm with it (100, 158). If he isn't there, look at the Oldest Gold. Each heap gives you gold once every 3 minutes. Defeat him, and then return to Veyra on the first floor (258, 264).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Lock",
+       "count": 2,
+       "label": "lock",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95047,
+     "title": "Orphans of the Roost",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Put a Stolen Egg into each of 6 picked nests on the first floor of the Wyrm's Roost. They're marked on your minimap. It has to be quiet: nothing within 7 cells of you may be fighting. Then return to Veyra (258, 264).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Nests",
+       "count": 6,
+       "label": "nests",
+       "bits": true
+      }
+     ]
+    },
+    {
+     "id": 95048,
+     "title": "Tail the Thief",
+     "kind": "side",
+     "daily": null,
+     "giver": "Latch",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Wait at the Wet Little Tracks (143, 266) on the first floor of the Wyrm's Roost, and follow the Skulk home. Stay 4 cells or more behind it, and stand still when it looks back. If it sees you 3 times, start again at the tracks. Go through its stash, and then return to Latch (150, 274).",
+     "targets": [],
+     "items": [],
+     "counters": [
+      {
+       "var": "A5Tail",
+       "count": 2,
+       "label": "tail",
+       "bits": false
+      }
+     ]
+    },
+    {
+     "id": 95049,
+     "title": "Crowns for the Scholar",
+     "kind": "side",
+     "daily": null,
+     "giver": "Veyra",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Break the crowns of the Thrice-Crowned Wyrm in order, in one fight: fire, then frost, then the storm. The crown that glows when it's down to two thirds of its HP breaks, and then the one that glows at one third. If it isn't there, touch the scratched crowns (178, 138) on the second floor. Then return to Veyra on the first floor (258, 264).",
+     "targets": [],
+     "items": [],
+     "counters": []
+    },
+    {
+     "id": 95050,
+     "title": "Hoardbreaker",
+     "kind": "side",
+     "daily": null,
+     "giver": "Latch",
+     "place": "Wyrm's Roost F1",
+     "area": "Wyrm's Roost",
+     "description": "Take gold from 10 heaps on the second floor of the Wyrm's Roost, and put it all into Latch's Strongbox (152, 274) at once. Each heap gives you gold once every 3 minutes. If you die, your gold lies where you fell for 5 minutes. Then return to Latch (150, 274).",
+     "targets": [],
+     "items": [],
+     "counters": []
     }
    ],
    "respawns": [
@@ -11369,8 +11506,8 @@
      "mob": 31054,
      "amount": 1,
      "minutes": [
-      5,
-      5
+      20,
+      20
      ]
     },
     {

@@ -77,7 +77,7 @@ At 190, 338, at 212, 327 and at 203, 346.
 :::spoiler What it means
 Four grooves in the rock, and Stormwing has three claws. Green scales, hundreds of them, as small as coins. And a gold one,
 as wide as a shield, still warm. She didn't come up here to nest. Somebody threw her out of the Roost, where she used to
-sleep every winter. It's the Wyrm's Roost now.
+sleep every winter. It's the [Wyrm's Roost](/wiki/roost) now.
 :::
 
 Tell Hale, and choose one of three uniques. Your notes stay in the quest log until you do.

@@ -284,9 +284,9 @@ Body:
   - Mob: A5_RIME_GIANT
     Sprite: ICE_TITAN
   - Mob: A5_ROOST_DRAKE
-    Sprite: FERUS
+    Sprite: ROOST_DRAKE
   - Mob: A5_VENOM_WYRM
-    Sprite: ACIDUS_
+    Sprite: VENOM_WYRM
   - Mob: A5_EINHERJAR_THRALL
     Sprite: FRUS
   - Mob: A5_SHIELDMAIDEN
@@ -312,7 +312,7 @@ Body:
   - Mob: A5_RIMEFANG
     Sprite: KTULLANUX
   - Mob: A5_ELDER_WYRM
-    Sprite: DETALE
+    Sprite: ELDER_WYRM
   - Mob: A5_VALKYRIE_QUEEN
     Sprite: RANDGRIS
   # The Christmas event's monsters and bosses (mob_db.yml).
@@ -963,9 +963,21 @@ Body:
   - Mob: A5_ROOST_WYRMLING
     Sprite: DRACO
   - Mob: A5_GOLDSCALE_DRAKE
-    Sprite: ACIDUS
+    Sprite: GOLDSCALE_DRAKE
   - Mob: A5_ROOST_TYRANT
-    Sprite: MUTANT_DRAGON
+    Sprite: ROOST_TYRANT
+  - Mob: A5_EGGTHIEF_SKULK
+    Sprite: EGGTHIEF_SKULK
+  - Mob: A5_GILDED_COINSWARM
+    Sprite: COINSWARM
+  - Mob: A5_ROOST_HATCHLING
+    Sprite: DRACO
+  - Mob: A5_CLUTCH
+    Sprite: DRAGON_EGG
+  - Mob: A5_COLD_EGG
+    Sprite: DRAGON_EGG
+  - Mob: A5_SKULK_THIEF
+    Sprite: EGGTHIEF_SKULK
   # The monsters of the Allfather's Temple (mob_db.yml).
   - Mob: A5_RUNEBLADE
     Sprite: EXECUTIONER
@@ -1047,9 +1059,9 @@ Body:
     Sprite: GLOOMUNDERNIGHT
   # The rare monsters of the Wyrm's Roost (mob_db.yml).
   - Mob: A5_GREENSCALE_BROOD
-    Sprite: FERUS_
+    Sprite: CLUTCHKEEPER
   - Mob: A5_THRICE_CROWNED_WYRM
-    Sprite: GOPINICH
+    Sprite: THRICE_CROWNED
   # The rare monsters of the Allfather's Temple (mob_db.yml).
   - Mob: A5_VALHALL_WARDEN
     Sprite: SHELTER

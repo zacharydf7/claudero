@@ -2426,6 +2426,64 @@ QuestInfoList[95042] = {
 	Summary = "Cloudbreak Ridge"
 }
 
+-- The Wyrm's Roost (npc/custom/roost_people.txt)
+QuestInfoList[95043] = {
+	Title = "Scales in the Nest: Smell Like a Wyrm",
+	Description = {
+		"Bring Veyra 5 Wyrmling Musk. The Roost Wyrmlings have it. Then use the Scent Pouch she makes you, and look at the Winter Bed in the Warm Hall (91, 248). For a minute no wyrm but a boss notices you, as long as you don't hit anything. Then return to Veyra (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95044] = {
+	Title = "Scales in the Nest: Stolen Futures",
+	Description = {
+		"Bring Veyra 3 Stolen Eggs. Eggthief Skulks take them from the clutches on the first floor of the Wyrm's Roost. Defeat one while it runs for its tunnel with an egg. Then return to Veyra (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95045] = {
+	Title = "Scales in the Nest: The Clutchkeeper",
+	Description = {
+		"Defeat the Greenscale Clutchkeeper at the Great Clutch on the first floor of the Wyrm's Roost (222, 192). If she isn't there, knock on one of her eggs. Then return to Veyra (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95046] = {
+	Title = "Scales in the Nest: A Lock Made of Greed",
+	Description = {
+		"Take gold from 5 heaps on the second floor of the Wyrm's Roost, and stand in front of the Elder Wyrm with it (100, 158). If he isn't there, look at the Oldest Gold. Each heap gives you gold once every 3 minutes. Defeat him, and then return to Veyra on the first floor (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95047] = {
+	Title = "Orphans of the Roost",
+	Description = {
+		"Put a Stolen Egg into each of 6 picked nests on the first floor of the Wyrm's Roost. They're marked on your minimap. It has to be quiet: nothing within 7 cells of you may be fighting. Then return to Veyra (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95048] = {
+	Title = "Tail the Thief",
+	Description = {
+		"Wait at the Wet Little Tracks (143, 266) on the first floor of the Wyrm's Roost, and follow the Skulk home. Stay 4 cells or more behind it, and stand still when it looks back. If it sees you 3 times, start again at the tracks. Go through its stash, and then return to Latch (150, 274)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95049] = {
+	Title = "Crowns for the Scholar",
+	Description = {
+		"Break the crowns of the Thrice-Crowned Wyrm in order, in one fight: fire, then frost, then the storm. The crown that glows when it's down to two thirds of its HP breaks, and then the one that glows at one third. If it isn't there, touch the scratched crowns (178, 138) on the second floor. Then return to Veyra on the first floor (258, 264)."
+	},
+	Summary = "Wyrm's Roost"
+}
+QuestInfoList[95050] = {
+	Title = "Hoardbreaker",
+	Description = {
+		"Take gold from 10 heaps on the second floor of the Wyrm's Roost, and put it all into Latch's Strongbox (152, 274) at once. Each heap gives you gold once every 3 minutes. If you die, your gold lies where you fell for 5 minutes. Then return to Latch (150, 274)."
+	},
+	Summary = "Wyrm's Roost"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95003] = {
 	Title = "Rimesmith's Steel",

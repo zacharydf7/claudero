@@ -734,6 +734,11 @@ function	script	F_RidgeMarks	{
 	return;
 }
 
+// F_WalksPath(): whether the attached player still needs the Strider for The Strider's Path (F_Spare)
+function	script	F_WalksPath	{
+	return checkquest(95042) == 1 && A5Path < 8;
+}
+
 // F_RidgeKill: Stormwing, for A Peace Offering, and a Thunderbeak that died with its crest up (killhook.txt)
 function	script	F_RidgeKill	{
 	if (getarg(0) != 31052 && getarg(0) != 31383)

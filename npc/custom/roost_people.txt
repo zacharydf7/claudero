@@ -1,0 +1,964 @@
+//===== The Wyrm's Roost: the people =========================
+//= The quests of the Wyrm's Roost (a5_wyrm01 and a5_wyrm02, #348). What the wyrms and their gold do is in roost.txt.
+//= - Scales in the Nest (Veyra): Smell Like a Wyrm (95043), Stolen Futures (95044), The Clutchkeeper (95045) and A Lock
+//=   Made of Greed (95046).
+//= - Orphans of the Roost (95047, Veyra), Crowns for the Scholar (95049, Veyra), Tail the Thief (95048, Latch) and
+//=   Hoardbreaker (95050, Latch).
+//============================================================
+
+//===== Veyra ================================================
+// The dragon scholar. A5Scent is 1 once somebody has the scent pouch and 2 once they've seen the bed in the Warm Hall.
+// A5Lock is 1 once the Elder Wyrm has lifted his head for them, and 2 once he's been beaten. A5Nests has a bit for each
+// nest with an egg back in it, and A5Crowns is 1 once the crowns broke in order.
+a5_wyrm01,258,264,3	script	Veyra	4_F_BERRYTEA,{
+	mes "[Veyra]";
+	if (checkquest(95043) == 1 && A5Scent == 2)
+		callsub S_Bed;
+	if (checkquest(95044) == 1 && callfunc("F_Have", 60917, 1) >= 3)
+		callsub S_Cold;
+	if (checkquest(95045) == 1 && checkquest(95045, HUNTING) == 2)
+		callsub S_Beaten;
+	if (checkquest(95046) == 1 && A5Lock == 2)
+		callsub S_Breath;
+	if (checkquest(95047) == 1 && A5Nests == 63)
+		callsub S_Home;
+	if (checkquest(95049) == 1 && A5Crowns)
+		callsub S_Crowns;
+	if (checkquest(95043) == -1) {
+		mes "^777777She sniffs at you, and writes something down.^000000 Soap, iron and bread. They can smell bread " +
+			"from ^0000FFforty cells^000000, did you know? Nobody does. I'm the only one who ever counted.";
+		.@story$ = "What are you doing here?";
+	} else if (checkquest(95046) == 2) {
+		mes "I've put it in the book. ^0000FF\"Cause: cold, from below.\"^000000 Eleven years of notes, and that's " +
+			"the first line I don't like.";
+	} else {
+		mes "Keep your voice down, and don't run. Nothing down here runs unless it's ^0000FFfood^000000.";
+		.@story$ = "Scales in the Nest";
+	}
+	if (checkquest(95044) == 2 && checkquest(95047) != 2)
+		.@orphans$ = checkquest(95047) == -1 ? "What happens to the eggs now?" : "Orphans of the Roost";
+	if (checkquest(95045) == 2 && checkquest(95049) != 2)
+		.@crowns$ = checkquest(95049) == -1 ? "Three heads, three crowns?" : "Crowns for the Scholar";
+	switch (select(.@story$, .@orphans$, .@crowns$, "What can you make me?", "Tell me about the wyrms", "Leave")) {
+	case 1:
+		mes "[Veyra]";
+		if (checkquest(95043) == -1)
+			callsub S_Musk;
+		if (checkquest(95043) == 1) {
+			if (!A5Scent)
+				callsub S_Pouch;
+			mes "The ^0000FFWarm Hall^000000 is in the northwest. Use the pouch before you go in, and don't hit " +
+				"anything. Then have a look at what's lying in the ^0000FFbed^000000.";
+			callsub S_Lost;
+			close;
+		}
+		if (checkquest(95044) == -1)
+			callsub S_Eggs;
+		if (checkquest(95044) == 1) {
+			mes "Three ^0000FFStolen Eggs^000000. The Skulks take them out of the clutches and run for their " +
+				"tunnels. Get them before they're in.";
+			mes "^777777(You have " + callfunc("F_Have", 60917, 1) + " of 3.)^000000";
+			close;
+		}
+		if (checkquest(95045) == -1)
+			callsub S_Keeper;
+		if (checkquest(95045) == 1) {
+			mes "She's on the ^0000FFGreat Clutch^000000, in the hall south of here. If she's gone off somewhere, " +
+				"knock on one of her eggs. She'll be there before you've said sorry.";
+			close;
+		}
+		if (checkquest(95046) == -1)
+			callsub S_Lock;
+		if (!A5Lock)
+			mes "Take gold from ^0000FFfive heaps^000000 on the floor below, and go and stand in front of him with " +
+				"it. At the far end, in the north. Less won't do.";
+		else
+			mes "He's awake? Then don't stand in front of him, and come and tell me how he ^0000FFbreathes^000000.";
+		close;
+	case 2:
+		mes "[Veyra]";
+		if (checkquest(95047) == -1)
+			callsub S_Orphans;
+		mes "Six nests that have been picked clean. They're on your map. ^777777(Done: " +
+			callfunc("F_BitCount", A5Nests) + " of 6. Each takes one Stolen Egg.)^000000";
+		mes "And only where it's ^0000FFquiet^000000. If there's a fight on, or something's after you, they roll " +
+			"themselves right back out. The pouch helps.";
+		callsub S_Lost;
+		close;
+	case 3:
+		mes "[Veyra]";
+		if (checkquest(95049) == -1)
+			callsub S_Three;
+		mes "^0000FFFire, then frost, then storm.^000000 The one that breaks is the one that's glowing when it's had " +
+			"enough, and it's had enough at two thirds and at one third. So watch the crowns, and wait for the right " +
+			"one.";
+		close;
+	case 4:
+		mes "[Veyra]";
+		mes "I've had to learn. There's no shop down here, and things get chewed. Show me what you've picked up.";
+		next;
+		.@g = callfunc("F_TradeFor", "Veyra", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Veyra]";
+		mes "There. If a drake licks it, that's a compliment. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 5:
+		mes "[Veyra]";
+		mes "The ^0000FFclutches^000000. If anything hits one, or dies next to one, it hatches. Hatchlings can't " +
+			"tell a mother from a boot, so they bite both.";
+		mes "The ^0000FFSkulks^000000 steal eggs and run. I don't think they eat them. I think they just like having " +
+			"them.";
+		next;
+		mes "[Veyra]";
+		mes "And below, the ^0000FFgold^000000. Everybody takes a handful. Then the drakes can smell it on you, and " +
+			"they hit harder, and everything you kill turns out to have had more in its pockets. Up to ten handfuls.";
+		mes "If you die with it, it lies where you fell for ^0000FFfive minutes^000000. Latch, by the stairs in the " +
+			"north, turns it into something you can carry.";
+		close;
+	default:
+		close;
+	}
+
+// S_Lost: another Scent Pouch for somebody who has lost theirs
+S_Lost:
+	if (!callfunc("F_Have", 60921, 1) && checkweight(60921, 1)) {
+		mes "You've lost it? ^777777She has another one on a string around her neck. She has six.^000000";
+		getitem 60921, 1;	// Scent Pouch
+	}
+	return;
+
+// The story's parts, and what each of them leads to
+S_Musk:
+	mes "I'm Veyra. Eleven years I've been writing down what the wyrms of this mountain do, and for eleven years " +
+		"they've done ^0000FFnothing^000000. They lie below, on the gold. They come up twice a year to be sick.";
+	if (checkquest(95039) == 2)
+		mes "^777777You tell her about the nest on the ridge. Four claws, green scales, and a gold one as wide as a " +
+			"shield.^000000 Gold? Still ^0000FFwarm^000000? That's the ^0000FFElder's^000000. He hasn't been up " +
+			"these stairs since before there were stairs.";
+	next;
+	mes "[Veyra]";
+	mes "And this year they ^0000FFall^000000 came up, and they brought their eggs. Nobody carries an egg up a " +
+		"flight of stairs because they're happy where they are.";
+	mes "They've taken the ^0000FFWarm Hall^000000, in the northwest. Something else used to sleep in there every " +
+		"winter, something with feathers. I want to know what's lying in its bed now.";
+	next;
+	mes "[Veyra]";
+	mes "I can't get near it. I smell of ink. But bring me five ^0000FFWyrmling Musk^000000, and I'll make you smell " +
+		"like somebody's aunt.";
+	mes "^777777(" + callfunc("F_PowerLine", 91, 95) + ")^000000";
+	next;
+	if (select("I'll get you the musk:Not now") == 2)
+		close;
+	A5Scent = 0;
+	setquest 95043;
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "The ^0000FFwyrmlings^000000 have it, behind the ears. They're everywhere. You'll know it when you've got " +
+		"it. So will everybody who sits next to you.";
+	close;
+
+S_Pouch:
+	if (callfunc("F_Have", 60916, 1) < 5) {
+		mes "Five ^0000FFWyrmling Musk^000000. ^777777(You have " + callfunc("F_Have", 60916, 1) + ".)^000000";
+		close;
+	}
+	if (!checkweight(60921, 1)) {
+		mes "You've got all of it, and no room for what I make of it. Put something down first.";
+		close;
+	}
+	callfunc "F_Take", 60916, 5;
+	getitem 60921, 1;	// Scent Pouch
+	A5Scent = 1;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "^777777She holds her breath, mashes it into a little bag, and hangs it around your neck.^000000 There. " +
+		"Lovely. Don't come any closer.";
+	mes "Squeeze it, and for ^0000FFa minute^000000 no wyrm notices you, as long as you don't hit anything. It " +
+		"doesn't fool the big ones. Now go and look at that ^0000FFbed^000000. I've marked it.";
+	close;
+
+S_Bed:
+	completequest 95043;
+	getexp 640000, 540000;
+	questinfo_refresh;
+	mes "^0000FFHer^000000 bed, and their eggs in it. ^777777She writes, stops, and crosses it out.^000000 They " +
+		"threw her out. She's been sleeping there longer than any of them has been alive, and they threw her out for " +
+		"the ^0000FFwarm spot^000000.";
+	mes "But the warm spot's ^0000FFbelow^000000. It's always been below. That's what the gold is for. It holds the " +
+		"heat.";
+	next;
+	mes "[Veyra]";
+	callsub S_Eggs;
+
+S_Eggs:
+	mes "I need an egg. I can't take one. They ^0000FFknow^000000 me here. But the Skulks take them all day, and " +
+		"nobody minds if you take one from a Skulk.";
+	next;
+	if (select("I'll get you some eggs:Not now") == 2)
+		close;
+	setquest 95044;
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "^0000FFThree^000000, please, so I know it isn't only the one. You'll see them run. They're quick, and they " +
+		"all have a tunnel somewhere. Once they're in it, that egg's gone.";
+	close;
+
+S_Cold:
+	callfunc "F_Take", 60917, 3;
+	completequest 95044;
+	getexp 680000, 570000;
+	questinfo_refresh;
+	mes "^777777She holds one to her cheek. Then the second one. She doesn't try the third.^000000";
+	mes "They're ^0000FFcold^000000. They're two weeks from hatching, and they're as cold as stones. They aren't " +
+		"nesting up here. They're ^0000FFlosing them^000000.";
+	next;
+	mes "[Veyra]";
+	callsub S_Keeper;
+
+S_Keeper:
+	mes "There's one who won't leave hers. The ^0000FFClutchkeeper^000000. She's lying on the Great Clutch, and " +
+		"she's been there so long that she's ^0000FFshedding^000000. Little green scales, everywhere she goes.";
+	if (checkquest(95039) == 2)
+		mes "You found those in Stormwing's nest, didn't you? She'd have been the one who did it. I'd have done it, " +
+			"too.";
+	next;
+	mes "[Veyra]";
+	mes "I have to know what she's lying ^0000FFon^000000. Somebody has to get her up. I know how that sounds. She " +
+		"won't be dead. They go stiff when they've lost, and get up when nobody's looking. I've got pages and pages " +
+		"about it.";
+	next;
+	if (select("I'll get her up:Not now") == 2)
+		close;
+	setquest 95045;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "The hall south of here. And if she ^0000FFcoils^000000, don't be behind her.";
+	close;
+
+S_Beaten:
+	completequest 95045;
+	getexp 760000, 640000;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "^777777You tell her about the egg in the middle.^000000";
+	mes "Cold. And she was curled up around ^0000FFthat^000000 one. Not the warm ones. ^777777She closes the book on " +
+		"her finger.^000000";
+	next;
+	mes "[Veyra]";
+	callsub S_Lock;
+
+S_Lock:
+	mes "So it's the floor. Something's taking the heat out of the ^0000FFgold^000000, and there's one wyrm who'd " +
+		"know, because he's never once gotten off it. The ^0000FFElder^000000. He lies at the far end, in front of " +
+		"his mother.";
+	mes "His mother's stone. She got cold first. I always thought that was ^0000FFage^000000.";
+	next;
+	mes "[Veyra]";
+	mes "He won't lift his head for a visitor. He's got a hundred years of visitors under him. But he can count. " +
+		"Take from ^0000FFfive of his heaps^000000, go and stand in front of him with it, and he'll look at you.";
+	mes "You'll have to win, after that. And then listen to how he ^0000FFbreathes^000000.";
+	next;
+	if (select("I'll go and rob him:Not now") == 2)
+		close;
+	A5Lock = 0;
+	setquest 95046;
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "The stairs are in the north, behind the long hall. Latch is there. Don't play cards with him.";
+	close;
+
+S_Breath:
+	mes "^777777You tell her: cold. Not dark. Cold, and there was frost on the gold where it touched it.^000000";
+	mes "A wyrm's breath is the ^0000FFinside^000000 of a wyrm. ^777777She writes it down very slowly.^000000 Then " +
+		"he's nearly where his mother is.";
+	next;
+	mes "[Veyra]";
+	mes "It's coming through the back wall, and up through the floor. I've been asking what's wrong with " +
+		"^0000FFthem^000000. Eleven years. I never asked what's on the other side of the wall.";
+	mes "There's an ice gate on the ridge, in the north. That's what's on the other side. ^0000FFRimeholt.^000000";
+	next;
+	mes "[Veyra]";
+	mes "I can move eggs. I can't move ^0000FFthat^000000. Take one of these, and go and see what's so cold that it " +
+		"can reach a dragon.";
+	next;
+	if (!callfunc("F_QuestRoom")) {
+		mes "[Veyra]";
+		mes "You're carrying too much to take it. Make some room and come back.";
+		close;
+	}
+	if (!callfunc("F_QuestChoice", 95046, 84, 95))
+		close;
+	completequest 95046;
+	getexp 860000, 720000;
+	callfunc "F_AreaLegacy", "#RoostLegacy", 1, 600, "Scales in the Nest";
+	questinfo_refresh;
+	close;
+
+S_Orphans:
+	mes "I keep thinking about the ones you brought me. They went back under somebody, and they were warm by " +
+		"evening. It isn't too late for all of them.";
+	mes "There are ^0000FFsix nests^000000 here that the Skulks have picked clean, and a wyrm will sit on anything " +
+		"that's in a nest. They can't count, except for him downstairs.";
+	next;
+	if (select("I'll put six of them back:Not now") == 2)
+		close;
+	A5Nests = 0;
+	setquest 95047;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "One ^0000FFStolen Egg^000000 in each. And only where it's ^0000FFquiet^000000. If there's a fight on, or " +
+		"something's after you, they roll right back out. Use the pouch.";
+	close;
+
+S_Home:
+	callfunc "F_SideDone", 95047, "#RoostLegacy", 2, 100, "Orphans of the Roost";
+	callfunc "F_GetUnique", 61860;	// Veyra's Nest Gloves
+	getexp 480000, 400000;
+	questinfo_refresh;
+	mes "All six? And somebody's on them already. I walked around, with my hood up. One of them had her " +
+		"^0000FFchin^000000 on it.";
+	mes "Have my gloves. I've raised four by hand, with those. Something may ^0000FFfollow you home^000000. Don't " +
+		"feed it at the table.";
+	close;
+
+S_Three:
+	mes "The ^0000FFThrice-Crowned Wyrm^000000, in the cave in the east of the lower floor. Three heads, and each of " +
+		"them thinks it's king. Only one crown glows at a time. They ^0000FFtake turns^000000.";
+	mes "My teacher wrote that if the crowns break in the order they were given, fire, frost and storm, the last one " +
+		"^0000FFbows^000000. He wrote that from very far away.";
+	next;
+	if (select("I'll break them in order:Not now") == 2)
+		close;
+	A5Crowns = 0;
+	setquest 95049;
+	questinfo_refresh;
+	mes "[Veyra]";
+	mes "It loses one at ^0000FFtwo thirds^000000 and one at ^0000FFone third^000000, and it's always the one that's " +
+		"glowing. So first fire, then frost. The storm's what's left.";
+	close;
+
+S_Crowns:
+	callfunc "F_SideDone", 95049, "#RoostLegacy", 4, 100, "Crowns for the Scholar";
+	callfunc "F_GetUnique", 61861;	// Veyra's Crownpiece
+	getexp 480000, 400000;
+	questinfo_refresh;
+	mes "It ^0000FFbowed^000000? It really bowed? ^777777She sits down on the floor.^000000 He was right. He wrote " +
+		"it from the next valley, with a spyglass, and he was right.";
+	mes "I made this from the pieces you didn't notice in your hair. All three of them still ^0000FFargue^000000.";
+	close;
+
+OnInit:
+	// The Wyrmhide set, Coilguard, Third Opinion
+	setarray .Gear, 62307, 62308, 62309, 61864, 61865;
+	setarray .Recipe$, "60172 40 60918 20 60916 10", "60173 30 60918 20 60917 6", "60172 30 60173 20 60917 6",
+		"60919 10 60172 25 60173 15", "60920 10 60173 25 60917 10";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95043) == -1 && Power >= 1820";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95043) == 2 && checkquest(95044) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95044) == 2 && checkquest(95045) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95045) == 2 && checkquest(95046) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95044) == 2 && checkquest(95047) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95045) == 2 && checkquest(95049) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95043) == 1 && !A5Scent && callfunc(\"F_Have\", 60916, 1) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95043) == 1 && A5Scent == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95044) == 1 && callfunc(\"F_Have\", 60917, 1) >= 3";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95045) == 1 && checkquest(95045, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95046) == 1 && A5Lock == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95047) == 1 && A5Nests == 63";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95049) == 1 && A5Crowns";
+	end;
+}
+
+// The Warm Hall's bed, where Stormwing slept
+a5_wyrm01,91,248,4	script	The Winter Bed	CLEAR_NPC,{
+	mes "^777777A hollow in the rock, three wagons wide, and worn smooth by something that turned around every time " +
+		"before it lay down.^000000";
+	if (checkquest(95043) != 1 || A5Scent != 1)
+		close;
+	if (!getstatus(SC_SCENTED)) {
+		mes "^777777All around the hall, heads come up. Smelling like this, you'd better not go any closer. (Use the " +
+			"Scent Pouch.)^000000";
+		close;
+	}
+	next;
+	A5Scent = 2;
+	callfunc "F_RoostMarks";
+	mes "^777777It's full of gray feathers, as long as your arm. Nobody has touched them. And in the middle of the " +
+		"feathers, side by side, lie nine green eggs.^000000";
+	mes "^777777Somebody has pushed the feathers up around them, like a blanket.^000000";
+	dispbottom "Smell Like a Wyrm: you've seen the bed. Return to Veyra (258, 264).", 0xFFE0A0;
+	close;
+}
+
+// The nests the Skulks have picked clean, for Orphans of the Roost
+a5_wyrm01,198,204,4	script	Picked Nest#wr0	CLEAR_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "wr", ""));
+	if (checkquest(95047) != 1 || A5Nests & 1 << .@k) {
+		mes A5Nests & 1 << .@k ? "^777777One egg, in a nest for five. It's warm.^000000" :
+			"^777777A nest, and nothing in it but shells and small footprints.^000000";
+		close;
+	}
+	mes "^777777A nest, and nothing in it but shells and small footprints.^000000";
+	if (callfunc("F_Have", 60917, 1) < 1) {
+		mes "^777777(You need a Stolen Egg. Eggthief Skulks carry them.)^000000";
+		close;
+	}
+	next;
+	if (select("Put an egg in it:Leave it") == 2)
+		close;
+	close2;
+	progressbar "99DD88", 3;
+	if (A5Nests & 1 << .@k || callfunc("F_Have", 60917, 1) < 1)
+		end;
+	if (!callfunc("F_RoostQuiet")) {
+		dispbottom "It shakes, and rolls right back out into your hands. It's too loud here. Wait until nothing's " +
+			"fighting.", 0xFFAA66;
+		end;
+	}
+	callfunc "F_Take", 60917, 1;
+	A5Nests |= 1 << .@k;
+	specialeffect EF_HEAL;
+	dispbottom "Orphans of the Roost: " + callfunc("F_BitCount", A5Nests) + " of 6 nests." + (A5Nests == 63 ?
+		" Return to Veyra (258, 264)." : ""), 0xFFE0A0;
+	callfunc "F_RoostMarks";
+	end;
+}
+a5_wyrm01,124,170,4	duplicate(Picked Nest#wr0)	Picked Nest#wr1	CLEAR_NPC
+a5_wyrm01,64,180,4	duplicate(Picked Nest#wr0)	Picked Nest#wr2	CLEAR_NPC
+a5_wyrm01,60,162,4	duplicate(Picked Nest#wr0)	Picked Nest#wr3	CLEAR_NPC
+a5_wyrm01,259,82,4	duplicate(Picked Nest#wr0)	Picked Nest#wr4	CLEAR_NPC
+a5_wyrm01,68,108,4	duplicate(Picked Nest#wr0)	Picked Nest#wr5	CLEAR_NPC
+
+// F_RoostQuiet: whether nothing within 7 cells of the attached player is after anybody
+function	script	F_RoostQuiet	{
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 7, .@y - 7, .@x + 7, .@y + 7, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_TARGETID])
+			return false;
+	}
+	return true;
+}
+
+//===== Latch ================================================
+// The retired burglar by the stairs. A5Tail is 1 once somebody has followed the thief to its den, and 2 once they've
+// been through its stash. A5Haul is 1 once they put ten handfuls into the strongbox in one trip.
+a5_wyrm01,150,274,4	script	Latch	4_M_TWOLDMAN,{
+	mes "[Latch]";
+	if (checkquest(95048) == 1 && A5Tail == 2)
+		callsub S_Stashed;
+	if (checkquest(95050) == 1 && A5Haul)
+		callsub S_Hauled;
+	mes "^777777He's sitting on a crate, next to a box with four locks on it.^000000 Forty-one doors I've opened, " +
+		"and I never once robbed anybody who was ^0000FFhome^000000. Down there everybody's home.";
+	.@tail$ = checkquest(95048) == 2 ? "" : checkquest(95048) == -1 ? "Has anybody robbed you?" : "Tail the Thief";
+	.@haul$ = checkquest(95050) == 2 ? "" : checkquest(95050) == -1 ? "How much can one person carry?" : "Hoardbreaker";
+	switch (select(.@tail$, .@haul$, "What are the coins good for?", "What's in the box?", "Leave")) {
+	case 1:
+		mes "[Latch]";
+		if (checkquest(95048) == -1)
+			callsub S_Tail;
+		if (A5Tail == 1)
+			mes "You know where it lives? Then what are you telling ^0000FFme^000000 for? Go through its things.";
+		else
+			mes "Look at the ^0000FFtracks^000000 over there, west of the box. Wait for it, and stay " +
+				"^0000FFbehind^000000 it. Not closer than 4 cells. When it looks back, stand still.";
+		close;
+	case 2:
+		mes "[Latch]";
+		if (checkquest(95050) == -1)
+			callsub S_Haul;
+		mes "^0000FFTen handfuls^000000, in one trip, into the box. That's as much as anybody can carry. You have " +
+			A5Greed + " on you.";
+		close;
+	case 3:
+		mes "[Latch]";
+		mes "Hoard Coins. They're real gold, and they're ^0000FFold^000000. There are people who'd rather have one " +
+			"than a house. I know most of them.";
+		next;
+		.@g = callfunc("F_TradeFor", "Latch", .Goods, .Price$);
+		if (.@g < 0)
+			close;
+		if (.Goods[.@g] == 61867)
+			callfunc "F_GetUnique", .Goods[.@g];
+		else
+			getitem .Goods[.@g], 1;
+		mes "[Latch]";
+		mes "Pleasure. You didn't get it from me.";
+		close;
+	case 4:
+		mes "[Latch]";
+		mes "What you bring me. You put in what you've taken, and for every handful you get a ^0000FFHoard " +
+			"Coin^000000 that doesn't get you eaten. For ten at once I put five on top, out of respect.";
+		mes "The locks are for the wyrms. They like a challenge.";
+		close;
+	default:
+		close;
+	}
+
+S_Tail:
+	mes "^777777He looks left, and right.^000000 ^0000FFMe.^000000 Don't tell Veyra. Every night there's one coin " +
+		"missing. One! Out of a box with four locks! And all there is in the morning is a little wet footprint.";
+	mes "I don't want it hurt. It's the best work I've seen in ^0000FFyears^000000. I just want to know where it goes.";
+	mes "^777777(" + callfunc("F_PowerLine", 91, 95) + ")^000000";
+	next;
+	if (select("I'll follow it:Not now") == 2)
+		close;
+	A5Tail = 0;
+	setquest 95048;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "[Latch]";
+	mes "Right. First lesson. Stay ^0000FF4 cells or more^000000 behind it. Second lesson. When it stops and " +
+		"^0000FFlooks back^000000, you're a rock. Rocks don't move. If it sees you three times, it's gone.";
+	mes "The ^0000FFtracks^000000 start over there, west of the box. And if the drakes bother you, ask Veyra about " +
+		"her pouch.";
+	close;
+
+S_Stashed:
+	callfunc "F_SideDone", 95048, "#RoostLegacy", 8, 100, "Tail the Thief";
+	getexp 440000, 370000;
+	questinfo_refresh;
+	mes "With a ^0000FFblanket^000000? And it had them in rows? ^777777He wipes his eyes.^000000 In rows. Nobody " +
+		"taught it that. You can't teach that.";
+	mes "I'll leave it one a night, on the lid. It's not stealing if I leave it. But it doesn't have to know.";
+	close;
+
+S_Haul:
+	mes "Ten handfuls. After that they start falling out of your sleeves. And by then every drake on the floor knows " +
+		"your ^0000FFname^000000.";
+	mes "I did nine, when I was young. I had this box, and two good knees. I've never seen anybody put down ten.";
+	mes "^777777(" + callfunc("F_PowerLine", 93, 95) + ")^000000";
+	next;
+	if (select("I'll bring you ten:Not now") == 2)
+		close;
+	A5Haul = 0;
+	setquest 95050;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	mes "[Latch]";
+	mes "One handful from a heap, and then that heap's had enough of you for three minutes. And don't " +
+		"^0000FFdie^000000. If you do, it lies where you fell for five minutes.";
+	close;
+
+S_Hauled:
+	if (!checkweight(60023, 1)) {
+		mes "You've done it, and you have nowhere to put what I owe you for it. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95050, "#RoostLegacy", 16, 100, "Hoardbreaker";
+	achievementcomplete 290038;	// Hoardbreaker
+	getexp 480000, 400000;
+	getitem 60023, 1;	// Silver Key
+	questinfo_refresh;
+	mes "^0000FFTen.^000000 ^777777He lifts the box a little at one end, and puts it down again, very gently.^000000 " +
+		"I felt that in the bad knee.";
+	mes "That's the record, then. I'll tell people it was eleven.";
+	mes "^777777(You can wear the title Hoardbreaker.)^000000";
+	close;
+
+OnInit:
+	// The Last Warm Coin, Bronze Key, Shard Dust
+	setarray .Goods, 61867, 60022, 60006;
+	setarray .Price$, "60922 8 60915 40", "60915 30", "60915 8";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95048) == -1 && Power >= 1820";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95050) == -1 && Power >= 1820";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95048) == 1 && A5Tail == 2";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95050) == 1 && A5Haul";
+	end;
+}
+
+// The box takes what somebody has taken from the heaps (A5Greed), and gives a Hoard Coin for each, and five more for
+// ten.
+a5_wyrm01,152,274,4	script	Latch's Strongbox	4_STEELBOX,{
+	if (!A5Greed) {
+		mes "^777777A box with four locks. Somebody has painted on the lid: NOT HERE. TRY THE BANK.^000000";
+		mes "^777777(The gold you take from the heaps below goes in here.)^000000";
+		close;
+	}
+	.@coins = A5Greed + (A5Greed >= 10 ? 5 : 0);
+	mes "^777777Gold on you: " + A5Greed + " of 10 handfuls. For that you get Hoard Coins: " + .@coins + ".^000000";
+	next;
+	if (select("Put it all in:Keep it") == 2)
+		close;
+	if (!checkweight(60915, .@coins)) {
+		mes "^777777You have no room for the coins. Put something down first.^000000";
+		close;
+	}
+	if (A5Greed >= 10 && checkquest(95050) == 1 && !A5Haul) {
+		A5Haul = 1;
+		dispbottom "Hoardbreaker: ten handfuls in one trip. Tell Latch.", 0xFFE0A0;
+		questinfo_refresh;
+	}
+	A5Greed = 0;
+	getitem 60915, .@coins;	// Hoard Coin
+	specialeffect EF_COIN;
+	close;
+}
+
+//===== The hoard ============================================
+// A handful from a heap, once every three minutes for each player: more drops, harder hits (S_Greed in roost.txt).
+a5_wyrm02,75,161,4	script	Gold Heap#wr0	CLEAR_NPC,{
+	.@k = atoi(replacestr(strnpcinfo(2), "wr", ""));
+	.@most = getvariableofnpc(.GreedMost, "WyrmsRoost");
+	if (A5Greed >= .@most) {
+		dispbottom "You can't carry any more gold. It's falling out of your sleeves. Latch takes it, at the top of " +
+			"the stairs.", 0xFFD966;
+		end;
+	}
+	.@wait = getd("@heap" + .@k) - gettimetick(2);
+	if (.@wait > 0) {
+		dispbottom "This heap has nothing loose for you. Try another one, or wait " + .@wait + " seconds.", 0xFFD966;
+		end;
+	}
+	progressbar "FFD966", 1;
+	if (A5Greed >= .@most || getd("@heap" + .@k) > gettimetick(2))
+		end;
+	setd "@heap" + .@k, gettimetick(2) + 180;
+	A5Greed++;
+	specialeffect2 EF_STEAL;
+	showscript "Greed: " + A5Greed + " of " + .@most, getcharid(3), SELF;
+	if (A5Greed == 1)
+		dispbottom "For each handful, monsters here drop 3% more for you, and hit you " +
+			getvariableofnpc(.GreedHurts, "WyrmsRoost") + "% harder. The more you have, the more the drakes want " +
+			"you. Latch takes the gold, at the top of the stairs.", 0xFFD966;
+	if (checkquest(95046) == 1 && !A5Lock && A5Greed == 5)
+		dispbottom "A Lock Made of Greed: that's enough for him to smell. Go and stand in front of the Elder " +
+			"Wyrm (100, 158).", 0xFFE0A0;
+	if (checkquest(95050) == 1 && !A5Haul && A5Greed == .@most)
+		dispbottom "Hoardbreaker: ten handfuls. Put them into Latch's Strongbox, upstairs (152, 274).", 0xFFE0A0;
+	callfunc "F_RoostMarks";
+	questinfo_refresh;
+	// What's closest and only looks like gold
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 9, .@y - 9, .@x + 9, .@y + 9, .@gids);
+	.@best = 10;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		.@far = distance(.@x, .@y, .@mob[UMOB_X], .@mob[UMOB_Y]);
+		if (.@mob[UMOB_MOBID] == 31097 && .@mob[UMOB_HP] > 0 && !.@mob[UMOB_TARGETID] && .@far < .@best) {
+			.@best = .@far;
+			.@swarm = .@gids[.@i];
+		}
+	}
+	if (.@swarm)
+		unitattack .@swarm, getcharid(3);
+	end;
+}
+a5_wyrm02,122,164,4	duplicate(Gold Heap#wr0)	Gold Heap#wr1	CLEAR_NPC
+a5_wyrm02,59,129,4	duplicate(Gold Heap#wr0)	Gold Heap#wr2	CLEAR_NPC
+a5_wyrm02,140,130,4	duplicate(Gold Heap#wr0)	Gold Heap#wr3	CLEAR_NPC
+a5_wyrm02,98,118,4	duplicate(Gold Heap#wr0)	Gold Heap#wr4	CLEAR_NPC
+a5_wyrm02,75,93,4	duplicate(Gold Heap#wr0)	Gold Heap#wr5	CLEAR_NPC
+a5_wyrm02,125,85,4	duplicate(Gold Heap#wr0)	Gold Heap#wr6	CLEAR_NPC
+a5_wyrm02,39,95,4	duplicate(Gold Heap#wr0)	Gold Heap#wr7	CLEAR_NPC
+a5_wyrm02,163,105,4	duplicate(Gold Heap#wr0)	Gold Heap#wr8	CLEAR_NPC
+a5_wyrm02,21,137,4	duplicate(Gold Heap#wr0)	Gold Heap#wr9	CLEAR_NPC
+a5_wyrm02,179,147,4	duplicate(Gold Heap#wr0)	Gold Heap#wr10	CLEAR_NPC
+a5_wyrm02,177,61,4	duplicate(Gold Heap#wr0)	Gold Heap#wr11	CLEAR_NPC
+a5_wyrm02,67,57,4	duplicate(Gold Heap#wr0)	Gold Heap#wr12	CLEAR_NPC
+a5_wyrm02,137,61,4	duplicate(Gold Heap#wr0)	Gold Heap#wr13	CLEAR_NPC
+a5_wyrm02,89,143,4	duplicate(Gold Heap#wr0)	Gold Heap#wr14	CLEAR_NPC
+a5_wyrm02,111,139,4	duplicate(Gold Heap#wr0)	Gold Heap#wr15	CLEAR_NPC
+a5_wyrm02,29,123,4	duplicate(Gold Heap#wr0)	Gold Heap#wr16	CLEAR_NPC
+a5_wyrm02,89,55,4	duplicate(Gold Heap#wr0)	Gold Heap#wr17	CLEAR_NPC
+a5_wyrm02,155,143,4	duplicate(Gold Heap#wr0)	Gold Heap#wr18	CLEAR_NPC
+a5_wyrm02,51,113,4	duplicate(Gold Heap#wr0)	Gold Heap#wr19	CLEAR_NPC
+a5_wyrm02,115,101,4	duplicate(Gold Heap#wr0)	Gold Heap#wr20	CLEAR_NPC
+
+// Where the Elder Wyrm lies. The Seer's quest (90403, act5_quests.txt) calls him here, and so does A Lock Made of
+// Greed, for whoever has five handfuls.
+a5_wyrm02,100,158,4	script	The Oldest Gold	CLEAR_NPC,{
+	callfunc "F_HeSmellsIt";
+	.@what$ = "^777777The heap in front of the stone wyrm is older than the rest. The coins have faces on them that " +
+		"nobody has heard of.^000000";
+	if (checkquest(95046) == 1 && !A5Lock)
+		.@what$ += " ^777777Something under it opens one eye, looks at your pockets, and closes it again. (You have " +
+			A5Greed + " of 5 handfuls.)^000000";
+	callfunc "F_CallBoss", 31054, 100, 150, checkquest(90403) == 1 && checkquest(90403, HUNTING) != 2 ||
+		checkquest(95046) == 1 && A5Lock == 1, .@what$, "The gold moves.", "Take a coin from under his chin";
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95046) == 1 && A5Lock < 2 && (A5Lock || A5Greed >= 5)";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90403) == 1 && checkquest(90403, HUNTING) != 2";
+	end;
+}
+
+// The Thrice-Crowned Wyrm's pit
+a5_wyrm02,178,138,4	script	Three Scratched Crowns	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31419, 178, 132, checkquest(95049) == 1 && !A5Crowns, "^777777Somebody has scratched " +
+		"three crowns into the floor, one over the other. Each has tried to scratch the others out.^000000",
+		"The Thrice-Crowned Wyrm comes back if you touch them, but with empty pockets.", "Scratch a fourth", true;
+}
+
+// The Great Clutch
+a5_wyrm01,222,189,4	script	The Great Clutch	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31418, 222, 192, checkquest(95045) == 1 && checkquest(95045, HUNTING) != 2,
+		"^777777Forty eggs, or fifty, and a hollow in the middle as long as a wagon. There are little green scales " +
+		"all over them.^000000", "The Clutchkeeper comes back if you touch her eggs.", "Knock on an egg";
+}
+
+//===== Tail the Thief =======================================
+// A Skulk comes for its coin and takes it home, from one point of .WayX[] to the next. One player at a time follows it
+// (.For): never closer than 4 cells, and every fifth point it stops and looks back, and then they have to stand still.
+// Seen three times, or left alone for too long, and it's gone. Nobody can hurt it.
+-	script	SkulkTail	-1,{
+OnInit:
+	.Map$ = "a5_wyrm01";
+	setarray .WayX, 142, 142, 142, 138, 132, 132, 132, 132, 130, 133, 139, 145, 153, 161, 169, 177, 185, 193, 201,
+		206, 209, 216, 216, 223, 228, 228, 225, 222, 217, 209, 201, 193, 186, 179, 172;
+	setarray .WayY, 258, 250, 242, 234, 226, 218, 210, 202, 194, 186, 181, 173, 172, 174, 175, 183, 184, 184, 184,
+		181, 173, 165, 157, 149, 141, 133, 125, 117, 109, 106, 110, 110, 113, 120, 124;
+	.Ways = getarraysize(.WayX);
+	.TooClose = 4;
+	.Sees = 11;
+	.TooFar = 16;
+	.Waits = 40;
+	end;
+
+OnFollow:
+	if (.For)
+		end;
+	.For = getcharid(3);
+	.At = .Seen = .Alone = .Looks = 0;
+	monster .Map$, .WayX[0], .WayY[0], "--ja--", 31600, 1;
+	.Thief = $@mobid[0];
+	setunitdata .Thief, UMOB_DMGIMMUNE, 1;
+	unittalk .Thief, "*puts a coin in its cheek, and goes*";
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	if (!attachrid(.For))
+		callsub S_Gone;
+	if (strcharinfo(3) != .Map$ || Hp <= 0 || checkquest(95048) != 1 || A5Tail) {
+		dispbottom "Tail the Thief: you've lost it. Its tracks are still there.", 0xFFAA66;
+		callsub S_Gone;
+	}
+	getunitdata .Thief, .@it;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@far = distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]);
+	.@moved = .@x != .LastX || .@y != .LastY;
+	.LastX = .@x;
+	.LastY = .@y;
+	if (.Looks) {
+		.Looks--;
+		// The first second is for stopping.
+		if (.Looks < 2 && .@moved && .@far <= .Sees)
+			callsub S_Sees, "It's looking right at you. When it looks back, stand still.";
+		end;
+	}
+	if (.@far < .TooClose) {
+		callsub S_Sees, "Too close. It can hear you breathing. Stay 4 cells behind it.";
+		end;
+	}
+	if (.@far > .TooFar) {
+		.Alone++;
+		if (.Alone == 1)
+			dispbottom "Tail the Thief: it's getting away. Keep up with it.", 0xFFE0A0;
+		if (.Alone >= .Waits) {
+			dispbottom "Tail the Thief: you've lost it. Its tracks are still there.", 0xFFAA66;
+			callsub S_Gone;
+		}
+		end;
+	}
+	.Alone = 0;
+	if (distance(.@it[UMOB_X], .@it[UMOB_Y], .WayX[.At], .WayY[.At]) <= 1) {
+		.At++;
+		if (.At == .Ways) {
+			A5Tail = 1;
+			specialeffect2 EF_BLESSING;
+			dispbottom "Tail the Thief: that's where it lives. Have a look at its stash (170, 124).", 0xFFE0A0;
+			callfunc "F_RoostMarks";
+			callsub S_Gone;
+		}
+		if (.At % 5 == 0) {
+			.Looks = 3;
+			unittalk .Thief, "*stops, and looks back*";
+			end;
+		}
+	}
+	callfunc "F_WalkTo", .Thief, .WayX[.At], .WayY[.At];
+	end;
+
+// S_Sees "<why>": it has seen them, once more.
+S_Sees:
+	.Seen++;
+	emotion ET_SURPRISE, .Thief;
+	if (.Seen >= 3) {
+		dispbottom "Tail the Thief: that's three times, and it's gone. Its tracks are still there.", 0xFFAA66;
+		callsub S_Gone;
+	}
+	dispbottom getarg(0) + " (Seen " + .Seen + " of 3 times.)", 0xFFAA66;
+	return;
+
+// S_Gone: it's over, one way or the other. It ends the script.
+S_Gone:
+	stopnpctimer;
+	.For = 0;
+	if (callfunc("F_Alive", .Thief))
+		removemonster .Thief;
+	end;
+}
+
+// Where it starts
+a5_wyrm01,143,266,4	script	Wet Little Tracks	CLEAR_NPC,{
+	mes "^777777Small wet feet, with four toes. They come to the box, and they go away from it again, a little " +
+		"deeper.^000000";
+	if (checkquest(95048) != 1 || A5Tail)
+		close;
+	if (getvariableofnpc(.For, "SkulkTail")) {
+		mes "^777777(Somebody's after it already. Try again in a moment.)^000000";
+		close;
+	}
+	next;
+	if (select("Wait for it:Leave") == 2)
+		close;
+	close2;
+	doevent "SkulkTail::OnFollow";
+	end;
+}
+
+// And where it ends. What's in there is for everybody who has followed it, once.
+a5_wyrm01,170,124,4	script	A Skulk's Stash	4_WOODBOX,{
+	if (checkquest(95048) != 1 || A5Tail != 1) {
+		mes A5Tail == 2 ? "^777777Rows of coins, on a blanket. There's one more than last time.^000000" :
+			"^777777A crate in a corner, turned to the wall. It smells of wet lizard.^000000";
+		close;
+	}
+	mes "^777777In the crate there's a blanket, and on the blanket lie coins, in rows, with a button at the end of " +
+		"every row. In the middle lies the best thing it has: a bronze key.^000000";
+	if (!checkweight(60022, 1, 60915, 10, 60918, 3)) {
+		mes "^777777You have no room for any of it. Put something down first.^000000";
+		close;
+	}
+	next;
+	if (select("Take the key and Latch's coins:Leave it") == 2)
+		close;
+	A5Tail = 2;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60915, 10;	// Hoard Coin
+	getitem 60918, 3;	// Skulk's Trinket
+	callfunc "F_RoostMarks";
+	mes "^777777You leave it the blanket, the buttons, and one row.^000000";
+	dispbottom "Tail the Thief: return to Latch (150, 274).", 0xFFE0A0;
+	close;
+}
+
+//===== Marks and kills ======================================
+// F_WyrmScent: the Scent Pouch. Until they hit something, no wyrm but a boss notices the attached player for a minute
+// (src/map/fog.hpp).
+function	script	F_WyrmScent	{
+	if (strcharinfo(3) != "a5_wyrm01" && strcharinfo(3) != "a5_wyrm02") {
+		dispbottom "There's nobody here who'd fall for that. It works in the Wyrm's Roost.", 0xFFE0A0;
+		return;
+	}
+	if (A5Greed) {
+		dispbottom "The gold on you has a smell of its own, and it's stronger. Take it to Latch first.", 0xFFAA66;
+		return;
+	}
+	sc_start SC_SCENTED, 60000, 0, 10000, SCSTART_NOAVOID;
+	specialeffect2 EF_CLOAKING;
+	dispbottom "You smell like somebody's aunt. For a minute no wyrm but a boss notices you, as long as you don't " +
+		"hit anything.", 0x99DD88;
+	return;
+}
+
+// F_CountsCrowns(): whether the attached player still needs the Thrice-Crowned Wyrm for Crowns for the Scholar
+// (F_Spare)
+function	script	F_CountsCrowns	{
+	return checkquest(95049) == 1 && !A5Crowns;
+}
+
+// F_RoostMarks: the attached player's minimap shows what their quests want on the floor they're on (MAPS.md).
+function	script	F_RoostMarks	{
+	if (strcharinfo(3) == "a5_wyrm01") {
+		callfunc "F_SpotMarks", "Picked Nest#wr", 6, checkquest(95047) == 1 ? ~A5Nests & 63 : 0, 786, 0x99DD88;
+		viewpoint checkquest(95043) == 1 && A5Scent == 1 ? 1 : 2, 91, 248, 792, 0xFFE0A0;
+		viewpoint checkquest(95045) == 1 && checkquest(95045, HUNTING) != 2 ? 1 : 2, 222, 192, 793, 0xFF9966;
+		viewpoint checkquest(95048) == 1 && !A5Tail ? 1 : 2, 143, 266, 794, 0xFFE0A0;
+		viewpoint checkquest(95048) == 1 && A5Tail == 1 ? 1 : 2, 170, 124, 795, 0xFFE0A0;
+	} else if (strcharinfo(3) == "a5_wyrm02") {
+		.@gold = checkquest(95046) == 1 && !A5Lock && A5Greed < 5 || checkquest(95050) == 1 && !A5Haul && A5Greed < 10;
+		callfunc "F_SpotMarks", "Gold Heap#wr", 21, .@gold ? (1 << 21) - 1 : 0, 764, 0xFFD966;
+		viewpoint checkquest(95046) == 1 && A5Lock < 2 ? 1 : 2, 100, 158, 792, 0xFF9966;
+		viewpoint checkquest(95049) == 1 && !A5Crowns ? 1 : 2, 178, 138, 793, 0xFF9966;
+	}
+	return;
+}
+
+// F_RoostSecond: a second of the attached player's quests in the Roost. @eggs is how many Stolen Eggs they had before.
+function	script	F_RoostSecond	{
+	if (checkquest(95044) != 1)
+		return;
+	.@n = countitem(60917);
+	if (.@n == @eggs)
+		return;
+	@eggs = .@n;
+	.@n = callfunc("F_Have", 60917, 1);
+	showscript "Stolen Eggs: " + (.@n < 3 ? .@n : 3) + " of 3", getcharid(3), SELF;
+	if (.@n >= 3)
+		dispbottom "Stolen Futures: three eggs. Return to Veyra (258, 264).", 0xFFE0A0;
+	questinfo_refresh;
+	return;
+}
+
+// F_HeSmellsIt: for A Lock Made of Greed the attached player has to stand before the Elder Wyrm, or where he'd be, with
+// five handfuls. What happens to the gold after that doesn't matter.
+function	script	F_HeSmellsIt	{
+	if (checkquest(95046) != 1 || A5Lock || A5Greed < 5)
+		return;
+	A5Lock = 1;
+	dispbottom "A Lock Made of Greed: he can smell it on you. Beat the Elder Wyrm.", 0xFFE0A0;
+	questinfo_refresh;
+	return;
+}
+
+// F_RoostKill: what dies next to a clutch breaks it, a Skulk drops the egg it has, and the bosses count for A Lock Made
+// of Greed and Crowns for the Scholar (killhook.txt).
+function	script	F_RoostKill	{
+	.@map$ = strcharinfo(3);
+	if (.@map$ == "a5_wyrm01") {
+		if (getarg(0) == 31098 || getarg(0) == 31598 || getarg(0) == 31599)
+			return;
+		$@RoostX = getarg(1);
+		$@RoostY = getarg(2);
+		$@RoostGid = getarg(0) == 31096 ? killedgid : 0;
+		donpcevent "WyrmsRoost::OnDied";
+		return;
+	}
+	if (.@map$ != "a5_wyrm02" || getarg(0) != 31054 && getarg(0) != 31419)
+		return;
+	if (getarg(0) == 31054)
+		mapannounce .@map$, "The Elder Wyrm's last breath is cold. There's frost on the gold.", bc_map, 0x99CCFF;
+	.@order = getvariableofnpc(.Order, "WyrmsRoost");
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (!attachrid(getelementofarray(getarg(4), .@i)) || strcharinfo(3) != .@map$)
+			continue;
+		if (getarg(0) == 31054) {
+			if (checkquest(95046) != 1 || A5Lock != 1)
+				continue;
+			A5Lock = 2;
+			dispbottom "A Lock Made of Greed: it was cold. Return to Veyra (258, 264), upstairs.", 0xFFE0A0;
+		} else {
+			if (checkquest(95049) != 1 || A5Crowns)
+				continue;
+			if (.@order != 12) {
+				dispbottom "Crowns for the Scholar: that wasn't the order. Fire first, then frost, and the storm last.",
+					0xFFAA66;
+				continue;
+			}
+			A5Crowns = 1;
+			dispbottom "Crowns for the Scholar: the last head bows. Return to Veyra (258, 264), upstairs.", 0xFFE0A0;
+		}
+		callfunc "F_RoostMarks";
+		questinfo_refresh;
+	}
+	return;
+}
