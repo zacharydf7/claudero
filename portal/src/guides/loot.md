@@ -298,10 +298,11 @@ and at which rank each line changes next. Another page lists what you've given f
 ### Exclusive uniques
 
 Some uniques drop only from their own monster, though you can also trade [relics](/guide/relics) for the ones from
-Memory Instances. These uniques never come from the tier rolls, the Gambler or quest rewards. The
-[Database](/database) shows which monster drops each. Item Find, the bestiary and other drop bonuses raise their chance,
-and Waystone runs (but not Empowered Ventures) drop them three times as often. Finding one doesn't start your bad-luck
-count over.
+Memory Instances. These uniques never come from the tier rolls, the Gambler or quest rewards, with one exception: when
+an act's story lets you choose one of three uniques, the three can include ones from ordinary monsters, but not from
+mini-bosses or bosses. The [Database](/database) shows which monster drops each. Item Find, the bestiary and other drop
+bonuses raise their chance, and Waystone runs (but not Empowered Ventures) drop them three times as often. Finding one
+doesn't start your bad-luck count over.
 
 ## Elites
 

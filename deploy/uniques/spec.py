@@ -26,7 +26,8 @@ Each Unique has:
 - starts: True when putting it on has to start such a timer (OnRollEquipped in npc/custom/uniques.txt). One with rolled
   bonuses runs that label anyway;
 - exclusive: True for one that drops only from the monsters that list it (db/import/mob_db.yml or a script), never at
-  random, from the Cash Shop or the Gambler, or as a quest reward;
+  random or from the Cash Shop or the Gambler. Of these a quest gives only what an ordinary monster drops, and only
+  among the three that F_QuestChoice (npc/custom/acts.txt) offers;
 - look: an official item whose look (sprite and icon) it takes in place of its base's;
 - stats: item_db fields that replace its base's, such as {'Attack': 55};
 - jobs: None for its base's jobs, or a key of build.py's JOBS, such as 'alchemist' for Alchemists only. A unique tied to

@@ -396,6 +396,22 @@ class ThirdClassUniqueTests(unittest.TestCase):
         self.assertEqual([u.name for u in uniques.UNIQUES if uniques.tier(u.level) >= 5
                           and uniques.aegis(u.name) in set(sold) - set(carried)], [])
 
+    def test_story_quests_should_offer_each_job_three_uniques_when_one_can_be_chosen(self):
+        loot = uniques.LOOT.read_text(encoding='utf-8')
+        pairs = uniques.drop_pairs(loot, 'Uniques', 'UniqueMinLevel')
+        bosses = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', loot)}
+        items = {item['Id']: item for item in yaml.safe_load(uniques.ITEM_DB.read_text(encoding='utf-8'))['Body']}
+        scripts = ''.join(path.read_text(encoding='utf-8') for path in uniques.LOOT.parent.glob('*.txt'))
+        choices = re.findall(r'"F_QuestChoice", (\d+), (\d+), (\d+)\)', scripts)
+        self.assertGreater(len(choices), 7)
+        self.assertIn('callfunc("F_QuestPool", getarg(1), getarg(2), false, .@pool, true);', scripts)
+        for quest, lowest, highest in choices:
+            offered = [items[i] for i, level in pairs
+                       if int(lowest) <= level <= int(highest) and i not in bosses]
+            for job in uniques.audit.JOBS:
+                with self.subTest(quest=quest, job=job):
+                    self.assertGreaterEqual(sum(job in uniques.audit.wearers(item) for item in offered), 3)
+
     def test_act_uniques_should_be_exclusive_when_a_monster_carries_them(self):
         carried = set(re.findall(r'- Item: (\w+)', (uniques.ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')))
 

@@ -685,7 +685,7 @@ def loot(tables):
     for kind, odds in zip(('Treasures', 'GrandTreasures'), array(body, 'TreasureChance'), strict=True):
         for item, low, after in zip(array(body, kind), treasure_levels, [*treasure_levels[1:], 1000], strict=True):
             tables.sources[item].append(row('Monsters', 'Any map', note=f'{odds / 10000:g}% from {levels(low, after - 1)}'))
-    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', body)}
+    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = [12];', body)}
     items, _ = hunt.item_table()
     elite, boss, mvp = (chance(odds // 100) for odds in array(body, 'ShadowChance'))
     for kind in ('Unique', 'SetItem'):

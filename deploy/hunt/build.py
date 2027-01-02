@@ -215,7 +215,7 @@ def main():
     loot = LOOT.read_text(encoding='utf-8')
     _, tier_names = uniques.tiers()
     tier_max = [int(n) for n in re.findall(r'\d+', re.search(r'setarray \.ChaseMax, ([\d, ]+);', loot)[1])]
-    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = 1;', loot)}
+    exclusive = {int(n) for n in re.findall(r'\.Exclusive\[(\d+)\] = [12];', loot)}
     rolled = {}   # item ID: (minimum monster level, kind)
     for ids, levels, kind in (('Uniques', 'UniqueMinLevel', 'unique'), ('SetItems', 'SetItemMinLevel', 'set')):
         for item_id, level in uniques.drop_pairs(loot, ids, levels):

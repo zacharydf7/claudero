@@ -46,6 +46,7 @@ SKILL_DB = ROOT / 'db/re/skill_db.yml'
 SKILL_TREE = ROOT / 'db/re/skill_tree.yml'
 ETC_DB = ROOT / 'db/re/item_db_etc.yml'
 ITEM_DB = ROOT / 'db/import/item_db.yml'
+MOB_DB = ROOT / 'db/import/mob_db.yml'
 OBTAINABLE = ROOT / 'portal/src/obtainable.json'
 ITEM_INFO = ROOT / 'client-patch/SystemEN/itemInfo_C.lua'
 UNIQUES_NPC = ROOT / 'npc/custom/uniques.txt'
@@ -893,12 +894,21 @@ def set_drops(text, ids_array, levels_array, drops):
     return text.replace(levels.group(0), 'setarray .%s, ' % levels_array + rows([p[1] for p in pairs], 13, 15, 5) + ';')
 
 
+# Ordinary monsters drop their own unique at 1 to 10 in 10,000. Mini-bosses and ringleaders, who have no Class: Boss
+# either, drop theirs at 70 or more.
+ORDINARY_RATE = 10
+
+
 def write_loot():
     text = LOOT.read_text(encoding='utf-8')
     text = set_drops(text, 'Uniques', 'UniqueMinLevel', [(u.id, u.level) for u in UNIQUES])
     for crafted, arrays in ((False, ('SetItems', 'SetItemMinLevel')), (True, ('CraftedItems', 'CraftedItemLevel'))):
         text = set_drops(text, *arrays, [(p.id, s.level) for s in SETS if s.crafted == crafted for p in s.pieces])
-    exclusive = ''.join('\t.Exclusive[%d] = 1;\t// %s\n' % (u.id, u.name) for u in UNIQUES if u.exclusive)
+    monsters = yaml.safe_load(MOB_DB.read_text(encoding='utf-8'))['Body']
+    common = {drop['Item'] for monster in monsters if monster.get('Class') != 'Boss'
+              for drop in monster.get('Drops') or [] if drop['Rate'] <= ORDINARY_RATE}
+    exclusive = ''.join('\t.Exclusive[%d] = %d;\t// %s\n' % (u.id, 2 if aegis(u.name) in common else 1, u.name)
+                        for u in UNIQUES if u.exclusive)
     text = replace_between(text, '\t// Exclusive uniques, written by deploy/uniques/build.py.\n',
                            '\t// End of exclusive uniques.\n', exclusive)
     LOOT.write_text(text, encoding='utf-8', newline='\n')
@@ -1221,7 +1231,7 @@ def write_browser(items, pairs):
     each piece."""
     called = lambda jobs: [in_words(job_names({'Jobs': {job}}, 1)) for job in audit.JOBS if job in jobs]
     levels = {**hand_written_levels(), **{u.id: u.level for u in UNIQUES}}
-    exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', LOOT.read_text(encoding='utf-8'), re.M)}
+    exclusive = {int(n) for n in re.findall(r'^\t\.Exclusive\[(\d+)\] = [12];', LOOT.read_text(encoding='utf-8'), re.M)}
     prices = {name: int(cost) for name, cost in
               re.findall(r'- Item: (\w+)\n        Price: (\d+)\n', CASH.read_text(encoding='utf-8'))}
     names, support, worn, entries = skill_names(), supporters(), wearers(), []

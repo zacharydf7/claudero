@@ -620,9 +620,10 @@ function	script	F_Waypoints	{
 
 //===== Quest rewards ========================================
 
-// F_QuestPool <min level>, <max level>, <set item>, <array>: fills the array with the uniques, or set items, that drop
-// from monsters of <min level> to <max level> (npc/custom/loot.txt), only those the attached player's job can wear when
-// there are any, and returns how many there are.
+// F_QuestPool <min level>, <max level>, <set item>, <array>{, <own>}: fills the array with the uniques, or set items,
+// that drop from monsters of <min level> to <max level> (npc/custom/loot.txt), only those the attached player's job can
+// wear when there are any, and returns how many there are. With <own> true, that includes the uniques that drop only
+// from their own monster, if it's an ordinary one.
 function	script	F_QuestPool	{
 	// Looping over every unique or set item can take more jumps than one script run allows (check_gotocount in
 	// conf/script_athena.conf). F_QuestRoom lifts the limit too, but not every caller runs it first.
@@ -639,9 +640,8 @@ function	script	F_QuestPool	{
 			.@item = getelementofarray(getvariableofnpc(.Uniques, "Loot"), .@i);
 			.@level = getelementofarray(getvariableofnpc(.UniqueMinLevel, "Loot"), .@i);
 		}
-		// Exclusive uniques drop only from their own monsters.
-		if (.@level < getarg(0) || .@level > getarg(1)
-			|| getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item))
+		.@own = getelementofarray(getvariableofnpc(.Exclusive, "Loot"), .@item);
+		if (.@level < getarg(0) || .@level > getarg(1) || .@own == 1 || (.@own && !getarg(4, false)))
 			continue;
 		.@eligible[getarraysize(.@eligible)] = .@item;
 		if (canwear(.@item))
@@ -688,15 +688,15 @@ function	script	F_QuestReward	{
 }
 
 // F_QuestChoice <quest>, <min level>, <max level>: like F_QuestReward, but the attached player picks one of three
-// uniques. It's always the same three for that quest, account and job, so closing the window and asking again brings no
-// others. Like F_QuestReward it comes before any other item and after F_QuestRoom. Returns false if they'd rather think
-// about it.
+// uniques, among them those that only a certain ordinary monster drops. It's always the same three for that quest,
+// account and job, so closing the window and asking again brings no others. Like F_QuestReward it comes before any other
+// item and after F_QuestRoom. Returns false if they'd rather think about it.
 function	script	F_QuestChoice	{
 	if (#QuestReward[getarg(0)]) {
 		mes "^777777(Another of your characters has already been given this quest's unique.)^000000";
 		return true;
 	}
-	.@n = callfunc("F_QuestPool", getarg(1), getarg(2), false, .@pool);
+	.@n = callfunc("F_QuestPool", getarg(1), getarg(2), false, .@pool, true);
 	.@seed = getcharid(3) % 9973 * 31 + getarg(0);
 	while (.@n && getarraysize(.@choice) < 3) {
 		.@k = .@seed % .@n;

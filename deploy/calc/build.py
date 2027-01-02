@@ -518,7 +518,7 @@ def loot(aegis_ids):
     Refiner's and the Shard Broker's settings, the Venture chase uniques, the Ventures' bosses, and the Cash Shop's
     prices."""
     settings, init = script_settings('npc/custom/loot.txt')
-    exclusive = sorted(int(item) for item in re.findall(r'^\t\.Exclusive\[(\d+)\] = 1;', init, re.M))
+    exclusive = sorted(int(item) for item in re.findall(r'^\t\.Exclusive\[(\d+)\] = [12];', init, re.M))
     spec = importlib.util.spec_from_file_location('unique_spec', ROOT / 'deploy/uniques/spec.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
