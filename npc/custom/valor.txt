@@ -1,13 +1,14 @@
 //===== Valor ================================================
-//= What somebody has who doesn't stop, in the Allfather's Temple ($@ValorMaps$; temple.txt, whose script runs it with
-//= F_ValorSecond, #350): every kill within $@ValorLasts seconds of the last one gives a Valor, up to $@ValorMost, and each is 2%
-//= more damage (SC_VALOR). With all ten they're Chosen for a while (SC_CHOSEN): another 15%, nothing takes their Valor,
-//= and everything close by comes for them. When it's over, it leaves them a Valor Token.
+//= What somebody has who doesn't stop, in the Allfather's Temple (temple.txt, #350) and the Hall of the Slain
+//= (hall_of_the_slain.txt, #351), the maps in $@ValorMaps$, whose scripts run it with F_ValorSecond: every kill within
+//= $@ValorLasts seconds of the last one gives a Valor, up to $@ValorMost, and each is 2% more damage (SC_VALOR). With
+//= all ten they're Chosen for a while (SC_CHOSEN): another 15%, nothing takes their Valor, and everything close by
+//= comes for them. When it's over, it leaves them a Valor Token.
 //============================================================
 
 -	script	Valor	-1,{
 OnInit:
-	setarray $@ValorMaps$, "a5_tem01", "a5_tem02", "a5_tem03";
+	setarray $@ValorMaps$, "a5_tem01", "a5_tem02", "a5_tem03", "a5_dun04";
 	$@ValorLasts = 10;
 	$@ValorMost = 10;
 	$@ChosenFor = 20;
@@ -16,7 +17,7 @@ OnInit:
 // The attached player drinks Einherjar Mead (60933): five Valor at once, and it's only used up where there is any.
 OnMead:
 	if (inarray($@ValorMaps$, strcharinfo(3)) < 0) {
-		dispbottom "Einherjar Mead: it only does something in the Allfather's Temple.", 0xFFAA66;
+		dispbottom "Einherjar Mead: it only does something in the Allfather's Temple and the Hall of the Slain.", 0xFFAA66;
 		end;
 	}
 	if (@chosen) {
@@ -107,6 +108,8 @@ function	script	F_ChosenCall	{
 			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
 				continue;
 		}
+		if (.@mob[UMOB_MOBID] == 31046 && .@m$ == "a5_dun04")	// the Honor Guard fights one at a time
+			continue;
 		unitattack .@gids[.@i], .@me;
 	}
 	return;

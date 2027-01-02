@@ -1,0 +1,610 @@
+//===== The Hall of the Slain ================================
+//= What happens in the Hall of the Slain (a5_dun04, act5.txt, #351): ten Knights stand along the carpet, and each of
+//= them fights alone for as long as nobody breaks that rule. While one of them stands, nothing reaches the Valkyrie
+//= Queen. She fights with what the mountain below her is made of: Valor (valor.txt), a storm (F_Static in
+//= windscar.txt), the cold (warmth.txt), and then she chooses. The quests are in einherjar_people.txt, and the
+//= monsters' big blows in act4_blows.txt.
+//============================================================
+
+-	script	Slain	-1,{
+OnInit:
+	.Map$ = "a5_dun04";
+	// Where the ten stand, and for how many seconds their places stay empty
+	setarray .PostX, 43, 54, 43, 54, 43, 54, 43, 54, 43, 54;
+	setarray .PostY, 17, 17, 22, 22, 27, 27, 37, 37, 42, 42;
+	.GuardRests = 60;
+	// Her place, and how far she goes from it
+	.HomeX = 48;
+	.HomeY = 54;
+	.Strays = 16;
+	// Valor: how much of a blow she feels in percent while nobody's Chosen
+	.Sworn = 50;
+	// Storm: how much she feels while she stands under a cloud, and where the two go
+	.Charged = 130;
+	setarray .SkyX, 32, 48, 64, 48, 24, 72;
+	setarray .SkyY, 46, 42, 46, 58, 52, 52;
+	.BoltEvery = 5;
+	// Winter: her fires, how often her wing comes down and one goes out, and how much Warmth that takes
+	setarray .FireX, 36, 60, 36, 60;
+	setarray .FireY, 47, 47, 61, 61;
+	.Lit = 30878;	// LIT_BRAZIER
+	.Cold = 30879;	// COLD_BRAZIER
+	.FireReach = 4;
+	.WingEvery = 12;
+	.SnuffEvery = 20;
+	.WingTakes = 30;
+	// The Choosing: her runes, how often she chooses, how many seconds somebody has, how often spears come down, and
+	// after how long it all comes twice as fast
+	setarray .RuneX, 34, 62, 48, 40;
+	setarray .RuneY, 53, 53, 43, 63;
+	.ChoosesEvery = 10;
+	.ChoiceLasts = 4;
+	.SpearsEvery = 7;
+	.PatienceIs = 180;
+	callsub S_Posts;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!.Phase && !getmapusers(.Map$))
+		end;
+	callsub S_Guard;
+	callsub S_Queen;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player.
+S_Player:
+	@templeseen = .Now;	// Valor comes along from the temple, and goes back with them
+	callfunc "F_ValorSecond";
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (.Phase == 2) {
+		for (.@k = 0; .@k < 2; .@k++)
+			if (distance(.@x, .@y, .CloudX[.@k], .CloudY[.@k]) <= 4)
+				.@under = true;
+		if (.@under)
+			callfunc "F_Static", 1;
+	} else if (.Phase == 3) {
+		@rimeseen = .Now;
+		callfunc "F_Cold", 1, callsub(S_ByFire, .@x, .@y);
+	}
+	if (.Phase && .Phase < 4)
+		callfunc "F_Blow", .Queen;	// before anybody else here, or they'd take every turn from her
+	.@n = getareaunits(BL_MOB, .Map$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == .Queen)
+			continue;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		callfunc "F_Blow", .@gids[.@i];
+	}
+	if (.Queen && !.Phase && .Standing && .Now % 10 == 0 && distance(.@x, .@y, .HomeX, .HomeY) <= 12)
+		dispbottom "While one of her ten Knights stands, nothing reaches the Queen. " + .Standing + " left.", 0xFFAA66;
+	return;
+
+// S_ByFire(<x>, <y>): whether one of her fires burns within reach of the point
+S_ByFire:
+	for (.@k = 0; .@k < 4; .@k++)
+		if (.Burns[.@k] && distance(getarg(0), getarg(1), .FireX[.@k], .FireY[.@k]) <= .FireReach)
+			return true;
+	return false;
+
+//===== The ten ==============================================
+// S_Posts: all ten are in their places. They leave everybody alone until somebody hits one.
+S_Posts:
+	deletearray .Guard[0];
+	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
+		monster .Map$, .PostX[.@k], .PostY[.@k], "Honor Guard", 31046, 1;
+		.Guard[.@k] = $@mobid[0];
+		callsub S_AtEase, .@k;
+	}
+	.Standing = getarraysize(.PostX);
+	.Duel = .Broken = .GuardBack = 0;
+	return;
+
+S_AtEase:
+	setunitdata .Guard[getarg(0)], UMOB_MODE, MD_CANATTACK | MD_CANMOVE | MD_NORANDOMWALK;
+	return;
+
+// S_Guard: a second of the ten. .Duel is who's fighting, and .Broken is set once somebody has hit a second one: then
+// they all come, and none of it counts as a duel.
+S_Guard:
+	if (!.Standing) {
+		if (!.GuardBack) {
+			.GuardBack = .Now + .GuardRests;
+			mapannounce .Map$, "All ten are down. " + (.Queen ? "The Queen looks up." : "The throne's empty."), bc_map,
+				0xFFE0A0;
+		} else if (.Now >= .GuardBack && !.Phase) {
+			// They're back once the Queen has fallen, or as soon as somebody here needs them for The Honor Guard.
+			.@back = !.Queen;
+			.@n = getmapunits(BL_PC, .Map$, .@aids);
+			for (.@i = 0; .@i < .@n; .@i++) {
+				.@cid = convertpcinfo(.@aids[.@i], CPC_CHAR);
+				if (isbegin_quest(95073, .@cid) == 1 && getvar(A5Duels, .@cid) < 6)
+					.@back = true;
+			}
+			if (.@back)
+				callsub S_Posts;
+		}
+		return;
+	}
+	.Standing = 0;
+	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
+		if (!callfunc("F_Alive", .Guard[.@k]))
+			continue;
+		.Standing++;
+		getunitdata .Guard[.@k], .@mob;
+		if (!.@mob[UMOB_TARGETID]) {
+			// Nobody's fighting it anymore: back to its place, as good as new
+			if (.@mob[UMOB_HP] < .@mob[UMOB_MAXHP] ||
+				distance(.@mob[UMOB_X], .@mob[UMOB_Y], .PostX[.@k], .PostY[.@k]) > 1)
+				.@idle[.@idles++] = .@k;
+			continue;
+		}
+		.@busy++;
+		if (getunittype(.@mob[UMOB_TARGETID]) == BL_PC)
+			.@foe = .@mob[UMOB_TARGETID];
+		if (!.Duel)
+			.Duel = .Guard[.@k];
+		else if (.Duel != .Guard[.@k] && !.Broken && callfunc("F_Alive", .Duel))
+			.@breaks = true;
+	}
+	if (!.@busy) {
+		.Duel = .Broken = 0;
+		for (.@i = 0; .@i < .@idles; .@i++) {
+			.@k = .@idle[.@i];
+			getunitdata .Guard[.@k], .@mob;
+			setunitdata .Guard[.@k], UMOB_HP, .@mob[UMOB_MAXHP] + 0;
+			unitwarp .Guard[.@k], .Map$, .PostX[.@k], .PostY[.@k];
+			callsub S_AtEase, .@k;
+		}
+		return;
+	}
+	if (.Duel && !callfunc("F_Alive", .Duel))
+		.Duel = 0;
+	if (!.@breaks)
+		return;
+	.Broken = true;
+	mapannounce .Map$, "That was two at once. They don't stand for that: here they all come.", bc_map, 0xFFAA66;
+	for (.@k = 0; .@k < getarraysize(.PostX); .@k++) {
+		if (!callfunc("F_Alive", .Guard[.@k]))
+			continue;
+		setunitdata .Guard[.@k], UMOB_MODE, getmonsterinfo(31046, MOB_MODE);
+		if (.@foe)
+			unitattack .Guard[.@k], .@foe;
+	}
+	return;
+
+//===== The Valkyrie Queen ===================================
+// S_Queen: a second of her. .Phase is 1 Valor, 2 Storm, 3 Winter and 4 The Choosing, and nothing takes her from one
+// past the end of the next. She waits, untouched, for as long as one of the ten stands.
+S_Queen:
+	.@last = .Queen;
+	.Queen = callfunc("F_Boss", .Map$, 31055, .@last);
+	if (.Queen)
+		getunitdata .Queen, .@it;
+	if (.Queen != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		callsub S_Over;
+		.Waits = 0;
+	}
+	if (.@it[UMOB_HP] <= 0) {
+		.Queen = 0;
+		return;
+	}
+	if (.Queen != .@last)
+		setunitdata .Queen, UMOB_HPMARK, .@it[UMOB_MAXHP] / 4 * 3;
+	if (!.Phase && !.@it[UMOB_EXPRATE] && !.@it[UMOB_TARGETID] && .Now % 5 == 0) {
+		if (callfunc("F_Spare", .Map$, 31055, "F_NeedsQueen")) {
+			removemonster .Queen;
+			return;
+		}
+	}
+	if (.Standing && !.Phase) {
+		if (!.Waits) {
+			.Waits = true;
+			callfunc "F_BossHold", .Queen;
+			setunitdata .Queen, UMOB_DMGIMMUNE, 1;
+		}
+		return;
+	}
+	if (.Waits) {
+		.Waits = false;
+		setunitdata .Queen, UMOB_DMGIMMUNE, 0;
+		setunitdata .Queen, UMOB_MODE, getmonsterinfo(31055, MOB_MODE);
+	}
+	if (callfunc("F_Living", .Map$, .HomeX, .HomeY, 26))
+		.FoughtAt = .Now;
+	if (.Phase && .Now > .FoughtAt + 15) {
+		// They're all down, or gone for longer than a Fly Wing takes: she's as good as new, and it starts over.
+		callfunc "F_BroodLeft", .Queen, true;
+		callsub S_Over;
+		setunitdata .Queen, UMOB_HP, .@it[UMOB_MAXHP] + 0;
+		setunitdata .Queen, UMOB_HPMARK, .@it[UMOB_MAXHP] / 4 * 3;
+		setunitdata .Queen, UMOB_MODE, getmonsterinfo(31055, MOB_MODE);
+		unitwarp .Queen, .Map$, .HomeX, .HomeY;
+		return;
+	}
+	if (.Phase != 4) {
+		if (callfunc("F_BossHome", .Queen, .Map$, .HomeX, .HomeY, .Strays))
+			return;
+	}
+	if (!.Phase) {
+		if (.@it[UMOB_TARGETID])
+			callsub S_Begins, 1, .@it[UMOB_MAXHP];
+		return;
+	}
+	if (.Phase < 4 && .@it[UMOB_HP] <= .@it[UMOB_MAXHP] / 4 * (4 - .Phase) + 1) {
+		callsub S_Begins, .Phase + 1, .@it[UMOB_MAXHP];
+		return;
+	}
+	switch (.Phase) {
+	case 1:
+		callsub S_Valor, .@it[UMOB_X], .@it[UMOB_Y];
+		break;
+	case 2:
+		callsub S_Storm, .@it[UMOB_X], .@it[UMOB_Y];
+		break;
+	case 3:
+		callsub S_Winter, .@it[UMOB_X], .@it[UMOB_Y];
+		break;
+	case 4:
+		callsub S_Choosing;
+		break;
+	}
+	return;
+
+// S_Begins <phase>, <her Max HP>
+S_Begins:
+	callsub S_Clear;
+	.Phase = getarg(0);
+	.Began = .Now;
+	setunitdata .Queen, UMOB_DAMAGETAKEN, 100;
+	setunitdata .Queen, UMOB_HPMARK, getarg(1) / 4 * (4 - .Phase);
+	switch (.Phase) {
+	case 1:
+		.Fell = 0;
+		.ThrallsAt = .Now + 2;
+		setunitdata .Queen, UMOB_DAMAGETAKEN, .Sworn;
+		.@says$ = "You're not on my list. Who let you in?";
+		.@tip$ = "She's sworn in. Until somebody here is Chosen, she only takes half damage. Her Thralls fall fast.";
+		break;
+	case 2:
+		.BoltAt = .Now + 4;
+		for (.@k = 0; .@k < 2; .@k++) {
+			.CloudX[.@k] = .SkyX[.@k * 2];
+			.CloudY[.@k] = .SkyY[.@k * 2];
+			movenpc "Thunderhead#eh" + .@k, .CloudX[.@k], .CloudY[.@k];
+			cloakoffnpc "Thunderhead#eh" + .@k;
+		}
+		soundeffectall "thunder.wav", 0, .Map$;
+		.@says$ = "Then let it rain.";
+		.@tip$ = "Two thunderheads. Under one you pick up Static, and lightning strikes. She takes 30% more damage " +
+			"under one.";
+		break;
+	case 3:
+		.WingAt = .Now + 8;
+		.SnuffAt = .Now + .SnuffEvery;
+		for (.@k = 0; .@k < 4; .@k++) {
+			cloakoffnpc "Her Fire#eh" + .@k;
+			callsub S_Fire, .@k, true;
+		}
+		.@says$ = "Cold, isn't it? I let him off his chain. I was told to.";
+		.@tip$ = "Winter. Stay by her fires, or you lose your Warmth. She puts them out: click one to light it again.";
+		break;
+	case 4:
+		.ChoosesAt = .Now + 4;
+		.SpearsAt = .Now + 7;
+		callfunc "F_BossHold", .Queen;
+		unitslide .Queen, .HomeX, .HomeY + 4;
+		specialeffect EF_ANGEL3, AREA, .Queen;
+		.@says$ = "I have it in writing. ALL of you.";
+		.@tip$ = "She chooses. Whoever she points at has " + .ChoiceLasts + " seconds to get to the rune that lights " +
+			"up.";
+		break;
+	}
+	unittalk .Queen, getunitname(.Queen) + " : " + .@says$;
+	mapannounce .Map$, .@tip$, bc_map, 0xFFE0A0;
+	return;
+
+// S_Valor <x>, <y>: her Thralls are what somebody gets Chosen with.
+S_Valor:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (@chosen && Hp > 0)
+			.@chosen = true;
+		detachrid;
+	}
+	setunitdata .Queen, UMOB_DAMAGETAKEN, .@chosen ? 100 : .Sworn;
+	if (.Now < .ThrallsAt || callfunc("F_BroodLeft", .Queen) > 2)
+		return;
+	.ThrallsAt = .Now + 6;
+	callfunc "F_BroodCall", .Queen, .Map$, 31042, 4, callfunc("F_Living", .Map$, getarg(0), getarg(1), 16);
+	for (.@i = 0; .@i < 4; .@i++)
+		callfunc "F_Lesser", $@mobid[.@i], 15;
+	return;
+
+// S_Storm <x>, <y>: the clouds drift, and lightning comes down under each of them.
+S_Storm:
+	for (.@k = 0; .@k < 2; .@k++) {
+		getmapxy .@m$, .CloudX[.@k], .CloudY[.@k], BL_NPC, "Thunderhead#eh" + .@k;
+		lightground getnpcid(0, "Thunderhead#eh" + .@k), .CloudX[.@k], .CloudY[.@k], 4;
+		if (distance(getarg(0), getarg(1), .CloudX[.@k], .CloudY[.@k]) <= 4)
+			.@under = true;
+		if (.CloudX[.@k] == .ToX[.@k] && .CloudY[.@k] == .ToY[.@k] || .Now % 8 == .@k) {
+			.@i = rand(getarraysize(.SkyX));
+			.ToX[.@k] = .SkyX[.@i];
+			.ToY[.@k] = .SkyY[.@i];
+			npcwalkto .ToX[.@k], .ToY[.@k], "Thunderhead#eh" + .@k;
+		}
+	}
+	setunitdata .Queen, UMOB_DAMAGETAKEN, .@under ? .Charged : 100;
+	if (.Now < .BoltAt)
+		return;
+	.BoltAt = .Now + .BoltEvery;
+	for (.@k = 0; .@k < 2; .@k++)
+		donpcevent "Bolt#eh" + .@k + "::OnBolt";
+	return;
+
+// S_Winter <x>, <y>: her wing takes the Warmth of everybody who isn't by a fire, and every so often she puts one out.
+S_Winter:
+	if (.WingLands) {
+		if (.Now < .WingLands)
+			return;
+		.WingLands = 0;
+		specialeffect EF_FROSTDIVER2, AREA, .Queen;
+		.@n = getareaunits(BL_PC, .Map$, getarg(0) - 16, getarg(1) - 16, getarg(0) + 16, getarg(1) + 16, .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (callsub(S_ByFire, .@x, .@y))
+				continue;
+			callfunc "F_Struck", .@aids[.@i], 8, "Her wing went over you, and it took " + .WingTakes + " Warmth. " +
+				"When she spreads it, get to a fire that burns.";
+			if (attachrid(.@aids[.@i])) {
+				callfunc "F_LoseWarmth", .WingTakes;
+				detachrid;
+			}
+		}
+		return;
+	}
+	if (.Now >= .SnuffAt) {
+		.SnuffAt = .Now + .SnuffEvery;
+		.@from = rand(4);
+		for (.@i = 0; .@i < 4; .@i++) {
+			.@k = (.@from + .@i) % 4;
+			if (!.Burns[.@k])
+				continue;
+			callsub S_Fire, .@k, false;
+			unittalk .Queen, "*closes her hand, and a fire goes out*";
+			break;
+		}
+	} else if (.Now >= .WingAt) {
+		.WingAt = .Now + .WingEvery;
+		.WingLands = .Now + 2;
+		specialeffect EF_LORD, AREA, .Queen;
+		unittalk .Queen, "*spreads one wing, and there's frost on it*";
+	}
+	return;
+
+// S_Fire <fire>, <burns>
+S_Fire:
+	.Burns[getarg(0)] = getarg(1);
+	setnpcdisplay "Her Fire#eh" + getarg(0), getarg(1) ? .Lit : .Cold;
+	if (getarg(1))
+		lightground getnpcid(0, "Her Fire#eh" + getarg(0)), .FireX[getarg(0)], .FireY[getarg(0)], .FireReach;
+	else
+		lightground getnpcid(0, "Her Fire#eh" + getarg(0));
+	return;
+
+// Somebody lights one of her fires again (@herfire).
+OnFire:
+	if (.Phase != 3 || .Burns[@herfire])
+		end;
+	callsub S_Fire, @herfire, true;
+	specialeffect EF_FIREHIT, AREA, "Her Fire#eh" + @herfire;
+	end;
+
+// S_Choosing: she points at somebody, and one of her runes lights up for them (.ChosenOne, until .ChoiceEnds). Spears
+// come down where people stand. She loses her patience after a while.
+S_Choosing:
+	.@fast = .Now > .Began + .PatienceIs;
+	if (.ChosenOne && .Now >= .ChoiceEnds) {
+		getmapxy .@m$, .@x, .@y, BL_PC, .ChosenOne;
+		if (.@m$ == .Map$ && distance(.@x, .@y, .RuneX[.Rune], .RuneY[.Rune]) > 2)
+			callfunc "F_Struck", .ChosenOne, 25, "She chose you, and you weren't on the rune. When she points at you, " +
+				"get to the one that lights up.";
+		if (playerattached())
+			detachrid;
+		callsub S_Chosen;
+	}
+	if (.Now >= .ChoosesAt) {
+		.ChoosesAt = .Now + (.@fast ? .ChoosesEvery / 2 : .ChoosesEvery);
+		// Somebody else than last time, if there's anybody
+		for (.@i = 0; .@i < 4; .@i++) {
+			.@aid = callfunc("F_Living", .Map$, .HomeX, .HomeY, 26);
+			if (.@aid != .LastChosen)
+				break;
+		}
+		if (!.@aid)
+			return;
+		.LastChosen = .ChosenOne = .@aid;
+		.ChoiceEnds = .Now + .ChoiceLasts;
+		getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+		for (.@i = 0; .@i < 8; .@i++) {
+			.Rune = rand(4);
+			if (distance(.@x, .@y, .RuneX[.Rune], .RuneY[.Rune]) > 6)
+				break;
+		}
+		lightground getnpcid(0, "Choice#eh"), .RuneX[.Rune], .RuneY[.Rune], 2;
+		if (attachrid(.@aid)) {
+			.@name$ = strcharinfo(0);
+			specialeffect2 EF_LOCKON;
+			viewpoint 1, .RuneX[.Rune], .RuneY[.Rune], 839, 0xFFE0A0;
+			detachrid;
+		}
+		unittalk .Queen, getunitname(.Queen) + " : " + .@name$ + ".";
+		return;
+	}
+	if (.Now < .SpearsAt)
+		return;
+	.SpearsAt = .Now + (.@fast ? .SpearsEvery / 2 : .SpearsEvery);
+	donpcevent "Spears#eh0::OnSpears";
+	return;
+
+// S_Chosen: the choice is over, and the rune is dark again.
+S_Chosen:
+	lightground getnpcid(0, "Choice#eh");
+	if (.ChosenOne && attachrid(.ChosenOne)) {
+		viewpoint 2, .RuneX[.Rune], .RuneY[.Rune], 839, 0xFFE0A0;
+		detachrid;
+	}
+	.ChosenOne = 0;
+	return;
+
+// S_Clear: what belongs to one part of the fight is gone.
+S_Clear:
+	for (.@k = 0; .@k < 2; .@k++) {
+		cloakonnpc "Thunderhead#eh" + .@k;
+		lightground getnpcid(0, "Thunderhead#eh" + .@k);
+	}
+	for (.@k = 0; .@k < 4; .@k++) {
+		.Burns[.@k] = 0;
+		lightground getnpcid(0, "Her Fire#eh" + .@k);
+		cloakonnpc "Her Fire#eh" + .@k;
+	}
+	callsub S_Chosen;
+	.WingLands = 0;
+	if (.Phase != 3)
+		return;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		callfunc "F_OutOfTheCold";
+		detachrid;
+	}
+	return;
+
+// S_Over: the fight's over, whoever won it.
+S_Over:
+	callsub S_Clear;
+	.Phase = 0;
+	return;
+
+OnPCDieEvent:
+	if (strcharinfo(3) == .Map$ && .Phase)
+		.Fell = 1;
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	if (gettimetick(2) > @templeseen + 15)
+		callfunc "F_NoValor";
+	if (gettimetick(2) > @rimeseen + 15)	// whoever fell in her winter comes back in warm
+		callfunc "F_OutOfTheCold";
+	callfunc "F_ForgeMarks";
+	end;
+}
+
+// Her two thunderheads. Nobody can click one (STORM_CLOUD_LOOK in src/map/storm.hpp).
+a5_dun04,1,1,4	script	Thunderhead#eh0	30981,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a5_dun04,1,1,4	duplicate(Thunderhead#eh0)	Thunderhead#eh1	30981
+
+// Where lightning comes down under each of them, on whoever's there
+a5_dun04,1,1,0	script	Bolt#eh0	HIDDEN_NPC,{
+	end;
+
+OnBolt:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	.@x = getvariableofnpc(.CloudX[.@k], "Slain");
+	.@y = getvariableofnpc(.CloudY[.@k], "Slain");
+	.@who = callfunc("F_Living", "a5_dun04", .@x, .@y, 4);
+	if (.@who)
+		getmapxy .@m$, .@x, .@y, BL_PC, .@who;
+	movenpc strnpcinfo(0), .@x, .@y;
+	.@queen = getvariableofnpc(.Queen, "Slain");
+	strikeground .@queen, .@x, .@y, 1, 1500, 11;
+	sleep 1500;
+	if (!callfunc("F_Alive", .@queen))
+		end;
+	specialeffect EF_LIGHTBOLT;
+	soundeffectall "thunder.wav", 0, strnpcinfo(4), .@x - 14, .@y - 14, .@x + 14, .@y + 14;
+	end;
+}
+a5_dun04,1,1,0	duplicate(Bolt#eh0)	Bolt#eh1	HIDDEN_NPC
+
+// Her four fires
+a5_dun04,36,47,4	script	Her Fire#eh0	LIT_BRAZIER,{
+	@herfire = atoi(charat(strnpcinfo(2), 2));
+	doevent "Slain::OnFire";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a5_dun04,60,47,4	duplicate(Her Fire#eh0)	Her Fire#eh1	LIT_BRAZIER
+a5_dun04,36,61,4	duplicate(Her Fire#eh0)	Her Fire#eh2	LIT_BRAZIER
+a5_dun04,60,61,4	duplicate(Her Fire#eh0)	Her Fire#eh3	LIT_BRAZIER
+
+// The rune that's lit for whoever she has chosen
+a5_dun04,1,1,0	script	Choice#eh	HIDDEN_NPC,{
+	end;
+}
+
+// The spears that rain where up to three people stand
+a5_dun04,1,1,0	script	Spears#eh0	HIDDEN_NPC,{
+	end;
+
+OnSpears:
+	.@queen = getvariableofnpc(.Queen, "Slain");
+	.@n = callfunc("F_MarkPlayers", "a5_dun04", 48, 54, 26, "Spears#eh", .@x, .@y);
+	for (.@i = 0; .@i < .@n; .@i++)
+		strikeground .@queen, .@x[.@i], .@y[.@i], 1, 1500, 12;
+	sleep 1500;
+	if (!callfunc("F_Alive", .@queen))
+		end;
+	for (.@i = 0; .@i < .@n; .@i++)
+		specialeffect EF_SPEARBMR, AREA, "Spears#eh" + .@i;
+	end;
+}
+a5_dun04,1,1,0	duplicate(Spears#eh0)	Spears#eh1	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(Spears#eh0)	Spears#eh2	HIDDEN_NPC
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_dun04,1,1,0	script	#a5_dun04line0	HIDDEN_NPC,{
+	end;
+}
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04line1	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04line2	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot0	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot1	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot2	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot3	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot4	HIDDEN_NPC
+a5_dun04,1,1,0	duplicate(#a5_dun04line0)	#a5_dun04spot5	HIDDEN_NPC

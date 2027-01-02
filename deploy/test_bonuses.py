@@ -32,7 +32,7 @@ class BonusesTests(unittest.TestCase):
 
     def test_render_should_read_the_collectors_log_when_given_collections_txt(self):
         collections = self.DATA['collections']
-        self.assertEqual(collections['sets'], 36)
+        self.assertEqual(collections['sets'], 37)
         self.assertGreater(collections['uniques'], 0)
         self.assertGreater(collections['setItems'], collections['sets'])
 

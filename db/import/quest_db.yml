@@ -1317,6 +1317,33 @@ Body:
     Title: Behind the Shield
   - Id: 95069
     Title: The Seeing-Stones
+  # The Einherjar Forge and the Hall of the Slain (npc/custom/einherjar_people.txt)
+  - Id: 95070
+    Title: "The Chooser of the Slain: Quench the Crucible"
+  - Id: 95071
+    Title: "The Chooser of the Slain: Break the Anvils"
+  - Id: 95072
+    Title: "The Chooser of the Slain: The Warlord"
+    Targets:
+      - Mob: A5_EINHERJAR_WARLORD
+        Count: 1
+  - Id: 95073
+    Title: "The Chooser of the Slain: The Honor Guard"
+  - Id: 95074
+    Title: "The Chooser of the Slain: The Queen"
+    Targets:
+      - Mob: A5_VALKYRIE_QUEEN
+        Count: 1
+  - Id: 95075
+    Title: "The Chooser of the Slain: An Empty Throne"
+  - Id: 95076
+    Title: Tempered Steel
+  - Id: 95077
+    Title: Hexed
+  - Id: 95078
+    Title: Let Them Rise
+  - Id: 95079
+    Title: Worthy of the Hall
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward

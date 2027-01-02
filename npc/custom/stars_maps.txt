@@ -558,18 +558,20 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[548], 346, 210, 303; setarray $@StarSpotY[548], 147, 335, 233; $@StarSpots[137] = 3;
 	$@StarMaps$[69] = "a5_forge"; $@StarNames$[69] = "Einherjar Forge";
 	$@StarRegion[69] = 5; $@StarHunt[69] = 500; $@StarTier[69] = 3;
-	$@StarMobs$[69] = " 31046 31047 31048 31050 31049 31051 ";
+	$@StarMobs$[69] = " 31046 31048 31050 31049 31051 31047 ";
+	$@StarBosses$[69] = " 31423 ";
+	$@StarQuests$[69] = "95070 95071 95072 95076 95077 95078"; $@StarQuestCount[69] = 6;
 	$@StarChests[69] = 2;
-	setarray $@StarSpotX[552], 127, 251, 26, 38; setarray $@StarSpotY[552], 159, 56, 41, 246; $@StarSpots[138] = 4;
-	setarray $@StarSpotX[556], 159, 134, 131; setarray $@StarSpotY[556], 237, 207, 256; $@StarSpots[139] = 3;
+	setarray $@StarSpotX[552], 148, 34, 254, 57; setarray $@StarSpotY[552], 162, 66, 58, 244; $@StarSpots[138] = 4;
+	setarray $@StarSpotX[556], 152, 119, 158; setarray $@StarSpotY[556], 251, 204, 204; $@StarSpots[139] = 3;
 	$@StarMaps$[70] = "a5_dun04"; $@StarNames$[70] = "Hall of the Slain";
-	$@StarRegion[70] = 5; $@StarHunt[70] = 250; $@StarTier[70] = 3;
-	$@StarMobs$[70] = " 31045 31046 ";
+	$@StarRegion[70] = 5; $@StarHunt[70] = 130; $@StarTier[70] = 3;
+	$@StarMobs$[70] = " 31045 ";
 	$@StarBosses$[70] = " 31055 ";
-	$@StarQuests$[70] = "90404 95008"; $@StarQuestCount[70] = 2;
+	$@StarQuests$[70] = "90404 95008 95073 95074 95075 95079"; $@StarQuestCount[70] = 6;
 	$@StarChests[70] = 2;
-	setarray $@StarSpotX[560], 54, 31, 82, 67; setarray $@StarSpotY[560], 63, 26, 47, 20; $@StarSpots[140] = 4;
-	setarray $@StarSpotX[564], 23, 75, 35; setarray $@StarSpotY[564], 58, 62, 66; $@StarSpots[141] = 3;
+	setarray $@StarSpotX[560], 26, 68, 67, 37; setarray $@StarSpotY[560], 60, 20, 66, 30; $@StarSpots[140] = 4;
+	setarray $@StarSpotX[564], 54, 80, 42; setarray $@StarSpotY[564], 58, 59, 64; $@StarSpots[141] = 3;
 	$@StarMaps$[71] = "xm_fild01"; $@StarNames$[71] = "Lutie Snowfield";
 	$@StarRegion[71] = 6; $@StarHunt[71] = 500; $@StarTier[71] = 2;
 	$@StarMobs$[71] = " 31056 31057 31059 ";
@@ -2501,6 +2503,16 @@ function	script	F_StarData	{
 	$@StarQuestName$[95067] = "Silence the Horns";
 	$@StarQuestName$[95068] = "Behind the Shield";
 	$@StarQuestName$[95069] = "The Seeing-Stones";
+	$@StarQuestName$[95070] = "The Chooser of the Slain: Quench the Crucible";
+	$@StarQuestName$[95071] = "The Chooser of the Slain: Break the Anvils";
+	$@StarQuestName$[95072] = "The Chooser of the Slain: The Warlord";
+	$@StarQuestName$[95073] = "The Chooser of the Slain: The Honor Guard";
+	$@StarQuestName$[95074] = "The Chooser of the Slain: The Queen";
+	$@StarQuestName$[95075] = "The Chooser of the Slain: An Empty Throne";
+	$@StarQuestName$[95076] = "Tempered Steel";
+	$@StarQuestName$[95077] = "Hexed";
+	$@StarQuestName$[95078] = "Let Them Rise";
+	$@StarQuestName$[95079] = "Worthy of the Hall";
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
 	$@StarQuestName$[99003] = "The Blank Half";
@@ -2632,10 +2644,10 @@ a5_tem02,265,385,0	duplicate(StarChest)	Treasure Chest#a5_tem02_0	1324,8,8
 a5_tem02,324,313,0	duplicate(StarChest)	Treasure Chest#a5_tem02_1	1324,8,8
 a5_tem03,328,313,0	duplicate(StarChest)	Treasure Chest#a5_tem03_0	1324,8,8
 a5_tem03,346,147,0	duplicate(StarChest)	Treasure Chest#a5_tem03_1	1324,8,8
-a5_forge,127,159,0	duplicate(StarChest)	Treasure Chest#a5_forge_0	1324,8,8
-a5_forge,159,237,0	duplicate(StarChest)	Treasure Chest#a5_forge_1	1324,8,8
-a5_dun04,54,63,0	duplicate(StarChest)	Treasure Chest#a5_dun04_0	1324,8,8
-a5_dun04,23,58,0	duplicate(StarChest)	Treasure Chest#a5_dun04_1	1324,8,8
+a5_forge,148,162,0	duplicate(StarChest)	Treasure Chest#a5_forge_0	1324,8,8
+a5_forge,152,251,0	duplicate(StarChest)	Treasure Chest#a5_forge_1	1324,8,8
+a5_dun04,26,60,0	duplicate(StarChest)	Treasure Chest#a5_dun04_0	1324,8,8
+a5_dun04,54,58,0	duplicate(StarChest)	Treasure Chest#a5_dun04_1	1324,8,8
 xm_fild01,80,49,0	duplicate(StarChest)	Treasure Chest#xm_fild01_0	1324,8,8
 xm_toy01,14,199,0	duplicate(StarChest)	Treasure Chest#xm_toy01_0	1324,8,8
 xm_toy01,247,142,0	duplicate(StarChest)	Treasure Chest#xm_toy01_1	1324,8,8

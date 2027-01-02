@@ -619,3 +619,35 @@ achievement_tbl[290040] = {
 	reward = { title = 1139 },
 	score = 20
 }
+
+-- The title for The Chooser of the Slain (npc/custom/einherjar_people.txt)
+achievement_tbl[290041] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Einherjar",
+	content = {
+		summary = "You can leave whenever you like. That's the new rule.",
+		details = "Finish The Chooser of the Slain for Sigrun in the Hall of the Slain."
+	},
+	resource = { [1] = { text = "Finish The Chooser of the Slain" } },
+	reward = { title = 1140 },
+	score = 20
+}
+
+-- The title for Worthy of the Hall (npc/custom/einherjar_people.txt)
+achievement_tbl[290042] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Chosen of the Slain",
+	content = {
+		summary = "On your feet the whole time.",
+		details = "Finish Worthy of the Hall for Sigrun in the Hall of the Slain."
+	},
+	resource = { [1] = { text = "Finish Worthy of the Hall" } },
+	reward = { title = 1141 },
+	score = 20
+}

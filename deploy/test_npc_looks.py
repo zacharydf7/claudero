@@ -42,6 +42,18 @@ class NpcLookTests(unittest.TestCase):
 
         self.assertEqual({look: where for look, where in used_looks().items() if server[look] != client.get(look)}, {})
 
+    def test_npc_looks_should_be_names_the_server_knows_when_given_every_custom_npc(self):
+        # An NPC with a look the server doesn't know is invisible. Monsters' names, our own sprites' too, are looks.
+        known = {name.removeprefix('JT_') for name in server_looks()}
+        for path in ('db/re/mob_db.yml', 'db/import/mob_db.yml'):
+            known |= set(re.findall(r'^    AegisName: (\w+)', (ROOT / path).read_text(encoding='utf-8'), re.M))
+        headers = re.compile(r'^(?!//)[^\t\n]+\t(?:script|shop|duplicate\([^)\n]*\))\t[^\t\n]+\t([A-Za-z\d]\w*)', re.M)
+        unknown = {(path.name, look) for path in (ROOT / 'npc/custom').rglob('*.txt')
+                   for look in headers.findall(path.read_text(encoding='utf-8', errors='replace'))
+                   if not look.isdigit() and look not in known}
+
+        self.assertEqual(unknown, set())
+
     @unittest.skipUnless(CLIENT.is_dir(), 'needs the game client')
     def test_npc_looks_should_have_their_sprite_in_the_client_when_given_every_custom_npc(self):
         client = Client(CLIENT)

@@ -25,7 +25,7 @@
  "weaknesses": [
   "You fight in the middle of the pack, and a revolver takes both hands, so there's no shield. HP matters as much as damage.",
   "Until you find a {item:63793}, SP holds you back. {skill:516} costs 50 SP, and in Act 1 mana potions cost more than the monsters pay. So there you spin for groups and shoot the rest, for about 12 kills a minute.",
-  "The {monster:31055} at the end of Act 5 is the hardest fight of the build. At level 99 she kills you every time.",
+  "The {monster:31055} at the end of Act 5 is the hardest fight of the build. Leave her alone until you're level 105.",
   "Bullets are Neutral, and Ghost monsters take less damage from Neutral attacks. Use an Elemental Converter before you fight them."
  ],
  "statsWhy": {
@@ -1081,15 +1081,15 @@
     },
     {
      "levels": [99, 105],
-     "where": "{map:a5_dun04}",
-     "goal": "Hunt the {map:a5_dun04}'s guards until level 105. All your points go into VIT and AGI.",
-     "why": "The extra levels and VIT let you live through the {monster:31055}'s big hit, which does up to 18,000 damage."
+     "where": "{map:a5_forge}",
+     "goal": "Hunt in the {map:a5_forge} until level 105. All your points go into VIT and AGI.",
+     "why": "More than 160 monsters stand close together here. The extra levels and VIT are for the {monster:31055}'s ordinary hits. The ones she announces take up to a quarter of your HP, however much you have."
     },
     {
      "levels": [105, 106],
      "where": "{map:a5_dun04}",
-     "goal": "Do the Skyward Seer's four quests in Skyreach, one after another: {monster:31052}, {monster:31053}, the {monster:31054} and the {monster:31055}. Take each quest before the fight, and go back to her after it. For the Queen, load plain {item:13200}s and bring 30 {item:60012}s and 20 mana potions.",
-     "why": "At level 104, in the set of the previous stage, our test character beat her five times out of five in 14 seconds, but often with very little HP left. With the easier pieces it was two out of five. {item:13201}s make it much worse, because she's Holy. If you lose, gain two more levels. Handing in the last quest opens Emberfall and every area after it.",
+     "goal": "Do the Skyward Seer's four quests in Skyreach, one after another: {monster:31052}, {monster:31053}, the {monster:31054} and the {monster:31055}. Take each quest before the fight, and go back to her after it. For the Queen, load plain {item:13200}s and bring 30 {item:60012}s and 20 mana potions. Her ten Knights have to fall first, and then she fights [in four parts](/guide/einherjar).",
+     "why": "Each part has something to step out of or stand by, so this is about watching the floor, not about damage. Don't load {item:13201}s: she's Holy, and they barely hurt her. If you lose, gain two more levels. Handing in the last quest opens Emberfall and every area after it.",
      "upgrade": "Emberfall, re-forging",
      "spike": true
     },

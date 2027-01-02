@@ -14683,6 +14683,64 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Einherjar Forge (npc/custom/einherjar.txt, #351): what goes on its anvils, and what its monsters leave, which
+  # Sigrun works
+  - Id: 60941
+    AegisName: Forge_Slag
+    Name: Forge Slag
+    Type: Etc
+    Buy: 300
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60942
+    AegisName: Tempered_Ingot
+    Name: Tempered Ingot
+    Type: Etc
+    Buy: 2500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60943
+    AegisName: Warlords_Signet
+    Name: Warlord's Signet
+    Type: Etc
+    Buy: 8000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60944
+    AegisName: Valkyrie_Crownfeather
+    Name: Valkyrie Crownfeather
+    Type: Etc
+    Buy: 10000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60945
+    AegisName: Einherjar_Plate
+    Name: Einherjar Plate
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60946
+    AegisName: Smiths_Hammerhead
+    Name: Smith's Hammerhead
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60947
+    AegisName: Hex_Thread
+    Name: Hex Thread
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14838,6 +14896,21 @@ Body:
     Script: |
       bonus bInt,3;
       bonus bUseSPrate,-5;
+  # The Hall of the Slain (npc/custom/hall_of_the_slain.txt, #351)
+  - Id: 63605
+    AegisName: Valkyrie_Queen_Card
+    Name: Valkyrie Queen Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAtkRate,5;
+      bonus bMatkRate,5;
+      bonus bMaxHPrate,6;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -44881,6 +44954,190 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61884
+    AegisName: Ottars_Apron
+    Name: Ottar's Apron
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      bonus2 bSubEle,Ele_Fire,12;
+      .@tempers = min(10,getequiprefinerycnt(EQI_HAND_R)); bonus bAtkRate,.@tempers; bonus bMatkRate,.@tempers;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61885
+    AegisName: Hexbreaker_Ring
+    Name: Hexbreaker Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Sleep,5000;
+      bonus5 bAutoSpellWhenHit,"MG_SOULSTRIKE",7,120,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61886
+    AegisName: Doorkeepers_Ring
+    Name: Doorkeeper's Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61887
+    AegisName: The_Key_Under_the_Mat
+    Name: The Key Under the Mat
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bAspdRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61888
+    AegisName: The_Gap_in_the_Ranks
+    Name: The Gap in the Ranks
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61888; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61889
+    AegisName: The_Choosers_Crown
+    Name: The Chooser's Crown
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1057
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3; bonus bDex,3;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61890
+    AegisName: Slagthrower
+    Name: Slagthrower
+    Type: Weapon
+    SubType: Grenade
+    Buy: 230000
+    Weight: 1250
+    Attack: 280
+    Range: 9
+    Slots: 1
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddSize,Size_Medium,10;
+      bonus3 bAutoSpell,"GS_SPREADATTACK",7,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61891
+    AegisName: Mind_the_Circle
+    Name: Mind the Circle
+    Type: Weapon
+    SubType: 2hStaff
+    Buy: 20
+    Weight: 1400
+    Attack: 120
+    MagicAttack: 215
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bAgi,2;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -48160,6 +48417,79 @@ Body:
       .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62313) && !isequipped(62314)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62316
+    AegisName: Einherjar_Breastplate
+    Name: Einherjar Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62317
+    AegisName: Einherjar_Greaves
+    Name: Einherjar Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62318
+    AegisName: Einherjar_Mantle
+    Name: Einherjar Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Demon,6; bonus2 bSubRace,RC_DemiHuman,6;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316) && !isequipped(62317)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -104588,6 +104918,530 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688841
+    AegisName: Ottars_Apron_S1
+    Original: Ottars_Apron
+    Name: Ottar's Apron
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      bonus2 bSubEle,Ele_Fire,12;
+      .@tempers = min(10,getequiprefinerycnt(EQI_HAND_R)); bonus bAtkRate,.@tempers; bonus bMatkRate,.@tempers;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688842
+    AegisName: Ottars_Apron_S2
+    Original: Ottars_Apron
+    Name: Ottar's Apron
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      bonus2 bSubEle,Ele_Fire,12;
+      .@tempers = min(10,getequiprefinerycnt(EQI_HAND_R)); bonus bAtkRate,.@tempers; bonus bMatkRate,.@tempers;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688843
+    AegisName: Ottars_Apron_S3
+    Original: Ottars_Apron
+    Name: Ottar's Apron
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      bonus2 bSubEle,Ele_Fire,12;
+      .@tempers = min(10,getequiprefinerycnt(EQI_HAND_R)); bonus bAtkRate,.@tempers; bonus bMatkRate,.@tempers;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688851
+    AegisName: Hexbreaker_Ring_S1
+    Original: Hexbreaker_Ring
+    Name: Hexbreaker Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Sleep,5000;
+      bonus5 bAutoSpellWhenHit,"MG_SOULSTRIKE",7,120,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688852
+    AegisName: Hexbreaker_Ring_S2
+    Original: Hexbreaker_Ring
+    Name: Hexbreaker Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Sleep,5000;
+      bonus5 bAutoSpellWhenHit,"MG_SOULSTRIKE",7,120,BF_MAGIC,1;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688861
+    AegisName: Doorkeepers_Ring_S1
+    Original: Doorkeepers_Ring
+    Name: Doorkeeper's Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688862
+    AegisName: Doorkeepers_Ring_S2
+    Original: Doorkeepers_Ring
+    Name: Doorkeeper's Ring
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bMaxHPrate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688871
+    AegisName: The_Key_Under_the_Mat_S1
+    Original: The_Key_Under_the_Mat
+    Name: The Key Under the Mat
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bAspdRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688872
+    AegisName: The_Key_Under_the_Mat_S2
+    Original: The_Key_Under_the_Mat
+    Name: The Key Under the Mat
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAtkRate,5; bonus bMatkRate,5;
+      bonus bAspdRate,5;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688881
+    AegisName: The_Gap_in_the_Ranks_S1
+    Original: The_Gap_in_the_Ranks
+    Name: The Gap in the Ranks
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61888; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688882
+    AegisName: The_Gap_in_the_Ranks_S2
+    Original: The_Gap_in_the_Ranks
+    Name: The Gap in the Ranks
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 98
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61888; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688891
+    AegisName: The_Choosers_Crown_S1
+    Original: The_Choosers_Crown
+    Name: The Chooser's Crown
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1057
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3; bonus bDex,3;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688892
+    AegisName: The_Choosers_Crown_S2
+    Original: The_Choosers_Crown
+    Name: The Chooser's Crown
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 1057
+    EquipLevelMin: 99
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3; bonus bDex,3;
+      bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688902
+    AegisName: Slagthrower_S2
+    Original: Slagthrower
+    Name: Slagthrower
+    Type: Weapon
+    SubType: Grenade
+    Buy: 230000
+    Weight: 1250
+    Attack: 280
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddSize,Size_Medium,10;
+      bonus3 bAutoSpell,"GS_SPREADATTACK",7,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688903
+    AegisName: Slagthrower_S3
+    Original: Slagthrower
+    Name: Slagthrower
+    Type: Weapon
+    SubType: Grenade
+    Buy: 230000
+    Weight: 1250
+    Attack: 280
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddSize,Size_Medium,10;
+      bonus3 bAutoSpell,"GS_SPREADATTACK",7,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688904
+    AegisName: Slagthrower_S4
+    Original: Slagthrower
+    Name: Slagthrower
+    Type: Weapon
+    SubType: Grenade
+    Buy: 230000
+    Weight: 1250
+    Attack: 280
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,5;
+      bonus bAtkRate,14;
+      bonus2 bAddSize,Size_Medium,10;
+      bonus3 bAutoSpell,"GS_SPREADATTACK",7,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688911
+    AegisName: Mind_the_Circle_S1
+    Original: Mind_the_Circle
+    Name: Mind the Circle
+    Type: Weapon
+    SubType: 2hStaff
+    Buy: 20
+    Weight: 1400
+    Attack: 120
+    MagicAttack: 215
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 1
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bAgi,2;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688912
+    AegisName: Mind_the_Circle_S2
+    Original: Mind_the_Circle
+    Name: Mind the Circle
+    Type: Weapon
+    SubType: 2hStaff
+    Buy: 20
+    Weight: 1400
+    Attack: 120
+    MagicAttack: 215
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bAgi,2;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688913
+    AegisName: Mind_the_Circle_S3
+    Original: Mind_the_Circle
+    Name: Mind the Circle
+    Type: Weapon
+    SubType: 2hStaff
+    Buy: 20
+    Weight: 1400
+    Attack: 120
+    MagicAttack: 215
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bAgi,2;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688914
+    AegisName: Mind_the_Circle_S4
+    Original: Mind_the_Circle
+    Name: Mind the Circle
+    Type: Weapon
+    SubType: 2hStaff
+    Buy: 20
+    Weight: 1400
+    Attack: 120
+    MagicAttack: 215
+    Range: 1
+    Jobs:
+      Acolyte: true
+      Mage: true
+      Monk: true
+      Priest: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bAgi,2;
+      bonus bInt,5;
+      bonus bMatkRate,14;
+      bonus2 bMagicAtkEle,Ele_Ghost,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -112459,6 +113313,162 @@ Body:
       .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62313) && !isequipped(62314)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693162
+    AegisName: Einherjar_Breastplate_S2
+    Original: Einherjar_Breastplate
+    Name: Einherjar Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693163
+    AegisName: Einherjar_Breastplate_S3
+    Original: Einherjar_Breastplate
+    Name: Einherjar Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693171
+    AegisName: Einherjar_Greaves_S1
+    Original: Einherjar_Greaves
+    Name: Einherjar Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693172
+    AegisName: Einherjar_Greaves_S2
+    Original: Einherjar_Greaves
+    Name: Einherjar Greaves
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693181
+    AegisName: Einherjar_Mantle_S1
+    Original: Einherjar_Mantle
+    Name: Einherjar Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Demon,6; bonus2 bSubRace,RC_DemiHuman,6;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316) && !isequipped(62317)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693182
+    AegisName: Einherjar_Mantle_S2
+    Original: Einherjar_Mantle
+    Name: Einherjar Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubRace,RC_Demon,6; bonus2 bSubRace,RC_DemiHuman,6;
+      norefinescale;
+      .@n = isequipped(62316) + isequipped(62317) + isequipped(62318);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62316) && !isequipped(62317)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62316,62318,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62316,62318,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62316,62318,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -142436,6 +143446,22 @@ Body:
     Script: |
       bonus bInt,4;
       bonus bUseSPrate,-6;
+  - Id: 73605
+    AegisName: Foil_Valkyrie_Queen_Card
+    Name: Foil Valkyrie Queen Card
+    Original: Valkyrie_Queen_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAtkRate,6;
+      bonus bMatkRate,6;
+      bonus bMaxHPrate,7;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -162021,24 +163047,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83169
-    AegisName: Elite_Einherjar_Warlord_Card
-    Name: Elite Einherjar Warlord Card
-    Original: Einherjar_Warlord_Card
-    Type: Card
-    Buy: 19600
-    Weight: 10
-    Locations:
-      Right_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus2 bAddRace,RC_DemiHuman,21;
-      bonus2 bAddSize,Size_Large,14;
-      bonus bStr,5;
-      bonus bBaseAtk,28;
-      bonus bAspdRate,5;
   - Id: 83171
     AegisName: Elite_Ember_Boar_Card
     Name: Elite Ember Boar Card

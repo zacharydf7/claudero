@@ -2431,21 +2431,37 @@ to the next, so a new player always knows where to go and never has to look up a
   from the Storm Spirits, the Herald's Plumed Helm from the Temple Heralds, the Sentinel's Long Watch from the Valkyrie
   Sentinels, Geri's Share from the Greedwolves, the Valhall Gauntlets from the Valhall Warden, the Fallen Valkyrie's
   Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
-- The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
-  official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
-  strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Grimtooth;
-  Smiths strike with water, cast Mammonite and use Adrenaline Rush; Archers strike with wind and cast Double
-  Strafe and Arrow Shower; Priestesses strike with holy power, cast Holy Light and Lex Divina and heal themselves; and
-  Sorceresses strike with ghost power and cast Jupitel Thunder and Frost Diver. Knights, Assassins, Smiths and Archers
-  now attack about once a second, far less often than before, though Smiths attack faster while Adrenaline Rush lasts.
-  Sorceresses spawn in smaller numbers and drop the Forge's chase card. The Knight, Assassin and Smith cards make the
-  Forgeborn set. The Einherjar also drop Forge Heartcoals, Venom Pouches and Fallen Memories, which Arrow Crafting turns
-  into 45 Fire Arrows, 20 Poison Arrows and 35 Immaterial Arrows. Einherjar Knights guard the Hall of the Slain too, and
-  Valkyrie Queen's Brand, a unique, now raises up to three of them, since they attack less often. A rare monster, the
-  Einherjar Warlord, respawns slowly, every 10 minutes. It strikes with fire, stuns and calls Einherjar Knights at
-  half HP, and has a card of its own. Five uniques drop only there: the Einherjar Shadowfang from the Assassins, the
+- In the Einherjar Forge (levels 95 to 98, npc/custom/einherjar.txt, #351) nobody stays down. When somebody falls, a
+  free Smith within 12 cells goes to get them, drags them to the closest anvil and hammers five times, and what gets up
+  is Reforged: 30% more HP and damage, and always a Tempered Ingot. Killing the Smith or hitting the anvil stops it.
+  There are 12 Reforged at once at most, and nobody's reforged twice, so it can't be farmed without an end.
+- Nine anvils stand in the Forge. At one that nobody's using a Forge Slag puts an edge on a player's weapon: 5% more
+  damage for five minutes (SC_TEMPERED), or 15 with the full Einherjar set.
+- Sorceresses draw a circle that makes toads of everybody in it, hers and the players', and Priestesses give their own
+  back a quarter of their HP unless somebody hits them first. Every type shows its big blow before it lands
+  (act4_blows.txt), and the walls of skills that they had before are gone.
+- The Einherjar Warlord (10 minutes) keeps the biggest anvil. He sends ranks through three of his hall's four lanes, and
+  at half his HP he hammers himself back together unless he's hurt or the anvil is struck in time. Hitting it also calls
+  him for the quest.
+- The Hall of the Slain (level 99, npc/custom/hall_of_the_slain.txt) has one rule: one at a time. Ten Knights along the
+  carpet fight alone for as long as nobody hits a second one, and while one stands, nothing reaches the Valkyrie Queen.
+  Sentinels are on the porches and on the upper terrace.
+- The Valkyrie Queen (20 minutes, 1,200,000 HP) is the sum of her mountain in four parts, and no hit takes her past the
+  next: the temple's Valor, the Heights' storm and Static, Rimeholt's cold and its fires, and at last she chooses. A
+  Queen called for Worthy of the Hall alone gives nothing, so that the quest can be tried as often as somebody likes.
+- The Chooser of the Slain (einherjar_people.txt) ends the mountain's story. The Queen had it in writing, and her last
+  slip says "More." Who wrote it is still for The Vacancy to tell (#312). Sigrun either keeps the Hall and asks people
+  what they'd like, or nobody sits in the chair again (A5Throne), and the first embers fall on the Greenwood at the end
+  of it. The story gives one of three uniques, one that depends on the choice, 1,500 Legacy XP and the title Einherjar.
+- Each of the six Einherjar drops a card of its own in place of the official one (Seyren, Eremes, Howard, Margaretha,
+  Cecil and Kathryne still drop theirs in the Biolab rift), and the Sorceress's is the Forge's chase card. The Knight,
+  Assassin and Smith cards make the Forgeborn set. The Valkyrie Queen has a card now, too. The Einherjar also drop Forge
+  Heartcoals, Venom Pouches and Fallen Memories, which Arrow Crafting turns into 45 Fire Arrows, 20 Poison Arrows and 35
+  Immaterial Arrows. The Valkyrie Queen's Brand, a unique, raises up to three Einherjar Knights.
+- Eight uniques drop only there: the Slagthrower from the Knights, the Einherjar Shadowfang from the Assassins, the
   Heartcoal Maul from the Smiths, the Einherjar Arbalest from the Archers, the Priestess's Vigil Robe from the
-  Priestesses and the Warlord's Claymore from the Einherjar Warlord.
+  Priestesses, Mind the Circle from the Sorceresses, the Warlord's Claymore from the Einherjar Warlord and the Valkyrie
+  Queen's Brand from the Valkyrie Queen.
 
 ## Events
 

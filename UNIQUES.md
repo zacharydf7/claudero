@@ -350,7 +350,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 | Desperado | Desperado's Spurs, Last Stand Duster |
 | Rapid Shower | Fanfire Bandolier, Hailstorm Gatling |
 | Gatling Fever | Hailstorm Gatling |
-| Spread Attack | Scattergun |
+| Spread Attack | Scattergun, Slagthrower |
 | Piercing Shot | Longshot Rifle |
 
 ## Ninja

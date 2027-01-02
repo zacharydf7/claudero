@@ -298,17 +298,17 @@ Body:
   - Mob: A5_VALKYRIE_SENTINEL
     Sprite: VALKYRIE_SENTINEL
   - Mob: A5_EINHERJAR_KNIGHT
-    Sprite: SEYREN
+    Sprite: EINHERJAR_KNIGHT
   - Mob: A5_EINHERJAR_ASSASSIN
-    Sprite: EREMES
+    Sprite: EINHERJAR_ASSASSIN
   - Mob: A5_EINHERJAR_SMITH
-    Sprite: HARWORD
+    Sprite: EINHERJAR_SMITH
   - Mob: A5_EINHERJAR_PRIESTESS
-    Sprite: MAGALETA
+    Sprite: EINHERJAR_PRIESTESS
   - Mob: A5_EINHERJAR_ARCHER
-    Sprite: SHECIL
+    Sprite: EINHERJAR_ARCHER
   - Mob: A5_EINHERJAR_SORCERESS
-    Sprite: KATRINN
+    Sprite: EINHERJAR_SORCERESS
   - Mob: A5_STORMWING
     Sprite: GRYPHON
   - Mob: A5_RIMEFANG
@@ -316,7 +316,7 @@ Body:
   - Mob: A5_ELDER_WYRM
     Sprite: ELDER_WYRM
   - Mob: A5_VALKYRIE_QUEEN
-    Sprite: RANDGRIS
+    Sprite: VALKYRIE_QUEEN
   # The Christmas event's monsters and bosses (mob_db.yml).
   - Mob: XM_SNOWDROP_JELLY
     Sprite: MARIN
@@ -1085,7 +1085,7 @@ Body:
     Sprite: HLIDSKJALF_WATCHER
   # The rare monster of the Einherjar Forge (mob_db.yml).
   - Mob: A5_EINHERJAR_WARLORD
-    Sprite: NAGHT_SIEGER
+    Sprite: EINHERJAR_WARLORD
   # The Dread guardian and its shards (mob_db.yml).
   - Mob: WAY_DREADMARE
     Sprite: NIGHTMARE_TERROR

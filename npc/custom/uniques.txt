@@ -1340,6 +1340,41 @@ OnNPCKillEvent:
 			recalculatestat;
 		}
 	}
+	// Doorkeeper's Ring
+	if (isequipped(61886)) {
+		if (rand(100) < 15)
+			callfunc "F_UniqueSummon", "@hallguests", 2, rand(31046, 31047), 20000;
+	}
+	// The Key Under the Mat
+	if (isequipped(61887)) {
+		if (rand(100) < 15) {
+			bonus_script "{ " + callfunc("F_Grows", 61887) + "bonus bDelayrate,-25; bonus bUseSPrate,-25; }", 10, 1|8|1024, 1;
+			specialeffect2 EF_BLESSING;
+		}
+	}
+	// The Chooser's Crown
+	if (isequipped(61889)) {
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 9, 12, false, .@lined, killedgid);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@lined[.@i], .@lin;
+			if (.@lin[UMOB_HP] <= .@toughness)
+				continue;
+			.@toughness = .@lin[UMOB_HP];
+			.@toughest = .@lined[.@i];
+		}
+		if (.@toughest) {
+			sc_start SC_ANALYZE, 6000, 3, 10000, SCSTART_NOAVOID, .@toughest;	// 14% a level
+			specialeffect EF_LOCKON, AREA, .@toughest;
+		}
+	}
+	// Mind the Circle
+	if (isequipped(61891)) {
+		if (rand(100) < 20) {
+			.@inside = callfunc("F_UniqueFoes", .@x, .@y, 3, 6, false, .@circle, killedgid);
+			for (.@c = 0; .@c < .@inside; .@c++)
+				sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@circle[.@c];
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2812,6 +2847,14 @@ OnInit:
 	.Rolls$[61881] = "7 12 24 17 60 120 4 12 24";
 	.Rolls$[61882] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61883] = "6 12 24 1 900 1800 7 12 24";
+	.Rolls$[61884] = "5 12 24 1 900 1800 22 30 60";
+	.Rolls$[61885] = "6 12 24 4 12 24 1 900 1800";
+	.Rolls$[61886] = "3 12 24 6 12 24 1 900 1800";
+	.Rolls$[61887] = "4 12 24 7 12 24 1 900 1800";
+	.Rolls$[61888] = "5 12 24 1 900 1800 22 30 60";
+	.Rolls$[61889] = "3 12 24 6 12 24 1 900 1800";
+	.Rolls$[61890] = "7 12 24 17 60 120 4 12 24";
+	.Rolls$[61891] = "6 12 24 18 60 120 21 10 16";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -6073,6 +6116,16 @@ function	script	F_UniqueEvent	{
 				callfunc "F_UniqueSummon", "@wardensguard", 2, 31042, 20000;
 			specialeffect2 EF_GUARD;
 			showscript "To the gate!", getcharid(3);
+		}
+		break;
+	case 61888:	// The Gap in the Ranks
+		if (@uniquecast)
+			break;
+		if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @gapinranks) {
+			@gapinranks = gettimetick(2) + 60;
+			bonus_script "{ " + callfunc("F_Grows", 61888) + "bonus2 bSubRace,RC_All,80; }", 4, 1|8|1024, 1;
+			specialeffect2 EF_GUARD;
+			showscript "The gap!", getcharid(3);
 		}
 		break;
 	case 61192:	// Second Wind Sash

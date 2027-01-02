@@ -803,24 +803,17 @@ a5_tem03,257,178,4	duplicate(Seeing-Stone#tm0)	Seeing-Stone#tm2	4_ENERGY_WHITE
 a5_tem03,222,210,4	duplicate(Seeing-Stone#tm0)	Seeing-Stone#tm3	4_ENERGY_WHITE
 
 //===== What the map's script counts ========================
-// F_TempleNear "<map>", <x>, <y>, <quest>, "<variable>", <most>, "<name>": one more for everybody within 14 cells of
-// the point who has the quest.
-function	script	F_TempleNear	{
-	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@aids);
-	callfunc "F_QuestCount", .@aids, .@n, getarg(3), getarg(4), getarg(5), getarg(6),
-		"Return to Sigrun (104, 140), on the first floor.", "F_TempleMarks";
-	return;
-}
-
 // F_TempleBare "<map>", <x>, <y>: a Shieldmaiden was hit while her shield was down.
 function	script	F_TempleBare	{
-	callfunc "F_TempleNear", getarg(0), getarg(1), getarg(2), 95068, "A5Bare", 5, "Behind the Shield";
+	callfunc "F_CountNear", getarg(0), getarg(1), getarg(2), 95068, "A5Bare", 5, "Behind the Shield",
+		"Return to Sigrun (104, 140), on the first floor.", "F_TempleMarks";
 	return;
 }
 
 // F_TempleHorn "<map>", <x>, <y>: a Temple Herald was hit before it blew its horn.
 function	script	F_TempleHorn	{
-	callfunc "F_TempleNear", getarg(0), getarg(1), getarg(2), 95067, "A5Horns", 8, "Silence the Horns";
+	callfunc "F_CountNear", getarg(0), getarg(1), getarg(2), 95067, "A5Horns", 8, "Silence the Horns",
+		"Return to Sigrun (104, 140), on the first floor.", "F_TempleMarks";
 	return;
 }
 
@@ -896,7 +889,8 @@ function	script	F_TempleKill	{
 		.@flies = getvariableofnpc(getd(".Flies" + .@gid), "Temple");
 		set getvariableofnpc(getd(".Flies" + .@gid), "Temple"), 0;
 		if (.@flies)
-			callfunc "F_TempleNear", .@map$, getarg(1), getarg(2), 95066, "A5Ravens", 5, "Ravens Return";
+			callfunc "F_CountNear", .@map$, getarg(1), getarg(2), 95066, "A5Ravens", 5, "Ravens Return",
+				"Return to Sigrun (104, 140), on the first floor.", "F_TempleMarks";
 		break;
 	case 31420:	// Valhall Warden
 	case 31421:	// Fallen Valkyrie

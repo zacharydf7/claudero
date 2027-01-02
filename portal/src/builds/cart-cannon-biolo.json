@@ -869,7 +869,7 @@
      "levels": [90, 99],
      "where": "{map:a5_ice02}",
      "goal": "Level through {map:a5_fild02}, {map:a5_ice02} and {map:a5_tem01}. Do the Allfather's Questions there.",
-     "why": "This is the slowest part of the build: we managed 4 to 12 kills a minute alone. Don't fight the {monster:31055} yet. She beat the test Alchemist every time, and as a Genetic you win in seconds."
+     "why": "This is the slowest part of the build: we managed 4 to 12 kills a minute alone. Don't fight the {monster:31055} yet. An Alchemist is too frail for her, and a Genetic isn't."
     },
     {
      "levels": [99, 99],
@@ -904,7 +904,7 @@
    "attack": 2477,
    "stats": {"str": 48, "vit": 92, "int": 33, "dex": 90},
    "reset": true,
-   "intro": "The turning point. Level back from 1 to 99 with the gear in your storage, change to Creator and then Genetic, and spend your first 7 skill points on {skill:2475} 2 and {skill:2477} 5. You now want ranged damage, DEX and After Skill Delay instead of melee damage and attack speed, so reset your stats and go through everything you've kept. In this set, DEX counted twice plus INT comes to well over 530, so your cast is gone. It killed the {monster:31033} in about 7 seconds. The {monster:31055} has a single attack that does up to 18,000 damage, and at level 99 it killed the test character about half the time. At level 104 with 100 VIT, the character won all four fights in about 6 seconds each, and four more in about 8 with the easier pieces. One of them was very close, so start at full HP.",
+   "intro": "The turning point. Level back from 1 to 99 with the gear in your storage, change to Creator and then Genetic, and spend your first 7 skill points on {skill:2475} 2 and {skill:2477} 5. You now want ranged damage, DEX and After Skill Delay instead of melee damage and attack speed, so reset your stats and go through everything you've kept. In this set, DEX counted twice plus INT comes to well over 530, so your cast is gone. It killed the {monster:31033} in about 7 seconds. The {monster:31055} fights in four parts, and no hit takes her past the end of one, so here it's about what you do and not about how hard you hit. Go to her at level 104 with 100 VIT.",
    "gear": [
     {
      "slot": "EQI_HAND_R",
@@ -1122,14 +1122,14 @@
     },
     {
      "levels": [99, 104],
-     "where": "{map:a5_dun04}",
-     "goal": "Clear the {map:a5_dun04}'s guards from a distance until level 104. All of your points go into VIT, up to 100.",
-     "why": "We made 60 kills a minute here, so this takes minutes. It's what lets you live through the {monster:31055}'s big hit."
+     "where": "{map:a5_forge}",
+     "goal": "Clear the {map:a5_forge} from a distance until level 104. All of your points go into VIT, up to 100.",
+     "why": "More than 160 monsters stand close together here. The VIT is for the {monster:31055}'s ordinary hits. The ones she announces take up to a quarter of your HP, however much you have."
     },
     {
      "levels": [104, 105],
      "where": "{map:a5_dun04}",
-     "goal": "Do the Skyward Seer's four quests in Skyreach, one after another: {monster:31052}, {monster:31053}, the {monster:31054} and the {monster:31055}. Take each quest before the fight, and go back to her after it. Load {item:18002}s for the Queen.",
+     "goal": "Do the Skyward Seer's four quests in Skyreach, one after another: {monster:31052}, {monster:31053}, the {monster:31054} and the {monster:31055}. Take each quest before the fight, and go back to her after it. Load {item:18002}s for the Queen. Her ten Knights have to fall first, and then she fights [in four parts](/guide/einherjar).",
      "why": "Handing in the last one opens Emberfall and every area after it.",
      "upgrade": "Emberfall, re-forging",
      "spike": true

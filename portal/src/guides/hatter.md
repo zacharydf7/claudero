@@ -100,7 +100,7 @@ Every hat also carries bonuses of its own; the site's Database shows them.
 - **Dark Blinder:** 30 Fallen Memory, 30 Rune of Darkness and 25 Venom Pouch, plus 250,000 zeny.
 - **Odin Mask:** 40 Rune of Darkness, 30 Greedwolf Fang and 25 Stormquill, plus 260,000 zeny.
 - **Wandering Wolf Helm:** 40 Greedwolf Fang, 20 Bloody Rune and 30 Antelope Horn, plus 260,000 zeny.
-- **Dark Randgris Helm:** 30 Runeblade Shard, 30 Herald's Plume and 30 Handcuffs, plus 280,000 zeny.
+- **Dark Randgris Helm:** 30 Runeblade Shard, 30 Herald's Plume and 30 Forge Slag, plus 280,000 zeny.
 - **Valkyrie Helm:** 60 Herald's Plume, 50 Runeblade Shard, 50 Forge Heartcoal and 3 Valhalla's Flower, plus 380,000
   zeny.
 - **Helm of Dragon:** 80 Dragon Scale, 60 Hatchling Tooth, 50 Goldscale Pearl and 5 Tyrant Scale, plus 400,000 zeny.

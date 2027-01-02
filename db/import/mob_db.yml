@@ -4901,7 +4901,7 @@ Body:
     DamageMotion: 288
     Ai: 09
     Drops:
-      - Item: Armlet_Of_Prisoner
+      - Item: Forge_Slag
         Rate: 3000
       - Item: Dragon_Killer
         Rate: 2
@@ -4911,8 +4911,8 @@ Body:
         Rate: 30
       - Item: Helm_
         Rate: 12
-      - Item: Plate_Armor_
-        Rate: 1
+      - Item: Einherjar_Plate
+        Rate: 3000
       - Item: Ruber
         Rate: 1
       - Item: Forge_Heartcoal
@@ -4920,6 +4920,8 @@ Body:
       - Item: Einherjar_Knight_Card
         Rate: 1
         StealProtected: true
+      - Item: Slagthrower
+        Rate: 5
   - Id: 31047
     AegisName: A5_EINHERJAR_ASSASSIN
     Name: Einherjar Assassin
@@ -4951,8 +4953,8 @@ Body:
     DamageMotion: 288
     Ai: 09
     Drops:
-      - Item: Lab_Staff_Record
-        Rate: 2000
+      - Item: Forge_Slag
+        Rate: 3000
       - Item: Krishna
         Rate: 1
       - Item: Pauldron
@@ -5003,18 +5005,16 @@ Body:
     DamageMotion: 288
     Ai: 09
     Drops:
-      - Item: Armlet_Of_Prisoner
+      - Item: Forge_Slag
         Rate: 3000
-      - Item: Pauldron
-        Rate: 1
+      - Item: Smiths_Hammerhead
+        Rate: 3000
       - Item: Vecer_Axe
         Rate: 1
       - Item: Two_Handed_Axe_
         Rate: 110
       - Item: Buckler_
         Rate: 10
-      - Item: Clothes_Of_The_Lord
-        Rate: 1
       - Item: Old_Blue_Box
         Rate: 50
       - Item: Forge_Heartcoal
@@ -5055,8 +5055,8 @@ Body:
     DamageMotion: 288
     Ai: 20
     Drops:
-      - Item: Lab_Staff_Record
-        Rate: 2000
+      - Item: Forge_Slag
+        Rate: 3000
       - Item: Croce_Staff
         Rate: 2
       - Item: Rod_
@@ -5107,7 +5107,7 @@ Body:
     DamageMotion: 288
     Ai: 09
     Drops:
-      - Item: Armlet_Of_Prisoner
+      - Item: Forge_Slag
         Rate: 3000
       - Item: Imma_Arrow_Container
         Rate: 110
@@ -5159,7 +5159,7 @@ Body:
     DamageMotion: 288
     Ai: 20
     Drops:
-      - Item: Armlet_Of_Prisoner
+      - Item: Forge_Slag
         Rate: 3000
       - Item: Old_Blue_Box
         Rate: 50
@@ -5167,10 +5167,8 @@ Body:
         Rate: 1
       - Item: Survival_Rod2_
         Rate: 5
-      - Item: Guard_
-        Rate: 30
-      - Item: Pair_Of_Red_Ribbon
-        Rate: 1
+      - Item: Hex_Thread
+        Rate: 3000
       - Item: Shoes_
         Rate: 20
       - Item: Fallen_Memory
@@ -5178,6 +5176,8 @@ Body:
       - Item: Einherjar_Sorceress_Card
         Rate: 1
         StealProtected: true
+      - Item: Mind_the_Circle
+        Rate: 5
   # Act 5's bosses (npc/custom/act5.txt), borrowing official sprites (mob_avail.yml), none of which teleport away.
   # Stormwing, a Gryphon grown huge over Cloudbreak Ridge, who comes when her egg is lifted. What she does is in
   # npc/custom/cloudbreak.txt.
@@ -5320,11 +5320,11 @@ Body:
     AegisName: A5_VALKYRIE_QUEEN
     Name: Valkyrie Queen
     Level: 99
-    Hp: 600000
-    BaseExp: 400000
-    JobExp: 280000
-    MvpExp: 180000
-    Attack: 2100
+    Hp: 1200000
+    BaseExp: 130000
+    JobExp: 90000
+    MvpExp: 60000
+    Attack: 520
     Attack2: 925
     Defense: 129
     MagicDefense: 80
@@ -5349,6 +5349,7 @@ Body:
     Ai: 21
     Class: Boss
     Modes:
+      NoRandomWalk: true
       Mvp: true
     MvpDrops:
       - Item: Old_Violet_Box
@@ -5356,14 +5357,21 @@ Body:
       - Item: Yggdrasilberry
         Rate: 4000
     Drops:
+      - Item: Valkyrie_Crownfeather
+        Rate: 10000
       - Item: Valkyrie_Queens_Brand
         Rate: 400
       - Item: Elunium
-        Rate: 4000
-      - Item: Oridecon
-        Rate: 4000
-      - Item: Old_Blue_Box
         Rate: 3000
+      - Item: Oridecon
+        Rate: 2500
+      - Item: Old_Blue_Box
+        Rate: 1200
+      - Item: Silver_Chest_Key
+        Rate: 3000
+      - Item: Valkyrie_Queen_Card
+        Rate: 1
+        StealProtected: true
       - Item: Old_Card_Album
         Rate: 100
   # The Christmas event's monsters (npc/custom/christmas.txt): Lutie's and the Toy Factory's, scaled to about level
@@ -25365,6 +25373,43 @@ Body:
     AegisName: LODESTONE_GOLEM
     Name: Lodestone Golem
     Level: 1
+  # Looks of our own for the Einherjar Forge (deploy/sprites, #351)
+  - Id: 30856
+    AegisName: FORGE_ANVIL
+    Name: Anvil
+    Level: 1
+  - Id: 30857
+    AegisName: VALKYRIE_QUEEN
+    Name: Valkyrie Queen
+    Level: 1
+  - Id: 30858
+    AegisName: EINHERJAR_WARLORD
+    Name: Einherjar Warlord
+    Level: 1
+  - Id: 30859
+    AegisName: EINHERJAR_SORCERESS
+    Name: Einherjar Sorceress
+    Level: 1
+  - Id: 30860
+    AegisName: EINHERJAR_ARCHER
+    Name: Einherjar Archer
+    Level: 1
+  - Id: 30861
+    AegisName: EINHERJAR_PRIESTESS
+    Name: Einherjar Priestess
+    Level: 1
+  - Id: 30862
+    AegisName: EINHERJAR_SMITH
+    Name: Einherjar Smith
+    Level: 1
+  - Id: 30863
+    AegisName: EINHERJAR_ASSASSIN
+    Name: Einherjar Assassin
+    Level: 1
+  - Id: 30864
+    AegisName: EINHERJAR_KNIGHT
+    Name: Einherjar Knight
+    Level: 1
   # Looks of our own for the Allfather's Temple (deploy/sprites, #350)
   - Id: 30865
     AegisName: HLIDSKJALF_WATCHER
@@ -26322,10 +26367,10 @@ Body:
     AegisName: A5_EINHERJAR_WARLORD
     Name: Einherjar Warlord
     Level: 98
-    Hp: 53300
-    BaseExp: 1050
-    JobExp: 2360
-    Attack: 720
+    Hp: 360000
+    BaseExp: 17000
+    JobExp: 15500
+    Attack: 390
     Attack2: 154
     Defense: 144
     MagicDefense: 60
@@ -26347,23 +26392,24 @@ Body:
     AttackMotion: 432
     ClientAttackMotion: 336
     DamageMotion: 504
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Burning_Heart
-        Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
+      - Item: Warlords_Signet
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 2500
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Plate_Armor_
-        Rate: 50
+        Rate: 500
       - Item: Forge_Heartcoal
-        Rate: 3000
+        Rate: 5000
       - Item: Einherjar_Warlord_Card
         Rate: 1
         StealProtected: true
       - Item: Warlords_Claymore
-        Rate: 100
+        Rate: 200
   # The Dread guardian (npc/custom/waystones.txt, F_WayGuardian): the boss at the end of the Waystones' Dread
   # band, faced at the Star Atlas with a Tier 5 Waystone. The run raises it to the tier's level (F_WayScale). It
   # puts its foes to sleep and makes them see things, strikes with shadow and breathes darkness (mob_skill_db.txt);

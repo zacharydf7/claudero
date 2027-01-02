@@ -573,6 +573,19 @@ Body:
     Script: |
       bonus2 bAddRace,RC_All,15;
       bonus2 bMagicAddRace,RC_All,15;
+  # A weapon that's been on an anvil in the Einherjar Forge: val1 percent more damage (npc/custom/einherjar_people.txt)
+  - Status: Tempered
+    Icon: EFST_TEMPERING
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Script: |
+      bonus2 bAddRace,RC_All,getstatus(SC_TEMPERED, 1);
+      bonus2 bMagicAddRace,RC_All,getstatus(SC_TEMPERED, 1);
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

@@ -7,10 +7,11 @@
 -	script	Stormborn	-1,{
 OnInit:
 	setarray $@BornMaps$, "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
-		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03";
+		"a5_ice03", "a5_tem01", "a5_tem02", "a5_tem03", "a5_forge";
 	// Storm-Gray Feather, Stormquill, Hatchling Tooth, Goldscale Pearl, Winter Tear, Tusk Sliver, Snowlace,
-	// Thrall's Chain, Maiden's Shieldboss, Sentinel Pinion
-	setarray $@BornGoods, 60905, 60166, 60172, 60173, 60170, 60171, 60926, 60934, 60936, 60937;
+	// Thrall's Chain, Maiden's Shieldboss, Sentinel's Pinion, Einherjar Plate
+	setarray $@BornGoods, 60905, 60166, 60172, 60173, 60170, 60171, 60926, 60934, 60936, 60937,
+		60945;
 	$@BornEvery = 25;
 	$@BornReach = 4;
 	$@BornHurts = 14;

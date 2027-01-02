@@ -629,6 +629,14 @@ function	script	F_QuestCount	{
 	return;
 }
 
+// F_CountNear "<map>", <x>, <y>, <quest>, "<variable>", <most>, "<name>", "<what then>", "<marks function>": one more, as
+// F_QuestCount counts, for everybody within 14 cells of the point who has the quest.
+function	script	F_CountNear	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@aids);
+	callfunc "F_QuestCount", .@aids, .@n, getarg(3), getarg(4), getarg(5), getarg(6), getarg(7), getarg(8);
+	return;
+}
+
 // F_CallBoss <boss>, <x>, <y>, <wanted>, "<what's there>", "<who would come>", "<what to do>"{, <for nothing>}: an NPC
 // that calls a dead boss back to that cell of the attached player's map. Nobody waits for one that a quest wants:
 // whoever's quest is about it (<wanted>) calls it there. One called for nothing gives no EXP and no drops. It ends the
@@ -658,6 +666,8 @@ function	script	F_CallBoss	{
 function	script	F_Spare	{
 	.@n = getmapunits(BL_MOB, getarg(0), .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@gids[.@i] == $@TombSummon[getarg(1)])
+			continue;
 		getunitdata .@gids[.@i], .@mob;
 		if (.@mob[UMOB_MOBID] == getarg(1) && .@mob[UMOB_HP] > 0 && .@mob[UMOB_DMGIMMUNE])
 			return true;

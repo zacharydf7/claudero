@@ -274,3 +274,15 @@ Body:
     Rewards:
       TitleId: 1139
     Score: 20
+  # The title for The Chooser of the Slain (npc/custom/einherjar_people.txt)
+  - Id: 290041
+    Name: Einherjar
+    Rewards:
+      TitleId: 1140
+    Score: 20
+  # The title for Worthy of the Hall (npc/custom/einherjar_people.txt)
+  - Id: 290042
+    Name: Chosen of the Slain
+    Rewards:
+      TitleId: 1141
+    Score: 20

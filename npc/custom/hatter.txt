@@ -328,7 +328,7 @@ OnInit:
 		"60180,30,7511,30,60179,25",	// Dark Blinder: Fallen Memory, Rune of Darkness, Venom Pouch
 		"7511,40,60177,30,60166,25",	// Odin Mask: Rune of Darkness, Greedwolf Fang, Stormquill
 		"60177,40,7563,20,7106,30",	// Wandering Wolf Helm: Greedwolf Fang, Bloody Rune, Antelope Horn
-		"60175,30,60176,30,7345,30",	// Dark Randgris Helm: Runeblade Shard, Herald's Plume, Handcuffs
+		"60175,30,60176,30,60941,30",	// Dark Randgris Helm: Runeblade Shard, Herald's Plume, Forge Slag
 		"60176,60,60175,50,60178,50,7510,3",	// Valkyrie Helm: Plume, Runeblade Shard, Heartcoal, Valhalla's Flower
 		"1036,80,60172,60,60173,50,60174,5",	// Helm of Dragon: Dragon Scale, Tooth, Goldscale Pearl, Tyrant Scale
 		"747,15,60170,50,60180,50,749,2",	// Valkyrie Circlet: Crystal Mirror, Winter Tear, Fallen Memory, Frozen Rose

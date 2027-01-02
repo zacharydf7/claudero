@@ -99,6 +99,10 @@ class QuestTests(unittest.TestCase):
 
 
 class TextTests(unittest.TestCase):
+    def test_elites_should_have_something_to_give_on_each_map_when_given_their_lists(self):
+        maps = re.search(r'setarray \$@BornMaps\$, ([^;]+);', ELITES)[1]
+        self.assertEqual(len(numbers('$@BornGoods', ELITES)), maps.count(',') + 1)
+
     def test_guide_should_give_the_scripts_numbers_when_called(self):
         most, adds = engine('STATIC_MOST', ENGINE), engine('STATIC_ADDS', ENGINE)
         self.assertEqual(most * adds, 100)      # "twice the damage"

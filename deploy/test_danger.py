@@ -36,6 +36,7 @@ def field_maps():
         for name, mob, count, delay in SPAWN.findall(path.read_text(encoding='utf-8')):
             if name not in STARTER_MAPS and int(delay or 0) < RARE_DELAY:
                 maps[name][int(mob)] += int(count)
+    maps['a5_dun04'][31046] += 10  # the Knights at the Queen's table, whom hall_of_the_slain.txt calls
     return maps
 
 

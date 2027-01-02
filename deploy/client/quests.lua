@@ -2621,6 +2621,78 @@ QuestInfoList[95069] = {
 	Summary = "Allfather's Temple"
 }
 
+-- The Einherjar Forge and the Hall of the Slain (npc/custom/einherjar_people.txt)
+QuestInfoList[95070] = {
+	Title = "The Chooser of the Slain: Quench the Crucible",
+	Description = {
+		"Put out the 3 white furnaces along the back wall of the great forge in the north, with frost-stones from Brannoc's crate (131, 129). They're marked on your minimap. You can carry 3 at a time. One melts every 40 seconds, and one with every heavy blow that lands on you. Then return to Sigrun by the hearth (134, 131)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95071] = {
+	Title = "The Chooser of the Slain: Break the Anvils",
+	Description = {
+		"Break 3 anvils: by the quenching pool in the northwest (50, 236), on the casting floor in the southwest (42, 66) and in the west of the great forge (102, 222). Feed one a Forge Slag, which everything here drops, and hit it 3 times while it glows. Then return to Sigrun by the hearth (134, 131)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95072] = {
+	Title = "The Chooser of the Slain: The Warlord",
+	Description = {
+		"Defeat the Einherjar Warlord in the great forge (140, 212). If he isn't there, hit his anvil. Stand in the lane that stays dark when he calls his ranks. When he lies down on his anvil, hurt him, or hit it while it glows. Then return to Sigrun by the hearth (134, 131)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95073] = {
+	Title = "The Chooser of the Slain: The Honor Guard",
+	Description = {
+		"In the Hall of the Slain, beat 6 of the 10 Knights along the carpet, one at a time. Hit a second one before the first is down, and they all come, and that fight doesn't count. The way there is in the southeast of the Forge (239, 78). Then return to Sigrun (45, 13)."
+	},
+	Summary = "Hall of the Slain"
+}
+QuestInfoList[95074] = {
+	Title = "The Chooser of the Slain: The Queen",
+	Description = {
+		"Defeat the Valkyrie Queen at the end of the carpet (48, 54), and listen to what she has to say. Nothing reaches her while one of the 10 Knights stands. If she isn't there, touch her chair (48, 60). Then return to Sigrun (45, 13)."
+	},
+	Summary = "Hall of the Slain"
+}
+QuestInfoList[95075] = {
+	Title = "The Chooser of the Slain: An Empty Throne",
+	Description = {
+		"Look at the Queen's chair (48, 60), and decide: Sigrun keeps the Hall, or nobody sits there again. Then talk to Sigrun next to it (45, 58)."
+	},
+	Summary = "Hall of the Slain"
+}
+QuestInfoList[95076] = {
+	Title = "Tempered Steel",
+	Description = {
+		"Put an edge on your weapon at 5 different anvils in the Einherjar Forge, for a Forge Slag each. The 9 anvils are marked on your minimap. Then return to Ottar (147, 130)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95077] = {
+	Title = "Hexed",
+	Description = {
+		"See to it that 6 Einherjar are in a Sorceress's circle when it closes, with you close by. The Sorceresses are in the shrine in the northeast (230, 218). Step out of the circle first. Then return to Ottar (147, 130)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95078] = {
+	Title = "Let Them Rise",
+	Description = {
+		"Let the Smiths hammer 5 of the fallen back together, and then defeat those. They're called Reforged. A Smith has to see somebody fall, and nobody may hit his anvil. The great forge in the north has the most Smiths (140, 232). Then return to Ottar (147, 130)."
+	},
+	Summary = "Einherjar Forge"
+}
+QuestInfoList[95079] = {
+	Title = "Worthy of the Hall",
+	Description = {
+		"Beat the Valkyrie Queen without anybody falling in the Hall from when her fight starts to when it ends. If she isn't there, touch her chair (48, 60). Try it as often as you like. Then return to Sigrun in the Hall of the Slain."
+	},
+	Summary = "Hall of the Slain"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95003] = {
 	Title = "Rimesmith's Steel",
@@ -3727,7 +3799,7 @@ QuestInfoList[96056] = {
 QuestInfoList[96057] = {
 	Title = "Hat: Dark Randgris Helm",
 	Description = {
-		"The Hatter in the Act 5 camp will make you a Dark Randgris Helm for 30 Runeblade Shard, 30 Herald's Plume, 30 Handcuffs and 280,000 zeny. Type @hats to see how much of each you have."
+		"The Hatter in the Act 5 camp will make you a Dark Randgris Helm for 30 Runeblade Shard, 30 Herald's Plume, 30 Forge Slag and 280,000 zeny. Type @hats to see how much of each you have."
 	},
 	Summary = "Act 5"
 }

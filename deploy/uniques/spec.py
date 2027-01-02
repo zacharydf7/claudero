@@ -8292,6 +8292,88 @@ if (@ravenhat != .@kind) {
 	@ravenhat = .@kind;
 	recalculatestat;
 }''', exclusive=True, look=5530),
+    # The Einherjar Forge and the Hall of the Slain (npc/custom/einherjar_people.txt): Ottar gives the apron for Tempered
+    # Steel and the ring for Hexed. What Sigrun gives for the whole story depends on whether she keeps the Hall or nobody
+    # does, and she makes the garment from the Warlord's signets and the crown from the Queen's feathers. The Einherjar
+    # Knights drop the launcher and the Sorceresses the staff.
+    Unique(61884, "Ottar's Apron", 2303, 96, [], 'The only thing in the Forge that was never on fire.', [
+        ('STR +3, DEX +3', 'bonus bStr,3; bonus bDex,3;'),
+        ('Damage taken from Fire attacks -12%', 'bonus2 bSubEle,Ele_Fire,12;'),
+        ('ATK +1% and MATK +1% for every refine level of your weapon, up to 10%',
+         '.@tempers = min(10,getequiprefinerycnt(EQI_HAND_R)); bonus bAtkRate,.@tempers; bonus bMatkRate,.@tempers;'),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)], exclusive=True, look=1001631),
+    Unique(61885, 'Hexbreaker Ring', 2613, 96, [], 'It was inside a toad. Nobody asked.', [
+        ('INT +3, AGI +3', 'bonus bInt,3; bonus bAgi,3;'),
+        ('50% resistance to Silence, Curse and Sleep', 'bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Curse,5000; '
+         'bonus2 bResEff,Eff_Sleep,5000;'),
+        ('Magic damage that you take has a 12% chance to come back as Soul Strike Lv 7',
+         'bonus5 bAutoSpellWhenHit,"MG_SOULSTRIKE",7,120,BF_MAGIC,1;'),
+    ], [(6, 12, 24), (4, 12, 24), (1, 900, 1800)], exclusive=True, look=2677),
+    Unique(61886, "Doorkeeper's Ring", 2613, 99, [], "Come in, or don't. That is the whole job.", [
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('Max HP +5%', 'bonus bMaxHPrate,5;'),
+        ('Each kill has a 15% chance that somebody from the Hall comes along for 20 seconds: an Einherjar Knight or an '
+         'Assassin (up to 2)', None),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 15)
+	callfunc "F_UniqueSummon", "@hallguests", 2, rand(31046, 31047), 20000;''', exclusive=True, look=490278),
+    Unique(61887, 'The Key Under the Mat', 2613, 99, [], 'Everybody knows where it is. That is the point of it.', [
+        ('ATK +5%, MATK +5%', 'bonus bAtkRate,5; bonus bMatkRate,5;'),
+        ('ASPD +5%', 'bonus bAspdRate,5;'),
+        ('Each kill has a 15% chance to leave the door open for 10 seconds: after-cast delay -25%, SP cost of skills -25%',
+         None),
+    ], [(4, 12, 24), (7, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 15) {
+	bonus_script "{ bonus bDelayrate,-25; bonus bUseSPrate,-25; }", 10, 1|8|1024, 1;
+	specialeffect2 EF_BLESSING;
+}''', exclusive=True, look=490276),
+    Unique(61888, 'The Gap in the Ranks', 2501, 98, [], 'They still leave it open. Nobody has ever told them that they could close up.', [
+        ('VIT +4, STR +3', 'bonus bVit,4; bonus bStr,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('When you are hit below 30% of your HP, they march around you: for 4 seconds you take 80% less damage, at most '
+         'once every 60 seconds', 'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @gapinranks) {
+	@gapinranks = gettimetick(2) + 60;
+	bonus_script "{ bonus2 bSubRace,RC_All,80; }", 4, 1|8|1024, 1;
+	specialeffect2 EF_GUARD;
+	showscript "The gap!", getcharid(3);
+}''', exclusive=True, look=20712),
+    Unique(61889, "The Chooser's Crown", 2220, 99, [], 'It always knew who was next. It never once knew why.', [
+        ('STR +3, INT +3, DEX +3', 'bonus bStr,3; bonus bInt,3; bonus bDex,3;'),
+        ('Damage against Boss monsters +8%', 'bonus2 bAddClass,Class_Boss,8; bonus2 bMagicAddClass,Class_Boss,8;'),
+        ('Each kill chooses the monster within 9 cells with the most HP: its DEF and MDEF are 42% lower for 6 seconds',
+         None),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='''.@n = callfunc("F_UniqueFoes", .@x, .@y, 9, 12, false, .@lined, killedgid);
+for (.@i = 0; .@i < .@n; .@i++) {
+	getunitdata .@lined[.@i], .@lin;
+	if (.@lin[UMOB_HP] <= .@toughness)
+		continue;
+	.@toughness = .@lin[UMOB_HP];
+	.@toughest = .@lined[.@i];
+}
+if (.@toughest) {
+	sc_start SC_ANALYZE, 6000, 3, 10000, SCSTART_NOAVOID, .@toughest;	// 14% a level
+	specialeffect EF_LOCKON, AREA, .@toughest;
+}''', exclusive=True, look=5875),
+    Unique(61890, 'Slagthrower', 13162, 96, ['GS_SPREADATTACK'], 'It throws what is left over when somebody has been made. There is a lot left over.', [
+        ('DEX +5', 'bonus bDex,5;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Medium monsters +10%', 'bonus2 bAddSize,Size_Medium,10;'),
+        ('Attacks have a 16% chance to cast Spread Attack Lv 7 on the target', 'bonus3 bAutoSpell,"GS_SPREADATTACK",7,160;'),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, look=840005),
+    Unique(61891, 'Mind the Circle', 1472, 97, [], 'You draw it with your foot, and then you step out of it. Do not forget the second part.', [
+        ('INT +5', 'bonus bInt,5;'),
+        ('MATK +14%', 'bonus bMatkRate,14;'),
+        ('Ghost magic damage +10%', 'bonus2 bMagicAtkEle,Ele_Ghost,10;'),
+        ('Each kill has a 20% chance to draw a circle: up to 6 monsters within 3 cells fall asleep for 4 seconds', None),
+    ], [(6, 12, 24), (18, 60, 120), (21, 10, 16)],
+        kill='''if (rand(100) < 20) {
+	.@inside = callfunc("F_UniqueFoes", .@x, .@y, 3, 6, false, .@circle, killedgid);
+	for (.@c = 0; .@c < .@inside; .@c++)
+		sc_start SC_SLEEP, 4000, 1, 10000, SCSTART_NONE, .@circle[.@c];
+}''', exclusive=True, look=1473),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -9002,6 +9084,23 @@ if (.@up)
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12;'),
             ('Your Valor lasts 2 seconds longer', None)],
+    }, jobs='nonovice', crafted=True),
+    # Sigrun makes it from what the Forge's monsters leave (npc/custom/einherjar_people.txt). Its full set is asked for at
+    # the anvils there.
+    Set('Einherjar', 97, [
+        Piece(62316, 'Einherjar Breastplate', 2322, 'It has been somebody before. It does not say who.',
+              [('VIT +4, STR +3', 'bonus bVit,4; bonus bStr,3;')], look=15071),
+        Piece(62317, 'Einherjar Greaves', 2405, 'They know the way to the anvil.',
+              [('AGI +3, DEX +3', 'bonus bAgi,3; bonus bDex,3;')], look=2421),
+        Piece(62318, 'Einherjar Mantle', 2505, 'The thread came out of a hex. Keep it away from ponds.',
+              [('Damage taken from Demon and Demi-Human monsters -6%', 'bonus2 bSubRace,RC_Demon,6; '
+                'bonus2 bSubRace,RC_DemiHuman,6;')], look=2524),
+    ], {
+        2: [('Max HP +6%', 'bonus bMaxHPrate,6;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Demon and Demi-Human monsters +8%', 'bonus2 bAddRace,RC_Demon,8; bonus2 bAddRace,RC_DemiHuman,8; '
+             'bonus2 bMagicAddRace,RC_Demon,8; bonus2 bMagicAddRace,RC_DemiHuman,8;'),
+            ("The edge that an anvil in the Einherjar Forge puts on your weapon lasts 15 minutes instead of 5", None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

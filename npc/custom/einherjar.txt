@@ -1,0 +1,721 @@
+//===== The Einherjar Forge ==================================
+//= What happens in the Einherjar Forge (a5_forge, act5.txt, #351): a Smith who sees one of his own fall drags them to
+//= the closest anvil and hammers them back together, and what gets up is Reforged, unless somebody stops him or hits
+//= the anvil. The Sorceresses' hexes make toads of everybody in the circle, and the Priestesses' prayers heal. An anvil
+//= nobody's using puts an edge on a player's weapon. The Einherjar Warlord keeps the biggest one, in the great forge.
+//= The Hall of the Slain is in hall_of_the_slain.txt, the quests are in einherjar_people.txt, and the monsters' big
+//= blows in act4_blows.txt.
+//============================================================
+
+-	script	Einherjar	-1,{
+OnInit:
+	.Map$ = "a5_forge";
+	// The anvils (Anvil#ef0 to 8): the great one first. .Hot[] is until when somebody hammers at each.
+	setarray .AnvilX, 140, 102, 178, 50, 42, 53, 227, 140, 230;
+	setarray .AnvilY, 219, 222, 224, 236, 66, 122, 146, 44, 226;
+	// The Smiths: how far one sees somebody fall, how many strokes it takes, how long he rests after it, how much more
+	// of everything somebody has who was Reforged, in percent, and how many of those there are at most (.Risen[])
+	.Sees = 12;
+	.Strokes = 5;
+	.Rests = 20;
+	.MostJobs = 10;
+	.Better = 30;
+	.MostRisen = 12;
+	// The Sorceresses: how often, how far from her, and how long somebody's a toad
+	.HexEvery = 14;
+	.HexReach = 3;
+	.ToadFor = 8;
+	// The Priestesses: how often, how long it takes, and how much of their HP it gives back to everybody close to her
+	.PrayEvery = 12;
+	.PrayTakes = 2;
+	.PrayHeals = 25;
+	// The Warlord: his place in front of the great anvil, and his lanes, each 11 wide
+	.HomeX = 140;
+	.HomeY = 212;
+	.Strays = 16;
+	.CleaveEvery = 11;
+	.RanksEvery = 20;
+	setarray .LaneX, 123, 134, 145, 156;
+	setarray .LaneY, 207, 218, 229, 240;
+	.HammerStays = 9;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	if (!getmapusers(.Map$)) {
+		.Empty++;
+		if (.Empty < 5)	// a Fly Wing takes whoever uses it off the map for a moment
+			end;
+		while (.Jobs)
+			callsub S_JobOver, .Jobs - 1;
+		for (.@i = 0; .@i < getarraysize(.Risen); .@i++)
+			if (callfunc("F_Alive", .Risen[.@i]))
+				removemonster .Risen[.@i];
+		deletearray .Risen[0];
+		end;
+	}
+	.Empty = 0;
+	callsub S_Jobs;
+	callsub S_Stoked;
+	callsub S_Warlord;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Player: a second for the attached player, and for what's close to them.
+S_Player:
+	.@me = playerattached();
+	callfunc "F_ForgeSecond";
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		if (getd(".Toad" + .@gid)) {
+			if (.Now >= getd(".Toad" + .@gid))
+				callsub S_Untoad, .@gid, .@mob[UMOB_MOBID];
+			continue;
+		}
+		if (getd(".Job" + .@gid))	// a Smith at work has no time for anybody
+			continue;
+		callfunc "F_Blow", .@gid;
+		if (.@mob[UMOB_MOBID] == 31049)	// Einherjar Priestess
+			callsub S_Pray, .@gid, .@mob[UMOB_HP], .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+		else if (.@mob[UMOB_MOBID] == 31051)	// Einherjar Sorceress
+			callsub S_Hex, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+		// A hex that went off, or a prayer that was stopped, had other players attached.
+		if (playerattached() != .@me) {
+			if (!attachrid(.@me))
+				return;
+		}
+	}
+	return;
+
+//===== The Reforging ========================================
+// Somebody fell at $@FallX, $@FallY, and $@FallMob is who (F_EinherjarKill). The closest free Smith who saw it goes to
+// get them. .JobOf[] are the Smiths at work, .JobX[] and .JobY[] where the fallen lie, .JobMob[] who they are, .JobAt[]
+// the anvil they go to, .JobWas[] where the Smith was a second ago, .JobStep[] 0 on the way there, 1 with them to the
+// anvil, and from 2 up the strokes, .JobEnds[] when he gives up, and .JobHusk[] the one of the Husk NPCs that lies
+// there (.HuskOut[]). .Job<GID> is set for as long, and .Rest<GID> is until when he takes no other.
+OnFallen:
+	for (.@i = getarraysize(.Risen) - 1; .@i >= 0; .@i--)
+		if (!callfunc("F_Alive", .Risen[.@i])) {
+			setd ".Better" + .Risen[.@i], 0;
+			deletearray .Risen[.@i], 1;
+		}
+	if (.Jobs >= .MostJobs || getarraysize(.Risen) + .Jobs >= .MostRisen)
+		end;
+	.@n = getareaunits(BL_MOB, .Map$, $@FallX - .Sees, $@FallY - .Sees, $@FallX + .Sees, $@FallY + .Sees, .@gids);
+	.@best = 99;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31048 || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_MASTERAID])
+			continue;
+		if (getd(".Job" + .@gids[.@i]) || gettimetick(2) < getd(".Rest" + .@gids[.@i]) || getd(".Toad" + .@gids[.@i]))
+			continue;
+		.@far = distance(.@mob[UMOB_X], .@mob[UMOB_Y], $@FallX, $@FallY);
+		if (.@far >= .@best)
+			continue;
+		.@best = .@far;
+		.@smith = .@gids[.@i];
+	}
+	if (!.@smith)
+		end;
+	// The closest anvil that nobody's at. The largest room is 40 cells across from its anvil.
+	.@least = 41;
+	for (.@k = 0; .@k < getarraysize(.AnvilX); .@k++) {
+		if (gettimetick(2) < .Hot[.@k])
+			continue;
+		.@far = distance(.AnvilX[.@k], .AnvilY[.@k], $@FallX, $@FallY);
+		if (.@far >= .@least)
+			continue;
+		.@least = .@far;
+		.@at = .@k + 1;
+	}
+	if (!.@at)
+		end;
+	.@j = .Jobs;
+	.JobOf[.@j] = .@smith;
+	.JobX[.@j] = $@FallX;
+	.JobY[.@j] = $@FallY;
+	.JobMob[.@j] = $@FallMob;
+	.JobAt[.@j] = .@at - 1;
+	.JobStep[.@j] = .JobWas[.@j] = 0;
+	.JobEnds[.@j] = gettimetick(2) + 25;
+	for (.@h = 0; .HuskOut[.@h]; .@h++)
+		continue;
+	.HuskOut[.@h] = 1;
+	.JobHusk[.@j] = .@h;
+	movenpc "Husk#ef" + .@h, $@FallX, $@FallY;
+	cloakoffnpc "Husk#ef" + .@h;
+	.Jobs++;
+	setd ".Job" + .@smith, 1;
+	.Hot[.@at - 1] = gettimetick(2) + 25;
+	unitstopattack .@smith;
+	setunitdata .@smith, UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+	unittalk .@smith, getunitname(.@smith) + " : Not done. You're not done.";
+	callfunc "F_WalkTo", .@smith, $@FallX, $@FallY;
+	end;
+
+// S_Jobs: a second of every Smith at work.
+S_Jobs:
+	for (.@j = .Jobs - 1; .@j >= 0; .@j--) {
+		.@gid = .JobOf[.@j];
+		.@k = .JobAt[.@j];
+		if (!unitexists(.@gid)) {
+			callsub S_JobOver, .@j;
+			continue;
+		}
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .Now >= .JobEnds[.@j] || !getd(".Job" + .@gid)) {
+			callsub S_JobOver, .@j;
+			continue;
+		}
+		switch (.JobStep[.@j]) {
+		case 0:
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .JobX[.@j], .JobY[.@j]) > 2) {
+				callfunc "F_WalkTo", .@gid, .JobX[.@j], .JobY[.@j];
+				break;
+			}
+			.JobStep[.@j] = 1;
+			unittalk .@gid, "*takes what's left by the collar*";
+			callfunc "F_WalkTo", .@gid, .AnvilX[.@k], .AnvilY[.@k] - 1;
+			break;
+		case 1:
+			movenpc "Husk#ef" + .JobHusk[.@j], .@mob[UMOB_X], .@mob[UMOB_Y];
+			if (distance(.@mob[UMOB_X], .@mob[UMOB_Y], .AnvilX[.@k], .AnvilY[.@k]) > 2) {
+				.@here = .@mob[UMOB_X] * 1000 + .@mob[UMOB_Y];
+				callsub S_Closer, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .AnvilX[.@k], .AnvilY[.@k] - 1,
+					.@here == .JobWas[.@j];
+				.JobWas[.@j] = .@here;
+				break;
+			}
+			.JobStep[.@j] = 2;
+			.JobEnds[.@j] = .Now + .Strokes + 3;
+			.Hot[.@k] = .JobEnds[.@j];
+			setunitdata .@gid, UMOB_MODE, MD_NORANDOMWALK;
+			lightground getnpcid(0, "Anvil#ef" + .@k), .AnvilX[.@k], .AnvilY[.@k], 1;
+			break;
+		default:
+			.JobStep[.@j]++;
+			specialeffect EF_HITLINE7, AREA, "Anvil#ef" + .@k;
+			soundeffectall "black_hammerfall.wav", 0, .Map$, .AnvilX[.@k] - 14, .AnvilY[.@k] - 14, .AnvilX[.@k] + 14,
+				.AnvilY[.@k] + 14;
+			if (.JobStep[.@j] < .Strokes + 2)
+				break;
+			callsub S_Reforged, .JobMob[.@j], .AnvilX[.@k], .AnvilY[.@k] - 2;
+			callsub S_JobOver, .@j;
+		}
+	}
+	return;
+
+// S_Closer <Smith>, <x>, <y>, <x2>, <y2>, <stuck>: up to 12 cells toward the second point. A Smith who's stuck behind
+// something goes to one side first: a walk of more than 14 steps around it never starts.
+S_Closer:
+	.@far = distance(getarg(1), getarg(2), getarg(3), getarg(4));
+	.@stuck = getarg(5);
+	if (.@far <= 12 && !.@stuck) {
+		callfunc "F_WalkTo", getarg(0), getarg(3), getarg(4);
+		return;
+	}
+	.@step = .@stuck ? 6 : 12;
+	.@aside = .@stuck ? 8 : 3;
+	for (.@i = 0; .@i < 8; .@i++) {
+		.@x = getarg(1) + (getarg(3) - getarg(1)) * .@step / .@far;
+		.@y = getarg(2) + (getarg(4) - getarg(2)) * .@step / .@far;
+		if (.@i || .@stuck) {
+			.@x += rand(-.@aside, .@aside);
+			.@y += rand(-.@aside, .@aside);
+		}
+		if (checkcell(.Map$, .@x, .@y, cell_chkpass)) {
+			callfunc "F_WalkTo", getarg(0), .@x, .@y;
+			return;
+		}
+	}
+	return;
+
+// S_JobOver <job>: it's done, or won't be. The Smith's himself again, if he's still there.
+S_JobOver:
+	.@j = getarg(0);
+	.@gid = .JobOf[.@j];
+	.@k = .JobAt[.@j];
+	.Hot[.@k] = 0;
+	lightground getnpcid(0, "Anvil#ef" + .@k);
+	cloakonnpc "Husk#ef" + .JobHusk[.@j];
+	.HuskOut[.JobHusk[.@j]] = 0;
+	setd ".Job" + .@gid, 0;
+	setd ".Rest" + .@gid, .Now + .Rests;
+	if (unitexists(.@gid))
+		setunitdata .@gid, UMOB_MODE, getmonsterinfo(31048, MOB_MODE);
+	deletearray .JobOf[.@j], 1;
+	deletearray .JobX[.@j], 1;
+	deletearray .JobY[.@j], 1;
+	deletearray .JobMob[.@j], 1;
+	deletearray .JobAt[.@j], 1;
+	deletearray .JobStep[.@j], 1;
+	deletearray .JobWas[.@j], 1;
+	deletearray .JobEnds[.@j], 1;
+	deletearray .JobHusk[.@j], 1;
+	.Jobs--;
+	return;
+
+// The attached player hits an anvil (@anvil) that a Smith's at. He loses the beat, and whoever's on it stays down.
+OnDisturb:
+	for (.@j = 0; .@j < .Jobs; .@j++)
+		if (.JobAt[.@j] == @anvil)
+			break;
+	if (.@j == .Jobs || .JobStep[.@j] < 2) {
+		dispbottom "A Smith's on his way to it, with somebody by the collar.", 0xFFAA66;
+		end;
+	}
+	.@smith = .JobOf[.@j];
+	.Now = gettimetick(2);
+	callsub S_JobOver, .@j;
+	unittalk .@smith, "*loses the beat, and looks up at you*";
+	unitattack .@smith, playerattached();
+	dispbottom "He has lost the beat. Whoever was on it stays down.", 0xFFE0A0;
+	end;
+
+// S_Reforged <monster>, <x>, <y>: somebody gets up from an anvil with more of everything than before. .Better<GID>
+// marks them: they always leave a Tempered Ingot, and nobody does it to them twice.
+S_Reforged:
+	monster .Map$, getarg(1), getarg(2),
+		"Reforged " + replacestr(getmonsterinfo(getarg(0), MOB_NAME), "Einherjar ", ""), getarg(0), 1;
+	.@gid = $@mobid[0];
+	if (!.@gid)
+		return;
+	setd ".Better" + .@gid, 1;
+	.Risen[getarraysize(.Risen)] = .@gid;
+	getunitdata .@gid, .@mob;
+	setunitdata .@gid, UMOB_MAXHP, .@mob[UMOB_MAXHP] * (100 + .Better) / 100;
+	setunitdata .@gid, UMOB_HP, .@mob[UMOB_MAXHP] * (100 + .Better) / 100;
+	setunitdata .@gid, UMOB_ATKMIN, .@mob[UMOB_ATKMIN] * (100 + .Better) / 100;
+	setunitdata .@gid, UMOB_ATKMAX, .@mob[UMOB_ATKMAX] * (100 + .Better) / 100;
+	specialeffect EF_HOLYHIT, AREA, .@gid;
+	unittalk .@gid, "*gets up*";
+	return;
+
+//===== Anvils that somebody breaks ==========================
+// S_Stoked: a second of the anvils that players have fed with slag (Break the Anvils). .Stoked[] is until when each one
+// keeps going, and it's white for one second in three (.White[]). .Strikes[] is how often it was hit then.
+S_Stoked:
+	for (.@k = 0; .@k < getarraysize(.AnvilX); .@k++) {
+		if (!.Stoked[.@k])
+			continue;
+		if (.Now >= .Stoked[.@k]) {
+			callsub S_Cool, .@k;
+			continue;
+		}
+		.White[.@k] = .Now % 3 == 0;
+		if (.White[.@k])
+			lightground getnpcid(0, "Anvil#ef" + .@k), .AnvilX[.@k], .AnvilY[.@k], 1;
+		else
+			lightground getnpcid(0, "Anvil#ef" + .@k);
+	}
+	return;
+
+S_Cool:
+	.Stoked[getarg(0)] = .White[getarg(0)] = .Strikes[getarg(0)] = 0;
+	lightground getnpcid(0, "Anvil#ef" + getarg(0));
+	return;
+
+// The attached player has fed an anvil (@anvil), or hits one that's going.
+OnStoke:
+	.Stoked[@anvil] = gettimetick(2) + 45;
+	.Strikes[@anvil] = 0;
+	end;
+
+OnStrike:
+	if (!.White[@anvil]) {
+		dispbottom "It only rings. Hit it while it glows.", 0xFFAA66;
+		end;
+	}
+	.White[@anvil] = 0;
+	.Strikes[@anvil]++;
+	specialeffect EF_HITLINE7, AREA, "Anvil#ef" + @anvil;
+	soundeffect "black_hammerfall.wav", 0;
+	callfunc "F_ForgeNoise";
+	if (.Strikes[@anvil] < 3) {
+		showscript "Anvil: " + .Strikes[@anvil] + " of 3", getcharid(3), SELF;
+		end;
+	}
+	.@k = @anvil;
+	callsub S_Cool, .@k;
+	specialeffect EF_STONECURSE, AREA, "Anvil#ef" + .@k;
+	callfunc "F_ForgeBroken", .Map$, .AnvilX[.@k], .AnvilY[.@k], .@k;
+	end;
+
+//===== Hexes and prayers ====================================
+// S_Hex <Sorceress>, <x>, <y>, <her target>: she steps up next to whoever she's after, and a circle lights up around
+// her. Everybody in it when it closes is a toad for a while: players only look like one, and lose some HP. .HexAt<GID>
+// is when she does it next, .Hexes<GID> when the circle closes, and .HexX<GID> and .HexY<GID> where it is.
+S_Hex:
+	if (getd(".Hexes" + getarg(0))) {
+		if (.Now < getd(".Hexes" + getarg(0)))
+			return;
+		if (.Now <= getd(".Hexes" + getarg(0)) + 2)	// or she has died since, and is back
+			callsub S_Hexed, getarg(0), getd(".HexX" + getarg(0)), getd(".HexY" + getarg(0));
+		setd ".Hexes" + getarg(0), 0;
+		lightground getarg(0);
+		return;
+	}
+	if (!getarg(3) || .Now < getd(".HexAt" + getarg(0)))
+		return;
+	if (.Now > getd(".HexAt" + getarg(0)) + 30) {	// she has only just met somebody
+		setd ".HexAt" + getarg(0), .Now + rand(2, 5);
+		return;
+	}
+	if (getunittype(getarg(3)) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, getarg(3);
+	if (.@m$ != .Map$ || distance(.@x, .@y, getarg(1), getarg(2)) > 11)
+		return;
+	setd ".HexAt" + getarg(0), .Now + .HexEvery;
+	setd ".Hexes" + getarg(0), .Now + 2;
+	for (.@i = 0; .@i < 10; .@i++) {
+		.@tx = .@x + rand(-1, 1);
+		.@ty = .@y + rand(-1, 1);
+		if (!checkcell(.Map$, .@tx, .@ty, cell_chkpass))
+			continue;
+		unitwarp getarg(0), .Map$, .@tx, .@ty;
+		break;
+	}
+	setd ".HexX" + getarg(0), .@tx;
+	setd ".HexY" + getarg(0), .@ty;
+	lightground getarg(0), .@tx, .@ty, .HexReach;
+	unittalk getarg(0), getunitname(getarg(0)) + " : *draws a circle with her foot*";
+	return;
+
+// S_Hexed <Sorceress>, <x>, <y>: her circle there closes on whoever stands in its light. It makes no difference between
+// you and hers.
+S_Hexed:
+	specialeffect EF_SPELLBREAKER, AREA, getarg(0);
+	.@n = getareaunits(BL_MOB, .Map$, getarg(1) - .HexReach, getarg(2) - .HexReach, getarg(1) + .HexReach,
+		getarg(2) + .HexReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@gids[.@i] == getarg(0) || .@mob[UMOB_HP] <= 0 || .@mob[UMOB_MOBID] < 31046 || .@mob[UMOB_MOBID] > 31051)
+			continue;
+		if (getd(".Toad" + .@gids[.@i]) || getd(".Job" + .@gids[.@i]))
+			continue;
+		if (!litground(getarg(0), .@mob[UMOB_X], .@mob[UMOB_Y]))
+			continue;
+		setd ".Toad" + .@gids[.@i], .Now + .ToadFor;
+		unitstopattack .@gids[.@i];
+		setunitdata .@gids[.@i], UMOB_MODE, MD_CANMOVE;
+		setunitdata .@gids[.@i], UMOB_CLASS, 1012;	// Roda Frog
+		unittalk .@gids[.@i], "*ribbit*";
+		.@toads++;
+	}
+	.@n = getareaunits(BL_PC, .Map$, getarg(1) - .HexReach, getarg(2) - .HexReach, getarg(1) + .HexReach,
+		getarg(2) + .HexReach, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@in = litground(getarg(0), .@x, .@y);
+		if (Hp > 0 && .@in) {
+			transform 1012, 4000;
+			detachrid;
+			callfunc "F_Struck", .@aids[.@i], 10, "You're a toad. It goes away. When a Sorceress draws a circle, get " +
+				"out of its light, and leave somebody else in it.";
+		}
+		if (playerattached())
+			detachrid;
+	}
+	if (.@toads)
+		callfunc "F_ForgeToads", .Map$, getarg(1), getarg(2), .@toads;
+	return;
+
+// S_Untoad <monster>, <kind>: it's itself again, and it has forgotten what it wanted.
+S_Untoad:
+	setd ".Toad" + getarg(0), 0;
+	setunitdata getarg(0), UMOB_CLASS, getarg(1);
+	setunitdata getarg(0), UMOB_MODE, getmonsterinfo(getarg(1), MOB_MODE);
+	return;
+
+// S_Pray <Priestess>, <her HP>, <x>, <y>, <her target>: when one of them is hurt, she prays, and if nobody hits her,
+// everybody close to her has some of their HP back. .Prays<GID> is when she's done, .PrayHp<GID> what she had when she
+// began, and .PrayAt<GID> when she prays next.
+S_Pray:
+	if (getd(".Prays" + getarg(0))) {
+		if (getarg(1) < getd(".PrayHp" + getarg(0))) {
+			setd ".Prays" + getarg(0), 0;
+			unittalk getarg(0), "*loses her place*";
+			return;
+		}
+		if (.Now < getd(".Prays" + getarg(0)))
+			return;
+		.@late = .Now > getd(".Prays" + getarg(0)) + 2;
+		setd ".Prays" + getarg(0), 0;
+		if (.@late)
+			return;
+		.@heals = true;
+	} else if (!getarg(4) || .Now < getd(".PrayAt" + getarg(0)))
+		return;
+	.@n = getareaunits(BL_MOB, .Map$, getarg(2) - 8, getarg(3) - 8, getarg(2) + 8, getarg(3) + 8, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_HP] >= .@mob[UMOB_MAXHP] || .@mob[UMOB_MODE] & MD_STATUSIMMUNE ||
+			.@mob[UMOB_MOBID] < 31046 || .@mob[UMOB_MOBID] > 31051)
+			continue;
+		if (!.@heals) {
+			setd ".PrayAt" + getarg(0), .Now + .PrayEvery;
+			setd ".Prays" + getarg(0), .Now + .PrayTakes;
+			setd ".PrayHp" + getarg(0), getarg(1);
+			specialeffect EF_BLESSING, AREA, getarg(0);
+			unittalk getarg(0), getunitname(getarg(0)) + " : *folds her hands*";
+			return;
+		}
+		setunitdata .@gids[.@i], UMOB_HP,
+			min(.@mob[UMOB_MAXHP] + 0, .@mob[UMOB_HP] + .@mob[UMOB_MAXHP] * .PrayHeals / 100);
+		specialeffect EF_HEAL, AREA, .@gids[.@i];
+	}
+	return;
+
+//===== The Warlord ==========================================
+// S_Warlord: a second of the Einherjar Warlord. He cuts at everything in front of him (.CleaveLands, when that's over),
+// and he orders ranks of the fallen through the hall, in every lane but one (.RanksLand). At half his HP he walks to
+// his anvil and hammers himself back together (.Hammer, until when): a fair share of damage in the meantime, or a blow
+// on the anvil while it glows, stops him.
+S_Warlord:
+	.@last = .Warlord;
+	.Warlord = callfunc("F_Boss", .Map$, 31423, .@last);
+	if (.Warlord)
+		getunitdata .Warlord, .@it;
+	if (.Warlord != .@last || .@it[UMOB_HP] <= 0) {
+		if (.Hammer || .RanksLand) {
+			callsub S_LanesOut;
+			callsub S_AnvilDark;
+		}
+		.Hammer = .Hammered = .Dazed = .CleaveLands = 0;
+	}
+	if (.@it[UMOB_HP] <= 0 || .Now < .CleaveLands)
+		return;
+	if (.RanksLand) {
+		if (.Now < .RanksLand)
+			return;
+		callsub S_March;
+		return;
+	}
+	if (.Dazed) {
+		if (.Now < .Dazed)
+			return;
+		.Dazed = 0;
+		setunitdata .Warlord, UMOB_DAMAGETAKEN, 100;
+		setunitdata .Warlord, UMOB_MODE, getmonsterinfo(31423, MOB_MODE);
+		callsub S_After;
+		return;
+	}
+	if (.Hammer) {
+		callsub S_Hammering, .@it[UMOB_HP], .@it[UMOB_MAXHP];
+		return;
+	}
+	if (callfunc("F_BossHome", .Warlord, .Map$, .HomeX, .HomeY, .Strays))
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.CleaveAt = .Now + 4;
+		.RanksAt = .Now + 9;
+		return;
+	}
+	if (getunittype(.@it[UMOB_TARGETID]) == BL_PC)
+		.Foe = .@it[UMOB_TARGETID];
+	if (!.Hammered && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Hammered = 1;
+		.Hammer = .Now + .HammerStays;
+		.HammerHp = .@it[UMOB_HP];
+		callfunc "F_BossHold", .Warlord;
+		unitslide .Warlord, .HomeX, .AnvilY[0] - 2;
+		unittalk .Warlord, "*lays his own arm on the anvil, and lifts the hammer with the other*";
+		areaannounce .Map$, .HomeX - 24, .HomeY - 24, .HomeX + 24, .HomeY + 24, "The Warlord hammers himself back " +
+			"together. Hurt him, or strike his anvil while it glows.", bc_area, 0xFFE0A0;
+		return;
+	}
+	if (.Now >= .RanksAt) {
+		.RanksAt = .Now + .RanksEvery;
+		.RanksLand = .Now + 3;
+		.Gap = rand(4);
+		for (.@i = 0; .@i < 4; .@i++)
+			for (.@k = 0; .@k < 4; .@k++)
+				if (.@i != .Gap)
+					lightground getnpcid(0, "Rank#ef" + (.@i * 4 + .@k)), .LaneX[.@i], .LaneY[.@k], 5;
+		unittalk .Warlord, getunitname(.Warlord) + " : FALL IN!";
+		soundeffectall "gate_horn.wav", 0, .Map$, .HomeX - 24, .HomeY - 24, .HomeX + 24, .HomeY + 30;
+		return;
+	}
+	if (.Now < .CleaveAt || getunittype(.@it[UMOB_TARGETID]) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@it[UMOB_TARGETID];
+	.CleaveAt = .Now + .CleaveEvery;
+	.CleaveLands = .Now + 2;
+	.Dir = callfunc("F_Dir", .@x - .@it[UMOB_X], .@y - .@it[UMOB_Y]);
+	donpcevent "Cleave#ef::OnCleave";
+	return;
+
+// S_March: the ranks come through, over whoever stands in a lane's light.
+S_March:
+	.@n = getareaunits(BL_PC, .Map$, .LaneX[0] - 5, .LaneY[0] - 5, .LaneX[3] + 5, .LaneY[3] + 5, .@aids);
+	for (.@k = 0; .@k < 16; .@k++) {
+		if (.@k / 4 == .Gap)
+			continue;
+		specialeffect EF_SPEARBMR, AREA, "Rank#ef" + .@k;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (litground(getnpcid(0, "Rank#ef" + .@k), .@x, .@y))
+				callfunc "F_Struck", .@aids[.@i], 18, "They marched right through you. When the Warlord calls his " +
+					"ranks, stand in the lane that stays dark.";
+		}
+	}
+	if (playerattached())
+		detachrid;
+	callsub S_LanesOut;
+	return;
+
+S_LanesOut:
+	.RanksLand = 0;
+	for (.@k = 0; .@k < 16; .@k++)
+		lightground getnpcid(0, "Rank#ef" + .@k);
+	return;
+
+S_AnvilDark:
+	.Glows = 0;
+	lightground getnpcid(0, "Anvil#ef0");
+	return;
+
+// S_Hammering <his HP>, <his Max HP>: a second of the Warlord at his anvil. It glows with every other stroke (.Glows).
+S_Hammering:
+	if (getarg(0) + getarg(1) / 20 <= .HammerHp) {
+		callsub S_Daze, "*the hammer slips*";
+		return;
+	}
+	if (.Now >= .Hammer) {
+		.Hammer = 0;
+		callsub S_AnvilDark;
+		setunitdata .Warlord, UMOB_HP, min(getarg(1) + 0, getarg(0) + getarg(1) / 5);
+		getunitdata .Warlord, .@it;
+		setunitdata .Warlord, UMOB_ATKMIN, .@it[UMOB_ATKMIN] * 115 / 100;
+		setunitdata .Warlord, UMOB_ATKMAX, .@it[UMOB_ATKMAX] * 115 / 100;
+		setunitdata .Warlord, UMOB_MODE, getmonsterinfo(31423, MOB_MODE);
+		specialeffect EF_HOLYHIT, AREA, .Warlord;
+		unittalk .Warlord, getunitname(.Warlord) + " : As good as new.";
+		callsub S_After;
+		return;
+	}
+	specialeffect EF_HITLINE7, AREA, "Anvil#ef0";
+	.Glows = (.Hammer - .Now) % 2;
+	if (.Glows)
+		lightground getnpcid(0, "Anvil#ef0"), .AnvilX[0], .AnvilY[0], 2;
+	else
+		lightground getnpcid(0, "Anvil#ef0");
+	return;
+
+// S_Daze "<what he does>": he's out of it for a while, and takes half as much again.
+S_Daze:
+	.Hammer = 0;
+	callsub S_AnvilDark;
+	.Dazed = .Now + 8;
+	unittalk .Warlord, getarg(0);
+	specialeffect EF_STUNATTACK, AREA, .Warlord;
+	setunitdata .Warlord, UMOB_DAMAGETAKEN, 150;
+	return;
+
+// S_After: he goes on with whoever he was fighting.
+S_After:
+	.CleaveAt = .Now + 3;
+	.RanksAt = .Now + 8;
+	if (.Foe && unitexists(.Foe))
+		unitattack .Warlord, .Foe;
+	return;
+
+// Somebody strikes the great anvil while the Warlord's at it (Anvil#ef0).
+OnStruckAnvil:
+	if (!.Hammer || !.Glows) {
+		dispbottom "Not now. Strike it while it glows.", 0xFFAA66;
+		end;
+	}
+	.Now = gettimetick(2);
+	callsub S_Daze, "*the stroke goes right through him*";
+	end;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) == .Map$)
+		callfunc "F_ForgeMarks";
+	end;
+}
+
+// Those who fell, on their way to an anvil: one for each Smith who can be at work at once
+a5_forge,1,1,0	script	Husk#ef0	4_VR_SWORDMAN_DEAD,{
+	end;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef1	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef2	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef3	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef4	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef5	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef6	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef7	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef8	4_VR_SWORDMAN_DEAD
+a5_forge,1,1,0	duplicate(Husk#ef0)	Husk#ef9	4_VR_SWORDMAN_DEAD
+
+// The Warlord's cleave
+a5_forge,1,1,0	script	Cleave#ef	HIDDEN_NPC,{
+	end;
+
+OnCleave:
+	callfunc "F_Cone", getvariableofnpc(.Warlord, "Einherjar"), "*swings the sword back as far as it goes*",
+		getvariableofnpc(.Dir, "Einherjar"), 7, false, 1500, 15, 4,
+		"He cut the air, and you with it. When the Warlord swings his sword back, get behind him.";
+	end;
+}
+
+// The lanes the Warlord's ranks march through: four of them, and four lights in each
+a5_forge,1,1,0	script	Rank#ef0	HIDDEN_NPC,{
+	end;
+}
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef1	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef2	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef3	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef4	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef5	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef6	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef7	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef8	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef9	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef10	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef11	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef12	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef13	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef14	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(Rank#ef0)	Rank#ef15	HIDDEN_NPC
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_forge,1,1,0	script	#a5_forgeline0	HIDDEN_NPC,{
+	end;
+}
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgeline1	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgeline2	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot0	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot1	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot2	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot3	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot4	HIDDEN_NPC
+a5_forge,1,1,0	duplicate(#a5_forgeline0)	#a5_forgespot5	HIDDEN_NPC

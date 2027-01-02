@@ -4,6 +4,7 @@ Mistakes in npc/custom that load without an error and then do the wrong thing.
 """
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -559,6 +560,17 @@ class ScriptTrapTests(unittest.TestCase):
         self.assertEqual(empty_arrays('.@k = getarraysize(.Way$) + atoi(.Way$[.@i]);'), ['.Way$'])
         for filled in ('setarray .Way$, "a";', '.Way$[0] = "a";'):
             self.assertEqual(empty_arrays(filled + '\n.@k$ = .Way$[.@i];'), [], filled)
+
+    def test_viewpoints_should_only_show_or_remove_a_mark_when_loaded(self):
+        # 0 shows one for a while, 1 until it's removed, and 2 removes it. The client knows nothing else.
+        for path in SCRIPTS:
+            self.assertEqual(re.findall(r'\bviewpoint (?![012]\b)\d+', path.read_text(encoding='utf-8')), [], path.name)
+
+    def test_functions_should_have_a_name_of_their_own_when_loaded(self):
+        # The server replaces a function by a later one of the same name, and only says so in its log.
+        names = Counter(name for path in SCRIPTS
+                        for name in re.findall(r'^function\tscript\t(\w+)\t', path.read_text(encoding='utf-8'), re.M))
+        self.assertEqual([name for name, count in names.items() if count > 1], [])
 
     def test_scripts_should_not_read_an_array_that_nothing_fills_when_loaded(self):
         for path in SCRIPTS:

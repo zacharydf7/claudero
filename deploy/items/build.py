@@ -464,7 +464,8 @@ def hand_ins(tables, names):
             (60718, 'Font', 'a3_dun02', 1, 'to clean it'),
             (60723, 'Egg', 'a6_roots', 10, 'for the quest Something in Here'),
             (60724, "Root's End", 'a6_roots', 3, 'with 3 Bent Stitches, to tie it'),
-            (60725, "Root's End", 'a6_roots', 3, 'with 3 Loose Strands, to tie it')):
+            (60725, "Root's End", 'a6_roots', 3, 'with 3 Loose Strands, to tie it'),
+            (60941, 'Anvil', 'a5_forge', 1, 'for an edge on your weapon, or to break it for Break the Anvils')):
         tables.uses[item].append(row(how, place_name(names, map_name), amount=amount, note=note))
     hall, tove = bodies('proving_hall.txt')['ProvingHall'], bodies('loose_roots.txt')['Ropemaker Tove#a6']
     for item, cost in zip(array(hall, 'ShopItem'), array(hall, 'ShopCost')):

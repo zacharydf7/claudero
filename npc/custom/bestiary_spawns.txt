@@ -1648,7 +1648,7 @@ OnInit:
 	$@BestBoss[1885] = 1;
 	$@BestMaps$[2617] = " gon_dun03 a2_rift064 ";
 	$@BestScarce[2617] = 3;
-	$@BestMaps$[31046] = " a5_forge a5_dun04 ";
+	$@BestMaps$[31046] = " a5_forge ";
 	$@BestMaps$[31049] = " a5_forge ";
 	$@BestMaps$[31051] = " a5_forge ";
 	$@BestScarce[31051] = 2;
@@ -1682,7 +1682,7 @@ OnInit:
 	$@BestScarce[2861] = 3;
 	$@BestBoss[31398] = 1;
 	$@BestMaps$[31423] = " a5_forge ";
-	$@BestRare[31423] = 1;
+	$@BestBoss[31423] = 1;
 	$@BestBoss[31485] = 1;
 	$@BestMaps$[2441] = " teg_dun01 ";
 	$@BestBoss[2441] = 1;

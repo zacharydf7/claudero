@@ -932,6 +932,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Einherjar Archer | Einherjar Forge | Accessory | Ranged damage +8%; DEX +3; HIT +6 |
 | Einherjar Sorceress (chase) | Einherjar Forge | Footgear | MATK +7%; Jupitel Thunder damage +25%; INT +3 |
 | Einherjar Warlord | Einherjar Forge | Weapon | Damage against Demi-Human monsters +15%; Damage against large monsters +10%; STR +3; ATK +20; ASPD +3% |
+| Valkyrie Queen | Hall of the Slain | Footgear | ATK +5%; MATK +5%; Max HP +6% |
 
 Emberfall, Act 1's areas for characters who have beaten Act 5, has cards at the end of Act 5's level, made to the
 rules above:

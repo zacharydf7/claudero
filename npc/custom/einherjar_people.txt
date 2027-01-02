@@ -1,0 +1,1069 @@
+//===== The Chooser of the Slain =============================
+//= The people and the quests of the Einherjar Forge (einherjar.txt) and the Hall of the Slain (hall_of_the_slain.txt,
+//= #351):
+//= - Sigrun, who has come along from the temple, and The Chooser of the Slain in six parts, which ends the mountain's
+//=   story: Quench the Crucible (95070), Break the Anvils (95071), The Warlord (95072), The Honor Guard (95073), The
+//=   Chooser of the Slain (95074) and An Empty Throne (95075).
+//= - Ottar, a Smith who has stopped: Tempered Steel (95076), Hexed (95077) and Let Them Rise (95078).
+//= - Worthy of the Hall (95079) is Sigrun's, in the Hall.
+//= Nobody but whoever has finished The Allfather's Silence sees Sigrun here (F_ForgeMarks). #SlainLegacy's bits keep
+//= which ones have given Legacy XP.
+//============================================================
+
+a5_forge,134,131,5	script	Sigrun#ef0	4_CH1_GRAY_VALKYRIE,{
+	callfunc "F_ForgeStory";
+	mes "[Sigrun]";
+	if (checkquest(95070) == -1)
+		mes "Mind the edge. ^777777She's standing on the grate, with a hand on her side, and she's looking at the " +
+			"fire.^000000 It's white. It should be red. Fire that's for people is red.";
+	else if (checkquest(95075) == 2)
+		mes A5Throne == 1 ? "I'm down here for the anvil. My chair's upstairs. ^777777She says it as if it were a " +
+			"joke about somebody else.^000000" : "It's gone quiet, hasn't it? I keep listening for orders.";
+	else
+		mes "Keep going. I'm keeping the door. ^777777It's what she does.^000000";
+	switch (select(checkquest(95072) == 2 ? "" : "The Chooser of the Slain", "Have something made", "Leave")) {
+	case 1:
+		callsub S_Next;
+	case 2:
+		mes "[Sigrun]";
+		mes "There's one anvil here that ^0000FFI^000000 look after. Bring me what they're made of, and I'll make " +
+			"something for somebody who's alive.";
+		next;
+		.@g = callfunc("F_TradeFor", "Sigrun", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sigrun]";
+		mes "It's still warm. That's the good kind. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		close;
+	}
+
+S_Next:
+	mes "[Sigrun]";
+	if (checkquest(95070) == -1)
+		callsub S_Ice;
+	if (checkquest(95070) == 1) {
+		mes "Three ^0000FFfurnaces^000000, along the back wall of the great forge, in the north. Take " +
+			"^0000FFfrost-stones^000000 out of Brannoc's crate, and drop one in each. ^777777(Out: " +
+			callfunc("F_BitCount", A5Quench) + " of 3.)^000000";
+		mes "You can carry three. One melts every forty seconds, and one with every ^0000FFheavy blow^000000. There " +
+			"are plenty.";
+		close;
+	}
+	if (checkquest(95071) == -1)
+		callsub S_Anvils;
+	if (checkquest(95071) == 1) {
+		mes "Three ^0000FFanvils^000000: by the pool, on the casting floor, and in the west of the great forge. Feed " +
+			"one a ^0000FFForge Slag^000000, and hit it ^0000FFwhile it glows^000000, three times. ^777777(Broken: " +
+			callfunc("F_BitCount", A5Broken) + " of 3.)^000000";
+		close;
+	}
+	if (checkquest(95072) == -1)
+		callsub S_Warlord;
+	mes "The ^0000FFWarlord^000000, in the great forge. If he isn't there, hit his anvil. He'll come. Nobody touches " +
+		"that anvil.";
+	close;
+
+S_Ice:
+	mes "I said that I couldn't do stairs. I did the stairs. ^777777You wait, and after a while she tells you " +
+		"how.^000000 " +
+		(A5Sister == 1 ? "Hrist carried me. She says that I'm the first one who's ever complained." :
+			"Sitting down. One at a time. There's nobody left to carry me.");
+	next;
+	mes "[Sigrun]";
+	mes "So this is it. They carry them in there, behind you. There are ^0000FFsix^000000 kinds of soldier, and " +
+		"everybody's one of them. A baker. A girl who was good with goats. They go on the anvil, and they come off " +
+		"it a Knight.";
+	mes "And when one falls, a ^0000FFSmith^000000 picks him up and does it again. ^777777She shuts her mouth for a " +
+		"moment.^000000 They don't get better at it. They only get harder.";
+	next;
+	mes "[Sigrun]";
+	mes "First the fire. Your friend with the bucket, ^0000FFBrannoc^000000, sent a crate up. It says \"this side " +
+		"up\", and it isn't. It's ^0000FFice^000000, out of that cave of his. It doesn't melt for anybody, and here " +
+		"it melts in no time.";
+	mes "^777777(" + callfunc("F_PowerLine", 95, 98) + ")^000000";
+	next;
+	if (select("I'll put it out:Not now") == 2)
+		close;
+	A5Quench = 0;
+	setquest 95070;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "There's no way straight north. The bridge only goes as far as the metal. Around by the west, or around by " +
+		"the east. I'd ask you to be quick, but you've seen how they are.";
+	close;
+
+S_Anvils:
+	mes "It's getting red. ^777777She holds her hands out to it. They shake a little.^000000 Do you feel that? " +
+		"That's warm.";
+	mes "They'll light it again. They have orders. But they can't do anything without ^0000FFanvils^000000.";
+	next;
+	mes "[Sigrun]";
+	mes "You can't break one. I've tried. It was made to be hit. But if you feed it a ^0000FFForge Slag^000000, it " +
+		"goes white, and then it cools, and it goes white again. Like breathing. Hit it ^0000FFwhile it's " +
+		"white^000000, and it rings wrong.";
+	mes "^0000FFThree^000000 of those, and it's a table. And it's loud. They'll come and see who's doing that.";
+	next;
+	if (select("I'll break them:Not now") == 2)
+		close;
+	A5Broken = 0;
+	setquest 95071;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "Everything in here drops slag. It's what's left over once ^0000FFthey've^000000 been made. Don't put it " +
+		"in your pocket.";
+	close;
+
+S_Warlord:
+	mes "I heard all three. So did ^0000FFhe^000000.";
+	mes "He was a king. I carried him myself. He'd lost everybody, and he asked me whether he could have them back. " +
+		"And somebody upstairs said ^0000FFyes^000000.";
+	next;
+	mes "[Sigrun]";
+	mes "The ^0000FFEinherjar Warlord^000000. He calls them, and they come, in ranks, straight through the hall and " +
+		"through anybody who's in it. But there's always ^0000FFone gap^000000. That's where his son marched.";
+	mes "And when you've hurt him, he'll lie down on that anvil and do it to himself. Hurt him, or hit it " +
+		"^0000FFwhile it glows^000000. You know how that goes by now.";
+	next;
+	if (select("I'll fight him:Not now") == 2)
+		close;
+	setquest 95072;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "He has the key to the Hall. Nobody's ever locked it. He just likes to have it.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	// The Einherjar set, the Warlord's and the Queen's
+	setarray .Gear, 62316, 62317, 62318, 61888, 61889;
+	setarray .Recipe$, "60945 30 60942 15", "60946 25 60942 15", "60947 20 60942 15", "60943 6 60942 20",
+		"60944 5 60942 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95065) == 2 && checkquest(95070) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95070) == 2 && checkquest(95071) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95071) == 2 && checkquest(95072) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95070) == 1 && A5Quench == 7";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95071) == 1 && A5Broken == 26";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95072) == 1 && checkquest(95072, HUNTING) == 2";
+	end;
+}
+
+// Hrist, next to her, for whoever has let her live
+a5_forge,131,134,5	script	Hrist#ef0	4_F_VALKYRIE,{
+	if (A5Sister != 1 || checkquest(95065) != 2)
+		close;
+	mes "[Hrist]";
+	mes checkquest(95075) == 2 ? "I went back for the slips. All of them. I'm putting names on the backs." :
+		"I know this room. I've only ever seen it ^0000FFfrom the door^000000. You put them down, and you go back " +
+			"for the next one. ^777777She's holding the lantern. It's shaking, and so is everything else.^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+// Where the frost-stones come from: @ice is how many the attached player carries, and @icemelts when the next one goes
+// (F_ForgeSecond).
+a5_forge,131,129,5	script	A Crate from Brannoc	4_WOODBOX,{
+	mes "^777777A wooden crate with ice on the outside. Somebody has written on it: ^0000FF\"Sigrun. It's the good " +
+		"stuff. B.\"^777777 And under that: ^0000FF\"PS: don't lick it.\"^000000";
+	if (checkquest(95070) != 1 || A5Quench == 7)
+		close;
+	if (@ice == 3) {
+		mes "^777777Three's all you can hold. They burn.^000000";
+		close;
+	}
+	@ice = 3;
+	@icemelts = gettimetick(2) + 40;
+	@icestruck = @struck;
+	specialeffect2 EF_FROSTDIVER2;
+	mes "^777777You take ^0000FFthree^777777 frost-stones out of the straw.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95070) == 1 && A5Quench != 7";
+	end;
+}
+
+// The furnaces along the back wall of the great forge
+a5_forge,104,244,4	script	White Furnace#ef0	CLEAR_NPC,{
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(95070) != 1) {
+		mes checkquest(95070) == 2 ? "^777777It burns red now, and it's hot, and it crackles. It sounds like " +
+			"somebody who's glad to be back.^000000" : "^777777The fire in it is white, and it doesn't make a sound, " +
+			"and it isn't warm.^000000";
+		close;
+	}
+	if (A5Quench & .@bit) {
+		mes "^777777This one's burning red.^000000";
+		close;
+	}
+	if (!@ice) {
+		mes "^777777The fire in it is white, and it isn't warm. You have nothing that would put it out. The " +
+			"^0000FFfrost-stones^777777 are in the crate next to Sigrun (131, 129).^000000";
+		close;
+	}
+	@ice--;
+	A5Quench |= .@bit;
+	.@n = callfunc("F_BitCount", A5Quench);
+	specialeffect EF_FROSTDIVER2;
+	specialeffect EF_SMOKE;
+	dispbottom "Quench the Crucible: " + .@n + " of 3." + (.@n == 3 ? " Return to Sigrun (134, 131)." : ""), 0xFFE0A0;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "^777777It hisses, and it goes out, and for a moment there's nothing. And then it catches again, and it's " +
+		"^0000FFred^777777.^000000";
+	close;
+
+OnInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95070) == 1 && !(A5Quench & " + .@bit + ")";
+	end;
+}
+a5_forge,122,244,4	duplicate(White Furnace#ef0)	White Furnace#ef1	CLEAR_NPC
+a5_forge,158,244,4	duplicate(White Furnace#ef0)	White Furnace#ef2	CLEAR_NPC
+
+// F_ForgeSecond: a second of the attached player's quests in the Forge: the frost-stones they carry.
+function	script	F_ForgeSecond	{
+	if (!@ice)
+		return;
+	.@had = @ice;
+	if (gettimetick(2) >= @icemelts) {
+		@ice--;
+		@icemelts = gettimetick(2) + 40;
+	}
+	if (@struck != @icestruck) {
+		@ice = max(0, @ice - (@struck - @icestruck));
+		@icestruck = @struck;
+	}
+	if (@ice == .@had)
+		return;
+	specialeffect2 EF_WATERFALL;
+	showscript "Frost-stones: " + @ice, getcharid(3), SELF;
+	if (!@ice)
+		dispbottom "Your last frost-stone has melted. There are more in the crate next to Sigrun (131, 129).", 0xFFAA66;
+	return;
+}
+
+//===== The anvils ===========================================
+// Anyone can put an edge on their weapon at one that nobody's using, and Break the Anvils wants three of them struck
+// while they glow (S_Stoked in einherjar.txt).
+a5_forge,140,219,4	script	Anvil#ef0	CLEAR_NPC,{
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (!.@k && getvariableofnpc(.Hammer, "Einherjar")) {
+		doevent "Einherjar::OnStruckAnvil";
+		end;
+	}
+	if (getvariableofnpc(.Stoked[.@k], "Einherjar")) {
+		@anvil = .@k;
+		doevent "Einherjar::OnStrike";
+		end;
+	}
+	if (getvariableofnpc(.Hot[.@k], "Einherjar")) {
+		@anvil = .@k;
+		doevent "Einherjar::OnDisturb";
+		end;
+	}
+	mes .@k ? "^777777An anvil. It's been hit so often that there's a dent in it the shape of a shoulder.^000000" :
+		"^777777The biggest anvil you've ever seen. It's as long as a man, and there's a reason for that.^000000";
+	.@wants = checkquest(95071) == 1 && 26 & ~A5Broken & 1 << .@k;	// Break the Anvils: numbers 1, 3 and 4
+	switch (select("Put an edge on my weapon (1 Forge Slag)", .@wants ? "Feed it, and break it (1 Forge Slag)" : "",
+		.@k ? "" : "Hit it, hard", "Leave")) {
+	case 1:
+		if (F_Have(60941) < 1)
+			callsub S_NoSlag;
+		F_Take(60941, 1);
+		.@lasts = isequipped(62316, 62317, 62318) ? 900000 : 300000;
+		sc_end SC_TEMPERED;
+		sc_start SC_TEMPERED, .@lasts, 5, 10000, SCSTART_NOAVOID;
+		specialeffect EF_HITLINE7;
+		soundeffect "black_hammerfall.wav", 0;
+		dispbottom "Your weapon's been on the anvil: 5% more damage for " + .@lasts / 60000 + " minutes.", 0xFFE0A0;
+		if (checkquest(95076) == 1 && !(A5Edges & 1 << .@k) && callfunc("F_BitCount", A5Edges) < 5) {
+			A5Edges |= 1 << .@k;
+			.@n = callfunc("F_BitCount", A5Edges);
+			dispbottom "Tempered Steel: " + .@n + " of 5 anvils." + (.@n == 5 ? " Return to Ottar (147, 130)." : ""),
+				0xFFE0A0;
+			callfunc "F_ForgeMarks";
+			questinfo_refresh;
+		}
+		close;
+	case 2:
+		if (F_Have(60941) < 1)
+			callsub S_NoSlag;
+		F_Take(60941, 1);
+		@anvil = .@k;
+		mes "^777777It drinks the slag, and it starts to breathe. ^0000FFClick it while it glows^777777, three " +
+			"times.^000000";
+		close2;
+		doevent "Einherjar::OnStoke";
+		end;
+	case 3:
+		callfunc "F_CallBoss", 31423, 140, 212, checkquest(95072) == 1 && checkquest(95072, HUNTING) != 2,
+			"^777777It's his anvil. One good blow, and the whole hall would hear it.^000000", "The Einherjar Warlord " +
+			"comes to see who's at his anvil.",
+			"Hit it";
+	default:
+		close;
+	}
+
+S_NoSlag:
+	mes "^777777You need a ^0000FFForge Slag^777777 for that. Everything in here drops them.^000000";
+	close;
+
+OnInit:
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (26 & 1 << .@k)
+		questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95071) == 1 && !(A5Broken & " + (1 << .@k) + ")";
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95076) == 1 && callfunc(\"F_BitCount\", A5Edges) < 5 && " +
+		"!(A5Edges & " + (1 << .@k) + ")";
+	end;
+}
+a5_forge,102,222,4	duplicate(Anvil#ef0)	Anvil#ef1	CLEAR_NPC
+a5_forge,178,224,4	duplicate(Anvil#ef0)	Anvil#ef2	CLEAR_NPC
+a5_forge,50,236,4	duplicate(Anvil#ef0)	Anvil#ef3	FORGE_ANVIL
+a5_forge,42,66,4	duplicate(Anvil#ef0)	Anvil#ef4	FORGE_ANVIL
+a5_forge,53,122,4	duplicate(Anvil#ef0)	Anvil#ef5	FORGE_ANVIL
+a5_forge,227,146,4	duplicate(Anvil#ef0)	Anvil#ef6	FORGE_ANVIL
+a5_forge,140,44,4	duplicate(Anvil#ef0)	Anvil#ef7	FORGE_ANVIL
+a5_forge,230,226,4	duplicate(Anvil#ef0)	Anvil#ef8	FORGE_ANVIL
+
+//===== Ottar ================================================
+// A Smith who has put his hammer down. His three quests need none of the story.
+a5_forge,147,130,3	script	Ottar	EINHERJAR_SMITH,{
+	if (checkquest(95076) == 1 && callfunc("F_BitCount", A5Edges) >= 5)
+		callsub S_Edges;
+	if (checkquest(95077) == 1 && A5Hexed >= 6)
+		callsub S_Toads;
+	if (checkquest(95078) == 1 && A5Raised >= 5)
+		callsub S_Raised;
+	mes "[Ottar]";
+	if (checkquest(95075) == 2)
+		mes "Somebody put the fire out, and it came back the right color. I made a hinge. ^777777He shows you the " +
+			"hinge. It's a good hinge.^000000";
+	else if (checkquest(95076) == -1 && checkquest(95077) == -1 && checkquest(95078) == -1)
+		mes "^777777A Smith, sitting on a bucket, with a hammer across his knees.^000000 I stopped. I put it down on " +
+			"^0000FFTuesday^000000. Nobody's noticed.";
+	else
+		mes "Still sitting here. ^777777He says it as if it were hard work, and maybe it is.^000000";
+	.@edge$ = checkquest(95076) == -1 ? "Can you still use that hammer?" : checkquest(95076) == 1 ? "Tempered Steel" :
+		"";
+	.@hex$ = checkquest(95077) == -1 ? "What are those circles?" : checkquest(95077) == 1 ? "Hexed" : "";
+	.@rise$ = checkquest(95078) == -1 ? "What gets up from those anvils?" : checkquest(95078) == 1 ? "Let Them Rise" :
+		"";
+	switch (select(.@edge$, .@hex$, .@rise$, "What can I do at an anvil?", "Leave")) {
+	case 1:
+		mes "[Ottar]";
+		if (checkquest(95076) == -1)
+			callsub S_Steel;
+		mes "Five different ^0000FFanvils^000000, a ^0000FFForge Slag^000000 each. ^777777(Done: " +
+			callfunc("F_BitCount", A5Edges) + " of 5.)^000000";
+		close;
+	case 2:
+		mes "[Ottar]";
+		if (checkquest(95077) == -1)
+			callsub S_Hexes;
+		mes "Six of ours in a ^0000FFSorceress's^000000 circle when it closes, and you close enough to see it. Most " +
+			"Sorceresses are in the ^0000FFnortheast^000000. ^777777(Done: " + A5Hexed + " of 6.)^000000";
+		close;
+	case 3:
+		mes "[Ottar]";
+		if (checkquest(95078) == -1)
+			callsub S_Rise;
+		mes "Let a Smith finish one, and then put it down for good. Leave the Smith alone, and the anvil. " +
+			"^777777(Done: " + A5Raised + " of 5.)^000000";
+		close;
+	case 4:
+		mes "[Ottar]";
+		mes "Put an edge on something. Any anvil that nobody's at takes a ^0000FFForge Slag^000000, and for " +
+			"^0000FFfive minutes^000000 you do ^0000FF5% more^000000 damage. They all drop slag.";
+		mes "And if a ^0000FFSmith's^000000 at one, hit it. Right in the middle of his beat. He can't stand that. I " +
+			"couldn't.";
+		close;
+	default:
+		close;
+	}
+
+S_Steel:
+	mes "The hammer's fine. It's me. ^777777He looks at you, or rather he looks at your weapon.^000000 Who did " +
+		"^0000FFthat^000000 to it?";
+	mes "There are nine anvils in here, and every one of them's a little off. Nobody's tuned them since they started " +
+		"putting people on them. But they aren't off in the same direction. Put yours on ^0000FFfive different ones" +
+		"^000000, and it'll come out straight.";
+	mes "^777777(" + callfunc("F_PowerLine", 95, 98) + ")^000000";
+	next;
+	if (select("I'll try five of them:Not now") == 2)
+		close;
+	A5Edges = 0;
+	setquest 95076;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Ottar]";
+	mes "A ^0000FFForge Slag^000000 each. The big one in the north is the best. Don't tell him that I said so.";
+	close;
+
+S_Edges:
+	mes "[Ottar]";
+	callfunc "F_SideDone", 95076, "#SlainLegacy", 2, 100, "Tempered Steel";
+	callfunc "F_GetUnique", 61884;	// Ottar's Apron
+	getexp 600000, 500000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "^777777He runs his thumb along the edge, and then he looks at his thumb.^000000 There. That's what they're " +
+		"for. Hinges. Horseshoes. Somebody's bread knife.";
+	mes "Have the apron. It's the only thing in here that's never been on fire.";
+	close;
+
+S_Hexes:
+	mes "^0000FFSorceresses^000000. They draw one around themselves with a foot, and everybody in it turns " +
+		"into a toad. They don't check who it is. ^777777He almost smiles.^000000 It lasts eight seconds.";
+	mes "My sister's boy is here. He's an Archer. One of them got him by accident, and he sat there, and he looked " +
+		"at me, and he said ^0000FF\"Ottar?\"^000000 And then it was over, and he went back to his post.";
+	next;
+	mes "[Ottar]";
+	mes "You can't give a toad an order. Get me ^0000FFsix^000000 of ours hexed. Let her come to you, have the " +
+		"others around you, and step out before it closes.";
+	mes "^777777(" + callfunc("F_PowerLine", 95, 98) + ")^000000";
+	next;
+	if (select("I'll find six:Not now") == 2)
+		close;
+	A5Hexed = 0;
+	setquest 95077;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Ottar]";
+	mes "You'll be one yourself, once or twice. It isn't so bad. You get a very good look at the boots.";
+	close;
+
+S_Toads:
+	mes "[Ottar]";
+	if (!checkweight(callfunc("F_QuestRoom", true), 1, 60022, 1)) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95077, "#SlainLegacy", 4, 100, "Hexed";
+	callfunc "F_GetUnique", 61885;	// Hexbreaker Ring
+	getexp 620000, 520000;
+	getitem 60022, 1;	// Bronze Key
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Six. ^777777He wants to know what they said, and you tell him: \"ribbit,\" mostly.^000000 Mostly?";
+	mes "^777777You tell him about the one who looked at his own hands, and then at you, and wanted to know whether " +
+		"the hay was in.^000000";
+	next;
+	mes "[Ottar]";
+	mes "^777777He's quiet for a while.^000000 That's ^0000FFeight seconds^000000 each that nobody can take back. " +
+		"Here. It was inside a toad. I didn't ask.";
+	close;
+
+S_Rise:
+	mes "You put them down, and you hit them five times, and they get up. It isn't hard. ^0000FFThat's^000000 what's " +
+		"wrong with it.";
+	mes "I did it for a hundred years, and I never looked at what got up. I'd like somebody to look. Let the Smiths " +
+		"finish ^0000FFfive^000000, and then put those down for good.";
+	mes "^777777(" + callfunc("F_PowerLine", 96, 99) + ")^000000";
+	next;
+	if (select("I'll let five get up:Not now") == 2)
+		close;
+	A5Raised = 0;
+	setquest 95078;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Ottar]";
+	mes "Drop somebody where a ^0000FFSmith^000000 can see it, and then keep your hands to yourself. They're called " +
+		"^0000FFReforged^000000 after that. They're stronger than they were. That isn't the same as better.";
+	close;
+
+S_Raised:
+	mes "[Ottar]";
+	if (!checkweight(60023, 1, 60942, 5)) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95078, "#SlainLegacy", 8, 100, "Let Them Rise";
+	getitem 60023, 1;	// Silver Key
+	getitem 60942, 5;	// Tempered Ingot
+	getexp 660000, 550000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Well? ^777777You tell him: they're harder, and they hit harder, and they don't blink.^000000 And that's " +
+		"all? Nothing that was theirs?";
+	mes "^777777One of them was whistling, you say. You don't know what it was. It went up at the end.^000000";
+	next;
+	mes "[Ottar]";
+	mes "That's a ^0000FFwedding^000000 song. ^777777He doesn't say anything else. But after a while he picks up the " +
+		"hammer, and he hits the bucket with it, once, where the tune goes up.^000000";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95076) == -1 && Power >= 1900";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95077) == -1 && Power >= 1900";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95078) == -1 && Power >= 1900";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95076) == 1 && callfunc(\"F_BitCount\", A5Edges) >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95077) == 1 && A5Hexed >= 6";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95078) == 1 && A5Raised >= 5";
+	end;
+}
+
+//===== In the Hall ==========================================
+// Sigrun by the door, and next to the chair once there's nobody in it. Only whoever has come that far in the story sees
+// her (F_ForgeMarks).
+a5_dun04,45,13,5	script	Sigrun#eh0	4_CH1_GRAY_VALKYRIE,{
+	if (checkquest(95072) != 2)
+		close;
+	if (checkquest(95079) == 1 && A5Unfallen)
+		callsub S_Unfallen;
+	callfunc "F_ForgeStory";
+	mes "[Sigrun]";
+	if (checkquest(95075) == 2)
+		mes A5Throne == 1 ? "Somebody came up this morning. I said, \"What would you like?\" ^777777She's still " +
+			"thinking about it.^000000 He said, \"Soup.\"" : "I've swept. I'm leaving the dust on the chair. It's " +
+			"earned it.";
+	else if (checkquest(95073) == -1)
+		mes "I thought that it would be ^0000FFlouder^000000 up here. ^777777The tables are laid. There's dust on " +
+			"the plates.^000000";
+	else
+		mes "I'm right behind you. ^777777She's holding the spear so hard that it hums.^000000";
+	.@table$ = checkquest(95073) != 2 ? "" : checkquest(95079) == -1 ? "Who's that table for?" :
+		checkquest(95079) == 1 ? "Worthy of the Hall" : "";
+	switch (select(checkquest(95075) == 2 ? "" : "The Chooser of the Slain", .@table$, "Leave")) {
+	case 1:
+		callsub S_Next;
+	case 2:
+		mes "[Sigrun]";
+		if (checkquest(95079) == -1)
+			callsub S_Table;
+		mes "Beat the Queen without ^0000FFanybody falling^000000, from when she starts to when she stops. If she " +
+			"isn't there, touch her chair. Try it as often as you like. She just won't have anything on her, then.";
+		close;
+	default:
+		close;
+	}
+
+S_Next:
+	mes "[Sigrun]";
+	if (checkquest(95073) == -1)
+		callsub S_Ten;
+	if (checkquest(95073) == 1) {
+		mes "Six of the ^0000FFten^000000, one at a time. Hit a second one before the first is down, and they all " +
+			"come, and that fight doesn't count. The ones before it still do. They go back to their places when you " +
+			"leave them alone. ^777777(Done: " + A5Duels + " of 6.)^000000";
+		close;
+	}
+	if (checkquest(95074) == -1)
+		callsub S_Queen;
+	if (checkquest(95074) == 1) {
+		mes checkquest(95074, HUNTING) == 2 ? "Go to her. I can't. ^777777She's looking at the plates.^000000" :
+			"She's up there, or she's coming. Nothing reaches her while one of the ten stands. If she isn't there, " +
+			"^0000FFtouch her chair^000000.";
+		close;
+	}
+	if (checkquest(95075) == -1)
+		callsub S_Chair;
+	mes A5Throne ? "^777777She's looking at the chair.^000000" : "Go and look at the ^0000FFchair^000000, and then " +
+		"tell me. I'll be here. I'm always here.";
+	close;
+
+S_Ten:
+	mes "Ten of them, along the carpet. That's the ^0000FFHonor Guard^000000. They used to stand behind his chair " +
+		"and laugh at his jokes. They still stand.";
+	mes "They have one rule, and it's the last thing in this house that nobody has ever written down: ^0000FFone at " +
+		"a time^000000. Hit one, and the others watch. Hit a second one, and they all come, and I wouldn't blame them.";
+	next;
+	mes "[Sigrun]";
+	mes "Give me ^0000FFsix^000000, the way it's done. If you hit everything around you when you fight, don't. Not " +
+		"in here.";
+	mes "And while any of the ten is standing, nothing you do reaches ^0000FFher^000000.";
+	next;
+	if (select("I'll fight them one by one:Not now") == 2)
+		close;
+	A5Duels = 0;
+	setquest 95073;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "Somebody should nod first. They like it when you nod.";
+	close;
+
+S_Queen:
+	mes "So that's the carpet. And there she is. ^777777She doesn't look at the end of it when she says that.^000000 " +
+		"She taught me to fly. She said that picking them up is easy. What's hard is ^0000FFputting them down^000000.";
+	next;
+	mes "[Sigrun]";
+	mes "She'll do it in order. She does everything in order. First she's ^0000FFsworn in^000000, and nothing really " +
+		"hurts her until somebody's Chosen. Then the ^0000FFstorm^000000. Then the ^0000FFcold^000000: stay by a fire. " +
+		"And then she ^0000FFchooses^000000, and when she points at you, run to the rune that lights up.";
+	mes "Everything that's gone wrong on this mountain. I thought that it had gotten loose. It was all " +
+		"^0000FFhers^000000.";
+	next;
+	if (select("I'll talk to her:Not now") == 2)
+		close;
+	A5Last = 0;
+	setquest 95074;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "She won't listen. Nobody who's ^0000FFsure^000000 listens. Tell her anyway. And if she isn't there, touch " +
+		"her chair. She always comes for that.";
+	close;
+
+S_Chair:
+	mes "There's a ^0000FFchair^000000 up there, and nobody in it. Somebody's going to want to know who's in charge. " +
+		"They'll be here by supper.";
+	mes "I could do it. I wouldn't choose anybody. I'm done with that. I'd keep the door, and if somebody came up " +
+		"the stairs, I'd say: come in, or don't.";
+	next;
+	mes "[Sigrun]";
+	mes "Or nobody sits in it, and the Hall goes to sleep, and they all find their own way. I don't know which one's " +
+		"better. I've only ever been ^0000FFtold^000000.";
+	mes "You've sat in his. Go up and have a look at hers, and then tell me.";
+	next;
+	if (select("I'll go and look at it:Not now") == 2)
+		close;
+	A5Throne = 0;
+	setquest 95075;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "Take your time. ^777777She hears herself say it, and she looks surprised.^000000 There's ^0000FFtime^000000.";
+	close;
+
+S_Table:
+	mes "Nobody. It's for whoever beats her without ^0000FFanybody falling^000000: not you, and not anybody else who's " +
+		"in here. She set it herself, years ago, and she's looked at it every night since.";
+	mes "Try it as often as you like. If somebody falls, it isn't over. It just wasn't that time.";
+	mes "^777777(" + callfunc("F_PowerLine", 98, 99) + ")^000000";
+	next;
+	if (select("I'd like to sit there:Not now") == 2)
+		close;
+	A5Unfallen = 0;
+	setquest 95079;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "I'll dust it.";
+	close;
+
+S_Unfallen:
+	mes "[Sigrun]";
+	callfunc "F_SideDone", 95079, "#SlainLegacy", 16, 300, "Worthy of the Hall";
+	getexp 900000, 750000;
+	achievementcomplete 290042;	// the title Chosen of the Slain
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "On your feet the whole time. ^777777She pulls the chair out for you, and it scrapes, and it's the best " +
+		"noise that this room has made in years.^000000 Sit. There isn't any food. I'm sorry. It's the thought.";
+	mes "^777777(A new title: Chosen of the Slain.)^000000";
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95072) == 2 && checkquest(95073) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95073) == 2 && checkquest(95074) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95074) == 2 && checkquest(95075) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95073) == 2 && checkquest(95079) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95073) == 1 && A5Duels >= 6";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95074) == 1 && A5Last";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95075) == 1 && A5Throne";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95079) == 1 && A5Unfallen";
+	end;
+}
+a5_dun04,45,58,5	duplicate(Sigrun#eh0)	Sigrun#eh1	4_CH1_GRAY_VALKYRIE
+
+// The Queen's chair. She comes to whoever needs her when they touch it, also once its place in the story is decided
+// (Worthy of the Hall, or the Seer's quest).
+a5_dun04,48,60,4	script	Her Chair#eh	CLEAR_NPC,{
+	.@call = callfunc("F_NeedsQueen");
+	if (!.@call && (checkquest(95075) == 2 || checkquest(95075) == 1 && A5Throne)) {
+		mes A5Throne == 1 ? "^777777It faces the door now. There's a cushion on it, and the cushion has goats on " +
+			"it.^000000" :
+			"^777777A spear lies across the arms, so that nobody can sit down. There's already a little dust on " +
+			"it.^000000";
+		close;
+	}
+	if (.@call && checkquest(95075) == 1 && !A5Throne) {
+		mes "^777777You still have a fight to finish with her. And somebody has to decide what becomes of this " +
+			"chair.^000000";
+		.@call = select("The fight", "The chair") == 1;
+		next;
+	}
+	if (.@call || checkquest(95075) == -1) {
+		.@story = checkquest(95074) == 1 && checkquest(95074, HUNTING) != 2 || checkquest(90404) == 1 &&
+			checkquest(90404, HUNTING) != 2;
+		callfunc "F_CallBoss", 31055, 48, 54, .@call, "^777777It's a big chair for one person. There's a groove in the " +
+			"right arm, where somebody's finger goes.^000000", "The Valkyrie Queen comes to see who's touching it.",
+			"Touch the chair", !.@story;
+	}
+	mes "^777777It's only a chair. There's a groove in the right arm, where the same finger has gone down four " +
+		"thousand times. Under it there's a heap of paper, and every piece has one word on it.^000000";
+	next;
+	mes "^777777You can give it to Sigrun, or see to it that nobody sits in it again. ^0000FFYou can't change this " +
+		"later.^777777^000000";
+	next;
+	switch (select("Sigrun keeps the Hall", "Nobody sits here again", "Not yet")) {
+	case 1:
+		A5Throne = 1;
+		mes "^777777You call her. She comes up the carpet slowly, and she looks at the chair from every side, and " +
+			"then she takes hold of it and turns it around, so that it faces the ^0000FFdoor^777777.^000000";
+		break;
+	case 2:
+		A5Throne = 2;
+		mes "^777777You call her. She comes up the carpet slowly. She takes the Queen's spear off the floor, and she " +
+			"lays it ^0000FFacross the arms^777777, so that nobody can sit down.^000000";
+		break;
+	default:
+		close;
+	}
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	dispbottom "An Empty Throne: talk to Sigrun, next to the chair (45, 58).", 0xFFE0A0;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95075) == 1 && !A5Throne";
+	end;
+}
+
+// The Queen, once she's beaten, for whoever has to hear what she says
+a5_dun04,48,57,4	script	Valkyrie Queen#eh	VALKYRIE_QUEEN,{
+	if (checkquest(95074) != 1 || checkquest(95074, HUNTING) != 2 || A5Last)
+		close;
+	mes "[Valkyrie Queen]";
+	mes "^777777She's sitting on the step below her chair, with her wings every which way. Her spear's out of reach. " +
+		"She isn't trying to reach it.^000000";
+	mes "I had it in ^0000FFwriting^000000. ^777777She takes a slip of paper out of her glove. It's been read so " +
+		"often that it's soft.^000000 Look. It's his hand. Every night.";
+	next;
+	mes "^777777It says: ^0000FF\"More.\"^000000";
+	mes "^777777You look at it for a while, and then you tell her about the chair at the top of the temple: the " +
+		"dust, and the hook without a coat.^000000";
+	next;
+	mes "[Valkyrie Queen]";
+	mes "No. ^777777She says it quite kindly.^000000 He's busy. He's always been busy. He'd ^0000FFsay^000000.";
+	mes "^777777And then she looks at the slip again, at how hard it's pressed, and at the little scratches that go " +
+		"all the way through.^000000";
+	next;
+	mes "[Valkyrie Queen]";
+	mes "I put them down ^0000FFgently^000000. Every one of them. It didn't say to. I'd like somebody to know that.";
+	next;
+	mes "^777777There's a light, and it isn't one of hers. When you can see again, there's the step, and there's the " +
+		"slip of paper on it.^000000";
+	A5Last = 1;
+	specialeffect2 EF_ANGEL3;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	dispbottom "The Chooser of the Slain: tell Sigrun (45, 13).", 0xFFE0A0;
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95074) == 1 && checkquest(95074, HUNTING) == 2 && !A5Last";
+	end;
+}
+
+//===== The story's turn-ins =================================
+// F_ForgeStory: whatever part of The Chooser of the Slain the attached player has finished is handed in, and the dialog
+// ends with it.
+function	script	F_ForgeStory	{
+	if (checkquest(95070) == 1 && A5Quench == 7)
+		callsub S_Quenched;
+	if (checkquest(95071) == 1 && A5Broken == 26)
+		callsub S_Broken;
+	if (checkquest(95072) == 1 && checkquest(95072, HUNTING) == 2)
+		callsub S_Warlord;
+	if (checkquest(95073) == 1 && A5Duels >= 6)
+		callsub S_Duels;
+	if (checkquest(95074) == 1 && A5Last)
+		callsub S_Queen;
+	if (checkquest(95075) == 1 && A5Throne)
+		callsub S_Throne;
+	return;
+
+S_Room:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	return;
+
+S_Quenched:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95070;
+	getexp 640000, 530000;
+	@ice = 0;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Did you hear that? ^777777You didn't hear anything.^000000 It ^0000FFcrackles^000000. It hasn't crackled in " +
+		"years. I'd forgotten that it did that.";
+	mes "^777777She makes you hold your hands out to the grate. You have no feeling in the tips of your fingers, and " +
+		"then you have a lot.^000000";
+	close;
+
+S_Broken:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95071;
+	getexp 680000, 560000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Three tables. ^777777She sounds very pleased.^000000 I've told ^0000FFOttar^000000 that he can put flowers " +
+		"on them. He said, \"What flowers?\" He has a point.";
+	close;
+
+S_Warlord:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95072;
+	getexp 760000, 630000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Is he down? ^777777You tell her: he counted his men, and he got to the gap, and he stopped counting.^000000";
+	mes "I told him that he'd have them back. I ^0000FFtold^000000 him. ^777777She wipes her face with the wrong " +
+		"hand, and now there's soot on it.^000000";
+	next;
+	mes "[Sigrun]";
+	mes "All right. The Hall's through there, in the ^0000FFsoutheast^000000. I'll meet you ^0000FFinside the " +
+		"door^000000. It's only a few stairs, and I've decided to hate them later.";
+	close;
+
+S_Duels:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95073;
+	getexp 700000, 580000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "Six. I counted on my fingers, so I had to put the spear down. ^777777It's leaning on a chair that somebody " +
+		"died to sit in.^000000";
+	mes "The last one ^0000FFsaluted^000000. Did you see? He hasn't done that since there was anybody to salute.";
+	close;
+
+S_Queen:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95074;
+	getexp 900000, 750000;
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "^777777You give her the slip of paper. She reads it, and then she turns it over, and she reads the back, " +
+		"where there isn't anything.^000000";
+	mes "I got one that said \"Cut the wolf loose.\" Hrist got four thousand. And the Queen got ^0000FFthis^000000. " +
+		"Every night.";
+	next;
+	mes "[Sigrun]";
+	mes "You know what's strange? He never wrote anything ^0000FFshort^000000. He'd talk for an hour about a door. " +
+		"^777777She folds it up very small.^000000 And was it quick? For her?";
+	mes "^777777You tell her what the Queen wanted somebody to know. She doesn't say anything. She straightens a " +
+		"fork.^000000";
+	close;
+
+S_Throne:
+	mes "[Sigrun]";
+	if (!checkweight(callfunc("F_QuestRoom", true), 1, 61886, 1)) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	if (A5Throne == 1) {
+		mes "It creaks. ^777777She's sitting on the very edge of it, as if somebody might want it back.^000000 I'll " +
+			"keep the fire in, and I'll keep the door. And when one of them comes up that carpet, I'll ask what he'd " +
+			"^0000FFlike^000000.";
+		mes "Nobody's ever asked them that. I think that some of them are going to be very surprised.";
+	} else {
+		mes "Good. ^777777She lets out a breath that she's been holding since about the second floor.^000000 Then " +
+			"it's only a room. I'll sweep it, and I'll shut the door, and the key goes ^0000FFunder the mat^000000.";
+		mes "They'll find their own way. You did, and you had to come up here ^0000FFfirst^000000.";
+	}
+	next;
+	mes "[Sigrun]";
+	mes "Come over here. ^777777From behind the chair you can see all the way down: the clouds, and the camp, and " +
+		"the road, and very far away the first woods you ever walked in.^000000";
+	mes "^777777There's something falling on them. It's too slow for rain, and it glows, like " +
+		"^0000FFembers^777777.^000000 That isn't one of ours. ^777777She thinks about it.^000000 Is it?";
+	next;
+	mes "[Sigrun]";
+	mes "Go on. I have the door. But take something with you. And stand still for a second.";
+	mes "^777777She touches your shoulder with the flat of her spear. She doesn't say what it's for.^000000 There. " +
+		"You're ^0000FFone of us^000000. You can leave whenever you like. That's the new rule.";
+	next;
+	if (!callfunc("F_QuestChoice", 95075, 93, 99))
+		close;
+	callfunc "F_GetUnique", A5Throne == 1 ? 61886 : 61887;
+	completequest 95075;
+	getexp 1200000, 1000000;
+	callfunc "F_AreaLegacy", "#SlainLegacy", 1, 1500, "The Chooser of the Slain";
+	achievementcomplete 290041;	// the title Einherjar
+	callfunc "F_ForgeMarks";
+	questinfo_refresh;
+	mes "^777777(A new title: Einherjar.)^000000";
+	close;
+}
+
+//===== What the two maps' scripts count =====================
+// F_ForgeNoise: the attached player has struck an anvil, and up to three of the Einherjar close by come to see who it
+// was.
+function	script	F_ForgeNoise	{
+	.@me = getcharid(3);
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 12, .@y - 12, .@x + 12, .@y + 12, .@gids);
+	for (.@i = 0; .@i < .@n && .@come < 3; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || .@mob[UMOB_MASTERAID])
+			continue;
+		if (.@mob[UMOB_MODE] & MD_STATUSIMMUNE || !(.@mob[UMOB_MODE] & MD_CANATTACK))
+			continue;
+		unitattack .@gids[.@i], .@me;
+		.@come++;
+	}
+	return;
+}
+
+// F_ForgeBroken "<map>", <x>, <y>, <anvil>: that anvil's a table now, for everybody close to it who has Break the
+// Anvils.
+function	script	F_ForgeBroken	{
+	.@bit = 26 & 1 << getarg(3);
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(95071) == 1 && .@bit && !(A5Broken & .@bit)) {
+			A5Broken |= .@bit;
+			.@has = callfunc("F_BitCount", A5Broken);
+			dispbottom "Break the Anvils: " + .@has + " of 3." + (.@has == 3 ? " Return to Sigrun (134, 131)." : ""),
+				0xFFE0A0;
+			callfunc "F_ForgeMarks";
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_ForgeToads "<map>", <x>, <y>, <count>: that many Einherjar were caught in a Sorceress's hex at the point.
+function	script	F_ForgeToads	{
+	for (.@i = 0; .@i < getarg(3); .@i++)
+		callfunc "F_CountNear", getarg(0), getarg(1), getarg(2), 95077, "A5Hexed", 6, "Hexed",
+			"Return to Ottar (147, 130).", "F_ForgeMarks";
+	return;
+}
+
+// F_EinherjarKill (a kill hook, killhook.txt): whoever falls in the Forge lies there until a Smith comes, and in the
+// Hall a Knight of the Honor Guard counts when it was the only one fighting.
+function	script	F_EinherjarKill	{
+	.@map$ = strcharinfo(3);
+	if (.@map$ != "a5_forge" && .@map$ != "a5_dun04")
+		return;
+	.@me = getcharid(3);
+	.@gid = killedgid;
+	copyarray .@aids, getarg(4), getarg(5);
+	switch (getarg(0)) {
+	case 31423:	// Einherjar Warlord
+	case 31055:	// Valkyrie Queen
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			if (getarg(0) == 31055) {
+				if (checkquest(95079) == 1 && !A5Unfallen && !getvariableofnpc(.Fell, "Slain")) {
+					A5Unfallen = 1;
+					dispbottom "Worthy of the Hall: nobody fell. Return to Sigrun.", 0xFFE0A0;
+				}
+				if (checkquest(95074) == 1 && !A5Last)
+					dispbottom "The Chooser of the Slain: she's sitting on the step below her chair (48, 57).",
+						0xFFE0A0;
+			}
+			callfunc "F_ForgeMarks";
+			questinfo_refresh;
+		}
+		break;
+	case 31046:	// Einherjar Knight
+		if (.@map$ == "a5_dun04") {
+			for (.@k = 0; .@k < 10; .@k++)
+				if (getvariableofnpc(.Guard[.@k], "Slain") == .@gid)
+					.@guard = true;
+			.@duel = getvariableofnpc(.Duel, "Slain");
+			.@ago = gettimetick(0) - $@GuardFell;
+			$@GuardFell = gettimetick(0);
+			// Two that fall to the same blow weren't a duel.
+			if (.@guard && (!.@duel || .@duel == .@gid) && !getvariableofnpc(.Broken, "Slain") && (.@ago > 300 ||
+				.@ago < 0))
+				callfunc "F_CountNear", .@map$, getarg(1), getarg(2), 95073, "A5Duels", 6, "The Honor Guard",
+					"Return to Sigrun (45, 13).", "F_ForgeMarks";
+			break;
+		}
+	case 31047:	// Einherjar Assassin
+	case 31048:	// Einherjar Smith
+	case 31049:	// Einherjar Priestess
+	case 31050:	// Einherjar Archer
+	case 31051:	// Einherjar Sorceress
+		if (getvariableofnpc(getd(".Better" + .@gid), "Einherjar")) {
+			makeitem 60942, 1, .@map$, getarg(1), getarg(2);	// Tempered Ingot
+			callfunc "F_CountNear", .@map$, getarg(1), getarg(2), 95078, "A5Raised", 5, "Let Them Rise",
+				"Return to Ottar (147, 130).", "F_ForgeMarks";
+			break;
+		}
+		$@FallX = getarg(1);
+		$@FallY = getarg(2);
+		$@FallMob = getarg(0);
+		donpcevent "Einherjar::OnFallen";
+		break;
+	}
+	attachrid(.@me);
+	return;
+}
+
+// F_NeedsQueen(): whether one of the attached player's quests still wants the Queen beaten (F_Spare)
+function	script	F_NeedsQueen	{
+	if (checkquest(95079) == 1 && !A5Unfallen)
+		return true;
+	if (checkquest(95074) == 1 && checkquest(95074, HUNTING) != 2)
+		return true;
+	return checkquest(90404) == 1 && checkquest(90404, HUNTING) != 2;
+}
+
+// F_ForgeMarks: where the quests lead on the attached player's map, and the people only some see.
+function	script	F_ForgeMarks	{
+	.@map$ = strcharinfo(3);
+	.@cid = getcharid(0);
+	if (.@map$ == "a5_forge") {
+		if (checkquest(95065) == 2)
+			cloakoffnpc "Sigrun#ef0", .@cid;
+		if (checkquest(95065) == 2 && A5Sister == 1)
+			cloakoffnpc "Hrist#ef0", .@cid;
+		.@ice = checkquest(95070) == 1 && A5Quench != 7;
+		callfunc "F_SpotMarks", "White Furnace#ef", 3, .@ice ? ~A5Quench : 0, 840, 0xFFE0A0;
+		viewpoint .@ice ? 1 : 2, 131, 129, 843, 0x88CCFF;
+		.@breaks = checkquest(95071) == 1;
+		viewpoint .@breaks && !(A5Broken & 8) ? 1 : 2, 50, 236, 844, 0xFFE0A0;
+		viewpoint .@breaks && !(A5Broken & 16) ? 1 : 2, 42, 66, 845, 0xFFE0A0;
+		viewpoint .@breaks && !(A5Broken & 2) ? 1 : 2, 102, 222, 846, 0xFFE0A0;
+		viewpoint checkquest(95072) == 1 && checkquest(95072, HUNTING) != 2 ? 1 : 2, 140, 212, 847, 0xFF9966;
+		.@edges = checkquest(95076) == 1 && callfunc("F_BitCount", A5Edges) < 5;
+		callfunc "F_SpotMarks", "Anvil#ef", 9, .@edges ? ~A5Edges : 0, 848, 0xC8A0FF;
+		viewpoint checkquest(95077) == 1 && A5Hexed < 6 ? 1 : 2, 230, 218, 857, 0xC8A0FF;
+		viewpoint checkquest(95078) == 1 && A5Raised < 5 ? 1 : 2, 140, 232, 858, 0xC8A0FF;
+	} else if (.@map$ == "a5_dun04") {
+		.@ended = checkquest(95075) == 2 || checkquest(95075) == 1 && A5Throne;
+		if (checkquest(95072) == 2 && !.@ended)
+			cloakoffnpc "Sigrun#eh0", .@cid;
+		else
+			cloakonnpc "Sigrun#eh0", .@cid;
+		if (.@ended)
+			cloakoffnpc "Sigrun#eh1", .@cid;
+		.@down = checkquest(95074) == 1 && checkquest(95074, HUNTING) == 2 && !A5Last;
+		if (.@down)
+			cloakoffnpc "Valkyrie Queen#eh", .@cid;
+		else
+			cloakonnpc "Valkyrie Queen#eh", .@cid;
+		viewpoint checkquest(95073) == 1 && A5Duels < 6 ? 1 : 2, 48, 30, 859, 0xFFE0A0;
+		.@hers = checkquest(95074) == 1 && !A5Last || checkquest(95079) == 1 && !A5Unfallen || checkquest(95075) == 1 &&
+			!A5Throne;
+		viewpoint .@hers ? 1 : 2, 48, 57, 860, 0xFF9966;
+	}
+	return;
+}

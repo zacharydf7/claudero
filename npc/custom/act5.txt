@@ -272,24 +272,44 @@ a5_tem03,250,65,30,20	monster	Greedwolf	31394,14,30000,40000
 a5_tem03,225,315,26,20	monster	Greedwolf	31394,10,30000,40000
 a5_tem03,222,180	boss_monster	Hlidskjalf Watcher	31422,1,900000
 
-// The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
-// Assassins strike with poison and cast Grimtooth; Smiths strike with water, cast Mammonite and use
-// Adrenaline Rush; Archers strike with wind and cast Double Strafe and Arrow Shower; Priestesses strike with holy
-// power, cast Holy Light and Lex Divina and heal themselves; and the rarer Sorceresses strike with ghost power and
-// cast Jupitel Thunder and Frost Diver.
-a5_forge,0,0	monster	Einherjar Knight	31046,36
-a5_forge,0,0	monster	Einherjar Assassin	31047,29
-a5_forge,0,0	monster	Einherjar Smith	31048,29
-a5_forge,0,0	monster	Einherjar Archer	31050,36
-a5_forge,0,0	monster	Einherjar Priestess	31049,28
-a5_forge,0,0	monster	Einherjar Sorceress	31051,7
-// A rare one respawns slowly, every 10 minutes.
-a5_forge,0,0	boss_monster	Einherjar Warlord	31423,1,600000
+// The Einherjar Forge (96-98, #351). Einherjar Knights all over, and the other five where they work: Smiths in the three
+// anvil halls (the great forge, the quenching pool in the northwest and the casting floor in the southwest), Archers,
+// the only ones who shoot, in the drill hall in the east and by the way to the Hall, Priestesses in the armory in the
+// west, Sorceresses in the shrine in the northeast, a few of both in the south hall, and Assassins in every passage in
+// between. What the Smiths, the Sorceresses, the Priestesses and the Warlord do is in einherjar.txt.
+a5_forge,0,0	monster	Einherjar Knight	31046,42
+a5_forge,140,223,22,26	monster	Einherjar Smith	31048,12,20000,30000
+a5_forge,107,222,10,30	monster	Einherjar Smith	31048,3,20000,30000
+a5_forge,173,222,10,30	monster	Einherjar Smith	31048,3,20000,30000
+a5_forge,50,223,25,26	monster	Einherjar Smith	31048,4,20000,30000
+a5_forge,42,64,23,23	monster	Einherjar Smith	31048,4,20000,30000
+a5_forge,227,133,32,29	monster	Einherjar Archer	31050,16,20000,30000
+a5_forge,239,66,22,21	monster	Einherjar Archer	31050,8,20000,30000
+a5_forge,53,133,32,29	monster	Einherjar Priestess	31049,18,20000,30000
+a5_forge,140,50,40,28	monster	Einherjar Priestess	31049,6,20000,30000
+a5_forge,230,222,25,26	monster	Einherjar Sorceress	31051,14,20000,30000
+a5_forge,140,50,40,28	monster	Einherjar Sorceress	31051,4,20000,30000
+a5_forge,48,179,8,15	monster	Einherjar Assassin	31047,4,30000,40000
+a5_forge,232,179,8,15	monster	Einherjar Assassin	31047,4,30000,40000
+a5_forge,86,221,9,8	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,194,221,9,8	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,36,95,8,8	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,81,64,14,7	monster	Einherjar Assassin	31047,3,30000,40000
+a5_forge,200,64,15,7	monster	Einherjar Assassin	31047,3,30000,40000
+a5_forge,251,95,6,8	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,98,133,11,7	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,182,133,11,7	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,140,94,7,9	monster	Einherjar Assassin	31047,2,30000,40000
+a5_forge,133,174,2,10	monster	Einherjar Assassin	31047,1,30000,40000
+a5_forge,147,174,2,10	monster	Einherjar Assassin	31047,1,30000,40000
+a5_forge,140,212	boss_monster	Einherjar Warlord	31423,1,600000
 
-// The Hall of the Slain (98-99): the act's boss every 5 to 7.5 minutes, in the hall below the upper terrace.
-a5_dun04,0,0	monster	Valkyrie Sentinel	31045,14
-a5_dun04,0,0	monster	Einherjar Knight	31046,10
-a5_dun04,48,52,4,8	boss_monster	Valkyrie Queen	31055,1,300000,150000
+// The Hall of the Slain (98-99, #351): Valkyrie Sentinels on the two porches and the upper terrace. The ten Knights of
+// the Honor Guard come from hall_of_the_slain.txt, and so does everything the Valkyrie Queen does.
+a5_dun04,22,50,5,8	monster	Valkyrie Sentinel	31045,4,20000,30000
+a5_dun04,74,50,5,8	monster	Valkyrie Sentinel	31045,4,20000,30000
+a5_dun04,48,80,14,8	monster	Valkyrie Sentinel	31045,4,20000,30000
+a5_dun04,48,54	boss_monster	Valkyrie Queen	31055,1,1200000
 
 // Windscar Adrift (160-164): eleven islands with no way across but the flights (windscar_adrift.txt). Cloudmane Cubs
 // come in packs, Skymares hold the open grass and Brinkhorn Rams the rims, and Updraft Herons shoot from the high

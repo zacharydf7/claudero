@@ -1799,6 +1799,7 @@
 63602#Jingling#
 63603#Dug-In#
 63604#Remembering#
+63605#Chosen#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2699,6 +2700,7 @@
 83166#Valhall#
 83167#Fallen#
 83168#Watchful#
+83169#Warbound#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4057,6 +4059,7 @@
 73602#Jingling#
 73603#Dug-In#
 73604#Remembering#
+73605#Chosen#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5250,7 +5253,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83169#Warbound#
 83171#Forged#
 83172#Slagforged#
 83173#Cinder#

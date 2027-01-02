@@ -594,6 +594,17 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(classes[veilpiercer], ['Rogue', 'Super Novice'])
 
 
+class LookTests(unittest.TestCase):
+    GUNS = {'Revolver', 'Rifle', 'Gatling', 'Shotgun', 'Grenade'}
+
+    def test_guns_should_look_like_their_own_kind_when_given_another_guns_look(self):
+        equip = uniques.equip_db()
+        kinds = [(u.id, equip[u.base].get('SubType'), equip[u.look].get('SubType')) for u in uniques.UNIQUES
+                 if u.look in equip]
+
+        self.assertEqual([k for k in kinds if self.GUNS & {k[1], k[2]} and k[1] != k[2]], [])
+
+
 class FoxtailTests(unittest.TestCase):
     def test_gambler_should_sell_staves_only_summoners_hold_apart_when_given_the_loot(self):
         loot = re.sub(r'//[^\n]*', '', uniques.LOOT.read_text(encoding='utf-8'))
