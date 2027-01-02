@@ -134,8 +134,8 @@ export interface GearReview {
   /** The tier the character rolls its bonuses at, capped by the character's level (F_RollTier); null when its power is
    * set. */
   rolls: number | null;
-  /** Its bonuses, each with the best value shards give at the tier it rolls at (null when that isn't known or it has
-   * none). */
+  /** Its bonuses, each with the best value shards give at the tier it rolls at, or for a unique's own the top of its
+   * range (null when that isn't known or it has none). */
   bonuses: { option: number; value: number; best: number | null }[];
   /** The percentage its refine, gear step and rank scale its own bonuses by (refineScale), 0 when they don't, and its
    * rolled or fused ones by. */
@@ -179,7 +179,9 @@ export function reviewGear(data: CraftingData, db: Database, stack: ItemStack, p
   const share = stepRange(data, stack.step);
   const rolls = tier && rollTier(data, tier, playerLevel, stack.step);
   const corruption = stack.options.find(([option]) => within(option, data.corruptions)) ?? null;
-  const bonuses = stack.options.filter(([option]) => !within(option, data.corruptions)).map(([option, value]) => {
+  const ownRolls = data.uniqueRolls[original] ?? [];
+  const bonuses = stack.options.filter(([option]) => !within(option, data.corruptions)).map(([option, value], i) => {
+    if (ownRolls[i]?.[0] === option) return { option, value, best: ownRolls[i][1] };
     const family = data.families.find((f) => f.options.includes(option));
     const best = rolls && family && dropRange(family, rolls)[1] ? craftedRange(family, rolls, share)[1] : null;
     return { option, value, best };

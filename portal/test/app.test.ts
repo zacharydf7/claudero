@@ -957,6 +957,29 @@ test("crafting_ShouldShowRefinedBonusesAndOwnEffects_WhenGivenARefinedUnique", a
     /<h4>Built-in effects<\/h4><ul class="bonus-list"><li><span>Knocks the wind out of anyone<\/span><\/li><\/ul>/);
 });
 
+test("crafting_ShouldShowAUniquesRollsAgainstTheirBest_WhenItIsRefined", async (t) => {
+  const rolls = CRAFTING.uniqueRolls[61010];
+  t.after(() => { CRAFTING.uniqueRolls[61010] = rolls; });
+  CRAFTING.uniqueRolls[61010] = [[1, 200], [9, 5]];
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, equip: 2, refine: 4, options: [[1, 100], [9, 5]] }]);
+  const body = await (await get("/crafting", await signIn())).text();
+  assert.match(body, /MaxHP \+140 [^]*?<span\s+class="muted">Rolled 100 of up to 200<\/span>/);
+  assert.match(body, /MaxHP \+7% [^]*?<span\s+class="muted">Rolled 5 of up to 5<\/span>/);
+  assert.match(body, /Bonus quality: Good/);
+});
+
+test("crafting_ShouldSayARollIsPastItsBest_WhenTheUniqueIsAncient", async (t) => {
+  const rolls = CRAFTING.uniqueRolls[61010];
+  t.after(() => { CRAFTING.uniqueRolls[61010] = rolls; });
+  CRAFTING.uniqueRolls[61010] = [[1, 200]];
+  const { get, signIn, store } = setup();
+  store.characters = [{ ...CHARACTER, accountId: 2000000 }];
+  store.inventories.set(150000, [{ ...STACK, itemId: 61010, equip: 2, options: [[1, 230]] }]);
+  assert.match(await (await get("/crafting", await signIn())).text(), />Rolled 230, past the usual best of 200<\/span>/);
+});
+
 test("crafting_ShouldNameWhatRaisedASetPiecesBonus_WhenItIsRefinedAndRankedUp", async (t) => {
   t.after(() => [62048, 62059].forEach((id) => DATABASE.item.delete(id)));
   const { get, signIn, store } = setup();

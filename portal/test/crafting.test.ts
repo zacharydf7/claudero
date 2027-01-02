@@ -88,6 +88,13 @@ test("reviewGear_ShouldFollowTheCopyToItsOriginal_WhenGivenACorruptedSocketedUni
     canSocket: false });
 });
 
+test("reviewGear_ShouldGiveAUniquesRollsTheTopOfTheirRange_WhenTheyAreItsOwn", () => {
+  // STR rolls up to 22 in the first slot and Max HP% up to 24 in the second, where this copy has another bonus.
+  const data = { ...DATA, uniqueRolls: { 61001: [[3, 22], [9, 24]] as [number, number][] } };
+  const review = reviewGear(data, DB, { ...STACK, itemId: 680012, options: [[3, 21], [14, 5], [246, 4]] });
+  assert.deepEqual(review.bonuses, [{ option: 3, value: 21, best: 22 }, { option: 14, value: 5, best: null }]);
+});
+
 test("reviewGear_ShouldTierByEquipLevelAndCapTheRollByTheCharactersLevel_WhenGivenLevel120Gear", () => {
   // B's drop range is 40 to 60 at tier 4 and 50 to 80 at tier 5, so shards reach 75 and 100.
   const data = { ...DATA, families: [family("B", [3], 1, [10, 20, 0, 0, 0, 0, 40, 60, 50, 80, 0, 0])] };

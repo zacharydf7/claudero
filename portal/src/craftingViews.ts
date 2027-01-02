@@ -313,8 +313,8 @@ const benchLink = (charId: number, stack: ItemStack, job: string) =>
 
 const rarity = (held: number) => (held === 0 ? "Normal" : held <= 2 ? "Magic" : "Rare");
 
-/** How close a worn item's bonuses come, on average, to the best a shard rolls at its tier, as a word; null when no
- * bonus has a best to compare with. */
+/** How close a worn item's bonuses come, on average, to the best a shard rolls them (GearReview), as a word; null when
+ * no bonus has a best to compare with. */
 export function bonusQuality(review: GearReview) {
   const rated = review.bonuses.flatMap(({ value, best }) => (best ? [Math.min(1, value / best)] : []));
   if (!rated.length) return null;
@@ -405,8 +405,9 @@ function itemPane(data: CraftingData, db: Database, stack: ItemStack, review: Ge
     ${review.bonuses.length || review.corruption ? html`<ul class="bonus-list">${review.bonuses.map(({ option, value,
       best }, i) => html`<li><span>${optionLine(data, db, review, option, value, source)}${i === stack.moved
         ? html` <span class="muted">(moved in)</span>` : ""}</span>${best === null ? ""
-        : html`<span class="muted">${count(value)} of up to ${count(best)}</span>${meter(value, best,
-        `${count(value)} of the ${count(best)} a shard can roll`)}`}</li>`)}
+        : html`<span class="muted">${review.unique ? "Rolled " : ""}${count(value)}${value > best
+          ? `, past the usual best of ${count(best)}` : ` of up to ${count(best)}`}</span>${
+          meter(value, best, `${count(value)}, where a shard can roll up to ${count(best)}`)}`}</li>`)}
       ${review.corruption ? html`<li class="down">${optionLine(data, db, review, ...review.corruption,
         source)}</li>` : ""}</ul>`
       : html`<p class="muted">No rolled or fused bonuses.</p>`}
