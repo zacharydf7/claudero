@@ -4722,6 +4722,8 @@ Body:
         Rate: 5
       - Item: Immortal_Heart
         Rate: 1500
+      - Item: Thralls_Chain
+        Rate: 3000
   - Id: 31043
     AegisName: A5_SHIELDMAIDEN
     Name: Shieldmaiden
@@ -4772,6 +4774,8 @@ Body:
         StealProtected: true
       - Item: Shieldmaidens_Rim
         Rate: 5
+      - Item: Maidens_Shieldboss
+        Rate: 3000
   - Id: 31044
     AegisName: A5_STORM_SPIRIT
     Name: Storm Spirit
@@ -4789,7 +4793,7 @@ Body:
     Int: 120
     Dex: 139
     Luk: 70
-    AttackRange: 1
+    AttackRange: 2
     SkillRange: 10
     ChaseRange: 12
     Size: Small
@@ -4854,7 +4858,9 @@ Body:
     Ai: 04
     Drops:
       - Item: Valhalla_Flower
-        Rate: 500
+        Rate: 400
+      - Item: Sentinel_Pinion
+        Rate: 3500
       - Item: Old_Violet_Box
         Rate: 50
       - Item: Valkyrja's_Shield
@@ -4862,6 +4868,8 @@ Body:
       - Item: Valkyrie_Sentinel_Card
         Rate: 1
         StealProtected: true
+      - Item: Sentinels_Long_Watch
+        Rate: 5
   - Id: 31046
     AegisName: A5_EINHERJAR_KNIGHT
     Name: Einherjar Knight
@@ -24142,9 +24150,9 @@ Body:
       - Item: Leaf_Of_Yggdrasil
         Rate: 1800
       - Item: Agate
-        Rate: 1500
+        Rate: 1200
       - Item: Turquoise
-        Rate: 1500
+        Rate: 1200
       - Item: Seed_Of_Yggdrasil
         Rate: 150
       - Item: Angelic_Chain
@@ -24206,6 +24214,55 @@ Body:
       - Item: Greedwolf_Card
         Rate: 1
         StealProtected: true
+      - Item: Geris_Share
+        Rate: 5
+  # What one raven keeps its memories in (npc/custom/temple.txt, #350)
+  - Id: 29600
+    AegisName: A5_MEMORY_RAVEN
+    Name: Memory Raven
+    Level: 93
+    Hp: 42500
+    BaseExp: 1550
+    JobExp: 1750
+    Attack: 590
+    Attack2: 110
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 3
+    WalkSpeed: 140
+    AttackDelay: 1345
+    AttackMotion: 824
+    ClientAttackMotion: 768
+    DamageMotion: 440
+    Ai: 04
+    Drops:
+      - Item: Raven_Quill
+        Rate: 3500
+      - Item: Soft_Feather
+        Rate: 1500
+      - Item: Elunium
+        Rate: 100
+      - Item: Oridecon
+        Rate: 100
+      - Item: Old_Violet_Box
+        Rate: 20
+      - Item: Memory_Raven_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Memorys_Own_Hat
+        Rate: 5
   # Cauldron Moor's Fen Shroud curses and blinds. The Barrow King stuns and strikes with shadow, and his script does the
   # rest (npc/custom/gallows_heath.txt).
   - Id: 31399
@@ -25308,6 +25365,35 @@ Body:
     AegisName: LODESTONE_GOLEM
     Name: Lodestone Golem
     Level: 1
+  # Looks of our own for the Allfather's Temple (deploy/sprites, #350)
+  - Id: 30865
+    AegisName: HLIDSKJALF_WATCHER
+    Name: Hlidskjalf Watcher
+    Level: 1
+  - Id: 30866
+    AegisName: TEMPLE_HERALD
+    Name: Temple Herald
+    Level: 1
+  - Id: 30867
+    AegisName: STORM_SPIRIT
+    Name: Storm Spirit
+    Level: 1
+  - Id: 30868
+    AegisName: MEMORY_RAVEN
+    Name: Memory Raven
+    Level: 1
+  - Id: 30869
+    AegisName: VALKYRIE_SENTINEL
+    Name: Valkyrie Sentinel
+    Level: 1
+  - Id: 30870
+    AegisName: FALLEN_VALKYRIE
+    Name: Fallen Valkyrie
+    Level: 1
+  - Id: 30871
+    AegisName: VALHALL_WARDEN
+    Name: Valhall Warden
+    Level: 1
   # Looks of our own for Rimeholt (deploy/sprites, #349)
   - Id: 30872
     AegisName: SPEAKING_PIPE
@@ -26093,10 +26179,10 @@ Body:
     AegisName: A5_VALHALL_WARDEN
     Name: Valhall Warden
     Level: 94
-    Hp: 45800
-    BaseExp: 790
-    JobExp: 1750
-    Attack: 545
+    Hp: 310000
+    BaseExp: 13500
+    JobExp: 12000
+    Attack: 350
     Attack2: 193
     Defense: 139
     MagicDefense: 80
@@ -26118,31 +26204,32 @@ Body:
     AttackMotion: 420
     ClientAttackMotion: 240
     DamageMotion: 360
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Feather
+      - Item: Wardens_Gate_Key
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Elunium_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Chain_Mail_
-        Rate: 50
+        Rate: 500
       - Item: Herald_Plume
-        Rate: 3000
+        Rate: 5000
       - Item: Valhall_Warden_Card
         Rate: 1
         StealProtected: true
       - Item: Valhall_Gauntlets
-        Rate: 100
+        Rate: 200
   - Id: 31421
     AegisName: A5_FALLEN_VALKYRIE
     Name: Fallen Valkyrie
     Level: 95
-    Hp: 44300
-    BaseExp: 780
-    JobExp: 1750
-    Attack: 585
+    Hp: 325000
+    BaseExp: 14500
+    JobExp: 13000
+    Attack: 365
     Attack2: 154
     Defense: 124
     MagicDefense: 65
@@ -26164,31 +26251,32 @@ Body:
     AttackMotion: 480
     ClientAttackMotion: 240
     DamageMotion: 360
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Crystal_Mirror
+      - Item: Blackened_Wing
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Coat_
-        Rate: 50
+        Rate: 500
       - Item: Runeblade_Shard
-        Rate: 3000
+        Rate: 5000
       - Item: Fallen_Valkyrie_Card
         Rate: 1
         StealProtected: true
       - Item: Fallen_Valkyries_Lance
-        Rate: 100
+        Rate: 200
   - Id: 31422
     AegisName: A5_HLIDSKJALF_WATCHER
     Name: Hlidskjalf Watcher
     Level: 96
-    Hp: 41600
-    BaseExp: 825
-    JobExp: 1840
-    Attack: 560
+    Hp: 340000
+    BaseExp: 15500
+    JobExp: 14000
+    Attack: 375
     Attack2: 310
     Defense: 119
     MagicDefense: 100
@@ -26210,23 +26298,24 @@ Body:
     AttackMotion: 480
     ClientAttackMotion: 300
     DamageMotion: 360
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Holy_Water
-        Rate: 5000
-      - Item: Elunium_Stone
-        Rate: 300
+      - Item: Watchers_Eye_Stone
+        Rate: 10000
+      - Item: Silver_Chest_Key
+        Rate: 2500
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Ring_
-        Rate: 50
+        Rate: 500
       - Item: Greedwolf_Fang
-        Rate: 3000
+        Rate: 5000
       - Item: Hlidskjalf_Watcher_Card
         Rate: 1
         StealProtected: true
       - Item: Hlidskjalf_Raven_Cape
-        Rate: 100
+        Rate: 200
   # The rare monster of the Einherjar Forge (npc/custom/act5.txt). The Einherjar Warlord strikes with fire, stuns and
   # calls Einherjar Knights at half HP (mob_skill_db.txt).
   - Id: 31423

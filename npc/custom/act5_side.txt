@@ -310,9 +310,19 @@ a5_tem03,231,184,4	duplicate(ValkyrieFeather)	Valkyrie Feather#3	4_ENERGY_YELLOW
 //===== The Allfather's Questions ============================
 // A rune tablet on each of the Allfather's Temple's three floors (bits 0 to 2 of A5Tablets, the number after each
 // tablet's #). The Allfather's Hoard, in the Hall of the Slain, asks one question about each and opens only when all
-// three are answered right.
+// three are answered right. The Seeing-Stones, the Skald's other quest, is in temple_people.txt.
 
 a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
+	mes "[Skald]";
+	mes checkquest(95008) == 2 ? "I've sung your song in every hall from here to Skyreach. Thank you." :
+		"^777777He's humming, and counting something on his fingers.^000000 No. It's still one too many.";
+	switch (select(checkquest(95008) == 2 ? "" : "The Allfather's story", checkquest(95069) == 2 ? "" :
+		checkquest(95069) == 1 ? "The Seeing-Stones" : "What's up there, between the rings?", "Leave")) {
+	case 2:
+		callfunc "F_SeeingStones";
+	case 3:
+		close;
+	}
 	mes "[Skald]";
 	switch (checkquest(95008)) {
 	case -1:
@@ -336,13 +346,12 @@ a5_tem01,109,152,4	script	Skald	4_M_JOB_KNIGHT1,{
 		}
 		mes "You know the whole story? Then go to the Hall of the Slain and answer the hoard.";
 		close;
-	default:
-		mes "I've sung your song in every hall from here to Skyreach. Thank you.";
-		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95008) == -1 && Power >= 1900";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95069) == -1 && Power >= 1900";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95069) == 1 && A5Stones == 15";
 	end;
 }
 

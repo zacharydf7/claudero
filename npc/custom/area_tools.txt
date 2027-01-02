@@ -96,6 +96,22 @@ function	script	F_MobHide	{
 	return;
 }
 
+// F_BossHome(<boss>, <map>, <x>, <y>, <cells>): whether the boss was too far from its place at the point, and is back
+// there now: farther than that many cells in a fight, or than 3 when it has had nobody to fight for 5 seconds. Once a
+// second; .Fought<GID> is when it last had somebody.
+function	script	F_BossHome	{
+	getunitdata getarg(0), .@it;
+	.@now = gettimetick(2);
+	if (.@it[UMOB_TARGETID])
+		setd ".Fought" + getarg(0), .@now;
+	.@may = .@now < getd(".Fought" + getarg(0)) + 5 ? getarg(4) : 3;
+	if (distance(.@it[UMOB_X], .@it[UMOB_Y], getarg(2), getarg(3)) <= .@may)
+		return false;
+	unitstopattack getarg(0);
+	unitwarp getarg(0), getarg(1), getarg(2), getarg(3);
+	return true;
+}
+
 // F_BossRise <boss>, <map>, <x>, <y>, <marker>: a hidden boss comes up out of the ground at the point,
 // where the hidden NPC <marker> shows it.
 function	script	F_BossRise	{
@@ -256,6 +272,7 @@ function	script	F_Line	{
 		if (Hp && .@s <= .@len && .@hurt) {
 			specialeffect2 EF_BASH;
 			percentheal -F_Marked(.@hurt), 0;
+			@struck++;
 			dispbottom getarg(6), 0xFFAA66;
 			if (getargcount() > 8)
 				set getelementofarray(getarg(8), .@hit), .@aids[.@i];
@@ -382,11 +399,13 @@ function	script	F_Ahead	{
 }
 
 // F_Struck <account ID>, <percent>, <text>: an attack hits a player for <percent> of their Max HP, and tells them why.
+// @struck counts them, and those of F_Line, for the Rune Lantern (temple_people.txt).
 function	script	F_Struck	{
 	attachrid getarg(0);
 	if (Hp) {
 		specialeffect2 EF_BASH;
 		percentheal -F_Marked(getarg(1)), 0;
+		@struck++;
 		if (getarg(2) != "")
 			dispbottom getarg(2), 0xFFAA66;
 	}

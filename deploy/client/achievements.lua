@@ -603,3 +603,19 @@ achievement_tbl[290039] = {
 	reward = { title = 1138 },
 	score = 20
 }
+
+-- The title for The Seeing-Stones in the Allfather's Temple (npc/custom/temple_people.txt)
+achievement_tbl[290040] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Seer",
+	content = {
+		summary = "It doesn't rhyme.",
+		details = "Finish The Seeing-Stones for the Skald in the Allfather's Temple."
+	},
+	resource = { [1] = { text = "Finish The Seeing-Stones" } },
+	reward = { title = 1139 },
+	score = 20
+}

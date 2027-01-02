@@ -300,19 +300,6 @@ OnPCDieEvent:
 		0xFFD966;
 	end;
 
-//===== The three ============================================
-// S_Home(<which>, <boss>, <x>, <y>, <its target>): whether it was too far from its place, in a fight or with nobody
-// left to fight for 5 seconds, and is back there now.
-S_Home:
-	if (getarg(4))
-		.FoughtAt[getarg(0)] = .Now;
-	.@far = distance(getarg(2), getarg(3), .HomeX[getarg(0)], .HomeY[getarg(0)]);
-	if (.@far <= (.Now < .FoughtAt[getarg(0)] + 5 ? .Strays : 3))
-		return false;
-	unitstopattack getarg(1);
-	unitwarp getarg(1), .Map$[getarg(0) > 0], .HomeX[getarg(0)], .HomeY[getarg(0)];
-	return true;
-
 //===== The Clutchkeeper =====================================
 // S_Keeper: a second of her. .Curled is 1 while she lies on the great nest, at half her HP, and 2 after it. She takes
 // half the damage there, until somebody breaks the cold egg next to her (.Cold) or she's had enough.
@@ -350,7 +337,7 @@ S_Keeper:
 	}
 	if (.Now < .KeeperBusy)
 		return;
-	if (callsub(S_Home, 0, .Keeper, .KeeperX, .KeeperY, .@it[UMOB_TARGETID]))
+	if (callfunc("F_BossHome", .Keeper, .Map$[0], .HomeX[0], .HomeY[0], .Strays))
 		return;
 	if (!.Curled && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
 		.Curled = 1;
@@ -430,7 +417,7 @@ S_Crowned:
 		}
 	}
 	if (.Now >= .GlowAt) {
-		if (callsub(S_Home, 1, .Crowned, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+		if (callfunc("F_BossHome", .Crowned, .Map$[1], .HomeX[1], .HomeY[1], .Strays))
 			return;
 	}
 	if (.Broken < 2) {
@@ -505,7 +492,7 @@ S_Elder:
 		.Stage = 4;
 		unittalk .Elder, "*folds his wings*";
 	}
-	if (callsub(S_Home, 2, .Elder, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+	if (callfunc("F_BossHome", .Elder, .Map$[1], .HomeX[2], .HomeY[2], .Strays))
 		return;
 	.@aid = callsub(S_Greediest, .@it[UMOB_X], .@it[UMOB_Y]);
 	if (!.Stage) {

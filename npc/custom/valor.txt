@@ -1,0 +1,127 @@
+//===== Valor ================================================
+//= What somebody has who doesn't stop, in the Allfather's Temple ($@ValorMaps$; temple.txt, whose script runs it with
+//= F_ValorSecond, #350): every kill within $@ValorLasts seconds of the last one gives a Valor, up to $@ValorMost, and each is 2%
+//= more damage (SC_VALOR). With all ten they're Chosen for a while (SC_CHOSEN): another 15%, nothing takes their Valor,
+//= and everything close by comes for them. When it's over, it leaves them a Valor Token.
+//============================================================
+
+-	script	Valor	-1,{
+OnInit:
+	setarray $@ValorMaps$, "a5_tem01", "a5_tem02", "a5_tem03";
+	$@ValorLasts = 10;
+	$@ValorMost = 10;
+	$@ChosenFor = 20;
+	end;
+
+// The attached player drinks Einherjar Mead (60933): five Valor at once, and it's only used up where there is any.
+OnMead:
+	if (inarray($@ValorMaps$, strcharinfo(3)) < 0) {
+		dispbottom "Einherjar Mead: it only does something in the Allfather's Temple.", 0xFFAA66;
+		end;
+	}
+	if (@chosen) {
+		dispbottom "Einherjar Mead: you're already Chosen. Save it.", 0xFFAA66;
+		end;
+	}
+	delitem 60933, 1;
+	specialeffect2 EF_POTION_BERSERK;
+	callfunc "F_Valor", 5;
+	end;
+}
+
+// F_Valor <how much>: the attached player gains that much Valor, or loses it if it's below 0. Nothing changes what
+// somebody has who's Chosen. @valor is how much they have, and @valorends when it runs out.
+function	script	F_Valor	{
+	if (@chosen)
+		return;
+	.@was = @valor;
+	@valor += getarg(0);
+	if (@valor < 0)
+		@valor = 0;
+	if (@valor > $@ValorMost)
+		@valor = $@ValorMost;
+	if (getarg(0) > 0)	// the Valhall set gives it two seconds more
+		@valorends = gettimetick(2) + $@ValorLasts + 2 * isequipped(62313, 62314, 62315);
+	if (@valor == .@was)
+		return;
+	showscript "Valor: " + @valor, getcharid(3), SELF;
+	sc_end SC_VALOR;
+	if (@valor)	// it has its own end, for whoever leaves the temple with it
+		sc_start SC_VALOR, (@valor < $@ValorMost ? @valorends - gettimetick(2) : $@ChosenFor) * 1000, @valor, 10000,
+			SCSTART_NOAVOID;
+	if (@valor < $@ValorMost)
+		return;
+	@chosen = gettimetick(2) + $@ChosenFor;
+	sc_start SC_CHOSEN, $@ChosenFor * 1000, 0, 10000, SCSTART_NOAVOID;
+	specialeffect2 EF_ANGEL3;
+	dispbottom "You're Chosen: 15% more damage for " + $@ChosenFor + " seconds, and nothing takes your Valor. " +
+		"Everything close by is coming for you.", 0xFFE0A0;
+	callfunc "F_ChosenCall";
+	return;
+}
+
+// F_ValorSecond: a second of the attached player's Valor.
+function	script	F_ValorSecond	{
+	.@now = gettimetick(2);
+	if (!@chosen) {
+		if (@valor && .@now >= @valorends)
+			callfunc "F_Valor", -@valor;
+		return;
+	}
+	if (.@now < @chosen) {
+		if ((@chosen - .@now) % 4 == 0) {
+			specialeffect2 EF_BLESSING;
+			callfunc "F_ChosenCall";
+		}
+		return;
+	}
+	callfunc "F_NoValor";
+	if (!checkweight(60932, 1)) {
+		dispbottom "Valor Token: you have no room for it.", 0xFFAA66;
+		return;
+	}
+	getitem 60932, 1;
+	dispbottom "It's over, and it leaves something in your hand: a Valor Token.", 0xFFE0A0;
+	return;
+}
+
+// F_NoValor: the attached player has none left.
+function	script	F_NoValor	{
+	@valor = @chosen = 0;
+	sc_end SC_VALOR;
+	sc_end SC_CHOSEN;
+	return;
+}
+
+// F_ChosenCall: everything within 10 cells of the attached player that isn't busy, and isn't a boss, comes for them.
+function	script	F_ChosenCall	{
+	.@me = getcharid(3);
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 10, .@y - 10, .@x + 10, .@y + 10, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] <= 0 || .@mob[UMOB_TARGETID] || !(.@mob[UMOB_MODE] & MD_CANATTACK) ||
+			(.@mob[UMOB_MODE] & (MD_STATUSIMMUNE | MD_CROWD)) == MD_STATUSIMMUNE)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		unitattack .@gids[.@i], .@me;
+	}
+	return;
+}
+
+// F_ValorKill <x>, <y>, <account ids>, <count>: something fell there on one of $@ValorMaps$. Everybody of the killer's
+// party within 14 cells of it gets a Valor.
+function	script	F_ValorKill	{
+	.@map$ = strcharinfo(3);
+	for (.@i = 0; .@i < getarg(3); .@i++) {
+		if (!attachrid(getelementofarray(getarg(2), .@i)))
+			continue;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		if (.@m$ == .@map$ && distance(.@x, .@y, getarg(0), getarg(1)) <= 14)
+			callfunc "F_Valor", 1;
+	}
+	return;
+}

@@ -73,7 +73,7 @@ deploy/uniques/build.py); the rest are hand-written in db/import/item_db.yml and
 
 | Skill | Uniques |
 | --- | --- |
-| Pierce | Wyrmspine Pike |
+| Pierce | Sigrun's Notched Spear, Wyrmspine Pike |
 | Brandish Spear | Tempest Halberd |
 | Spear Stab | Warden's Glaive |
 | Spear Boomerang | Homing Javelin |

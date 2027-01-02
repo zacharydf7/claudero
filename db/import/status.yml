@@ -548,6 +548,31 @@ Body:
       RemoveOnMapWarp: true
     Script: |
       bonus2 bSubRace,RC_All,10;
+  # Valor, as much of it as val1 says, and somebody the Hall has Chosen (npc/custom/valor.txt)
+  - Status: Valor
+    Icon: EFST_PLUSATTACKPOWER
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Script: |
+      bonus2 bAddRace,RC_All,2 * getstatus(SC_VALOR, 1);
+      bonus2 bMagicAddRace,RC_All,2 * getstatus(SC_VALOR, 1);
+  - Status: Chosen
+    Icon: EFST_VR_BOOK001
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+    Script: |
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

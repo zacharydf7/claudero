@@ -2556,6 +2556,71 @@ QuestInfoList[95060] = {
 	Summary = "Rimeholt"
 }
 
+-- The Allfather's Temple (npc/custom/temple_people.txt)
+QuestInfoList[95061] = {
+	Title = "The Allfather's Silence: Worthy",
+	Description = {
+		"Be Chosen once, anywhere in the Allfather's Temple: kill 10 monsters, with never more than 10 seconds between them. Each kill gives you a Valor, and with 10 you're Chosen. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95062] = {
+	Title = "The Allfather's Silence: The Warden's Oath",
+	Description = {
+		"Break the Valhall Warden's seal, and then defeat him. He's on the gate island in the east of the first floor (302, 250). If he isn't there, try the lock. At half his HP he seals himself in and calls his guard: get Chosen on them, and walk up to him while you are. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95063] = {
+	Title = "The Allfather's Silence: The Rune Lantern",
+	Description = {
+		"Read the 5 rune stones on the second floor by the light of Sigrun's lantern. They're marked on your minimap. Light it at the lamp by the door (38, 187), or at a stone you've read. It has 3 flames, and a heavy blow that lands on you puts one out. Ordinary hits don't, but a Fly Wing puts it out at once. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95064] = {
+	Title = "The Allfather's Silence: A Fallen Sister",
+	Description = {
+		"Defeat the Fallen Valkyrie on the plaza in the south of the second floor (212, 112). If she isn't there, pull out her spear. When she carves a death rune on you, kill 3 monsters in 12 seconds. Then talk to Hrist where she fell (212, 116), and decide. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95065] = {
+	Title = "The Allfather's Silence: The High Seat",
+	Description = {
+		"On the third floor, go through the 3 gates around the high seat, each while you're Chosen or within 5 minutes of somebody who was. Defeat the Hlidskjalf Watcher in the middle (222, 180), and sit down (221, 190). If the Watcher isn't there, touch the chair. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95066] = {
+	Title = "Ravens Return",
+	Description = {
+		"Defeat 5 Memory Ravens after they've taken off, in the two ruins in the north of the first floor (225, 292 and 325, 325). One takes off when it's badly hurt, and it's gone after 10 seconds. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95067] = {
+	Title = "Silence the Horns",
+	Description = {
+		"Hit 8 Temple Heralds while they're lifting their horns, on the second floor: in the cloister (293, 297) and in the east (325, 215). You have 2 seconds each time. Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95068] = {
+	Title = "Behind the Shield",
+	Description = {
+		"Hit a Shieldmaiden 5 times while her shield is behind her, in the 3 seconds after she has rushed you. There are many in the court on the first floor (162, 225). Then return to Sigrun (104, 140) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+QuestInfoList[95069] = {
+	Title = "The Seeing-Stones",
+	Description = {
+		"Touch the 4 Seeing-Stones between the rings of the high seat on the third floor, each while the Eye's light is somewhere else. They're marked on your minimap. Then return to the Skald (109, 152) on the first floor."
+	},
+	Summary = "Allfather's Temple"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95003] = {
 	Title = "Rimesmith's Steel",

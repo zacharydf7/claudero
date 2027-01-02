@@ -2113,6 +2113,8 @@
 	export_constant(SC_GLOOM);
 	export_constant(SC_CHILLED);
 	export_constant(SC_WARMED);
+	export_constant(SC_VALOR);
+	export_constant(SC_CHOSEN);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);

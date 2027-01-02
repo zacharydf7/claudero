@@ -49,7 +49,6 @@ OnInit:
 	.MirrorEvery = 8;
 	.MirrorStays = 5;
 	// Where the four have their places, on which floor, and how far from those they go
-	setarray .HomeMap, 0, 1, 2, 2;
 	setarray .HomeX, 250, 66, 90, 149;
 	setarray .HomeY, 228, 160, 262, 190;
 	.Strays = 16;
@@ -495,18 +494,6 @@ OnPCLoadMapEvent:
 	end;
 
 //===== The four =============================================
-// S_Home(<which>, <boss>, <x>, <y>, <its target>): whether it was too far from its place, in a fight or with nobody
-// left to fight for 5 seconds, and is back there now
-S_Home:
-	if (getarg(4))
-		.FoughtAt[getarg(0)] = .Now;
-	.@far = distance(getarg(2), getarg(3), .HomeX[getarg(0)], .HomeY[getarg(0)]);
-	if (.@far <= (.Now < .FoughtAt[getarg(0)] + 5 ? .Strays : 3))
-		return false;
-	unitstopattack getarg(1);
-	unitwarp getarg(1), .Map$[.HomeMap[getarg(0)]], .HomeX[getarg(0)], .HomeY[getarg(0)];
-	return true;
-
 // S_Vein: a second of the Frostvein Mineral. It grows crystals (.Crystal[]) that burst 2 seconds later, unless somebody
 // breaks them. At half its HP ice closes around it (.Cased), and it takes half the damage until the brazier next to it
 // burns.
@@ -531,7 +518,7 @@ S_Vein:
 		setunitdata .Vein, UMOB_DAMAGETAKEN, 100;
 		unittalk .Vein, "*the ice runs off it*";
 	}
-	if (callsub(S_Home, 0, .Vein, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+	if (callfunc("F_BossHome", .Vein, .Map$[0], .HomeX[0], .HomeY[0], .Strays))
 		return;
 	if (!.Cased && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
 		.Cased = 1;
@@ -608,7 +595,7 @@ S_Prowler:
 			"It roared the warmth right out of you. When the Prowler rears up, get 6 cells away.";
 		return;
 	}
-	if (callsub(S_Home, 1, .Prowler, .ProwlerX, .ProwlerY, .@it[UMOB_TARGETID]))
+	if (callfunc("F_BossHome", .Prowler, .Map$[1], .HomeX[1], .HomeY[1], .Strays))
 		return;
 	if (!.Stormed && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
 		.Stormed = 1;
@@ -650,8 +637,10 @@ S_Shade:
 		return;
 	if (getarraysize(.False))
 		specialeffect EF_FROSTDIVER2, AREA, .Shade;
-	if (callsub(S_Home, 2, .Shade, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]) || !.@it[UMOB_TARGETID]) {
-		if (.Now > .FoughtAt[2] + 5)
+	if (.@it[UMOB_TARGETID])
+		.ShadeFought = .Now;
+	if (callfunc("F_BossHome", .Shade, .Map$[2], .HomeX[2], .HomeY[2], .Strays) || !.@it[UMOB_TARGETID]) {
+		if (.Now > .ShadeFought + 5)
 			.Pulled = 0;
 		return;
 	}
@@ -720,9 +709,11 @@ S_Fang:
 		.StaggerUntil = 0;
 		setunitdata .Fang, UMOB_DAMAGETAKEN, 100;
 	}
-	if (callsub(S_Home, 3, .Fang, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+	if (.@it[UMOB_TARGETID])
+		.FangFought = .Now;
+	if (callfunc("F_BossHome", .Fang, .Map$[2], .HomeX[3], .HomeY[3], .Strays))
 		return;
-	.Fights = .Now < .FoughtAt[3] + 5;
+	.Fights = .Now < .FangFought + 5;
 	if (.HowlLands && .Now >= .HowlLands) {
 		.HowlLands = 0;
 		callsub S_Chill, 2, .@it[UMOB_X], .@it[UMOB_Y], 25, 25, 5,

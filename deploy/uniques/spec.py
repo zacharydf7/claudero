@@ -8198,6 +8198,99 @@ callfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 5;''', exclusive=T
 	specialeffect2 EF_WIND;
 	showscript "Grrr.", getcharid(3);
 }''', exclusive=True, look=2528),
+    # The Allfather's Temple (npc/custom/temple_people.txt): Sigrun gives the pin for Ravens Return, the bell for Silence
+    # the Horns and the mantle for Behind the Shield. She makes the spear from the Fallen Valkyrie's wings and the plate
+    # from the Warden's seals, and both take the Watcher's eye-stones. The Valkyrie Sentinels drop the rifle, the
+    # Greedwolves the claw and the Memory Ravens the hat.
+    Unique(61876, "Sigrun's Raven Pin", 2613, 95, [], 'From when there were two of them, and they knew her name.', [
+        ('DEX +3, INT +3', 'bonus bDex,3; bonus bInt,3;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('Each kill has a 20% chance to send out both ravens: Blitz Beat Lv 5 on 2 monsters within 9 cells', None),
+    ], [(7, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 20)
+	callfunc "F_UniqueAreaCast", "HT_BLITZBEAT", 5, .@x, .@y, 9, 2, killedgid;''', exclusive=True, look=2891),
+    Unique(61877, "Herald's Bell", 2613, 96, [], 'For the one who never hears the horn. There is always one.', [
+        ('INT +3, VIT +3', 'bonus bInt,3; bonus bVit,3;'),
+        ('SP cost of skills -8%', 'bonus bUseSPrate,-8;'),
+        ('Each kill has a 20% chance to ring for supper: up to 6 monsters within 5 cells are silenced for 5 seconds, and '
+         'you recover 3% of your SP', None),
+    ], [(6, 12, 24), (5, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 20) {
+	.@rings = callfunc("F_UniqueFoes", .@x, .@y, 5, 6, false, .@called, killedgid);
+	for (.@c = 0; .@c < .@rings; .@c++)
+		sc_start SC_SILENCE, 5000, 1, 10000, SCSTART_NONE, .@called[.@c];
+	percentheal 0, 3;
+}''', exclusive=True, look=2843),
+    Unique(61878, 'Shieldbreaker Mantle', 2501, 96, [], 'Five dents in the hem, one for every shield that was not where it should have been.', [
+        ('STR +3, AGI +3', 'bonus bStr,3; bonus bAgi,3;'),
+        ('Ignores 8% of the DEF and MDEF of all monsters', 'bonus2 bIgnoreDefRaceRate,RC_All,8; '
+         'bonus2 bIgnoreMdefRaceRate,RC_All,8;'),
+        ('Each kill has a 20% chance to shake the others\' shields: up to 5 monsters within 4 cells lose 30% of their DEF '
+         'for 5 seconds', None),
+    ], [(3, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        kill='''if (rand(100) < 20) {
+	.@shields = callfunc("F_UniqueFoes", .@x, .@y, 4, 5, false, .@in, killedgid);
+	for (.@s = 0; .@s < .@shields; .@s++)
+		sc_start SC_INCDEFRATE, 5000, -30, 10000, SCSTART_NOAVOID, .@in[.@s];
+}''', exclusive=True, look=2581),
+    Unique(61879, "Sigrun's Notched Spear", 1408, 97, ['KN_PIERCE'], 'It has cut one chain. She has counted the notches, and there is one too many.', [
+        ('STR +5', 'bonus bStr,5;'),
+        ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Damage against Large monsters +10%', 'bonus2 bAddSize,Size_Large,10;'),
+        ('Each kill cuts a notch for 20 seconds: ATK +2% and Critical +3, stacking up to 5 times',
+         'bonus bAtkRate,2*@charge61879; bonus bCritical,3*@charge61879;'),
+        ('Attacks have a 12% chance to cast Pierce Lv 7 on the target', 'bonus3 bAutoSpell,"KN_PIERCE",7,120;'),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='callfunc "F_UniqueCharge", 61879, 5, 20, "Notches";', exclusive=True, stats={'Attack': 190}, look=1415),
+    Unique(61880, 'Oath of the Warden', 2303, 97, [], 'He swore to keep the gate. Nobody ever told him that he could stop.', [
+        ('VIT +4, STR +3', 'bonus bVit,4; bonus bStr,3;'),
+        ('Max HP +10%', 'bonus bMaxHPrate,10;'),
+        ('Damage taken from Dark and Holy attacks -8%', 'bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Holy,8;'),
+        ('When you are hit below half your HP, two of his guard come to stand by you for 20 seconds, at most once every '
+         '60 seconds', 'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''if (Hp * 2 < MaxHp && gettimetick(2) >= @wardensoath) {
+	@wardensoath = gettimetick(2) + 60;
+	for (.@i = 0; .@i < 2; .@i++)
+		callfunc "F_UniqueSummon", "@wardensguard", 2, 31042, 20000;
+	specialeffect2 EF_GUARD;
+	showscript "To the gate!", getcharid(3);
+}''', exclusive=True, look=2317),
+    Unique(61881, "Sentinel's Long Watch", 13152, 96, [], 'She stood at one window for three hundred years, and she never once looked down.', [
+        ('DEX +5', 'bonus bDex,5;'),
+        ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Ranged physical damage +8%', 'bonus bLongAtkRate,8;'),
+        ('Each kill from 7 or more cells away steadies your eye for 8 seconds: Critical +20, and critical damage +15%',
+         None),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='''getmapxy .@at$, .@px, .@py;
+if (distance(.@x, .@y, .@px, .@py) >= 7)
+	bonus_script "{ bonus bCritical,20; bonus bCritAtkRate,15; }", 8, 1|8|1024, 1;''', exclusive=True,
+        stats={'Attack': 190}, look=13163),
+    Unique(61882, "Geri's Share", 1811, 97, [], 'The Allfather never ate at his own table. He gave it all to the wolves.', [
+        ('STR +4, AGI +3', 'bonus bStr,4; bonus bAgi,3;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Triple Attack damage +25%', 'bonus2 bSkillAtk,"MO_TRIPLEATTACK",25;'),
+        ('Each kill feeds you: 3% of your HP. At full HP it\'s a mouthful too many instead: ATK +3% for 15 seconds, '
+         'stacking up to 5 times', 'bonus bAtkRate,3*@charge61882;'),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='''if (Hp < MaxHp)
+	percentheal 3, 0;
+else
+	callfunc "F_UniqueCharge", 61882, 5, 15, "Mouthfuls";''', exclusive=True, stats={'Attack': 170}, look=1813),
+    Unique(61883, "Memory's Own Hat", 2220, 95, [], 'It remembers everybody who ever wore it. It is not impressed.', [
+        ('INT +3, DEX +3', 'bonus bInt,3; bonus bDex,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('It remembers what you killed last: damage against monsters of the same race +12%', '''if (@ravenhat) {
+	bonus2 bAddRace,@ravenhat - 1,12;
+	bonus2 bMagicAddRace,@ravenhat - 1,12;
+}'''),
+    ], [(6, 12, 24), (1, 900, 1800), (7, 12, 24)],
+        kill='''.@kind = getmonsterinfo(killedrid, MOB_RACE) + 1;
+if (@ravenhat != .@kind) {
+	@ravenhat = .@kind;
+	recalculatestat;
+}''', exclusive=True, look=5530),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8893,6 +8986,21 @@ if (.@up)
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Water monsters +12%', 'bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12;'),
             ('You lose Warmth half as fast', None)],
+    }, jobs='nonovice', crafted=True),
+    # Sigrun makes it from what the Temple's monsters leave (npc/custom/temple_people.txt). Its full set is asked for in
+    # F_Valor (npc/custom/valor.txt).
+    Set('Valhall', 95, [
+        Piece(62313, 'Valhall Breastplate', 2322, 'It was made for somebody with wings. There is a lot of room in the back.',
+              [('VIT +3, STR +3', 'bonus bVit,3; bonus bStr,3;')], look=2357),
+        Piece(62314, 'Valhall Mantle', 2505, 'White, and it stays white. Nobody knows how.',
+              [('Damage taken from Dark attacks -8%', 'bonus2 bSubEle,Ele_Dark,8;')], look=2580),
+        Piece(62315, 'Valhall Helm', 2220, 'The wings are only for show. You will try anyway.',
+              [('INT +3, DEX +3', 'bonus bInt,3; bonus bDex,3;')], look=5171),
+    ], {
+        2: [('Max HP +6%', 'bonus bMaxHPrate,6;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Angel monsters +12%', 'bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12;'),
+            ('Your Valor lasts 2 seconds longer', None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

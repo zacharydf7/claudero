@@ -108,8 +108,8 @@ function	script	F_WayMap	{
 		break;
 	case 6:	// Waystone: Allfather's Temple
 		'Map$ = "ws_temple";
-		setarray 'Mobs, 31042, 31043, 31044, 31393, 31392;
-		setarray 'WaveMob, 31042, 31043, 31044, 31393, 31043, 31044, 31042, 31044;
+		setarray 'Mobs, 31043, 31044, 31393, 31392;
+		setarray 'WaveMob, 31043, 31044, 31393, 31392, 31044, 31393, 31043, 31044;
 		'BossId = 31421;	// Fallen Valkyrie
 		'HellBossId = 1251;	// Stormy Knight
 		'BossX = 193;

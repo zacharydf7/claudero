@@ -268,3 +268,9 @@ Body:
     Rewards:
       TitleId: 1138
     Score: 20
+  # The title for The Seeing-Stones (npc/custom/temple_people.txt)
+  - Id: 290040
+    Name: Seer
+    Rewards:
+      TitleId: 1139
+    Score: 20

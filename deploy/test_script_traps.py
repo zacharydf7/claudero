@@ -492,6 +492,12 @@ class ScriptTrapTests(unittest.TestCase):
         starts = re.compile(r'^[^/\n]*\bstartnpctimer\b', re.M)
         self.assertEqual([path.name for path in SCRIPTS if starts.search(path.read_text(encoding='utf-8'))], [])
 
+    def test_scripts_should_call_a_function_when_they_attach_somebody_else(self):
+        # doevent only queues its event for a player whose script is still running, and attachrid doesn't let it go.
+        waits = re.compile(r'^[^/\n]*\battachrid\b[^\n]*\n(?:(?![^\n]*\b(?:attachrid|detachrid|end;))[^\n]*\n)*?'
+                           r'\s*doevent\b', re.M)
+        self.assertEqual([path.name for path in SCRIPTS if waits.search(path.read_text(encoding='utf-8'))], [])
+
     def test_lost_rewards_should_find_only_what_can_be_hurt_when_given_scripts(self):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'
         self.assertEqual(lost_rewards(hold + '\tsetunitdata .Boss, UMOB_DAMAGETAKEN, 200;\n'), [hold.strip()])

@@ -14606,6 +14606,83 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # The Allfather's Temple (npc/custom/temple.txt and valor.txt, #350): what somebody Chosen has left over, what Sigrun
+  # gives for it, and what the Temple's monsters leave, which she works.
+  - Id: 60932
+    AegisName: Valor_Token
+    Name: Valor Token
+    Type: Etc
+    Buy: 2000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60933
+    AegisName: Einherjar_Mead
+    Name: Einherjar Mead
+    Type: Usable
+    Buy: 1000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      doevent "Valor::OnMead";
+  - Id: 60934
+    AegisName: Thralls_Chain
+    Name: Thrall's Chain
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60935
+    AegisName: Raven_Quill
+    Name: Raven Quill
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60936
+    AegisName: Maidens_Shieldboss
+    Name: Maiden's Shieldboss
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60937
+    AegisName: Sentinel_Pinion
+    Name: Sentinel's Pinion
+    Type: Etc
+    Buy: 500
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60938
+    AegisName: Wardens_Gate_Key
+    Name: Warden's Gate Key
+    Type: Etc
+    Buy: 7000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60939
+    AegisName: Blackened_Wing
+    Name: Blackened Wing
+    Type: Etc
+    Buy: 8000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60940
+    AegisName: Watchers_Eye_Stone
+    Name: Watcher's Eye-Stone
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14745,6 +14822,22 @@ Body:
       bonus bVit,3;
       bonus bDef,15;
       bonus2 bSubEle,Ele_Earth,10;
+  # The Allfather's Temple (npc/custom/temple.txt, #350)
+  - Id: 63604
+    AegisName: Memory_Raven_Card
+    Name: Memory Raven Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bInt,3;
+      bonus bUseSPrate,-5;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -37739,7 +37832,7 @@ Body:
     SubType: 1hSpear
     Buy: 3450
     Weight: 1000
-    Attack: 185
+    Attack: 190
     Range: 3
     Slots: 4
     Jobs:
@@ -44605,6 +44698,189 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61876
+    AegisName: Sigruns_Raven_Pin
+    Name: Sigrun's Raven Pin
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61877
+    AegisName: Heralds_Bell
+    Name: Herald's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bUseSPrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61878
+    AegisName: Shieldbreaker_Mantle
+    Name: Shieldbreaker Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bAgi,3;
+      bonus2 bIgnoreDefRaceRate,RC_All,8; bonus2 bIgnoreMdefRaceRate,RC_All,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61879
+    AegisName: Sigruns_Notched_Spear
+    Name: Sigrun's Notched Spear
+    Type: Weapon
+    SubType: 1hSpear
+    Buy: 3450
+    Weight: 1000
+    Attack: 190
+    Range: 3
+    Slots: 4
+    Jobs:
+      Knight: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bAtkRate,13;
+      bonus2 bAddSize,Size_Large,10;
+      bonus bAtkRate,2*@charge61879; bonus bCritical,3*@charge61879;
+      bonus3 bAutoSpell,"KN_PIERCE",7,120;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61880
+    AegisName: Oath_of_the_Warden
+    Name: Oath of the Warden
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Holy,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61880; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61881
+    AegisName: Sentinels_Long_Watch
+    Name: Sentinel's Long Watch
+    Type: Weapon
+    SubType: Rifle
+    Buy: 17500
+    Weight: 700
+    Attack: 190
+    Range: 9
+    Slots: 2
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,10;
+      bonus bCritical,10;
+      bonus bDex,5;
+      bonus bAtkRate,13;
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61882
+    AegisName: Geris_Share
+    Name: Geri's Share
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 170
+    Range: 1
+    Slots: 1
+    Jobs:
+      Monk: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",25;
+      bonus bAtkRate,3*@charge61882;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61883
+    AegisName: Memorys_Own_Hat
+    Name: Memory's Own Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 524
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: "bonus bInt,3; bonus bDex,3;\nbonus bMaxHPrate,8;\nif (@ravenhat) {\n\tbonus2 bAddRace,@ravenhat - 1,12;\n\tbonus2 bMagicAddRace,@ravenhat - 1,12;\n}\n"
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -47810,6 +48086,80 @@ Body:
       .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62310) && !isequipped(62311)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62313
+    AegisName: Valhall_Breastplate
+    Name: Valhall Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62314
+    AegisName: Valhall_Mantle
+    Name: Valhall Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62315
+    AegisName: Valhall_Helm
+    Name: Valhall Helm
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 225
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313) && !isequipped(62314)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -103852,6 +104202,392 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688761
+    AegisName: Sigruns_Raven_Pin_S1
+    Original: Sigruns_Raven_Pin
+    Name: Sigrun's Raven Pin
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688762
+    AegisName: Sigruns_Raven_Pin_S2
+    Original: Sigruns_Raven_Pin
+    Name: Sigrun's Raven Pin
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 95
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688771
+    AegisName: Heralds_Bell_S1
+    Original: Heralds_Bell
+    Name: Herald's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bUseSPrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688772
+    AegisName: Heralds_Bell_S2
+    Original: Heralds_Bell
+    Name: Herald's Bell
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 96
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bVit,3;
+      bonus bUseSPrate,-8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688781
+    AegisName: Shieldbreaker_Mantle_S1
+    Original: Shieldbreaker_Mantle
+    Name: Shieldbreaker Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bAgi,3;
+      bonus2 bIgnoreDefRaceRate,RC_All,8; bonus2 bIgnoreMdefRaceRate,RC_All,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688782
+    AegisName: Shieldbreaker_Mantle_S2
+    Original: Shieldbreaker_Mantle
+    Name: Shieldbreaker Mantle
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bAgi,3;
+      bonus2 bIgnoreDefRaceRate,RC_All,8; bonus2 bIgnoreMdefRaceRate,RC_All,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688801
+    AegisName: Oath_of_the_Warden_S1
+    Original: Oath_of_the_Warden
+    Name: Oath of the Warden
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Holy,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61880; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688802
+    AegisName: Oath_of_the_Warden_S2
+    Original: Oath_of_the_Warden
+    Name: Oath of the Warden
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Holy,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61880; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688803
+    AegisName: Oath_of_the_Warden_S3
+    Original: Oath_of_the_Warden
+    Name: Oath of the Warden
+    Type: Armor
+    Buy: 200
+    Weight: 200
+    Defense: 75
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,4; bonus bStr,3;
+      bonus bMaxHPrate,10;
+      bonus2 bSubEle,Ele_Dark,8; bonus2 bSubEle,Ele_Holy,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61880; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688813
+    AegisName: Sentinels_Long_Watch_S3
+    Original: Sentinels_Long_Watch
+    Name: Sentinel's Long Watch
+    Type: Weapon
+    SubType: Rifle
+    Buy: 17500
+    Weight: 700
+    Attack: 190
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,10;
+      bonus bCritical,10;
+      bonus bDex,5;
+      bonus bAtkRate,13;
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688814
+    AegisName: Sentinels_Long_Watch_S4
+    Original: Sentinels_Long_Watch
+    Name: Sentinel's Long Watch
+    Type: Weapon
+    SubType: Rifle
+    Buy: 17500
+    Weight: 700
+    Attack: 190
+    Range: 9
+    Jobs:
+      Gunslinger: true
+      Rebellion: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 96
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bHit,10;
+      bonus bCritical,10;
+      bonus bDex,5;
+      bonus bAtkRate,13;
+      bonus bLongAtkRate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688822
+    AegisName: Geris_Share_S2
+    Original: Geris_Share
+    Name: Geri's Share
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Monk: true
+    Slots: 2
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",25;
+      bonus bAtkRate,3*@charge61882;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688823
+    AegisName: Geris_Share_S3
+    Original: Geris_Share
+    Name: Geri's Share
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Monk: true
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",25;
+      bonus bAtkRate,3*@charge61882;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688824
+    AegisName: Geris_Share_S4
+    Original: Geris_Share
+    Name: Geri's Share
+    Type: Weapon
+    SubType: Knuckle
+    Buy: 58000
+    Weight: 500
+    Attack: 170
+    Range: 1
+    Jobs:
+      Monk: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 97
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bSkillAtk,"MO_TRIPLEATTACK",25;
+      bonus bAtkRate,3*@charge61882;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688831
+    AegisName: Memorys_Own_Hat_S1
+    Original: Memorys_Own_Hat
+    Name: Memory's Own Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 524
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: "bonus bInt,3; bonus bDex,3;\nbonus bMaxHPrate,8;\nif (@ravenhat) {\n\tbonus2 bAddRace,@ravenhat - 1,12;\n\tbonus2 bMagicAddRace,@ravenhat - 1,12;\n}\n"
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688832
+    AegisName: Memorys_Own_Hat_S2
+    Original: Memorys_Own_Hat
+    Name: Memory's Own Hat
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 524
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: "bonus bInt,3; bonus bDex,3;\nbonus bMaxHPrate,8;\nif (@ravenhat) {\n\tbonus2 bAddRace,@ravenhat - 1,12;\n\tbonus2 bMagicAddRace,@ravenhat - 1,12;\n}\n"
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -111565,6 +112301,164 @@ Body:
       .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62310) && !isequipped(62311)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693132
+    AegisName: Valhall_Breastplate_S2
+    Original: Valhall_Breastplate
+    Name: Valhall Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693133
+    AegisName: Valhall_Breastplate_S3
+    Original: Valhall_Breastplate
+    Name: Valhall Breastplate
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bStr,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693141
+    AegisName: Valhall_Mantle_S1
+    Original: Valhall_Mantle
+    Name: Valhall Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693142
+    AegisName: Valhall_Mantle_S2
+    Original: Valhall_Mantle
+    Name: Valhall Mantle
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Dark,8;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693151
+    AegisName: Valhall_Helm_S1
+    Original: Valhall_Helm
+    Name: Valhall Helm
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 225
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313) && !isequipped(62314)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693152
+    AegisName: Valhall_Helm_S2
+    Original: Valhall_Helm
+    Name: Valhall Helm
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 225
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62313) + isequipped(62314) + isequipped(62315);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62313) && !isequipped(62314)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62313,62315,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62313,62315,2)); bonus bMaxHPrate,6; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62313,62315,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Angel,12; bonus2 bMagicAddRace,RC_Angel,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -141525,6 +142419,23 @@ Body:
       bonus bVit,4;
       bonus bDef,18;
       bonus2 bSubEle,Ele_Earth,12;
+  - Id: 73604
+    AegisName: Foil_Memory_Raven_Card
+    Name: Foil Memory Raven Card
+    Original: Memory_Raven_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bInt,4;
+      bonus bUseSPrate,-6;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -161110,62 +162021,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83166
-    AegisName: Elite_Valhall_Warden_Card
-    Name: Elite Valhall Warden Card
-    Original: Valhall_Warden_Card
-    Type: Card
-    Buy: 18800
-    Weight: 10
-    Locations:
-      Both_Accessory: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bVit,5;
-      bonus bMaxHPrate,9;
-      bonus2 bSubEle,Ele_Dark,21;
-      bonus bHPrecovRate,56;
-      bonus bMdef,8;
-  - Id: 83167
-    AegisName: Elite_Fallen_Valkyrie_Card
-    Name: Elite Fallen Valkyrie Card
-    Original: Fallen_Valkyrie_Card
-    Type: Card
-    Buy: 19000
-    Weight: 10
-    Locations:
-      Armor: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bStr,5;
-      bonus bMaxHPrate,14;
-      bonus2 bSubRace,RC_Angel,28;
-      bonus bCritical,7;
-      bonus bDef,3;
-  - Id: 83168
-    AegisName: Elite_Hlidskjalf_Watcher_Card
-    Name: Elite Hlidskjalf Watcher Card
-    Original: Hlidskjalf_Watcher_Card
-    Type: Card
-    Buy: 19200
-    Weight: 10
-    Locations:
-      Head_Top: true
-      Head_Mid: true
-      Head_Low: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,6;
-      bonus bInt,5;
-      bonus2 bSubEle,Ele_Wind,21;
-      bonus bLongAtkRate,11;
-      bonus bHit,14;
   - Id: 83169
     AegisName: Elite_Einherjar_Warlord_Card
     Name: Elite Einherjar Warlord Card
@@ -166378,6 +167233,23 @@ Body:
       bonus bVit,5;
       bonus bDef,21;
       bonus2 bSubEle,Ele_Earth,14;
+  - Id: 83604
+    AegisName: Elite_Memory_Raven_Card
+    Name: Elite Memory Raven Card
+    Original: Memory_Raven_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,5;
+      bonus bUseSPrate,-7;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -921,6 +921,7 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Runeblade | Allfather's Temple | Accessory | STR +3; Critical +5; ATK +10; ASPD +3% |
 | Temple Herald | Allfather's Temple | Footgear | Max SP +8%; INT +2; DEX +2; Max HP +4% |
 | Greedwolf (chase) | Allfather's Temple | Weapon | Damage against Angel monsters +15%; Damage against medium monsters +10%; STR +2; ATK +15 |
+| Memory Raven | Allfather's Temple | Headgear | INT +3; SP cost of skills -5% |
 | Valhall Warden | Allfather's Temple | Accessory | VIT +3; Max HP +7%; Damage taken from Dark attacks -15%; Natural HP recovery +40%; MDEF +6 |
 | Fallen Valkyrie | Allfather's Temple | Armor | STR +3; Max HP +10%; Damage taken from Angel monsters -20%; Critical +5; DEF +1 |
 | Hlidskjalf Watcher | Allfather's Temple | Headgear | DEX +4; INT +3; Damage taken from Wind attacks -15%; Ranged physical damage +8%; HIT +10 |

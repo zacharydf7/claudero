@@ -630,13 +630,13 @@ function	script	F_WayScale	{
 // F_WayBoss <boss>: keeps the HP of a map's boss, just raised by F_WayScale, between $@WayBossLow and $@WayBossHigh.
 // The maps' own bosses go from 40,000 HP to an MVP's 1.2 million at level 68, so some would fall before they could
 // call for help, and others would outlast the band's guardian. The Headless Rider (31030), the Ash Bishop (31031), the
-// Painted Duchess (31408), Stormwing (31052) and the Rimemane Prowler (31416) stay at the low end: their HP is for
-// their fights on their own maps, where they're alone.
+// Painted Duchess (31408), Stormwing (31052), the Rimemane Prowler (31416) and the Fallen Valkyrie (31421) stay at the
+// low end: their HP is for their fights on their own maps, where they're alone.
 function	script	F_WayBoss	{
 	getunitdata getarg(0), .@b;
 	.@raise = $@PowerCurve['WayLevel] * (100 + 'WayHp);
-	.@most = 'BossId == 31030 || 'BossId == 31031 || 'BossId == 31408 || 'BossId == 31052 || 'BossId == 31416 ?
-		$@WayBossLow : $@WayBossHigh;
+	.@most = 'BossId == 31030 || 'BossId == 31031 || 'BossId == 31408 || 'BossId == 31052 || 'BossId == 31416 ||
+		'BossId == 31421 ? $@WayBossLow : $@WayBossHigh;
 	.@hp = cap_value(.@b[UMOB_MAXHP], $@WayBossLow * .@raise / $@PowerCurve[99] / 100,
 		.@most * .@raise / $@PowerCurve[99] / 100);
 	.@hp = .@hp * $@WayBandHp[callfunc("F_WayBand", 'WayTier)] / 100;

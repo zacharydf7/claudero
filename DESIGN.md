@@ -2402,26 +2402,35 @@ to the next, so a new player always knows where to go and never has to look up a
   Wyrms, the Hatchling-Tooth Dirk from the Roost Wyrmlings, The Late Visitor from the Skulks, the Goldscale Buckler from
   the Goldscale Drakes, Tyrant's Claw from the Roost Tyrants, the Ledger of the Hoard from the Coinswarms, the
   Broodmother's Mantle from the Clutchkeeper and the Thrice-Crowned Sallet from the Thrice-Crowned Wyrm.
-- The Allfather's Temple (levels 92 to 96) keeps its Einherjar Thralls, Shieldmaidens, Storm Spirits and Valkyrie
-  Sentinels, and has monsters of its own besides. The Thrall, Shieldmaiden and Storm Spirit cards are now their own, and
-  the Sentinels, which dropped no card before, now drop one. Thralls strike with shadow and cast Bowling Bash,
-  Shieldmaidens strike with shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion,
-  and Sentinels strike with holy power and cast Holy Cross; Thralls, Storm Spirits and Sentinels now attack about once a
-  second, less often than before. Runeblades strike with shadow on the first and second floors, and
-  Temple Heralds cast Holy Light and heal themselves on the second and third. Greedwolves spawn in smaller numbers on
-  the third floor and drop the Temple's chase card; they drain blood and stun. The Thrall, Shieldmaiden and Storm Spirit
-  cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards these monsters dropped before still drop in
-  the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's Plumes and Greedwolf Fangs, which Arrow
-  Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows. Thralls also drop Immortal Hearts, for
-  the Acid Bottles of high-level Alchemists, who no longer have to go back to Act 2's crypt for them. A rare monster on
-  each floor respawns slowly: the Valhall Warden on the first every 10 minutes, and the Fallen Valkyrie on the
-  second and the Hlidskjalf Watcher on the third every 15. The Valhall Warden strikes with holy power, heals
-  itself and calls Shieldmaidens at half HP; the Fallen Valkyrie strikes with darkness, lands critical slashes and calls
-  Runeblades at half HP; and the Hlidskjalf Watcher strikes with wind, casts Jupitel Thunder and calls Temple Heralds at
-  half HP. Each has a card of its own. Eight uniques drop only there: the Thrall's Iron Collar from the Einherjar
-  Thralls, the Shieldmaiden's Rim from the Shieldmaidens, the Stormwoven Robe from the Storm Spirits, the Runeblade Edge
-  from the Runeblades, the Herald's Plumed Helm from the Temple Heralds, the Valhall Gauntlets from the Valhall Warden,
-  the Fallen Valkyrie's Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
+- The Allfather's Temple (levels 92 to 96, npc/custom/temple.txt, #350) belongs to people who don't stop. Every kill
+  within ten seconds of the last gives a Valor (F_Valor in valor.txt), up to ten, and each is 2% more damage (SC_VALOR).
+  With ten a player is Chosen for 20 seconds (SC_CHOSEN): 15% more damage, nothing takes their Valor, and everything
+  within ten cells comes for them. It leaves a Valor Token, and three of those are a mug of Einherjar Mead, worth five
+  Valor.
+- Each floor has something against it. On the first the Memory Ravens take a Valor with every dive and fly off once
+  they're hurt. On the second the Temple Heralds' horns end it for everybody within nine cells, unless somebody hits
+  them in the two seconds before. On the third the Eye's light goes around the high seat, and whoever it finds has every
+  Storm Spirit and Sentinel after them. The Shieldmaidens of the first two floors take less behind their shields, and
+  more for three seconds after a rush.
+- The three rings around the high seat have a gate of light each. A gate pushes everybody back who comes from outside,
+  and lets them in once somebody who's Chosen has opened it for five minutes. It never holds anybody inside.
+- The Valhall Warden (10 minutes) seals himself in at half his HP and calls Thralls, until somebody Chosen walks up to
+  him. The Fallen Valkyrie (15 minutes) carves a death rune over a player at half hers, and three kills in 12 seconds
+  take it away. The Hlidskjalf Watcher (15 minutes) goes from place to place between the rings from half its HP on.
+- The Allfather's Silence (temple_people.txt) says who cut Rimefang's chain: Sigrun, on an order that came on a slip of
+  paper. Nobody has sat in the high seat for years, and there are a bird's prints in the dust. The Valkyrie Queen gets
+  slips of paper, too. Whoever wrote them is for The Vacancy to tell (#312). Whether the Fallen Valkyrie lives
+  (A5Sister) is for the next part, in the Einherjar Forge.
+- The Thrall, Shieldmaiden and Storm Spirit cards make the Allfather's Guard set. The Frus, Skogul and Skeggiold cards
+  these monsters dropped before still drop in the rifts. The Temple's own monsters also drop Runeblade Shards, Herald's
+  Plumes and Greedwolf Fangs, which Arrow Crafting turns into 25 Silence Arrows, 25 Flash Arrows and 35 Cursed Arrows.
+  Thralls also drop Immortal Hearts, for the Acid Bottles of high-level Alchemists, who no longer have to go back to Act
+  2's crypt for them.
+- Eleven uniques drop only there: the Thrall's Iron Collar from the Einherjar Thralls, the Shieldmaiden's Rim from the
+  Shieldmaidens, the Runeblade Edge from the Runeblades, Memory's Own Hat from the Memory Ravens, the Stormwoven Robe
+  from the Storm Spirits, the Herald's Plumed Helm from the Temple Heralds, the Sentinel's Long Watch from the Valkyrie
+  Sentinels, Geri's Share from the Greedwolves, the Valhall Gauntlets from the Valhall Warden, the Fallen Valkyrie's
+  Lance from the Fallen Valkyrie and the Hlidskjalf Raven Cape from the Hlidskjalf Watcher.
 - The Einherjar Forge (levels 96 to 98) keeps its six Einherjar, and each now drops a card of its own in place of the
   official one (Seyren, Eremes, Howard, Margaretha, Cecil and Kathryne still drop theirs in the Biolab rift). Knights
   strike with fire and cast Bowling Bash and Spear Boomerang; Assassins strike with poison and cast Grimtooth;

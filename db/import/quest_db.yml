@@ -1289,6 +1289,34 @@ Body:
     Title: Beneath the Snow
   - Id: 95060
     Title: Lanterns for the Dead
+  # The Allfather's Temple (npc/custom/temple_people.txt)
+  - Id: 95061
+    Title: "The Allfather's Silence: Worthy"
+  - Id: 95062
+    Title: "The Allfather's Silence: The Warden's Oath"
+    Targets:
+      - Mob: A5_VALHALL_WARDEN
+        Count: 1
+  - Id: 95063
+    Title: "The Allfather's Silence: The Rune Lantern"
+  - Id: 95064
+    Title: "The Allfather's Silence: A Fallen Sister"
+    Targets:
+      - Mob: A5_FALLEN_VALKYRIE
+        Count: 1
+  - Id: 95065
+    Title: "The Allfather's Silence: The High Seat"
+    Targets:
+      - Mob: A5_HLIDSKJALF_WATCHER
+        Count: 1
+  - Id: 95066
+    Title: Ravens Return
+  - Id: 95067
+    Title: Silence the Horns
+  - Id: 95068
+    Title: Behind the Shield
+  - Id: 95069
+    Title: The Seeing-Stones
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward

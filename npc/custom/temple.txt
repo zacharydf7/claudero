@@ -1,0 +1,635 @@
+//===== The Allfather's Temple ===============================
+//= What happens in the Allfather's Temple (a5_tem01 to a5_tem03, act5.txt, #350):
+//= - Whoever doesn't stop has Valor (valor.txt).
+//= - The Shieldmaidens hide behind their shields, except for a moment after a rush. The Memory Ravens take Valor and fly
+//=   off, and the Temple Heralds' horns end it.
+//= - The Valhall Warden, the Fallen Valkyrie and the Hlidskjalf Watcher, who never go far from their places.
+//= - Upstairs three gates of light close the rings around the high seat to everybody who isn't Chosen, and the
+//=   Watcher's gaze goes around it.
+//= The quests are in temple_people.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+-	script	Temple	-1,{
+OnInit:
+	setarray .Map$, "a5_tem01", "a5_tem02", "a5_tem03";
+	// The Shieldmaidens: how much they take in percent while the shield is up, and for how many seconds it's down
+	.Shielded = 75;
+	.Bare = 130;
+	.BareFor = 3;
+	// The heralds: how often one blows its horn, how many seconds it takes, and how far it's heard
+	.HornEvery = 16;
+	.HornTakes = 2;
+	.HornHeard = 9;
+	// The ravens: at how many percent of its HP one flies off, for how many seconds, and where it comes down again
+	.FliesAt = 30;
+	.FliesFor = 10;
+	setarray .RookX, 225, 325;
+	setarray .RookY, 292, 325;
+	// Where the three have their places, one on each floor, and how far from those they go
+	setarray .HomeX, 302, 212, 222;
+	setarray .HomeY, 250, 112, 180;
+	.Strays = 14;
+	.RingEvery = 18;
+	.ChimeEvery = 20;
+	.SealStays = 40;
+	.WingsEvery = 18;
+	.RuneLasts = 12;
+	.RuneWants = 3;
+	// The Watcher: how often its gaze turns, how far it goes, for how many seconds somebody is Seen, and where it goes
+	// between the rings once it's hurt
+	.GazeEvery = 4;
+	.SeenFor = 10;
+	.ThunderEvery = 12;
+	.BlinkEvery = 12;
+	setarray .BlinkX, 222, 185, 256, 222;
+	setarray .BlinkY, 165, 182, 184, 148;
+	// The gates of the rings: where the patches of light stand that close each, and how long one stays open
+	setarray .GateX, 211, 216, 222, 228, 233, 247, 247, 247, 247, 247, 210, 210, 209, 210;
+	setarray .GateY, 142, 142, 142, 142, 142, 173, 178, 183, 188, 193, 179, 184, 189, 193;
+	setarray .GateFrom, 0, 5, 10, 14;
+	.GateStays = 300;
+	for (.@k = 0; .@k < 3; .@k++)
+		callsub S_Gate, .@k, 0;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	for (.@floor = 0; .@floor < 3; .@floor++) {
+		if (!getmapusers(.Map$[.@floor]))
+			continue;
+		if (.@floor == 0)
+			callsub S_Warden;
+		else if (.@floor == 1)
+			callsub S_Valkyrie;
+		else {
+			for (.@k = 0; .@k < 3; .@k++)
+				if (.Open[.@k] && .Now >= .Open[.@k])
+					callsub S_Gate, .@k, 0;
+			callsub S_Watcher;
+		}
+		.@n = getmapunits(BL_PC, .Map$[.@floor], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			if (Hp > 0)
+				callsub S_Player, .@floor;
+			detachrid;
+		}
+	}
+	end;
+
+//===== Players ==============================================
+// S_Player <floor>: a second for the attached player.
+S_Player:
+	.@me = playerattached();
+	@templeseen = .Now;
+	callfunc "F_ValorSecond";
+	callfunc "F_TempleSecond", getarg(0);
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	if (getarg(0) == 2)
+		callsub S_Gazed, .@x, .@y;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		callfunc "F_Blow", .@gid;
+		switch (.@mob[UMOB_MOBID]) {
+		case 31043:	// Shieldmaiden
+			callsub S_Shield, .@gid, .@mob[UMOB_HP], .@mob[UMOB_X], .@mob[UMOB_Y];
+			break;
+		case 29600:	// Memory Raven
+			callsub S_Raven, .@gid, .@mob[UMOB_HP], .@mob[UMOB_MAXHP], .@mob[UMOB_X], .@mob[UMOB_Y], .@x, .@y;
+			break;
+		case 31393:	// Temple Herald
+			callsub S_Horn, .@gid, .@mob[UMOB_HP], .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+			break;
+		case 31044:	// Storm Spirit
+		case 31045:	// Valkyrie Sentinel
+			if (.Now < @seen && !.@mob[UMOB_TARGETID])
+				unitattack .@gid, .@me;
+			break;
+		}
+		// A horn that was heard, or a shield that was hit in time, had other players attached.
+		if (playerattached() != .@me) {
+			if (!attachrid(.@me))
+				return;
+		}
+	}
+	return;
+
+// S_Shield <Shieldmaiden>, <her HP>, <x>, <y>: behind her shield she takes less. After a rush (F_Blow) it's down for a
+// moment, and she takes more. .Rush<GID> is whom she's rushing at, .Bare<GID> when the shield comes up again, and
+// .BareHp<GID> what she had when it went down, or 0 once she has been hit.
+S_Shield:
+	if (@blow == getarg(0)) {
+		setd ".Rush" + getarg(0), getcharid(3);
+		return;
+	}
+	if (getd(".Rush" + getarg(0)) == getcharid(3)) {
+		setd ".Rush" + getarg(0), 0;
+		setd ".Bare" + getarg(0), .Now + .BareFor;
+		setd ".BareHp" + getarg(0), getarg(1);
+		unittalk getarg(0), "*the shield's behind her*";
+	}
+	.@bare = .Now < getd(".Bare" + getarg(0));
+	setunitdata getarg(0), UMOB_DAMAGETAKEN, .@bare ? .Bare : .Shielded;
+	if (!getd(".BareHp" + getarg(0)))
+		return;
+	if (getarg(1) < getd(".BareHp" + getarg(0))) {
+		setd ".BareHp" + getarg(0), 0;
+		callfunc "F_TempleBare", strcharinfo(3), getarg(2), getarg(3);
+	} else if (!.@bare)
+		setd ".BareHp" + getarg(0), 0;
+	return;
+
+// S_Raven <Memory Raven>, <its HP>, <its Max HP>, <x>, <y>, <the player's x>, <y>: once it's hurt, it flies off.
+// .Flies<GID> is when it's gone, and comes down somewhere else as good as new. For whoever's quest is about it, no hit
+// takes it past that point.
+S_Raven:
+	.@least = getarg(2) * .FliesAt / 100;
+	if (!getd(".Flies" + getarg(0))) {
+		if (checkquest(95066) == 1)
+			setunitdata getarg(0), UMOB_HPMARK, .@least;
+		if (getarg(1) > .@least)
+			return;
+		setd ".Flies" + getarg(0), .Now + .FliesFor;
+		setunitdata getarg(0), UMOB_HPMARK, 0;
+		unitstopattack getarg(0);
+		setunitdata getarg(0), UMOB_MODE, MD_CANMOVE | MD_NORANDOMWALK;
+		unittalk getarg(0), "*caws, and takes off*";
+	} else if (.Now >= getd(".Flies" + getarg(0))) {
+		setd ".Flies" + getarg(0), 0;
+		.@k = rand(2);
+		setunitdata getarg(0), UMOB_HP, getarg(2);
+		setunitdata getarg(0), UMOB_MODE, getmonsterinfo(29600, MOB_MODE);
+		unitwarp getarg(0), .Map$[0], .RookX[.@k], .RookY[.@k];
+		return;
+	}
+	// Away from them, as far as it can in one go
+	.@dx = getarg(3) - getarg(5);
+	.@dy = getarg(4) - getarg(6);
+	for (.@i = 0; .@i < 12; .@i++) {
+		.@tx = getarg(3) + (.@dx > 0 ? 1 : .@dx < 0 ? -1 : 0) * rand(4, 9) + rand(-4, 4);
+		.@ty = getarg(4) + (.@dy > 0 ? 1 : .@dy < 0 ? -1 : 0) * rand(4, 9) + rand(-4, 4);
+		if (checkcell(.Map$[0], .@tx, .@ty, cell_chkpass)) {
+			callfunc "F_WalkTo", getarg(0), .@tx, .@ty;
+			return;
+		}
+	}
+	return;
+
+// S_Horn <Temple Herald>, <its HP>, <x>, <y>, <its target>: it lifts its horn, and if nobody hits it, everybody who
+// hears it loses their Valor. .Horn<GID> is when it blows, .HornHp<GID> what it had when it lifted it, and .HornAt<GID>
+// when it does that next.
+S_Horn:
+	if (getd(".Horn" + getarg(0))) {
+		if (getarg(1) < getd(".HornHp" + getarg(0))) {
+			setd ".Horn" + getarg(0), 0;
+			unittalk getarg(0), "*the horn squeaks*";
+			callfunc "F_TempleHorn", strcharinfo(3), getarg(2), getarg(3);
+			return;
+		}
+		if (.Now < getd(".Horn" + getarg(0)))
+			return;
+		.@late = .Now > getd(".Horn" + getarg(0)) + 2;	// it has died since, and is back
+		setd ".Horn" + getarg(0), 0;
+		if (.@late)
+			return;
+		specialeffect EF_GLORIA, AREA, getarg(0);
+		callsub S_Hushed, strcharinfo(3), getarg(2), getarg(3), .HornHeard,
+			"The horn goes on and on, and when it stops, so have you. When a Herald lifts its horn, hit it.";
+		return;
+	}
+	if (!getarg(4))
+		return;
+	if (.Now < getd(".HornAt" + getarg(0)))
+		return;
+	if (.Now > getd(".HornAt" + getarg(0)) + 30) {	// it has only just met somebody
+		setd ".HornAt" + getarg(0), .Now + rand(2, 5);
+		return;
+	}
+	setd ".HornAt" + getarg(0), .Now + .HornEvery;
+	setd ".Horn" + getarg(0), .Now + .HornTakes;
+	setd ".HornHp" + getarg(0), getarg(1);
+	unittalk getarg(0), getunitname(getarg(0)) + " : *lifts its horn*";
+	return;
+
+// S_Hushed "<map>", <x>, <y>, <cells>, "<text>": everybody that close loses their Valor, but for whoever's Chosen.
+S_Hushed:
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (@valor && !@chosen) {
+			callfunc "F_Valor", -@valor;
+			dispbottom getarg(4), 0xFFAA66;
+		}
+		detachrid;
+	}
+	return;
+
+OnPCLoadMapEvent:
+	.@floor = inarray(.Map$, strcharinfo(3));
+	if (.@floor < 0)
+		end;
+	// From anywhere but another floor they come in with nothing.
+	if (gettimetick(2) > @templeseen + 15)
+		callfunc "F_NoValor";
+	callfunc "F_TempleMarks";
+	end;
+
+//===== The gates of the high seat ===========================
+// S_Gate <gate>, <until>: it's open until then, or closed from now on.
+S_Gate:
+	.Open[getarg(0)] = getarg(1);
+	for (.@k = .GateFrom[getarg(0)]; .@k < .GateFrom[getarg(0) + 1]; .@k++) {
+		if (getarg(1))
+			lightground getnpcid(0, "Gate#tl" + .@k);
+		else
+			lightground getnpcid(0, "Gate#tl" + .@k), .GateX[.@k], .GateY[.@k], 2;
+	}
+	return;
+
+// The attached player walks into a gate (@gate). Out is free. In is only for the Chosen, and it stays open behind them
+// for a while, for everybody.
+OnGate:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@inside = @gate == 0 ? .@y > 142 : @gate == 1 ? .@x < 247 : .@x > 210;
+	if (!.Open[@gate] && @chosen) {
+		callsub S_Gate, @gate, gettimetick(2) + .GateStays;
+		specialeffect2 EF_ANGELUS;
+		areaannounce .Map$[2], .@x - 20, .@y - 20, .@x + 20, .@y + 20, strcharinfo(0) + " is worthy. The gate stays " +
+			"open for " + .GateStays / 60 + " minutes.", bc_area, 0xFFE0A0;
+	}
+	if (.Open[@gate]) {
+		callfunc "F_TempleGate", @gate;
+		end;
+	}
+	if (.@inside)
+		end;
+	pushpc @gate == 0 ? DIR_SOUTH : @gate == 1 ? DIR_EAST : DIR_WEST, 4;
+	dispbottom "The light's as hard as a wall. It only opens for somebody who's Chosen: ten kills, each within ten " +
+		"seconds of the last.", 0xFFAA66;
+	end;
+
+//===== The three ============================================
+// S_Warden: a second of the Valhall Warden. He puts a ring of light around himself, and he has a bell that ends
+// everybody's Valor. At half his HP he seals himself in (.Sealed, until when) and calls his guard, and only somebody
+// who's Chosen breaks that.
+S_Warden:
+	.@last = .Warden;
+	.Warden = callfunc("F_Boss", .Map$[0], 31420, .@last);
+	if (.Warden)
+		getunitdata .Warden, .@it;
+	if (.Warden != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		lightground getnpcid(0, "Ring#tm");
+		.RingLands = .Sealed = .SealDone = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (!.SealDone && !.@it[UMOB_HPMARK])	// nothing takes it past the seal
+		setunitdata .Warden, UMOB_HPMARK, .@it[UMOB_MAXHP] / 2;
+	if (.Sealed) {
+		.@by = callsub(S_ChosenBy, .@it[UMOB_X], .@it[UMOB_Y]);
+		if (.@by || .Now >= .Sealed) {
+			callsub S_Unseal, .@by, .@it[UMOB_X], .@it[UMOB_Y];
+			return;
+		}
+		if (callfunc("F_BroodLeft", .Warden) < 2)
+			callsub S_Guard;
+		return;
+	}
+	if (.RingLands) {
+		if (.Now < .RingLands)
+			return;
+		.RingLands = 0;
+		lightground getnpcid(0, "Ring#tm");
+		callfunc "F_Burst", .Map$[0], .RingX, .RingY, 5, 12,
+			"The ring closed, and you were in it. When light goes around the Warden's feet, get 6 cells away.";
+		return;
+	}
+	if (callfunc("F_BossHome", .Warden, .Map$[0], .HomeX[0], .HomeY[0], .Strays))
+		return;
+	if (!.SealDone && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP] + 1) {
+		.SealDone = 1;
+		.Sealed = .Now + .SealStays;
+		setunitdata .Warden, UMOB_DMGIMMUNE, 1;
+		callfunc "F_BossHold", .Warden;
+		specialeffect EF_KYRIE, AREA, .Warden;
+		unittalk .Warden, "*turns a key in the air, and the light shuts around him*";
+		areaannounce .Map$[0], .HomeX[0] - 20, .HomeY[0] - 20, .HomeX[0] + 20, .HomeY[0] + 20, "The Warden has sealed " +
+			"himself in. Beat his guard until you're Chosen, and walk up to him.", bc_area, 0xFFE0A0;
+		callsub S_Guard;
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.RingAt = .Now + 4;
+		.ChimeAt = .Now + 10;
+		if (.SealDone && .Now > .WardenMet + 30) {	// nobody's left: he's as good as new, and so is his seal
+			.SealDone = 0;
+			setunitdata .Warden, UMOB_HP, .@it[UMOB_MAXHP] + 0;
+			setunitdata .Warden, UMOB_DAMAGETAKEN, 100;
+			callfunc "F_BroodLeft", .Warden, true;
+		}
+		return;
+	}
+	.WardenMet = .Now;
+	if (.Now >= .ChimeAt) {
+		.ChimeAt = .Now + .ChimeEvery;
+		unittalk .Warden, "*a bell rings, somewhere inside his armor*";
+		callsub S_Hushed, .Map$[0], .@it[UMOB_X], .@it[UMOB_Y], 14,
+			"The Warden's bell ends everybody's Valor, every " + .ChimeEvery + " seconds. It can't touch the Chosen.";
+	} else if (.Now >= .RingAt) {
+		.RingAt = .Now + .RingEvery;
+		.RingLands = .Now + 2;
+		.RingX = .@it[UMOB_X];
+		.RingY = .@it[UMOB_Y];
+		lightground getnpcid(0, "Ring#tm"), .RingX, .RingY, 5;
+		unittalk .Warden, "*light goes around his feet*";
+	}
+	return;
+
+// S_Guard: three more of the dead come to his side. They fall fast, and they give nothing but Valor.
+S_Guard:
+	callfunc "F_BroodCall", .Warden, .Map$[0], 31042, 3;
+	for (.@i = 0; .@i < 3; .@i++)
+		callfunc "F_Lesser", $@mobid[.@i], 15;
+	return;
+
+// S_ChosenBy(<x>, <y>): the account ID of somebody Chosen within 3 cells of the point, or 0
+S_ChosenBy:
+	.@n = getareaunits(BL_PC, .Map$[0], getarg(0) - 3, getarg(1) - 3, getarg(0) + 3, getarg(1) + 3, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		.@is = @chosen && Hp > 0;
+		detachrid;
+		if (.@is)
+			return .@aids[.@i];
+	}
+	return 0;
+
+// S_Unseal <who broke it, or 0>, <x>, <y>: the Warden's seal is gone. If somebody broke it, he takes a quarter more
+// from then on.
+S_Unseal:
+	.Sealed = 0;
+	.WardenMet = .Now;	// he has had no target since he sealed himself in
+	setunitdata .Warden, UMOB_DMGIMMUNE, 0;
+	setunitdata .Warden, UMOB_HPMARK, 0;
+	setunitdata .Warden, UMOB_MODE, getmonsterinfo(31420, MOB_MODE);
+	if (!getarg(0)) {
+		unittalk .Warden, "*the light goes out by itself*";
+		callfunc "F_TempleSealed", .Map$[0], getarg(1), getarg(2), false;
+		return;
+	}
+	specialeffect EF_GLASSWALL2, AREA, .Warden;
+	unittalk .Warden, "*the seal breaks, and he looks at you for the first time*";
+	setunitdata .Warden, UMOB_DAMAGETAKEN, 125;
+	unitattack .Warden, getarg(0);
+	callfunc "F_TempleSealed", .Map$[0], getarg(1), getarg(2), true;
+	return;
+
+// S_Valkyrie: a second of the Fallen Valkyrie. She blows everything in front of her away, and at half her HP she marks
+// somebody with a death rune (.RuneFor, until .RuneUntil): they lose a fifth of their HP unless they, or their party,
+// kill three things first (.Runes).
+S_Valkyrie:
+	.@last = .Valkyrie;
+	.Valkyrie = callfunc("F_Boss", .Map$[1], 31421, .@last);
+	if (.Valkyrie)
+		getunitdata .Valkyrie, .@it;
+	if (.Valkyrie != .@last || .@it[UMOB_HP] <= 0) {
+		if (.@last)
+			callfunc "F_BroodLeft", .@last, true;
+		.RuneFor = .Runed = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (.RuneFor && .Now >= .RuneUntil) {
+		if (.Runes < .RuneWants)
+			callfunc "F_Struck", .RuneFor, 20, "The rune burns down to the bone. When she carves one over you, kill " +
+				.RuneWants + " of anything within " + .RuneLasts + " seconds.";
+		if (playerattached())
+			detachrid;
+		.RuneFor = 0;
+	}
+	if (callfunc("F_BossHome", .Valkyrie, .Map$[1], .HomeX[1], .HomeY[1], .Strays))
+		return;
+	if (!.@it[UMOB_TARGETID]) {
+		.WingsAt = max(.WingsAt, .Now + 5);
+		return;
+	}
+	if (!.Runed && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP] && getunittype(.@it[UMOB_TARGETID]) == BL_PC) {
+		.Runed = 1;
+		.RuneFor = .@it[UMOB_TARGETID];
+		.RuneUntil = .Now + .RuneLasts;
+		.Runes = 0;
+		unittalk .Valkyrie, "*carves something into the air, over your head*";
+		callfunc "F_BroodCall", .Valkyrie, .Map$[1], 31392, 3, .RuneFor;
+		for (.@i = 0; .@i < 3; .@i++)
+			callfunc "F_Lesser", $@mobid[.@i], 20;
+		if (attachrid(.RuneFor)) {
+			specialeffect2 EF_LOCKON;
+			dispbottom "A death rune. Kill " + .RuneWants + " of anything within " + .RuneLasts + " seconds, or " +
+				"it takes a fifth of your HP.", 0xFFAA66;
+			detachrid;
+		}
+		return;
+	}
+	if (.Now < .WingsAt)
+		return;
+	if (getunittype(.@it[UMOB_TARGETID]) != BL_PC)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@it[UMOB_TARGETID];
+	.WingsAt = .Now + .WingsEvery;
+	.Dir = callfunc("F_Dir", .@x - .@it[UMOB_X], .@y - .@it[UMOB_Y]);
+	donpcevent "Wings#tm::OnWings";
+	return;
+
+// S_Watcher: a second of the Hlidskjalf Watcher, the eye the Allfather left behind. Its gaze turns around the high seat
+// (.Gaze, a direction) for as long as it's open. It calls thunder down, and once it's half beaten it's in one place
+// between the rings, and then in another.
+S_Watcher:
+	.@last = .Watcher;
+	.Watcher = callfunc("F_Boss", .Map$[2], 31422, .@last);
+	if (.Watcher)
+		getunitdata .Watcher, .@it;
+	if (.Watcher != .@last || .@it[UMOB_HP] <= 0)
+		.Blinks = 0;
+	if (.@it[UMOB_HP] <= 0) {
+		if (.Looks) {
+			.Looks = 0;
+			for (.@k = 0; .@k < 3; .@k++)
+				lightground getnpcid(0, "Gaze#tm" + .@k);
+		}
+		return;
+	}
+	if (!.Looks || .Now >= .GazeAt) {
+		.Looks = 1;
+		.GazeAt = .Now + .GazeEvery;
+		.Gaze = (.Gaze + 1) % 8;
+		setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+		setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+		for (.@k = 0; .@k < 3; .@k++)
+			lightground getnpcid(0, "Gaze#tm" + .@k), .HomeX[2] + .@dx[.Gaze] * (9 + 12 * .@k),
+				.HomeY[2] + .@dy[.Gaze] * (9 + 12 * .@k), 3 + .@k;	// the last one reaches the stones
+	}
+	if (.@it[UMOB_TARGETID])
+		.FoundAt = .Now;
+	if (.Blinks && .Now > .FoundAt + 30)	// nobody has found it, or they've all gone
+		.Blinks = 0;
+	if (!.Blinks) {
+		if (callfunc("F_BossHome", .Watcher, .Map$[2], .HomeX[2], .HomeY[2], .Strays))
+			return;
+	}
+	if (.@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP] && .@it[UMOB_TARGETID] && .Now >= .BlinkAt) {
+		if (!.Blinks)
+			areaannounce .Map$[2], .HomeX[2] - 40, .HomeY[2] - 40, .HomeX[2] + 40, .HomeY[2] + 40, "The Watcher blinks, " +
+				"and it's somewhere else between the rings.", bc_area, 0xFFE0A0;
+		.BlinkAt = .Now + .BlinkEvery;
+		.@k = (.Blinks - 1 + rand(1, 3)) % 4;
+		.@k = .Blinks ? .@k : rand(4);
+		.Blinks = .@k + 1;
+		unittalk .Watcher, "*blinks*";
+		unitwarp .Watcher, .Map$[2], .BlinkX[.@k], .BlinkY[.@k];
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.ThunderAt = max(.ThunderAt, .Now + 4);
+		return;
+	}
+	if (.Now < .ThunderAt)
+		return;
+	.ThunderAt = .Now + .ThunderEvery;
+	unittalk .Watcher, "*the light in it narrows*";
+	donpcevent "Thunder#tm0::OnThunder";
+	return;
+
+// S_Gazed <x>, <y>: whether the attached player stands in the light of the Watcher's gaze. Everything that has eyes
+// knows where they are for a while then (@seen).
+S_Gazed:
+	if (!.Looks)
+		return;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (litground(getnpcid(0, "Gaze#tm" + .@k), getarg(0), getarg(1)))
+			break;
+	}
+	if (.@k == 3)
+		return;
+	if (.Now >= @seen)
+		dispbottom "The Eye has seen you. For " + .SeenFor + " seconds every Storm Spirit and Sentinel close by comes " +
+			"for you.", 0xFFAA66;
+	@seen = .Now + .SeenFor;
+	return;
+}
+
+// The marks of the temple's own: the Warden's ring, the gates of the high seat, and the Watcher's gaze
+a5_tem01,1,1,0	script	Ring#tm	HIDDEN_NPC,{
+	end;
+}
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl0	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl1	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl2	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl3	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl4	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl5	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl6	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl7	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl8	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl9	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl10	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl11	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl12	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gate#tl13	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gaze#tm0	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gaze#tm1	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Ring#tm)	Gaze#tm2	HIDDEN_NPC
+
+// The Fallen Valkyrie's wings
+a5_tem02,1,1,0	script	Wings#tm	HIDDEN_NPC,{
+	end;
+
+OnWings:
+	callfunc "F_Cone", getvariableofnpc(.Valkyrie, "Temple"), "*spreads her wings, and the light goes behind them*",
+		getvariableofnpc(.Dir, "Temple"), 9, false, 2000, 14, 5,
+		"Black feathers, and every one has an edge. When she spreads her wings, get behind her.";
+	end;
+}
+
+// The Watcher's thunder, on up to three players
+a5_tem03,1,1,0	script	Thunder#tm0	HIDDEN_NPC,{
+	end;
+
+OnThunder:
+	.@eye = getvariableofnpc(.Watcher, "Temple");
+	getunitdata .@eye, .@it;
+	.@n = callfunc("F_MarkPlayers", "a5_tem03", .@it[UMOB_X], .@it[UMOB_Y], 16, "Thunder#tm", .@x, .@y);
+	for (.@i = 0; .@i < .@n; .@i++)
+		strikeground .@eye, .@x[.@i], .@y[.@i], 1, 1500, 13;
+	sleep 1500;
+	if (!callfunc("F_Alive", .@eye))
+		end;
+	for (.@i = 0; .@i < .@n; .@i++)
+		specialeffect EF_LIGHTBOLT, AREA, "Thunder#tm" + .@i;
+	end;
+}
+a5_tem03,1,1,0	duplicate(Thunder#tm0)	Thunder#tm1	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(Thunder#tm0)	Thunder#tm2	HIDDEN_NPC
+
+// The gaps of the three rings around the high seat
+a5_tem03,220,142,0	script	Worthy Gate#tm0	CLEAR_NPC,15,1,{
+	end;
+
+OnTouch:
+	@gate = atoi(charat(strnpcinfo(2), 2));
+	doevent "Temple::OnGate";
+	end;
+}
+a5_tem03,247,182,0	duplicate(Worthy Gate#tm0)	Worthy Gate#tm1	CLEAR_NPC,1,12
+a5_tem03,210,186,0	duplicate(Worthy Gate#tm0)	Worthy Gate#tm2	CLEAR_NPC,1,9
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_tem01,1,1,0	script	#a5_tem01line0	HIDDEN_NPC,{
+	end;
+}
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01line1	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01line2	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot0	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot1	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot2	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot3	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot4	HIDDEN_NPC
+a5_tem01,1,1,0	duplicate(#a5_tem01line0)	#a5_tem01spot5	HIDDEN_NPC
+a5_tem02,1,1,0	script	#a5_tem02line0	HIDDEN_NPC,{
+	end;
+}
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02line1	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02line2	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot0	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot1	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot2	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot3	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot4	HIDDEN_NPC
+a5_tem02,1,1,0	duplicate(#a5_tem02line0)	#a5_tem02spot5	HIDDEN_NPC
+a5_tem03,1,1,0	script	#a5_tem03line0	HIDDEN_NPC,{
+	end;
+}
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03line1	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03line2	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot0	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot1	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot2	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot3	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot4	HIDDEN_NPC
+a5_tem03,1,1,0	duplicate(#a5_tem03line0)	#a5_tem03spot5	HIDDEN_NPC

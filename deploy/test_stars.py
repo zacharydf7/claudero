@@ -37,7 +37,7 @@ class StarTests(unittest.TestCase):
 
     def test_maps_should_have_quests_when_they_are_not_known_to_have_none(self):
         none = {stars.FLOOR.sub('', row['name']) for row in self.ACTS if not row['quests']}
-        self.assertEqual(none, {"Allfather's Temple", 'Einherjar Forge', "The Anvil's Face", 'Lutie Snowfield',
+        self.assertEqual(none, {'Einherjar Forge', "The Anvil's Face", 'Lutie Snowfield',
                                 'Toy Factory'})
 
     def test_towns_without_monsters_should_have_no_star_when_an_act_lists_them(self):

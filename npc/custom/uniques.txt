@@ -1293,6 +1293,53 @@ OnNPCKillEvent:
 			showscript "There.", getcharid(3);
 		}
 	}
+	// Sigrun's Raven Pin
+	if (isequipped(61876)) {
+		if (rand(100) < 20)
+			callfunc "F_UniqueAreaCast", "HT_BLITZBEAT", 5, .@x, .@y, 9, 2, killedgid;
+	}
+	// Herald's Bell
+	if (isequipped(61877)) {
+		if (rand(100) < 20) {
+			.@rings = callfunc("F_UniqueFoes", .@x, .@y, 5, 6, false, .@called, killedgid);
+			for (.@c = 0; .@c < .@rings; .@c++)
+				sc_start SC_SILENCE, 5000, 1, 10000, SCSTART_NONE, .@called[.@c];
+			percentheal 0, 3;
+		}
+	}
+	// Shieldbreaker Mantle
+	if (isequipped(61878)) {
+		if (rand(100) < 20) {
+			.@shields = callfunc("F_UniqueFoes", .@x, .@y, 4, 5, false, .@in, killedgid);
+			for (.@s = 0; .@s < .@shields; .@s++)
+				sc_start SC_INCDEFRATE, 5000, -30, 10000, SCSTART_NOAVOID, .@in[.@s];
+		}
+	}
+	// Sigrun's Notched Spear
+	if (isequipped(61879)) {
+		callfunc "F_UniqueCharge", 61879, 5, 20, "Notches";
+	}
+	// Sentinel's Long Watch
+	if (isequipped(61881)) {
+		getmapxy .@at$, .@px, .@py;
+		if (distance(.@x, .@y, .@px, .@py) >= 7)
+			bonus_script "{ " + callfunc("F_Grows", 61881) + "bonus bCritical,20; bonus bCritAtkRate,15; }", 8, 1|8|1024, 1;
+	}
+	// Geri's Share
+	if (isequipped(61882)) {
+		if (Hp < MaxHp)
+			percentheal 3, 0;
+		else
+			callfunc "F_UniqueCharge", 61882, 5, 15, "Mouthfuls";
+	}
+	// Memory's Own Hat
+	if (isequipped(61883)) {
+		.@kind = getmonsterinfo(killedrid, MOB_RACE) + 1;
+		if (@ravenhat != .@kind) {
+			@ravenhat = .@kind;
+			recalculatestat;
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2757,6 +2804,14 @@ OnInit:
 	.Rolls$[61873] = "5 12 24 1 900 1800 22 30 60";
 	.Rolls$[61874] = "3 12 24 17 60 120 4 12 24";
 	.Rolls$[61875] = "4 12 24 1 900 1800 22 30 60";
+	.Rolls$[61876] = "7 12 24 6 12 24 1 900 1800";
+	.Rolls$[61877] = "6 12 24 5 12 24 1 900 1800";
+	.Rolls$[61878] = "3 12 24 1 900 1800 22 30 60";
+	.Rolls$[61879] = "3 12 24 17 60 120 4 12 24";
+	.Rolls$[61880] = "5 12 24 1 900 1800 22 30 60";
+	.Rolls$[61881] = "7 12 24 17 60 120 4 12 24";
+	.Rolls$[61882] = "3 12 24 17 60 120 4 12 24";
+	.Rolls$[61883] = "6 12 24 1 900 1800 7 12 24";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -6007,6 +6062,17 @@ function	script	F_UniqueEvent	{
 			bonus_script "{ " + callfunc("F_Grows", 61875) + "bonus bAtkRate,10; bonus bMatkRate,10; }", 5, 1|8|1024, 1;
 			specialeffect2 EF_WIND;
 			showscript "Grrr.", getcharid(3);
+		}
+		break;
+	case 61880:	// Oath of the Warden
+		if (@uniquecast)
+			break;
+		if (Hp * 2 < MaxHp && gettimetick(2) >= @wardensoath) {
+			@wardensoath = gettimetick(2) + 60;
+			for (.@i = 0; .@i < 2; .@i++)
+				callfunc "F_UniqueSummon", "@wardensguard", 2, 31042, 20000;
+			specialeffect2 EF_GUARD;
+			showscript "To the gate!", getcharid(3);
 		}
 		break;
 	case 61192:	// Second Wind Sash

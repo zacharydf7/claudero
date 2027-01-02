@@ -292,9 +292,11 @@ Body:
   - Mob: A5_SHIELDMAIDEN
     Sprite: SKOGUL
   - Mob: A5_STORM_SPIRIT
-    Sprite: SKEGGIOLD
+    Sprite: STORM_SPIRIT
+  - Mob: A5_MEMORY_RAVEN
+    Sprite: MEMORY_RAVEN
   - Mob: A5_VALKYRIE_SENTINEL
-    Sprite: G_RANDGRIS
+    Sprite: VALKYRIE_SENTINEL
   - Mob: A5_EINHERJAR_KNIGHT
     Sprite: SEYREN
   - Mob: A5_EINHERJAR_ASSASSIN
@@ -994,7 +996,7 @@ Body:
   - Mob: A5_RUNEBLADE
     Sprite: EXECUTIONER
   - Mob: A5_TEMPLE_HERALD
-    Sprite: ARCHANGELING
+    Sprite: TEMPLE_HERALD
   - Mob: A5_GREEDWOLF
     Sprite: ATROCE
   # Cauldron Moor's Fen Shroud, effigies and Grandam Sourdock, and Gallows Heath's Barrow King (mob_db.yml).
@@ -1076,11 +1078,11 @@ Body:
     Sprite: THRICE_CROWNED
   # The rare monsters of the Allfather's Temple (mob_db.yml).
   - Mob: A5_VALHALL_WARDEN
-    Sprite: SHELTER
+    Sprite: VALHALL_WARDEN
   - Mob: A5_FALLEN_VALKYRIE
-    Sprite: RETRIBUTION
+    Sprite: FALLEN_VALKYRIE
   - Mob: A5_HLIDSKJALF_WATCHER
-    Sprite: OBSERVATION
+    Sprite: HLIDSKJALF_WATCHER
   # The rare monster of the Einherjar Forge (mob_db.yml).
   - Mob: A5_EINHERJAR_WARLORD
     Sprite: NAGHT_SIEGER

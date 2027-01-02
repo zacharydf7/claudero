@@ -237,31 +237,40 @@ a5_ice03,250,225,20,18	monster	Snow Maiden	31388,12,30000,40000
 a5_ice03,90,262	boss_monster	Fimbul Shade	31417,1,900000
 a5_ice03,149,190	boss_monster	Rimefang	31053,1,1200000
 
-// The Allfather's Temple (92-96). Einherjar Thralls strike with shadow and cast Bowling Bash, Shieldmaidens strike with
-// shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion, and Valkyrie Sentinels
-// strike with holy power and cast Holy Cross. Runeblades strike with shadow on the first and second
-// floors, and Temple Heralds cast Holy Light and heal on the second and third. The rarer Greedwolves on the third drain
-// blood and stun.
-a5_tem01,0,0	monster	Einherjar Thrall	31042,42
-a5_tem01,0,0	monster	Shieldmaiden	31043,33
-a5_tem01,0,0	monster	Gale Spirit	31036,17
-a5_tem01,0,0	monster	Runeblade	31392,33
-// A rare one respawns slowly, every 10 minutes.
-a5_tem01,0,0	boss_monster	Valhall Warden	31420,1,600000
-a5_tem02,0,0	monster	Einherjar Thrall	31042,35
-a5_tem02,0,0	monster	Shieldmaiden	31043,35
-a5_tem02,0,0	monster	Storm Spirit	31044,27
-a5_tem02,0,0	monster	Runeblade	31392,21
-a5_tem02,0,0	monster	Temple Herald	31393,27
-// A rare one respawns slowly, every 15 minutes.
-a5_tem02,0,0	boss_monster	Fallen Valkyrie	31421,1,900000
-a5_tem03,0,0	monster	Shieldmaiden	31043,38
-a5_tem03,0,0	monster	Storm Spirit	31044,35
-a5_tem03,0,0	monster	Valkyrie Sentinel	31045,21
-a5_tem03,0,0	monster	Temple Herald	31393,32
-a5_tem03,0,0	monster	Greedwolf	31394,4
-// A rare one respawns slowly, every 15 minutes.
-a5_tem03,0,0	boss_monster	Hlidskjalf Watcher	31422,1,900000
+// The Allfather's Temple (92-96, #350). Einherjar Thralls all over the first floor, Shieldmaidens in its three courts,
+// Runeblades in the rune-yards of the south, and Memory Ravens in the two ruins of the north. On the second floor
+// Shieldmaidens all over, Storm Spirits, the only ones who shoot, in the west and the north, Temple Heralds in the
+// cloister and the eastern halls, and Runeblades on the plaza. On the third Valkyrie Sentinels all over, Storm Spirits in
+// the east, Temple Heralds in the west, and Greedwolves south and north of the high seat. What Valor, the shields, the
+// horns, the gates and the three bosses do is in valor.txt and temple.txt.
+a5_tem01,0,0	monster	Einherjar Thrall	31042,44
+a5_tem01,162,225,22,26	monster	Shieldmaiden	31043,16,20000,30000
+a5_tem01,165,148,30,14	monster	Shieldmaiden	31043,10,20000,30000
+a5_tem01,236,148,26,26	monster	Shieldmaiden	31043,8,20000,30000
+a5_tem01,160,85,38,24	monster	Runeblade	31392,16,20000,30000
+a5_tem01,275,85,45,24	monster	Runeblade	31392,14,20000,30000
+a5_tem01,225,292,24,20	monster	Memory Raven	29600,10,15000,30000
+a5_tem01,323,325,46,26	monster	Memory Raven	29600,10,15000,30000
+a5_tem01,302,250	boss_monster	Valhall Warden	31420,1,600000
+a5_tem02,0,0	monster	Shieldmaiden	31043,44
+a5_tem02,75,320,36,26	monster	Storm Spirit	31044,12,20000,30000
+a5_tem02,80,265,20,24	monster	Storm Spirit	31044,8,20000,30000
+a5_tem02,158,318,26,20	monster	Storm Spirit	31044,12,20000,30000
+a5_tem02,293,297,36,29	monster	Temple Herald	31393,20,20000,30000
+a5_tem02,325,215,28,36	monster	Temple Herald	31393,12,20000,30000
+a5_tem02,189,110,13,34	monster	Runeblade	31392,12,20000,30000
+a5_tem02,242,110,18,34	monster	Runeblade	31392,14,20000,30000
+a5_tem02,212,112	boss_monster	Fallen Valkyrie	31421,1,900000
+a5_tem03,0,0	monster	Valkyrie Sentinel	31045,42
+a5_tem03,300,300,30,24	monster	Storm Spirit	31044,12,20000,30000
+a5_tem03,325,165,26,26	monster	Storm Spirit	31044,12,20000,30000
+a5_tem03,318,225,16,16	monster	Storm Spirit	31044,6,20000,30000
+a5_tem03,98,150,22,26	monster	Temple Herald	31393,10,20000,30000
+a5_tem03,150,292,26,20	monster	Temple Herald	31393,12,20000,30000
+a5_tem03,130,328,18,14	monster	Temple Herald	31393,6,20000,30000
+a5_tem03,250,65,30,20	monster	Greedwolf	31394,14,30000,40000
+a5_tem03,225,315,26,20	monster	Greedwolf	31394,10,30000,40000
+a5_tem03,222,180	boss_monster	Hlidskjalf Watcher	31422,1,900000
 
 // The Einherjar Forge (96-98). Einherjar Knights strike with fire and cast Bowling Bash and Spear Boomerang;
 // Assassins strike with poison and cast Grimtooth; Smiths strike with water, cast Mammonite and use

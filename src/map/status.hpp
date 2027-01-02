@@ -1586,6 +1586,8 @@ enum sc_type : int16 {
 	SC_GLOOM,
 	SC_CHILLED,	// npc/custom/warmth.txt
 	SC_WARMED,
+	SC_VALOR,	// npc/custom/valor.txt
+	SC_CHOSEN,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

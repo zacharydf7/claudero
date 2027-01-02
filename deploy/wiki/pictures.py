@@ -161,6 +161,7 @@ PLACES = {
     'roost-veyra': ('roost_people', 'Veyra'), 'roost-latch': ('roost_people', 'Latch'),
     'rimeholt-brannoc': ('rimeholt_people', 'Brannoc'), 'rimeholt-rimesmith': ('act5_side', 'Rimesmith'),
     'rimeholt-reader': ('act5_side', 'Rune-Reader'),
+    'valhall-sigrun': ('temple_people', 'Sigrun'), 'valhall-skald': ('act5_side', 'Skald'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -254,6 +255,9 @@ def pictures():
     all_of['rimeholt-prowler'] = wild('a5_ice02', 66, 160, '30882')
     all_of['rimeholt-shade'] = wild('a5_ice03', 90, 262, '30883')
     all_of['rimeholt-rimefang'] = wild('a5_ice03', 149, 190, '30889')
+    all_of['valhall-warden'] = wild('a5_tem01', 302, 250, '30871')
+    all_of['valhall-valkyrie'] = wild('a5_tem02', 212, 112, '30870')
+    all_of['valhall-watcher'] = wild('a5_tem03', 222, 180, '30865', size=2.5)
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

@@ -534,22 +534,28 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[524], 260, 77, 128; setarray $@StarSpotY[524], 217, 268, 238; $@StarSpots[131] = 3;
 	$@StarMaps$[66] = "a5_tem01"; $@StarNames$[66] = "Allfather's Temple F1";
 	$@StarRegion[66] = 5; $@StarHunt[66] = 500; $@StarTier[66] = 3;
-	$@StarMobs$[66] = " 31042 31043 31036 31392 ";
+	$@StarMobs$[66] = " 31042 31043 31392 29600 ";
+	$@StarBosses$[66] = " 31420 ";
+	$@StarQuests$[66] = "95061 95062 95063 95064 95065 95066 95067 95068 95069"; $@StarQuestCount[66] = 9;
 	$@StarChests[66] = 2;
-	setarray $@StarSpotX[528], 370, 151, 303, 173; setarray $@StarSpotY[528], 319, 74, 169, 248; $@StarSpots[132] = 4;
-	setarray $@StarSpotX[532], 282, 321, 349; setarray $@StarSpotY[532], 341, 307, 343; $@StarSpots[133] = 3;
+	setarray $@StarSpotX[528], 375, 151, 303, 173; setarray $@StarSpotY[528], 325, 74, 169, 248; $@StarSpots[132] = 4;
+	setarray $@StarSpotX[532], 278, 321, 339; setarray $@StarSpotY[532], 345, 307, 348; $@StarSpots[133] = 3;
 	$@StarMaps$[67] = "a5_tem02"; $@StarNames$[67] = "Allfather's Temple F2";
 	$@StarRegion[67] = 5; $@StarHunt[67] = 500; $@StarTier[67] = 3;
-	$@StarMobs$[67] = " 31042 31043 31044 31392 31393 ";
+	$@StarMobs$[67] = " 31043 31044 31393 31392 ";
+	$@StarBosses$[67] = " 31421 ";
+	$@StarQuests$[67] = "95061 95062 95063 95064 95065 95066 95067 95068 95069"; $@StarQuestCount[67] = 9;
 	$@StarChests[67] = 2;
-	setarray $@StarSpotX[536], 268, 151, 43, 348; setarray $@StarSpotY[536], 383, 104, 328, 218; $@StarSpots[134] = 4;
-	setarray $@StarSpotX[540], 256, 329, 265; setarray $@StarSpotY[540], 266, 323, 323; $@StarSpots[135] = 3;
+	setarray $@StarSpotX[536], 265, 131, 43, 337; setarray $@StarSpotY[536], 385, 98, 328, 176; $@StarSpots[134] = 4;
+	setarray $@StarSpotX[540], 324, 262, 297; setarray $@StarSpotY[540], 313, 285, 353; $@StarSpots[135] = 3;
 	$@StarMaps$[68] = "a5_tem03"; $@StarNames$[68] = "Allfather's Temple F3";
 	$@StarRegion[68] = 5; $@StarHunt[68] = 500; $@StarTier[68] = 3;
-	$@StarMobs$[68] = " 31043 31044 31045 31393 31394 ";
+	$@StarMobs$[68] = " 31045 31044 31393 31394 ";
+	$@StarBosses$[68] = " 31422 ";
+	$@StarQuests$[68] = "95061 95062 95063 95064 95065 95066 95067 95068 95069"; $@StarQuestCount[68] = 9;
 	$@StarChests[68] = 2;
-	setarray $@StarSpotX[544], 317, 241, 123, 340; setarray $@StarSpotY[544], 313, 24, 267, 148; $@StarSpots[136] = 4;
-	setarray $@StarSpotX[548], 162, 199, 300; setarray $@StarSpotY[548], 345, 192, 231; $@StarSpots[137] = 3;
+	setarray $@StarSpotX[544], 328, 250, 172, 106; setarray $@StarSpotY[544], 313, 18, 188, 330; $@StarSpots[136] = 4;
+	setarray $@StarSpotX[548], 346, 210, 303; setarray $@StarSpotY[548], 147, 335, 233; $@StarSpots[137] = 3;
 	$@StarMaps$[69] = "a5_forge"; $@StarNames$[69] = "Einherjar Forge";
 	$@StarRegion[69] = 5; $@StarHunt[69] = 500; $@StarTier[69] = 3;
 	$@StarMobs$[69] = " 31046 31047 31048 31050 31049 31051 ";
@@ -2486,6 +2492,15 @@ function	script	F_StarData	{
 	$@StarQuestName$[95058] = "The Coven's Mirrors";
 	$@StarQuestName$[95059] = "Beneath the Snow";
 	$@StarQuestName$[95060] = "Lanterns for the Dead";
+	$@StarQuestName$[95061] = "The Allfather's Silence: Worthy";
+	$@StarQuestName$[95062] = "The Allfather's Silence: The Warden's Oath";
+	$@StarQuestName$[95063] = "The Allfather's Silence: The Rune Lantern";
+	$@StarQuestName$[95064] = "The Allfather's Silence: A Fallen Sister";
+	$@StarQuestName$[95065] = "The Allfather's Silence: The High Seat";
+	$@StarQuestName$[95066] = "Ravens Return";
+	$@StarQuestName$[95067] = "Silence the Horns";
+	$@StarQuestName$[95068] = "Behind the Shield";
+	$@StarQuestName$[95069] = "The Seeing-Stones";
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
 	$@StarQuestName$[99003] = "The Blank Half";
@@ -2611,12 +2626,12 @@ a5_ice02,44,266,0	duplicate(StarChest)	Treasure Chest#a5_ice02_0	1324,8,8
 a5_ice02,23,42,0	duplicate(StarChest)	Treasure Chest#a5_ice02_1	1324,8,8
 a5_ice03,183,266,0	duplicate(StarChest)	Treasure Chest#a5_ice03_0	1324,8,8
 a5_ice03,260,217,0	duplicate(StarChest)	Treasure Chest#a5_ice03_1	1324,8,8
-a5_tem01,370,319,0	duplicate(StarChest)	Treasure Chest#a5_tem01_0	1324,8,8
-a5_tem01,282,341,0	duplicate(StarChest)	Treasure Chest#a5_tem01_1	1324,8,8
-a5_tem02,268,383,0	duplicate(StarChest)	Treasure Chest#a5_tem02_0	1324,8,8
-a5_tem02,256,266,0	duplicate(StarChest)	Treasure Chest#a5_tem02_1	1324,8,8
-a5_tem03,317,313,0	duplicate(StarChest)	Treasure Chest#a5_tem03_0	1324,8,8
-a5_tem03,162,345,0	duplicate(StarChest)	Treasure Chest#a5_tem03_1	1324,8,8
+a5_tem01,375,325,0	duplicate(StarChest)	Treasure Chest#a5_tem01_0	1324,8,8
+a5_tem01,278,345,0	duplicate(StarChest)	Treasure Chest#a5_tem01_1	1324,8,8
+a5_tem02,265,385,0	duplicate(StarChest)	Treasure Chest#a5_tem02_0	1324,8,8
+a5_tem02,324,313,0	duplicate(StarChest)	Treasure Chest#a5_tem02_1	1324,8,8
+a5_tem03,328,313,0	duplicate(StarChest)	Treasure Chest#a5_tem03_0	1324,8,8
+a5_tem03,346,147,0	duplicate(StarChest)	Treasure Chest#a5_tem03_1	1324,8,8
 a5_forge,127,159,0	duplicate(StarChest)	Treasure Chest#a5_forge_0	1324,8,8
 a5_forge,159,237,0	duplicate(StarChest)	Treasure Chest#a5_forge_1	1324,8,8
 a5_dun04,54,63,0	duplicate(StarChest)	Treasure Chest#a5_dun04_0	1324,8,8

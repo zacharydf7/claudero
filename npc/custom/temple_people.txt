@@ -1,0 +1,952 @@
+//===== The Allfather's Temple: the people ===================
+//= The quests of the Allfather's Temple (a5_tem01 to a5_tem03, #350). Valor is in valor.txt, and what the monsters, the
+//= three bosses and the gates do in temple.txt.
+//= - The Allfather's Silence (Sigrun): Worthy (95061), The Warden's Oath (95062), The Rune Lantern (95063), A Fallen
+//=   Sister (95064) and The High Seat (95065).
+//= - Ravens Return (95066), Silence the Horns (95067) and Behind the Shield (95068), all Sigrun's, and The
+//=   Seeing-Stones (95069) for the Skald, whose older quest is in act5_side.txt.
+//============================================================
+
+//===== Sigrun ===============================================
+// The last of the Valkyries who keeps the door. A5Worthy is 1 once somebody has been Chosen for her, A5Sealed once they
+// were there when the Warden's seal was broken, and A5Lantern has a bit for each rune stone they've read by lantern
+// light. A5Sister is 1 if they let the Fallen Valkyrie live and 2 if they didn't, which The Chooser of the Slain asks
+// about. A5Gates has a bit for each gate of the high seat they went through, and A5Sat is 1 once they've sat in it.
+a5_tem01,104,140,5	script	Sigrun	4_CH1_GRAY_VALKYRIE,{
+	if (checkquest(95066) == 1 && A5Ravens >= 5)
+		callsub S_Ravens;
+	if (checkquest(95067) == 1 && A5Horns >= 8)
+		callsub S_Horns;
+	if (checkquest(95068) == 1 && A5Bare >= 5)
+		callsub S_Bared;
+	callfunc "F_TempleStory";
+	mes "[Sigrun]";
+	if (checkquest(95061) == -1)
+		mes "Halt. ^777777She's sitting on the steps with a spear across her knees, and she doesn't get up.^000000 I'd " +
+			"get up. I have a hole in me.";
+	else if (checkquest(95065) == 2)
+		mes "^777777She's standing. It took her a while, and she'd like you to notice.^000000 The door's still mine.";
+	else
+		mes "Still here. ^777777She means both of you.^000000";
+	if (checkquest(95061) == 2) {
+		.@ravens$ = checkquest(95066) == -1 ? "What do the ravens want?" : checkquest(95066) == 1 ? "Ravens Return" : "";
+		.@shield$ = checkquest(95068) == -1 ? "How do I get past those shields?" : checkquest(95068) == 1 ?
+			"Behind the Shield" : "";
+	}
+	if (checkquest(95062) == 2)
+		.@horns$ = checkquest(95067) == -1 ? "What's that horn upstairs?" : checkquest(95067) == 1 ?
+			"Silence the Horns" : "";
+	switch (select(checkquest(95061) == -1 ? "Who are you?" : checkquest(95065) == 2 ? "" : "The Allfather's Silence",
+		.@ravens$, .@shield$, .@horns$, "What can I get for a Valor Token?", "What's Valor?", "Leave")) {
+	case 1:
+		callsub S_Next;
+	case 2:
+		mes "[Sigrun]";
+		if (checkquest(95066) == -1)
+			callsub S_Rookery;
+		mes "Five of them, once they've ^0000FFtaken off^000000. They're in the two ruins in the north. ^777777(Done: " +
+			A5Ravens + " of 5.)^000000";
+		close;
+	case 3:
+		mes "[Sigrun]";
+		if (checkquest(95068) == -1)
+			callsub S_Shields;
+		mes "Five hits on a Shieldmaiden while her shield's ^0000FFbehind her^000000, just after she has rushed you. " +
+			"^777777(Done: " + A5Bare + " of 5.)^000000";
+		close;
+	case 4:
+		mes "[Sigrun]";
+		if (checkquest(95067) == -1)
+			callsub S_Heralds;
+		mes "Eight horns, and hit the Herald ^0000FFbefore it blows^000000. They're upstairs, in the east. ^777777(Done: " +
+			A5Horns + " of 8.)^000000";
+		close;
+	case 5:
+		callsub S_Trade;
+	case 6:
+		mes "[Sigrun]";
+		mes "It's what's left of a hall full of people who ^0000FFdidn't stop^000000. Every kill within ^0000FFten " +
+			"seconds^000000 of the last gives you one, and every one makes you hit 2% harder. Stop, and it's gone.";
+		mes "At ^0000FFten^000000 the Hall thinks that you're one of them. You're ^0000FFChosen^000000, for twenty " +
+			"seconds: 15% more again, and nothing can take it from you. And everything that hears about it comes.";
+		next;
+		mes "[Sigrun]";
+		mes "When it's over you find a ^0000FFToken^000000 in your hand. Don't ask me who puts it there. I've asked.";
+		close;
+	default:
+		close;
+	}
+
+// What's next in the story, or what there is still to do
+S_Next:
+	mes "[Sigrun]";
+	if (checkquest(95061) == -1)
+		callsub S_Worthy;
+	if (checkquest(95061) == 1) {
+		mes "Be ^0000FFChosen^000000, once. Ten kills, and never more than ten seconds between them. The courts east of " +
+			"here are full of people who won't mind. They're dead.";
+		close;
+	}
+	if (checkquest(95062) == -1)
+		callsub S_Oath;
+	if (checkquest(95062) == 1) {
+		if (!A5Sealed)
+			mes "The ^0000FFWarden^000000, on the gate island in the east. When he seals himself in, get ^0000FFChosen" +
+				"^000000 on his guard, and walk right up to him.";
+		else
+			mes "You broke his seal. Now ^0000FFbeat him^000000, and bring me my lantern. If he's gone, try the lock.";
+		close;
+	}
+	if (checkquest(95063) == -1)
+		callsub S_Lantern;
+	if (checkquest(95063) == 1) {
+		mes "Five ^0000FFrune stones^000000, upstairs. Light the lantern at the ^0000FFlamp^000000 by the door, and walk. " +
+			"Every heavy blow that lands on you costs it a flame. ^777777(Read: " + callfunc("F_BitCount", A5Lantern) +
+			" of 5.)^000000";
+		close;
+	}
+	if (checkquest(95064) == -1)
+		callsub S_Sister;
+	if (checkquest(95064) == 1) {
+		mes checkquest(95064, HUNTING) == 2 ? "You've beaten her? Then she's ^0000FFlying there^000000, and you're down here " +
+			"talking to me. Go." : "^0000FFHrist^000000, on the plaza in the south of the second floor. If she isn't " +
+			"there, pull her spear out of the ground. She never could stand that.";
+		close;
+	}
+	if (checkquest(95065) == -1)
+		callsub S_Seat;
+	mes "The ^0000FFhigh seat^000000, in the middle of the third floor. Three gates, and then the Eye. Then sit down, and " +
+		"tell me what you see.";
+	close;
+
+S_Worthy:
+	mes "I'm Sigrun. I keep the door. There were forty of us, and we took turns.";
+	if (checkquest(95056) == 2)
+		mes "^777777You tell her: a wolf, a chain, one stroke. Gold on the edge.^000000 ^777777She looks at the edge of " +
+			"her spear for a while, and then she turns it over, so that you can't.^000000";
+	else
+		mes "^777777The edge of her spear is gold, and there's a notch in it as wide as your thumb.^000000";
+	next;
+	mes "[Sigrun]";
+	mes "I'll tell you about it. But there's something you have to be first. Everybody who ever went up these steps was " +
+		"somebody who ^0000FFdidn't stop^000000. The Hall can tell. So can I, and I'm in no hurry.";
+	mes "^777777(" + callfunc("F_PowerLine", 92, 96) + ")^000000";
+	next;
+	if (select("I don't stop:Not now") == 2)
+		close;
+	A5Worthy = 0;
+	setquest 95061;
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "Good. Then go and don't. ^0000FFTen^000000 of them, with never more than ^0000FFten seconds^000000 in between. " +
+		"You'll know when. They'll all know.";
+	close;
+
+S_Oath:
+	mes "The Hall looked at you. ^777777She nods, slowly.^000000 All right.";
+	mes "It was me. I cut the wolf's chain.";
+	next;
+	mes "[Sigrun]";
+	mes "There was an ^0000FForder^000000. It came down the stairs on a slip of paper, like they always do, in his hand. " +
+		"^0000FF\"Cut the wolf loose.\"^000000 You don't ask the Allfather why. So I went down with Hrist, and I cut it.";
+	mes "I thought somebody would shout. He loves that wolf. He's had it since before there was a sky. I stood there " +
+		"with my spear out, and I waited for him to ^0000FFshout^000000.";
+	next;
+	mes "[Sigrun]";
+	mes "Nobody did. So I came back to ask him, and the Hall was shut. My own sisters, in a row. They had an order, too. " +
+		"^0000FF\"Nobody comes up.\"^000000 ^777777She moves the hand that's on her side, looks at it, and puts it " +
+		"back.^000000";
+	next;
+	mes "[Sigrun]";
+	mes "I need my ^0000FFrune lantern^000000. The ^0000FFWarden^000000 took it. He isn't a bad sort. He swore that nobody " +
+		"gets past him who isn't worthy, and then somebody told him that nobody is.";
+	mes "When you've hurt him, he'll seal himself in. Only somebody who's ^0000FFChosen^000000 can walk through that. " +
+		"Do it, and he'll remember what he swore.";
+	next;
+	if (select("I'll remind him:Not now") == 2)
+		close;
+	A5Sealed = 0;
+	setquest 95062;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "He'll call the guard on you. Thank him. That's ^0000FFten kills^000000, delivered to your feet.";
+	close;
+
+S_Lantern:
+	mes "There are five ^0000FFrune stones^000000 on the floor above. By day they're stones. By ^0000FFthis^000000 they say " +
+		"what has happened in front of them. I want to know what my sisters have been doing with the door shut.";
+	mes "It's lit at the ^0000FFlamp^000000, just inside. It holds three flames, and every ^0000FFheavy blow^000000 that " +
+		"lands on you, the kind they lift their arm for, puts one out. Any stone you've read lights it again, and so does " +
+		"the lamp.";
+	next;
+	mes "[Sigrun]";
+	mes "And ^0000FFwalk^000000. No wings, no jumping about. It's a flame. It likes to be told where it's going.";
+	next;
+	if (select("I'll carry it:Not now") == 2)
+		close;
+	A5Lantern = 0;
+	setquest 95063;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "I'd come, but it's stairs.";
+	close;
+
+S_Sister:
+	mes "^777777You tell her what the stones said. At the last one she shuts her eyes.^000000 ^0000FFHrist.^000000";
+	mes "She went down to the wolf with me. She held the torch. And then she went in with the others, and I didn't, and " +
+		"we didn't say anything.";
+	next;
+	mes "[Sigrun]";
+	mes "She's the one who ^0000FFcarries^000000 them. She's very strong. I don't think that she's asked what for.";
+	mes "Beat her, if you can. She won't listen before that. She never has. She carves ^0000FFdeath runes^000000: if you " +
+		"get one, kill three of anything, quickly. And then ... ^777777She doesn't finish that.^000000";
+	next;
+	if (select("I'll find her:Not now") == 2)
+		close;
+	A5Sister = 0;
+	setquest 95064;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "You decide. You'll be the one standing there. I'm not going to tell you that it's an order.";
+	close;
+
+S_Seat:
+	mes "So it goes on. There's an order every night, and they carry everybody who's on it up to the ^0000FFForge^000000. " +
+		"And nobody's asked ^0000FFhim^000000.";
+	mes "From the ^0000FFhigh seat^000000 you can see everything there is. If he's in it, ask him. If he isn't, sit down.";
+	next;
+	mes "[Sigrun]";
+	mes "There are three rings of wall around it, and a gate of light in each. They open for the ^0000FFChosen^000000, and " +
+		"then they stay open for a bit. Run, and you can do all three in one go.";
+	mes "And in the middle there's his ^0000FFEye^000000. He gave it away, for a drink of water. It never went anywhere. It " +
+		"just sits there, and watches his chair.";
+	next;
+	if (select("I'll go and sit down:Not now") == 2)
+		close;
+	A5Gates = A5Sat = 0;
+	setquest 95065;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "I've never seen that chair empty. None of us has. I suppose that none of us has ever ^0000FFlooked^000000.";
+	close;
+
+S_Rookery:
+	mes "He had two. Now there are hundreds, and they aren't ravens, not anymore. They're what ^0000FFone^000000 raven " +
+		"keeps things in. They pull the Valor out of you, and off they go with it.";
+	mes "I want five of them, and I want them ^0000FFafter^000000 they've taken off, when they're full. They're in the two " +
+		"ruins in the north.";
+	mes "^777777(" + callfunc("F_PowerLine", 92, 96) + ")^000000";
+	next;
+	if (select("I'll catch five:Not now") == 2)
+		close;
+	A5Ravens = 0;
+	setquest 95066;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "Hurt one, and it goes. You have ^0000FFten seconds^000000, and then it's over the edge.";
+	close;
+
+S_Ravens:
+	mes "[Sigrun]";
+	callfunc "F_SideDone", 95066, "#TempleLegacy", 2, 100, "Ravens Return";
+	callfunc "F_GetUnique", 61876;	// Sigrun's Raven Pin
+	getexp 520000, 430000;
+	questinfo_refresh;
+	mes "^777777One of them has a slip of paper on its leg. She unrolls it. It says: ^0000FF\"More.\"^777777 She turns it " +
+		"over, and there's nothing on the back.^000000";
+	mes "It's his hand. But look how hard he presses. There are little ^0000FFscratches^000000 all the way through.";
+	next;
+	mes "[Sigrun]";
+	mes "Here. I wore it when there were two of them, and they knew my name.";
+	close;
+
+S_Shields:
+	mes "You don't. I taught them that. ^777777She's proud of it for about a second.^000000 A shield in front of you, and " +
+		"you never have to see who it is.";
+	mes "But when one ^0000FFrushes^000000 you, it swings out behind her, and she needs three seconds to get it back. Hit " +
+		"her then. Five times, so that they learn it.";
+	mes "^777777(" + callfunc("F_PowerLine", 92, 96) + ")^000000";
+	next;
+	if (select("I'll hit them then:Not now") == 2)
+		close;
+	A5Bare = 0;
+	setquest 95068;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "If it takes one hit, it takes one hit. But let her rush you first. It's only polite.";
+	close;
+
+S_Bared:
+	mes "[Sigrun]";
+	callfunc "F_SideDone", 95068, "#TempleLegacy", 8, 100, "Behind the Shield";
+	callfunc "F_GetUnique", 61878;	// Shieldbreaker Mantle
+	getexp 540000, 450000;
+	questinfo_refresh;
+	mes "Five. I could hear them from here. That's my whole first year of teaching.";
+	mes "I had this made for when I'd be too old to carry a shield. I thought that it'd be later.";
+	close;
+
+S_Heralds:
+	mes "The ^0000FFsupper horn^000000. You heard that, and you put down your axe, and you ate. Everybody, at one table. It " +
+		"was the best part of being dead.";
+	mes "Now it means ^0000FFstop^000000. And they do, all of them, wherever they are, and then somebody comes and picks " +
+		"them up. Hit the Herald while it's still breathing in. I want it quiet, ^0000FFeight times^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 93, 97) + ")^000000";
+	next;
+	if (select("I'll keep them quiet:Not now") == 2)
+		close;
+	A5Horns = 0;
+	setquest 95067;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "[Sigrun]";
+	mes "You have ^0000FFtwo seconds^000000 from when it lifts it. One hit's enough. It's very hard to play a horn and say " +
+		"ow.";
+	close;
+
+S_Horns:
+	mes "[Sigrun]";
+	if (!checkweight(60022, 1)) {
+		mes "You're carrying too much to take your reward. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95067, "#TempleLegacy", 4, 100, "Silence the Horns";
+	callfunc "F_GetUnique", 61877;	// Herald's Bell
+	getexp 540000, 450000;
+	getitem 60022, 1;	// Bronze Key
+	questinfo_refresh;
+	mes "It was quiet, for a bit. ^777777She has her eyes shut.^000000 I could hear the Hall. It creaks. I'd forgotten.";
+	mes "This was for calling the ones who didn't hear the horn. There was always one.";
+	close;
+
+// What she gives for Tokens, and what she makes of what the temple's monsters leave
+S_Trade:
+	mes "[Sigrun]";
+	mes "I have mead. And I have a lot of time, and a needle. Bring me what they drop, and ^0000FFTokens^000000, and I'll " +
+		"make you look as if you live here.";
+	next;
+	switch (select("1 mead for 3 Valor Tokens", "5 mead for 15 Valor Tokens", "Have something made", "Leave")) {
+	case 1:
+		.@n = 1;
+		break;
+	case 2:
+		.@n = 5;
+		break;
+	case 3:
+		mes "[Sigrun]";
+		mes "Everything here is mended. So am I.";
+		next;
+		.@g = callfunc("F_TradeFor", "Sigrun", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Sigrun]";
+		mes "There. Don't thank me, stand up straight. ^777777(It's unidentified: a Magnifier shows its bonuses.)^000000";
+		close;
+	default:
+		close;
+	}
+	mes "[Sigrun]";
+	if (F_Have(60932) < 3 * .@n) {
+		mes "That's " + 3 * .@n + " ^0000FFValor Tokens^000000. You have " + F_Have(60932) + ".";
+		close;
+	}
+	if (!checkweight(60933, .@n)) {
+		mes "You're carrying too much. Make some room first.";
+		close;
+	}
+	F_Take(60932, 3 * .@n);
+	getitem 60933, .@n;
+	mes "One mug, and you're halfway there. It's worth ^0000FFfive Valor^000000, and only in here.";
+	close;
+
+OnInit:
+	// The Valhall set, Sigrun's Notched Spear, Oath of the Warden
+	setarray .Gear, 62313, 62314, 62315, 61879, 61880;
+	setarray .Recipe$, "60934 30 60935 20 60932 10", "60936 30 60937 15 60932 10", "60934 20 60937 20 60932 10",
+		"60939 6 60940 6 60932 20", "60938 6 60940 6 60932 20";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95061) == -1 && Power >= 1860";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95061) == 2 && checkquest(95062) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95062) == 2 && checkquest(95063) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95063) == 2 && checkquest(95064) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95064) == 2 && checkquest(95065) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95061) == 2 && checkquest(95066) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95061) == 2 && checkquest(95068) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95062) == 2 && checkquest(95067) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95061) == 1 && A5Worthy";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95062) == 1 && checkquest(95062, HUNTING) == 2 && A5Sealed";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95063) == 1 && A5Lantern == 31";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95064) == 1 && A5Sister";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95065) == 1 && A5Sat";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95066) == 1 && A5Ravens >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95067) == 1 && A5Horns >= 8";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95068) == 1 && A5Bare >= 5";
+	end;
+}
+
+// F_TempleStory: what's done of The Allfather's Silence is turned in, and that ends the script.
+function	script	F_TempleStory	{
+	if (checkquest(95061) == 1 && A5Worthy)
+		callsub S_Chosen;
+	if (checkquest(95062) == 1 && checkquest(95062, HUNTING) == 2 && A5Sealed)
+		callsub S_Warden;
+	if (checkquest(95063) == 1 && A5Lantern == 31)
+		callsub S_Read;
+	if (checkquest(95064) == 1 && A5Sister)
+		callsub S_Hrist;
+	if (checkquest(95065) == 1 && A5Sat)
+		callsub S_Empty;
+	return;
+
+S_Room:
+	if (!callfunc("F_QuestRoom")) {
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	return;
+
+S_Chosen:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95061;
+	getexp 560000, 470000;
+	questinfo_refresh;
+	mes "I saw it from here. ^777777She's sitting up straighter.^000000 There hasn't been a light like that on this floor " +
+		"since there were people in it.";
+	mes "Sit down. I owe you a story, and it isn't a good one.";
+	close;
+
+S_Warden:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95062;
+	getexp 600000, 500000;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "My lantern! ^777777She blows the dust off it, coughs, and holds her side.^000000 Did he say anything?";
+	mes "^777777You tell her: he looked at you, and he opened the gate, and he said that he was sorry about the " +
+		"noise.^000000 That's him. He'll have forgotten it by tonight. But he said it.";
+	close;
+
+S_Read:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95063;
+	getexp 640000, 530000;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	mes "Well? What did they say? ^777777And then, before you can: \"No. Sit down first. I want to be sitting down.\" She's " +
+		"been sitting down the whole time.^000000";
+	close;
+
+S_Hrist:
+	mes "[Sigrun]";
+	callsub S_Room;
+	completequest 95064;
+	getexp 700000, 580000;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	if (A5Sister == 1)
+		mes "^777777There are two of them on the steps now. They aren't talking. They're sharing a blanket.^000000 She says " +
+			"that she's counted them. Every one she carried. She wants to ^0000FFtell you the number^000000, and I told " +
+			"her to wait until it's stopped.";
+	else
+		mes "^777777She asks you whether it was quick, and you say that it was. She asks whether you're sure, and you say " +
+			"that you are.^000000 She held the torch for me. I told you that already.";
+	close;
+
+S_Empty:
+	mes "[Sigrun]";
+	callsub S_Room;
+	mes "^777777You tell her: dust, as thick as a blanket. A hook for a coat, and no coat. Nobody has sat there for " +
+		"years.^000000";
+	mes "Years. ^777777She says it a few times.^000000 There was an order ^0000FFyesterday^000000.";
+	next;
+	mes "[Sigrun]";
+	mes "^777777You tell her about the prints in the dust, on the arm of the chair. Three toes forward and one " +
+		"back.^000000 A bird? Birds get in. ^777777And then she's quiet.^000000";
+	mes "And the Forge? The ^0000FFQueen's^000000 there. Of course she is. She's holding a slip of paper, and she's doing " +
+		"what it says. I know her. She'd be the last one in the world to stop.";
+	next;
+	mes "[Sigrun]";
+	mes "Somebody has to go and tell her that there's ^0000FFnobody up here^000000. She won't believe you. I didn't, and " +
+		"I'm sitting down.";
+	mes "The way's on the third floor, in the northwest. Take one of these. They were for people who were staying.";
+	next;
+	if (!callfunc("F_QuestChoice", 95065, 88, 98))
+		close;
+	completequest 95065;
+	getexp 980000, 820000;
+	callfunc "F_AreaLegacy", "#TempleLegacy", 1, 800, "The Allfather's Silence";
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	close;
+}
+
+//===== Where the bosses of the story are called ==============
+a5_tem01,302,256,4	script	The Lock on the Gate	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31420, 302, 250, checkquest(95062) == 1 && (checkquest(95062, HUNTING) != 2 || !A5Sealed),
+		"^777777There's a lock in the air here, about as high as your chest, and nothing around it. It's very well " +
+		"polished.^000000", "The Valhall Warden comes to see who's at his lock.", "Try the lock";
+}
+
+a5_tem02,212,106,4	script	A Spear in the Ground	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31421, 212, 112, checkquest(95064) == 1 && checkquest(95064, HUNTING) != 2,
+		"^777777A black spear, stuck into the stone up to the middle. The ground around it is swept.^000000",
+		"The Fallen Valkyrie comes back for it.", "Pull it out";
+}
+
+//===== A Fallen Sister ======================================
+// Hrist, where she fell. Only whoever has beaten her for the quest sees her there, until they've decided, and only
+// whoever has let her live sees her next to Sigrun (F_TempleMarks).
+a5_tem02,212,116,4	script	Hrist#tm0	4_F_VALKYRIE,{
+	if (checkquest(95064) != 1 || checkquest(95064, HUNTING) != 2 || A5Sister)
+		close;
+	mes "[Hrist]";
+	mes "^777777She's on one knee, with one wing under her, and she can't get up. Without the hood she looks a lot like " +
+		"somebody who's sitting on some steps downstairs.^000000";
+	mes "Did Sigrun send you? ^777777You don't say anything.^000000 Is she still bleeding?";
+	next;
+	mes "[Hrist]";
+	mes "I only carry them. It's an ^0000FForder^000000. They're heavier than they look, and they talk the whole way, and " +
+		"then you put them down, and they don't.";
+	next;
+	mes "^777777You can let her go back to her sister, or you can end it here. ^0000FFYou can't change this " +
+		"later.^777777^000000";
+	next;
+	switch (select("Help her up", "End it", "Not yet")) {
+	case 1:
+		mes "[Hrist]";
+		mes "^777777She looks at your hand for so long that you start to feel silly.^000000 I don't have an order for " +
+			"^0000FFthis^000000.";
+		mes "^777777And then she takes it.^000000";
+		A5Sister = 1;
+		break;
+	case 2:
+		if (!checkweight(60939, 1)) {
+			mes "^777777You're carrying too much to take her wing. Make some room first.^000000";
+			close;
+		}
+		mes "[Hrist]";
+		mes "^777777She nods, as if somebody had read it out to her.^000000 Tell her that I held it ^0000FFstraight" +
+			"^000000. The torch.";
+		A5Sister = 2;
+		getitem 60939, 1;	// Blackened Wing
+		break;
+	default:
+		close;
+	}
+	dispbottom "A Fallen Sister: tell Sigrun (104, 140), on the first floor.", 0xFFE0A0;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	cloakonnpc;
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95064) == 1 && checkquest(95064, HUNTING) == 2 && !A5Sister";
+	end;
+}
+
+a5_tem01,107,138,3	script	Hrist#tm1	4_F_VALKYRIE,{
+	if (A5Sister != 1 || checkquest(95064) != 2)
+		close;
+	mes "[Hrist]";
+	mes checkquest(95065) == 2 ? "Four thousand, one hundred and six. ^777777She says it very quietly.^000000 Somebody ought " +
+		"to know it." : "She says I can stay if I don't ^0000FFhelp^000000. I've never not helped. It's very tiring.";
+	close;
+
+OnInit:
+	cloakonnpc;
+	end;
+}
+
+//===== The Rune Lantern =====================================
+// F_LanternLit: the attached player's lantern has all three flames (@lantern). @lanterns is how many big blows had landed
+// on them when that was looked at last, and @lanternx and @lanterny where they stood.
+function	script	F_LanternLit	{
+	@lantern = 3;
+	@lanterns = @struck;
+	getmapxy .@m$, @lanternx, @lanterny, BL_PC;
+	return;
+}
+
+// The lamp inside the door of the second floor, and the five stones
+a5_tem02,38,187,4	script	The Lamp by the Door	LIT_BRAZIER,{
+	mes "^777777A lamp as high as you are. It's the only thing on this floor that nobody has told to stop.^000000";
+	if (checkquest(95063) != 1 || A5Lantern == 31)
+		close;
+	callfunc "F_LanternLit";
+	specialeffect2 EF_FIREHIT;
+	mes "^777777You hold Sigrun's lantern up to it, and it takes. ^0000FFThree flames.^000000";
+	close;
+}
+
+a5_tem02,150,212,4	script	Rune Stone#tm0	4_RUNESTONE,{
+	.@n = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(95063) == -1 || checkquest(95063) == 1 && !(A5Lantern & 1 << .@n) && !@lantern) {
+		mes "^777777A standing stone, cut all over with runes. They're too shallow to read" + (checkquest(95063) == 1 ?
+			". You need the lantern, and it has to be ^0000FFlit^777777." : " by daylight.") + "^000000";
+		close;
+	}
+	switch (.@n) {
+	case 0:
+		mes "^777777The runes fill up with light, one after another.^000000 ^0000FF\"The horn went, and they came to eat. " +
+			"There was nothing on the table. They sat down anyway.\"^000000";
+		break;
+	case 1:
+		mes "^777777The runes fill up with light, from the bottom.^000000 ^0000FF\"The ones who were brave were called " +
+			"first. Then the ones who weren't. Then the ones who'd only come to see somebody.\"^000000";
+		break;
+	case 2:
+		mes "^777777The runes fill up with light, and it runs down the stone.^000000 ^0000FF\"One asked to see the order. He " +
+			"was shown it. He said, this isn't how he spells it.\"^000000";
+		mes "^777777The next line has been scratched out.^000000";
+		break;
+	case 3:
+		mes "^777777The runes fill up with light, and some of them are upside down.^000000 ^0000FF\"They go in at one end of " +
+			"the Forge, and they come out at the other, and they don't know anybody.\"^000000";
+		break;
+	default:
+		mes "^777777The runes fill up with light. These are new, and somebody cut them with a spear.^000000 ^0000FF\"Today " +
+			"I carried ninety. Hrist.\"^000000 ^777777And under it, again and again, down to the ground, where there's " +
+			"no more room: ^0000FF\"Today I carried.\"^000000";
+		break;
+	}
+	if (checkquest(95063) != 1)
+		close;
+	callfunc "F_LanternLit";
+	if (!(A5Lantern & 1 << .@n)) {
+		A5Lantern |= 1 << .@n;
+		.@read = callfunc("F_BitCount", A5Lantern);
+		dispbottom "The Rune Lantern: " + .@read + " of 5." + (.@read == 5 ? " Tell Sigrun (104, 140), on the first floor." :
+			" The lantern has three flames again."), 0xFFE0A0;
+		specialeffect EF_ANGELUS;
+		callfunc "F_TempleMarks";
+		questinfo_refresh;
+	}
+	close;
+
+OnInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95063) == 1 && !(A5Lantern & " + .@bit + ")";
+	end;
+}
+a5_tem02,157,288,4	duplicate(Rune Stone#tm0)	Rune Stone#tm1	4_RUNESTONE
+a5_tem02,170,96,4	duplicate(Rune Stone#tm0)	Rune Stone#tm2	4_RUNESTONE
+a5_tem02,318,160,4	duplicate(Rune Stone#tm0)	Rune Stone#tm3	4_RUNESTONE
+a5_tem02,294,262,4	duplicate(Rune Stone#tm0)	Rune Stone#tm4	4_RUNESTONE
+
+// F_TempleSecond <floor>: a second of the attached player's quests, on one of the temple's floors.
+function	script	F_TempleSecond	{
+	if (@chosen && checkquest(95061) == 1 && !A5Worthy) {
+		A5Worthy = 1;
+		dispbottom "Worthy: the Hall has seen you. Tell Sigrun (104, 140), by the way in.", 0xFFE0A0;
+		questinfo_refresh;
+	}
+	if (!@lantern)
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@was = @lantern;
+	if (getarg(0) != 1 || checkquest(95063) != 1 || distance(.@x, .@y, @lanternx, @lanterny) > 18)	// that wasn't walking
+		@lantern = 0;
+	else if (@struck != @lanterns)
+		@lantern--;
+	@lanterns = @struck;
+	@lanternx = .@x;
+	@lanterny = .@y;
+	if (@lantern == .@was)
+		return;
+	if (@lantern)
+		showscript "The lantern: " + @lantern + " of 3", getcharid(3), SELF;
+	else
+		dispbottom "The lantern's out. Light it again at the lamp by the door (38, 187), or at a stone you've read.",
+			0xFFAA66;
+	return;
+}
+
+//===== The high seat ========================================
+a5_tem03,221,190,4	script	The High Seat	CLEAR_NPC,{
+	if (checkquest(95065) == 2 || checkquest(95065) == 1 && A5Sat) {
+		mes "^777777A chair. There's a shape in the dust on it, and it's yours.^000000";
+		close;
+	}
+	if (checkquest(95065) != 1 || checkquest(95065, HUNTING) != 2) {
+		callfunc "F_CallBoss", 31422, 222, 180, checkquest(95065) == 1, "^777777A chair, cut from one piece of stone, " +
+			"and as high as a house. You have the feeling that you're in somebody's light.^000000",
+			"The Eye opens, to see who's touching it.", "Touch the chair";
+	}
+	if (A5Gates != 7) {
+		mes "^777777The chair's far too high. A step comes down out of it for each ^0000FFgate^777777 you've been " +
+			"through. (" + callfunc("F_BitCount", A5Gates) + " of 3.)^000000";
+		close;
+	}
+	mes "^777777Three steps, and then the seat. It's ^0000FFcold^777777, and the dust is as thick as a blanket. There's a hook " +
+		"for a coat, and no coat. Nobody has sat here for a very long time.^000000";
+	next;
+	if (select("Sit down:Not yet") == 2)
+		close;
+	specialeffect2 EF_ANGEL3;
+	mes "^777777You see ^0000FFeverything^777777. An old man counting his fingers by a fire. A woman in Skyreach, looking up " +
+		"at exactly where you are, and looking away again. Your own back.^000000";
+	next;
+	mes "^777777And then the ^0000FFForge^777777. They go in at one end, in a line, holding on to each other. They come out " +
+		"at the other in armor, and nobody's holding on to anybody.^000000";
+	mes "^777777The Valkyrie Queen stands over the line with a slip of paper. She reads it, she nods, and she points. She " +
+		"never once looks up. She's so ^0000FFsure^777777.^000000";
+	next;
+	mes "^777777You get down again. There are prints in the dust, on the arm of the chair. They aren't yours. Three toes " +
+		"forward, and one back.^000000";
+	A5Sat = 1;
+	dispbottom "The High Seat: tell Sigrun (104, 140), on the first floor.", 0xFFE0A0;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95065) == 1 && checkquest(95065, HUNTING) == 2 && A5Gates == 7 " +
+		"&& !A5Sat";
+	end;
+}
+
+// F_TempleGate <gate>: the attached player goes through an open gate of the high seat.
+function	script	F_TempleGate	{
+	if (checkquest(95065) != 1 || A5Gates & 1 << getarg(0))
+		return;
+	A5Gates |= 1 << getarg(0);
+	.@n = callfunc("F_BitCount", A5Gates);
+	dispbottom "The High Seat: " + .@n + " of 3 gates." + (.@n == 3 && checkquest(95065, HUNTING) != 2 ? " Now the Eye, in " +
+		"the middle." : ""), 0xFFE0A0;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	return;
+}
+
+//===== The Seeing-Stones ====================================
+// The Skald's second quest. Four stones between the rings of the high seat, and nobody can touch one while the
+// Watcher's gaze is on it. A5Stones has a bit for each.
+function	script	F_SeeingStones	{
+	if (checkquest(95069) == 1 && A5Stones == 15) {
+		mes "[Skald]";
+		if (!checkweight(60023, 1)) {
+			mes "You're carrying too much to take your reward. Make some room and come back.";
+			close;
+		}
+		callfunc "F_SideDone", 95069, "#TempleLegacy", 16, 100, "The Seeing-Stones";
+		achievementcomplete 290040;	// the title Seer
+		getexp 560000, 470000;
+		getitem 60023, 1;	// Silver Key
+		questinfo_refresh;
+		mes "^777777You tell him the four lines. He writes them down, and then he sings them, and then he crosses one " +
+			"out.^000000 It ^0000FFdoesn't rhyme^000000. He had all the time in the world, and it doesn't rhyme.";
+		mes "I'll put you in it. ^0000FFSeer^000000. It goes with beer, and I need that for the second verse.";
+		close;
+	}
+	mes "[Skald]";
+	if (checkquest(95069) == -1) {
+		mes "The Allfather cut his own verse into four ^0000FFSeeing-Stones^000000, up there between the rings of his " +
+			"chair. Nobody's ever heard it. You'd think that he'd have told somebody.";
+		mes "You only have to touch them. But not while the ^0000FFEye^000000 is looking that way. Its light goes around " +
+			"and around. Wait until it's past, and then put your hand on.";
+		mes "^777777(" + callfunc("F_PowerLine", 94, 98) + ")^000000";
+		next;
+		if (select("I'll get you the verse:Not now") == 2)
+			close;
+		A5Stones = 0;
+		setquest 95069;
+		questinfo_refresh;
+		mes "[Skald]";
+		mes "The gates? They open for somebody who doesn't stop. I stop all the time. It's called a rest, and it's in the " +
+			"music.";
+		close;
+	}
+	mes "Four stones, between the rings of the high seat, on the third floor. Touch each one while the ^0000FFEye^000000 is " +
+		"looking somewhere else. ^777777(Done: " + callfunc("F_BitCount", A5Stones) + " of 4.)^000000";
+	close;
+}
+
+a5_tem03,222,150,4	script	Seeing-Stone#tm0	4_ENERGY_WHITE,{
+	.@n = atoi(charat(strnpcinfo(2), 2));
+	mes "^777777A stone as smooth as an eye, and as tall as you are.^000000";
+	if (checkquest(95069) != 1 || A5Stones & 1 << .@n)
+		close;
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	.@way = callfunc("F_Dir", .@x - getvariableofnpc(.HomeX[2], "Temple"), .@y - getvariableofnpc(.HomeY[2], "Temple"));
+	if (getvariableofnpc(.Looks, "Temple") && getvariableofnpc(.Gaze, "Temple") == .@way) {
+		mes "^777777The light's on it. ^0000FFYou can't move your hand^777777 until it has gone by.^000000";
+		close;
+	}
+	setarray .@verse$, "I gave an eye to see the end of it.", "I saw it, and I came back up, and sat.",
+		"I told the birds. I never told the rest.", "It ends like this. I thought you'd want to ask.";
+	mes "^777777It's warm, and it says, in a voice like your own:^000000 ^0000FF\"" + .@verse$[.@n] + "\"^000000";
+	A5Stones |= 1 << .@n;
+	.@done = callfunc("F_BitCount", A5Stones);
+	dispbottom "The Seeing-Stones: " + .@done + " of 4." + (.@done == 4 ? " Tell the Skald (109, 152), on the first " +
+		"floor." : ""), 0xFFE0A0;
+	specialeffect2 EF_MAGICALATTHIT;
+	callfunc "F_TempleMarks";
+	questinfo_refresh;
+	close;
+
+OnInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95069) == 1 && !(A5Stones & " + .@bit + ")";
+	end;
+}
+a5_tem03,185,178,4	duplicate(Seeing-Stone#tm0)	Seeing-Stone#tm1	4_ENERGY_WHITE
+a5_tem03,257,178,4	duplicate(Seeing-Stone#tm0)	Seeing-Stone#tm2	4_ENERGY_WHITE
+a5_tem03,222,210,4	duplicate(Seeing-Stone#tm0)	Seeing-Stone#tm3	4_ENERGY_WHITE
+
+//===== What the map's script counts ========================
+// F_TempleNear "<map>", <x>, <y>, <quest>, "<variable>", <most>, "<name>": one more for everybody within 14 cells of
+// the point who has the quest.
+function	script	F_TempleNear	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@aids);
+	callfunc "F_QuestCount", .@aids, .@n, getarg(3), getarg(4), getarg(5), getarg(6),
+		"Return to Sigrun (104, 140), on the first floor.", "F_TempleMarks";
+	return;
+}
+
+// F_TempleBare "<map>", <x>, <y>: a Shieldmaiden was hit while her shield was down.
+function	script	F_TempleBare	{
+	callfunc "F_TempleNear", getarg(0), getarg(1), getarg(2), 95068, "A5Bare", 5, "Behind the Shield";
+	return;
+}
+
+// F_TempleHorn "<map>", <x>, <y>: a Temple Herald was hit before it blew its horn.
+function	script	F_TempleHorn	{
+	callfunc "F_TempleNear", getarg(0), getarg(1), getarg(2), 95067, "A5Horns", 8, "Silence the Horns";
+	return;
+}
+
+// F_TempleSealed "<map>", <x>, <y>, <broken>: the Warden's seal was broken by somebody Chosen, or went out by itself.
+function	script	F_TempleSealed	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 20, getarg(2) - 20, getarg(1) + 20, getarg(2) + 20, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(95062) == 1 && !A5Sealed) {
+			A5Sealed = getarg(3);
+			dispbottom getarg(3) ? "The Warden's Oath: he knows you now. Beat him." : "The Warden's Oath: nobody Chosen " +
+				"came close to him in time. He seals himself in again the next time.", 0xFFE0A0;
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_TempleRune: the attached player has the Fallen Valkyrie's death rune over them, and they or somebody in their party
+// has killed something.
+function	script	F_TempleRune	{
+	.@runes = getvariableofnpc(.Runes, "Temple") + 1;
+	set getvariableofnpc(.Runes, "Temple"), .@runes;
+	if (.@runes < getvariableofnpc(.RuneWants, "Temple")) {
+		showscript "Death rune: " + .@runes + " of " + getvariableofnpc(.RuneWants, "Temple"), getcharid(3), SELF;
+		return;
+	}
+	set getvariableofnpc(.RuneFor, "Temple"), 0;
+	specialeffect2 EF_HOLYHIT;
+	dispbottom "The rune over your head goes out.", 0xFFE0A0;
+	return;
+}
+
+// F_TempleKill (a kill hook, killhook.txt): Valor for every kill, and what was done to it just before it fell.
+function	script	F_TempleKill	{
+	.@floor = inarray($@ValorMaps$, strcharinfo(3));
+	if (.@floor < 0)
+		return;
+	.@me = getcharid(3);
+	.@map$ = strcharinfo(3);
+	copyarray .@aids, getarg(4), getarg(5);
+	callfunc "F_ValorKill", getarg(1), getarg(2), .@aids, getarg(5);
+	attachrid(.@me);
+	if (getvariableofnpc(.RuneFor, "Temple")) {
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			if (.@aids[.@i] != getvariableofnpc(.RuneFor, "Temple"))
+				continue;
+			attachrid(.@aids[.@i]);
+			callfunc "F_TempleRune";
+			attachrid(.@me);
+			break;
+		}
+	}
+	// What its map's script keeps for it goes, since it comes back with the same GID.
+	.@gid = killedgid;
+	switch (getarg(0)) {
+	case 31043:	// Shieldmaiden
+		.@bare = getvariableofnpc(getd(".BareHp" + .@gid), "Temple");
+		set getvariableofnpc(getd(".BareHp" + .@gid), "Temple"), 0;
+		set getvariableofnpc(getd(".Rush" + .@gid), "Temple"), 0;
+		if (.@bare)
+			callfunc "F_TempleBare", .@map$, getarg(1), getarg(2);
+		break;
+	case 31393:	// Temple Herald
+		.@horn = getvariableofnpc(getd(".Horn" + .@gid), "Temple");
+		set getvariableofnpc(getd(".Horn" + .@gid), "Temple"), 0;
+		if (.@horn)
+			callfunc "F_TempleHorn", .@map$, getarg(1), getarg(2);
+		break;
+	case 29600:	// Memory Raven
+		.@flies = getvariableofnpc(getd(".Flies" + .@gid), "Temple");
+		set getvariableofnpc(getd(".Flies" + .@gid), "Temple"), 0;
+		if (.@flies)
+			callfunc "F_TempleNear", .@map$, getarg(1), getarg(2), 95066, "A5Ravens", 5, "Ravens Return";
+		break;
+	case 31420:	// Valhall Warden
+	case 31421:	// Fallen Valkyrie
+	case 31422:	// Hlidskjalf Watcher
+		for (.@i = 0; .@i < getarg(5); .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			callfunc "F_TempleMarks";
+			questinfo_refresh;
+			if (getarg(0) == 31421 && checkquest(95064) == 1 && !A5Sister)
+				dispbottom "A Fallen Sister: she's down, and she's looking at you (212, 116).", 0xFFE0A0;
+			else if (getarg(0) == 31422 && checkquest(95065) == 1 && !A5Sat)
+				dispbottom "The High Seat: the Eye's shut. Sit down (221, 190)" + (A5Gates == 7 ? "." :
+					", once you've been through all three gates."), 0xFFE0A0;
+		}
+		break;
+	}
+	return;
+}
+
+// F_TempleMarks: where the quests lead on the attached player's floor, and the Fallen Valkyrie for whoever sees her.
+function	script	F_TempleMarks	{
+	.@map$ = strcharinfo(3);
+	.@cid = getcharid(0);
+	if (.@map$ == "a5_tem01") {
+		viewpoint checkquest(95062) == 1 && (checkquest(95062, HUNTING) != 2 || !A5Sealed) ? 1 : 2, 302, 250, 818,
+			0xFF9966;
+		.@on = checkquest(95066) == 1 && A5Ravens < 5 ? 1 : 2;
+		viewpoint .@on, 225, 292, 819, 0xC8A0FF;
+		viewpoint .@on, 325, 325, 820, 0xC8A0FF;
+		viewpoint checkquest(95068) == 1 && A5Bare < 5 ? 1 : 2, 162, 225, 821, 0xC8A0FF;
+		if (A5Sister == 1 && checkquest(95064) == 2)
+			cloakoffnpc "Hrist#tm1", .@cid;
+	} else if (.@map$ == "a5_tem02") {
+		.@reads = checkquest(95063) == 1 && A5Lantern != 31;
+		viewpoint .@reads ? 1 : 2, 38, 187, 822, 0xFF9A30;
+		callfunc "F_SpotMarks", "Rune Stone#tm", 5, .@reads ? ~A5Lantern : 0, 823, 0xFFE0A0;
+		.@on = checkquest(95067) == 1 && A5Horns < 8 ? 1 : 2;
+		viewpoint .@on, 293, 297, 828, 0xC8A0FF;
+		viewpoint .@on, 325, 215, 829, 0xC8A0FF;
+		viewpoint checkquest(95064) == 1 && !A5Sister ? 1 : 2, 212, 112, 830, 0xFF9966;
+		if (checkquest(95064) == 1 && checkquest(95064, HUNTING) == 2 && !A5Sister)
+			cloakoffnpc "Hrist#tm0", .@cid;
+		else
+			cloakonnpc "Hrist#tm0", .@cid;
+	} else if (.@map$ == "a5_tem03") {
+		.@goes = checkquest(95065) == 1 && !A5Sat;
+		callfunc "F_SpotMarks", "Worthy Gate#tm", 3, .@goes ? ~A5Gates : 0, 831, 0xFFE0A0;
+		viewpoint .@goes ? 1 : 2, 221, 188, 834, 0xFF9966;
+		callfunc "F_SpotMarks", "Seeing-Stone#tm", 4, checkquest(95069) == 1 ? ~A5Stones : 0, 835, 0xC8A0FF;
+	}
+	return;
+}
