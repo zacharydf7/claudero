@@ -4,8 +4,8 @@ The islands below Skyreach, with rope bridges between them and three thunderclou
 first stop on the way up the mountain.
 
 The way in is from [Skyreach](/guide/camp), and the waypoint is in the meadow in the north. The bridge in the far west leads
-on to Cloudbreak Ridge. Most of what lives here is Wind, so bring Earth. The golems are Earth themselves, and Fire hurts
-them most.
+on to [Cloudbreak Ridge](/guide/cloudbreak). Most of what lives here is Wind, so bring Earth. The golems are Earth
+themselves, and Fire hurts them most.
 
 ## The thunderclouds
 

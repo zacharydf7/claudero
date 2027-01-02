@@ -65,10 +65,11 @@ class ActQuestTests(unittest.TestCase):
         # of the Burning Deep's, on two. The Pale Throne's quests are given in one script (pale_court.txt), and the
         # court counts for them in another (pale_throne.txt: A4Calls and A4Defied). Their last parts end in the
         # throne's instance (A4Heir) and at the Rider's Coffin on Gallows Heath (A4Wages). Orla counts the clouds that
-        # windscar.txt charges somebody under (A5Storms).
+        # windscar.txt charges somebody under (A5Storms), and Hale what happens to somebody on the Ridge: the Storm Eyes
+        # that lose them (A5Unseen) and the flags they pass (A5Path), both in cloudbreak.txt.
         shared = {'A1Pages', 'A1Pilgrim', 'A1Seal', 'A4CityBox', 'A4DeepBox', 'A4Calls', 'A4Defied', 'A4Heir',
-                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Storms', 'A6Signed', 'A6Carried', 'A6Seen',
-                  'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
+                  'A4Wages', 'A4Open', 'A3Buyer', 'A3Done', 'A2Vex', 'A5Path', 'A5Storms', 'A5Unseen',
+                  'A6Signed', 'A6Carried', 'A6Seen', 'A6Took', 'A6Button', 'A6Address', 'A6Hired', 'A6Iron', 'A6Since'}
         scripts = {}
         for path in (ROOT / 'npc/custom').glob('*.txt'):
             code = re.sub(r'//.*', '', path.read_text(encoding='utf-8'))

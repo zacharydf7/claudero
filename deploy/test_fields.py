@@ -16,9 +16,9 @@ OURS = (r'a1_(?:(?:fild|dun|ember)0\d|den)|a2_(?:fild0[1-8]|crypt|(?:hive|dun|gl
         r'a6_(?:roots|vale[12]|ground|draft|gnawed)')
 WAYPOINTS = {name: waypoint for name, _, _, waypoint in act_areas() if re.fullmatch(OURS, name)}
 NOWHERE = {(0, 0), (1, 1), (2, 2)}    # anywhere on the map, and where scripts keep the NPCs they move into place
-# Clicked from next to them: the Heart itself, over the fire, two of Windscar's anchor posts, in a bridge's rails, and
-# the Great Nest.
-HANGING = {'a5_heart': {(160, 195)}, 'a5_fild01': {(197, 137), (203, 137), (354, 331)}}
+# Clicked from next to them: the Heart itself, over the fire, two of Windscar's anchor posts, in a bridge's rails, the
+# Great Nest, and the Needle's pillar.
+HANGING = {'a5_heart': {(160, 195)}, 'a5_fild01': {(197, 137), (203, 137), (354, 331)}, 'a5_fild02': {(218, 222)}}
 LONGEST_WALK = 14  # what a monster walks around a corner (OFFICIAL_WALKPATH, src/map/unit.cpp)
 # The spots each area's own script keeps apart from the map's name
 SPOTS = {'a1_fild01': ('greenwood', ['.Sign']), 'a1_fild02': ('spore_hollow', ['.Swarm']),

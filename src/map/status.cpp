@@ -28,6 +28,7 @@
 #include "goback.hpp"
 #include "guild.hpp"
 #include "evening.hpp"
+#include "fog.hpp"
 #include "hats.hpp"
 #include "homunculus.hpp"
 #include "itemdb.hpp"
@@ -2241,8 +2242,8 @@ bool status_check_skilluse(const block_list* src, const block_list* target, uint
 	const status_change *sc = status_get_sc(src);
 	const status_change *tsc = status_get_sc(target);
 
-	// Custom: what it doesn't see, it can't aim at (evening.hpp)
-	if (flag != 2 && src != nullptr && target != nullptr && !evening_sees(*src, *target))
+	// Custom: what it doesn't see, it can't aim at (evening.hpp, fog.hpp)
+	if (flag != 2 && src != nullptr && target != nullptr && (!evening_sees(*src, *target) || !fog_sees(*src, *target)))
 		return false;
 
 	if (!skill_id) { // Normal attack checks.
@@ -2503,7 +2504,8 @@ bool status_check_visibility(const block_list* src, const block_list* target, bo
 			view_range = 1;
 	}
 
-	if (src->m != target->m || !check_distance_bl(src, target, view_range) || !evening_sees(*src, *target))
+	if (src->m != target->m || !check_distance_bl(src, target, view_range) || !evening_sees(*src, *target)
+		|| !fog_sees(*src, *target))
 		return false;
 
 	if ( src->type == BL_NPC) // NPCs don't care for the rest

@@ -159,16 +159,21 @@ a5_fild01,170,80,30,16	monster	Lodestone Golem	31094,14,20000,40000
 a5_fild01,250,86,24,14	monster	Lodestone Golem	31094,11,20000,40000
 a5_fild01,352,326	boss_monster	Thunderhead Owl	31413,1,600000
 
-// Cloudbreak Ridge (88-90), with Stormwing every 15 minutes. Cliffhoofs cast Jupitel Thunder and Thunderbeaks
-// cast Thunderstorm. The rarer Storm Eyes cast Jupitel Thunder and can turn their targets to stone.
-a5_fild02,0,0	monster	Cliffhoof	31382,46
-a5_fild02,0,0	monster	Thunderbeak	31383,46
-a5_fild02,0,0	monster	Thundergoat	31035,24
-a5_fild02,0,0	monster	Gale Spirit	31036,20
-a5_fild02,0,0	monster	Storm Eye	31384,4
-// A rare one respawns slowly, every 15 minutes.
-a5_fild02,0,0	boss_monster	Squall Strider	31414,1,900000
-a5_fild02,0,0	boss_monster	Stormwing	31052,1,900000
+// Cloudbreak Ridge (88-90, #347). Cliffhoofs and Thunderbeaks all over, Storm Eyes in the stones of the north and the
+// northeast, and Cloud Rays on the ledges around the middle. Every monster but the rays strikes with wind. The Squall
+// Strider runs around the terrace in the southwest, and Stormwing has her nest in the north. What the cloud and those
+// two do is in cloudbreak.txt.
+a5_fild02,0,0	monster	Cliffhoof	31382,48
+a5_fild02,0,0	monster	Thunderbeak	31383,45
+a5_fild02,292,296,18,14	monster	Storm Eye	31384,12,20000,30000
+a5_fild02,230,314,14,7	monster	Storm Eye	31384,8,20000,30000
+a5_fild02,194,303,10,11	monster	Storm Eye	31384,6,20000,30000
+a5_fild02,118,148,5,24	monster	Cloud Ray	31095,7,15000,30000
+a5_fild02,166,112,26,7	monster	Cloud Ray	31095,7,15000,30000
+a5_fild02,290,150,9,14	monster	Cloud Ray	31095,5,15000,30000
+a5_fild02,126,284,12,5	monster	Cloud Ray	31095,5,15000,30000
+a5_fild02,108,146	boss_monster	Squall Strider	31414,1,720000
+a5_fild02,201,334	boss_monster	Stormwing	31052,1,1200000
 
 // Wyrm's Roost (91-95), with the Elder Wyrm every 5 minutes in the second floor's great cave at its
 // north end. Roost Drakes breathe fire and Venom Wyrms breathe acid. Roost Wyrmlings pierce armor on the

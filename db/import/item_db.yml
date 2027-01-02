@@ -14418,6 +14418,39 @@ Body:
       NoAuction: true
     Script: |
       callfunc "F_HerdBell";
+  # Cloudbreak Ridge (npc/custom/cloudbreak.txt, #347): what its monsters and its cloud leave. Hale works them.
+  - Id: 60911
+    AegisName: Cloud_Ray_Veil
+    Name: Cloud Ray Veil
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60912
+    AegisName: Cloudpearl
+    Name: Cloudpearl
+    Type: Etc
+    Buy: 3000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60913
+    AegisName: Squall_Talon
+    Name: Squall Talon
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60914
+    AegisName: Stormwing_Quill
+    Name: Stormwing Quill
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14496,6 +14529,22 @@ Body:
       bonus bDef,5;
       bonus bMaxHPrate,5;
       bonus2 bSubEle,Ele_Wind,8;
+  # Cloudbreak Ridge (npc/custom/cloudbreak.txt, #347)
+  - Id: 63600
+    AegisName: Cloud_Ray_Card
+    Name: Cloud Ray Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bAgi,2;
+      bonus bFlee,10;
+      bonus bMaxHPrate,4;
+      bonus2 bSubEle,Ele_Water,10;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -37868,7 +37917,7 @@ Body:
     SubType: Whip
     Buy: 17500
     Weight: 1000
-    Attack: 145
+    Attack: 155
     Range: 2
     Slots: 3
     Jobs:
@@ -43804,6 +43853,117 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61855
+    AegisName: Kestrels_Goggles
+    Name: Kestrel's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bLuk,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61856
+    AegisName: Miras_Diving_Charm
+    Name: Mira's Diving Charm
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61856; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61857
+    AegisName: Squallrunners
+    Name: Squallrunners
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bStr,2;
+      bonus bSpeedRate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61858
+    AegisName: Stingtail
+    Name: Stingtail
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 155
+    Range: 2
+    Slots: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Wind,10; bonus2 bAddEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"DC_THROWARROW",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61859
+    AegisName: The_Long_Breath
+    Name: The Long Breath
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61859; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -46789,6 +46949,79 @@ Body:
       .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62301) && !isequipped(62302)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62304
+    AegisName: Ridgeclimber_Coat
+    Name: Ridgeclimber Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62305
+    AegisName: Ridgeclimber_Cloak
+    Name: Ridgeclimber Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62306
+    AegisName: Ridgeclimber_Boots
+    Name: Ridgeclimber Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304) && !isequipped(62305)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -87987,7 +88220,7 @@ Body:
     SubType: Whip
     Buy: 17500
     Weight: 1000
-    Attack: 145
+    Attack: 155
     Range: 2
     Jobs:
       BardDancer: true
@@ -101734,6 +101967,246 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688551
+    AegisName: Kestrels_Goggles_S1
+    Original: Kestrels_Goggles
+    Name: Kestrel's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bLuk,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688552
+    AegisName: Kestrels_Goggles_S2
+    Original: Kestrels_Goggles
+    Name: Kestrel's Goggles
+    Type: Armor
+    Buy: 4000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Mid: true
+    ArmorLevel: 1
+    View: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bLuk,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688561
+    AegisName: Miras_Diving_Charm_S1
+    Original: Miras_Diving_Charm
+    Name: Mira's Diving Charm
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61856; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688562
+    AegisName: Miras_Diving_Charm_S2
+    Original: Miras_Diving_Charm
+    Name: Mira's Diving Charm
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 88
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      bonus bMaxHPrate,6;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61856; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688571
+    AegisName: Squallrunners_S1
+    Original: Squallrunners
+    Name: Squallrunners
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bStr,2;
+      bonus bSpeedRate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688572
+    AegisName: Squallrunners_S2
+    Original: Squallrunners
+    Name: Squallrunners
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4; bonus bStr,2;
+      bonus bSpeedRate,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688583
+    AegisName: Stingtail_S3
+    Original: Stingtail
+    Name: Stingtail
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 155
+    Range: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Slots: 3
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Wind,10; bonus2 bAddEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"DC_THROWARROW",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688584
+    AegisName: Stingtail_S4
+    Original: Stingtail
+    Name: Stingtail
+    Type: Weapon
+    SubType: Whip
+    Buy: 17500
+    Weight: 1000
+    Attack: 155
+    Range: 2
+    Jobs:
+      BardDancer: true
+    Gender: Female
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 88
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bAgi,3;
+      bonus bAtkRate,14;
+      bonus2 bAddEle,Ele_Wind,10; bonus2 bAddEle,Ele_Fire,10;
+      bonus3 bAutoSpell,"DC_THROWARROW",10,160;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688591
+    AegisName: The_Long_Breath_S1
+    Original: The_Long_Breath
+    Name: The Long Breath
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61859; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688592
+    AegisName: The_Long_Breath_S2
+    Original: The_Long_Breath
+    Name: The Long Breath
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Wind,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61859; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -108977,6 +109450,162 @@ Body:
       .@n = isequipped(62301) + isequipped(62302) + isequipped(62303);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62301) && !isequipped(62302)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62301,62303,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62301,62303,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62301,62303,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693042
+    AegisName: Ridgeclimber_Coat_S2
+    Original: Ridgeclimber_Coat
+    Name: Ridgeclimber Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693043
+    AegisName: Ridgeclimber_Coat_S3
+    Original: Ridgeclimber_Coat
+    Name: Ridgeclimber Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693051
+    AegisName: Ridgeclimber_Cloak_S1
+    Original: Ridgeclimber_Cloak
+    Name: Ridgeclimber Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693052
+    AegisName: Ridgeclimber_Cloak_S2
+    Original: Ridgeclimber_Cloak
+    Name: Ridgeclimber Cloak
+    Type: Armor
+    Buy: 32000
+    Weight: 600
+    Defense: 24
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693061
+    AegisName: Ridgeclimber_Boots_S1
+    Original: Ridgeclimber_Boots
+    Name: Ridgeclimber Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304) && !isequipped(62305)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693062
+    AegisName: Ridgeclimber_Boots_S2
+    Original: Ridgeclimber_Boots
+    Name: Ridgeclimber Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62304) + isequipped(62305) + isequipped(62306);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62304) && !isequipped(62305)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62304,62306,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62304,62306,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62304,62306,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -138871,6 +139500,23 @@ Body:
       bonus bDef,6;
       bonus bMaxHPrate,6;
       bonus2 bSubEle,Ele_Wind,9;
+  - Id: 73600
+    AegisName: Foil_Cloud_Ray_Card
+    Name: Foil Cloud Ray Card
+    Original: Cloud_Ray_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bAgi,3;
+      bonus bFlee,12;
+      bonus bMaxHPrate,5;
+      bonus2 bSubEle,Ele_Water,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -158456,23 +159102,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83160
-    AegisName: Elite_Squall_Strider_Card
-    Name: Elite Squall Strider Card
-    Original: Squall_Strider_Card
-    Type: Card
-    Buy: 17800
-    Weight: 10
-    Locations:
-      Left_Hand: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDef,4;
-      bonus2 bSubEle,Ele_Wind,28;
-      bonus bMaxHPrate,11;
-      bonus2 bResEff,Eff_Stun,7000;
   - Id: 83161
     AegisName: Elite_Frostvein_Mineral_Card
     Name: Elite Frostvein Mineral Card
@@ -163768,6 +164397,23 @@ Body:
       bonus bDef,7;
       bonus bMaxHPrate,7;
       bonus2 bSubEle,Ele_Wind,11;
+  - Id: 83600
+    AegisName: Elite_Cloud_Ray_Card
+    Name: Elite Cloud Ray Card
+    Original: Cloud_Ray_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,4;
+      bonus bFlee,14;
+      bonus bMaxHPrate,6;
+      bonus2 bSubEle,Ele_Water,14;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / 'deploy'))
 
 from stars.build import walk_steps  # noqa: E402
 from test_forge import number, numbers  # noqa: E402
-from test_loose_roots import CLEAR, places  # noqa: E402
+from test_loose_roots import CLEAR, engine, near, places  # noqa: E402
 
 STORM, PEOPLE, ELITES, BLOWS, ACT, TOMBS = (
     (ROOT / f'npc/custom/{name}.txt').read_text(encoding='utf-8')
@@ -24,15 +24,6 @@ STEPS = walk_steps(MAP, (200, 367))
 OWL = 31413
 
 
-def engine(name):
-    return int(re.search(rf'{name} = (\d+);', ENGINE)[1])
-
-
-def near(at, cells):
-    """Whether a player can stand within so many cells of the spot."""
-    return any((at[0] + dx, at[1] + dy) in STEPS for dx in range(-cells, cells + 1) for dy in range(-cells, cells + 1))
-
-
 def tour(cloud):
     return list(zip(numbers(f'.WayX{cloud}', STORM), numbers(f'.WayY{cloud}', STORM), strict=True))
 
@@ -40,8 +31,10 @@ def tour(cloud):
 class CalledTests(unittest.TestCase):
     def test_what_a_player_called_should_be_left_alone_when_a_script_looks_at_what_is_near(self):
         # Tamsin's Bell calls goats that fight for a player. An elite's minions have a master too: the elite.
-        loops = re.findall(r'getareaunits\(BL_MOB.*\n\t+for .*\n(.*getunitdata.*\n(?:.*\n){4})', STORM + PEOPLE)
-        self.assertEqual(len(loops), 3)
+        ridge = (ROOT / 'npc/custom/cloudbreak.txt').read_text(encoding='utf-8')
+        loops = re.findall(r'getareaunits\(BL_MOB.*\n\t+for .*\n(?:.*\n)?(.*getunitdata.*\n(?:.*\n){4})',
+                           STORM + PEOPLE + ridge)
+        self.assertEqual(len(loops), 4)
         for loop in loops:
             with self.subTest(loop):
                 self.assertRegex(loop, r'getunittype\(\.@\w+\[UMOB_MASTERAID\]\) == BL_PC')
@@ -52,7 +45,7 @@ class PlaceTests(unittest.TestCase):
         for name, at in PLACES.items():
             with self.subTest(name):
                 # The posts and the nest are models nobody can stand in.
-                self.assertTrue(near(at, 3 if name == 'Great Nest' else 1))
+                self.assertTrue(near(at, 3 if name == 'Great Nest' else 1, STEPS))
 
     def test_places_should_be_clear_of_the_zones_when_given_every_spawn_box(self):
         boxes = [tuple(map(int, box)) for box in
@@ -87,7 +80,7 @@ class CloudTests(unittest.TestCase):
 
     def test_charge_should_fill_before_the_cloud_leaves_when_somebody_waits_in_its_way(self):
         # Ten seconds under it, while it's over the same spot for its rest and the cells of its reach on both sides.
-        self.assertLess(number('.PicksUp', STORM) * engine('STATIC_MOST'),
+        self.assertLess(number('.PicksUp', STORM) * engine('STATIC_MOST', ENGINE),
                         number('.GoEvery', STORM) / 2 + number('.Reach', STORM))
 
 
@@ -107,12 +100,12 @@ class QuestTests(unittest.TestCase):
 
 class TextTests(unittest.TestCase):
     def test_guide_should_give_the_scripts_numbers_when_called(self):
-        most, adds = engine('STATIC_MOST'), engine('STATIC_ADDS')
+        most, adds = engine('STATIC_MOST', ENGINE), engine('STATIC_ADDS', ENGINE)
         self.assertEqual(most * adds, 100)      # "twice the damage"
         for text in (
                 f'hits {number(".Charged", STORM)}% harder', f'Every {number(".PicksUp", STORM)} seconds under a cloud',
-                f'{adds}% more damage for each', f'jumps to {engine("STATIC_JUMPS")} more monsters within '
-                f'{engine("STATIC_REACH")} cells', f'one every {number(".Loses", STORM)} seconds',
+                f'{adds}% more damage for each', f'jumps to {engine("STATIC_JUMPS", ENGINE)} more monsters within '
+                f'{engine("STATIC_REACH", ENGINE)} cells', f'one every {number(".Loses", STORM)} seconds',
                 f'Lightning strikes every {number(".StrikeEvery", STORM)} seconds',
                 f'It takes {number(".Strikes", STORM)}% of your Max HP',
                 f"and {number('.StrikesMob', STORM)}% of a monster's",

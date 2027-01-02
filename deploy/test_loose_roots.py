@@ -26,6 +26,16 @@ def places(name, text=SCRIPT + ACT):
             if (x, y) != ('1', '1')}
 
 
+def engine(name, header):
+    """A number the map server has in that header's text."""
+    return int(re.search(rf'{name} = (\d+);', header)[1])
+
+
+def near(at, cells, steps):
+    """Whether a player can stand within so many cells of the spot."""
+    return any((at[0] + dx, at[1] + dy) in steps for dx in range(-cells, cells + 1) for dy in range(-cells, cells + 1))
+
+
 def nearest(spots):
     """The steps between the two closest of the spots."""
     return min(max(abs(x - to_x), abs(y - to_y)) for (x, y), (to_x, to_y) in combinations(spots, 2))

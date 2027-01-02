@@ -2,98 +2,14 @@
 //= Optional quests around Skyreach (act5.txt), once per character except the daily bounty, each paying a different mix
 //= of EXP, zeny, gear, shards and potions, scaled up from Act 4's (act4_side.txt). Their text is in
 //= deploy/client/quests.lua, and the Rune Warden's kill is in db/import/quest_db.yml. The Allfather's Hoard gives a
-//= unique once per account (F_QuestReward in acts.txt). The Mountain Guide, the Rimesmith, the Rune-Reader and the
-//= Skald wait by the waypoints of their maps; the Featherwright and the Bounty Board are in Skyreach. Windscar
-//= Heights' quests are in windscar_people.txt.
+//= unique once per account (F_QuestReward in acts.txt). The Rimesmith, the Rune-Reader and the Skald wait by the
+//= waypoints of their maps; the Featherwright and the Bounty Board are in Skyreach. The quests of Windscar Heights are
+//= in windscar_people.txt, and those of Cloudbreak Ridge in cloudbreak_people.txt.
 //=
-//= Buried on the Ridge (Mountain Guide, Cloudbreak Ridge), Rimesmith's Steel (Rimesmith, Rimeholt F1), The Frozen Runes
-//= (Rune-Reader, Rimeholt F3), Wanted: Elites (Bounty Board, daily), Light the Signal Fire (Cloudbreak Ridge), The
-//= Valkyrie's Feathers (Featherwright, Skyreach) and The Allfather's Questions (Skald, Allfather's Temple)
+//= Rimesmith's Steel (Rimesmith, Rimeholt F1), The Frozen Runes (Rune-Reader, Rimeholt F3), Wanted: Elites (Bounty
+//= Board, daily), Light the Signal Fire (Cloudbreak Ridge), The Valkyrie's Feathers (Featherwright, Skyreach) and The
+//= Allfather's Questions (Skald, Allfather's Temple)
 //============================================================
-
-//===== Buried on the Ridge ==================================
-// Four climbers buried by an avalanche on Cloudbreak Ridge, each dug out once per character (bits 0 to 3 of
-// A5Climbers, the number after each snowdrift's #). Digging takes a few seconds standing still, and the noise draws
-// two Storm Harpies.
-
-a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
-	mes "[Mountain Guide]";
-	switch (checkquest(95002)) {
-	case -1:
-		mes "An avalanche came down the ridge last night with my climbing party under it. Four of them. Snow holds " +
-			"air for a while, if you're lucky.";
-		mes "Find the drifts and dig them out. It's slow work, and the harpies come to any noise.";
-		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
-		next;
-		if (select("I'll dig them out:Not now") == 2)
-			close;
-		setquest 95002;
-		mes "[Mountain Guide]";
-		mes "They're buried in " + callfunc("F_PiecesLeft", 95002) + ". Dig with your hands near the top. A shovel " +
-			"can do as much harm as the snow.";
-		close;
-	case 1:
-		.@found = callfunc("F_BitCount", A5Climbers);
-		if (.@found < 4) {
-			mes "You've dug out " + .@found + " of the 4 climbers. Still buried: " + callfunc("F_PiecesLeft", 95002) +
-				".";
-			close;
-		}
-		completequest 95002;
-		mes "All four alive! Cold and cursing, but alive. They chipped in what they carried for you.";
-		getexp 520000, 430000;
-		Zeny += 50000;
-		getitem 60006, 6;	// Shard Dust
-		getitem 60002, 4;	// Growth Shard
-		getitem 60003, 2;	// Ascension Shard
-		close;
-	default:
-		mes "The party's climbing again already. Fools, the lot of them. Thank you.";
-		close;
-	}
-
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == -1 && Power >= 1760";
-	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95002) == 1 && A5Climbers == 15";
-	end;
-}
-
--	script	Snowdrift	-1,{
-	.@bit = atoi(strnpcinfo(2));
-	if (checkquest(95002) != 1 || A5Climbers & 1 << .@bit) {
-		mes "A deep drift of fresh snow, packed hard by the wind.";
-		close;
-	}
-	mes "A deep drift of fresh snow, packed hard by the wind. A gloved hand sticks out of the top.";
-	next;
-	if (select("Dig them out:Leave") == 2)
-		close;
-	close2;
-	progressbar "ffffff", 5;
-	setarray .@who$, "a young climber, blue in the face, who can't stop laughing",
-		"the party's cook, still holding the pot", "a guide's apprentice, who swears she heard you coming",
-		"an old climber, who says this is his fourth avalanche";
-	A5Climbers |= 1 << .@bit;
-	questinfo_refresh;	// the Mountain Guide's marker, on the same map
-	dispbottom "You dig out " + .@who$[.@bit] + ". Climbers found: " + callfunc("F_BitCount", A5Climbers) + " of 4.";
-	if (A5Climbers != 15)
-		dispbottom "Still buried: " + callfunc("F_PiecesLeft", 95002) + ".";
-	getmapxy(.@map$, .@x, .@y, BL_NPC);
-	areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31034, 2;	// Storm Harpy
-	end;
-
-OnInit:
-	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
-	if (strnpcinfo(2) != "")
-		questinfo QTYPE_CLICKME, QMARK_PURPLE,
-			"checkquest(95002) == 1 && !(A5Climbers & " + (1 << atoi(strnpcinfo(2))) + ")";
-	end;
-}
-
-a5_fild02,308,200,4	duplicate(Snowdrift)	Snowdrift#0	4_ENERGY_WHITE
-a5_fild02,250,306,4	duplicate(Snowdrift)	Snowdrift#1	4_ENERGY_WHITE
-a5_fild02,200,112,4	duplicate(Snowdrift)	Snowdrift#2	4_ENERGY_WHITE
-a5_fild02,154,283,4	duplicate(Snowdrift)	Snowdrift#3	4_ENERGY_WHITE
 
 //===== Rimesmith's Steel ====================================
 

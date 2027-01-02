@@ -7956,6 +7956,63 @@ if (!@runnersdrum) {
 	callfunc "F_UniquePull", .@px, .@py, 6, 5, .@px, .@py;
 	specialeffect2 EF_LIGHTSPHERE;
 }'''),
+    # Cloudbreak Ridge (npc/custom/cloudbreak_people.txt): Kestrel gives the goggles for Crest and Feather and Mira the
+    # charm for Pearl Diver. Hale makes the boots from what the Squall Strider leaves, and the cloak from Stormwing's
+    # quills. The Cloud Rays drop the whip.
+    Unique(61855, "Kestrel's Goggles", 2203, 88, [], 'One lens for the bird, and one for the second before.', [
+        ('DEX +4, LUK +3', 'bonus bDex,4; bonus bLuk,3;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('Each kill has a 20% chance to sharpen your eyes for 8 seconds: Critical +30, DEX +15', None),
+    ], [(7, 12, 24), (18, 30, 60), (24, 11, 22)],
+        kill='''if (rand(100) < 20) {
+	bonus_script "{ bonus bCritical,30; bonus bDex,15; }", 8, 1|8|1024, 1;
+	specialeffect2 EF_CONCENTRATION;
+}''', exclusive=True, look=2224),
+    Unique(61856, "Mira's Diving Charm", 2613, 88, [], 'Hold your breath. Count to ten. Nobody is looking.', [
+        ('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;'),
+        ('Max HP +6%', 'bonus bMaxHPrate,6;'),
+        ('When hit below 30% HP, cloud closes around you for 5 seconds, at most once a minute: nothing but a boss sees '
+         'you from farther than 2 cells, until you hit something',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (21, 10, 16)],
+        event='''if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @divecharm) {
+	@divecharm = gettimetick(2) + 60;
+	sc_end SC_FOGGED;
+	sc_start SC_FOGGED, 5000, 0, 10000, SCSTART_NOAVOID;
+	specialeffect2 EF_BUBBLE;
+	showscript "Under!", getcharid(3);
+}''', exclusive=True, look=6588),
+    Unique(61857, 'Squallrunners', 2401, 89, [], 'The ground hisses a little, a step behind you.', [
+        ('AGI +4, STR +2', 'bonus bAgi,4; bonus bStr,2;'),
+        ('Movement speed +15%', 'bonus bSpeedRate,15;'),
+        ('Kills have a 20% chance to leave a crackling puddle: it casts Lightning Bolt Lv 7 on up to 3 monsters '
+         'nearby, and every monster within 3 cells moves at half speed for 4 seconds', None),
+    ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        kill='''if (rand(100) < 20) {
+	callfunc "F_UniqueAreaCast", "MG_LIGHTNINGBOLT", 7, .@x, .@y, 3, 3, killedgid;
+	.@wet = callfunc("F_UniqueFoes", .@x, .@y, 3, 20, false, .@in, killedgid);
+	for (.@w = 0; .@w < .@wet; .@w++)
+		sc_start SC_SLOWDOWN, 4000, 100, 10000, SCSTART_NOAVOID, .@in[.@w];
+}''', exclusive=True, look=22132),
+    Unique(61858, 'Stingtail', 1954, 88, [], 'It lies still until somebody puts a foot down.', [
+        ('DEX +4, AGI +3', 'bonus bDex,4; bonus bAgi,3;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Damage against Wind and Fire monsters +10%', 'bonus2 bAddEle,Ele_Wind,10; bonus2 bAddEle,Ele_Fire,10;'),
+        ('Attacks have a 16% chance to cast Slinging Arrow Lv 10 on the target',
+         'bonus3 bAutoSpell,"DC_THROWARROW",10,160;'),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)], exclusive=True, stats={'Attack': 155}, look=1958),
+    Unique(61859, 'The Long Breath', 2501, 89, [], 'It goes out, and it goes out, and then it comes back in.', [
+        ('AGI +3, INT +3', 'bonus bAgi,3; bonus bInt,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Wind attacks -10%', 'bonus2 bSubEle,Ele_Wind,10;'),
+        ('When you are hit, there is a 10% chance that wings beat around you: up to 5 monsters within 3 cells are '
+         'stunned for 2 seconds', 'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, false, .@near);
+for (.@i = 0; .@i < .@n; .@i++)
+	sc_start SC_STUN, 2000, 0, 10000, SCSTART_NONE, .@near[.@i];
+specialeffect2 EF_WIND;''', exclusive=True, look=2580),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8608,6 +8665,20 @@ if (.@up)
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Wind monsters +12%', 'bonus2 bAddEle,Ele_Wind,12; bonus2 bMagicAddEle,Ele_Wind,12;'),
             ('You pick up Static twice as fast under a thundercloud', None)],
+    }, jobs='nonovice', crafted=True),
+    # Hale makes it from what Cloudbreak Ridge's monsters and its cloud leave (npc/custom/cloudbreak_people.txt).
+    Set('Ridgeclimber', 88, [
+        Piece(62304, 'Ridgeclimber Coat', 2322, 'Buried four times, and dug up four times.',
+              [('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;')], look=15378),
+        Piece(62305, 'Ridgeclimber Cloak', 2505, 'Snow slides off it. Most things do.',
+              [('Damage taken from Water attacks -8%', 'bonus2 bSubEle,Ele_Water,8;')], look=20935),
+        Piece(62306, 'Ridgeclimber Boots', 2405, 'Nails in the soles, and not one of them loose.',
+              [('AGI +3, DEX +3', 'bonus bAgi,3; bonus bDex,3;')], look=22199),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Brute monsters +12%', 'bonus2 bAddRace,RC_Brute,12; bonus2 bMagicAddRace,RC_Brute,12;'),
+            ("The cloud on Cloudbreak Ridge doesn't slow you down", None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

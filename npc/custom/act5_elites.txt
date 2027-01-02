@@ -6,8 +6,8 @@
 
 -	script	Stormborn	-1,{
 OnInit:
-	setarray $@BornMaps$, "a5_fild01";
-	setarray $@BornGoods, 60905;	// Storm-Gray Feather
+	setarray $@BornMaps$, "a5_fild01", "a5_fild02";
+	setarray $@BornGoods, 60905, 60166;	// Storm-Gray Feather, Stormquill
 	$@BornEvery = 25;
 	$@BornReach = 4;
 	$@BornHurts = 14;

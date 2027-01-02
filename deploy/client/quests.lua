@@ -2375,14 +2375,58 @@ QuestInfoList[95036] = {
 	Summary = "Windscar Heights"
 }
 
--- Act 5's side quests (npc/custom/act5_side.txt)
+-- Cloudbreak Ridge (npc/custom/cloudbreak_people.txt)
 QuestInfoList[95002] = {
-	Title = "Buried on the Ridge",
+	Title = "The Shed Feather: Buried on the Ridge",
 	Description = {
-		"An avalanche buried the Mountain Guide's four climbers on Cloudbreak Ridge. Find the snowdrifts, dig each climber out, then return to the Mountain Guide."
+		"An avalanche buried the Mountain Guide's four climbers on Cloudbreak Ridge. The snowdrifts are marked on your minimap. Dig each climber out, which takes 5 seconds and brings two Thunderbeaks. Then return to the Mountain Guide (343, 135)."
 	},
 	Summary = "Cloudbreak Ridge"
 }
+QuestInfoList[95037] = {
+	Title = "The Shed Feather: Out of Sight",
+	Description = {
+		"Storm Eyes sit in the stones in the north of Cloudbreak Ridge. Let one get after you, and then lose it in the cloud. It can't see you in there from farther than 2 cells, unless you hit something. Do that with 3 different Storm Eyes. If there's no cloud, ring a Fog Bell (212, 208 or 103, 270). Then return to Hale (95, 264)."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95038] = {
+	Title = "The Shed Feather: A Peace Offering",
+	Description = {
+		"Pick up 3 Cloudpearls on Cloudbreak Ridge. They lie on the inner ledges for a minute after the cloud goes out, marked on your minimap. A Fog Bell (212, 208 or 103, 270) calls the cloud. Lay them in the Roc's Eyrie (200, 330), and then defeat Stormwing. If she isn't there, lift her egg. Then return to Hale (95, 264)."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95039] = {
+	Title = "The Shed Feather: What Hurt Her",
+	Description = {
+		"Look at three places in Stormwing's nest on Cloudbreak Ridge: where she came in, where she lies, and where she scratches. They're marked on your minimap. Then return to Hale (95, 264)."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95040] = {
+	Title = "Crest and Feather",
+	Description = {
+		"Hit a Thunderbeak while its crest is up, 6 times. When one that's after you raises its crest, there's a mark under your feet for a second. They're all over Cloudbreak Ridge. Then return to Kestrel (336, 124)."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95041] = {
+	Title = "Pearl Diver",
+	Description = {
+		"Hold 10 Cloudpearls at the same time. They lie on the inner ledges of Cloudbreak Ridge for a minute after the cloud goes out, marked on your minimap. A Fog Bell (212, 208 or 103, 270) calls the cloud. A Cloud Ray's sting knocks one out of your hand. Then return to Mira (112, 274). You keep the pearls."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+QuestInfoList[95042] = {
+	Title = "The Strider's Path",
+	Description = {
+		"Walk around the southwest terrace of Cloudbreak Ridge past Hale's 8 flags, one after the other. The next one is marked on your minimap. If you step in one of the Squall Strider's puddles, you're back at the last flag. If the Strider isn't there, touch a flag. Then return to Hale (95, 264)."
+	},
+	Summary = "Cloudbreak Ridge"
+}
+
+-- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95003] = {
 	Title = "Rimesmith's Steel",
 	Description = {
@@ -4313,6 +4357,16 @@ QuestInfoList[97142] = {
 		"- Bram: \"I saw what took Odda. It carried her like a crumb. My lamp's going out.\""
 	},
 	Summary = "Rotwood Den"
+}
+QuestInfoList[97143] = {
+	Title = "Notes: What Hurt Stormwing",
+	Description = {
+		"What you found in the Roc's Eyrie.",
+		"- Where she came in: \"Four grooves in the rock, as deep as your arm. Stormwing has three claws.\"",
+		"- Where she lies: \"Green scales, caught in her down. They're no bigger than a coin, and there are hundreds.\"",
+		"- Where she scratches: \"One gold scale, as wide as a shield. It's still warm.\""
+	},
+	Summary = "Cloudbreak Ridge"
 }
 QuestInfoList[97007] = {
 	Title = "Where Next: The Glassfall",

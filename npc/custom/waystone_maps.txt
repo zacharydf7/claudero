@@ -25,7 +25,7 @@ OnInit:
 	setarray $@WayCatMob3, 1986, 31528, 31527, 1989, 1311, 1992, 1306, 1993, 31510, 1310;
 	setarray $@WayCatMob4, 31538, 31526, 1988, 2015, 31495, 31492, 1780, 1995, 1781, 1410;
 	setarray $@WayCatMob5, 31529, 1987, 1300, 1305, 1303, 1999, 1293, 1304, 31508, 31515;
-	setarray $@WayCatMob6, 31546, 31544, 31532, 31541, 31533, 31535, 31531, 1206, 1216, 1406;
+	setarray $@WayCatMob6, 31546, 31544, 31532, 31541, 31533, 31535, 31531, 1206, 31095, 1216;
 	setarray $@WayCatMob7, 31545, 1867, 1837, 1753, 1752, 1838, 1773, 31523, 1869, 1208;
 	setarray $@WayCatMob8, 1652, 1656, 1654, 1655, 1657, 1653, 1769, 1770, 1772, 1771;
 	setarray $@WayCatMob9, 1371, 31045, 31044, 31393, 31026;
@@ -38,7 +38,7 @@ OnInit:
 	setarray $@WayCatMob16, 1653, 31528, 31538, 31526, 1987, 1305, 1999, 1304, 1988, 2015;
 	setarray $@WayCatMob17, 1655, 1992, 1371, 31049, 31045, 31393, 31390, 31026, 1246;
 	setarray $@WayCatMob18, 1867, 1753, 1752, 1219, 1773, 1374, 1370, 1632, 1974, 1292;
-	setarray $@WayCatMob19, 1657, 1869, 1693, 31496, 31491, 31051, 1143, 1620, 31380, 31025;
+	setarray $@WayCatMob19, 1657, 1869, 1693, 31496, 31491, 31051, 1143, 1620, 31381, 31380;
 	setarray $@WayCatMob20, 1290, 31534, 31530, 1864, 1865, 31523, 1291, 1682, 31522, 31521;
 	end;
 }
@@ -48,8 +48,8 @@ function	script	F_WayMap	{
 	switch (getarg(0)) {
 	case 1:	// Waystone: Gallows Heath
 		'Map$ = "ws_heath";
-		setarray 'Mobs, 31022, 31340, 31341, 31342, 31343, 31023;
-		setarray 'WaveMob, 31022, 31340, 31341, 31342, 31340, 31341, 31022, 31023;
+		setarray 'Mobs, 31341, 31343, 31022, 31342, 31023;
+		setarray 'WaveMob, 31341, 31343, 31022, 31342, 31343, 31022, 31341, 31023;
 		'BossId = 31030;	// Headless Rider
 		'HellBossId = 1373;	// Lord of the Dead
 		'BossX = 327;
@@ -60,8 +60,8 @@ function	script	F_WayMap	{
 		break;
 	case 2:	// Waystone: Ashen Cathedral
 		'Map$ = "ws_abbey";
-		setarray 'Mobs, 31362, 31363, 31025, 31361;
-		setarray 'WaveMob, 31362, 31363, 31025, 31361, 31363, 31025, 31362, 31363;
+		setarray 'Mobs, 31362, 31363, 31364, 31080;
+		setarray 'WaveMob, 31362, 31363, 31364, 31080, 31363, 31364, 31362, 31364;
 		'BossId = 31031;	// Ash Bishop
 		'HellBossId = 1039;	// Baphomet
 		'BossX = 147;
@@ -72,8 +72,8 @@ function	script	F_WayMap	{
 		break;
 	case 3:	// Waystone: Damned City
 		'Map$ = "ws_damned";
-		setarray 'Mobs, 31028, 31368, 31366, 31026;
-		setarray 'WaveMob, 31028, 31368, 31366, 31026, 31368, 31366, 31028, 31368;
+		setarray 'Mobs, 31813, 31368, 31370, 31814;
+		setarray 'WaveMob, 31813, 31368, 31370, 31814, 31368, 31370, 31813, 31370;
 		'BossId = 31408;	// Painted Duchess
 		'HellBossId = 1630;	// White Lady
 		'BossX = 64;
@@ -84,8 +84,8 @@ function	script	F_WayMap	{
 		break;
 	case 4:	// Waystone: Cloudbreak Ridge
 		'Map$ = "ws_cloud";
-		setarray 'Mobs, 31382, 31383, 31035, 31036;
-		setarray 'WaveMob, 31382, 31383, 31035, 31036, 31383, 31035, 31382, 31382;
+		setarray 'Mobs, 31382, 31383, 31384, 31095;
+		setarray 'WaveMob, 31382, 31383, 31384, 31095, 31383, 31384, 31382, 31384;
 		'BossId = 31052;	// Stormwing
 		'HellBossId = 1059;	// Mistress
 		'BossX = 157;

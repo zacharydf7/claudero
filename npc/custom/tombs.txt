@@ -220,9 +220,9 @@ OnInit:
 	setarray .Cost31033, 60165, 10;	// Pale King
 	// a5_fild01: Storm-Gray Feather
 	setarray .Cost31413, 60905, 10;	// Thunderhead Owl
-	// a5_fild02: Stormquill, Cliffstone Chip
-	setarray .Cost31414, 60166, 15;	// Squall Strider
-	setarray .Cost31052, 60167, 15;	// Stormwing
+	// a5_fild02: Cloud Ray Veil, Stormquill
+	setarray .Cost31414, 60911, 10;	// Squall Strider
+	setarray .Cost31052, 60166, 15;	// Stormwing
 	// a5_wyrm01: Hatchling Tooth
 	setarray .Cost31418, 60172, 10;	// Greenscale Broodmother
 	// a5_wyrm02: Goldscale Pearl, Hatchling Tooth

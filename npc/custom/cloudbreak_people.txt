@@ -1,0 +1,758 @@
+//===== Cloudbreak Ridge's people ============================
+//= Who's on Cloudbreak Ridge (a5_fild02, #347), and what they want. What the map itself does is in cloudbreak.txt.
+//= - The Shed Feather, which follows Above the Storm (windscar_people.txt): the Mountain Guide's Buried on the Ridge
+//=   (95002), and then Hale's Out of Sight (95037), A Peace Offering (95038) and What Hurt Her (95039).
+//= - Kestrel: Crest and Feather (95040). Mira: Pearl Diver (95041). Hale: The Strider's Path (95042), and his crafting.
+//= - The Fog Bells, the Cloudpearls and the Roc's Eyrie.
+//= #RidgeLegacy has a bit for each that's been finished: 1, 2, 4 and 8 for the story.
+//============================================================
+
+//===== The Mountain Guide ===================================
+// Buried on the Ridge. Four climbers buried by an avalanche, each dug out once per character (bits 0 to 3 of
+// A5Climbers, the number after each snowdrift's #). Digging takes a few seconds standing still, and the noise draws two
+// Thunderbeaks.
+a5_fild02,343,135,4	script	Mountain Guide	4_M_04,{
+	mes "[Mountain Guide]";
+	switch (checkquest(95002)) {
+	case -1:
+		mes "An avalanche came down the ridge last night with my climbing party under it. Four of them. Snow holds " +
+			"air for a while, if you're lucky.";
+		mes "Find the drifts and dig them out. It's slow work, and the Thunderbeaks come to any noise.";
+		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
+		next;
+		if (select("I'll dig them out:Not now") == 2)
+			close;
+		setquest 95002;
+		mes "[Mountain Guide]";
+		mes "They're buried in " + callfunc("F_PiecesLeft", 95002) + ". Dig with your hands near the top. A shovel " +
+			"can do as much harm as the snow.";
+		close;
+	case 1:
+		.@found = callfunc("F_BitCount", A5Climbers);
+		if (.@found < 4) {
+			mes "You've dug out " + .@found + " of the 4 climbers. Still buried: " + callfunc("F_PiecesLeft", 95002) +
+				".";
+			close;
+		}
+		if (!checkweight(60006, 6, 60002, 4, 60003, 2)) {
+			mes "They chipped in what they carried for you, and you have nowhere to put it. Make some room and come " +
+				"back.";
+			close;
+		}
+		completequest 95002;
+		mes "All four alive! Cold and cursing, but alive. They chipped in what they carried for you.";
+		getexp 520000, 430000;
+		Zeny += 50000;
+		getitem 60006, 6;	// Shard Dust
+		getitem 60002, 4;	// Growth Shard
+		getitem 60003, 2;	// Ascension Shard
+		questinfo_refresh;
+		next;
+		mes "[Mountain Guide]";
+		mes "Three of them are at my fire. ^0000FFHale^000000 isn't. He sat up, asked which way the wind was, and " +
+			"went off along the south islands to the western camp.";
+		mes "He says he saw something up there, before the snow came. He won't tell me. He said to send " +
+			"^0000FFwhoever dug^000000.";
+		close;
+	default:
+		if (checkquest(95037) == -1)
+			mes "Hale's at the ^0000FFwestern camp^000000, by the fire. He's asking for you. He doesn't ask for " +
+				"people.";
+		else
+			mes "The party's climbing again already. Fools, the lot of them. Thank you.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == -1 && Power >= 1760";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95002) == 1 && A5Climbers == 15";
+	end;
+}
+
+-	script	Snowdrift	-1,{
+	.@bit = atoi(strnpcinfo(2));
+	if (checkquest(95002) != 1 || A5Climbers & 1 << .@bit) {
+		mes "A deep drift of fresh snow, packed hard by the wind.";
+		close;
+	}
+	mes "A deep drift of fresh snow, packed hard by the wind. A gloved hand sticks out of the top.";
+	next;
+	if (select("Dig them out:Leave") == 2)
+		close;
+	close2;
+	progressbar "ffffff", 5;
+	setarray .@who$, "a young climber, blue in the face, who can't stop laughing",
+		"the party's cook, still holding the pot", "a guide's apprentice, who swears she heard you coming",
+		"an old climber, who says this is his fourth avalanche";
+	A5Climbers |= 1 << .@bit;
+	questinfo_refresh;	// the Mountain Guide's marker, on the same map
+	if (.@bit == 3)
+		cloakoffnpcself "Hale";
+	dispbottom "You dig out " + .@who$[.@bit] + ". Climbers found: " + callfunc("F_BitCount", A5Climbers) + " of 4.";
+	if (A5Climbers != 15)
+		dispbottom "Still buried: " + callfunc("F_PiecesLeft", 95002) + ".";
+	getmapxy(.@map$, .@x, .@y, BL_NPC);
+	areamonster .@map$, .@x - 4, .@y - 4, .@x + 4, .@y + 4, "--ja--", 31383, 2;	// Thunderbeak
+	end;
+
+OnInit:
+	// A mark over each one still to find while the quest is active (the template itself has no place on a map).
+	if (strnpcinfo(2) != "")
+		questinfo QTYPE_CLICKME, QMARK_PURPLE,
+			"checkquest(95002) == 1 && !(A5Climbers & " + (1 << atoi(strnpcinfo(2))) + ")";
+	end;
+}
+
+a5_fild02,308,200,4	duplicate(Snowdrift)	Snowdrift#0	4_ENERGY_WHITE
+a5_fild02,250,306,4	duplicate(Snowdrift)	Snowdrift#1	4_ENERGY_WHITE
+a5_fild02,200,112,4	duplicate(Snowdrift)	Snowdrift#2	4_ENERGY_WHITE
+a5_fild02,154,283,4	duplicate(Snowdrift)	Snowdrift#3	4_ENERGY_WHITE
+
+//===== Hale =================================================
+// The old climber. A5Unseen counts the Storm Eyes that lost somebody, A5Offer is 1 once the pearls are in the nest and
+// 2 once Stormwing has been beaten, and A5Hurt has a bit for each thing found in the nest. A5Path is how many flags of
+// the Strider's path somebody has passed. Nobody sees him here before they've dug him out of the last snowdrift.
+a5_fild02,95,264,5	script	Hale	4_M_SEAMAN,{
+	if (checkquest(95002) != 2 && !(A5Climbers & 8))	// still in the snow, and nobody sees him here
+		end;
+	mes "[Hale]";
+	if (checkquest(95037) == 1 && A5Unseen >= 3)
+		callsub S_Unseen;
+	if (checkquest(95038) == 1 && A5Offer == 2)
+		callsub S_Refused;
+	if (checkquest(95039) == 1 && A5Hurt == 7)
+		callsub S_Hurt;
+	if (checkquest(95042) == 1 && A5Path >= 8)
+		callsub S_Walked;
+	if (checkquest(95002) != 2) {
+		mes "^777777An old man sits by the fire with snow in his beard. He's looking at the sky, not at you.^000000";
+		mes "You're the one who dug. When you have all four of us, tell the ^0000FFguide^000000 by the eastern " +
+			"bridge. He worries. Then come back. I've got something to tell you.";
+		.@story$ = .@path$ = "";
+	} else {
+		if (checkquest(95039) == 2)
+			mes "Still coming up, and still going out. I've started sleeping through it. That's how you know you " +
+				"live somewhere.";
+		else
+			mes "You're the one with the hands. I was counting, under there. I'd gotten to ^0000FFfour " +
+				"thousand^000000.";
+		.@story$ = checkquest(95039) == 2 ? "" : checkquest(95037) == -1 ? "What did you see up there?" :
+			"The Shed Feather";
+		.@path$ = checkquest(95042) == 2 ? "" : checkquest(95042) == -1 ? "What's that bird in the south?" :
+			"The Strider's Path";
+	}
+	switch (select(.@story$, .@path$, "What can you make me?", "Tell me about the cloud", "Leave")) {
+	case 1:
+		mes "[Hale]";
+		if (checkquest(95037) == -1)
+			callsub S_Eyes;
+		if (checkquest(95037) == 1) {
+			mes "Let a ^0000FFStorm Eye^000000 get after you, and then walk into the cloud and keep your hands " +
+				"still. If it loses you, that's one. Three different ones.";
+			mes "If there's no cloud, ring the ^0000FFFog Bell^000000, here or on the Needle.";
+			mes "^777777(Storm Eyes that lost you: " + A5Unseen + " of 3.)^000000";
+			close;
+		}
+		if (checkquest(95038) == -1)
+			callsub S_Pearls;
+		if (checkquest(95038) == 1) {
+			if (!A5Offer)
+				mes "Three ^0000FFCloudpearls^000000. They lie on the inner ledges when the cloud goes out, and they " +
+					"don't last. Then up to her ^0000FFnest^000000 with them, in the north.";
+			else
+				mes "She didn't want them? Then she'll want ^0000FFyou^000000. Finish it. If she isn't there, lift " +
+					"the egg. No mother stays away from that.";
+			close;
+		}
+		if (checkquest(95039) == -1)
+			callsub S_Look;
+		mes "Three places in her nest. Where she ^0000FFcame in^000000, where she ^0000FFlies^000000, and where she " +
+			"^0000FFscratches^000000. Look close. Your eyes are younger.";
+		mes "^777777(Found: " + callfunc("F_BitCount", A5Hurt) + " of 3.)^000000";
+		close;
+	case 2:
+		mes "[Hale]";
+		if (checkquest(95042) == -1)
+			callsub S_Path;
+		mes "Eight flags, around the terrace south of here, in order. Yours is the one on your map. You've passed " +
+			"^0000FF" + A5Path + "^000000.";
+		mes "Keep out of its ^0000FFpuddles^000000. And if there's no bird, touch a flag. It can't stand anybody " +
+			"touching them.";
+		close;
+	case 3:
+		mes "[Hale]";
+		mes "Rope, hide, and whatever fell off something bigger. I've been buried four times, and I've never lost a " +
+			"glove. That's the quality you're getting.";
+		next;
+		.@g = callfunc("F_TradeFor", "Hale", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Hale]";
+		mes "There. Get it wet before you trust it. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		mes "[Hale]";
+		mes "It's gone for a little over three minutes. Then the ridge rumbles, and fifteen seconds later you're " +
+			"standing in it, for a ^0000FFminute and a half^000000. All the ledges around the middle, and the long " +
+			"bridges.";
+		mes "You're slow in it. But nothing except the big ones sees you from more than ^0000FFtwo steps^000000 " +
+			"off, as long as you don't hit anything.";
+		next;
+		mes "[Hale]";
+		mes "The ^0000FFCloud Rays^000000 like it. They lie down in it and wait for feet. When there's a ripple " +
+			"under you, step off it. You get a few seconds' peace, and then there's another.";
+		mes "And when it goes, it leaves ^0000FFCloudpearls^000000. They melt in a minute.";
+		close;
+	default:
+		close;
+	}
+
+// The story's parts, and what each of them leads to
+S_Eyes:
+	mes "Forty years I've been going up and down this ridge. It's fallen on me four times, and it never once fell on " +
+		"anybody ^0000FFelse^000000. Until she came.";
+	mes "^0000FFStormwing.^000000 I got right up to her nest, the night before the snow. She isn't hunting. She's " +
+		"lying on her side. There's ^0000FFblood^000000 in the nest, and it's hers.";
+	if (checkquest(95033) == 2)
+		mes "^777777You tell him about the feather on the Heights.^000000 In an ^0000FFowl's^000000 nest? Then she " +
+			"was losing them all the way here.";
+	next;
+	mes "[Hale]";
+	mes "You've seen the cloud come up. That isn't weather. That's her, ^0000FFbreathing out^000000. Nobody breathes " +
+		"like that who's well.";
+	mes "Somebody ought to look at that side of hers. But the ^0000FFStorm Eyes^000000 sit in the stones and stare " +
+		"at the path all day, and I can't run anymore. I think they ^0000FFcan't see into the cloud^000000. I think.";
+	next;
+	mes "[Hale]";
+	mes "So let one get after you, and walk into the cloud when it's up. If it loses you, it would have lost me. " +
+		"^0000FFThree of them^000000, so I know it wasn't luck.";
+	mes "If you don't want to wait for the cloud, there's a bell here, and one on the Needle. She can't stand them. " +
+		"She ^0000FFsighs^000000.";
+	mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
+	next;
+	if (select("I'll let them look for me:Not now") == 2)
+		close;
+	A5Unseen = 0;
+	@eyes$ = @lost$ = "";
+	setquest 95037;
+	questinfo_refresh;
+	mes "[Hale]";
+	mes "They're in the ^0000FFstones in the north^000000, below her nest and east of it. And don't hit anything in " +
+		"there. That's how they find you again.";
+	close;
+
+S_Unseen:
+	completequest 95037;
+	getexp 500000, 410000;
+	questinfo_refresh;
+	mes "Three! And they just sat there and blinked. ^777777He laughs until he coughs.^000000 Forty years I've been " +
+		"^0000FFhiding behind rocks^000000.";
+	next;
+	mes "[Hale]";
+	callsub S_Pearls;
+
+S_Pearls:
+	mes "You don't walk up to somebody that size with empty hands. When her breath goes out again, some of it stays " +
+		"on the ledges. It turns ^0000FFhard^000000. Cloudpearls, they call them down in Skyreach, and they pay for " +
+		"them.";
+	mes "I think she'd like them back.";
+	next;
+	mes "[Hale]";
+	mes "^0000FFThree^000000 of them, and lay them in her nest. Gently. If she lets you, have a look at that side of " +
+		"hers.";
+	next;
+	if (select("I'll take her pearls:Not now") == 2)
+		close;
+	A5Offer = 0;
+	setquest 95038;
+	questinfo_refresh;
+	mes "[Hale]";
+	mes "And if she doesn't let you, ^0000FFrun^000000. I won't think less of you. I ran.";
+	close;
+
+S_Refused:
+	completequest 95038;
+	getexp 560000, 470000;
+	questinfo_refresh;
+	mes "I saw it from here. She picked it up, and she dropped it over the edge. And then she came apart, like " +
+		"^0000FFweather^000000.";
+	mes "^777777Behind you the ridge rumbles. The cloud's coming up.^000000";
+	next;
+	mes "[Hale]";
+	mes "You hear that? Then she isn't dead. You can't ^0000FFkill^000000 weather. She'll be back in her nest before " +
+		"my soup's hot, and she'll be just as sore.";
+	next;
+	mes "[Hale]";
+	callsub S_Look;
+
+S_Look:
+	mes "Her nest's empty for a bit. And whatever hurt her left something in it. Something always does.";
+	mes "Look where she ^0000FFcame in^000000, where she ^0000FFlies^000000, and where she ^0000FFscratches^000000. " +
+		"Then come and tell me. I have an idea, and I'd like to be wrong.";
+	next;
+	if (select("I'll look at her nest:Not now") == 2)
+		close;
+	A5Hurt = 0;
+	setquest 95039;
+	questinfo_refresh;
+	mes "[Hale]";
+	mes "If she's in, don't mind her. She'll mind you.";
+	close;
+
+S_Hurt:
+	mes "Four claws. ^777777He holds up his hand, and folds down his thumb, and looks at it for a while.^000000 " +
+		"She's only got ^0000FFthree^000000.";
+	mes "And green scales, a whole nest's worth, all of them little. And one that's ^0000FFgold^000000, and still " +
+		"warm.";
+	next;
+	mes "[Hale]";
+	mes "There's a hole in the northwest of the ridge, with stairs going down. We used to call that place the " +
+		"^0000FFRoost^000000. Do you know why? She ^0000FFslept^000000 down there. Every winter, as long as I've " +
+		"been climbing.";
+	mes "It's the ^0000FFWyrm's^000000 Roost now. I thought that was only a name.";
+	next;
+	mes "[Hale]";
+	mes "She didn't come up here to nest. She was ^0000FFthrown out^000000. She's lying on a rock in the wind, with " +
+		"a hole in her side, looking at her own front door.";
+	mes "I'd go down and look. But I'm old, and I've been buried once this week. Take something for the road.";
+	next;
+	if (!callfunc("F_QuestRoom")) {
+		mes "[Hale]";
+		mes "You're carrying too much to take it. Make some room and come back.";
+		close;
+	}
+	if (!callfunc("F_QuestChoice", 95039, 80, 90))
+		close;
+	completequest 95039;
+	callfunc "F_ClueNotes", 97143, false;
+	getexp 600000, 500000;
+	callfunc "F_AreaLegacy", "#RidgeLegacy", 8, 600, "The Shed Feather";
+	questinfo_refresh;
+	close;
+
+S_Path:
+	mes "The ^0000FFSquall Strider^000000. Legs like ladders. It runs around that terrace all day, the same loop, " +
+		"and everywhere it steps it leaves a puddle that ^0000FFbites^000000.";
+	mes "I put flags around it, when I was young. ^0000FFEight.^000000 I wanted to walk the whole loop behind it, " +
+		"and never step in one. I got to five.";
+	next;
+	mes "[Hale]";
+	mes "I don't want anything for it. I'd only like to know if it ^0000FFcan^000000 be done.";
+	mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
+	next;
+	if (select("I'll walk it:Not now") == 2)
+		close;
+	A5Path = 0;
+	setquest 95042;
+	callfunc "F_RidgeMarks";
+	questinfo_refresh;
+	mes "[Hale]";
+	mes "One flag after the other. Step in a puddle, and you go back to the last one. And leave the bird alone. If " +
+		"you hit it, it stops running, and then it isn't a walk.";
+	close;
+
+S_Walked:
+	if (!checkweight(60023, 1)) {
+		mes "You've done it, and you have nowhere to put what I owe you for it. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95042, "#RidgeLegacy", 4, 100, "The Strider's Path";
+	achievementcomplete 290037;	// Ridgewalker
+	getexp 400000, 330000;
+	getitem 60023, 1;	// Silver Key
+	questinfo_refresh;
+	mes "All ^0000FFeight^000000. I was watching. I didn't breathe, either. ^777777He takes his hat off, and puts it " +
+		"back on.^000000";
+	mes "So it can be done. Good. I can stop thinking about it.";
+	mes "^777777(You can wear the title Ridgewalker.)^000000";
+	close;
+
+OnInit:
+	// Squallrunners, The Long Breath and the Ridgeclimber set
+	setarray .Gear, 61857, 61859, 62304, 62305, 62306;
+	setarray .Recipe$, "60913 10 60166 25 60167 15", "60914 8 60166 25 60912 6", "60167 40 60911 20 60912 4",
+		"60911 30 60168 20 60912 4", "60166 40 60167 20 60912 4";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95002) == 2 && checkquest(95037) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95037) == 2 && checkquest(95038) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95038) == 2 && checkquest(95039) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95002) == 2 && checkquest(95042) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95037) == 1 && A5Unseen >= 3";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95038) == 1 && A5Offer == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95039) == 1 && A5Hurt == 7";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95042) == 1 && A5Path >= 8";
+	end;
+}
+
+// The Strider's Path: Hale's flags. Touching one calls the Strider, if it isn't there.
+a5_fild02,108,146,4	script	Hale's Flag#cb0	1_FLAG_LION,{
+	callfunc "F_CallBoss", 31414, 108, 146, checkquest(95042) == 1 && A5Path < 8, "^777777A stick, with a rag on it " +
+		"that was red once. Something has been chewing on it.^000000",
+		"The Squall Strider comes back if you touch one of Hale's flags.", "Shake the flag", true;
+}
+a5_fild02,102,127,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb1	1_FLAG_LION
+a5_fild02,82,122,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb2	1_FLAG_LION
+a5_fild02,64,127,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb3	1_FLAG_LION
+a5_fild02,60,139,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb4	1_FLAG_LION
+a5_fild02,57,155,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb5	1_FLAG_LION
+a5_fild02,69,165,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb6	1_FLAG_LION
+a5_fild02,88,163,4	duplicate(Hale's Flag#cb0)	Hale's Flag#cb7	1_FLAG_LION
+
+//===== The Roc's Eyrie ======================================
+// Her nest. The Seer's quest (90401, act5_quests.txt) and A Peace Offering call Stormwing here, and the pearls go in
+// it.
+a5_fild02,200,330,4	script	Roc's Eyrie	4_DRAGON_EGG,{
+	if (checkquest(95038) == 1 && !A5Offer)
+		callsub S_Lay;
+	callfunc "F_CallBoss", 31052, 201, 334, checkquest(90401) == 1 && checkquest(90401, HUNTING) != 2 ||
+		checkquest(95038) == 1 && A5Offer == 1, "A nest of woven branches holds an egg as big as a barrel. Something " +
+		"with very long talons built it.", "Stormwing comes down if somebody lifts her egg.", "Lift the egg";
+
+S_Lay:
+	mes "A nest of woven branches holds an egg as big as a barrel. There's room beside it for something small.";
+	if (callfunc("F_Have", 60912) < 3) {
+		mes "^777777(You have " + callfunc("F_Have", 60912) + " of the 3 Cloudpearls.)^000000";
+		close;
+	}
+	next;
+	if (select("Lay down 3 Cloudpearls:Not yet") == 2 || callfunc("F_Have", 60912) < 3)
+		close;
+	callfunc "F_Take", 60912, 3;
+	A5Offer = 1;
+	questinfo_refresh;
+	mes "^777777You lay the three pearls down, one after the other. It gets dark. She's standing over you.^000000";
+	mes "^777777She looks at the pearls for a long time. Then she picks one up, very carefully, and drops it over " +
+		"the edge.^000000";
+	close2;
+	.@roc = callfunc("F_Boss", strcharinfo(3), 31052);
+	if (!callfunc("F_Alive", .@roc)) {
+		monster strcharinfo(3), 201, 334, "--ja--", 31052, 1;
+		$@TombSummon[31052] = .@roc = $@mobid[0];	// for F_Boss, as if from its gravestone
+	}
+	unittalk .@roc, "*SKREEEE*";
+	unitattack .@roc, getcharid(3);
+	end;
+
+// A "!" and a minimap dot lead a player on either quest to the eyrie.
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90401) == 1 && checkquest(90401, HUNTING) != 2";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95038) == 1 && A5Offer < 2";
+	end;
+}
+
+// What Hurt Her: what's in her nest
+a5_fild02,190,338,4	script	Claw Marks#cb0	CLEAR_NPC,{
+	setarray .@clue$, "Four grooves in the rock, as deep as your arm. Stormwing has three claws.",
+		"Green scales, caught in her down. They're no bigger than a coin, and there are hundreds.",
+		"One gold scale, as wide as a shield. It's still warm.";
+	.@k = atoi(charat(strnpcinfo(2), 2));
+	if (checkquest(95039) != 1) {
+		mes "^777777Down, twigs and old bones. She's pulled it all to one side, to lie on.^000000";
+		close;
+	}
+	mes "^777777" + .@clue$[.@k] + "^000000";
+	if (A5Hurt & 1 << .@k)
+		close;
+	A5Hurt |= 1 << .@k;
+	questinfo_refresh;
+	dispbottom "What Hurt Her: " + callfunc("F_BitCount", A5Hurt) + " of 3." +
+		(A5Hurt == 7 ? " Return to Hale (95, 264)." : ""), 0xFFE0A0;
+	if (A5Hurt == 7)
+		callfunc "F_ClueNotes", 97143, true;
+	close;
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95039) == 1 && !(A5Hurt & " +
+		(1 << atoi(charat(strnpcinfo(2), 2))) + ")";
+	end;
+}
+a5_fild02,212,327,4	duplicate(Claw Marks#cb0)	Green Scales#cb1	CLEAR_NPC
+a5_fild02,203,346,4	duplicate(Claw Marks#cb0)	Gold Scale#cb2	CLEAR_NPC
+
+//===== What's hidden ========================================
+// What the avalanche left of the camp. It opens once for each character (A5RidgeBox & 1).
+a5_fild02,83,255,4	script	Buried Tent	4_TREASURE_BOX,{
+	if (A5RidgeBox & 1) {
+		mes "^777777A tent full of snow. Somebody's good boots are in the other corner, side by side.^000000";
+		close;
+	}
+	if (!checkweight(60022, 1, 60167, 10)) {
+		mes "^777777There's something under the snow, but you can't carry it.^000000";
+		close;
+	}
+	A5RidgeBox |= 1;
+	getitem 60022, 1;	// Bronze Key
+	getitem 60167, 10;	// Cliffstone Chip
+	mes "^777777A bronze key, ten chips of cliffstone, sorted by size, and a letter that starts \"Dear Mother, the " +
+		"view is\".^000000";
+	close;
+}
+
+// The pillar on the Needle gives up what's in it while it's in the cloud (A5RidgeBox & 2).
+a5_fild02,218,222,4	script	Broken Pillar	CLEAR_NPC,{
+	mes "^777777What's left of a pillar, older than the road. There's a hole in it, as deep as an arm, and over it " +
+		"somebody has carved: NOT WHILE THEY'RE LOOKING.^000000";
+	if (A5RidgeBox & 2) {
+		mes "^777777The hole's empty now.^000000";
+		close;
+	}
+	next;
+	if (select("Reach into it:Leave it") == 2)
+		close;
+	if (!getstatus(SC_FOGGED)) {
+		mes "^777777Your hand won't go in. You have the feeling that everybody on the ridge is watching.^000000";
+		close;
+	}
+	if (!checkweight(60023, 1)) {
+		mes "^777777There's something in it, but you can't carry it.^000000";
+		close;
+	}
+	A5RidgeBox |= 2;
+	getitem 60023, 1;	// Silver Key
+	mes "^777777White all around, and nobody in it. Your hand goes in to the shoulder, and comes back with a silver " +
+		"key.^000000";
+	close;
+}
+
+//===== Kestrel ==============================================
+// Crest and Feather. A5Crests counts the Thunderbeaks hit while their crest was up (S_Near in cloudbreak.txt).
+a5_fild02,336,124,3	script	Kestrel	4_F_DOGTRAVELER,{
+	mes "[Kestrel]";
+	switch (checkquest(95040)) {
+	case -1:
+		mes "^777777She's lying on her stomach with a spyglass.^000000 Shh. That one's going to do it. Wait. There! " +
+			"Did you see that? ^0000FFOne second.^000000 It's always one second.";
+		mes "I'm Orla's apprentice. She counts clouds. I count ^0000FFbeaks^000000.";
+		next;
+		mes "[Kestrel]";
+		mes "A Thunderbeak puts its crest up, and then it goes for you. I think everything it's got is in the crest, " +
+			"for that one second, and there's nothing left for the ^0000FFbird^000000. So what happens if somebody " +
+			"hits it right then?";
+		mes "I can't do both. Somebody has to hold the spyglass.";
+		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
+		next;
+		if (select("I'll hit it right then:Not now") == 2)
+			close;
+		A5Crests = 0;
+		setquest 95040;
+		questinfo_refresh;
+		mes "[Kestrel]";
+		mes "^0000FFSix^000000 times! It has to be one that's going for ^0000FFyou^000000. You'll see a mark under " +
+			"your feet when the crest's up. Hit it before it comes, and then get out of the way.";
+		close;
+	case 1:
+		if (A5Crests < 6) {
+			mes "I've written down ^0000FF" + A5Crests + "^000000 of 6. When its crest goes up, hit it. Not before. " +
+				"Before is just ^0000FFhitting a bird^000000.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got no room for what I want to give you. Put something down first.";
+			close;
+		}
+		callfunc "F_SideDone", 95040, "#RidgeLegacy", 1, 100, "Crest and Feather";
+		callfunc "F_GetUnique", 61855;	// Kestrel's Goggles
+		getexp 400000, 330000;
+		questinfo_refresh;
+		mes "Six out of six, and every one of them looked ^0000FFsurprised^000000. I drew their faces. Look. That's " +
+			"surprise, on a beak.";
+		mes "Take my goggles. I've got the spyglass, and Orla says you can't count with both.";
+		close;
+	default:
+		mes "I sent Orla my drawings. She wrote back ^0000FF\"Good.\"^000000 She's never written back before.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95040) == -1 && Power >= 1760";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95040) == 1 && A5Crests >= 6";
+	end;
+}
+
+// F_Crest: the attached player hit a Thunderbeak while its crest was up.
+function	script	F_Crest	{
+	A5Crests++;
+	dispbottom "Crest and Feather: " + A5Crests + " of 6." + (A5Crests >= 6 ? " Return to Kestrel (336, 124)." : ""),
+		0xFFE0A0;
+	questinfo_refresh;
+	return;
+}
+
+//===== Mira =================================================
+// Pearl Diver. A5Pearls is 1 once they've held 10 Cloudpearls at once.
+a5_fild02,112,274,5	script	Mira	4_F_TRAINEE,{
+	mes "[Mira]";
+	switch (checkquest(95041)) {
+	case -1:
+		mes "I dive.";
+		mes "^777777You look around for the water.^000000 In ^0000FFthat^000000. It's the same. You hold your " +
+			"breath, and you keep your eyes open, and you don't put your feet down where something's lying.";
+		next;
+		mes "[Mira]";
+		mes "I've had nine. Nine Cloudpearls in one hand. And then a ^0000FFRay^000000 came up, and I had eight, and " +
+			"then it got dark. I'd like to see ^0000FFten^000000, once. In one place.";
+		mes "^777777(" + callfunc("F_PowerLine", 88, 90) + ")^000000";
+		next;
+		if (select("I'll get ten of them:Not now") == 2)
+			close;
+		A5Pearls = 0;
+		setquest 95041;
+		questinfo_refresh;
+		mes "[Mira]";
+		mes "They lie on the ledges when the cloud goes out, for a minute. Nobody needs more than two dives, if " +
+			"they're quick. If a Ray stings you, it ^0000FFknocks one out of your hand^000000. Pick it up again. I " +
+			"never did.";
+		mes "And if the cloud's late, ring the bell. I do.";
+		close;
+	case 1:
+		if (!A5Pearls) {
+			mes "Ten, all at the ^0000FFsame time^000000. You've got " + countitem(60912) + ". Keep them on you, and " +
+				"keep off the ripples.";
+			close;
+		}
+		if (!callfunc("F_QuestRoom")) {
+			mes "You've got no room for what I want to give you. Put something down first.";
+			close;
+		}
+		callfunc "F_SideDone", 95041, "#RidgeLegacy", 2, 100, "Pearl Diver";
+		callfunc "F_GetUnique", 61856;	// Mira's Diving Charm
+		getexp 400000, 330000;
+		questinfo_refresh;
+		mes "Oh. ^777777She doesn't touch them. She counts, twice, with one finger.^000000 They ^0000FFhum^000000. " +
+			"You can only hear it when there are ten.";
+		mes "No, keep them. I didn't want to have them. I wanted to see them. Take this. It's for when you stay down " +
+			"too long.";
+		close;
+	default:
+		mes "Hale says there are bigger ones in the middle, where the bridges cross. Hale says a lot of things.";
+		close;
+	}
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95041) == -1 && Power >= 1760";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95041) == 1 && A5Pearls";
+	end;
+}
+
+// F_PearlsHeld: how many Cloudpearls the attached player holds, for Pearl Diver. Ten at once is enough, whatever
+// happens to them later.
+function	script	F_PearlsHeld	{
+	.@n = countitem(60912);
+	if (checkquest(95041) != 1 || A5Pearls || .@n == @pearls)
+		return;
+	@pearls = .@n;
+	showscript "Cloudpearls: " + min(.@n, 10) + " of 10", getcharid(3), SELF;
+	if (.@n < 10)
+		return;
+	A5Pearls = 1;
+	specialeffect2 EF_BLESSING;
+	dispbottom "Pearl Diver: 10 Cloudpearls at once. Return to Mira (112, 274).", 0xFFE0A0;
+	questinfo_refresh;
+	return;
+}
+
+// F_PearlLost: a Ray's sting knocks one of the attached player's Cloudpearls out of their hand, for Pearl Diver.
+function	script	F_PearlLost	{
+	if (checkquest(95041) != 1 || A5Pearls || !countitem(60912))
+		return;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	delitem 60912, 1;
+	makeitem 60912, 1, .@m$, .@x, .@y;
+	dispbottom "It knocks a Cloudpearl out of your hand. It's on the ground.", 0xFFAA66;
+	return;
+}
+
+//===== The cloud's pearls and bells =========================
+// What the cloud leaves behind (S_Leave in cloudbreak.txt), for a minute
+a5_fild02,1,1,4	script	Cloudpearl#cb0	30999,{
+	.@p = atoi(replacestr(strnpcinfo(2), "cb", ""));
+	if (!(getvariableofnpc(.Lies, "CloudbreakRidge") & 1 << .@p))
+		end;
+	if (!checkweight(60912, 1)) {
+		dispbottom "You're carrying too much to take it.", 0xFFAA66;
+		end;
+	}
+	progressbar "CCE6FF", 2;
+	.@lies = getvariableofnpc(.Lies, "CloudbreakRidge");
+	if (!(.@lies & 1 << .@p)) {
+		dispbottom "It's gone.", 0xFFAA66;
+		end;
+	}
+	set getvariableofnpc(.Lies, "CloudbreakRidge"), .@lies & ~(1 << .@p);
+	cloakonnpc strnpcinfo(0);
+	getitem 60912, 1;
+	donpcevent "CloudbreakRidge::OnTaken";
+	end;
+
+OnInit:
+	cloakonnpc strnpcinfo(0);
+	end;
+}
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb1	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb2	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb3	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb4	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb5	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb6	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb7	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb8	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb9	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb10	30999
+a5_fild02,1,1,4	duplicate(Cloudpearl#cb0)	Cloudpearl#cb11	30999
+
+// The Fog Bells: whoever needs the cloud for a quest, or for the Broken Pillar, rings for it.
+a5_fild02,212,208,4	script	Fog Bell#cb0	30912,{
+	mes "^777777A brass bell on a post. Somebody has scratched into it: FOR WHEN YOU CAN'T SEE. Under it, somebody " +
+		"else has scratched: OR WHEN THEY CAN.^000000";
+	if (getvariableofnpc(.Tide, "CloudbreakRidge")) {
+		mes "^777777(The cloud's on its way, or still here.)^000000";
+		close;
+	}
+	if (!(checkquest(95037) == 1 && A5Unseen < 3) && !(checkquest(95038) == 1 && !A5Offer) &&
+		!(checkquest(95041) == 1 && !A5Pearls) && A5RidgeBox & 2)
+		close;
+	next;
+	if (select("Ring it:Leave it") == 2)
+		close;
+	close2;
+	specialeffect EF_MAGNIFICAT;
+	donpcevent "CloudbreakRidge::OnRing";
+	end;
+}
+a5_fild02,103,270,4	duplicate(Fog Bell#cb0)	Fog Bell#cb1	30912
+
+// F_RidgeMarks: the next of Hale's flags on the attached player's minimap. The pearls are marked when the cloud leaves
+// them (S_ShowPearls in cloudbreak.txt).
+function	script	F_RidgeMarks	{
+	if (strcharinfo(3) != "a5_fild02")
+		return;
+	.@on = checkquest(95042) == 1 && A5Path < 8;
+	.@k = .@on ? A5Path : 0;
+	viewpoint .@on ? 1 : 2, getelementofarray(getvariableofnpc(.LoopX, "CloudbreakRidge"), .@k * 2),
+		getelementofarray(getvariableofnpc(.LoopY, "CloudbreakRidge"), .@k * 2), 763, 0xFFE0A0;
+	return;
+}
+
+// F_RidgeKill: Stormwing, for A Peace Offering, and a Thunderbeak that died with its crest up (killhook.txt)
+function	script	F_RidgeKill	{
+	if (getarg(0) != 31052 && getarg(0) != 31383)
+		return;
+	.@gid = killedgid;	// only the killer has it
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (!attachrid(getelementofarray(getarg(4), .@i)) || strcharinfo(3) != "a5_fild02")
+			continue;
+		if (getarg(0) == 31383) {
+			if (@crest != .@gid)
+				continue;
+			@crest = 0;
+			if (checkquest(95040) == 1 && A5Crests < 6)
+				callfunc "F_Crest";
+		} else if (checkquest(95038) == 1 && A5Offer == 1) {
+			A5Offer = 2;
+			dispbottom "A Peace Offering: she comes apart like weather. Return to Hale (95, 264).", 0xFFE0A0;
+			questinfo_refresh;
+		}
+	}
+	return;
+}

@@ -1,0 +1,874 @@
+//===== Cloudbreak Ridge =====================================
+//= What happens on Cloudbreak Ridge (a5_fild02, act5.txt, #347), a crown of islands around a cauldron of cloud:
+//= - The cloud comes up over the inner ledges and goes out again, like a tide. Somebody in it is slower, and
+//=   nothing but a boss sees them from farther than 2 cells (src/map/fog.hpp). It leaves Cloudpearls behind.
+//= - Cloud Rays go under when the tide's in, and sting from below. Storm Eyes lose whoever goes into the cloud.
+//= - The Squall Strider runs around the terrace in the southwest and leaves puddles that crackle.
+//= - Stormwing, in her Aerie.
+//= The quests are in cloudbreak_people.txt, the monsters' big blows in act4_blows.txt, and the elites' discharges in
+//= act5_elites.txt.
+//============================================================
+
+//===== The map ==============================================
+// .Tide is how far in the cloud is, from 0 (out) to .Full.
+-	script	CloudbreakRidge	-1,{
+OnInit:
+	.Map$ = "a5_fild02";
+	// Where each bank of cloud lies when the tide's in, and when it's out
+	setarray .InX, 90, 188, 83, 76, 86, 99, 111, 115, 119, 114, 108, 199, 121, 134, 145, 158, 170, 183, 197, 212, 224,
+		232, 240, 249, 260, 273, 286, 298, 212, 284, 295, 307, 282, 291, 301, 302, 315, 321, 308, 224, 304, 300, 299,
+		307, 316, 314, 296, 224, 284, 272, 263, 265, 259, 217, 248, 236, 224, 211, 205, 198, 193, 183, 171, 194, 160,
+		147, 134, 122, 121, 108, 184, 97, 102, 93, 87, 89, 236, 248, 260, 272, 284, 168, 156, 144, 132, 120, 108;
+	setarray .InY, 203, 204, 192, 181, 173, 171, 167, 155, 143, 131, 120, 198, 118, 119, 113, 113, 117, 118, 109, 104,
+		100, 90, 100, 109, 115, 112, 113, 117, 200, 140, 134, 126, 153, 162, 170, 183, 183, 194, 199, 205, 211, 223,
+		236, 248, 258, 271, 268, 218, 272, 276, 285, 298, 309, 229, 315, 304, 300, 302, 233, 301, 289, 281, 277, 227,
+		284, 289, 288, 283, 270, 271, 219, 265, 253, 244, 233, 220, 213, 212, 210, 209, 208, 217, 218, 220, 221, 223,
+		224;
+	setarray .OutX, 99, 182, 89, 84, 88, 100, 116, 123, 126, 121, 117, 197, 121, 134, 149, 157, 169, 185, 194, 219, 229,
+		233, 234, 246, 259, 274, 285, 294, 214, 278, 293, 300, 275, 287, 294, 296, 311, 312, 305, 227, 295, 293, 292,
+		301, 308, 307, 296, 230, 283, 269, 256, 257, 254, 221, 242, 244, 224, 212, 205, 202, 199, 187, 171, 190, 157,
+		140, 137, 128, 128, 106, 177, 104, 109, 99, 94, 98, 242, 247, 269, 276, 285, 168, 156, 143, 133, 120, 108;
+	setarray .OutY, 200, 200, 187, 182, 180, 178, 172, 158, 143, 127, 121, 191, 125, 126, 120, 120, 124, 125, 119, 110,
+		106, 102, 103, 115, 122, 120, 120, 124, 193, 136, 127, 128, 153, 170, 174, 188, 191, 194, 191, 199, 209, 222,
+		236, 254, 262, 265, 261, 222, 265, 270, 282, 298, 302, 235, 308, 299, 293, 295, 240, 295, 285, 275, 269, 234,
+		278, 279, 281, 277, 270, 262, 222, 261, 253, 239, 233, 221, 216, 219, 214, 215, 215, 224, 225, 227, 228, 230,
+		231;
+	.Banks = getarraysize(.InX);
+	.Full = 4;
+	.Reach = 6;
+	// The tide: how many seconds it stays out, how long each step on its way in takes, and how long it stays in
+	.StaysOut = 195;
+	.Step = 5;
+	.StaysIn = 90;
+	.Slows = 15;
+	// Cloudpearls: how many it leaves, for each player more, and at most, how near to somebody, and for how long
+	.Pearls = 8;
+	.PearlsMore = 2;
+	.PearlsMost = 12;
+	.PearlNear = 45;
+	.PearlStays = 60;
+	// A Cloud Ray's sting: from how close, and how long until the same player is stung again
+	.RayReach = 4;
+	.RayRest = 8;
+	// The Aerie, how far from it Stormwing goes, and the cloud she calls into it
+	setarray .Aerie, 201, 334;
+	.Strays = 16;
+	setarray .AerieX, 193, 201, 209, 197, 205, 197, 205;
+	setarray .AerieY, 334, 334, 334, 340, 340, 328, 328;
+	// Her feathers, her talons and her wings, and how long she's in her own cloud
+	.VolleyEvery = 10;
+	.SnatchEvery = 16;
+	.BeatEvery = 25;
+	.SwoopEvery = 6;
+	.VeilStays = 30;
+	.WingRest = 15;
+	// The Squall Strider's way around the terrace, and its puddles and rain
+	setarray .LoopX, 108, 106, 102, 92, 82, 72, 64, 66, 60, 56, 57, 66, 69, 80, 88, 99, 98, 108;
+	setarray .LoopY, 146, 136, 127, 126, 122, 120, 127, 133, 139, 147, 155, 157, 165, 167, 163, 162, 155, 152;
+	.Loop = getarraysize(.LoopX);
+	// Where somebody who stepped in a puddle on The Strider's Path is back at each flag: beside its way, not on it
+	setarray .BackX, 105, 99, 79, 61, 63, 60, 72, 85;
+	setarray .BackY, 149, 130, 125, 125, 142, 152, 162, 160;
+	.Puddles = 24;
+	.PuddleStays = 8;
+	.PuddleHurts = 3;
+	.RainEvery = 15;
+	freeloop(1);
+	// .Fog[] has a field for each 2 x 2 cells: 1 where the tide comes, 2 in the Aerie.
+	for (.@k = 0; .@k < .Banks; .@k++)
+		callsub S_Ground, .InX[.@k], .InY[.@k], 1;
+	for (.@k = 0; .@k < getarraysize(.AerieX); .@k++) {
+		callsub S_Ground, .AerieX[.@k], .AerieY[.@k], 2;
+		movenpc "Cloud Bank#cb" + (.Banks + .@k), .AerieX[.@k], .AerieY[.@k];
+		cloakonnpc "Cloud Bank#cb" + (.Banks + .@k);
+	}
+	callsub S_Banks;
+	.TideAt = gettimetick(2) + .StaysOut;
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	.Tick++;
+	if (.Now >= .TideAt)
+		callsub S_Tide;
+	if (!getmapusers(.Map$))
+		end;
+	freeloop(1);
+	if (.Lies && .Now >= .PearlUntil)
+		callsub S_Melt;
+	callsub S_Strider;
+	callsub S_Wing;
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callsub S_Player;
+		detachrid;
+	}
+	end;
+
+// S_Ground <x>, <y>, <what>: a bank lies there.
+S_Ground:
+	for (.@dx = -.Reach; .@dx <= .Reach; .@dx++)
+		for (.@dy = -.Reach; .@dy <= .Reach; .@dy++)
+			if (.@dx * .@dx + .@dy * .@dy <= .Reach * (.Reach + 1))
+				.Fog[(getarg(1) + .@dy) / 2 * 200 + (getarg(0) + .@dx) / 2] = getarg(2);
+	return;
+
+//===== The tide =============================================
+// S_Tide: a step of it, in or out.
+S_Tide:
+	if (.Tide == 0)
+		.Comes = true;
+	else if (.Tide == .Full)
+		.Comes = false;
+	.Tide += .Comes ? 1 : -1;
+	callsub S_Banks;
+	.TideAt = .Now + (.Tide == .Full ? .StaysIn : .Tide == 0 ? .StaysOut : .Comes ? .Step : 1);
+	if (.Comes && .Tide == 1) {
+		mapannounce .Map$, "The ridge rumbles. The cloud is coming up.", bc_map, 0x99CCFF;
+		soundeffectall "thunder.wav", 0, .Map$;
+	}
+	if (.Tide == .Full)
+		callsub S_Under;
+	else if (!.Comes && .Tide == .Full - 1) {
+		callsub S_Over;
+		callsub S_Leave;
+	}
+	return;
+
+// S_Banks: every bank moves to where it lies now.
+S_Banks:
+	freeloop(1);
+	for (.@k = 0; .@k < .Banks; .@k++)
+		movenpc "Cloud Bank#cb" + .@k, .OutX[.@k] + (.InX[.@k] - .OutX[.@k]) * .Tide / .Full,
+			.OutY[.@k] + (.InY[.@k] - .OutY[.@k]) * .Tide / .Full;
+	return;
+
+// S_InFog(<x>, <y>): whether there's cloud on that cell now
+S_InFog:
+	.@fog = .Fog[getarg(1) / 2 * 200 + getarg(0) / 2];
+	return .@fog == 1 && .Tide == .Full || .@fog == 2 && .Veiled == 1;
+
+// S_Under: the Cloud Rays in the cloud go under, all but those in a fight. .Ray<GID> is set for as long.
+S_Under:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31095)
+			callsub S_Dips, .@gids[.@i], .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID] || .@mob[UMOB_HP] <= 0;
+	}
+	return;
+
+// S_Dips <ray>, <x>, <y>, <busy>: it goes under, if it's in the cloud and has nothing else to do. .Ray<GID> is 1 as
+// long as it's down there, and 2 while it's coming up.
+S_Dips:
+	if (getarg(3) || getd(".Ray" + getarg(0)) || !callsub(S_InFog, getarg(1), getarg(2)))
+		return;
+	setd ".Ray" + getarg(0), true;
+	callfunc "F_MobHide", getarg(0);
+	return;
+
+// S_Over: the tide's gone, and every Ray lies on the ledges again.
+S_Over:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!getd(".Ray" + .@gids[.@i]))
+			continue;
+		setd ".Ray" + .@gids[.@i], false;
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_HP] > 0)
+			callfunc "F_BossShow", .@gids[.@i], .Map$, .@mob[UMOB_X], .@mob[UMOB_Y];
+	}
+	return;
+
+// S_Leave: what the cloud leaves behind: Cloudpearls, on the ledges around whoever is there.
+S_Leave:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	if (!.@n)
+		return;
+	for (.@k = 0; .@k < .Banks; .@k++) {
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getmapxy .@m$, .@x, .@y, BL_PC, .@aids[.@i];
+			if (distance(.@x, .@y, .InX[.@k], .InY[.@k]) <= .PearlNear) {
+				.@near[getarraysize(.@near)] = .@k + 1;
+				break;
+			}
+		}
+	}
+	.@most = .Pearls + .PearlsMore * (.@n - 1);
+	.@most = .@most < .PearlsMost ? .@most : .PearlsMost;
+	for (.@p = 0; .@p < .@most && getarraysize(.@near); .@p++) {
+		.@r = rand(getarraysize(.@near));
+		.@k = .@near[.@r] - 1;
+		deletearray .@near[.@r], 1;
+		for (.@try = 0; .@try < 8; .@try++) {
+			.@x = .InX[.@k] + rand(-4, 4);
+			.@y = .InY[.@k] + rand(-4, 4);
+			if (checkcell(.Map$, .@x, .@y, cell_chkpass))
+				break;
+		}
+		if (.@try == 8)
+			continue;
+		.Lies |= 1 << .@p;
+		movenpc "Cloudpearl#cb" + .@p, .@x, .@y;
+		cloakoffnpc "Cloudpearl#cb" + .@p;
+	}
+	.PearlUntil = .Now + .PearlStays;
+	callsub S_ShowPearls;
+	return;
+
+// S_ShowPearls: everybody's minimap has the pearls that still lie there.
+S_ShowPearls:
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		callfunc "F_SpotMarks", "Cloudpearl#cb", .PearlsMost, .Lies, 751, 0xCCE6FF;
+		detachrid;
+	}
+	return;
+
+// S_Melt: the pearls that nobody took are gone.
+S_Melt:
+	.Lies = 0;
+	for (.@p = 0; .@p < .PearlsMost; .@p++)
+		cloakonnpc "Cloudpearl#cb" + .@p;
+	callsub S_ShowPearls;
+	return;
+
+// Somebody took one, or rang a Fog Bell (cloudbreak_people.txt).
+OnTaken:
+	callsub S_ShowPearls;
+	end;
+
+OnRing:
+	if (.Tide == 0)
+		.TideAt = gettimetick(2);
+	end;
+
+//===== Players ==============================================
+// S_Player: a second for the attached player. @fog is whether they were in the cloud a second ago.
+S_Player:
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@fog = callsub(S_InFog, .@x, .@y);
+	if (.@fog) {
+		if (!@fogtold) {
+			@fogtold = true;
+			dispbottom "You're in the cloud. It slows you down, but nothing except a boss sees you from farther " +
+				"than 2 cells, until you hit something.", 0x99CCFF;
+			dispbottom "Cloud Rays lie under it. When there's a ripple under you, step off it.", 0x99CCFF;
+		}
+		sc_start SC_FOGGED, 3000, 0, 10000, SCSTART_NOAVOID;
+		if (!isequipped(62304, 62305, 62306))	// the Ridgeclimber set
+			sc_start SC_SLOWDOWN, 1500, .Slows, 10000, SCSTART_NOAVOID;
+	} else if (@fog)
+		sc_end SC_FOGGED;
+	@fog = .@fog;
+	callfunc "F_PearlsHeld";
+	if (checkquest(95042) == 1 && A5Path < 8)
+		callsub S_Path, .@x, .@y;
+	callsub S_Near, .@x, .@y, .@fog;
+	// Last, because being hurt lets the player go.
+	callsub S_Wet, .@x, .@y;
+	return;
+
+// S_Near <x>, <y>, <in the cloud>: what the monsters around them do, but not what a player has called.
+S_Near:
+	// Crest and Feather: a hit on the Thunderbeak whose crest was up a second ago
+	if (@crest) {
+		getunitdata @crest, .@mob;
+		if (.@mob[UMOB_HP] > 0 && .@mob[UMOB_HP] < @cresthp)
+			callfunc "F_Crest";
+		@crest = 0;
+	}
+	.@n = getareaunits(BL_MOB, .Map$, getarg(0) - 11, getarg(1) - 11, getarg(0) + 11, getarg(1) + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		switch (.@mob[UMOB_MOBID]) {
+		case 31095:	// Cloud Ray
+			if (getd(".Ray" + .@gid) && !.@mob[UMOB_DMGIMMUNE])	// it has come up
+				setd ".Ray" + .@gid, 0;
+			callsub S_Dips, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+			if (getarg(2) && getd(".Ray" + .@gid) == 1 && .Now >= @stung &&
+				distance(getarg(0), getarg(1), .@mob[UMOB_X], .@mob[UMOB_Y]) <= .RayReach) {
+				@stung = .Now + .RayRest;
+				.Ripple = (.Ripple + 1) % 4;
+				movenpc "Ripple#cb" + .Ripple, getarg(0), getarg(1);
+				$@RidgeRay[.Ripple] = .@gid;
+				setd ".Ray" + .@gid, 2;
+				donpcevent "Ripple#cb" + .Ripple + "::OnRise";
+			}
+			break;
+		case 31384:	// Storm Eye
+			callsub S_Eye, .@gid, .@mob[UMOB_TARGETID] == getcharid(3), getarg(2);
+			break;
+		}
+		.@had = @blow;
+		callfunc "F_Blow", .@gid;
+		if (@blow == .@gid && !.@had && .@mob[UMOB_MOBID] == 31383 && checkquest(95040) == 1 && A5Crests < 6) {
+			@crest = .@gid;
+			@cresthp = .@mob[UMOB_HP];
+			specialeffect2 EF_LOCKON;
+		}
+	}
+	return;
+
+// S_Eye <Storm Eye>, <it's after them>, <in the cloud>: Out of Sight. @eyes$ has those that are after them, and @lost$
+// those that have lost them.
+S_Eye:
+	if (checkquest(95037) != 1 || A5Unseen >= 3)
+		return;
+	.@it$ = " " + getarg(0) + " ";
+	if (getarg(1)) {
+		if (!getarg(2) && !compare(@eyes$, .@it$))
+			@eyes$ += .@it$;
+		return;
+	}
+	if (!getarg(2) || !compare(@eyes$, .@it$))
+		return;
+	@eyes$ = replacestr(@eyes$, .@it$, "");
+	if (compare(@lost$, .@it$)) {
+		dispbottom "That one's lost you before. Find another Storm Eye.", 0xFFE0A0;
+		return;
+	}
+	@lost$ += .@it$;
+	A5Unseen++;
+	emotion ET_QUESTION, getarg(0);
+	dispbottom "Out of Sight: " + A5Unseen + " of 3 Storm Eyes lost you." + (A5Unseen == 3 ?
+		" Return to Hale (95, 264)." : ""), 0xFFE0A0;
+	questinfo_refresh;
+	return;
+
+// S_Path <x>, <y>: The Strider's Path. A5Path is how many of its 8 flags they have passed, one after the other, while
+// the Strider runs.
+S_Path:
+	if (distance(getarg(0), getarg(1), .LoopX[A5Path * 2], .LoopY[A5Path * 2]) > 2)
+		return;
+	if (!callfunc("F_Alive", .Strider)) {
+		if (.Tick % 10 == 0)
+			dispbottom "The path's empty. Touch a flag to call the Strider.", 0xFFE0A0;
+		return;
+	}
+	A5Path++;
+	dispbottom "The Strider's Path: " + A5Path + " of 8 flags." + (A5Path == 8 ? " Return to Hale (95, 264)." : ""),
+		0xFFE0A0;
+	specialeffect2 EF_BLESSING;
+	callfunc "F_RidgeMarks";
+	questinfo_refresh;
+	return;
+
+// S_Wet <x>, <y>: the Strider's puddles crackle.
+S_Wet:
+	for (.@k = 0; .@k < .Puddles; .@k++)
+		if (.PuddleUntil[.@k] && distance(getarg(0), getarg(1), .PuddleX[.@k], .PuddleY[.@k]) <= 1)
+			break;
+	if (.@k == .Puddles)
+		return;
+	sc_start SC_SLOWDOWN, 2000, 25, 10000, SCSTART_NOAVOID;
+	if (checkquest(95042) == 1 && A5Path && A5Path < 8) {
+		dispbottom "A puddle. That's how it knows you're there. Back to the last flag.", 0xFFAA66;
+		unitslide getcharid(3), .BackX[A5Path - 1], .BackY[A5Path - 1];
+	}
+	callfunc "F_Struck", getcharid(3), .PuddleHurts, "The Strider's puddles crackle. Walk around them.";
+	return;
+
+OnPCLoadMapEvent:
+	if (strcharinfo(3) != .Map$)
+		end;
+	@fog = @crest = 0;
+	@eyes$ = "";
+	if (checkquest(95002) != 2 && !(A5Climbers & 8))
+		cloakonnpcself "Hale";
+	if (.Lies)
+		callfunc "F_SpotMarks", "Cloudpearl#cb", .PearlsMost, .Lies, 751, 0xCCE6FF;
+	callfunc "F_RidgeMarks";
+	end;
+
+//===== The Squall Strider ===================================
+// S_Strider: a second of it. Nobody bothers it, and it runs around the terrace, from one point of .LoopX[] to the next
+// (.LoopAt), and leaves puddles. At half its HP it runs a whole lap (.Lap is how many points are left, and -1 after
+// it). If it can't get there from where somebody has led it (.Still counts the seconds), it's put back on its way.
+S_Strider:
+	for (.@k = 0; .@k < .Puddles; .@k++)
+		if (.PuddleUntil[.@k] && .Now >= .PuddleUntil[.@k]) {
+			.PuddleUntil[.@k] = 0;
+			lightground getnpcid(0, "Puddle#cb" + .@k);
+		}
+	.@last = .Strider;
+	.Strider = callfunc("F_Boss", .Map$, 31414, .@last);
+	if (.Strider)
+		getunitdata .Strider, .@it;
+	if (.Strider != .@last || .@it[UMOB_HP] <= 0)
+		.Lap = .StriderX = .Still = 0;
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (!.@it[UMOB_EXPRATE] && !.@it[UMOB_TARGETID] && .Tick % 5 == 0) {
+		if (callsub(S_Spare)) {
+			removemonster .Strider;
+			return;
+		}
+	}
+	.Still++;
+	if (.StriderX && (.@it[UMOB_X] != .StriderX || .@it[UMOB_Y] != .StriderY)) {
+		.Still = 0;
+		callsub S_Puddle, .@it[UMOB_X], .@it[UMOB_Y];
+		if (.Lap > 0)
+			callsub S_Puddle, (.@it[UMOB_X] + .StriderX) / 2, (.@it[UMOB_Y] + .StriderY) / 2;
+	}
+	.StriderX = .@it[UMOB_X];
+	.StriderY = .@it[UMOB_Y];
+	if (!.Lap && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		unittalk .Strider, "*throws its head back, and runs*";
+		unitstopattack .Strider;
+		setunitdata .Strider, UMOB_MODE, .@it[UMOB_MODE] & ~(MD_CANATTACK | MD_AGGRESSIVE | MD_ASSIST |
+			MD_CASTSENSORIDLE | MD_CASTSENSORCHASE) | MD_NORANDOMWALK;
+		setunitdata .Strider, UMOB_SPEED, 90;
+		.LoopAt = callsub(S_Nearest, .StriderX, .StriderY);
+		.Lap = .Loop + 1;
+		.Still = 0;
+	}
+	if (.@it[UMOB_TARGETID] && .Lap <= 0) {
+		.Still = 0;
+		if (.Now < .RainAt)
+			return;
+		.RainAt = .Now + .RainEvery;
+		unittalk .Strider, "*shakes the rain out of its feathers*";
+		strikeground .Strider, .StriderX, .StriderY, 2, 2000, 12;
+		return;
+	}
+	.RainAt = .Now + 5;
+	if (distance(.StriderX, .StriderY, .LoopX[.LoopAt], .LoopY[.LoopAt]) > 14)
+		.LoopAt = callsub(S_Nearest, .StriderX, .StriderY);
+	if (.Still >= 3) {
+		unitwarp .Strider, .Map$, .LoopX[.LoopAt], .LoopY[.LoopAt];
+		return;
+	}
+	if (distance(.StriderX, .StriderY, .LoopX[.LoopAt], .LoopY[.LoopAt]) <= 2) {
+		.LoopAt = (.LoopAt + 1) % .Loop;
+		if (.Lap > 0) {
+			.Lap--;
+			if (!.Lap) {
+				.Lap = -1;
+				setunitdata .Strider, UMOB_MODE, getmonsterinfo(31414, MOB_MODE);
+				setunitdata .Strider, UMOB_SPEED, getmonsterinfo(31414, MOB_SPEED);
+				return;
+			}
+		}
+	}
+	callfunc "F_WalkTo", .Strider, .LoopX[.LoopAt], .LoopY[.LoopAt];
+	return;
+
+// S_Spare(): whether nobody needs the Strider a flag has called for nothing: the real one is back and waits its turn
+// (F_Boss), or nobody here is walking its path anymore.
+S_Spare:
+	.@n = getmapunits(BL_MOB, .Map$, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] == 31414 && .@mob[UMOB_HP] > 0 && .@mob[UMOB_DMGIMMUNE])
+			return true;
+	}
+	.@n = getmapunits(BL_PC, .Map$, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		.@walks = checkquest(95042) == 1 && A5Path < 8;
+		detachrid;
+		if (.@walks)
+			return false;
+	}
+	return true;
+
+// S_Nearest(<x>, <y>): the point of its way that's nearest
+S_Nearest:
+	.@best = 999;
+	for (.@k = 0; .@k < .Loop; .@k++) {
+		.@far = distance(getarg(0), getarg(1), .LoopX[.@k], .LoopY[.@k]);
+		if (.@far < .@best) {
+			.@best = .@far;
+			.@at = .@k;
+		}
+	}
+	return .@at;
+
+// S_Puddle <x>, <y>: it leaves one there.
+S_Puddle:
+	.Puddle = (.Puddle + 1) % .Puddles;
+	.PuddleX[.Puddle] = getarg(0);
+	.PuddleY[.Puddle] = getarg(1);
+	.PuddleUntil[.Puddle] = .Now + .PuddleStays;
+	movenpc "Puddle#cb" + .Puddle, getarg(0), getarg(1);
+	lightground getnpcid(0, "Puddle#cb" + .Puddle), getarg(0), getarg(1), 1, 0, 360, UNT_ELECTRICWALK;
+	return;
+
+//===== Stormwing ============================================
+// S_Wing: a second of her. .Veiled is 1 while she's in her own cloud, at half her HP, and 2 after it. .Called is
+// whether two Thunderbeaks came, at a quarter. She never goes far from the Aerie: that's where her cloud comes, and
+// where the egg and the pearls find her.
+S_Wing:
+	.@last = .Wing;
+	.Wing = callfunc("F_Boss", .Map$, 31052, .@last);
+	if (.Wing)
+		getunitdata .Wing, .@it;
+	if (.Wing != .@last || .@it[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		callsub S_Veil, false;
+		.Called = .Veiled = .WingBusy = 0;
+	}
+	if (.@it[UMOB_HP] <= 0 || .Now < .WingBusy)
+		return;
+	if (.Veiled == 1) {
+		if (.Now >= .VeilUntil) {
+			callsub S_Veil, false;
+			.Veiled = 2;
+			callfunc "F_BossShow", .Wing, .Map$, .Aerie[0], .Aerie[1];
+		} else if (.Now >= .SwoopAt) {
+			.SwoopAt = .Now + .SwoopEvery;
+			donpcevent "Swoop#cb::OnSwoop";
+		}
+		return;
+	}
+	.@far = distance(.@it[UMOB_X], .@it[UMOB_Y], .Aerie[0], .Aerie[1]);
+	if (.@far > (.@it[UMOB_TARGETID] || .Now < .WingFought + 5 ? .Strays : 3)) {
+		unitstopattack .Wing;
+		unitwarp .Wing, .Map$, .Aerie[0], .Aerie[1];
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.VolleyAt = .Now + 4;
+		.SnatchAt = .Now + 9;
+		.BeatAt = .Now + 17;
+		if (.Called && .Now >= .WingFought + .WingRest) {
+			callfunc "F_BroodLeft", .Wing, true;
+			.Called = false;
+		}
+		return;
+	}
+	.WingFought = .Now;
+	if (!.Veiled && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		unittalk .Wing, "*breathes in, and the cloud comes with it*";
+		callsub S_Veil, true;
+		.Veiled = 1;
+		.VeilUntil = .Now + .VeilStays;
+		.SwoopAt = .Now + 3;
+		callfunc "F_BossHide", .Wing, .Map$, .Aerie[0], .Aerie[1];
+		return;
+	}
+	if (!.Called && .@it[UMOB_HP] * 4 <= .@it[UMOB_MAXHP]) {
+		.Called = true;
+		unittalk .Wing, "*screams, and something answers*";
+		callfunc "F_BroodCall", .Wing, .Map$, 31383, 2;
+		copyarray .@beaks, $@mobid, 2;
+		callfunc "F_Lesser", .@beaks[0], 50;
+		callfunc "F_Lesser", .@beaks[1], 50;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC, .@it[UMOB_TARGETID];
+	if (.@m$ != .Map$)
+		return;
+	.@dir = callfunc("F_Dir", .@x - .@it[UMOB_X], .@y - .@it[UMOB_Y]);
+	if (.Now >= .BeatAt) {
+		.BeatAt = .Now + .BeatEvery;
+		.WingBusy = .Now + 3;
+		set getvariableofnpc(.Dir, "Wingbeat#cb"), .@dir;
+		donpcevent "Wingbeat#cb::OnBeat";
+	} else if (.Now >= .SnatchAt) {
+		.SnatchAt = .Now + .SnatchEvery;
+		donpcevent "Talons#cb::OnSnatch";
+	} else if (.Now >= .VolleyAt) {
+		.VolleyAt = .Now + .VolleyEvery;
+		callsub S_Volley, .@it[UMOB_X], .@it[UMOB_Y], .@dir;
+	}
+	return;
+
+// S_Volley <x>, <y>, <direction>: feathers along three lines, at whoever she's after and to both sides.
+S_Volley:
+	setarray .@dx, 0, -1, -1, -1, 0, 1, 1, 1;
+	setarray .@dy, 1, 1, 0, -1, -1, -1, 0, 1;
+	unittalk .Wing, "*spreads her feathers*";
+	for (.@i = 7; .@i < 10; .@i++) {
+		.@d = (getarg(2) + .@i) % 8;
+		for (.@k = 3; .@k <= 12; .@k += 3)
+			strikeground .Wing, getarg(0) + .@dx[.@d] * .@k, getarg(1) + .@dy[.@d] * .@k, 1, 1500, 9;
+	}
+	return;
+
+// S_Veil <there>: her own cloud comes into the Aerie, or goes.
+S_Veil:
+	if (.Veil == getarg(0))
+		return;
+	.Veil = getarg(0);
+	for (.@k = 0; .@k < getarraysize(.AerieX); .@k++) {
+		if (.Veil)
+			cloakoffnpc "Cloud Bank#cb" + (.Banks + .@k);
+		else
+			cloakonnpc "Cloud Bank#cb" + (.Banks + .@k);
+	}
+	return;
+}
+
+// The banks of cloud: the tide's, and after them the Aerie's. Nobody can click one (CLOUD_BANK_LOOK in
+// src/map/fog.hpp).
+a5_fild02,1,1,4	script	Cloud Bank#cb0	30998,{
+	end;
+}
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb1	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb2	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb3	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb4	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb5	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb6	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb7	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb8	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb9	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb10	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb11	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb12	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb13	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb14	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb15	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb16	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb17	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb18	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb19	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb20	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb21	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb22	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb23	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb24	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb25	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb26	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb27	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb28	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb29	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb30	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb31	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb32	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb33	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb34	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb35	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb36	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb37	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb38	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb39	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb40	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb41	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb42	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb43	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb44	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb45	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb46	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb47	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb48	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb49	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb50	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb51	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb52	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb53	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb54	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb55	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb56	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb57	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb58	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb59	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb60	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb61	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb62	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb63	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb64	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb65	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb66	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb67	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb68	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb69	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb70	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb71	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb72	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb73	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb74	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb75	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb76	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb77	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb78	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb79	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb80	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb81	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb82	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb83	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb84	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb85	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb86	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb87	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb88	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb89	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb90	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb91	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb92	30998
+a5_fild02,1,1,4	duplicate(Cloud Bank#cb0)	Cloud Bank#cb93	30998
+
+// Where a Cloud Ray comes up in a second: $@RidgeRay[] says which.
+a5_fild02,1,1,0	script	Ripple#cb0	HIDDEN_NPC,{
+	end;
+
+OnRise:
+	.@k = atoi(replacestr(strnpcinfo(2), "cb", ""));
+	.@ray = $@RidgeRay[.@k];
+	getmapxy .@m$, .@x, .@y, BL_NPC;
+	specialeffect EF_BUBBLE;
+	specialeffect EF_LOCKON;
+	sleep 1000;
+	if (!callfunc("F_Alive", .@ray))
+		end;
+	callfunc "F_BossShow", .@ray, .@m$, .@x, .@y;
+	specialeffect EF_WATERFALL_SMALL;
+	.@n = getareaunits(BL_PC, .@m$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			callfunc "F_PearlLost";
+		callfunc "F_Struck", .@aids[.@i], 14, "A tail, from below. When there's a ripple under you, step off it.";
+	}
+	if (.@n)
+		unitattack .@ray, .@aids[0];
+	end;
+}
+a5_fild02,1,1,0	duplicate(Ripple#cb0)	Ripple#cb1	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Ripple#cb0)	Ripple#cb2	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Ripple#cb0)	Ripple#cb3	HIDDEN_NPC
+
+// Stormwing comes down out of her own cloud, where somebody stood 2 seconds before. Then she can be hit for 3.
+a5_fild02,1,1,0	script	Swoop#cb	HIDDEN_NPC,{
+	end;
+
+OnSwoop:
+	.@wing = getvariableofnpc(.Wing, "CloudbreakRidge");
+	.@aid = callfunc("F_Living", "a5_fild02", 201, 334, 16);
+	if (!.@aid)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	movenpc strnpcinfo(0), .@x, .@y;
+	specialeffect EF_BUBBLE;
+	strikeground .@wing, .@x, .@y, 1, 2000, 16;
+	sleep 2000;
+	if (!callfunc("F_Alive", .@wing) || getvariableofnpc(.Veiled, "CloudbreakRidge") != 1)
+		end;
+	callfunc "F_BossShow", .@wing, .@m$, .@x, .@y;
+	specialeffect EF_STORMKICK4;
+	sleep 3000;
+	if (callfunc("F_Alive", .@wing) && getvariableofnpc(.Veiled, "CloudbreakRidge") == 1)
+		callfunc "F_BossHide", .@wing, .@m$, 201, 334;
+	end;
+}
+
+// Her shadow is over somebody, and 2 seconds later her talons are there. She drops them at the edge.
+a5_fild02,1,1,0	script	Talons#cb	HIDDEN_NPC,{
+	end;
+
+OnSnatch:
+	.@wing = getvariableofnpc(.Wing, "CloudbreakRidge");
+	getunitdata .@wing, .@it;
+	.@aid = callfunc("F_Living", "a5_fild02", .@it[UMOB_X], .@it[UMOB_Y], 12);
+	if (!.@aid)
+		end;
+	getmapxy .@m$, .@x, .@y, BL_PC, .@aid;
+	movenpc strnpcinfo(0), .@x, .@y;
+	unittalk .@wing, "*her shadow stops over " + rid2name(.@aid) + "*";
+	specialeffect EF_LOCKON;
+	lightground getnpcid(0), .@x, .@y, 1;
+	sleep 2000;
+	lightground getnpcid(0);
+	if (!callfunc("F_Alive", .@wing))
+		end;
+	.@n = getareaunits(BL_PC, .@m$, .@x - 1, .@y - 1, .@x + 1, .@y + 1, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0)
+			pushpc callfunc("F_Dir", .@x - 201, .@y - 334), 7;
+		callfunc "F_Struck", .@aids[.@i], 12, "Talons, and then the edge. When her shadow stops over you, walk 2 " +
+			"cells.";
+	}
+	end;
+}
+
+// Her wings: everybody in front of her, within 9 cells, in 2 seconds.
+a5_fild02,1,1,0	script	Wingbeat#cb	HIDDEN_NPC,{
+	end;
+
+OnBeat:
+	.@wing = getvariableofnpc(.Wing, "CloudbreakRidge");
+	.@dir = .Dir;
+	callfunc "F_BossHold", .@wing;
+	getunitdata .@wing, .@it;
+	.@x = .@it[UMOB_X];
+	.@y = .@it[UMOB_Y];
+	movenpc strnpcinfo(0), .@x, .@y;
+	setunitdata .@wing, UMOB_LOOKDIR, .@dir;
+	unittalk .@wing, "*rears back, with both wings up*";
+	.@from = (8 - .@dir) % 8 * 45 + 293;
+	lightground getnpcid(0), .@x, .@y, 9, .@from, .@from + 135;
+	sleep 2000;
+	lightground getnpcid(0);
+	if (!callfunc("F_Alive", .@wing))
+		end;
+	specialeffect EF_WIND;
+	.@n = callfunc("F_Facing", .@wing, "a5_fild02", 9, false, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		attachrid .@aids[.@i];
+		pushpc .@dir, 5;
+		callfunc "F_Struck", .@aids[.@i], 13, "Her wings, both of them. When she rears back, get beside or behind her.";
+	}
+	setunitdata .@wing, UMOB_MODE, getmonsterinfo(31052, MOB_MODE);
+	end;
+}
+
+// The Strider's puddles. Their sparks come from lightground.
+a5_fild02,1,1,0	script	Puddle#cb0	HIDDEN_NPC,{
+	end;
+}
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb1	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb2	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb3	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb4	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb5	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb6	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb7	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb8	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb9	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb10	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb11	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb12	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb13	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb14	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb15	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb16	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb17	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb18	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb19	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb20	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb21	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb22	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(Puddle#cb0)	Puddle#cb23	HIDDEN_NPC
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_fild02,1,1,0	script	#a5_fild02line0	HIDDEN_NPC,{
+	end;
+}
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02line1	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02line2	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot0	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot1	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot2	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot3	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot4	HIDDEN_NPC
+a5_fild02,1,1,0	duplicate(#a5_fild02line0)	#a5_fild02spot5	HIDDEN_NPC

@@ -885,10 +885,11 @@ Haunted Woods' cards were already at this level and didn't change. The other act
 | Knight of the Pale | Pale Throne | Garment | STR +2; Max HP +4%; Damage taken from Dark attacks -12% |
 | Pale King | Pale Throne | Headgear | STR +3; INT +3; Damage against Undead monsters +10%; Resistance to Stun +30% |
 | Storm Harpy | Windscar Heights | Garment | Damage taken from Wind attacks -15%; Flee +10; AGI +2; Max HP +3% |
-| Thundergoat | Windscar Heights and Cloudbreak Ridge | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
-| Gale Spirit | Windscar Heights, Cloudbreak Ridge and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |
+| Thundergoat | Windscar Heights | Armor | Max HP +6%; DEF +2; Damage taken from Wind attacks -10% |
+| Gale Spirit | Windscar Heights and the Allfather's Temple | Accessory | ASPD +5%; AGI +2; DEX +2; Flee +3 |
 | Lodestone Golem | Windscar Heights | Footgear | VIT +2; DEF +5; Max HP +5%; Damage taken from Wind attacks -8% |
 | Cliffhoof | Cloudbreak Ridge | Footgear | Max HP +7%; AGI +3; Flee +8 |
+| Cloud Ray | Cloudbreak Ridge | Garment | AGI +2; Flee +10; Max HP +4%; Damage taken from Water attacks -10% |
 | Thunderbeak | Cloudbreak Ridge | Weapon | Damage against Water monsters +15%; Damage against Brute monsters +10%; ATK +15 |
 | Storm Eye (chase) | Cloudbreak Ridge | Headgear | DEX +3; INT +3; Ranged physical damage +10% |
 | Thunderhead Owl | Windscar Heights | Headgear | DEX +4; INT +3; Damage taken from Wind attacks -20%; Max SP +8%; Cast time -5% |
@@ -1274,7 +1275,7 @@ cards and the bonus.
 | Damned | Damned City | Fallen Seraph, Pit Imp, Damned Sellsword | Max HP +5%, damage taken from Demon monsters -10%, damage taken from Shadow attacks -10% |
 | Brimstone | Burning Deep | Hellhound, Cinder Fiend, Ember Skull | Damage taken from Fire attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Pale Court | Pale Throne | Keening Dowager, Throne Guard, Pallid Shade | Damage taken from Undead monsters -10%, Max HP +5%, damage taken from Shadow attacks -12% |
-| Windscar | Windscar Heights and Cloudbreak Ridge | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
+| Windscar | Windscar Heights | Storm Harpy, Thundergoat, Gale Spirit | ASPD +3%, damage taken from Wind attacks -10%, Max HP +5% |
 | Rimebound | Rimeholt | Frost Troll, Hoarfrost Wraith, Rime Giant | Damage taken from Water attacks -10%, Max HP +5%, damage against Fire monsters +10% |
 | Roostbound | Wyrm's Roost | Roost Drake, Venom Wyrm, Roost Wyrmling | Damage taken from Dragon monsters -10%, Max HP +5%, damage against Dragon monsters +10% |
 | Allfather's Guard | Allfather's Temple | Einherjar Thrall, Shieldmaiden, Storm Spirit | Damage taken from Demon monsters -10%, Max HP +5%, damage against Angel monsters +10% |

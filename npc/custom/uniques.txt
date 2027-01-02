@@ -1203,6 +1203,22 @@ OnNPCKillEvent:
 			specialeffect2 EF_LIGHTSPHERE;
 		}
 	}
+	// Kestrel's Goggles
+	if (isequipped(61855)) {
+		if (rand(100) < 20) {
+			bonus_script "{ " + callfunc("F_Grows", 61855) + "bonus bCritical,30; bonus bDex,15; }", 8, 1|8|1024, 1;
+			specialeffect2 EF_CONCENTRATION;
+		}
+	}
+	// Squallrunners
+	if (isequipped(61857)) {
+		if (rand(100) < 20) {
+			callfunc "F_UniqueAreaCast", "MG_LIGHTNINGBOLT", 7, .@x, .@y, 3, 3, killedgid;
+			.@wet = callfunc("F_UniqueFoes", .@x, .@y, 3, 20, false, .@in, killedgid);
+			for (.@w = 0; .@w < .@wet; .@w++)
+				sc_start SC_SLOWDOWN, 4000, 100, 10000, SCSTART_NOAVOID, .@in[.@w];
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2646,6 +2662,11 @@ OnInit:
 	.Rolls$[61852] = "5 12 24 1 900 1800 21 10 16";
 	.Rolls$[61853] = "7 12 24 17 60 120 4 12 24";
 	.Rolls$[61854] = "3 12 24 17 60 120 5 12 24";
+	.Rolls$[61855] = "7 12 24 18 30 60 24 11 22";
+	.Rolls$[61856] = "5 12 24 1 900 1800 21 10 16";
+	.Rolls$[61857] = "4 12 24 1 900 1800 22 30 60";
+	.Rolls$[61858] = "7 12 24 17 60 120 4 12 24";
+	.Rolls$[61859] = "4 12 24 1 900 1800 22 30 60";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5847,6 +5868,26 @@ function	script	F_UniqueEvent	{
 			specialeffect2 EF_GUARD;
 			showscript "Not today.", getcharid(3);
 		}
+		break;
+	case 61856:	// Mira's Diving Charm
+		if (@uniquecast)
+			break;
+		if (Hp * 10 < MaxHp * 3 && gettimetick(2) >= @divecharm) {
+			@divecharm = gettimetick(2) + 60;
+			sc_end SC_FOGGED;
+			sc_start SC_FOGGED, 5000, 0, 10000, SCSTART_NOAVOID;
+			specialeffect2 EF_BUBBLE;
+			showscript "Under!", getcharid(3);
+		}
+		break;
+	case 61859:	// The Long Breath
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		.@n = callfunc("F_UniqueFoes", .@x, .@y, 3, 5, false, .@near);
+		for (.@i = 0; .@i < .@n; .@i++)
+			sc_start SC_STUN, 2000, 0, 10000, SCSTART_NONE, .@near[.@i];
+		specialeffect2 EF_WIND;
 		break;
 	case 61192:	// Second Wind Sash
 		if (@uniquecast)

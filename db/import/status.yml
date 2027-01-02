@@ -483,6 +483,14 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+  # Somebody in the cloud on Cloudbreak Ridge (src/map/fog.hpp)
+  - Status: Fogged
+    Icon: EFST_FOGWALL
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

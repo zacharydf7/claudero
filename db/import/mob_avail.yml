@@ -947,7 +947,9 @@ Body:
   - Mob: A5_THUNDERBEAK
     Sprite: TOUCAN
   - Mob: A5_STORM_EYE
-    Sprite: BEHOLDER_MASTER
+    Sprite: STORM_EYE
+  - Mob: A5_CLOUD_RAY
+    Sprite: CLOUD_RAY
   # The monsters of Rimeholt (mob_db.yml).
   - Mob: A5_FROST_HAG
     Sprite: VAVAYAGA

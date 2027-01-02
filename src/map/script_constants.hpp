@@ -2107,6 +2107,7 @@
 	export_constant(SC_HARDENED);
 	export_constant(SC_BRITTLE);
 	export_constant(SC_STATIC);
+	export_constant(SC_FOGGED);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);

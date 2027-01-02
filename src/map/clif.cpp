@@ -36,6 +36,7 @@
 #include "clan.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
+#include "fog.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
@@ -370,7 +371,8 @@ static inline unsigned char clif_bl_type(const block_list* bl, bool walking) {
 				return 0x5; //NPC_MOB_TYPE
 		}
 	case BL_NPC:
-		if (status_get_viewdata(bl)->look[LOOK_BASE] == STORM_CLOUD_LOOK)
+		if (const int32 look = status_get_viewdata(bl)->look[LOOK_BASE];
+			look == STORM_CLOUD_LOOK || look == CLOUD_BANK_LOOK)
 			return 0x7;	//NPC_PET_TYPE
 // From 2017-07-26 on NPC type units can also use player sprites.
 // There is one exception and this is if they are walking.

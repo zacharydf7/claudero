@@ -250,3 +250,9 @@ Body:
     Rewards:
       TitleId: 1135
     Score: 20
+  # The title for The Strider's Path (npc/custom/cloudbreak_people.txt)
+  - Id: 290037
+    Name: Ridgewalker
+    Rewards:
+      TitleId: 1136
+    Score: 20

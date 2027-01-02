@@ -266,7 +266,7 @@ OnInit:
 	setarray .Notes3, 97003, 97040, 97041, 97042, 97043, 97044, 97045, 97046, 97047, 97048, 97051, 97052, 97053, 97054,
 		97055, 97056, 97059, 97060, 97063;
 	setarray .Notes4, 97004, 97141;
-	setarray .Notes5, 97005;
+	setarray .Notes5, 97005, 97143;
 	setarray .Notes6, 97002;
 	setarray .Notes7, 97010;
 	setarray .Notes9, 97011;

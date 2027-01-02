@@ -111,9 +111,9 @@ AREA_SCRIPTS = {1: ('greenwood.txt', 'fallowfield.txt', 'mossgate.txt', 'spore_h
                     'drowners_ford.txt', 'ashen_cathedral.txt', 'damned_gate.txt', 'damned_court.txt', 'damned_pit.txt',
                     'burning_mine.txt', 'burning_forge.txt', 'pale_throne.txt', 'pale_court.txt', 'the_bearer.txt',
                     'soulfall.txt', 'pale_crypt.txt'),
-                5: ('windscar.txt', 'windscar_people.txt', 'windscar_adrift.txt', 'cloudbreak_coil.txt',
-                    'rimeholt_asunder.txt', 'allfathers_vault.txt', 'vault_orders.txt', 'unlit_forge.txt',
-                    'restless_hall.txt', 'forges_heart.txt'),
+                5: ('windscar.txt', 'windscar_people.txt', 'cloudbreak.txt', 'cloudbreak_people.txt',
+                    'windscar_adrift.txt', 'cloudbreak_coil.txt', 'rimeholt_asunder.txt', 'allfathers_vault.txt',
+                    'vault_orders.txt', 'unlit_forge.txt', 'restless_hall.txt', 'forges_heart.txt'),
                 # Nib, in the Forge's Heart, starts the Unmade's first quest.
                 6: ('act6.txt', 'loose_roots.txt', 'two_vales.txt', 'raising_ground.txt',
                     'first_drafts.txt', 'gnawed_heart.txt', 'world_root.txt', 'proving_hall.txt',

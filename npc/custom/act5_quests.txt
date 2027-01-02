@@ -215,30 +215,3 @@ OnInit:
 		"(checkquest(95014) == 2 && checkquest(95020) == -1 && BaseLevel >= 185)";
 	end;
 }
-
-// Stormwing: lifting an egg from her eyrie brings her down, with her harpies, for a player on the quest.
-a5_fild02,200,330,4	script	Roc's Eyrie	4_DRAGON_EGG,{
-	if (checkquest(90401) != 1 || checkquest(90401, HUNTING) == 2) {
-		mes "A nest of woven branches holds an egg as big as a barrel. Something with very long talons built it.";
-		close;
-	}
-	if (.Roc && unitexists(.Roc)) {
-		mes "A shadow is already circling over the ridge.";
-		close;
-	}
-	mes "A nest of woven branches holds an egg as big as a barrel. Lifting it would be an invitation.";
-	next;
-	if (select("Lift the egg:Leave") == 2)
-		close;
-	close2;
-	// She brings her own harpies (db/import/mob_skill_db.txt).
-	monster "a5_fild02", 200, 325, "--ja--", 31052, 1;
-	.Roc = $@mobid[0];
-	unittalk .Roc, "Stormwing : SKREEEE!";
-	end;
-
-// A "!" and a minimap dot lead a player on the quest to the eyrie until Stormwing is dead.
-OnInit:
-	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90401) == 1 && checkquest(90401, HUNTING) != 2";
-	end;
-}

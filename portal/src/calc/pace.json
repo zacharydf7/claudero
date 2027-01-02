@@ -195,9 +195,9 @@
    "band": "act5",
    "job": "Star_Gladiator",
    "source": "Tier 1 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 7.28,
-   "median": 7.28,
-   "p90": 7.28
+   "sure": 7.25,
+   "median": 7.25,
+   "p90": 7.25
   },
   {
    "item": 61164,
@@ -206,9 +206,9 @@
    "band": "act5",
    "job": "Soul_Linker",
    "source": "Tier 3 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 16.02,
-   "median": 16.02,
-   "p90": 16.02
+   "sure": 15.96,
+   "median": 15.96,
+   "p90": 15.96
   },
   {
    "item": 61167,
@@ -217,9 +217,9 @@
    "band": "act5",
    "job": "Gunslinger",
    "source": "Tier 2 roll (drop alone: median never, 90th percentile never), or the Cash Shop",
-   "sure": 14.56,
-   "median": 14.56,
-   "p90": 14.56
+   "sure": 14.51,
+   "median": 14.51,
+   "p90": 14.51
   },
   {
    "item": 61515,
@@ -2835,8 +2835,8 @@
    "name": "Stormwing's Plume",
    "kind": "exclusive",
    "source": "Stormwing (L90), 2.50% a kill, 1 on a respawn timer",
-   "median": 7.47,
-   "p90": 24.27
+   "median": 9.8,
+   "p90": 31.85
   },
   {
    "item": 61188,
@@ -4667,16 +4667,16 @@
    "name": "Cliffhoof Sandals",
    "kind": "exclusive",
    "source": "Cliffhoof (L89), 0.10% a kill, farming a5_fild02",
-   "median": 2.64,
-   "p90": 8.76
+   "median": 2.58,
+   "p90": 8.57
   },
   {
    "item": 61435,
    "name": "Thunderbeak Fiddle",
    "kind": "exclusive",
    "source": "Thunderbeak (L88), 0.10% a kill, farming a5_fild02",
-   "median": 2.64,
-   "p90": 8.76
+   "median": 2.75,
+   "p90": 9.14
   },
   {
    "item": 61436,
@@ -4691,8 +4691,8 @@
    "name": "Squallcleaver",
    "kind": "exclusive",
    "source": "Squall Strider (L89), 2.00% a kill, 1 on a respawn timer",
-   "median": 9.33,
-   "p90": 30.4
+   "median": 7.58,
+   "p90": 24.7
   },
   {
    "item": 61438,
@@ -6774,6 +6774,46 @@
    "p90": 17.84
   },
   {
+   "item": 61855,
+   "name": "Kestrel's Goggles",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61856,
+   "name": "Mira's Diving Charm",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61857,
+   "name": "Squallrunners",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
+   "item": 61858,
+   "name": "Stingtail",
+   "kind": "exclusive",
+   "source": "Cloud Ray (L89), 0.10% a kill, farming a5_fild02",
+   "median": 5.16,
+   "p90": 17.15
+  },
+  {
+   "item": 61859,
+   "name": "The Long Breath",
+   "kind": "exclusive",
+   "source": "no drop: a script or quest reward",
+   "median": null,
+   "p90": null
+  },
+  {
    "item": 66001,
    "name": "Last Rite",
    "kind": "mythic",
@@ -7232,16 +7272,16 @@
   },
   {
    "band": "act5",
-   "perHour": 17.17,
+   "perHour": 17.23,
    "chase": {
     "price": 525,
-    "hours": 43.14
+    "hours": 42.92
    },
    "sources": {
     "shards": 6,
-    "bestiary": 3.58,
+    "bestiary": 3.63,
     "album": 2.23,
-    "collection": 0.49,
+    "collection": 0.5,
     "bounties": 4.87
    }
   },

@@ -487,11 +487,11 @@ function	script	F_StarData	{
 	setarray $@StarSpotX[472], 111, 351, 254, 94; setarray $@StarSpotY[472], 44, 282, 142, 235; $@StarSpots[118] = 4;
 	$@StarMaps$[60] = "a5_fild02"; $@StarNames$[60] = "Cloudbreak Ridge";
 	$@StarRegion[60] = 5; $@StarHunt[60] = 500; $@StarTier[60] = 3;
-	$@StarMobs$[60] = " 31382 31383 31035 31036 31384 ";
-	$@StarBosses$[60] = " 31052 ";
-	$@StarQuests$[60] = "90401 95002 95006"; $@StarQuestCount[60] = 3;
+	$@StarMobs$[60] = " 31382 31383 31384 31095 ";
+	$@StarBosses$[60] = " 31414 31052 ";
+	$@StarQuests$[60] = "90401 95002 95006 95037 95038 95039 95040 95041 95042"; $@StarQuestCount[60] = 9;
 	$@StarChests[60] = 1;
-	setarray $@StarSpotX[480], 70, 280, 256, 99; setarray $@StarSpotY[480], 283, 101, 312, 96; $@StarSpots[120] = 4;
+	setarray $@StarSpotX[480], 92, 242, 331, 114; setarray $@StarSpotY[480], 292, 73, 242, 130; $@StarSpots[120] = 4;
 	$@StarMaps$[61] = "a5_wyrm01"; $@StarNames$[61] = "Wyrm's Roost F1";
 	$@StarRegion[61] = 5; $@StarHunt[61] = 500; $@StarTier[61] = 3;
 	$@StarMobs$[61] = " 31040 31041 31389 ";
@@ -2426,7 +2426,7 @@ function	script	F_StarData	{
 	$@StarQuestName$[94075] = "A Prince's Due";
 	$@StarQuestName$[94076] = "Silence the Keening";
 	$@StarQuestName$[94077] = "No Bended Knee";
-	$@StarQuestName$[95002] = "Buried on the Ridge";
+	$@StarQuestName$[95002] = "The Shed Feather: Buried on the Ridge";
 	$@StarQuestName$[95003] = "Rimesmith's Steel";
 	$@StarQuestName$[95004] = "The Frozen Runes";
 	$@StarQuestName$[95006] = "Light the Signal Fire";
@@ -2459,6 +2459,12 @@ function	script	F_StarData	{
 	$@StarQuestName$[95034] = "The Feral Herd";
 	$@StarQuestName$[95035] = "Eggs in the Storm";
 	$@StarQuestName$[95036] = "Lightning Rod";
+	$@StarQuestName$[95037] = "The Shed Feather: Out of Sight";
+	$@StarQuestName$[95038] = "The Shed Feather: A Peace Offering";
+	$@StarQuestName$[95039] = "The Shed Feather: What Hurt Her";
+	$@StarQuestName$[95040] = "Crest and Feather";
+	$@StarQuestName$[95041] = "Pearl Diver";
+	$@StarQuestName$[95042] = "The Strider's Path";
 	$@StarQuestName$[99001] = "Something in Here";
 	$@StarQuestName$[99002] = "Spot the Difference";
 	$@StarQuestName$[99003] = "The Blank Half";
@@ -2573,7 +2579,7 @@ a4_moor,73,211,0	duplicate(StarChest)	Treasure Chest#a4_moor_1	1324,8,8
 a4_ford,25,61,0	duplicate(StarChest)	Treasure Chest#a4_ford_0	1324,8,8
 a4_ford,182,45,0	duplicate(StarChest)	Treasure Chest#a4_ford_1	1324,8,8
 a5_fild01,111,44,0	duplicate(StarChest)	Treasure Chest#a5_fild01_0	1324,8,8
-a5_fild02,70,283,0	duplicate(StarChest)	Treasure Chest#a5_fild02_0	1324,8,8
+a5_fild02,92,292,0	duplicate(StarChest)	Treasure Chest#a5_fild02_0	1324,8,8
 a5_wyrm01,40,73,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_0	1324,8,8
 a5_wyrm01,128,39,0	duplicate(StarChest)	Treasure Chest#a5_wyrm01_1	1324,8,8
 a5_wyrm02,131,170,0	duplicate(StarChest)	Treasure Chest#a5_wyrm02_0	1324,8,8

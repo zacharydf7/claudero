@@ -1,6 +1,7 @@
 //===== The big blows ========================================
-//= Act 4's monsters, and Act 5's on Windscar Heights, show their big blow before it lands (#278, #346): each says
-//= something, and a moment later it hits whoever is still in the way. A map's script calls F_Blow for each monster near a player, once a second.
+//= Act 4's monsters, and Act 5's on Windscar Heights and Cloudbreak Ridge, show their big blow before it lands (#278,
+//= #346, #347): each says something, and a moment later it hits whoever is still in the way. A map's script calls
+//= F_Blow for each monster near a player, once a second.
 //============================================================
 
 -	script	Act4Blows	-1,{
@@ -13,25 +14,29 @@ OnInit:
 		31026, 31028, 31366, 31367, 31407, 31813, 31368, 31370, 31814, 31369, 31816, 31371, 31409,
 		31027, 31372, 31373, 31376, 31029, 31374, 31377, 31032,
 		31379, 31380, 31381, 31092, 31412, 31033,
-		31034, 31035, 31036, 31094;
+		31034, 31035, 31036, 31094,
+		31382, 31383, 31384, 31414;
 	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5, 7, 3, 9, 3, 2, 2, 9, 2, 7, 2, 3, 9, 3,
 		3, 2, 9, 5, 4, 2, 4, 9, 2, 2, 3, 9, 4,
 		2, 2, 8, 9, 2, 9, 8, 4,
 		3, 2, 9, 9, 3, 4,
-		7, 8, 9, 4;
+		7, 8, 9, 4,
+		7, 3, 9, 4;
 	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000, 1000, 1000,
 		1000, 1500, 1500, 1000, 1500, 1500, 1500,
 		1000, 1000, 1500, 1500, 1000, 1000, 1500, 1500, 1500,
 		1000, 1000, 1500, 1000, 1500, 1000, 1000, 1500, 1000, 1000, 1500, 1500, 1500,
 		1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500,
 		1000, 1000, 1500, 1500, 1500, 1500,
+		1000, 1000, 1500, 1500,
 		1000, 1000, 1500, 1500;
 	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8, 10, 11, 7, 13, 8, 9, 9, 12,
 		10, 9, 8, 11, 14,
 		9, 9, 12, 9, 14, 10, 7, 11, 9, 10, 13, 12, 15,
 		9, 10, 12, 11, 9, 12, 13, 15,
 		10, 7, 12, 13, 13, 15,
-		10, 12, 9, 12;
+		10, 12, 9, 12,
+		12, 11, 13, 13;
 	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them,
 	// which it charges down, 3 in the monster's reach, but only on the side where the player stood, 4 on that line,
 	// with the monster staying where it is, 5 where the player stood, and the monster comes down there
@@ -40,7 +45,8 @@ OnInit:
 		0, 0, 4, 2, 3, 0, 0, 1, 3, 0, 3, 1, 3,
 		0, 3, 2, 1, 0, 1, 4, 3,
 		3, 0, 1, 2, 0, 3,
-		5, 2, 1, 0;
+		5, 2, 1, 0,
+		5, 3, 4, 4;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
 		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
@@ -58,7 +64,8 @@ OnInit:
 		"back*",
 		"*raises its sword*", "*reaches out*", "*looks up*", "*lowers its lance*", "*lifts his staff*",
 		"*raises one hand*",
-		"*folds its wings*", "*lowers its horns*", "*draws the wind in*", "*hums*";
+		"*folds its wings*", "*lowers its horns*", "*draws the wind in*", "*hums*",
+		"*rears up*", "*raises its crest*", "*stares*", "*lifts one long leg*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -122,7 +129,11 @@ OnInit:
 		"Claws first, from straight above. When a Harpy folds its wings, walk 2 cells from where you stand.",
 		"Horns, and everything the clouds have put in them. When a Goat lowers its horns, step 2 cells out of its line.",
 		"It's only air, but it's sharp. When a Spirit draws the wind in, walk 2 cells from where you stand.",
-		"Your buckles went first, and you went with them. When a Golem hums, get 5 cells away.";
+		"Your buckles went first, and you went with them. When a Golem hums, get 5 cells away.",
+		"Both hooves, and the rest of it after them. When a Cliffhoof rears up, walk 2 cells from where you stand.",
+		"Everything it had went into that beak. When a Thunderbeak raises its crest, get behind it or 4 cells away.",
+		"It only looked at you, and it burned. When a Storm Eye stares, step 2 cells out of its line.",
+		"A leg as long as a ladder. When the Strider lifts one, step 2 cells out of its line.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
 	$@BlowLine = 10;	// how many cells a line goes

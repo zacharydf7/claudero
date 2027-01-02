@@ -1145,8 +1145,6 @@ Body:
   # Act 5's side quests (npc/custom/act5_side.txt).
   - Id: 95001
     Title: The Huntmaster's Stores
-  - Id: 95002
-    Title: Buried on the Ridge
   - Id: 95003
     Title: Rimesmith's Steel
   - Id: 95004
@@ -1229,6 +1227,21 @@ Body:
     Title: Eggs in the Storm
   - Id: 95036
     Title: Lightning Rod
+  # Cloudbreak Ridge (npc/custom/cloudbreak_people.txt)
+  - Id: 95002
+    Title: "The Shed Feather: Buried on the Ridge"
+  - Id: 95037
+    Title: "The Shed Feather: Out of Sight"
+  - Id: 95038
+    Title: "The Shed Feather: A Peace Offering"
+  - Id: 95039
+    Title: "The Shed Feather: What Hurt Her"
+  - Id: 95040
+    Title: Crest and Feather
+  - Id: 95041
+    Title: Pearl Diver
+  - Id: 95042
+    Title: The Strider's Path
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward
@@ -1817,6 +1830,8 @@ Body:
     Title: "The Burning Faith: The Plates"
   - Id: 97142
     Title: "Notes: The Crew's Tags"
+  - Id: 97143
+    Title: "Notes: What Hurt Stormwing"
   - Id: 97007
     Title: "Where Next: The Glassfall"
   - Id: 97008

@@ -1794,6 +1794,7 @@
 63597#Galleried#
 63598#Pale#
 63599#Magnetic#
+63600#Gliding#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2685,6 +2686,7 @@
 83157#Molten#
 83158#Courtly#
 83159#Thunderhead#
+83160#Squallborn#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4038,6 +4040,7 @@
 73597#Galleried#
 73598#Pale#
 73599#Magnetic#
+73600#Gliding#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5231,7 +5234,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83160#Squallborn#
 83161#Frostvein#
 83162#Rimemane#
 83163#Fimbulwinter#
@@ -5560,6 +5562,7 @@
 83595#Fused#
 83597#Galleried#
 83599#Magnetic#
+83600#Gliding#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

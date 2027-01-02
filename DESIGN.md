@@ -2309,14 +2309,13 @@ to the next, so a new player always knows where to go and never has to look up a
   sentinels and the Einherjar, heroes remade in the forge. The Skyward Seer's quests send players after its four
   bosses, each dropping a unique of its own: Stormwing for a unique, Rimefang for a skill point, the Elder Wyrm for a
   set item, and the Valkyrie Queen.
-- Act 5's side quests (npc/custom/act5_side.txt) follow Act 4's: four climbers dug out of the snow on Cloudbreak Ridge
-  (Shard Dust and shards), glacial hearts, ice and dragon scales for the Rimesmith (gear with bonuses), four rune stones
-  on Rimeholt's third floor touched in the order of an old verse to wake the Rune Warden (better gear), a daily bounty
-  on five Act 5 elites from Skyreach's Bounty Board, three waves and the Sky Wolf at a signal fire on the ridge
-  (Corruption, Turmoil and Radiant Shards), four valkyrie feathers in the Wyrm's Roost, Rimeholt and the Allfather's
-  Temple (zeny, Socket Shards and a Corruption Shard) and three rune tablets in the temple whose story answers the
-  questions of the Allfather's Hoard in the Hall of the Slain (a unique, once per account). The Featherwright and the
-  Bounty Board are in Skyreach; every other giver stands by a waypoint on its own map.
+- Act 5's side quests (npc/custom/act5_side.txt) follow Act 4's: glacial hearts, ice and dragon scales for the Rimesmith
+  (gear with bonuses), four rune stones on Rimeholt's third floor touched in the order of an old verse to wake the Rune
+  Warden (better gear), a daily bounty on five Act 5 elites from Skyreach's Bounty Board, three waves and the Sky Wolf
+  at a signal fire on the ridge (Corruption, Turmoil and Radiant Shards), four valkyrie feathers in the Wyrm's Roost,
+  Rimeholt and the Allfather's Temple (zeny, Socket Shards and a Corruption Shard) and three rune tablets in the temple
+  whose story answers the questions of the Allfather's Hoard in the Hall of the Slain (a unique, once per account). The
+  Featherwright and the Bounty Board are in Skyreach; every other giver stands by a waypoint on its own map.
 - Windscar Heights (levels 87 to 89, npc/custom/windscar.txt, #346) has three thunderclouds that go round the islands.
   Under one, every monster is faster and hits 15% harder, and a player picks up Static (src/map/storm.hpp), up to five:
   the next hit deals 20% more for each and, with all five, jumps to 4 more monsters. Lightning strikes somebody or
@@ -2330,18 +2329,24 @@ to the next, so a new player always knows where to go and never has to look up a
   month.
 - Act 5's elites are Stormborn (act5_elites.txt), on every map that has been rebuilt: each quarter of its HP charges one
   up, and 2 seconds later it lets go of it all around itself.
-- Cloudbreak Ridge (88 to 90) has Thundergoats and Gale Spirits as well, and monsters of its own in place of the Storm
-  Harpies. Every monster there strikes with wind. Cliffhoofs cast Jupitel Thunder and Thunderbeaks cast Thunderstorm.
-  Storm Eyes spawn in smaller numbers and drop the Ridge's chase card; they cast Jupitel Thunder and can turn their
-  targets to stone. The Squall Strider, who respawns every 15 minutes, strikes with wind, stuns and calls Cliffhoofs at
-  half HP. The Storm Harpy, Thundergoat and Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards
-  these monsters dropped before still drop in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone
-  Chips and Stormglass Lenses, which Arrow Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon
-  Arrows.
-- Seven uniques drop only on these two maps: the Harpy-Feather Hood from the Storm Harpies, the Ramhorn Knuckles from
+- Cloudbreak Ridge (88 to 90, npc/custom/cloudbreak.txt, #347) has a tide of cloud: every five minutes it comes up over
+  the inner ledges, the long bridges and the Needle for a minute and a half. Somebody in it is 15% slower, and no
+  monster but a boss sees them from farther than 2 cells, until they hit something (SC_FOGGED, src/map/fog.hpp). Cloud
+  Rays go under in it and sting from below, and it leaves Cloudpearls behind, which Hale works. Whoever needs the cloud
+  for a quest rings a Fog Bell. Cliffhoofs and Thunderbeaks are all over the Ridge, Storm Eyes, the only ones who shoot,
+  in the stones of the north, and the rays on the ledges.
+- The Squall Strider (12 minutes) runs around the Ridge's southwest terrace and leaves puddles that crackle, and doesn't
+  fight until somebody hits it. Stormwing (20 minutes) has feathers, talons and wings to step away from, and at half her
+  HP brings the cloud up into her nest. Her story, The Shed Feather (cloudbreak_people.txt), says what the cloud is: her
+  breath. Something with four claws and green and gold scales has thrown her out of the Roost below the ridge. She's
+  beaten but never dead, which is why the cloud keeps coming and why she's back in her nest.
+- The Storm Harpy, Thundergoat and Gale Spirit cards make the Windscar set. The Harpy, Goat and Breeze cards these
+  monsters dropped before still drop in the rifts. The Ridge's own monsters also drop Stormquills, Cliffstone Chips and
+  Stormglass Lenses, which Arrow Crafting turns into 25 Arrows of Wind, 35 Stone Arrows and 15 Oridecon Arrows.
+- Eight uniques drop only on these two maps: the Harpy-Feather Hood from the Storm Harpies, the Ramhorn Knuckles from
   the Thundergoats, the Lodestone Maul from the Lodestone Golems, the Cliffhoof Sandals from the Cliffhoofs, the
-  Thunderbeak Fiddle from the Thunderbeaks, the Thunderhead Monocle from the Thunderhead Owl and the Squallcleaver from
-  the Squall Strider.
+  Thunderbeak Fiddle from the Thunderbeaks, the Stingtail from the Cloud Rays, the Thunderhead Monocle from the
+  Thunderhead Owl and the Squallcleaver from the Squall Strider.
 - Rimeholt (levels 89 to 93) keeps its Frost Trolls, Hoarfrost Wraiths and Rime Giants, whose cards are now their own,
   and has monsters of its own besides. Every monster in Rimeholt strikes with water. Frost Trolls cast Hammer Fall,
   Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast Frost Diver; the Wraiths also attack about half as often as

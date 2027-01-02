@@ -25,6 +25,7 @@
 #include "echo.hpp"
 #include "elemental.hpp"
 #include "evening.hpp"
+#include "fog.hpp"
 #include "storm.hpp"
 #include "struck.hpp"
 #include "followed.hpp"
@@ -352,6 +353,7 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 			damage += static_hit(*src, hit, damage, skill_id);
 			thread_hit(*src, hit, damage, skill_id);
 			share_hit(*src, hit, damage, skill_id);
+			fog_shows(*src);
 		}
 		if (hit.db->pricks > 0 && src->type == BL_PC && (attack_type & (BF_WEAPON | BF_SHORT)) == (BF_WEAPON | BF_SHORT))
 			mob_prick(hit, *reinterpret_cast<map_session_data *>(src), tick);

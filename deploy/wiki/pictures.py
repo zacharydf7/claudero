@@ -156,6 +156,8 @@ PLACES = {
     'pale-number': ('pale_court', 'Man with a Number'),
     'heights-orla': ('windscar_people', 'Skywarden Orla'), 'heights-tamsin': ('windscar_people', 'Tamsin'),
     'heights-idris': ('windscar_people', 'Idris'),
+    'cloudbreak-hale': ('cloudbreak_people', 'Hale'), 'cloudbreak-kestrel': ('cloudbreak_people', 'Kestrel'),
+    'cloudbreak-mira': ('cloudbreak_people', 'Mira'),
     'throne-stone': ('tyrants_throne', 'Dry Stone#tt1'), 'throne-camp': ('tyrants_throne', 'Cold Fire#tc0'),
     'roots-embla': ('loose_roots', 'Embla#a6'), 'roots-egg': ('loose_roots', 'Egg#lr'),
     'roots-end': ('loose_roots', "Root's End#lr1"), 'roots-nest': ('loose_roots', 'Root Snare#sn24'),
@@ -240,6 +242,8 @@ def pictures():
     all_of['pale-chamberlain'] = wild('a4_dun04', 270, 95, '2923')
     all_of['pale-king'] = wild('a4_dun04', 192, 97, '1373')
     all_of['heights-owl'] = wild('a5_fild01', 352, 326, '30996')
+    all_of['cloudbreak-strider'] = wild('a5_fild02', 82, 122, '1629')
+    all_of['cloudbreak-stormwing'] = wild('a5_fild02', 201, 334, '1259')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

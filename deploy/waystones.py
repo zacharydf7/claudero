@@ -92,9 +92,9 @@ WARD_WALK = 12
 # level and HP of the maps' own MVPs (68 to 98, up to about 1.3 million), which F_WayScale raises alike.
 HELL_BOSSES = {'ws_heath': 1373, 'ws_abbey': 1039, 'ws_damned': 1630, 'ws_cloud': 1059, 'ws_rime': 1252,
                'ws_temple': 1251, 'ws_clock': 1046}
-# The maps of the later bands whose boss isn't the area's own: on top of the anvil there's The End, and it's what the
-# hilltop is about.
-OWN_BOSS = {'ws_anvil': 31996}
+# The maps whose boss area_monsters can't tell from the spawns. Gallows Heath's script brings the Headless Rider. On top
+# of the anvil there's The End, and it's what the hilltop is about.
+OWN_BOSS = {'ws_heath': 31030, 'ws_anvil': 31996}
 # The maps where a band's guardian is faced (npc/custom/waystones.txt, F_WayBoard, F_WayBlank and F_WayPitch): the
 # guardian, where it starts, the cells its fight goes by, and the area whose monsters it calls
 ARENAS = {BOARD[0]: (31911, (63, 65), (36, 38, 83, 85), 'a6_tarry'),

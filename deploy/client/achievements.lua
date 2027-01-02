@@ -555,3 +555,19 @@ achievement_tbl[290036] = {
 	reward = { title = 1135 },
 	score = 20
 }
+
+-- The title for The Strider's Path on Cloudbreak Ridge (npc/custom/cloudbreak_people.txt)
+achievement_tbl[290037] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Ridgewalker",
+	content = {
+		summary = "So it can be done.",
+		details = "Finish The Strider's Path for Hale on Cloudbreak Ridge."
+	},
+	resource = { [1] = { text = "Finish The Strider's Path" } },
+	reward = { title = 1136 },
+	score = 20
+}
