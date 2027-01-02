@@ -587,3 +587,19 @@ achievement_tbl[290038] = {
 	reward = { title = 1137 },
 	score = 20
 }
+
+-- The title for Lanterns for the Dead in Rimeholt (npc/custom/rimeholt_people.txt)
+achievement_tbl[290039] = {
+	UI_Type = 0,
+	group = "ADVENTURE",
+	major = 1,
+	minor = 0,
+	title = "Hearthkeeper",
+	content = {
+		summary = "Nobody has to go in the dark.",
+		details = "Finish Lanterns for the Dead for the Rune-Reader in Rimeholt."
+	},
+	resource = { [1] = { text = "Finish Lanterns for the Dead" } },
+	reward = { title = 1138 },
+	score = 20
+}

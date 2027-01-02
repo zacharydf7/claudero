@@ -2484,6 +2484,78 @@ QuestInfoList[95050] = {
 	Summary = "Wyrm's Roost"
 }
 
+-- Rimeholt (npc/custom/rimeholt_people.txt)
+QuestInfoList[95051] = {
+	Title = "The Cold Beneath: First Fire",
+	Description = {
+		"Light 4 cold braziers on the first floor of Rimeholt. Any Fire attack lights one, and so does Troll Tallow: Frost Trolls drop it, and Brannoc sells it. Cold braziers are gray on your minimap, and orange once they burn. Then return to Brannoc (171, 27)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95052] = {
+	Title = "The Cold Beneath: The Vein",
+	Description = {
+		"Defeat the Frostvein Mineral in the northeast of Rimeholt's first floor (250, 228). If it isn't there, knock on the Cold Seam (250, 221). When it shuts itself in, light the brazier next to it. Then return to Brannoc (171, 27)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95053] = {
+	Title = "The Cold Beneath: A Key Made of Ice",
+	Description = {
+		"Bring the key made of ice from Brannoc (171, 27) to the Speaking Pipe (136, 160) by the well, within 90 seconds. Every second next to a fire that burns counts for 5. If it melts, Brannoc makes you another one."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95054] = {
+	Title = "The Cold Beneath: Under the Ice",
+	Description = {
+		"Break the black ice in 3 places on Rimeholt's second floor, and see what's under it. 3 Rime Mammoths have to run across it, or a Rime Giant has to hit it once. Get off it when it splits. Then talk to Brannoc through the Speaking Pipe (144, 146)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95055] = {
+	Title = "The Cold Beneath: Keep the Flame",
+	Description = {
+		"Keep all 4 fires in the Great Hall on Rimeholt's third floor burning for 2 minutes in all, and stay in the hall with them. If one goes out, light it again: what's done counts. Then talk to Brannoc through the Speaking Pipe at the door (142, 28)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95056] = {
+	Title = "The Cold Beneath: Rimefang",
+	Description = {
+		"Defeat Rimefang in the Great Hall on Rimeholt's third floor (149, 190), and then look at the end of his chain (149, 198). If he isn't there, rattle it. Then talk to Brannoc through the Speaking Pipe at the door (142, 28), or at his gate (171, 27)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95057] = {
+	Title = "Tallow and Tinder",
+	Description = {
+		"Light 5 cold braziers in Rimeholt with Troll Tallow: stand within 3 cells of one, and use it. Frost Trolls drop it, and Brannoc sells it. Then return to Brannoc (171, 27) on the first floor."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95058] = {
+	Title = "The Coven's Mirrors",
+	Description = {
+		"Break the 4 Ice Mirrors in the larder in the southeast of Rimeholt's first floor. They're marked on your minimap. Hit one only while there are eyes in it. They look out of one mirror at a time, for 5 seconds. Then return to Brannoc (171, 27)."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95059] = {
+	Title = "Beneath the Snow",
+	Description = {
+		"Hit 6 Permafrost Beetles on Rimeholt's second floor while they're under the snow. They're southwest and northeast of the middle of the lake. Each digs in for a second and a half before it bites. Then return to the Rimesmith (160, 20) on the first floor."
+	},
+	Summary = "Rimeholt"
+}
+QuestInfoList[95060] = {
+	Title = "Lanterns for the Dead",
+	Description = {
+		"Bring the 3 small lights on Rimeholt's third floor to a brazier that burns. They're marked on your minimap. Talk to one, and it follows you as long as you're warm and within 14 cells of it. Then return to the Rune-Reader (156, 30)."
+	},
+	Summary = "Rimeholt"
+}
+
 -- Act 5's side quests (npc/custom/act5_side.txt)
 QuestInfoList[95003] = {
 	Title = "Rimesmith's Steel",

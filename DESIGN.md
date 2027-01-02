@@ -554,7 +554,8 @@ to the next, so a new player always knows where to go and never has to look up a
   sees. While they walk, it follows, and only fights what's near them. Lif and Amistr only defend, and help with what their
   owner attacks. Something it can't get to or hit, it leaves alone for 5 seconds, and twice as long each time after, up
   to 2 minutes; if that one attacks, never for more than 5 seconds. So it does with what its hits don't hurt, unless
-  that one attacks or its owner attacks it. On standby (Alt+T) it only follows. It uses no skills and picks nothing up
+  that one attacks or its owner attacks it. What can be hit forever, like Rimeholt's braziers, it never touches (PROPS
+  in the script). On standby (Alt+T) it only follows. It uses no skills and picks nothing up
   by itself: that's what the Bondkeeper's Locket and the Forager's Harness are for. The Harness only gets it to take
   what lies within 2 cells of it without a beam of light (#344): when it emptied every kill into the bag, other
   characters felt slow next to it, and nobody saw the beams. It never leaves over hunger or too much food: its loyalty
@@ -2347,22 +2348,36 @@ to the next, so a new player always knows where to go and never has to look up a
   the Thundergoats, the Lodestone Maul from the Lodestone Golems, the Cliffhoof Sandals from the Cliffhoofs, the
   Thunderbeak Fiddle from the Thunderbeaks, the Stingtail from the Cloud Rays, the Thunderhead Monocle from the
   Thunderhead Owl and the Squallcleaver from the Squall Strider.
-- Rimeholt (levels 89 to 93) keeps its Frost Trolls, Hoarfrost Wraiths and Rime Giants, whose cards are now their own,
-  and has monsters of its own besides. Every monster in Rimeholt strikes with water. Frost Trolls cast Hammer Fall,
-  Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast Frost Diver; the Wraiths also attack about half as often as
-  before. On the first floor, Frost Hags cast Water Ball and Rime Shards cast Frost Nova; Rime Mammoths stun on the
-  second and third. Snow Maidens spawn in smaller numbers on the third floor and drop Rimeholt's chase card; they cast
-  Frost Diver and Storm Gust. The Frost Troll, Hoarfrost Wraith and Rime Giant cards make the Rimebound set. The
-  Snowier, Gazeti and Ice Titan cards these monsters dropped before still drop in the rifts. Rimeholt's own monsters
-  also drop Rime Splinters, Winter Tears and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30
-  Frozen Arrows and 35 Sharp Arrows. A rare monster on each floor respawns slowly: the Frostvein Mineral on the first
-  every 10 minutes, and the Rimemane Prowler on the second and the Fimbul Shade on the third every 15. All
-  three strike with water. The Frostvein Mineral casts Frost Diver and calls Rime Shards at half HP; the Rimemane
-  Prowler makes its target bleed and calls Rime Mammoths at half HP; and the Fimbul Shade casts Storm Gust and calls
-  Rime Giants at half HP. Each has a card of its own. Eight uniques drop only there: the Troll-Knuckle Chain from the
-  Frost Trolls, the Hoarfrost Shroud from the Hoarfrost Wraiths, the Rimehide Coat from the Rime Giants, the Hagthorn
-  Staff from the Frost Hags, the Tuskbreaker Trident from the Rime Mammoths, the Frostvein Earring from the Frostvein
-  Mineral, the Rimemane Jamadhar from the Rimemane Prowler and the Fimbulwinter Circlet from the Fimbul Shade.
+- Rimeholt (levels 89 to 93, npc/custom/rimeholt.txt, #349) is a giants' house in which the cold is the enemy. Everybody
+  has 100 Warmth (F_Cold in warmth.txt) and loses a point every two seconds, three times as fast in open water, in the
+  Prowler's blizzard and in the Great Hall while Rimefang fights. At 30 they're Chilled (SC_CHILLED), and at 0 they
+  freeze for a moment every 8 seconds. 35 cold braziers stand on the three floors, and a 36th, Brannoc's, always burns.
+  A Fire hit lights one for four minutes, and so does Troll Tallow. Within 6 cells of a fire Warmth comes back and
+  monsters do 10% less damage (SC_WARMED). A cold brazier is a monster that never breaks, so that any Fire attack works
+  on it, and the script asks for the element of the last hit.
+- Frost Trolls are all over the first floor, Rime Mammoths over the second and Rime Giants over the third. Frost Hags
+  are the only ones who shoot on the first floor, Snow Maidens on the third, and nobody does on the second. Rime Shards,
+  Hoarfrost Wraiths and, in the snow of the second floor, Permafrost Beetles have places of their own. The elites are
+  Stormborn, as on the maps above.
+- Each floor has its own twist. On the first the hags look out of four mirrors, one after another. On the frozen lake of
+  the second, black ice breaks under the third mammoth or one blow of a giant, and it never traps anybody: the cells
+  stay walkable. On the third the wraiths put the fires out.
+- The Frostvein Mineral (10 minutes) closes itself in at half its HP until the brazier next to it burns. The Rimemane
+  Prowler (12 minutes) roars the warmth out of everybody and then has a blizzard around it. The Fimbul Shade (15
+  minutes) puts out the fires and splits into three, of which only the real one leaves frost on the floor. Rimefang (20
+  minutes) howls at everybody who isn't next to a fire and puts out the hall's four at half his HP, and each one that's
+  lit again makes him stagger.
+- The Cold Beneath (rimeholt_people.txt) says where the cold comes from that reached the Elder Wyrm: what was left over
+  of it when the world was made was put into a wolf, and he was chained in the Great Hall. The chain is cut in one
+  stroke, with gold on the edge. Only Valkyries do that, so the story goes on in the Allfather's Temple.
+- The Frost Troll, Hoarfrost Wraith and Rime Giant cards make the Rimebound set. The Snowier, Gazeti and Ice Titan cards
+  these monsters dropped before still drop in the rifts. Rimeholt's own monsters also drop Rime Splinters, Winter Tears
+  and Tusk Slivers, which Arrow Crafting turns into 35 Crystal Arrows, 30 Frozen Arrows and 35 Sharp Arrows.
+- Eleven uniques drop only there: the Troll-Knuckle Chain from the Frost Trolls, the Hagthorn Staff from the Frost Hags,
+  the First Splinter from the Rime Shards, the Hoarfrost Shroud from the Hoarfrost Wraiths, the Tuskbreaker Trident from
+  the Rime Mammoths, the Rimehide Coat from the Rime Giants, the Permafrost Shell from the Permafrost Beetles, the Lute
+  of the Long Dark from the Snow Maidens, the Frostvein Earring from the Frostvein Mineral, the Rimemane Jamadhar from
+  the Rimemane Prowler and the Fimbulwinter Circlet from the Fimbul Shade.
 - Wyrm's Roost (levels 91 to 95, npc/custom/roost.txt, #348) is the nests upstairs and the hoard below. Twelve clutches
   of eggs lie on the first floor, and one that's hit, or has something die next to it, hatches. Eggthief Skulks carry
   eggs off to their tunnels, and one that's caught drops a Stolen Egg. With Veyra's Scent Pouch no wyrm but a boss

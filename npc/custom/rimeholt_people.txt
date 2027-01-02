@@ -1,0 +1,952 @@
+//===== Rimeholt: the people =================================
+//= The quests of Rimeholt (a5_ice01 to a5_ice03, #349). The cold, the fires and the four bosses are in rimeholt.txt.
+//= - The Cold Beneath (Brannoc): First Fire (95051), The Vein (95052), A Key Made of Ice (95053), Under the Ice
+//=   (95054), Keep the Flame (95055) and Rimefang (95056).
+//= - Tallow and Tinder (95057, Brannoc), The Coven's Mirrors (95058, Brannoc), Beneath the Snow (95059, Rimesmith) and
+//=   Lanterns for the Dead (95060, Rune-Reader). Those two and their older quests are in act5_side.txt.
+//============================================================
+
+//===== Brannoc ==============================================
+// The last keeper of Rimeholt's gate. A5Fires has a bit for each brazier of the first floor that was lit near somebody,
+// A5Links one for each patch of black ice that broke near them, and A5Kept is how many seconds the Great Hall's four
+// fires have burned for them. A5Cut is 1 once they've seen the end of the chain.
+a5_ice01,171,27,3	script	Brannoc	4_M_LGTGRAND,{
+	if (checkquest(95057) == 1 && A5Tinder >= 5)
+		callsub S_Tindered;
+	if (checkquest(95058) == 1 && A5Mirrors == 15)
+		callsub S_Cracked;
+	callfunc "F_ColdStory", false;
+	mes "[Brannoc]";
+	if (checkquest(95051) == -1)
+		mes "Come in, come in. Don't shut the gate. I shut it once, in the autumn, to keep the cold out. ^777777He " +
+			"holds his hands over the fire.^000000 It turned out I'd shut it ^0000FFin^000000.";
+	else if (checkquest(95056) == 2)
+		mes "^777777There's a board over the gate now, with chalk on it: ^0000FFWOLF LOOSE. BRING A COAT.^000000";
+	else
+		mes "Sit down a minute. You're letting the fire do all the work.";
+	if (checkquest(95051) == 2) {
+		.@tinder$ = checkquest(95057) == -1 ? "How did they light them before?" : checkquest(95057) == 1 ?
+			"Tallow and Tinder" : "";
+		.@mirrors$ = checkquest(95058) == -1 ? "What's in that bucket?" : checkquest(95058) == 1 ?
+			"The Coven's Mirrors" : "";
+	}
+	switch (select(checkquest(95051) == -1 ? "Why is it so cold in here?" : checkquest(95056) == 2 ? "" :
+		"The Cold Beneath", .@tinder$, .@mirrors$, "Buy Troll Tallow", "What do I do about the cold?", "Leave")) {
+	case 1:
+		callfunc "F_ColdStory", true;
+		close;
+	case 2:
+		mes "[Brannoc]";
+		if (checkquest(95057) == -1)
+			callsub S_Tinder;
+		mes "Five cold braziers, with ^0000FFTroll Tallow^000000 and nothing else. ^777777(Done: " + A5Tinder + " of " +
+			"5.)^000000 Stand next to one, and use it.";
+		close;
+	case 3:
+		mes "[Brannoc]";
+		if (checkquest(95058) == -1)
+			callsub S_Mirrors;
+		mes "All four, in the larder in the southeast, and only while there are ^0000FFeyes^000000 in one. " +
+			"^777777(Done: " + callfunc("F_BitCount", A5Mirrors) + " of 4.)^000000";
+		close;
+	case 4:
+		close2;
+		callshop "Brannoc#shop", 1;
+		end;
+	case 5:
+		mes "[Brannoc]";
+		mes "You have a hundred in you when you come in, and you lose ^0000FFone every two seconds^000000. In open " +
+			"water it's three times that. In a blizzard, too.";
+		mes "At ^0000FFthirty^000000 you get slow. At zero you freeze, for a moment, every eight seconds, until " +
+			"you've been next to a fire.";
+		next;
+		mes "[Brannoc]";
+		mes "Within ^0000FFsix cells^000000 of a fire you get five back every second, and things don't hit you quite " +
+			"as hard. A fire burns for ^0000FFfour minutes^000000.";
+		mes "Anything that burns lights one, or Troll Tallow. And if it's burning already, tallow keeps it going. " +
+			"They're all on your minimap: orange when they burn, gray when they don't.";
+		close;
+	default:
+		close;
+	}
+
+S_Tinder:
+	mes "Before all this? With ^0000FFtallow^000000. No spells, no burning swords. You rubbed it in until your hands " +
+		"hurt, and then you waited.";
+	mes "I'd like to see somebody do that again. Five braziers, on any floor, with Troll Tallow and nothing else.";
+	mes "^777777(" + callfunc("F_PowerLine", 89, 93) + ")^000000";
+	next;
+	if (select("I'll do five:Not now") == 2)
+		close;
+	A5Tinder = 0;
+	setquest 95057;
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "Every troll has some. If you run out, I have a shelf of it. I'm an old man in the cold, I have a shelf of " +
+		"everything.";
+	close;
+
+S_Tindered:
+	mes "[Brannoc]";
+	callfunc "F_SideDone", 95057, "#RimeLegacy", 2, 100, "Tallow and Tinder";
+	callfunc "F_GetUnique", 61868;	// Brannoc's Fire-Satchel
+	getexp 480000, 400000;
+	questinfo_refresh;
+	mes "Five! Show me your hands. ^777777They're black to the wrist, and they smell of troll.^000000 That's how you " +
+		"can tell somebody who'll be all right.";
+	mes "This was my mother's. It's a bag for carrying ^0000FFfire^000000. No, it doesn't make sense to me either.";
+	close;
+
+S_Mirrors:
+	mes "My shaving water. ^777777It's frozen over, and somebody's looking out of it.^000000 It's the " +
+		"^0000FFhags^000000. They have four mirrors in the old larder, and they watch ^0000FFme^000000. Why? I do " +
+		"the same thing every day!";
+	mes "Break them for me. But only while there are ^0000FFeyes^000000 in one. If you hit one that isn't looking, " +
+		"it's just ice, and there's more where that came from.";
+	mes "^777777(" + callfunc("F_PowerLine", 89, 93) + ")^000000";
+	next;
+	if (select("I'll break all four:Not now") == 2)
+		close;
+	A5Mirrors = 0;
+	setquest 95058;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "They take turns. You have five seconds, and one hit is enough. And don't look too long. You might like what " +
+		"you see.";
+	close;
+
+S_Cracked:
+	mes "[Brannoc]";
+	if (!checkweight(60022, 1)) {
+		mes "I have something for you, and you have nowhere to put it. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95058, "#RimeLegacy", 4, 100, "The Coven's Mirrors";
+	callfunc "F_GetUnique", 61869;	// Hag-Glass
+	getexp 480000, 400000;
+	getitem 60022, 1;	// Bronze Key
+	questinfo_refresh;
+	mes "^777777He looks into the bucket for a long time. It's a bucket.^000000 I've shaved! For the first time " +
+		"since October. Can you tell? ^777777You can't.^000000";
+	mes "This fell out of the water when the last one cracked. Hold it up to your eye, and you see what they saw. " +
+		"It was mostly me.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95051) == -1 && Power >= 1780";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95051) == 2 && checkquest(95052) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95052) == 2 && checkquest(95053) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95051) == 2 && checkquest(95057) == -1";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95051) == 2 && checkquest(95058) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95051) == 1 && callfunc(\"F_BitCount\", A5Fires) >= 4";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95052) == 1 && checkquest(95052, HUNTING) == 2";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95056) == 1 && A5Cut";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95057) == 1 && A5Tinder >= 5";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95058) == 1 && A5Mirrors == 15";
+	end;
+}
+-	shop	Brannoc#shop	-1,60923:-1
+
+// Brannoc's own fire, which never goes out, is the first of the braziers in rimeholt.txt.
+
+//===== The Speaking Pipe ====================================
+// The giants' pipe, by the well of the first floor, and its mouths on the two below. Once it's open, Brannoc talks
+// through it.
+a5_ice01,136,160,4	script	Speaking Pipe#rh0	SPEAKING_PIPE,{
+	if (checkquest(95053) == 2) {
+		callfunc "F_ColdStory", false;
+		mes "[Brannoc]";
+		mes "HELLO? Are you down there yet? ^777777He's shouting. You can also hear him without the pipe.^000000";
+		close;
+	}
+	mes "^777777A bronze mouth as wide as a cartwheel, with a lid of ice on it. In the ice there's a keyhole as big " +
+		"as a fist.^000000";
+	if (checkquest(95053) != 1)
+		close;
+	if (@icekey <= 0) {
+		mes "^777777You don't have the key. Brannoc (171, 27) makes you another one.^000000";
+		close;
+	}
+	next;
+	if (!callfunc("F_QuestRoom")) {
+		mes "^777777You're carrying too much to turn the key. Make some room first.^000000";
+		close;
+	}
+	@icekey = 0;
+	completequest 95053;
+	getexp 560000, 470000;
+	specialeffect EF_ICECRASH;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "^777777The key turns, and rings. Something in the wall goes *tock*, and the pipe breathes out two hundred " +
+		"years of dust and onions.^000000";
+	next;
+	mes "[Brannoc]";
+	mes "HELLO? ^777777A pause.^000000 I can smell ^0000FFonions^000000! That's the kitchen! That's what it's " +
+		"supposed to do!";
+	mes "Go down the well. There's a mouth of this on the lake, and one at the door of the halls. Talk to me there, " +
+		"and tell me what you see. And don't shout. It makes it worse.";
+	close;
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95053) == 1";
+	end;
+}
+
+a5_ice02,144,146,5	script	Speaking Pipe#rh1	SPEAKING_PIPE,{
+	callfunc "F_PipeMouth";
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95053) == 2 && checkquest(95054) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95054) == 1 && callfunc(\"F_BitCount\", A5Links) >= 3";
+	end;
+}
+
+a5_ice03,142,28,5	script	Speaking Pipe#rh2	SPEAKING_PIPE,{
+	callfunc "F_PipeMouth";
+
+OnInit:
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95054) == 2 && checkquest(95055) == -1";
+	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95055) == 2 && checkquest(95056) == -1";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95055) == 1 && A5Kept >= getvariableofnpc(.Keeps, \"Rimeholt\")";
+	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95056) == 1 && A5Cut";
+	end;
+}
+
+// F_PipeMouth: one of the pipe's mouths on the lower floors. It ends the script.
+function	script	F_PipeMouth	{
+	if (checkquest(95053) != 2) {
+		mes "^777777A bronze mouth in the rock, as wide as a cartwheel. You put your ear to it, and it's like a " +
+			"shell: you hear the sea, or a draft.^000000";
+		close;
+	}
+	callfunc "F_ColdStory", false;
+	mes "[Brannoc]";
+	mes checkquest(95056) == 2 ? "You're still in there? ^777777He sounds pleased.^000000 Is it any warmer? No. " +
+		"No, not here, either." : "I'm here. I'm always here. Where else would I be?";
+	if (checkquest(95056) == 2)
+		close;
+	next;
+	callfunc "F_ColdStory", true;
+	close;
+}
+
+// F_ColdStory <asked>: The Cold Beneath, from Brannoc himself or through the pipe. What's done is turned in, and that
+// ends the script. Otherwise it goes on only if they've asked: with what's next, or with what there is to do.
+function	script	F_ColdStory	{
+	.@map$ = strcharinfo(3);
+	if (checkquest(95051) == 1 && callfunc("F_BitCount", A5Fires) >= 4)
+		callsub S_Lit;
+	if (checkquest(95052) == 1 && checkquest(95052, HUNTING) == 2)
+		callsub S_Ore;
+	if (checkquest(95054) == 1 && callfunc("F_BitCount", A5Links) >= 3)
+		callsub S_Chain;
+	if (checkquest(95055) == 1 && A5Kept >= getvariableofnpc(.Keeps, "Rimeholt"))
+		callsub S_Hall;
+	if (checkquest(95056) == 1 && A5Cut)
+		callsub S_Spear;
+	if (!getarg(0))
+		return;
+	mes "[Brannoc]";
+	if (checkquest(95051) == -1)
+		callsub S_Fire;
+	if (checkquest(95051) == 1) {
+		mes "Four on ^0000FFthis^000000 floor. Anything that burns lights one, or Troll Tallow. ^777777(Done: " +
+			callfunc("F_BitCount", A5Fires) + " of 4.)^000000";
+		close;
+	}
+	if (checkquest(95052) == -1)
+		callsub S_Vein;
+	if (checkquest(95052) == 1) {
+		mes "The ^0000FFFrostvein Mineral^000000, in the cave in the northeast. If it isn't there, knock on the " +
+			"seam. It always comes to see who's knocking.";
+		close;
+	}
+	if (checkquest(95053) != 2)
+		callsub S_Key;
+	if (checkquest(95054) == -1) {
+		if (.@map$ == "a5_ice02")
+			callsub S_Lake;
+		mes "Go down to the ^0000FFlake^000000, and talk to me from there. The pipe comes out next to the stairs.";
+		close;
+	}
+	if (checkquest(95054) == 1) {
+		mes "Where the ice is ^0000FFblack^000000, in three places. Three mammoths each, or one good hit from a " +
+			"giant. And get off it when it splits. ^777777(Done: " + callfunc("F_BitCount", A5Links) + " of 3.)^000000";
+		close;
+	}
+	if (.@map$ != "a5_ice03") {
+		mes "Go up to the ^0000FFhalls^000000, and talk to me from there. The stairs are at the north end of the " +
+			"lake. The pipe comes out by the door.";
+		close;
+	}
+	if (checkquest(95055) == -1)
+		callsub S_Flame;
+	if (checkquest(95055) == 1) {
+		mes "All ^0000FFfour^000000 fires in the Great Hall, for two minutes in all. Stay in there with them. If one " +
+			"goes out, light it again. ^777777(Done: " + A5Kept + " of " +
+			getvariableofnpc(.Keeps, "Rimeholt") + " seconds.)^000000";
+		close;
+	}
+	if (checkquest(95056) == -1)
+		callsub S_Wolf;
+	if (checkquest(95056, HUNTING) == 2) {
+		mes "You've beaten him? Then go and look at the ^0000FFend of the chain^000000, in the middle of the hall, " +
+			"while he's asleep.";
+		close;
+	}
+	mes "Beat him, and then look at his ^0000FFchain^000000. Stay by the fires. If he's gone off somewhere, rattle " +
+		"what's left of it. He knows that sound.";
+	close;
+
+S_Room:
+	if (!callfunc("F_QuestRoom")) {
+		mes "[Brannoc]";
+		mes "You're carrying too much to take anything. Make some room and come back.";
+		close;
+	}
+	return;
+
+// What each part starts with, and what it leads to
+S_Fire:
+	mes "I'm Brannoc. I keep Rimeholt's gate. My mother kept it, and her father, and so on, back to whoever it was " +
+		"that the giants hired.";
+	if (checkquest(95046) == 2)
+		mes "^777777You tell him about the Elder Wyrm: frost on the gold, and a breath that comes out cold.^000000 " +
+			"Through ^0000FFthat^000000 wall? ^777777He looks at it.^000000 That's forty yards of rock.";
+	mes "It was always cold in here. But it was a ^0000FFhouse^000000 sort of cold. You could leave the butter out. " +
+		"Now it gets into you, and it stays, and when there's nothing warm left in you, you stop.";
+	next;
+	mes "[Brannoc]";
+	mes "There's a ^0000FFbrazier^000000 at every corner of this place, and every one of them has gone out. I can't " +
+		"leave this one. Light me four on this floor, and I'll know how far somebody can get.";
+	mes "Hit one with anything that burns. Or rub it with ^0000FFTroll Tallow^000000. The trolls are full of it, and " +
+		"I sell what I find.";
+	mes "^777777(" + callfunc("F_PowerLine", 89, 93) + ")^000000";
+	next;
+	if (select("I'll light four:Not now") == 2)
+		close;
+	A5Fires = 0;
+	setquest 95051;
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "From warm to frozen you have about ^0000FFthree minutes^000000. Any fire fills you up again. So keep an eye " +
+		"on your number, and not on the trolls.";
+	close;
+
+S_Lit:
+	callsub S_Room;
+	completequest 95051;
+	getexp 520000, 430000;
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "Four! I saw the light on the ceiling. I haven't seen that ceiling since spring. It needs a broom.";
+	next;
+	mes "[Brannoc]";
+	mes "So it can be kept off. But that only makes us a bit less cold. I want to know where it ^0000FFcomes^000000 " +
+		"from, and I can't see past my own fire.";
+	next;
+	mes "[Brannoc]";
+
+S_Vein:
+	mes "There's a ^0000FFpipe^000000. The giants put it in so that the cook could shout for supper, and they'd hear " +
+		"it down on the lake and up in the halls. If it was open, I could talk to you down there.";
+	mes "It's locked, and giants lock things with ^0000FFice^000000. The key's ice, too, with ore in it, so that it " +
+		"rings when it turns. I saw my mother make one.";
+	next;
+	mes "[Brannoc]";
+	mes "I need ^0000FFFrostvein Ore^000000. There's a seam of it in the cave in the northeast, and it walks around. " +
+		"It grows crystals: break them, or get away from them. When it shuts itself in, light the brazier next to it.";
+	next;
+	if (select("I'll get your ore:Not now") == 2)
+		close;
+	setquest 95052;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "I only need a splinter. You keep the rest. I don't have a pocket without a hole in it.";
+	close;
+
+S_Ore:
+	callsub S_Room;
+	completequest 95052;
+	getexp 560000, 470000;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "Listen to that. ^777777He flicks the splinter with a fingernail. It rings, and it goes on ringing.^000000 " +
+		"That's good ore. That'll open anything.";
+	next;
+	mes "[Brannoc]";
+
+S_Key:
+	if (@icekey > 0) {
+		mes "You've still got it! Run! The pipe is ^0000FFby the well^000000, in the middle of this floor!";
+		close;
+	}
+	getmapxy .@map$, .@x, .@y, BL_PC;
+	if (.@map$ != "a5_ice01" || distance(167, 28, .@x, .@y) > 20) {
+		mes "The key has to be made here, by my fire. Come back up.";
+		close;
+	}
+	mes "^777777He packs snow around the ore with his bare hands, and for a while he doesn't say anything.^000000 My " +
+		"mother cried the whole time. I thought it was because it was ^0000FFbeautiful^000000.";
+	mes "You'll have ^0000FFninety seconds^000000 to get it to the pipe, by the well in the middle of this floor. " +
+		"And keep away from fires: every second next to one counts for five. You have to go cold.";
+	next;
+	if (select("Give me the key:Not yet") == 2)
+		close;
+	if (checkquest(95053) == -1)
+		setquest 95053;
+	@icekey = 90;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "Go! If it melts, come back. I have more snow than anything.";
+	close;
+
+S_Lake:
+	mes "I can hear you! What do you see?";
+	mes "^777777You tell him: ice, from one wall to the other. Mammoths. Dark places, where the snow has blown " +
+		"off.^000000";
+	mes "The ^0000FFlake^000000! There were fish in it. My mother went down there once. She said it was the warmest " +
+		"place in the house.";
+	next;
+	mes "[Brannoc]";
+	mes "At night I hear something knock, under that ice. Iron, on rock. It isn't fish. Where the ice is " +
+		"^0000FFblack^000000, you could see down, if there wasn't any ice.";
+	mes "It doesn't hold three ^0000FFmammoths^000000. So let them run after you, across it. Or let a " +
+		"^0000FFgiant^000000 hit it, once. In three places, so that we can tell which way it goes.";
+	next;
+	if (select("I'll break the ice:Not now") == 2)
+		close;
+	A5Links = 0;
+	setquest 95054;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "And get ^0000FFoff^000000 it when it splits. You'd be wet, and I can't bring you a towel.";
+	close;
+
+S_Chain:
+	callsub S_Room;
+	completequest 95054;
+	getexp 600000, 500000;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "A ^0000FFchain^000000? ^777777He's quiet for so long that you knock on the pipe.^000000 How thick?";
+	mes "I thought that was a story. You tell children all sorts of things, when it's dark at three in the afternoon.";
+	next;
+	mes "[Brannoc]";
+	mes "When the Allfather had made the world, there was cold left over. So he put it into a ^0000FFwolf^000000, " +
+		"because a wolf can be tied up. And he tied him up here, because nobody else was using it.";
+	mes "As long as he's on the chain, the cold goes as far as the chain does. And you say it's lying there " +
+		"^0000FFslack^000000.";
+	next;
+	mes "[Brannoc]";
+	mes "Go up to the halls. The stairs are at the north end of the lake. Talk to me there. And walk quietly.";
+	close;
+
+S_Flame:
+	mes "So that's the halls. I've never been. We weren't allowed past the lake.";
+	mes "There are four fires in the ^0000FFGreat Hall^000000. I want all four lit, for ^0000FFtwo minutes^000000, " +
+		"so that you can see the whole floor. All of it. I want to know what's lying in the middle before you trip " +
+		"over it.";
+	next;
+	mes "[Brannoc]";
+	mes "The ^0000FFwraiths^000000 don't like it. They come and breathe on them. If one goes out, light it again and " +
+		"go on. What's done is done.";
+	mes "He won't wake up from that. Nothing wakes him but being hit.";
+	next;
+	if (select("I'll keep them lit:Not now") == 2)
+		close;
+	A5Kept = 0;
+	setquest 95055;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "Who? ^777777There's a pause.^000000 Did I say he?";
+	close;
+
+S_Hall:
+	callsub S_Room;
+	completequest 95055;
+	getexp 640000, 530000;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "^777777You tell him: a wolf as big as a barn, asleep, with an iron collar on, and a yard of chain.^000000 A " +
+		"^0000FFyard^000000? ^777777The whole pipe whistles.^000000 It was four hundred.";
+	mes "And he's asleep. So all of this is only him ^0000FFsnoring^000000.";
+	next;
+	mes "[Brannoc]";
+
+S_Wolf:
+	mes "You can't chain him up again, and neither can I. But if he's beaten, he'll sleep deeper, and it'll be " +
+		"better for a while. And somebody has to look at the end of that ^0000FFchain^000000.";
+	mes "He howls, and it goes through everybody who isn't next to a fire. When he's had enough of you, he puts all " +
+		"four out. Light them again. He can't stand it.";
+	next;
+	if (select("I'll wake him up:Not now") == 2)
+		close;
+	A5Cut = 0;
+	setquest 95056;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	mes "[Brannoc]";
+	mes "His name's ^0000FFRimefang^000000. My mother told me never to say it in here. It doesn't seem to matter now.";
+	close;
+
+S_Spear:
+	mes "[Brannoc]";
+	mes "^777777You tell him: cut, in one stroke, as smooth as a mirror. And gold on the edge.^000000 One stroke? " +
+		"^777777You hear him sit down.^000000 You could hit that iron for a year.";
+	next;
+	mes "[Brannoc]";
+	mes "I've seen one thing that could do it. They come by twice a year, with ^0000FFwings^000000, and they don't " +
+		"say hello. They look at the chain, and they go back up. They carry ^0000FFspears^000000.";
+	mes "I always thought they were looking after us.";
+	next;
+	mes "[Brannoc]";
+	mes "Nobody's come since autumn. I thought they'd forgotten.";
+	mes "He'll be up again tonight. You can't kill a winter. But somebody let him off, and then they went up the " +
+		"^0000FFRune Stair^000000, to the Allfather's house. Somebody ought to go and ask why. Take one of these, " +
+		"and a coat.";
+	next;
+	callsub S_Room;
+	if (!callfunc("F_QuestChoice", 95056, 84, 95))
+		close;
+	completequest 95056;
+	getexp 880000, 740000;
+	callfunc "F_AreaLegacy", "#RimeLegacy", 1, 600, "The Cold Beneath";
+	questinfo_refresh;
+	close;
+}
+
+//===== Where the bosses of the story are called ==============
+// The seam in the wall of the Mineral's cave. It calls the Mineral for whoever Brannoc's quest or nobody's keeps
+// waiting.
+a5_ice01,250,221,4	script	The Cold Seam	CLEAR_NPC,{
+	callfunc "F_CallBoss", 31415, 250, 228, checkquest(95052) == 1 && checkquest(95052, HUNTING) != 2,
+		"^777777A seam of blue ore, as wide as a door. It hums, and in the middle there's a hole the size of " +
+		"something that walked off.^000000", "The Frostvein Mineral comes to see who's knocking.", "Knock on the seam";
+}
+
+// The chain in the Great Hall, and its end
+a5_ice03,149,198,4	script	The End of the Chain	CLEAR_NPC,{
+	if (checkquest(95056) == 1 && checkquest(95056, HUNTING) == 2) {
+		mes "^777777A yard of chain, and every link as thick as your leg. The last one isn't rusted, and it isn't " +
+			"torn. It's cut through, in one stroke, as smooth as a mirror. There's a little gold on the edge.^000000";
+		if (!A5Cut) {
+			A5Cut = 1;
+			dispbottom "Rimefang: tell Brannoc what you saw, through the Speaking Pipe at the door (142, 28).",
+				0xFFE0A0;
+			callfunc "F_RimeMarks";
+			questinfo_refresh;
+		}
+		close;
+	}
+	.@wanted = checkquest(95056) == 1 || checkquest(90402) == 1 && checkquest(90402, HUNTING) != 2;
+	callfunc "F_CallBoss", 31053, 149, 190, .@wanted, "^777777A chain as thick as a mast comes up out of the floor " +
+		"here, and ends after a yard.^000000", "Rimefang comes back to it.", "Rattle the chain";
+
+OnInit:
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95056) == 1 && checkquest(95056, HUNTING) == 2 && !A5Cut";
+	end;
+}
+
+//===== Things in the ice ====================================
+// Something frozen into the wall next to a brazier. It only comes out while that one burns, and everybody gets theirs
+// once (A5RimeBox).
+a5_ice01,255,50,4	script	Something in the Ice#rh0	CLEAR_NPC,{
+	.@n = atoi(charat(strnpcinfo(2), 2));
+	setarray .@fire, 7, 19;
+	setarray .@key, 60022, 60023;	// Bronze Key, Silver Key
+	if (A5RimeBox & 1 << .@n) {
+		mes "^777777There's a hole in the ice, in the shape of a glove.^000000";
+		close;
+	}
+	if (getvariableofnpc(getd(".Until[" + .@fire[.@n] + "]"), "Rimeholt") == 0) {
+		mes "^777777A glove as big as a sack is frozen into the wall, and it's holding something that shines. The " +
+			"ice is too thick. But there's a brazier right next to it.^000000";
+		close;
+	}
+	mes "^777777The ice has run off the glove, and the fingers have come open.^000000";
+	if (!checkweight(.@key[.@n], 1)) {
+		mes "^777777You're carrying too much to take what's in it.^000000";
+		close;
+	}
+	A5RimeBox |= 1 << .@n;
+	getitem .@key[.@n], 1;
+	specialeffect2 EF_STEAL;
+	mes "^777777You take a " + getitemname(.@key[.@n]) + " out of it.^000000";
+	close;
+}
+a5_ice02,155,76,4	duplicate(Something in the Ice#rh0)	Something in the Ice#rh1	CLEAR_NPC
+
+//===== Lanterns for the Dead ================================
+// Three lights in the side halls of the third floor. One follows whoever talks to it, as long as they're close by and
+// not Chilled, and it rests at a brazier that burns. Each goes with one player at a time (.For[]).
+-	script	CalmLights	-1,{
+OnInit:
+	setarray .X, 82, 220, 45;
+	setarray .Y, 72, 74, 114;
+	.TooFar = 14;
+	.Waits = 30;
+	end;
+
+// The attached player takes @light with them.
+OnFollow:
+	if (.For[@light])
+		end;
+	.For[@light] = getcharid(3);
+	.Alone[@light] = 0;
+	disablenpc "A Small Light#rh" + @light;
+	monster "a5_ice03", .X[@light], .Y[@light], "A Small Light", 31719, 1;
+	.Light[@light] = $@mobid[0];
+	setunitdata .Light[@light], UMOB_DMGIMMUNE, 1;
+	initnpctimer;	// startnpctimer would go on from after OnTimer1000
+	end;
+
+OnTimer1000:
+	stopnpctimer;
+	for (.@k = 0; .@k < 3; .@k++) {
+		if (!.For[.@k])
+			continue;
+		callsub S_Light, .@k;
+		if (playerattached())
+			detachrid;
+	}
+	if (.For[0] || .For[1] || .For[2])
+		initnpctimer;
+	end;
+
+S_Light:
+	.@k = getarg(0);
+	if (!attachrid(.For[.@k])) {
+		callsub S_Back, .@k;
+		return;
+	}
+	if (strcharinfo(3) != "a5_ice03" || Hp <= 0 || checkquest(95060) != 1) {
+		callsub S_Back, .@k;
+		return;
+	}
+	getunitdata .Light[.@k], .@it;
+	if (callfunc("F_RimeFire", .@it[UMOB_X], .@it[UMOB_Y], 3)) {
+		specialeffect EF_ANGELUS, AREA, .Light[.@k];
+		A5Lights |= 1 << .@k;
+		.@n = callfunc("F_BitCount", A5Lights);
+		dispbottom "Lanterns for the Dead: it's home. (" + .@n + " of 3)" + (.@n == 3 ? " Return to the Rune-Reader " +
+			"(156, 30)." : ""), 0xFFE0A0;
+		callfunc "F_RimeMarks";
+		questinfo_refresh;
+		callsub S_Back, .@k;
+		return;
+	}
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@far = distance(.@x, .@y, .@it[UMOB_X], .@it[UMOB_Y]);
+	if (.@far > .TooFar || getstatus(SC_CHILLED)) {
+		.Alone[.@k]++;
+		if (.Alone[.@k] == 1)
+			dispbottom "Lanterns for the Dead: " + (getstatus(SC_CHILLED) ? "it only follows somebody who's warm. " +
+				"Get to a fire." : "it's losing you. Stay within 14 cells of it."), 0xFFAA66;
+		if (.Alone[.@k] >= .Waits) {
+			dispbottom "Lanterns for the Dead: it has gone back to where it was.", 0xFFAA66;
+			callsub S_Back, .@k;
+		}
+		return;
+	}
+	.Alone[.@k] = 0;
+	if (.@far > 2)
+		callfunc "F_WalkTo", .Light[.@k], .@x, .@y;
+	return;
+
+// S_Back <light>: it's where it was.
+S_Back:
+	.For[getarg(0)] = 0;
+	if (callfunc("F_Alive", .Light[getarg(0)]))
+		removemonster .Light[getarg(0)];
+	enablenpc "A Small Light#rh" + getarg(0);
+	return;
+}
+
+a5_ice03,82,72,4	script	A Small Light#rh0	SPIRIT_B_FLAME_S,{
+	.@n = atoi(charat(strnpcinfo(2), 2));
+	mes "^777777A small blue light, at about the height somebody would hold a lantern. Nobody's holding it.^000000";
+	if (checkquest(95060) != 1 || A5Lights & 1 << .@n)
+		close;
+	next;
+	if (select("Come with me:Leave it") == 2)
+		close;
+	close2;
+	if (getstatus(SC_CHILLED)) {
+		dispbottom "Lanterns for the Dead: it only follows somebody who's warm. Get to a fire first.", 0xFFAA66;
+		end;
+	}
+	@light = .@n;
+	doevent "CalmLights::OnFollow";
+	end;
+
+OnInit:
+	.@bit = 1 << atoi(charat(strnpcinfo(2), 2));
+	questinfo QTYPE_CLICKME, QMARK_PURPLE, "checkquest(95060) == 1 && !(A5Lights & " + .@bit + ")";
+	end;
+}
+a5_ice03,220,74,4	duplicate(A Small Light#rh0)	A Small Light#rh1	SPIRIT_B_FLAME_S
+a5_ice03,45,114,4	duplicate(A Small Light#rh0)	A Small Light#rh2	SPIRIT_B_FLAME_S
+
+//===== The Rimesmith and the Rune-Reader ====================
+// F_BeneathTheSnow: the Rimesmith's second quest. A5Shells is how many beetles were hit while they were under the snow.
+// It ends the script.
+function	script	F_BeneathTheSnow	{
+	mes "[Rimesmith]";
+	if (checkquest(95059) == -1) {
+		mes "The ^0000FFbeetles^000000, down on the lake. There's no better shell in the world, and every one I get " +
+			"is cracked down the middle.";
+		mes "It's because people hit them when they're ^0000FFout^000000. By then they've braced for it. When one " +
+			"digs in, its shell goes soft, so that it can squeeze through the snow. Hit it ^0000FFthen^000000, and " +
+			"it hardens all at once.";
+		mes "^777777(" + callfunc("F_PowerLine", 89, 93) + ")^000000";
+		next;
+		if (select("I'll hit them in time:Not now") == 2)
+			close;
+		A5Shells = 0;
+		setquest 95059;
+		questinfo_refresh;
+		mes "[Rimesmith]";
+		mes "Six. You have a second and a half from when it digs in. If one hit finishes it, that's fine. It's still " +
+			"one hit.";
+		close;
+	}
+	if (A5Shells < 6) {
+		mes "Six ^0000FFPermafrost Beetles^000000, while they're under the snow. They're in the drifts southwest and " +
+			"northeast of the middle of the lake. ^777777(Done: " + A5Shells + " of 6.)^000000";
+		close;
+	}
+	callfunc "F_SideDone", 95059, "#RimeLegacy", 8, 100, "Beneath the Snow";
+	callfunc "F_GetUnique", 61870;	// Permafrost Boots
+	getexp 480000, 400000;
+	questinfo_refresh;
+	mes "Not a crack in any of them! ^777777He's cutting already.^000000 Your foot. The other one. Don't wiggle your " +
+		"toes.";
+	mes "There. They don't keep the cold out. They were never told that they're ^0000FFcold^000000, so they aren't.";
+	close;
+}
+
+// F_LanternsForTheDead: the Rune-Reader's second quest. A5Lights has a bit for each light that's home. It ends the
+// script.
+function	script	F_LanternsForTheDead	{
+	mes "[Rune-Reader]";
+	if (checkquest(95060) == -1) {
+		mes "Have you seen the ^0000FFlittle lights^000000, in the side halls? They don't light anything. That's " +
+			"what bothers me.";
+		mes "I've read the walls in the barrows. The giants gave each of their dead a lantern, so that nobody has to " +
+			"go in the dark. These are three lanterns that have lost their owners.";
+		next;
+		mes "[Rune-Reader]";
+		mes "It says what to do with them, too. They want to go ^0000FFhome to a fire^000000. They follow anybody " +
+			"who's warm, so keep warm, and walk, and bring each of them to a brazier that burns.";
+		mes "^777777(" + callfunc("F_PowerLine", 92, 95) + ")^000000";
+		next;
+		if (select("I'll bring them home:Not now") == 2)
+			close;
+		A5Lights = 0;
+		setquest 95060;
+		callfunc "F_RimeMarks";
+		questinfo_refresh;
+		mes "[Rune-Reader]";
+		mes "They're as slow as somebody old. If you get too far ahead, they wait for you.";
+		close;
+	}
+	if (A5Lights != 7) {
+		mes "Three lights. They're on your map. Light a ^0000FFbrazier^000000, and take one there. ^777777(Done: " +
+			callfunc("F_BitCount", A5Lights) + " of 3.)^000000";
+		close;
+	}
+	if (!checkweight(60023, 1)) {
+		mes "I found something for you, and you have nowhere to put it. Make some room and come back.";
+		close;
+	}
+	callfunc "F_SideDone", 95060, "#RimeLegacy", 16, 100, "Lanterns for the Dead";
+	achievementcomplete 290039;	// Hearthkeeper
+	getexp 480000, 400000;
+	getitem 60023, 1;	// Silver Key
+	questinfo_refresh;
+	mes "I saw it from here. Three times a fire burned a little ^0000FFhigher^000000, and then it was just a fire.";
+	mes "There's a word on that wall I couldn't read. It comes after the lanterns. I think it's what they'd have " +
+		"called ^0000FFyou^000000.";
+	mes "^777777(You can wear the title Hearthkeeper.)^000000";
+	close;
+}
+
+//===== What the quests count ================================
+// F_RimeFire(<x>, <y>, <cells>): whether one of the third floor's braziers burns within that many cells of the point
+function	script	F_RimeFire	{
+	.@end = getvariableofnpc(.First[3], "Rimeholt");
+	for (.@k = getvariableofnpc(.First[2], "Rimeholt"); .@k < .@end; .@k++) {
+		if (!getvariableofnpc(.Until[.@k], "Rimeholt"))
+			continue;
+		if (distance(getarg(0), getarg(1), getvariableofnpc(.FireX[.@k], "Rimeholt"), getvariableofnpc(.FireY[.@k],
+			"Rimeholt")) <= getarg(2))
+			return true;
+	}
+	return false;
+}
+
+// F_RimeLit <brazier>, <map>, <x>, <y>, <character>: a cold one was lit. First Fire counts it for everybody within 9
+// cells, and Tallow and Tinder for the character who did it with tallow (0 if nobody did).
+function	script	F_RimeLit	{
+	.@n = getareaunits(BL_PC, getarg(1), getarg(2) - 9, getarg(3) - 9, getarg(2) + 9, getarg(3) + 9, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (getarg(0) < 12 && checkquest(95051) == 1 && !(A5Fires & 1 << getarg(0))) {
+			A5Fires |= 1 << getarg(0);
+			.@lit = callfunc("F_BitCount", A5Fires);
+			if (.@lit <= 4)
+				dispbottom "First Fire: it's lit. (" + .@lit + " of 4)" +
+					(.@lit == 4 ? " Return to Brannoc (171, 27)." : ""), 0xFFE0A0;
+			questinfo_refresh;
+		}
+		if (getarg(4) == getcharid(0) && checkquest(95057) == 1 && A5Tinder < 5) {
+			A5Tinder++;
+			dispbottom "Tallow and Tinder: that's how it's done. (" + A5Tinder + " of 5)" + (A5Tinder == 5 ? " " +
+				"Return to Brannoc (171, 27), on the first floor." : ""), 0xFFE0A0;
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_RimeBroke <patch>, <map>, <x>, <y>: black ice broke, and everybody within 14 cells sees what's under it.
+function	script	F_RimeBroke	{
+	setarray .@sees$, "there's a chain down there, as thick as a mast.", "the chain's here too. It " +
+		"goes north, and it's lying slack.", "it goes on to the north, and up the stairs. Tell Brannoc, through the " +
+		"Speaking Pipe (144, 146).";
+	.@n = getareaunits(BL_PC, getarg(1), getarg(2) - 14, getarg(3) - 14, getarg(2) + 14, getarg(3) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(95054) == 1 && !(A5Links & 1 << getarg(0))) {
+			.@seen = callfunc("F_BitCount", A5Links);
+			if (.@seen < 3) {
+				A5Links |= 1 << getarg(0);
+				dispbottom "Under the Ice: " + .@sees$[.@seen] + " (" + (.@seen + 1) + " of 3)", 0xFFE0A0;
+				callfunc "F_RimeMarks";
+				questinfo_refresh;
+			}
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_RimeKept <how many>: another second with all four fires of the Great Hall burning, for the attached player
+function	script	F_RimeKept	{
+	A5Kept++;
+	if (A5Kept % 10 == 0)
+		showscript "Keep the Flame: " + A5Kept + " of " + getarg(0), getcharid(3), SELF;
+	if (A5Kept < getarg(0))
+		return;
+	specialeffect2 EF_BLESSING;
+	dispbottom "Keep the Flame: now you can see it. A wolf as big as a barn, asleep, with an iron collar on. Tell " +
+		"Brannoc, through the Speaking Pipe at the door (142, 28).", 0xFFE0A0;
+	callfunc "F_RimeMarks";
+	questinfo_refresh;
+	return;
+}
+
+// F_RimeMirror <mirror>, <map>, <x>, <y>: it cracked while somebody looked out of it.
+function	script	F_RimeMirror	{
+	.@n = getareaunits(BL_PC, getarg(1), getarg(2) - 14, getarg(3) - 14, getarg(2) + 14, getarg(3) + 14, .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (checkquest(95058) == 1 && !(A5Mirrors & 1 << getarg(0))) {
+			A5Mirrors |= 1 << getarg(0);
+			.@cracked = callfunc("F_BitCount", A5Mirrors);
+			dispbottom "The Coven's Mirrors: that one's blind. (" + .@cracked + " of 4)" + (.@cracked == 4 ? " " +
+				"Return to Brannoc (171, 27)." : ""), 0xFFE0A0;
+			callfunc "F_RimeMarks";
+			questinfo_refresh;
+		}
+		detachrid;
+	}
+	return;
+}
+
+// F_RimeDug <map>, <x>, <y>: a beetle was hit there while it was under the snow.
+function	script	F_RimeDug	{
+	.@n = getareaunits(BL_PC, getarg(0), getarg(1) - 14, getarg(2) - 14, getarg(1) + 14, getarg(2) + 14, .@aids);
+	callfunc "F_QuestCount", .@aids, .@n, 95059, "A5Shells", 6, "Beneath the Snow",
+		"Return to the Rimesmith (160, 20), on the first floor.", "F_RimeMarks";
+	return;
+}
+
+// F_RimeSecond <by a fire>: the key of ice melts in the attached player's hands. @icekey is how many seconds it has
+// left.
+function	script	F_RimeSecond	{
+	if (@icekey <= 0)
+		return;
+	.@was = @icekey;
+	@icekey -= getarg(0) ? 5 : 1;
+	if (@icekey > 0) {
+		if (@icekey / 10 != .@was / 10 || @icekey < 10)
+			showscript "Key: " + @icekey + " seconds", getcharid(3), SELF;
+		return;
+	}
+	@icekey = 0;
+	specialeffect2 EF_WATERBALL;
+	dispbottom "A Key Made of Ice: it has melted. Brannoc (171, 27) makes you another one.", 0xFFAA66;
+	return;
+}
+
+// F_RimeKill: a beetle that dies under the snow counts, and what Rimefang's end means (killhook.txt).
+function	script	F_RimeKill	{
+	if (getarg(0) == 31601 && strcharinfo(3) == "a5_ice02") {
+		// It comes back with the same GID, so what was noted about it goes.
+		.@dug = getvariableofnpc(getd(".Dug" + killedgid), "Rimeholt");
+		set getvariableofnpc(getd(".Dug" + killedgid), "Rimeholt"), 0;
+		if (.@dug)
+			callfunc "F_RimeDug", "a5_ice02", getarg(1), getarg(2);
+		return;
+	}
+	if (getarg(0) != 31053 || strcharinfo(3) != "a5_ice03")
+		return;
+	mapannounce "a5_ice03", "Rimefang lies down, and for a moment there's no wind.", bc_map, 0x9AD8FF;
+	for (.@i = 0; .@i < getarg(5); .@i++) {
+		if (!attachrid(getelementofarray(getarg(4), .@i)))
+			continue;
+		if (strcharinfo(3) != "a5_ice03" || checkquest(95056) != 1 || A5Cut)
+			continue;
+		dispbottom "Rimefang: he's asleep. Have a look at the end of his chain (149, 198).", 0xFFE0A0;
+		callfunc "F_RimeMarks";
+		questinfo_refresh;
+	}
+	return;
+}
+
+// F_RimeMarks: where the quests lead on the attached player's floor. Mark 798 and those after it are the braziers'
+// (rimeholt.txt).
+function	script	F_RimeMarks	{
+	.@map$ = strcharinfo(3);
+	if (.@map$ == "a5_ice01") {
+		viewpoint checkquest(95052) == 1 && checkquest(95052, HUNTING) != 2 ? 1 : 2, 250, 228, 812, 0xFF9966;
+		viewpoint checkquest(95053) == 1 ? 1 : 2, 136, 160, 813, 0xFFE0A0;
+		for (.@k = 0; .@k < 4; .@k++)
+			viewpoint checkquest(95058) == 1 && !(A5Mirrors & 1 << .@k) ? 1 : 2, getvariableofnpc(.MirrorX[.@k],
+				"Rimeholt"), getvariableofnpc(.MirrorY[.@k], "Rimeholt"), 814 + .@k, 0xC8A0FF;
+	} else if (.@map$ == "a5_ice02") {
+		.@more = checkquest(95054) == 1 && callfunc("F_BitCount", A5Links) < 3;
+		callfunc "F_SpotMarks", "Black Ice#rh", 5, .@more ? ~A5Links : 0, 812, 0xFFE0A0;
+	} else {
+		.@wolf = checkquest(95055) == 1 && A5Kept < getvariableofnpc(.Keeps, "Rimeholt") ||
+			checkquest(95056) == 1 && !A5Cut;
+		viewpoint .@wolf ? 1 : 2, 149, 191, 812, 0xFF9966;
+		callfunc "F_SpotMarks", "A Small Light#rh", 3, checkquest(95060) == 1 ? ~A5Lights & 7 : 0, 813, 0xA0C8FF;
+	}
+	return;
+}

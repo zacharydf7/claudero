@@ -1584,6 +1584,8 @@ enum sc_type : int16 {
 	SC_SCENTED,	// fog.hpp
 	SC_GREED,	// npc/custom/roost.txt
 	SC_GLOOM,
+	SC_CHILLED,	// npc/custom/warmth.txt
+	SC_WARMED,
 
 	SC_MAX, //Automatically updated max, used in for's to check we are within bounds.
 };

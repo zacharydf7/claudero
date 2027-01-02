@@ -6,9 +6,10 @@
 
 -	script	Stormborn	-1,{
 OnInit:
-	setarray $@BornMaps$, "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02";
-	// Storm-Gray Feather, Stormquill, Hatchling Tooth, Goldscale Pearl
-	setarray $@BornGoods, 60905, 60166, 60172, 60173;
+	setarray $@BornMaps$, "a5_fild01", "a5_fild02", "a5_wyrm01", "a5_wyrm02", "a5_ice01", "a5_ice02",
+		"a5_ice03";
+	// Storm-Gray Feather, Stormquill, Hatchling Tooth, Goldscale Pearl, Winter Tear, Tusk Sliver, Snowlace
+	setarray $@BornGoods, 60905, 60166, 60172, 60173, 60170, 60171, 60926;
 	$@BornEvery = 25;
 	$@BornReach = 4;
 	$@BornHurts = 14;

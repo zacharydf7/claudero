@@ -1258,6 +1258,41 @@ OnNPCKillEvent:
 	if (isequipped(61867)) {
 		callfunc "F_UniqueCharge", 61867, 5, 20, "Warm";
 	}
+	// Brannoc's Fire-Satchel
+	if (isequipped(61868)) {
+		if (rand(100) < 20) {
+			callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 7, .@x, .@y, 3, 3, killedgid;
+			callfunc "F_LoseWarmth", -5;
+		}
+	}
+	// Hag-Glass
+	if (isequipped(61869)) {
+		if (rand(100) < 20) {
+			.@looks = callfunc("F_UniqueFoes", .@x, .@y, 5, 5, false, .@in, killedgid);
+			for (.@l = 0; .@l < .@looks; .@l++)
+				sc_start SC_BLIND, 5000, 0, 10000, SCSTART_NONE, .@in[.@l];
+		}
+	}
+	// Permafrost Boots
+	if (isequipped(61870)) {
+		if (rand(100) < 20) {
+			.@stuck = callfunc("F_UniqueFoes", .@x, .@y, 3, 4, false, .@in, killedgid);
+			for (.@s = 0; .@s < .@stuck; .@s++)
+				sc_start SC_FREEZE, 2000, 1, 10000, SCSTART_NONE, .@in[.@s];
+		}
+	}
+	// Lute of the Long Dark
+	if (isequipped(61872)) {
+		callfunc "F_UniqueCharge", 61872, 5, 20, "Verses";
+	}
+	// The Clean Cut
+	if (isequipped(61874)) {
+		if (rand(100) < 20) {
+			bonus_script "{ " + callfunc("F_Grows", 61874) + "bonus bCritical,30; bonus bCritAtkRate,20; }", 6, 1|8|1024, 1;
+			specialeffect2 EF_CONCENTRATION;
+			showscript "There.", getcharid(3);
+		}
+	}
 	// Tinderbox Pouch
 	if (isequipped(61193)) {
 		if (rand(100) < 25)
@@ -2714,6 +2749,14 @@ OnInit:
 	.Rolls$[61865] = "6 12 24 18 60 120 21 10 16";
 	.Rolls$[61866] = "3 12 24 17 60 120 7 12 24";
 	.Rolls$[61867] = "3 12 24 6 12 24 1 900 1800";
+	.Rolls$[61868] = "3 12 24 6 12 24 1 900 1800";
+	.Rolls$[61869] = "6 12 24 4 12 24 18 30 60";
+	.Rolls$[61870] = "5 12 24 1 900 1800 22 30 60";
+	.Rolls$[61871] = "4 12 24 6 12 24 17 60 120";
+	.Rolls$[61872] = "7 12 24 17 60 120 4 12 24";
+	.Rolls$[61873] = "5 12 24 1 900 1800 22 30 60";
+	.Rolls$[61874] = "3 12 24 17 60 120 4 12 24";
+	.Rolls$[61875] = "4 12 24 1 900 1800 22 30 60";
 	.Rolls$[61192] = "1 150 300 5 5 10 21 4 7";
 	.Rolls$[61193] = "8 5 10 24 4 8 244 20 30";
 	.Rolls$[61194] = "1 150 300 2 35 70 242 10 15";
@@ -5944,6 +5987,26 @@ function	script	F_UniqueEvent	{
 			bonus_script "{ " + callfunc("F_Grows", 61864) + "bonus2 bSubRace,RC_All,30; }", 6, 1|8|1024, 1;
 			specialeffect2 EF_STEELBODY;
 			showscript "Coiled!", getcharid(3);
+		}
+		break;
+	case 61873:	// Permafrost Shell
+		if (@uniquecast)
+			break;
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		callfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 5;
+		break;
+	case 61875:	// Long Winter's Mane
+		if (@uniquecast)
+			break;
+		if (Hp * 2 < MaxHp && gettimetick(2) >= @wintermane) {
+			@wintermane = gettimetick(2) + 40;
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, false, .@near);
+			for (.@i = 0; .@i < .@n; .@i++)
+				sc_start SC_SLOWDOWN, 5000, 100, 10000, SCSTART_NOAVOID, .@near[.@i];
+			bonus_script "{ " + callfunc("F_Grows", 61875) + "bonus bAtkRate,10; bonus bMatkRate,10; }", 5, 1|8|1024, 1;
+			specialeffect2 EF_WIND;
+			showscript "Grrr.", getcharid(3);
 		}
 		break;
 	case 61192:	// Second Wind Sash

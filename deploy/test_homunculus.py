@@ -23,9 +23,9 @@ MOVE_ORDER, ATTACK_ORDER, SKILL_ORDER, GROUND_ORDER, STANDBY_ORDER = 1, 3, 7, 8,
 
 
 class Thing:
-    def __init__(self, at, looks='', hp=0, target=0):
+    def __init__(self, at, looks='', hp=0, target=0, kind=0):
         self.x, self.y = at
-        self.looks, self.hp, self.target = looks, hp, target
+        self.looks, self.hp, self.target, self.kind = looks, hp, target, kind
         self.motion, self.motion_ends = STAND, 0
 
     def act(self, motion, until):
@@ -55,8 +55,8 @@ class World:
             self.lua.globals()[name] = getattr(self, name)
         self.lua.execute(SCRIPT.read_text(encoding='utf-8'))
 
-    def add(self, at, looks='monster', hp=3, target=0):
-        self.things[len(self.things) + 1] = Thing(at, looks, hp, target)
+    def add(self, at, looks='monster', hp=3, target=0, kind=0):
+        self.things[len(self.things) + 1] = Thing(at, looks, hp, target, kind)
         return len(self.things)
 
     # What the client gives the script
@@ -69,7 +69,7 @@ class World:
         if what == 14:
             return 9
         if what == 7:
-            return self.kind
+            return self.kind if who == ME else thing.kind
         return {3: thing.motion, 5: thing.target}[what] if thing else -1
 
     def GetActors(self):
@@ -327,6 +327,19 @@ class HomunculusTests(unittest.TestCase):
         world.play(30)
 
         self.assertEqual(world.dead(ghost, foe), [foe])
+
+    def test_homunculus_should_leave_rimeholts_braziers_and_mirrors_when_it_hunts(self):
+        mobs = (ROOT / 'db/import/mob_db.yml').read_text(encoding='utf-8')
+        looks = [int(re.search(rf'Id: (\d+)\n    AegisName: {name}$', mobs, re.M)[1])
+                 for name in ('COLD_BRAZIER', 'ICE_MIRROR')]
+        world = World()
+        props = [world.add((33, 30), hp=10 ** 6, kind=look) for look in looks]
+        foe = world.add((22, 38))
+
+        world.play(20)
+
+        self.assertEqual(world.dead(foe), [foe])
+        self.assertFalse(set(props) & set(world.hits))
 
     def test_homunculus_should_stay_on_what_attacks_its_owner_when_its_hits_do_nothing(self):
         world = World()

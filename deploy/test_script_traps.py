@@ -487,6 +487,11 @@ class ScriptTrapTests(unittest.TestCase):
     def test_scripts_should_not_name_a_label_when_its_npc_has_none_by_that_name(self):
         self.assertEqual(lost_labels([path.read_text(encoding='utf-8') for path in SCRIPTS]), [])
 
+    def test_scripts_should_start_their_timers_from_0_when_loaded(self):
+        # startnpctimer goes on where the timer was stopped, and after its last OnTimer label that's nowhere.
+        starts = re.compile(r'^[^/\n]*\bstartnpctimer\b', re.M)
+        self.assertEqual([path.name for path in SCRIPTS if starts.search(path.read_text(encoding='utf-8'))], [])
+
     def test_lost_rewards_should_find_only_what_can_be_hurt_when_given_scripts(self):
         hold = '\tsetunitdata .Boss, UMOB_MODE, 0;\n'
         self.assertEqual(lost_rewards(hold + '\tsetunitdata .Boss, UMOB_DAMAGETAKEN, 200;\n'), [hold.strip()])

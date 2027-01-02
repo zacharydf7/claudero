@@ -280,9 +280,9 @@ Body:
   - Mob: A5_FROST_TROLL
     Sprite: SNOWIER
   - Mob: A5_HOARFROST_WRAITH
-    Sprite: GAZETI
+    Sprite: HOARFROST_WRAITH
   - Mob: A5_RIME_GIANT
-    Sprite: ICE_TITAN
+    Sprite: RIME_GIANT
   - Mob: A5_ROOST_DRAKE
     Sprite: ROOST_DRAKE
   - Mob: A5_VENOM_WYRM
@@ -310,7 +310,7 @@ Body:
   - Mob: A5_STORMWING
     Sprite: GRYPHON
   - Mob: A5_RIMEFANG
-    Sprite: KTULLANUX
+    Sprite: RIMEFANG
   - Mob: A5_ELDER_WYRM
     Sprite: ELDER_WYRM
   - Mob: A5_VALKYRIE_QUEEN
@@ -954,11 +954,23 @@ Body:
   - Mob: A5_FROST_HAG
     Sprite: VAVAYAGA
   - Mob: A5_RIME_SHARD
-    Sprite: ICEICLE
+    Sprite: RIME_SHARD
   - Mob: A5_RIME_MAMMOTH
     Sprite: HARDROCK_MOMMOTH
   - Mob: A5_SNOW_MAIDEN
-    Sprite: BACSOJIN
+    Sprite: SNOW_MAIDEN
+  - Mob: A5_PERMAFROST_BEETLE
+    Sprite: PERMAFROST_BEETLE
+  - Mob: A5_COLD_BRAZIER
+    Sprite: COLD_BRAZIER
+  - Mob: A5_ICE_MIRROR
+    Sprite: ICE_MIRROR
+  - Mob: A5_ICE_CRYSTAL
+    Sprite: ILL_ICEICLE
+  - Mob: A5_FALSE_SHADE
+    Sprite: FIMBUL_SHADE
+  - Mob: A5_CALM_WISP
+    Sprite: SPIRIT_B_FLAME_S
   # The monsters of Wyrm's Roost (mob_db.yml).
   - Mob: A5_ROOST_WYRMLING
     Sprite: DRACO
@@ -1052,11 +1064,11 @@ Body:
     Sprite: HILL_WIND_1
   # The rare monsters of Rimeholt (mob_db.yml).
   - Mob: A5_FROSTVEIN_MINERAL
-    Sprite: COBALT_MINERAL
+    Sprite: FROSTVEIN
   - Mob: A5_RIMEMANE_PROWLER
-    Sprite: TENDRILRION
+    Sprite: RIMEMANE_PROWLER
   - Mob: A5_FIMBUL_SHADE
-    Sprite: GLOOMUNDERNIGHT
+    Sprite: FIMBUL_SHADE
   # The rare monsters of the Wyrm's Roost (mob_db.yml).
   - Mob: A5_GREENSCALE_BROOD
     Sprite: CLUTCHKEEPER

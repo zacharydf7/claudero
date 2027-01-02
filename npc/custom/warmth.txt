@@ -1,0 +1,67 @@
+//===== Warmth ===============================================
+//= How cold somebody is, in Rimeholt (rimeholt.txt, #349) and wherever else there's a cold that gets into people:
+//= @warmthlost is how much of their 100 Warmth they've lost. At 30 left they're Chilled, slower at everything, and at 0
+//= they freeze for a moment, again and again, until they've been near a fire.
+//============================================================
+
+// F_LoseWarmth <how much>: the attached player loses that much Warmth, or gets it back if it's below 0. The count shows
+// at every ten. Nothing happens where it isn't cold (@rimeseen is when they last stood in it): Rimeholt's monsters come
+// out of Dead Branches, too, and there'd be no fire to go to.
+function	script	F_LoseWarmth	{
+	if (gettimetick(2) > @rimeseen + 2)
+		return;
+	.@was = 100 - @warmthlost;
+	@warmthlost += getarg(0);
+	if (@warmthlost < 0)
+		@warmthlost = 0;
+	if (@warmthlost > 100)
+		@warmthlost = 100;
+	.@is = 100 - @warmthlost;
+	if (.@is / 10 != .@was / 10 || !.@is && .@was)
+		showscript "Warmth: " + .@is, getcharid(3), SELF;
+	if (.@is > 30) {
+		if (getstatus(SC_CHILLED))
+			sc_end SC_CHILLED;
+		return;
+	}
+	if (getstatus(SC_CHILLED))
+		return;
+	sc_start SC_CHILLED, 3600000, 0, 10000, SCSTART_NOAVOID;
+	dispbottom "You can't feel your fingers. At 30 Warmth or less you walk and hit 10% slower, and at 0 you freeze. " +
+		"Get to a fire.", 0x9AD8FF;
+	return;
+}
+
+// F_Cold <how many times as fast>, <whether there's a fire close by>: a second in the cold for the attached player.
+// They lose a point every two seconds, and get five back every second by a fire. The Hearthguard set halves what they
+// lose.
+function	script	F_Cold	{
+	if (getarg(1)) {
+		callfunc "F_LoseWarmth", -5;
+		@frozen = 0;
+		if (!getstatus(SC_WARMED))
+			sc_start SC_WARMED, 3600000, 0, 10000, SCSTART_NOAVOID;
+		return;
+	}
+	if (getstatus(SC_WARMED))
+		sc_end SC_WARMED;
+	@cold += isequipped(62310, 62311, 62312) ? getarg(0) : getarg(0) * 2;
+	callfunc "F_LoseWarmth", @cold / 4;
+	@cold %= 4;
+	if (@warmthlost < 100)
+		return;
+	@frozen++;
+	if (@frozen % 8 == 1) {
+		sc_start SC_FREEZE, 1500, 1, 10000, SCSTART_NOAVOID;
+		dispbottom "You're frozen stiff. It happens every 8 seconds until you've been near a fire.", 0x9AD8FF;
+	}
+	return;
+}
+
+// F_OutOfTheCold: the attached player is out of the cold.
+function	script	F_OutOfTheCold	{
+	@warmthlost = @cold = @frozen = 0;
+	sc_end SC_CHILLED;
+	sc_end SC_WARMED;
+	return;
+}

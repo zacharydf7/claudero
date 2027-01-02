@@ -14,6 +14,10 @@ local MOVE, ATTACK, SKILL, GROUND_SKILL, STANDBY = 1, 3, 7, 8, 9
 -- Lif and Amistr only defend, and help with what their owner attacks. The other kinds hunt.
 local DEFENDS = { [1] = true, [2] = true, [5] = true, [6] = true, [9] = true, [10] = true, [13] = true, [14] = true }
 
+-- What it leaves alone, by its look: things that can be hit forever, and wait for something else to happen to them. These
+-- are a cold brazier and an ice mirror, in Rimeholt.
+local PROPS = { [30879] = true, [30873] = true }
+
 -- Distances are in cells and times in ms.
 local HUNTING, NEAR = 12, 5		-- how far from its owner it fights: while they stand, and while they walk
 local LEASH = 14				-- farther than this it comes back. The server would fetch it after 3 seconds
@@ -82,7 +86,7 @@ local function threatens(id)
 end
 
 local function canFight(id, reach)
-	if IsMonster(id) ~= 1 or GetV(MOTION, id) == DEAD or apart(owner, id) > reach then
+	if IsMonster(id) ~= 1 or PROPS[GetV(KIND, id)] or GetV(MOTION, id) == DEAD or apart(owner, id) > reach then
 		return false
 	end
 	local left = skipped[id]

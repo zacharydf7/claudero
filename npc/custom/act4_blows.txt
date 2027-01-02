@@ -1,7 +1,7 @@
 //===== The big blows ========================================
-//= Act 4's monsters, and Act 5's on Windscar Heights, on Cloudbreak Ridge and in the Wyrm's Roost, show their big blow
-//= before it lands (#278, #346 to #348): each says something, and a moment later it hits whoever is still in the way. A
-//= map's script calls F_Blow for each monster near a player, once a second.
+//= Act 4's monsters, and Act 5's on Windscar Heights, on Cloudbreak Ridge, in the Wyrm's Roost and in Rimeholt, show
+//= their big blow before it lands (#278, #346 to #349): each says something, and a moment later it hits whoever is
+//= still in the way. A map's script calls F_Blow for each monster near a player, once a second.
 //============================================================
 
 -	script	Act4Blows	-1,{
@@ -16,14 +16,16 @@ OnInit:
 		31379, 31380, 31381, 31092, 31412, 31033,
 		31034, 31035, 31036, 31094,
 		31382, 31383, 31384, 31414,
-		31040, 31389, 31041, 31390, 31391, 31097;
+		31040, 31389, 31041, 31390, 31391, 31097,
+		31037, 31385, 31386, 31038, 31039, 31387, 31388, 31416, 31417, 31053, 31601;
 	setarray $@BlowReach, 5, 2, 2, 2, 2, 2, 9, 7, 3, 2, 9, 2, 2, 7, 2, 2, 2, 3, 5, 7, 3, 9, 3, 2, 2, 9, 2, 7, 2, 3, 9, 3,
 		3, 2, 9, 5, 4, 2, 4, 9, 2, 2, 3, 9, 4,
 		2, 2, 8, 9, 2, 9, 8, 4,
 		3, 2, 9, 9, 3, 4,
 		7, 8, 9, 4,
 		7, 3, 9, 4,
-		7, 5, 9, 3, 5, 2;
+		7, 5, 9, 3, 5, 2,
+		3, 9, 6, 2, 3, 8, 9, 10, 10, 10, 7;
 	setarray $@BlowIn, 1500, 1000, 1500, 1000, 1000, 1000, 1500, 1000, 1500, 1000, 1500, 1000, 1000, 1000, 1000, 1000,
 		1000, 1500, 1500, 1000, 1500, 1500, 1500,
 		1000, 1000, 1500, 1500, 1000, 1000, 1500, 1500, 1500,
@@ -32,7 +34,8 @@ OnInit:
 		1000, 1000, 1500, 1500, 1500, 1500,
 		1000, 1000, 1500, 1500,
 		1000, 1000, 1500, 1500,
-		1000, 1000, 1500, 1000, 2000, 1000;
+		1000, 1000, 1500, 1000, 2000, 1000,
+		1000, 1500, 1000, 1000, 2000, 1000, 1500, 1500, 1500, 1000, 1500;
 	setarray $@BlowHurt, 3, 7, 12, 8, 7, 11, 9, 10, 15, 9, 8, 9, 7, 12, 6, 10, 8, 11, 8, 10, 11, 7, 13, 8, 9, 9, 12,
 		10, 9, 8, 11, 14,
 		9, 9, 12, 9, 14, 10, 7, 11, 9, 10, 13, 12, 15,
@@ -40,7 +43,8 @@ OnInit:
 		10, 7, 12, 13, 13, 15,
 		10, 12, 9, 12,
 		12, 11, 13, 13,
-		13, 10, 13, 12, 15, 12;
+		13, 10, 13, 12, 15, 12,
+		12, 10, 11, 10, 15, 13, 10, 15, 12, 16, 12;
 	// Where it lands: 0 in the monster's reach, 1 where the player stood, 2 on the line from the monster through them,
 	// which it charges down, 3 in the monster's reach, but only on the side where the player stood, 4 on that line,
 	// with the monster staying where it is, 5 where the player stood, and the monster comes down there
@@ -51,7 +55,8 @@ OnInit:
 		3, 0, 1, 2, 0, 3,
 		5, 2, 1, 0,
 		5, 3, 4, 4,
-		2, 5, 1, 3, 2, 0;
+		2, 5, 1, 3, 2, 0,
+		3, 1, 5, 0, 0, 2, 1, 5, 4, 5, 5;
 	setarray $@BlowSays$, "*a noose swings*", "*lurches forward, arms out*", "*heaves the greatsword up*",
 		"*raises a shovel*", "*the lantern flickers*", "*raises the cleaver*", "*stirs, and lifts the ladle*",
 		"*rears up*", "*swings the big ladle back*", "*raises the staff*", "*sobs, and draws breath*",
@@ -72,7 +77,10 @@ OnInit:
 		"*folds its wings*", "*lowers its horns*", "*draws the wind in*", "*hums*",
 		"*rears up*", "*raises its crest*", "*stares*", "*lifts one long leg*",
 		"*scrapes the floor*", "*crouches, and wiggles*", "*its throat swells*", "*opens its jaws, slowly*",
-		"*lifts one foot*", "*jingles*";
+		"*lifts one foot*", "*jingles*",
+		"*raises both fists*", "*crooks one finger*", "*glints*", "*reaches for you with one hand*",
+		"*lifts both fists over its head*", "*lifts its trunk, and trumpets*", "*turns snow on her fingertip*",
+		"*sinks into the snow*", "*breathes in, for a long time*", "*crouches*", "*digs in*";
 	setarray $@BlowTip$, "The noose has you. When one swings, get 6 cells away from the tree, or cut the tree down.",
 		"Cold hands close around your throat. When a Hanged Man lurches, get 3 cells away from him.",
 		"The greatsword comes around. When a Knight heaves it up, get 3 cells away.",
@@ -147,7 +155,19 @@ OnInit:
 		"Spit, and it burns. When a Venom Wyrm's throat swells, walk 2 cells from where you stand.",
 		"Those jaws only close once. When a Goldscale opens its jaws, step around to its side.",
 		"One foot, then the other, and you were under both. When a Tyrant lifts one, step 2 cells out of its line.",
-		"A thousand small edges, all at once. When a Coinswarm jingles, get 3 cells away.";
+		"A thousand small edges, all at once. When a Coinswarm jingles, get 3 cells away.",
+		"Two fists like barrels, and they don't look where they land. When a Troll raises them, step around behind it.",
+		"The air goes solid around you, and it's cold. When a Hag crooks a finger, walk 2 cells from where you stand.",
+		"A hundred pounds of ice, and it bounced. When a Shard glints, walk 2 cells from where you stand.",
+		"It put its hand in, and it held something. When a Wraith reaches out, get 3 cells away.",
+		"The whole floor jumped. When a Giant lifts its fists, get 4 cells away.",
+		"It didn't even slow down. When a Mammoth trumpets, step 2 cells out of its way.",
+		"The snow burst, and it got into everything you have on. When a Maiden turns snow on her fingertip, walk " +
+			"2 cells.",
+		"Paw prints, and then the rest of the cat. When the Prowler sinks into the snow, walk 2 cells.",
+		"A hundred years of winter, in a line. When the Shade breathes in, step 2 cells out of its way.",
+		"All of him came down on you at once. When Rimefang crouches, walk 2 cells from where you stand.",
+		"It came up where you were, with its mouth open. When a Beetle digs in, walk 2 cells from where you stand.";
 	$@BlowRest = 6;	// seconds between two blows on one player
 	$@BlowRunRest = 3;	// the same for whoever carries the Rider's head (gallows_heath.txt)
 	$@BlowLine = 10;	// how many cells a line goes
@@ -242,6 +262,13 @@ OnBlow:
 	case 31094:	// Lodestone Golem
 		if (.@away > 1)
 			pushpc callfunc("F_Dir", .@mob[UMOB_X] - .@x, .@mob[UMOB_Y] - .@y), min(2, .@away - 1);
+		break;
+	case 31385:	// Frost Hag: what hits somebody in Rimeholt gets into their bones (warmth.txt)
+		callfunc "F_LoseWarmth", 10;
+		break;
+	case 31038:	// Hoarfrost Wraith
+	case 31388:	// Snow Maiden
+		callfunc "F_LoseWarmth", 15;
 		break;
 	case 31358:	// Bell Siren
 		sc_start SC_STUN, 1000, 1, 10000, SCSTART_NORATEDEF | SCSTART_NOTICKDEF;

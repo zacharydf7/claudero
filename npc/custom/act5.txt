@@ -203,30 +203,39 @@ a5_wyrm02,68,56,10,12	monster	Gilded Coinswarm	31097,6,20000,40000
 a5_wyrm02,178,132	boss_monster	Thrice-Crowned Wyrm	31419,1,900000
 a5_wyrm02,100,150	boss_monster	Elder Wyrm	31054,1,1200000
 
-// Rimeholt (89-93), with Rimefang every 5 minutes in the third floor's great hall. Every monster here
-// strikes with water. Frost Trolls cast Hammer Fall, Hoarfrost Wraiths cast Cold Bolt and Rime Giants cast
-// Frost Diver. Frost Hags cast Water Ball and Rime Shards cast Frost Nova on the first floor, and Rime
-// Mammoths stun on the second and third. The rarer Snow Maidens on the third cast Frost Diver and Storm Gust.
-a5_ice01,0,0	monster	Frost Troll	31037,45
-a5_ice01,0,0	monster	Hoarfrost Wraith	31038,27
-a5_ice01,0,0	monster	Frost Hag	31385,36
-a5_ice01,0,0	monster	Rime Shard	31386,22
-// A rare one respawns slowly, every 10 minutes.
-a5_ice01,0,0	boss_monster	Frostvein Mineral	31415,1,600000
-a5_ice02,0,0	monster	Frost Troll	31037,47
-a5_ice02,0,0	monster	Hoarfrost Wraith	31038,37
-a5_ice02,0,0	monster	Rime Giant	31039,28
-a5_ice02,0,0	monster	Rime Mammoth	31387,38
-// A rare one respawns slowly, every 15 minutes.
-a5_ice02,0,0	boss_monster	Rimemane Prowler	31416,1,900000
-a5_ice03,0,0	monster	Rime Giant	31039,65
-a5_ice03,0,0	monster	Hoarfrost Wraith	31038,37
-a5_ice03,0,0	monster	Rime Mammoth	31387,28
-a5_ice03,0,0	monster	Frost Troll	31037,16
-a5_ice03,0,0	monster	Snow Maiden	31388,4
-// A rare one respawns slowly, every 15 minutes.
-a5_ice03,0,0	boss_monster	Fimbul Shade	31417,1,900000
-a5_ice03,145,181,15,4	boss_monster	Rimefang	31053,1,300000
+// Rimeholt (89-93, #349). Frost Trolls all over the first floor, Frost Hags, the only ones who shoot, in their larder
+// in the southeast and the cave in the middle, Rime Shards in the crystal caves of the east, and Hoarfrost Wraiths in
+// the north. On the second floor Rime Mammoths all over the lake, Frost Trolls in the four caves of its corners, Rime
+// Giants along the north shore and Permafrost Beetles in the two snowfields. On the third Rime Giants all over,
+// Hoarfrost Wraiths in the barrows, Rime Mammoths in the stalls and Snow Maidens, the only ones who shoot, in the
+// galleries. What the cold, the braziers, the black ice and the four bosses do is in rimeholt.txt.
+a5_ice01,0,0	monster	Frost Troll	31037,46
+a5_ice01,254,112,24,20	monster	Frost Hag	31385,20,20000,30000
+a5_ice01,142,88,16,12	monster	Frost Hag	31385,10,20000,30000
+a5_ice01,248,241,20,13	monster	Rime Shard	31386,18,15000,30000
+a5_ice01,250,180,14,14	monster	Rime Shard	31386,8,15000,30000
+a5_ice01,54,232,22,22	monster	Hoarfrost Wraith	31038,16,20000,30000
+a5_ice01,150,250,20,12	monster	Hoarfrost Wraith	31038,10,20000,30000
+a5_ice01,250,228	boss_monster	Frostvein Mineral	31415,1,600000
+a5_ice02,0,0	monster	Rime Mammoth	31387,46
+a5_ice02,46,48,16,16	monster	Frost Troll	31037,9,20000,30000
+a5_ice02,262,46,16,16	monster	Frost Troll	31037,9,20000,30000
+a5_ice02,44,250,16,16	monster	Frost Troll	31037,8,20000,30000
+a5_ice02,258,254,16,16	monster	Frost Troll	31037,8,20000,30000
+a5_ice02,112,222,24,16	monster	Rime Giant	31039,15,30000,40000
+a5_ice02,188,222,22,16	monster	Rime Giant	31039,15,30000,40000
+a5_ice02,100,110,18,18	monster	Permafrost Beetle	31601,13,20000,30000
+a5_ice02,200,170,18,18	monster	Permafrost Beetle	31601,13,20000,30000
+a5_ice02,66,160	boss_monster	Rimemane Prowler	31416,1,720000
+a5_ice03,0,0	monster	Rime Giant	31039,50
+a5_ice03,48,80,20,26	monster	Hoarfrost Wraith	31038,17,20000,30000
+a5_ice03,252,80,20,26	monster	Hoarfrost Wraith	31038,17,20000,30000
+a5_ice03,42,148,18,18	monster	Rime Mammoth	31387,12,30000,40000
+a5_ice03,258,145,18,18	monster	Rime Mammoth	31387,12,30000,40000
+a5_ice03,50,225,20,18	monster	Snow Maiden	31388,12,30000,40000
+a5_ice03,250,225,20,18	monster	Snow Maiden	31388,12,30000,40000
+a5_ice03,90,262	boss_monster	Fimbul Shade	31417,1,900000
+a5_ice03,149,190	boss_monster	Rimefang	31053,1,1200000
 
 // The Allfather's Temple (92-96). Einherjar Thralls strike with shadow and cast Bowling Bash, Shieldmaidens strike with
 // shadow and cast Shield Charge, Storm Spirits strike with wind and cast Lord of Vermilion, and Valkyrie Sentinels

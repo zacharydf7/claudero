@@ -14529,6 +14529,83 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  # Rimeholt (npc/custom/rimeholt.txt, #349): what its monsters leave. The tallow lights a brazier (OnTallow there uses it
+  # up), and the Rimesmith works the rest.
+  - Id: 60923
+    AegisName: Troll_Tallow
+    Name: Troll Tallow
+    Type: Usable
+    Buy: 400
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      NoConsume: true
+    Script: |
+      doevent "Rimeholt::OnTallow";
+  - Id: 60924
+    AegisName: Hoarfrost_Essence
+    Name: Hoarfrost Essence
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60925
+    AegisName: Giants_Sinew
+    Name: Giant's Sinew
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60926
+    AegisName: Snowlace
+    Name: Snowlace
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60927
+    AegisName: Permafrost_Carapace
+    Name: Permafrost Carapace
+    Type: Etc
+    Buy: 1100
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60928
+    AegisName: Frostvein_Ore
+    Name: Frostvein Ore
+    Type: Etc
+    Buy: 6000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60929
+    AegisName: Rimemane_Pelt
+    Name: Rimemane Pelt
+    Type: Etc
+    Buy: 7000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60930
+    AegisName: Fimbul_Wisp
+    Name: Fimbul Wisp
+    Type: Etc
+    Buy: 8000
+    Weight: 10
+    Flags:
+      BuyingStore: true
+  - Id: 60931
+    AegisName: Rimefangs_Frostfang
+    Name: Rimefang's Frostfang
+    Type: Etc
+    Buy: 9000
+    Weight: 10
+    Flags:
+      BuyingStore: true
   - Id: 63595
     AegisName: Molten_Mass_Card
     Name: Molten Mass Card
@@ -14653,6 +14730,21 @@ Body:
       bonus bLuk,3;
       bonus2 bSubEle,Ele_Neutral,8;
       bonus2 bSubEle,Ele_Ghost,15;
+  # Rimeholt (npc/custom/rimeholt.txt, #349)
+  - Id: 63603
+    AegisName: Permafrost_Beetle_Card
+    Name: Permafrost Beetle Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+    Script: |
+      bonus bVit,3;
+      bonus bDef,15;
+      bonus2 bSubEle,Ele_Earth,10;
   - Id: 63586
     AegisName: Grandam_Sourdock_Card
     Name: Grandam Sourdock Card
@@ -44275,6 +44367,244 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61868
+    AegisName: Brannocs_Fire_Satchel
+    Name: Brannoc's Fire-Satchel
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61869
+    AegisName: Hag_Glass
+    Name: Hag-Glass
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 23
+    EquipLevelMin: 90
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus bMagicDamageReturn,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61870
+    AegisName: Permafrost_Boots
+    Name: Permafrost Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,3;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61871
+    AegisName: First_Splinter
+    Name: First Splinter
+    Type: Weapon
+    SubType: Dagger
+    Buy: 8500
+    Weight: 500
+    Attack: 130
+    Range: 1
+    Slots: 3
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      bonus bAtkRate,12; bonus bMatkRate,12;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; bonus2 bAddEle,Ele_Earth,10; bonus2 bMagicAddEle,Ele_Earth,10;
+      bonus3 bAutoSpell,"MG_COLDBOLT",7,120;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61872
+    AegisName: Lute_of_the_Long_Dark
+    Name: Lute of the Long Dark
+    Type: Weapon
+    SubType: Musical
+    Buy: 4000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Slots: 3
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bInt,3;
+      bonus bAtkRate,13;
+      bonus2 bAddEle,Ele_Ghost,10; bonus2 bAddEle,Ele_Water,10;
+      bonus bDex,3*@charge61872; bonus bAspdRate,2*@charge61872;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61873
+    AegisName: Permafrost_Shell
+    Name: Permafrost Shell
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Slots: 1
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61873; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61874
+    AegisName: The_Clean_Cut
+    Name: The Clean Cut
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 210
+    Range: 1
+    Slots: 2
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bAtkRate,14;
+      bonus2 bIgnoreDefRaceRate,RC_All,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 61875
+    AegisName: Long_Winters_Mane
+    Name: Long Winter's Mane
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61875; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 61192
     AegisName: Second_Wind_Sash
     Name: Second Wind Sash
@@ -47406,6 +47736,80 @@ Body:
       .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62307) && !isequipped(62308)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62310
+    AegisName: Hearthguard_Coat
+    Name: Hearthguard Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Slots: 1
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 62311
+    AegisName: Hearthguard_Hood
+    Name: Hearthguard Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 854
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 62312
+    AegisName: Hearthguard_Boots
+    Name: Hearthguard Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310) && !isequipped(62311)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 62031
     AegisName: Bloodsworn_Helm
     Name: Bloodsworn Helm
@@ -103024,6 +103428,430 @@ Body:
     EquipScript: |
       deltimer "Uniques::OnRollEquipped";
       addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688681
+    AegisName: Brannocs_Fire_Satchel_S1
+    Original: Brannocs_Fire_Satchel
+    Name: Brannoc's Fire-Satchel
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688682
+    AegisName: Brannocs_Fire_Satchel_S2
+    Original: Brannocs_Fire_Satchel
+    Name: Brannoc's Fire-Satchel
+    Type: Armor
+    Buy: 45000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Both_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 90
+    Refineable: true
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,3; bonus bInt,3;
+      bonus bAtkRate,4; bonus bMatkRate,4;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688691
+    AegisName: Hag_Glass_S1
+    Original: Hag_Glass
+    Name: Hag-Glass
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 23
+    EquipLevelMin: 90
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus bMagicDamageReturn,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688692
+    AegisName: Hag_Glass_S2
+    Original: Hag_Glass
+    Name: Hag-Glass
+    Type: Armor
+    Buy: 5000
+    Weight: 100
+    Slots: 2
+    Locations:
+      Head_Low: true
+    ArmorLevel: 1
+    View: 23
+    EquipLevelMin: 90
+    Refineable: true
+    Defense: 12
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bInt,3; bonus bAgi,3;
+      bonus bMagicDamageReturn,10;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688701
+    AegisName: Permafrost_Boots_S1
+    Original: Permafrost_Boots
+    Name: Permafrost Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,3;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688702
+    AegisName: Permafrost_Boots_S2
+    Original: Permafrost_Boots
+    Name: Permafrost Boots
+    Type: Armor
+    Buy: 400
+    Weight: 200
+    Defense: 22
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,3; bonus bAgi,3;
+      bonus bMaxHPrate,8;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688714
+    AegisName: First_Splinter_S4
+    Original: First_Splinter
+    Name: First Splinter
+    Type: Weapon
+    SubType: Dagger
+    Buy: 8500
+    Weight: 500
+    Attack: 130
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Ninja: true
+      Novice: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      SuperNovice: true
+      Swordman: true
+      Thief: true
+      Wizard: true
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 89
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bInt,3;
+      bonus bAtkRate,12; bonus bMatkRate,12;
+      bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; bonus2 bAddEle,Ele_Earth,10; bonus2 bMagicAddEle,Ele_Earth,10;
+      bonus3 bAutoSpell,"MG_COLDBOLT",7,120;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688724
+    AegisName: Lute_of_the_Long_Dark_S4
+    Original: Lute_of_the_Long_Dark
+    Name: Lute of the Long Dark
+    Type: Weapon
+    SubType: Musical
+    Buy: 4000
+    Weight: 700
+    Attack: 150
+    Range: 1
+    Jobs:
+      BardDancer: true
+    Gender: Male
+    Slots: 4
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bDex,4; bonus bInt,3;
+      bonus bAtkRate,13;
+      bonus2 bAddEle,Ele_Ghost,10; bonus2 bAddEle,Ele_Water,10;
+      bonus bDex,3*@charge61872; bonus bAspdRate,2*@charge61872;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688732
+    AegisName: Permafrost_Shell_S2
+    Original: Permafrost_Shell
+    Name: Permafrost Shell
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 2
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61873; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688733
+    AegisName: Permafrost_Shell_S3
+    Original: Permafrost_Shell
+    Name: Permafrost Shell
+    Type: Armor
+    Buy: 14000
+    Weight: 600
+    Defense: 90
+    Jobs:
+      Acolyte: true
+      Alchemist: true
+      Archer: true
+      Assassin: true
+      BardDancer: true
+      Blacksmith: true
+      Crusader: true
+      Hunter: true
+      KagerouOboro: true
+      Knight: true
+      Mage: true
+      Merchant: true
+      Monk: true
+      Ninja: true
+      Priest: true
+      Rogue: true
+      Sage: true
+      SoulLinker: true
+      Spirit_Handler: true
+      StarGladiator: true
+      Summoner: true
+      SuperNovice: true
+      Swordman: true
+      Taekwon: true
+      Thief: true
+      Wizard: true
+    Slots: 3
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 2
+    EquipLevelMin: 91
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;
+      autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,"{ callfunc \"F_UniqueEvent\",61873; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688743
+    AegisName: The_Clean_Cut_S3
+    Original: The_Clean_Cut
+    Name: The Clean Cut
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 210
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 3
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bAtkRate,14;
+      bonus2 bIgnoreDefRaceRate,RC_All,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688744
+    AegisName: The_Clean_Cut_S4
+    Original: The_Clean_Cut
+    Name: The Clean Cut
+    Type: Weapon
+    SubType: 2hAxe
+    Buy: 55000
+    Weight: 2500
+    Attack: 210
+    Range: 1
+    Jobs:
+      Alchemist: true
+      Blacksmith: true
+      Crusader: true
+      Knight: true
+      Merchant: true
+      Swordman: true
+    Slots: 4
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    Refineable: true
+    EquipLevelMin: 95
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bStr,5;
+      bonus bAtkRate,14;
+      bonus2 bIgnoreDefRaceRate,RC_All,15;
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688751
+    AegisName: Long_Winters_Mane_S1
+    Original: Long_Winters_Mane
+    Name: Long Winter's Mane
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61875; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
+  - Id: 688752
+    AegisName: Long_Winters_Mane_S2
+    Original: Long_Winters_Mane
+    Name: Long Winter's Mane
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 24
+    Slots: 2
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 93
+    Flags:
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bAgi,3; bonus bVit,3;
+      bonus bMaxHPrate,8;
+      bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Ghost,8;
+      autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,"{ callfunc \"F_UniqueEvent\",61875; }";
+    EquipScript: |
+      deltimer "Uniques::OnRollEquipped";
+      addtimer 1, "Uniques::OnRollEquipped";
   - Id: 681921
     AegisName: Second_Wind_Sash_S1
     Original: Second_Wind_Sash
@@ -110579,6 +111407,164 @@ Body:
       .@n = isequipped(62307) + isequipped(62308) + isequipped(62309);
       .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
       if (!isequipped(62307) && !isequipped(62308)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62307,62309,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62307,62309,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62307,62309,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693102
+    AegisName: Hearthguard_Coat_S2
+    Original: Hearthguard_Coat
+    Name: Hearthguard Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693103
+    AegisName: Hearthguard_Coat_S3
+    Original: Hearthguard_Coat
+    Name: Hearthguard Coat
+    Type: Armor
+    Buy: 8000
+    Weight: 400
+    Defense: 75
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 3
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,3; bonus bInt,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; }
+      if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; }
+      if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; }
+      if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; }
+  - Id: 693111
+    AegisName: Hearthguard_Hood_S1
+    Original: Hearthguard_Hood
+    Name: Hearthguard Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 854
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693112
+    AegisName: Hearthguard_Hood_S2
+    Original: Hearthguard_Hood
+    Name: Hearthguard Hood
+    Type: Armor
+    Buy: 1000
+    Weight: 200
+    Defense: 12
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Head_Top: true
+    ArmorLevel: 1
+    Refineable: true
+    View: 854
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus2 bSubEle,Ele_Water,8;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693121
+    AegisName: Hearthguard_Boots_S1
+    Original: Hearthguard_Boots
+    Name: Hearthguard Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310) && !isequipped(62311)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
+  - Id: 693122
+    AegisName: Hearthguard_Boots_S2
+    Original: Hearthguard_Boots
+    Name: Hearthguard Boots
+    Type: Armor
+    Buy: 18000
+    Weight: 600
+    Defense: 22
+    Jobs:
+      All: true
+      Novice: false
+    Slots: 2
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    Refineable: true
+    EquipLevelMin: 60
+    Flags:
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bStr,3; bonus bDex,3;
+      norefinescale;
+      .@n = isequipped(62310) + isequipped(62311) + isequipped(62312);
+      .@n += isequipped(61799) * (getequiprefinerycnt(EQI_GARMENT) >= 15 ? 2 : 1);
+      if (!isequipped(62310) && !isequipped(62311)) { if (.@n >= 3) { bonus bAllStats,max(5, wornrank(62310,62312,3)) / 5 * 2 - 2; } if (.@n >= 2) { refinescale 95 + max(5, wornrank(62310,62312,2)); bonus bMaxHPrate,5; } if (.@n >= 3) { refinescale 95 + max(5, wornrank(62310,62312,3)); bonus bAtkRate,3; bonus bMatkRate,3; bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12; } if (.@n >= 3 && isequipped(61799)) { norefinescale; bonus2 bAddClass,Class_All,5; bonus2 bMagicAddClass,Class_All,5; } }
   - Id: 690311
     AegisName: Bloodsworn_Helm_S1
     Original: Bloodsworn_Helm
@@ -140523,6 +141509,22 @@ Body:
       bonus bLuk,4;
       bonus2 bSubEle,Ele_Neutral,9;
       bonus2 bSubEle,Ele_Ghost,18;
+  - Id: 73603
+    AegisName: Foil_Permafrost_Beetle_Card
+    Name: Foil Permafrost Beetle Card
+    Original: Permafrost_Beetle_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: GREEN_PILLAR
+    Script: |
+      bonus bVit,4;
+      bonus bDef,18;
+      bonus2 bSubEle,Ele_Earth,12;
   - Id: 73786
     AegisName: Foil_Withered_Willow_Card
     Name: Foil Withered Willow Card
@@ -160108,60 +161110,6 @@ Body:
       bonus bMaxHPrate,8;
       bonus2 bResEff,Eff_Curse,7000;
       bonus2 bResEff,Eff_Blind,7000;
-  - Id: 83161
-    AegisName: Elite_Frostvein_Mineral_Card
-    Name: Elite Frostvein Mineral Card
-    Original: Frostvein_Mineral_Card
-    Type: Card
-    Buy: 18000
-    Weight: 10
-    Locations:
-      Right_Accessory: true
-      Left_Accessory: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bDex,6;
-      bonus bInt,6;
-      bonus2 bSubEle,Ele_Water,21;
-      bonus bMaxSPrate,9;
-      bonus bCastrate,-8;
-  - Id: 83162
-    AegisName: Elite_Rimemane_Prowler_Card
-    Name: Elite Rimemane Prowler Card
-    Original: Rimemane_Prowler_Card
-    Type: Card
-    Buy: 18200
-    Weight: 10
-    Locations:
-      Shoes: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus bAgi,6;
-      bonus bMaxHPrate,11;
-      bonus2 bSubEle,Ele_Water,21;
-      bonus bFlee,11;
-      bonus2 bResEff,Eff_Bleeding,4200;
-  - Id: 83163
-    AegisName: Elite_Fimbul_Shade_Card
-    Name: Elite Fimbul Shade Card
-    Original: Fimbul_Shade_Card
-    Type: Card
-    Buy: 18600
-    Weight: 10
-    Locations:
-      Garment: true
-    Flags:
-      BuyingStore: true
-      DropEffect: RED_PILLAR
-    Script: |
-      bonus2 bSubEle,Ele_Water,28;
-      bonus2 bSubRace,RC_Demon,21;
-      bonus bMaxHPrate,9;
-      bonus2 bResEff,Eff_Freeze,7000;
   - Id: 83166
     AegisName: Elite_Valhall_Warden_Card
     Name: Elite Valhall Warden Card
@@ -165414,6 +166362,22 @@ Body:
       bonus bLuk,5;
       bonus2 bSubEle,Ele_Neutral,11;
       bonus2 bSubEle,Ele_Ghost,21;
+  - Id: 83603
+    AegisName: Elite_Permafrost_Beetle_Card
+    Name: Elite Permafrost Beetle Card
+    Original: Permafrost_Beetle_Card
+    Type: Card
+    Buy: 20000
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: RED_PILLAR
+    Script: |
+      bonus bVit,5;
+      bonus bDef,21;
+      bonus2 bSubEle,Ele_Earth,14;
   - Id: 83786
     AegisName: Elite_Withered_Willow_Card
     Name: Elite Withered Willow Card

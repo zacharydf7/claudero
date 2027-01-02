@@ -13,7 +13,33 @@
 
 //===== Rimesmith's Steel ====================================
 
+// Beneath the Snow, his other quest, is in rimeholt_people.txt. He also makes the Hearthguard set and two uniques.
 a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
+	mes "[Rimesmith]";
+	mes checkquest(95003) == 2 ? "The forge has never been colder, or busier. Thank you." :
+		"Talk while I work. If I stop, my hands do too.";
+	.@shells$ = checkquest(95059) == -1 ? "What's that cracked shell?" :
+		checkquest(95059) == 1 ? "Beneath the Snow" : "";
+	.@steel$ = checkquest(95003) == 2 ? "" : "Rimesmith's Steel";
+	switch (select(.@steel$, .@shells$, "Can you make me something?", "Leave")) {
+	case 2:
+		callfunc "F_BeneathTheSnow";
+	case 3:
+		mes "[Rimesmith]";
+		mes "Out of what lives here? It's all I do." + (A5Cut ? " And you've seen the end of that ^0000FFchain" +
+			"^000000, too. I went up there once. I haven't slept since, and it isn't because of the wolf." : "");
+		next;
+		.@g = callfunc("F_TradeFor", "Rimesmith", .Gear, .Recipe$);
+		if (.@g < 0)
+			close;
+		callfunc "F_GetUnique", .Gear[.@g];
+		mes "[Rimesmith]";
+		mes "It'll be stiff until you've worn it. So will you. ^777777(It's unidentified: a Magnifier shows its " +
+			"bonuses.)^000000";
+		close;
+	case 4:
+		close;
+	}
 	mes "[Rimesmith]";
 	switch (checkquest(95003)) {
 	case -1:
@@ -50,13 +76,16 @@ a5_ice01,160,20,4	script	Rimesmith	4_M_DWARF,{
 		getitem 611, 5;	// Magnifier
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
-	default:
-		mes "The forge has never been colder, or busier. Thank you.";
-		close;
 	}
 
 OnInit:
+	// The Hearthguard set, The Clean Cut, Long Winter's Mane
+	setarray .Gear, 62310, 62311, 62312, 61874, 61875;
+	setarray .Recipe$, "60171 40 60927 20 60923 10", "60171 30 60926 20 60924 15", "60927 30 60925 20 60923 10",
+		"60931 6 60928 6 60169 25", "60929 6 60930 6 60926 20";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95003) == -1 && Power >= 1780";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95059) == -1 && Power >= 1780";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95059) == 1 && A5Shells >= 6";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95003) == 1 && F_Have(7561, 1) >= 15 && F_Have(7066, 1) >= 15 " +
 		"&& F_Have(1036, 1) >= 8";
 	end;
@@ -67,9 +96,21 @@ OnInit:
 // after each stone's #). A5Runes counts the stones touched in order so far; a wrong stone wakes two Rime Giants, unless
 // any it woke before are still alive. The fourth right one wakes the Rune Warden, which the quest counts
 // (db/import/quest_db.yml). Only one Rune Warden is out on the server at a time. If it's already out and not fighting
-// anyone, the stones call it back, as the Tomb Robber's last tomb does (valley_of_kings.txt).
+// anyone, the stones call it back, as the Tomb Robber's last tomb does (valley_of_kings.txt). Lanterns for the Dead,
+// the Rune-Reader's other quest, is in rimeholt_people.txt.
 
 a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
+	mes "[Rune-Reader]";
+	mes checkquest(95004) == 2 ? "The vault's walls are covered in runes older than the Allfather's Temple. I'll be " +
+		"reading for years. Thank you." : "Shh. ^777777A finger goes along the wall, and stops.^000000 Now I've " +
+		"lost my place.";
+	switch (select(checkquest(95004) == 2 ? "" : "The Frozen Runes", checkquest(95060) == 2 ? "" :
+		checkquest(95060) == 1 ? "Lanterns for the Dead" : "What are those little lights?", "Leave")) {
+	case 2:
+		callfunc "F_LanternsForTheDead";
+	case 3:
+		close;
+	}
 	mes "[Rune-Reader]";
 	switch (checkquest(95004)) {
 	case -1:
@@ -102,14 +143,12 @@ a5_ice03,156,30,4	script	Rune-Reader	4_M_SAGE_A,{
 		Zeny += 80000;
 		mes "^777777(The gear is unidentified: a Magnifier shows its bonuses.)^000000";
 		close;
-	default:
-		mes "The vault's walls are covered in runes older than the Allfather's Temple. I'll be reading for years. " +
-			"Thank you.";
-		close;
 	}
 
 OnInit:
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(95004) == -1 && Power >= 1840";
+	questinfo QTYPE_QUEST, QMARK_GREEN, "checkquest(95060) == -1 && Power >= 1840";
+	questinfo QTYPE_QUEST2, QMARK_GREEN, "checkquest(95060) == 1 && A5Lights == 7";
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(95004, HUNTING) == 2";
 	end;
 }

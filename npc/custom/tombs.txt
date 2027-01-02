@@ -232,9 +232,9 @@ OnInit:
 	setarray .Cost31415, 60170, 10;	// Frostvein Mineral
 	// a5_ice02: Tusk Sliver
 	setarray .Cost31416, 60171, 15;	// Rimemane Prowler
-	// a5_ice03: Tusk Sliver
-	setarray .Cost31417, 60171, 15;	// Fimbul Shade
-	setarray .Cost31053, 60171, 5;	// Rimefang
+	// a5_ice03: Snowlace, Giant's Sinew
+	setarray .Cost31417, 60926, 15;	// Fimbul Shade
+	setarray .Cost31053, 60925, 20;	// Rimefang
 	// a5_tem01: Runeblade Shard
 	setarray .Cost31420, 60175, 10;	// Valhall Warden
 	// a5_tem02: Herald's Plume

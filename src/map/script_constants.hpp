@@ -2111,6 +2111,8 @@
 	export_constant(SC_SCENTED);
 	export_constant(SC_GREED);
 	export_constant(SC_GLOOM);
+	export_constant(SC_CHILLED);
+	export_constant(SC_WARMED);
 	export_constant(SC_CAMP_ROLL);
 	export_constant(SC_CAMP_PUDDING);
 	export_constant(SC_CAMP_CHEESE);

@@ -522,6 +522,32 @@ Body:
       NoDispell: true
       NoClearance: true
       NoBanishingBuster: true
+  # Somebody who has lost too much of their Warmth, and somebody at a fire (npc/custom/warmth.txt)
+  - Status: Chilled
+    Icon: EFST_FROSTMISTY
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
+    Script: |
+      bonus bAspdRate,-10;
+      bonus bSpeedAddRate,-10;
+  - Status: Warmed
+    Icon: EFST_WARMER
+    CalcFlags:
+      All: true
+    Flags:
+      NoSave: true
+      NoDispell: true
+      NoClearance: true
+      NoBanishingBuster: true
+      RemoveOnMapWarp: true
+    Script: |
+      bonus2 bSubRace,RC_All,10;
   # What the Smithy's hearths and tubs do (src/map/temper.hpp)
   - Status: Glowing
     Icon: EFST_OVERHEAT

@@ -1,0 +1,903 @@
+//===== Rimeholt =============================================
+//= What happens in Rimeholt (a5_ice01 to a5_ice03, act5.txt, #349):
+//= - It's cold (warmth.txt), and only a brazier that burns warms anybody. Fire lights one, or Troll Tallow.
+//= - Downstairs there's black ice on the lake. Three mammoths, or one blow of a Rime Giant, and it breaks.
+//= - In the halls the wraiths put the fires out.
+//= - The Frostvein Mineral, the Rimemane Prowler, the Fimbul Shade and Rimefang, who never go far from their places.
+//= The quests are in rimeholt_people.txt, and the monsters' big blows in act4_blows.txt.
+//============================================================
+
+//===== The map ==============================================
+-	script	Rimeholt	-1,{
+OnInit:
+	setarray .Map$, "a5_ice01", "a5_ice02", "a5_ice03";
+	// The braziers of all three floors. .First[] is where each floor's begin. The very first is Brannoc's own, which
+	// never goes out, .VeinFire is the one by the Frostvein Mineral, and .Hall the first of the four in the Great Hall.
+	setarray .FireX, 167, 70, 48, 142, 46, 52, 150, 250, 255, 250, 248, 156,
+		151, 46, 262, 44, 258, 76, 200, 150, 150, 150,
+		134, 164, 134, 164, 149, 150, 48, 252, 42, 258, 50, 250, 100, 208;
+	setarray .FireY, 28, 42, 92, 90, 160, 232, 255, 50, 110, 170, 236, 150,
+		149, 48, 46, 250, 254, 156, 140, 75, 225, 270,
+		178, 178, 204, 204, 36, 70, 80, 80, 145, 145, 222, 222, 262, 262;
+	setarray .First, 0, 12, 22, 36;
+	.VeinFire = 10;
+	.Hall = 22;
+	.Burns = 240;
+	.Warms = 6;
+	// How far off a wraith sees a fire, and how many seconds it takes to put one out
+	.Smells = 12;
+	.Puffs = 5;
+	// The wraiths that come for the Great Hall's fires while somebody keeps them: from where, for each of the four, and
+	// how often
+	setarray .MothX, 124, 174, 124, 174;
+	setarray .MothY, 174, 174, 200, 202;
+	.MothEvery = 15;
+	.Keeps = 120;
+	// The black ice: where it is, how far it goes from its middle, how many mammoths it holds, and how many seconds a
+	// crack takes to freeze over, and a hole
+	setarray .IceX, 116, 198, 148, 220, 157;
+	setarray .IceY, 158, 132, 110, 176, 188;
+	setarray .IceLook, 30877, 30876, 30875, 30875;	// whole, cracked once, and cracked twice or more
+	.HoleLook = 30874;
+	.IceReach = 3;
+	.IceHolds = 3;
+	.IceHeals = 60;
+	.HoleHeals = 120;
+	// The hags' mirrors: where they stand, how often the next one opens its eyes, and for how long
+	setarray .MirrorX, 240, 268, 240, 268;
+	setarray .MirrorY, 102, 102, 122, 122;
+	.MirrorEvery = 8;
+	.MirrorStays = 5;
+	// Where the four have their places, on which floor, and how far from those they go
+	setarray .HomeMap, 0, 1, 2, 2;
+	setarray .HomeX, 250, 66, 90, 149;
+	setarray .HomeY, 228, 160, 262, 190;
+	.Strays = 16;
+	.GrowEvery = 15;
+	.RoarEvery = 20;
+	.StormStays = 20;
+	.FalseStays = 30;
+	.PillarEvery = 12;
+	.HowlEvery = 25;
+	.StaggerStays = 10;
+	for (.@k = 1; .@k < .First[3]; .@k++)
+		callsub S_Out, .@k;
+	for (.@k = 0; .@k < 4; .@k++) {
+		monster .Map$[0], .MirrorX[.@k], .MirrorY[.@k], "--ja--", 31603, 1;
+		.Mirror[.@k] = $@mobid[0];
+		setunitdata .Mirror[.@k], UMOB_HPMARK, 1;
+	}
+	initnpctimer;
+	end;
+
+OnTimer1000:
+	initnpctimer;
+	.Now = gettimetick(2);
+	freeloop(1);
+	for (.@floor = 0; .@floor < 3; .@floor++) {
+		if (!getmapusers(.Map$[.@floor]))
+			continue;
+		callsub S_Fires, .@floor;
+		if (.@floor == 0) {
+			callsub S_Mirrors;
+			callsub S_Vein;
+		} else if (.@floor == 1) {
+			callsub S_Ice;
+			callsub S_Prowler;
+		} else {
+			callsub S_Moths;
+			callsub S_Shade;
+			callsub S_Fang;
+		}
+		.@n = getmapunits(BL_PC, .Map$[.@floor], .@aids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			if (!attachrid(.@aids[.@i]))
+				continue;
+			if (Hp > 0)
+				callsub S_Player, .@floor;
+			detachrid;
+		}
+	}
+	end;
+
+//===== Fires ================================================
+// S_Fires <floor>: a second of its braziers, but for Brannoc's. .Until[] is when each brazier goes out, and 0 if it's
+// cold. A cold one is a monster (.Cold[]) that never breaks: a Fire hit lights it, and anything else comes off again.
+// It says so at most every ten seconds (.Told[]).
+S_Fires:
+	for (.@k = .First[getarg(0)] + !getarg(0); .@k < .First[getarg(0) + 1]; .@k++) {
+		if (.Until[.@k]) {
+			if (.Now >= .Until[.@k])
+				callsub S_Out, .@k;
+			continue;
+		}
+		getunitdata .Cold[.@k], .@it;
+		if (.@it[UMOB_HP] >= .@it[UMOB_MAXHP])
+			continue;
+		if (.@it[UMOB_HITELEMENT] == Ele_Fire) {
+			callsub S_Light, .@k, 0;
+			continue;
+		}
+		setunitdata .Cold[.@k], UMOB_HP, .@it[UMOB_MAXHP];
+		if (.Now >= .Told[.@k]) {
+			.Told[.@k] = .Now + 10;
+			unittalk .Cold[.@k], "*stays cold: it wants Fire, or Troll Tallow*";
+		}
+	}
+	return;
+
+// S_Light <brazier>, <character>: it burns from now on, or for as long again. The character is who lit it with Troll
+// Tallow, or 0.
+S_Light:
+	.@k = getarg(0);
+	.@fed = .Until[.@k];
+	.Until[.@k] = .Now + .Burns;
+	if (.@fed)
+		return;
+	removemonster .Cold[.@k];
+	enablenpc "Fire#rh" + .@k;
+	specialeffect EF_FIREPILLARON, AREA, "Fire#rh" + .@k;
+	callsub S_Marks, .@k;
+	if (.@k >= .Hall && .@k < .Hall + 4) {
+		if (.Frozen & 1 << .@k - .Hall)
+			callsub S_Stagger, .@k;
+	}
+	callfunc "F_RimeLit", .@k, .Map$[callsub(S_Floor, .@k)], .FireX[.@k], .FireY[.@k], getarg(1);
+	return;
+
+// S_Out <brazier>: it's cold.
+S_Out:
+	.@k = getarg(0);
+	.Until[.@k] = 0;
+	disablenpc "Fire#rh" + .@k;
+	monster .Map$[callsub(S_Floor, .@k)], .FireX[.@k], .FireY[.@k], "--ja--", 31602, 1;
+	.Cold[.@k] = $@mobid[0];
+	setunitdata .Cold[.@k], UMOB_HPMARK, 1;
+	specialeffect EF_SMOKE, AREA, .Cold[.@k];
+	callsub S_Marks, .@k;
+	return;
+
+// S_Floor(<brazier>): which floor it's on, from 0
+S_Floor:
+	return getarg(0) >= .First[2] ? 2 : getarg(0) >= .First[1];
+
+// S_Marks <brazier>: everybody on its floor sees on the minimap whether it burns.
+S_Marks:
+	.@floor = callsub(S_Floor, getarg(0));
+	.@n = getmapunits(BL_PC, .Map$[.@floor], .@aids);
+	for (.@i = 0; .@i < .@n; .@i++)
+		callsub S_Mark, getarg(0), .@floor, convertpcinfo(.@aids[.@i], CPC_CHAR);
+	return;
+
+// S_Mark <brazier>, <floor>, <character>
+S_Mark:
+	viewpoint 1, .FireX[getarg(0)], .FireY[getarg(0)], 798 + getarg(0) - .First[getarg(1)],
+		.Until[getarg(0)] || !getarg(0) ? 0xFF9A30 : 0x7C8CA8, getarg(2);
+	return;
+
+// S_Near(<floor>, <x>, <y>, <cells>): the closest brazier within that many cells that burns, from 1, or 0
+S_Near:
+	.@best = getarg(3) + 1;
+	for (.@k = .First[getarg(0)]; .@k < .First[getarg(0) + 1]; .@k++) {
+		.@far = distance(getarg(1), getarg(2), .FireX[.@k], .FireY[.@k]);
+		if (.@far < .@best && (.Until[.@k] || !.@k)) {
+			.@best = .@far;
+			.@at = .@k + 1;
+		}
+	}
+	return .@at;
+
+// The attached player uses Troll Tallow (60923): it lights the brazier next to them, or keeps it burning, and it's only
+// used up if there is one.
+OnTallow:
+	.@floor = inarray(.Map$, strcharinfo(3));
+	if (.@floor >= 0) {
+		.Now = gettimetick(2);
+		getmapxy .@m$, .@x, .@y, BL_PC;
+		for (.@k = .First[.@floor] + !.@floor; .@k < .First[.@floor + 1]; .@k++) {
+			if (distance(.@x, .@y, .FireX[.@k], .FireY[.@k]) > 3)
+				continue;
+			delitem 60923, 1;
+			callsub S_Light, .@k, getcharid(0);
+			end;
+		}
+	}
+	dispbottom "Troll Tallow: there's no brazier within 3 cells of you that needs it.", 0xFFAA66;
+	end;
+
+// S_Wraith <wraith>, <x>, <y>, <its target>: one that has nobody to fight goes to the closest fire and breathes on it
+// until it's out. .Puff<GID> is how often it has.
+S_Wraith:
+	if (getd(".Seen" + getarg(0)) == .Now)	// another player near it was first
+		return;
+	setd ".Seen" + getarg(0), .Now;
+	.@k = getarg(3) ? 0 : callsub(S_Near, 2, getarg(1), getarg(2), .Smells);
+	if (!.@k) {
+		setd ".Puff" + getarg(0), 0;
+		return;
+	}
+	.@k--;
+	if (distance(getarg(1), getarg(2), .FireX[.@k], .FireY[.@k]) > 2) {
+		callfunc "F_WalkTo", getarg(0), .FireX[.@k], .FireY[.@k];
+		setd ".Puff" + getarg(0), 0;
+		return;
+	}
+	setd ".Puff" + getarg(0), getd(".Puff" + getarg(0)) + 1;
+	if (getd(".Puff" + getarg(0)) < .Puffs) {
+		if (getd(".Puff" + getarg(0)) == 1)
+			unittalk getarg(0), "*breathes on the fire, and it flickers*";
+		return;
+	}
+	setd ".Puff" + getarg(0), 0;
+	callsub S_Out, .@k;
+	return;
+
+// S_Moths: while somebody keeps the four fires of the Great Hall for The Cold Beneath (.KeptAt, S_Player), two wraiths
+// come for them, again and again. They only look at the fires, they give nothing, and they leave when it's over.
+S_Moths:
+	if (.Now > .KeptAt + 3) {
+		for (.@i = getarraysize(.Moth) - 1; .@i >= 0; .@i--)
+			if (callfunc("F_Alive", .Moth[.@i]))
+				removemonster .Moth[.@i];
+		deletearray .Moth;
+		return;
+	}
+	for (.@i = getarraysize(.Moth) - 1; .@i >= 0; .@i--) {
+		if (!callfunc("F_Alive", .Moth[.@i])) {
+			deletearray .Moth[.@i], 1;
+			continue;
+		}
+		getunitdata .Moth[.@i], .@it;
+		callsub S_Wraith, .Moth[.@i], .@it[UMOB_X], .@it[UMOB_Y], 0;
+	}
+	if (.Now < .MothAt || getarraysize(.Moth) > 4)
+		return;
+	.MothAt = .Now + .MothEvery;
+	.@to = rand(4);
+	for (.@i = 0; .@i < 2; .@i++) {
+		.@k = (.@to + .@i * rand(1, 3)) % 4;
+		monster .Map$[2], .MothX[.@k], .MothY[.@k], "--ja--", 31038, 1;
+		.@moth = $@mobid[0];
+		callfunc "F_Lesser", .@moth, 50;
+		setunitdata .@moth, UMOB_MODE, getmonsterinfo(31038, MOB_MODE) & ~(MD_CANATTACK | MD_AGGRESSIVE);
+		.Moth[getarraysize(.Moth)] = .@moth;
+	}
+	return;
+
+//===== Black ice ============================================
+// S_Ice: a second of each patch on the lake. .Cracks[] is how many mammoths have crossed it, .On$[] which ones are on
+// it now, .Goes[] when it breaks, and .Hole[] when it has frozen over again.
+S_Ice:
+	for (.@k = 0; .@k < 5; .@k++) {
+		if (.Hole[.@k]) {
+			if (.Now < .Hole[.@k])
+				continue;
+			.Hole[.@k] = .Cracks[.@k] = 0;
+			setnpcdisplay "Black Ice#rh" + .@k, .IceLook[0];
+			continue;
+		}
+		if (.Goes[.@k]) {
+			if (.Now >= .Goes[.@k])
+				callsub S_Break, .@k;
+			continue;
+		}
+		.@was$ = .On$[.@k];
+		.On$[.@k] = "|";
+		.@new = 0;
+		.@n = getareaunits(BL_MOB, .Map$[1], .IceX[.@k] - .IceReach, .IceY[.@k] - .IceReach, .IceX[.@k] + .IceReach,
+			.IceY[.@k] + .IceReach, .@gids);
+		for (.@i = 0; .@i < .@n; .@i++) {
+			getunitdata .@gids[.@i], .@mob;
+			if (.@mob[UMOB_MOBID] != 31387 || .@mob[UMOB_HP] <= 0)
+				continue;
+			.On$[.@k] = .On$[.@k] + .@gids[.@i] + "|";
+			if (strpos(.@was$, "|" + .@gids[.@i] + "|") < 0)
+				.@new++;
+		}
+		if (!.@new) {
+			if (.Cracks[.@k] && .Now >= .Heals[.@k])
+				callsub S_Cracks, .@k, .Cracks[.@k] - 1;
+			continue;
+		}
+		callsub S_Cracks, .@k, .Cracks[.@k] + .@new;
+		if (.Cracks[.@k] < .IceHolds)
+			npctalk "*creaks: that's " + .Cracks[.@k] + " of " + .IceHolds + "*", "Black Ice#rh" + .@k, AREA;
+		else {
+			.Goes[.@k] = .Now + 2;
+			npctalk "*splits from one side to the other. Get off it!*", "Black Ice#rh" + .@k, AREA;
+		}
+	}
+	return;
+
+// S_Cracks <patch>, <how many>
+S_Cracks:
+	.Cracks[getarg(0)] = getarg(1);
+	.Heals[getarg(0)] = .Now + .IceHeals;
+	.@broken = getarg(1);
+	setnpcdisplay "Black Ice#rh" + getarg(0), .IceLook[min(3, .@broken)];
+	return;
+
+// S_Break <patch>: it breaks, and whoever is on it gets wet. A mammoth loses 30% of its HP and is stunned.
+S_Break:
+	.@k = getarg(0);
+	.Goes[.@k] = 0;
+	.On$[.@k] = "";
+	.Hole[.@k] = .Now + .HoleHeals;
+	setnpcdisplay "Black Ice#rh" + .@k, .HoleLook;
+	specialeffect EF_ICECRASH, AREA, "Black Ice#rh" + .@k;
+	.@n = getareaunits(BL_MOB, .Map$[1], .IceX[.@k] - .IceReach, .IceY[.@k] - .IceReach, .IceX[.@k] + .IceReach,
+		.IceY[.@k] + .IceReach, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		getunitdata .@gids[.@i], .@mob;
+		if (.@mob[UMOB_MOBID] != 31387 || .@mob[UMOB_HP] <= 0)
+			continue;
+		setunitdata .@gids[.@i], UMOB_HP, max(1, .@mob[UMOB_HP] - .@mob[UMOB_MAXHP] * 3 / 10);
+		sc_start SC_STUN, 5000, 1, 10000, SCSTART_NOAVOID, .@gids[.@i];
+	}
+	callsub S_Chill, 1, .IceX[.@k], .IceY[.@k], .IceReach, 30, 8,
+		"It broke, and the water under it is as cold as water gets. Get off black ice when it splits.";
+	callfunc "F_RimeBroke", .@k, .Map$[1], .IceX[.@k], .IceY[.@k];
+	return;
+
+// S_Chill <floor>, <x>, <y>, <cells>, <Warmth>, <percent>, "<text>"{, <not by a fire>}: everybody that close loses that
+// much Warmth and that much of their Max HP, and knows why.
+S_Chill:
+	.@n = getareaunits(BL_PC, .Map$[getarg(0)], getarg(1) - getarg(3), getarg(2) - getarg(3), getarg(1) + getarg(3),
+		getarg(2) + getarg(3), .@aids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (!attachrid(.@aids[.@i]))
+			continue;
+		if (Hp > 0) {
+			getmapxy .@m$, .@x, .@y, BL_PC;
+			if (!getarg(7, false) || !callsub(S_Near, getarg(0), .@x, .@y, .Warms)) {
+				callfunc "F_LoseWarmth", getarg(4);
+				callfunc "F_Struck", .@aids[.@i], getarg(5), getarg(6);	// it detaches them
+			}
+		}
+		detachrid;
+	}
+	return;
+
+//===== The hags' mirrors ====================================
+// S_Mirrors: the four open their eyes one after another (.Eyes, from 1, until .EyesUntil). One that's hit while it
+// looks cracks for The Coven's Mirrors, and one that's hit at another time only shows who did it.
+S_Mirrors:
+	if (.Now >= .MirrorAt) {
+		.MirrorAt = .Now + .MirrorEvery;
+		.EyesUntil = .Now + .MirrorStays;
+		.Eyes = .Eyes % 4 + 1;
+		lightground getnpcid(0, "Eyes#rh"), .MirrorX[.Eyes - 1], .MirrorY[.Eyes - 1], 1;
+		unittalk .Mirror[.Eyes - 1], "*two eyes open in it, and they aren't yours*";
+	} else if (.Now >= .EyesUntil)
+		lightground getnpcid(0, "Eyes#rh");
+	for (.@k = 0; .@k < 4; .@k++) {
+		getunitdata .Mirror[.@k], .@it;
+		if (.@it[UMOB_HP] >= .@it[UMOB_MAXHP])
+			continue;
+		setunitdata .Mirror[.@k], UMOB_HP, .@it[UMOB_MAXHP];
+		if (.Eyes != .@k + 1 || .Now > .EyesUntil) {
+			unittalk .Mirror[.@k], "*it's only your own face*";
+			continue;
+		}
+		.EyesUntil = 0;
+		lightground getnpcid(0, "Eyes#rh");
+		specialeffect EF_GLASSWALL2, AREA, .Mirror[.@k];
+		unittalk .Mirror[.@k], "*somebody far away cries out*";
+		callfunc "F_RimeMirror", .@k, .Map$[0], .MirrorX[.@k], .MirrorY[.@k];
+	}
+	return;
+
+//===== Players ==============================================
+// S_Player <floor>: a second for the attached player. Open water, the Prowler's blizzard and the Great Hall while
+// Rimefang fights are three times as cold.
+S_Player:
+	.@me = playerattached();
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	@rimeseen = .Now;
+	.@cold = 1;
+	if (getarg(0) == 1) {
+		for (.@k = 0; .@k < 5; .@k++)
+			if (.Hole[.@k] && distance(.@x, .@y, .IceX[.@k], .IceY[.@k]) <= .IceReach)
+				.@cold = 3;
+		if (.Now < .StormUntil && distance(.@x, .@y, .ProwlerX, .ProwlerY) <= 8)
+			.@cold = 3;
+	} else if (getarg(0) == 2 && .@x > 87 && .@x < 211 && .@y > 151 && .@y < 223) {
+		if (.Fights)
+			.@cold = 3;
+		if (checkquest(95055) == 1 && A5Kept < .Keeps) {
+			.KeptAt = .Now;
+			if (.Until[.Hall] && .Until[.Hall + 1] && .Until[.Hall + 2] && .Until[.Hall + 3])
+				callfunc "F_RimeKept", .Keeps;
+		}
+	}
+	.@fire = callsub(S_Near, getarg(0), .@x, .@y, .Warms);
+	callfunc "F_Cold", .@cold, .@fire;
+	callfunc "F_RimeSecond", .@fire;
+	.@n = getareaunits(BL_MOB, .@m$, .@x - 11, .@y - 11, .@x + 11, .@y + 11, .@gids);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@gid = .@gids[.@i];
+		getunitdata .@gid, .@mob;
+		if (.@mob[UMOB_HP] <= 0)
+			continue;
+		if (.@mob[UMOB_MASTERAID]) {
+			if (getunittype(.@mob[UMOB_MASTERAID]) == BL_PC)
+				continue;
+		}
+		callfunc "F_Blow", .@gid;
+		switch (.@mob[UMOB_MOBID]) {
+		case 31038:	// Hoarfrost Wraith
+			if (getarg(0) == 2)
+				callsub S_Wraith, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y], .@mob[UMOB_TARGETID];
+			break;
+		case 31039:	// Rime Giant
+			if (getarg(0) == 1)
+				callsub S_Slam, .@gid, .@mob[UMOB_X], .@mob[UMOB_Y];
+			break;
+		case 31601:	// Permafrost Beetle
+			callsub S_Dig, .@gid, .@mob[UMOB_HP], .@mob[UMOB_X], .@mob[UMOB_Y];
+			break;
+		}
+		// Ice that broke, or a beetle that was hit in time, had other players attached.
+		if (playerattached() != .@me) {
+			if (!attachrid(.@me))
+				return;
+		}
+	}
+	return;
+
+// S_Slam <Rime Giant>, <x>, <y>: where its fists come down (F_Blow), black ice breaks at once. .Slam<GID> is when.
+S_Slam:
+	if (@blow == getarg(0)) {
+		if (!getd(".Slam" + getarg(0)))
+			setd ".Slam" + getarg(0), .Now + 2;
+		return;
+	}
+	if (!getd(".Slam" + getarg(0)) || .Now < getd(".Slam" + getarg(0)))
+		return;
+	setd ".Slam" + getarg(0), 0;
+	for (.@k = 0; .@k < 5; .@k++)
+		if (!.Hole[.@k] && distance(getarg(1), getarg(2), .IceX[.@k], .IceY[.@k]) <= .IceReach + 3)
+			callsub S_Break, .@k;
+	return;
+
+// S_Dig <Permafrost Beetle>, <its HP>, <x>, <y>: a hit while it's under the snow (F_Blow) counts for Beneath the Snow.
+// .Dug<GID> is the HP it dug in with, and 0 when it has been hit or is out again. .DugFor<GID> is the player it's
+// after.
+S_Dig:
+	if (!getd(".Dug" + getarg(0))) {
+		if (@blow != getarg(0) || @dug == getarg(0)) {
+			if (@blow != getarg(0) && @dug == getarg(0))
+				@dug = 0;
+			return;
+		}
+		@dug = getarg(0);
+		setd ".Dug" + getarg(0), getarg(1);
+		setd ".DugFor" + getarg(0), getcharid(3);
+		return;
+	}
+	if (getarg(1) < getd(".Dug" + getarg(0))) {
+		setd ".Dug" + getarg(0), 0;
+		callfunc "F_RimeDug", strcharinfo(3), getarg(2), getarg(3);
+	} else if (@blow != getarg(0) && getd(".DugFor" + getarg(0)) == getcharid(3))
+		setd ".Dug" + getarg(0), 0;
+	return;
+
+OnPCLoadMapEvent:
+	.@floor = inarray(.Map$, strcharinfo(3));
+	if (.@floor < 0)
+		end;
+	// From anywhere but another floor they come in warm.
+	if (gettimetick(2) > @rimeseen + 15)
+		callfunc "F_OutOfTheCold";
+	for (.@k = .First[.@floor]; .@k < .First[.@floor + 1]; .@k++)
+		callsub S_Mark, .@k, .@floor, getcharid(0);
+	callfunc "F_RimeMarks";
+	end;
+
+//===== The four =============================================
+// S_Home(<which>, <boss>, <x>, <y>, <its target>): whether it was too far from its place, in a fight or with nobody
+// left to fight for 5 seconds, and is back there now
+S_Home:
+	if (getarg(4))
+		.FoughtAt[getarg(0)] = .Now;
+	.@far = distance(getarg(2), getarg(3), .HomeX[getarg(0)], .HomeY[getarg(0)]);
+	if (.@far <= (.Now < .FoughtAt[getarg(0)] + 5 ? .Strays : 3))
+		return false;
+	unitstopattack getarg(1);
+	unitwarp getarg(1), .Map$[.HomeMap[getarg(0)]], .HomeX[getarg(0)], .HomeY[getarg(0)];
+	return true;
+
+// S_Vein: a second of the Frostvein Mineral. It grows crystals (.Crystal[]) that burst 2 seconds later, unless somebody
+// breaks them. At half its HP ice closes around it (.Cased), and it takes half the damage until the brazier next to it
+// burns.
+S_Vein:
+	.@last = .Vein;
+	.Vein = callfunc("F_Boss", .Map$[0], 31415, .@last);
+	if (.Vein)
+		getunitdata .Vein, .@it;
+	if (.Vein != .@last || .@it[UMOB_HP] <= 0) {
+		callsub S_Crystals, false;
+		.Cased = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (getarraysize(.Crystal)) {
+		if (.Now >= .BurstAt)
+			callsub S_Crystals, true;
+		return;
+	}
+	if (.Cased == 1 && .Until[.VeinFire]) {
+		.Cased = 2;
+		setunitdata .Vein, UMOB_DAMAGETAKEN, 100;
+		unittalk .Vein, "*the ice runs off it*";
+	}
+	if (callsub(S_Home, 0, .Vein, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+		return;
+	if (!.Cased && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Cased = 1;
+		if (.Until[.VeinFire])
+			callsub S_Out, .VeinFire;
+		setunitdata .Vein, UMOB_DAMAGETAKEN, 50;
+		specialeffect EF_ICEWALL, AREA, .Vein;
+		unittalk .Vein, "*ice closes around it, as thick as a door*";
+		areaannounce .Map$[0], .HomeX[0] - 20, .HomeY[0] - 20, .HomeX[0] + 20, .HomeY[0] + 20, "The Frostvein " +
+			"Mineral takes half the damage in there. Light the brazier north of it.", bc_area, 0x9AD8FF;
+		return;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.GrowAt = .Now + 3;
+		return;
+	}
+	if (.Now < .GrowAt)
+		return;
+	.GrowAt = .Now + .GrowEvery;
+	.BurstAt = .Now + 2;
+	unittalk .Vein, "*crystals push up out of the floor, and they glow*";
+	setarray .@dx, 0, 3, -3;
+	setarray .@dy, 3, -2, -2;
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@x = .@it[UMOB_X] + .@dx[.@i];
+		.@y = .@it[UMOB_Y] + .@dy[.@i];
+		monster .Map$[0], .@x, .@y, "--ja--", 31997, 1;
+		.Crystal[.@i] = $@mobid[0];
+		lightground getnpcid(0, "Vein#rh" + .@i), .@x, .@y, 2;
+	}
+	return;
+
+// S_Crystals <burst>: those that are left burst, or go.
+S_Crystals:
+	for (.@i = getarraysize(.Crystal) - 1; .@i >= 0; .@i--) {
+		lightground getnpcid(0, "Vein#rh" + .@i);
+		if (!callfunc("F_Alive", .Crystal[.@i]))
+			continue;
+		if (getarg(0)) {
+			getunitdata .Crystal[.@i], .@it;
+			specialeffect EF_ICECRASH, AREA, .Crystal[.@i];
+			callsub S_Chill, 0, .@it[UMOB_X], .@it[UMOB_Y], 2, 5, 10,
+				"A crystal burst next to you. Break them while they glow, or get 3 cells away.";
+		}
+		removemonster .Crystal[.@i];
+	}
+	deletearray .Crystal;
+	return;
+
+// S_Prowler: a second of the Rimemane Prowler. It roars the warmth out of everybody close by, and at half its HP it has
+// a blizzard around it for a while.
+S_Prowler:
+	.@last = .Prowler;
+	.Prowler = callfunc("F_Boss", .Map$[1], 31416, .@last);
+	if (.Prowler)
+		getunitdata .Prowler, .@it;
+	if (.Prowler != .@last || .@it[UMOB_HP] <= 0) {
+		if (.RoarLands)
+			lightground getnpcid(0, "Roar#rh");
+		.RoarLands = .StormUntil = .Stormed = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	.ProwlerX = .@it[UMOB_X];
+	.ProwlerY = .@it[UMOB_Y];
+	if (.Now < .StormUntil)
+		specialeffect EF_STORMGUST, AREA, .Prowler;
+	if (.RoarLands) {
+		if (.Now < .RoarLands)
+			return;
+		.RoarLands = 0;
+		lightground getnpcid(0, "Roar#rh");
+		callsub S_Chill, 1, .RoarX, .RoarY, 5, 20, 6,
+			"It roared the warmth right out of you. When the Prowler rears up, get 6 cells away.";
+		return;
+	}
+	if (callsub(S_Home, 1, .Prowler, .ProwlerX, .ProwlerY, .@it[UMOB_TARGETID]))
+		return;
+	if (!.Stormed && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.Stormed = 1;
+		.StormUntil = .Now + .StormStays;
+		unittalk .Prowler, "*shakes its mane, and it starts to snow*";
+		areaannounce .Map$[1], .ProwlerX - 20, .ProwlerY - 20, .ProwlerX + 20, .ProwlerY + 20, "A blizzard, 8 cells " +
+			"around the Prowler. You lose Warmth three times as fast in it, so stay by a fire.", bc_area, 0x9AD8FF;
+	}
+	if (!.@it[UMOB_TARGETID]) {
+		.RoarAt = .Now + 5;
+		return;
+	}
+	if (.Now < .RoarAt)
+		return;
+	.RoarAt = .Now + .RoarEvery;
+	.RoarLands = .Now + 2;
+	.RoarX = .ProwlerX;
+	.RoarY = .ProwlerY;
+	lightground getnpcid(0, "Roar#rh"), .RoarX, .RoarY, 5;
+	unittalk .Prowler, "*rears up*";
+	return;
+
+// S_Shade: a second of the Fimbul Shade. It puts the fires out around it when a fight starts, and at half and at a
+// quarter of its HP there are three of it (.False[] are the other two). Only the real one leaves frost on the floor.
+S_Shade:
+	.@last = .Shade;
+	.Shade = callfunc("F_Boss", .Map$[2], 31417, .@last);
+	if (.Shade)
+		getunitdata .Shade, .@it;
+	if (.Shade != .@last || .@it[UMOB_HP] <= 0 || .Now >= .FalseUntil) {
+		for (.@i = getarraysize(.False) - 1; .@i >= 0; .@i--)
+			if (callfunc("F_Alive", .False[.@i]))
+				removemonster .False[.@i];
+		deletearray .False;
+	}
+	if (.Shade != .@last || .@it[UMOB_HP] <= 0)
+		.Pulled = .Splits = 0;
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	if (getarraysize(.False))
+		specialeffect EF_FROSTDIVER2, AREA, .Shade;
+	if (callsub(S_Home, 2, .Shade, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]) || !.@it[UMOB_TARGETID]) {
+		if (.Now > .FoughtAt[2] + 5)
+			.Pulled = 0;
+		return;
+	}
+	if (!.Pulled) {
+		.Pulled = 1;
+		unittalk .Shade, "*sighs, and it gets dark*";
+		for (.@k = .First[2]; .@k < .First[3]; .@k++)
+			if (.Until[.@k] && distance(.@it[UMOB_X], .@it[UMOB_Y], .FireX[.@k], .FireY[.@k]) <= 12)
+				callsub S_Out, .@k;
+	}
+	if (.@it[UMOB_HP] * 100 / .@it[UMOB_MAXHP] > (.Splits ? 25 : 50) || .Splits > 1)
+		return;
+	.Splits++;
+	.FalseUntil = .Now + .FalseStays;
+	setarray .@dx, 0, 3, -3;
+	setarray .@dy, 3, -2, -2;
+	.@real = rand(3);
+	for (.@i = 0; .@i < 3; .@i++) {
+		.@x = .@it[UMOB_X] + .@dx[.@i];
+		.@y = .@it[UMOB_Y] + .@dy[.@i];
+		if (!checkcell(.Map$[2], .@x, .@y, cell_chkpass)) {
+			.@x = .@it[UMOB_X];
+			.@y = .@it[UMOB_Y];
+		}
+		if (.@i == .@real) {
+			unitwarp .Shade, .Map$[2], .@x, .@y;
+			continue;
+		}
+		monster .Map$[2], .@x, .@y, "--ja--", 31998, 1;
+		.False[getarraysize(.False)] = $@mobid[0];
+		unitattack $@mobid[0], .@it[UMOB_TARGETID];
+	}
+	unitattack .Shade, .@it[UMOB_TARGETID];
+	unittalk .Shade, "*comes apart into three*";
+	areaannounce .Map$[2], .@it[UMOB_X] - 20, .@it[UMOB_Y] - 20, .@it[UMOB_X] + 20, .@it[UMOB_Y] + 20, "Three of it, " +
+		"and two aren't there. Only the real one leaves frost on the floor.", bc_area, 0x9AD8FF;
+	return;
+
+// S_Fang: a second of Rimefang. The Great Hall is colder while it fights (.Fights). It brings ice up under up to three
+// players, and its howl puts one of the hall's fires out. At half its HP it freezes all four (.Frozen), and each one
+// that's lit again makes it stagger. At a quarter two wraiths come.
+S_Fang:
+	.@last = .Fang;
+	.Fang = callfunc("F_Boss", .Map$[2], 31053, .@last);
+	if (.Fang)
+		getunitdata .Fang, .@it;
+	if (.Fang != .@last || .@it[UMOB_HP] <= 0) {
+		callfunc "F_BroodLeft", .@last, true;
+		.Fights = .Frozen = .FangStage = .HowlLands = .StaggerUntil = .Sleeps = 0;
+	}
+	if (.@it[UMOB_HP] <= 0)
+		return;
+	// Nothing wakes it while somebody keeps the fires for The Cold Beneath.
+	.@sleeps = .Now <= .KeptAt + 3 && !.Fights;
+	if (.@sleeps != .Sleeps) {
+		.Sleeps = .@sleeps;
+		setunitdata .Fang, UMOB_DMGIMMUNE, .Sleeps;
+		if (.Sleeps)
+			callfunc "F_BossHold", .Fang;
+		else
+			setunitdata .Fang, UMOB_MODE, getmonsterinfo(31053, MOB_MODE);
+	}
+	if (.Sleeps)
+		return;
+	if (.StaggerUntil && .Now >= .StaggerUntil) {
+		.StaggerUntil = 0;
+		setunitdata .Fang, UMOB_DAMAGETAKEN, 100;
+	}
+	if (callsub(S_Home, 3, .Fang, .@it[UMOB_X], .@it[UMOB_Y], .@it[UMOB_TARGETID]))
+		return;
+	.Fights = .Now < .FoughtAt[3] + 5;
+	if (.HowlLands && .Now >= .HowlLands) {
+		.HowlLands = 0;
+		callsub S_Chill, 2, .@it[UMOB_X], .@it[UMOB_Y], 25, 25, 5,
+			"The howl goes through walls, and through coats. When Rimefang lifts his head, get next to a fire.", true;
+		for (.@k = .Hall; .@k < .Hall + 4; .@k++)
+			if (.Until[.@k])
+				.@lit[getarraysize(.@lit)] = .@k;
+		if (getarraysize(.@lit))
+			callsub S_Out, .@lit[rand(getarraysize(.@lit))];
+		return;
+	}
+	if (.FangStage == 0 && .@it[UMOB_HP] * 2 <= .@it[UMOB_MAXHP]) {
+		.FangStage = 1;
+		.Frozen = 15;
+		for (.@k = .Hall; .@k < .Hall + 4; .@k++)
+			if (.Until[.@k])
+				callsub S_Out, .@k;
+		specialeffect EF_STORMGUST, AREA, .Fang;
+		unittalk .Fang, "*all four fires freeze where they burn*";
+		areaannounce .Map$[2], .HomeX[3] - 30, .HomeY[3] - 30, .HomeX[3] + 30, .HomeY[3] + 30, "Rimefang has put out " +
+			"the hall's four fires. Each one you light again makes him stagger.", bc_area, 0x9AD8FF;
+		return;
+	}
+	if (.FangStage == 1 && .@it[UMOB_HP] * 4 <= .@it[UMOB_MAXHP]) {
+		.FangStage = 2;
+		callfunc "F_BroodCall", .Fang, .Map$[2], 31038, 2;
+		for (.@i = 0; .@i < 2; .@i++)
+			callfunc "F_Lesser", $@mobid[.@i], 60;
+		unittalk .Fang, "*something answers him from the barrows*";
+	}
+	if (!.@it[UMOB_TARGETID] || .HowlLands) {
+		.HowlAt = max(.HowlAt, .Now + 5);
+		.PillarAt = max(.PillarAt, .Now + 3);
+		return;
+	}
+	if (.Now >= .HowlAt) {
+		.HowlAt = .Now + .HowlEvery;
+		.HowlLands = .Now + 2;
+		unittalk .Fang, "*lifts his head*";
+	} else if (.Now >= .PillarAt) {
+		.PillarAt = .Now + .PillarEvery;
+		unittalk .Fang, "*the floor groans*";
+		donpcevent "Pillar#rh0::OnPillar";
+	}
+	return;
+
+// S_Stagger <brazier>: one of the four that Rimefang froze burns again.
+S_Stagger:
+	.Frozen &= ~(1 << getarg(0) - .Hall);
+	if (!callfunc("F_Alive", .Fang))
+		return;
+	.StaggerUntil = .Now + .StaggerStays;
+	setunitdata .Fang, UMOB_DAMAGETAKEN, 115;
+	specialeffect EF_FIREHIT, AREA, .Fang;
+	unittalk .Fang, "*staggers, and takes 15% more damage for " + .StaggerStays + " seconds*";
+	return;
+}
+
+// The marks of Rimeholt's own: the light of the hags' mirrors, the Mineral's crystals, and the Prowler's roar
+a5_ice01,1,1,0	script	Eyes#rh	HIDDEN_NPC,{
+	end;
+}
+a5_ice01,1,1,0	duplicate(Eyes#rh)	Vein#rh0	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(Eyes#rh)	Vein#rh1	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(Eyes#rh)	Vein#rh2	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(Eyes#rh)	Roar#rh	HIDDEN_NPC
+
+// Rimefang's ice, under up to three players
+a5_ice03,1,1,0	script	Pillar#rh0	HIDDEN_NPC,{
+	end;
+
+OnPillar:
+	.@fang = getvariableofnpc(.Fang, "Rimeholt");
+	getunitdata .@fang, .@it;
+	.@n = callfunc("F_MarkPlayers", "a5_ice03", .@it[UMOB_X], .@it[UMOB_Y], 16, "Pillar#rh", .@x, .@y);
+	for (.@i = 0; .@i < .@n; .@i++)
+		strikeground .@fang, .@x[.@i], .@y[.@i], 1, 1500, 12;
+	sleep 1500;
+	if (!callfunc("F_Alive", .@fang))
+		end;
+	for (.@i = 0; .@i < .@n; .@i++)
+		specialeffect EF_ICECRASH, AREA, "Pillar#rh" + .@i;
+	end;
+}
+a5_ice03,1,1,0	duplicate(Pillar#rh0)	Pillar#rh1	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(Pillar#rh0)	Pillar#rh2	HIDDEN_NPC
+
+// The black ice on the lake. It lies south of its NPC, so that whoever stands on it is drawn over it.
+a5_ice02,116,161,4	script	Black Ice#rh0	BLACK_ICE,{
+	end;
+}
+a5_ice02,198,135,4	duplicate(Black Ice#rh0)	Black Ice#rh1	BLACK_ICE
+a5_ice02,148,113,4	duplicate(Black Ice#rh0)	Black Ice#rh2	BLACK_ICE
+a5_ice02,220,179,4	duplicate(Black Ice#rh0)	Black Ice#rh3	BLACK_ICE
+a5_ice02,157,191,4	duplicate(Black Ice#rh0)	Black Ice#rh4	BLACK_ICE
+
+// The braziers that burn
+a5_ice01,167,28,4	script	Fire#rh0	LIT_BRAZIER,{
+	.@k = atoi(replacestr(strnpcinfo(2), "rh", ""));
+	.@left = .@k ? getvariableofnpc(getd(".Until[" + .@k + "]"), "Rimeholt") - gettimetick(2) : 0;
+	if (!.@k)
+		dispbottom "This one never goes out. Brannoc talks to it.", 0xFFE0A0;
+	else if (.@left > 60)
+		dispbottom "It burns for up to " + (.@left + 59) / 60 + " more minutes. Troll Tallow keeps it going.", 0xFFE0A0;
+	else
+		dispbottom "It's about to go out. Troll Tallow keeps it going.", 0xFFE0A0;
+	end;
+}
+a5_ice01,70,42,4	duplicate(Fire#rh0)	Fire#rh1	LIT_BRAZIER
+a5_ice01,48,92,4	duplicate(Fire#rh0)	Fire#rh2	LIT_BRAZIER
+a5_ice01,142,90,4	duplicate(Fire#rh0)	Fire#rh3	LIT_BRAZIER
+a5_ice01,46,160,4	duplicate(Fire#rh0)	Fire#rh4	LIT_BRAZIER
+a5_ice01,52,232,4	duplicate(Fire#rh0)	Fire#rh5	LIT_BRAZIER
+a5_ice01,150,255,4	duplicate(Fire#rh0)	Fire#rh6	LIT_BRAZIER
+a5_ice01,250,50,4	duplicate(Fire#rh0)	Fire#rh7	LIT_BRAZIER
+a5_ice01,255,110,4	duplicate(Fire#rh0)	Fire#rh8	LIT_BRAZIER
+a5_ice01,250,170,4	duplicate(Fire#rh0)	Fire#rh9	LIT_BRAZIER
+a5_ice01,248,236,4	duplicate(Fire#rh0)	Fire#rh10	LIT_BRAZIER
+a5_ice01,156,150,4	duplicate(Fire#rh0)	Fire#rh11	LIT_BRAZIER
+a5_ice02,151,149,4	duplicate(Fire#rh0)	Fire#rh12	LIT_BRAZIER
+a5_ice02,46,48,4	duplicate(Fire#rh0)	Fire#rh13	LIT_BRAZIER
+a5_ice02,262,46,4	duplicate(Fire#rh0)	Fire#rh14	LIT_BRAZIER
+a5_ice02,44,250,4	duplicate(Fire#rh0)	Fire#rh15	LIT_BRAZIER
+a5_ice02,258,254,4	duplicate(Fire#rh0)	Fire#rh16	LIT_BRAZIER
+a5_ice02,76,156,4	duplicate(Fire#rh0)	Fire#rh17	LIT_BRAZIER
+a5_ice02,200,140,4	duplicate(Fire#rh0)	Fire#rh18	LIT_BRAZIER
+a5_ice02,150,75,4	duplicate(Fire#rh0)	Fire#rh19	LIT_BRAZIER
+a5_ice02,150,225,4	duplicate(Fire#rh0)	Fire#rh20	LIT_BRAZIER
+a5_ice02,150,270,4	duplicate(Fire#rh0)	Fire#rh21	LIT_BRAZIER
+a5_ice03,134,178,4	duplicate(Fire#rh0)	Fire#rh22	LIT_BRAZIER
+a5_ice03,164,178,4	duplicate(Fire#rh0)	Fire#rh23	LIT_BRAZIER
+a5_ice03,134,204,4	duplicate(Fire#rh0)	Fire#rh24	LIT_BRAZIER
+a5_ice03,164,204,4	duplicate(Fire#rh0)	Fire#rh25	LIT_BRAZIER
+a5_ice03,149,36,4	duplicate(Fire#rh0)	Fire#rh26	LIT_BRAZIER
+a5_ice03,150,70,4	duplicate(Fire#rh0)	Fire#rh27	LIT_BRAZIER
+a5_ice03,48,80,4	duplicate(Fire#rh0)	Fire#rh28	LIT_BRAZIER
+a5_ice03,252,80,4	duplicate(Fire#rh0)	Fire#rh29	LIT_BRAZIER
+a5_ice03,42,145,4	duplicate(Fire#rh0)	Fire#rh30	LIT_BRAZIER
+a5_ice03,258,145,4	duplicate(Fire#rh0)	Fire#rh31	LIT_BRAZIER
+a5_ice03,50,222,4	duplicate(Fire#rh0)	Fire#rh32	LIT_BRAZIER
+a5_ice03,250,222,4	duplicate(Fire#rh0)	Fire#rh33	LIT_BRAZIER
+a5_ice03,100,262,4	duplicate(Fire#rh0)	Fire#rh34	LIT_BRAZIER
+a5_ice03,208,262,4	duplicate(Fire#rh0)	Fire#rh35	LIT_BRAZIER
+
+// The marks of the monsters' blows (F_Blow in act4_blows.txt)
+a5_ice01,1,1,0	script	#a5_ice01line0	HIDDEN_NPC,{
+	end;
+}
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01line1	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01line2	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot0	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot1	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot2	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot3	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot4	HIDDEN_NPC
+a5_ice01,1,1,0	duplicate(#a5_ice01line0)	#a5_ice01spot5	HIDDEN_NPC
+a5_ice02,1,1,0	script	#a5_ice02line0	HIDDEN_NPC,{
+	end;
+}
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02line1	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02line2	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot0	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot1	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot2	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot3	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot4	HIDDEN_NPC
+a5_ice02,1,1,0	duplicate(#a5_ice02line0)	#a5_ice02spot5	HIDDEN_NPC
+a5_ice03,1,1,0	script	#a5_ice03line0	HIDDEN_NPC,{
+	end;
+}
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03line1	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03line2	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot0	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot1	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot2	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot3	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot4	HIDDEN_NPC
+a5_ice03,1,1,0	duplicate(#a5_ice03line0)	#a5_ice03spot5	HIDDEN_NPC

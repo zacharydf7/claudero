@@ -262,3 +262,9 @@ Body:
     Rewards:
       TitleId: 1137
     Score: 20
+  # The title for Lanterns for the Dead (npc/custom/rimeholt_people.txt)
+  - Id: 290039
+    Name: Hearthkeeper
+    Rewards:
+      TitleId: 1138
+    Score: 20

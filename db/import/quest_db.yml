@@ -1262,6 +1262,33 @@ Body:
     Title: Crowns for the Scholar
   - Id: 95050
     Title: Hoardbreaker
+  # Rimeholt (npc/custom/rimeholt_people.txt)
+  - Id: 95051
+    Title: "The Cold Beneath: First Fire"
+  - Id: 95052
+    Title: "The Cold Beneath: The Vein"
+    Targets:
+      - Mob: A5_FROSTVEIN_MINERAL
+        Count: 1
+  - Id: 95053
+    Title: "The Cold Beneath: A Key Made of Ice"
+  - Id: 95054
+    Title: "The Cold Beneath: Under the Ice"
+  - Id: 95055
+    Title: "The Cold Beneath: Keep the Flame"
+  - Id: 95056
+    Title: "The Cold Beneath: Rimefang"
+    Targets:
+      - Mob: A5_RIMEFANG
+        Count: 1
+  - Id: 95057
+    Title: Tallow and Tinder
+  - Id: 95058
+    Title: The Coven's Mirrors
+  - Id: 95059
+    Title: Beneath the Snow
+  - Id: 95060
+    Title: Lanterns for the Dead
   # The Unmade (npc/custom/loose_roots.txt)
   - Id: 90601
     Title: Outward

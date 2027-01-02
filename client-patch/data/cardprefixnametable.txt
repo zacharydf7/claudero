@@ -1797,6 +1797,7 @@
 63600#Gliding#
 63601#Light-Fingered#
 63602#Jingling#
+63603#Dug-In#
 63563#Red-Hot#
 63564#Clinging#
 63565#Gripping#
@@ -2691,6 +2692,9 @@
 83160#Squallborn#
 83164#Greenscale#
 83165#Thrice-Crowned#
+83161#Frostvein#
+83162#Rimemane#
+83163#Fimbulwinter#
 74001#Lucky#
 74002#Vital#
 74003#Hard#
@@ -4047,6 +4051,7 @@
 73600#Gliding#
 73601#Light-Fingered#
 73602#Jingling#
+73603#Dug-In#
 73786#Barkskin#
 73787#Lost#
 73788#Graveborn#
@@ -5240,9 +5245,6 @@
 83143#Farshot#
 83144#Arcane#
 83145#Shrouded#
-83161#Frostvein#
-83162#Rimemane#
-83163#Fimbulwinter#
 83166#Valhall#
 83167#Fallen#
 83168#Watchful#
@@ -5569,6 +5571,7 @@
 83600#Gliding#
 83601#Light-Fingered#
 83602#Jingling#
+83603#Dug-In#
 83786#Barkskin#
 83787#Lost#
 83788#Graveborn#

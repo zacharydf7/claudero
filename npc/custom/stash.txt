@@ -18,7 +18,7 @@ OnInit:
 		"`amount` SMALLINT UNSIGNED NOT NULL, PRIMARY KEY (`char_id`, `nameid`))";
 	// The shops Restock buys from with RestockBuy on. A new shop joins this list and test_restock.py checks that it did.
 	setarray $@RestockShop$, "Tool Dealer#camp", "Alchemy Supplier#mk", "Catalyst Supplier#mk", "Salve-Maker#shop",
-		"Mycologist#tonic", "Woods Hermit#shop";
+		"Mycologist#tonic", "Woods Hermit#shop", "Brannoc#shop";
 	end;
 
 // @stash {items}: Quick Stash (F_QuickStash), of everything or of all but gear.

@@ -4457,6 +4457,8 @@ Body:
     Drops:
       - Item: Ice_Heart
         Rate: 3000
+      - Item: Troll_Tallow
+        Rate: 2500
       - Item: Ice_Piece
         Rate: 1000
       - Item: Elunium_Stone
@@ -4491,13 +4493,13 @@ Body:
     Int: 89
     Dex: 102
     Luk: 58
-    AttackRange: 10
+    AttackRange: 1
     SkillRange: 10
     ChaseRange: 12
     Size: Medium
     Race: Demon
-    Element: Water
-    ElementLevel: 3
+    Element: Ghost
+    ElementLevel: 2
     WalkSpeed: 190
     AttackDelay: 1000
     AttackMotion: 370
@@ -4507,7 +4509,7 @@ Body:
     Drops:
       - Item: Ice_Heart
         Rate: 3000
-      - Item: Ice_Piece
+      - Item: Hoarfrost_Essence
         Rate: 3000
       - Item: Elunium
         Rate: 20
@@ -4551,7 +4553,7 @@ Body:
     Drops:
       - Item: Ice_Heart
         Rate: 5000
-      - Item: Ice_Piece
+      - Item: Giants_Sinew
         Rate: 3000
       - Item: Frozen_Rose
         Rate: 100
@@ -5220,10 +5222,10 @@ Body:
     AegisName: A5_RIMEFANG
     Name: Rimefang
     Level: 93
-    Hp: 127400
-    BaseExp: 2410
-    JobExp: 3110
-    Attack: 640
+    Hp: 780000
+    BaseExp: 22500
+    JobExp: 20500
+    Attack: 480
     Attack2: 159
     Defense: 118
     MagicDefense: 60
@@ -5245,9 +5247,13 @@ Body:
     AttackMotion: 840
     ClientAttackMotion: 660
     DamageMotion: 216
-    Ai: 21
+    Ai: 03
     Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
+      - Item: Rimefangs_Frostfang
+        Rate: 10000
       - Item: Rimefangs_Pelt
         Rate: 250
       - Item: Elunium
@@ -9529,6 +9535,130 @@ Body:
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 190
+    AttackDelay: 900
+    AttackMotion: 540
+    ClientAttackMotion: 270
+    DamageMotion: 360
+    Ai: 06
+    Modes:
+      CanMove: true
+      NoRandomWalk: true
+  # Rimeholt's braziers, the hags' mirrors, what the Frostvein Mineral grows, the shadows of the Fimbul Shade, and the
+  # lights somebody leads home (npc/custom/rimeholt.txt and rimeholt_people.txt, #349)
+  - Id: 31602
+    AegisName: A5_COLD_BRAZIER
+    Name: Cold Brazier
+    Level: 91
+    Hp: 3
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
+  - Id: 31603
+    AegisName: A5_ICE_MIRROR
+    Name: Ice Mirror
+    Level: 91
+    Hp: 3
+    Size: Medium
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
+  - Id: 31997
+    AegisName: A5_ICE_CRYSTAL
+    Name: Ice Crystal
+    Level: 91
+    Hp: 3
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 500
+    DamageMotion: 480
+    Modes:
+      IgnoreMelee: true
+      IgnoreMagic: true
+      IgnoreRanged: true
+      IgnoreMisc: true
+      KnockBackImmune: true
+  - Id: 31998
+    AegisName: A5_FALSE_SHADE
+    Name: Fimbul Shade
+    Level: 93
+    Hp: 1
+    BaseExp: 0
+    JobExp: 0
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Ghost
+    ElementLevel: 3
+    WalkSpeed: 200
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 01
+    Modes:
+      NoRandomWalk: true
+  - Id: 31719
+    AegisName: A5_CALM_WISP
+    Name: Calm Wisp
+    Level: 90
+    Hp: 1000
+    BaseExp: 0
+    JobExp: 0
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Ghost
+    ElementLevel: 1
+    WalkSpeed: 200
     AttackDelay: 900
     AttackMotion: 540
     ClientAttackMotion: 270
@@ -23480,8 +23610,8 @@ Body:
     Drops:
       - Item: Ice_Piece
         Rate: 4000
-      - Item: Ice_Piece
-        Rate: 1500
+      - Item: First_Splinter
+        Rate: 5
       - Item: Elunium
         Rate: 200
       - Item: Blue_Herb
@@ -23584,13 +23714,62 @@ Body:
         Rate: 500
       - Item: Tiara
         Rate: 5
-      - Item: Rime_Splinter
-        Rate: 1500
+      - Item: Lute_of_the_Long_Dark
+        Rate: 5
+      - Item: Snowlace
+        Rate: 3000
       - Item: Tusk_Sliver
         Rate: 1500
       - Item: Snow_Maiden_Card
         Rate: 1
         StealProtected: true
+  # What lives under the snow of Rimeholt's second floor (npc/custom/rimeholt.txt, #349)
+  - Id: 31601
+    AegisName: A5_PERMAFROST_BEETLE
+    Name: Permafrost Beetle
+    Level: 91
+    Hp: 47500
+    BaseExp: 1400
+    JobExp: 1500
+    Attack: 545
+    Attack2: 80
+    Defense: 100
+    MagicDefense: 50
+    Str: 98
+    Agi: 92
+    Vit: 48
+    Int: 60
+    Dex: 98
+    Luk: 52
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 180
+    AttackDelay: 1000
+    AttackMotion: 600
+    ClientAttackMotion: 300
+    DamageMotion: 360
+    Ai: 04
+    Drops:
+      - Item: Permafrost_Carapace
+        Rate: 3500
+      - Item: Great_Nature
+        Rate: 20
+      - Item: Elunium
+        Rate: 100
+      - Item: Oridecon
+        Rate: 100
+      - Item: Solid_Shell
+        Rate: 2000
+      - Item: Permafrost_Beetle_Card
+        Rate: 1
+        StealProtected: true
+      - Item: Permafrost_Shell
+        Rate: 5
   # Wyrm's Roost (npc/custom/act5.txt): its own monsters for levels 91 to 95, roost wyrmlings on the first
   # floor and goldscale drakes on the second, with a rarer roost tyrant on the second (mob_avail.yml,
   # mob_skill_db.txt), each with its own card. Roost Drakes and Venom Wyrms stay.
@@ -25129,6 +25308,75 @@ Body:
     AegisName: LODESTONE_GOLEM
     Name: Lodestone Golem
     Level: 1
+  # Looks of our own for Rimeholt (deploy/sprites, #349)
+  - Id: 30872
+    AegisName: SPEAKING_PIPE
+    Name: Speaking Pipe
+    Level: 1
+  - Id: 30873
+    AegisName: ICE_MIRROR
+    Name: Ice Mirror
+    Level: 1
+  - Id: 30874
+    AegisName: BLACK_ICE_HOLE
+    Name: Broken Ice
+    Level: 1
+  - Id: 30875
+    AegisName: BLACK_ICE_TWO
+    Name: Black Ice
+    Level: 1
+  - Id: 30876
+    AegisName: BLACK_ICE_ONE
+    Name: Black Ice
+    Level: 1
+  - Id: 30877
+    AegisName: BLACK_ICE
+    Name: Black Ice
+    Level: 1
+  - Id: 30878
+    AegisName: LIT_BRAZIER
+    Name: Lit Brazier
+    Level: 1
+  - Id: 30879
+    AegisName: COLD_BRAZIER
+    Name: Cold Brazier
+    Level: 1
+  - Id: 30881
+    AegisName: FROSTVEIN
+    Name: Frostvein Mineral
+    Level: 1
+  - Id: 30882
+    AegisName: RIMEMANE_PROWLER
+    Name: Rimemane Prowler
+    Level: 1
+  - Id: 30883
+    AegisName: FIMBUL_SHADE
+    Name: Fimbul Shade
+    Level: 1
+  - Id: 30884
+    AegisName: SNOW_MAIDEN
+    Name: Snow Maiden
+    Level: 1
+  - Id: 30885
+    AegisName: PERMAFROST_BEETLE
+    Name: Permafrost Beetle
+    Level: 1
+  - Id: 30886
+    AegisName: RIME_SHARD
+    Name: Rime Shard
+    Level: 1
+  - Id: 30887
+    AegisName: HOARFROST_WRAITH
+    Name: Hoarfrost Wraith
+    Level: 1
+  - Id: 30888
+    AegisName: RIME_GIANT
+    Name: Rime Giant
+    Level: 1
+  - Id: 30889
+    AegisName: RIMEFANG
+    Name: Rimefang
+    Level: 1
   # Looks of our own for the Wyrm's Roost (deploy/sprites, #348)
   - Id: 30890
     AegisName: COINSWARM
@@ -25600,10 +25848,10 @@ Body:
     AegisName: A5_FROSTVEIN_MINERAL
     Name: Frostvein Mineral
     Level: 90
-    Hp: 47500
-    BaseExp: 935
-    JobExp: 1930
-    Attack: 470
+    Hp: 290000
+    BaseExp: 12500
+    JobExp: 11000
+    Attack: 330
     Attack2: 113
     Defense: 138
     MagicDefense: 61
@@ -25625,31 +25873,32 @@ Body:
     AttackMotion: 480
     ClientAttackMotion: 360
     DamageMotion: 360
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Crystal_Blue
+      - Item: Frostvein_Ore
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Elunium_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Earring_
-        Rate: 50
+        Rate: 500
       - Item: Winter_Tear
-        Rate: 3000
+        Rate: 5000
       - Item: Frostvein_Mineral_Card
         Rate: 1
         StealProtected: true
       - Item: Frostvein_Earring
-        Rate: 100
+        Rate: 200
   - Id: 31416
     AegisName: A5_RIMEMANE_PROWLER
     Name: Rimemane Prowler
     Level: 91
-    Hp: 48300
-    BaseExp: 885
-    JobExp: 1880
-    Attack: 510
+    Hp: 300000
+    BaseExp: 13000
+    JobExp: 11500
+    Attack: 345
     Attack2: 80
     Defense: 118
     MagicDefense: 51
@@ -25671,31 +25920,32 @@ Body:
     AttackMotion: 960
     ClientAttackMotion: 780
     DamageMotion: 360
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Ice_Heart
+      - Item: Rimemane_Pelt
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Oridecon_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Boots_
-        Rate: 50
+        Rate: 500
       - Item: Tusk_Sliver
-        Rate: 3000
+        Rate: 5000
       - Item: Rimemane_Prowler_Card
         Rate: 1
         StealProtected: true
       - Item: Rimemane_Jamadhar
-        Rate: 100
+        Rate: 200
   - Id: 31417
     AegisName: A5_FIMBUL_SHADE
     Name: Fimbul Shade
     Level: 93
-    Hp: 46700
-    BaseExp: 805
-    JobExp: 1760
-    Attack: 540
+    Hp: 320000
+    BaseExp: 14000
+    JobExp: 12500
+    Attack: 360
     Attack2: 270
     Defense: 118
     MagicDefense: 90
@@ -25710,30 +25960,31 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demon
-    Element: Water
-    ElementLevel: 4
+    Element: Ghost
+    ElementLevel: 3
     WalkSpeed: 200
     AttackDelay: 1344
     AttackMotion: 2880
     ClientAttackMotion: 288
     DamageMotion: 576
-    Ai: 04
+    Ai: 03
+    Class: Boss
+    Modes:
+      NoRandomWalk: true
     Drops:
-      - Item: Mistic_Frozen
+      - Item: Fimbul_Wisp
+        Rate: 10000
+      - Item: Bronze_Chest_Key
         Rate: 5000
-      - Item: Elunium_Stone
-        Rate: 300
       - Item: Old_Blue_Box
-        Rate: 100
-      - Item: Muffler_
-        Rate: 50
+        Rate: 500
       - Item: Rime_Splinter
-        Rate: 3000
+        Rate: 5000
       - Item: Fimbul_Shade_Card
         Rate: 1
         StealProtected: true
       - Item: Fimbulwinter_Circlet
-        Rate: 100
+        Rate: 200
   # The rare monsters of the Wyrm's Roost (npc/custom/act5.txt), the Greenscale Clutchkeeper and the Thrice-Crowned
   # Wyrm. What they do is in npc/custom/roost.txt.
   - Id: 31418

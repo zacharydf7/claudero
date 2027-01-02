@@ -8105,6 +8105,99 @@ default:
          'bonus bAtkRate,2*@charge61867; bonus bMatkRate,2*@charge61867;'),
     ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)],
         kill='callfunc "F_UniqueCharge", 61867, 5, 20, "Warm";', exclusive=True),
+    # Rimeholt (npc/custom/rimeholt_people.txt): Brannoc gives the satchel for Tallow and Tinder and the glass for The
+    # Coven's Mirrors, and the Rimesmith the boots for Beneath the Snow. He makes the axe from Rimefang's fangs and the
+    # Frostvein's ore, and the mane from the Prowler's pelts and the Shade's wisps. The Rime Shards drop the dagger, the
+    # Snow Maidens the lute and the Permafrost Beetles the shield.
+    Unique(61868, "Brannoc's Fire-Satchel", 2613, 90, [],
+           'It has never gone out. He has never put it down.', [
+        ('STR +3, INT +3', 'bonus bStr,3; bonus bInt,3;'),
+        ('ATK +4%, MATK +4%', 'bonus bAtkRate,4; bonus bMatkRate,4;'),
+        ('Each kill has a 20% chance to throw a hot coal: Fire Bolt Lv 7 on up to 3 monsters within 3 cells. In the '
+         'cold it gives you 5 Warmth too', None),
+    ], [(3, 12, 24), (6, 12, 24), (1, 900, 1800)],
+        kill='''if (rand(100) < 20) {
+	callfunc "F_UniqueAreaCast", "MG_FIREBOLT", 7, .@x, .@y, 3, 3, killedgid;
+	callfunc "F_LoseWarmth", -5;
+}''', exclusive=True, look=12024),
+    Unique(61869, 'Hag-Glass', 2241, 90, [], 'You see them. They see themselves. Nobody is pleased.', [
+        ('INT +3, AGI +3', 'bonus bInt,3; bonus bAgi,3;'),
+        ('Magic aimed at you has a 10% chance to go back to whoever cast it', 'bonus bMagicDamageReturn,10;'),
+        ('Each kill has a 20% chance to show the others their own faces: up to 5 monsters within 5 cells are blinded '
+         'for 5 seconds', None),
+    ], [(6, 12, 24), (4, 12, 24), (18, 30, 60)],
+        kill='''if (rand(100) < 20) {
+	.@looks = callfunc("F_UniqueFoes", .@x, .@y, 5, 5, false, .@in, killedgid);
+	for (.@l = 0; .@l < .@looks; .@l++)
+		sc_start SC_BLIND, 5000, 0, 10000, SCSTART_NONE, .@in[.@l];
+}''', exclusive=True, look=2239),
+    Unique(61870, 'Permafrost Boots', 2401, 91, [], 'The ground closes behind you, as if you had never been.', [
+        ('VIT +3, AGI +3', 'bonus bVit,3; bonus bAgi,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Each kill has a 20% chance to close the ground over: up to 4 monsters within 3 cells freeze for 2 seconds',
+         None),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        kill='''if (rand(100) < 20) {
+	.@stuck = callfunc("F_UniqueFoes", .@x, .@y, 3, 4, false, .@in, killedgid);
+	for (.@s = 0; .@s < .@stuck; .@s++)
+		sc_start SC_FREEZE, 2000, 1, 10000, SCSTART_NONE, .@in[.@s];
+}''', exclusive=True, look=470115),
+    Unique(61871, 'First Splinter', 1211, 89, [], 'Before there was a mountain of it, there was this.', [
+        ('AGI +3, INT +3', 'bonus bAgi,3; bonus bInt,3;'),
+        ('ATK +12%, MATK +12%', 'bonus bAtkRate,12; bonus bMatkRate,12;'),
+        ('Damage against Fire and Earth monsters +10%', 'bonus2 bAddEle,Ele_Fire,10; bonus2 bMagicAddEle,Ele_Fire,10; '
+         'bonus2 bAddEle,Ele_Earth,10; bonus2 bMagicAddEle,Ele_Earth,10;'),
+        ('Attacks have a 12% chance to cast Cold Bolt Lv 7 on the target', 'bonus3 bAutoSpell,"MG_COLDBOLT",7,120;'),
+    ], [(4, 12, 24), (6, 12, 24), (17, 60, 120)], exclusive=True, stats={'Attack': 130}),
+    Unique(61872, 'Lute of the Long Dark', 1901, 93, [], 'The song has as many verses as the winter has nights.', [
+        ('DEX +4, INT +3', 'bonus bDex,4; bonus bInt,3;'),
+        ('ATK +13%', 'bonus bAtkRate,13;'),
+        ('Damage against Ghost and Water monsters +10%', 'bonus2 bAddEle,Ele_Ghost,10; bonus2 bAddEle,Ele_Water,10;'),
+        ('Each kill adds a verse for 20 seconds: DEX +3 and attack speed +2%, stacking up to 5 times',
+         'bonus bDex,3*@charge61872; bonus bAspdRate,2*@charge61872;'),
+    ], [(7, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='callfunc "F_UniqueCharge", 61872, 5, 20, "Verses";', exclusive=True, stats={'Attack': 150}, look=1918),
+    Unique(61873, 'Permafrost Shell', 2104, 91, [],
+           'The beetle had it for a thousand years. It is broken in.', [
+        ('VIT +5', 'bonus bVit,5;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Earth and Water attacks -10%', 'bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Water,10;'),
+        ('When you are hit, there is a 10% chance that the ground comes up around you: Earth Spike Lv 5 on up to 5 '
+         'monsters within 3 cells', 'autobonus2 "{}",100,1,BF_WEAPON|BF_MAGIC,EVENT;'),
+    ], [(5, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''getmapxy .@m$, .@x, .@y, BL_PC;
+callfunc "F_UniqueAreaCast", "WZ_EARTHSPIKE", 5, .@x, .@y, 3, 5;''', exclusive=True),
+    Unique(61874, 'The Clean Cut', 1361, 95, [],
+           'One stroke. The Rimesmith looked at it all night, and this is as close as he got.', [
+        ('STR +5', 'bonus bStr,5;'),
+        ('ATK +14%', 'bonus bAtkRate,14;'),
+        ('Ignores 15% of the DEF of all monsters', 'bonus2 bIgnoreDefRaceRate,RC_All,15;'),
+        ('Each kill has a 20% chance to show you where the next one comes apart, for 6 seconds: Critical +30, and '
+         'critical damage +20%', None),
+    ], [(3, 12, 24), (17, 60, 120), (4, 12, 24)],
+        kill='''if (rand(100) < 20) {
+	bonus_script "{ bonus bCritical,30; bonus bCritAtkRate,20; }", 6, 1|8|1024, 1;
+	specialeffect2 EF_CONCENTRATION;
+	showscript "There.", getcharid(3);
+}''', exclusive=True, stats={'Attack': 210}, look=1364),
+    Unique(61875, "Long Winter's Mane", 2501, 93, [], 'It stands up by itself, before you know why.', [
+        ('AGI +3, VIT +3', 'bonus bAgi,3; bonus bVit,3;'),
+        ('Max HP +8%', 'bonus bMaxHPrate,8;'),
+        ('Damage taken from Water and Ghost attacks -8%', 'bonus2 bSubEle,Ele_Water,8; bonus2 bSubEle,Ele_Ghost,8;'),
+        ('When you are hit below half your HP, it bristles, at most once every 40 seconds: for 5 seconds up to 8 '
+         'monsters within 5 cells walk at half speed, and your ATK and MATK are 10% higher',
+         'autobonus2 "{}",1000,1,BF_WEAPON|BF_MAGIC|BF_MISC,EVENT;'),
+    ], [(4, 12, 24), (1, 900, 1800), (22, 30, 60)],
+        event='''if (Hp * 2 < MaxHp && gettimetick(2) >= @wintermane) {
+	@wintermane = gettimetick(2) + 40;
+	getmapxy .@m$, .@x, .@y, BL_PC;
+	.@n = callfunc("F_UniqueFoes", .@x, .@y, 5, 8, false, .@near);
+	for (.@i = 0; .@i < .@n; .@i++)
+		sc_start SC_SLOWDOWN, 5000, 100, 10000, SCSTART_NOAVOID, .@near[.@i];
+	bonus_script "{ bonus bAtkRate,10; bonus bMatkRate,10; }", 5, 1|8|1024, 1;
+	specialeffect2 EF_WIND;
+	showscript "Grrr.", getcharid(3);
+}''', exclusive=True, look=2528),
     # Uniques any job can use, two to four for each act's levels.
     Unique(61192, 'Second Wind Sash', 2501, 8, [], 'Tied tight, it reminds you to breathe.', [
         ('Max HP +5%', 'bonus bMaxHPrate,5;'),
@@ -8785,6 +8878,21 @@ if (.@up)
         3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
             ('Damage against Dragon monsters +12%', 'bonus2 bAddRace,RC_Dragon,12; bonus2 bMagicAddRace,RC_Dragon,12;'),
             ("The extra damage you take for carrying gold in the Wyrm's Roost is halved", None)],
+    }, jobs='nonovice', crafted=True),
+    # The Rimesmith makes it from what Rimeholt's monsters leave (npc/custom/act5_side.txt). F_Cold (warmth.txt) asks
+    # for the full set.
+    Set('Hearthguard', 90, [
+        Piece(62310, 'Hearthguard Coat', 2322, 'Tallow on the outside, and a fire on the inside.',
+              [('VIT +3, INT +3', 'bonus bVit,3; bonus bInt,3;')], look=450206),
+        Piece(62311, 'Hearthguard Hood', 2220, 'Brannoc says that half of you leaves through your head.',
+              [('Damage taken from Water attacks -8%', 'bonus2 bSubEle,Ele_Water,8;')], look=18709),
+        Piece(62312, 'Hearthguard Boots', 2405, 'They have stood by the same gate for ninety winters.',
+              [('STR +3, DEX +3', 'bonus bStr,3; bonus bDex,3;')], look=470116),
+    ], {
+        2: [('Max HP +5%', 'bonus bMaxHPrate,5;')],
+        3: [('ATK +3%, MATK +3%', 'bonus bAtkRate,3; bonus bMatkRate,3;'),
+            ('Damage against Water monsters +12%', 'bonus2 bAddEle,Ele_Water,12; bonus2 bMagicAddEle,Ele_Water,12;'),
+            ('You lose Warmth half as fast', None)],
     }, jobs='nonovice', crafted=True),
     Set('Bloodsworn Regalia', 50, [
         Piece(62031, 'Bloodsworn Helm', 2299, 'The oath is scratched inside, where only the wearer reads it.',

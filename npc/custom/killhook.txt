@@ -39,6 +39,7 @@ OnInit:
 		"F_NamelessKill", "F_FordKill", "F_AbbeyKill", "F_CityKill", "F_DeepKill", "F_ThroneKill", "F_BornKill",
 		"F_RidgeKill",
 		"F_RoostKill",
+		"F_RimeKill",
 		"F_GraveKill",
 		"F_DraftKill", "F_GnawKill", "F_StillKill", "F_TaleKill", "F_VacantKill", "F_AnvilKill",
 		"F_RiftKill", "F_BranchKill", "F_RootFeed",
