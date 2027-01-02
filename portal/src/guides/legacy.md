@@ -2,7 +2,7 @@
 
 Your account's own level, up to 300. Every class you raise, every kill, map stars and more add Legacy XP, and every
 Legacy level makes all of your characters a little stronger. It's a journey over many characters: the first one raised
-all the way to base level 275 brings it well past 100, and 300 takes about a dozen like it.
+all the way to base level 275 brings it well past 100, and 300 takes about fifteen characters raised that far.
 
 ## Checking it
 

@@ -102,6 +102,17 @@ The trip back to 99 is quicker the second time:
   current base level and job level. Reborn party members on the same map get the same, if it's their first kill of
   that boss since rebirth.
 
+## Catch-up bonus
+
+A character below the highest base level your account has ever had gets 50% more base and job experience from monsters.
+The bonus works for every class and on every map, adds to your other experience bonuses, and lasts until the character
+reaches that level.
+
+- The highest level still counts if you delete the character that reached it.
+- A reborn character below the level it once had gets the bonus too, on top of rebirth's double experience.
+- The game tells you about the bonus when the character logs in, and again when it ends. `@legacy` and your
+  [Characters page](/characters) show it too.
+
 ## Honors
 
 Honors are account-wide rewards for endgame feats. Every character on your account gets the Honors you've earned, but

@@ -174,17 +174,23 @@ export function lookPicture(looks: LooksData, character: AccountCharacter) {
   </div>` : "";
 }
 
-/** How far the character is through its base and job levels, as the game's percent with a bar under each; nothing
- * for a level that's its class's highest. */
+/** How much more EXP monsters give a character below its account's highest base level, in percent ($@AltExp,
+ * npc/custom/alt_exp.txt). */
+const ALT_EXP = 50;
+
+/** How far the character is through its base and job levels, as the game's percent with a bar under each, and the EXP
+ * bonus it has; nothing for a level that's its class's highest. */
 function expMeters(data: SkillData, character: AccountCharacter) {
   const rows: [string, number, number | null][] = [
     ["Base", character.baseExp, expNeeded(data, character.classId, "baseExp", character.baseLevel)],
     ["Job", character.jobExp, expNeeded(data, character.classId, "jobExp", character.jobLevel)]];
-  return rows.map(([name, exp, needed]) => {
+  const meters = rows.map(([name, exp, needed]) => {
     if (needed === null) return "";
     const label = `${name} EXP ${(Math.floor(exp * 1000 / needed) / 10).toFixed(1)}%`;
     return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(exp, needed, label)}</div>`;
   });
+  return html`${meters}${character.baseLevel < character.topLevel ? html`<p class="muted">EXP from monsters
+    +${ALT_EXP}% until base level ${character.topLevel}</p>` : ""}`;
 }
 
 /** The account's characters, each linking to its own page, and what the account has done. */

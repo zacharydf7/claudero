@@ -2,7 +2,7 @@
 //= An account-wide level that every character feeds (DESIGN.md, "Alts and account progression"). Each level gives
 //= every character on the account a small permanent bonus from a 10-level cycle, which repeats up to level 100 with a
 //= milestone at every tenth level. From 101 to 300 a second cycle with bigger bonuses repeats, with a milestone at
-//= every fiftieth level (#184). Each level takes more XP than the one before, all the way up, so 300 takes about a dozen
+//= every fiftieth level (#184). Each level takes more XP than the one before, all the way up, so 300 takes about fifteen
 //= characters (#339).
 //=
 //= Legacy XP comes from:
@@ -187,6 +187,9 @@ function	script	F_Legacy	{
 			mes "Next bonus: " + callfunc("F_LegacyReward", .@next) + " at level " + .@next + ".";
 		else
 			mes "Every bonus is earned.";
+		if (callfunc("F_AltExp"))
+			mes "This character: EXP from monsters +" + callfunc("F_AltExp") + "% until base level " + #TopLevel + ","
+				+ " your account's highest.";
 		switch (select("Your bonuses:Milestones:Earning Legacy XP:What your classes have added:Leave")) {
 		case 1:
 			next;

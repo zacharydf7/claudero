@@ -1,0 +1,44 @@
+//===== Catch-Up Bonus =======================================
+//= A character below the highest base level that its account has ever had gets more base and job EXP from monsters
+//= until it's there (#362). #TopLevel keeps that level, so it outlives the character that reached it, and a reborn
+//= character's own counts too. A level from before this existed only counts if a character still has it.
+//= The bonus adds to the other EXP bonuses rather than multiplying them, as rebirth's does.
+//= $@AltExp is the bonus in percent: change it here, and ALT_EXP in portal/src/accountViews.ts for the site.
+//============================================================
+
+-	script	AltExp	-1,{
+	end;
+
+OnInit:
+	$@AltExp = 50;
+	end;
+
+// The account variables only arrive at login, after the first stat calculation.
+OnPCLoginEvent:
+	if (!#TopLevel) {
+		query_sql "SELECT MAX(`base_level`) FROM `char` WHERE `account_id` = " + getcharid(3), .@top;
+		#TopLevel = .@top;
+	}
+	#TopLevel = max(#TopLevel, BaseLevel);
+	if (!callfunc("F_AltExp"))
+		end;
+	recalculatestat;
+	dispbottom "Catch-up bonus: +" + $@AltExp + "% base and job EXP from monsters until base level " + #TopLevel +
+		", the highest your account has reached.", 0xFFE0A0;
+	end;
+
+OnPCBaseLvUpEvent:
+	if ($@AltExp && BaseLevel == #TopLevel)
+		dispbottom "You've reached your account's highest base level, so your catch-up bonus has ended.", 0xFFE0A0;
+	#TopLevel = max(#TopLevel, BaseLevel);
+	end;
+
+OnPCStatCalcEvent:
+	bonus2 bExpAddRace, RC_All, callfunc("F_AltExp");
+	end;
+}
+
+// How much more EXP this character gets for being below its account's highest base level, in percent.
+function	script	F_AltExp	{
+	return BaseLevel < #TopLevel ? $@AltExp : 0;
+}

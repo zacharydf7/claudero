@@ -2584,6 +2584,9 @@ different build should feed the account, and finishing a lot on a main should le
 who sticks to one character shouldn't feel punished, so the rewards add to play rather than gate it. To be discussed
 in depth; a few starting points:
 
+- The catch-up bonus (#362, npc/custom/alt_exp.txt): below the highest base level the account has ever had
+  (#TopLevel), monsters give 50% more base and job EXP ($@AltExp), added to the other EXP bonuses. Quest EXP and Legacy
+  XP stay as they are, so a character with the bonus needs fewer kills and brings Legacy less from them (#339).
 - Class mastery, the backbone (npc/custom/mastery.txt): taking a class to a milestone gives every character on the
   account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines (Bard
   and Dancer apart) has four ranks: its second job, base level 99, base level 150 on its third class, and its fourth
@@ -2604,8 +2607,9 @@ in depth; a few starting points:
   in 85 million on the median monsters near its level, and with the EXP bonuses people really have, 35 to 60 million
   (the first account at 216 had needed 0.73 of that table's). Each job line adds 3.4 million more, once: 100,000 at base
   level 99, 300,000 at 150, 1 million for job level 60 in its fourth class and 2 million at 275. So one character ends at
-  about level 125 to 150, and 300 takes about a dozen. Kills and Ascendancy levels pay the same for every character, but a
-  second Knight adds none of the class XP.
+  about level 125 to 150. The ones after it have the catch-up bonus (#362), which leaves 29 to 44 million from their
+  kills, so 300 takes about fifteen. Kills and Ascendancy levels pay the same for every character, but a second Knight
+  adds none of the class XP.
 - The Ghostwriter (#338, npc/custom/ghostwriter.txt): once a character of the account has finished all of an act's main
   and side quests, he finishes what another character has left of them, at any level, for up to 1,000,000 zeny for each
   act up to that one. The daily quests don't count. The areas that only open once the Valkyrie Queen is beaten are parts

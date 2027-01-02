@@ -185,6 +185,8 @@ export interface AccountCharacter {
   /** The EXP earned toward the next base and job level. */
   baseExp: number;
   jobExp: number;
+  /** The highest base level its account has ever had (#TopLevel, npc/custom/alt_exp.txt), or 0 until its next login. */
+  topLevel: number;
   look: CharacterLook;
 }
 
