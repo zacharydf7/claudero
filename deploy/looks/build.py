@@ -16,12 +16,11 @@ import sys
 from pathlib import Path
 
 import yaml
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'deploy'))
 sys.path.insert(0, str(ROOT / 'deploy/database'))
-from client import Client, act_standing, sprite_frames, table_entries  # noqa: E402
+from client import Client, piece, table_entries  # noqa: E402
 
 IMAGES = ROOT / 'deploy/generated/images/look'
 OUT = ROOT / 'portal/src/looks.json'
@@ -74,39 +73,6 @@ def setting(name):
     text = ''.join((ROOT / path).read_text(encoding='utf-8') for path in ('conf/battle/client.conf',
                                                                          'conf/import/battle_conf.txt'))
     return int(re.findall(r'^%s:\s*(\d+)' % name, text, re.M)[-1])
-
-
-def piece(client, path, palette=None):
-    """A sprite standing and facing south, as (its layers drawn on one picture, its left and top edges from the
-    character's feet, its anchor), or None if the client has no such sprite."""
-    sprite, act = client.read(path + '.spr'), client.read(path + '.act')
-    if not sprite or not act:
-        return None
-    images = ([], [])
-    for kind, image in sprite_frames(sprite, palette):
-        images[kind].append(image)
-    layers, anchor = act_standing(act)
-    placed = []
-    for x, y, index, mirrored, kind, scale_x, scale_y, tint in layers:
-        if kind in (0, 1) and 0 <= index < len(images[kind]):
-            image = images[kind][index]
-            if (scale_x, scale_y) != (1, 1):
-                image = image.resize((max(1, round(image.width * scale_x)), max(1, round(image.height * scale_y))),
-                                     Image.NEAREST)
-            if mirrored:
-                image = image.transpose(Image.FLIP_LEFT_RIGHT)
-            if tint != (255, 255, 255, 255):
-                image = Image.merge('RGBA', [band.point(lambda value, factor=factor: value * factor // 255)
-                                             for band, factor in zip(image.split(), tint)])
-            placed.append((image, x - image.width // 2, y - image.height // 2))
-    if not placed:
-        return None
-    left, top = min(p[1] for p in placed), min(p[2] for p in placed)
-    picture = Image.new('RGBA', (max(p[1] + p[0].width for p in placed) - left,
-                                 max(p[2] + p[0].height for p in placed) - top))
-    for image, x, y in placed:
-        picture.alpha_composite(image, (x - left, y - top))
-    return picture, left, top, anchor
 
 
 def headgear_views():

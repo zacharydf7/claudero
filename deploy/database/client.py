@@ -94,9 +94,9 @@ class Client:
         return {int(value[0]): key.decode() for key, value in table_entries(data) if isinstance(value, list)}
 
     def monster_picture(self, sprite):
-        """The first frame of a monster's sprite, which is it standing, or None (a 3D model or a missing sprite)."""
-        data = self.read('data\\sprite\\몬스터\\' + sprite + '.spr')
-        return first_frame(data) if data else None
+        """A monster standing and facing south, or None (a 3D model or a missing sprite)."""
+        drawn = piece(self, 'data\\sprite\\몬스터\\' + sprite)
+        return drawn[0].crop(drawn[0].getbbox()) if drawn else None
 
 
 def _chunk_main(data):
@@ -229,9 +229,9 @@ def first_frame(data):
 
 def act_standing(data):
     """The first frame of a .act's first action, which is the sprite standing and facing south: its layers, each
-    (x, y, image index, mirrored, image kind (0 palette, 1 true color), x scale, y scale, RGBA tint), with an index of
-    -1 for an empty layer, and its anchor (x, y), which a head or headgear is moved by to sit on the body (versions 2.0
-    to 2.5)."""
+    (x, y, image index, mirrored, image kind (0 palette, 1 true color), x scale, y scale, RGBA tint, degrees turned
+    clockwise), with an index of -1 for an empty layer, and its anchor (x, y), which a head or headgear is moved by to
+    sit on the body (versions 2.0 to 2.5)."""
     version = data[3] + data[2] / 100
     position = 16 + 4 + 32      # header, the action's frame count, the frame's two unused rectangles
     count = struct.unpack_from('<I', data, position)[0]
@@ -244,11 +244,46 @@ def act_standing(data):
         scale_x, scale_y = struct.unpack_from('<ff', data, position + 20) if version >= 2.04 \
             else struct.unpack_from('<f', data, position + 20) * 2
         position += 24 + (4 if version >= 2.04 else 0)
-        kind = struct.unpack_from('<i', data, position + 4)[0]
-        layers.append((x, y, index, bool(mirrored), kind, scale_x, scale_y, tint))
+        angle, kind = struct.unpack_from('<ii', data, position)
+        layers.append((x, y, index, bool(mirrored), kind, scale_x, scale_y, tint, angle))
         position += 8 + (8 if version >= 2.05 else 0)
     position += 4                # the frame's sound
     anchor = (0, 0)
     if version >= 2.03 and struct.unpack_from('<I', data, position)[0]:
         anchor = struct.unpack_from('<ii', data, position + 8)
     return layers, anchor
+
+
+def piece(client, path, palette=None):
+    """A sprite standing and facing south, as (its layers drawn on one picture, its left and top edges from the
+    character's feet, its anchor), or None if the client has no such sprite."""
+    sprite, act = client.read(path + '.spr'), client.read(path + '.act')
+    if not sprite or not act:
+        return None
+    images = ([], [])
+    for kind, image in sprite_frames(sprite, palette):
+        images[kind].append(image)
+    layers, anchor = act_standing(act)
+    placed = []
+    for x, y, index, mirrored, kind, scale_x, scale_y, tint, angle in layers:
+        if kind in (0, 1) and 0 <= index < len(images[kind]):
+            image = images[kind][index]
+            if (scale_x, scale_y) != (1, 1):
+                image = image.resize((max(1, round(image.width * scale_x)), max(1, round(image.height * scale_y))),
+                                     Image.NEAREST)
+            if mirrored:
+                image = image.transpose(Image.FLIP_LEFT_RIGHT)
+            if angle:
+                image = image.rotate(-angle, Image.NEAREST, expand=True)
+            if tint != (255, 255, 255, 255):
+                image = Image.merge('RGBA', [band.point(lambda value, factor=factor: value * factor // 255)
+                                             for band, factor in zip(image.split(), tint)])
+            placed.append((image, x - image.width // 2, y - image.height // 2))
+    if not placed:
+        return None
+    left, top = min(p[1] for p in placed), min(p[2] for p in placed)
+    picture = Image.new('RGBA', (max(p[1] + p[0].width for p in placed) - left,
+                                 max(p[2] + p[0].height for p in placed) - top))
+    for image, x, y in placed:
+        picture.alpha_composite(image, (x - left, y - top))
+    return picture, left, top, anchor

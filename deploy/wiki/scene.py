@@ -231,7 +231,7 @@ def normal_of(a, b, c):
 
 class Scene:
     """What a camera over <x>, <y> on a map sees, <across> cells wide at that spot. `files` are the map's .gat, .gnd and
-    .rsw, and `sprites` (image, x, y{, scale}) for whoever stands there."""
+    .rsw, and `sprites` (image, (x, y) of their cell on it, x, y{, scale}) for whoever stands there."""
 
     def __init__(self, client, files, x, y, across, sprites=(), turn=0, tilt=50, size=(960, 600)):
         self.client, self.size, self.textures, self.numbers = client, size, [], {}
@@ -247,8 +247,8 @@ class Scene:
                     -math.cos(self.turn) * math.cos(self.tilt))     # the way to the camera
         self.add_ground()
         self.add_models()
-        self.sprites = [[self.texture(image), *self.point(x, y), (scale or [1])[0] / SPRITE_PIXELS]
-                        for image, x, y, *scale in sprites]
+        self.sprites = [[self.texture(image), *self.point(x, y), (scale or [1])[0] / SPRITE_PIXELS, *feet]
+                        for image, feet, x, y, *scale in sprites]
 
     def point(self, x, y):
         """The middle of a map cell, as high as whoever stands there: a pier's a model, so the ground is lower."""

@@ -61,7 +61,7 @@ class ActTests(unittest.TestCase):
 
         data = build.act(actions, ['atk', 'a.wav'], [4.0, 2.5])
 
-        self.assertEqual(act_standing(data), ([(3, -20, 1, True, 0, 1.0, 1.0, (255, 255, 255, 255))], (0, 0)))
+        self.assertEqual(act_standing(data), ([(3, -20, 1, True, 0, 1.0, 1.0, (255, 255, 255, 255), 0)], (0, 0)))
         self.assertEqual(struct.unpack_from('<2f', data, len(data) - 8), (4.0, 2.5))
         self.assertEqual(data[-88:-48].rstrip(b'\0'), b'atk')
 

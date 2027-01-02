@@ -103,18 +103,19 @@ for (const water of [false, true]) {
   for (let t = 0; t < triangles.length; t += TRIANGLE) if ((triangles[t + 1] === -2) === water) draw(t);
 }
 
-const feet = scene.sprites.map(([number, x, y, z, unit]) => {
+const feet = scene.sprites.map(([number, x, y, z, unit, footX, footY]) => {
   const { width: w, height: h, pixels } = textures[number];
   const [middle, ground, far] = project(x, y, z);
   const size = unit * scene.lens * SMOOTH * far, nearer = 1 / (1 / far - 12);      // in front of what it stands on
-  for (let py = Math.max(0, Math.round(ground - h * size)); py < Math.min(height, ground); py++) {
-    for (let px = Math.max(0, Math.round(middle - w * size / 2)); px < Math.min(width, middle + w * size / 2); px++) {
-      const p = (Math.min(h - 1, Math.max(0, Math.floor((py - ground) / size + h))) * w
-        + Math.min(w - 1, Math.max(0, Math.floor((px - middle) / size + w / 2)))) * 4;
-      const spot = py * width + px;
-      if (pixels[p + 3] < 128 || nearer <= depth[spot]) continue;
-      depth[spot] = nearer;
-      for (let i = 0; i < 3; i++) color[spot * 3 + i] = pixels[p + i];
+  const left = middle - footX * size, top = ground - footY * size;
+  for (let py = Math.max(0, Math.round(top)); py < Math.min(height, top + h * size); py++) {
+    for (let px = Math.max(0, Math.round(left)); px < Math.min(width, left + w * size); px++) {
+      const p = (Math.min(h - 1, Math.max(0, Math.floor((py - top) / size))) * w
+        + Math.min(w - 1, Math.max(0, Math.floor((px - left) / size)))) * 4;
+      const spot = py * width + px, cover = pixels[p + 3] / 255;
+      if (!cover || nearer <= depth[spot]) continue;
+      if (cover > 0.5) depth[spot] = nearer;
+      for (let i = 0; i < 3; i++) color[spot * 3 + i] += (pixels[p + i] - color[spot * 3 + i]) * cover;
     }
   }
   return [middle / SMOOTH, ground / SMOOTH];

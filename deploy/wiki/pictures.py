@@ -34,6 +34,9 @@ def npcs(*scripts):
 GARDEN = npcs('garden', 'garden_barrow', 'garden_giants', 'showpieces', 'visiting', 'lodgers', 'under_gardener')
 
 
+NOTHING = Image.new('RGBA', (1, 1)), (0, 0)
+
+
 class Pictures:
     def __init__(self, folder):
         self.client = client.Client(folder)
@@ -45,19 +48,19 @@ class Pictures:
         return self.names.get(name, name)
 
     def look(self, name):
-        """A sprite's first frame, by an NPC's look as scripts write it: a monster's ID or a sprite's name."""
-        if name.isdigit():
-            return self.client.monster_picture(self.monsters[int(name)])
+        """Somebody standing, by an NPC's look as scripts write it (a monster's ID or a sprite's name), and where on
+        that picture their cell is."""
         if name == 'CLEAR_NPC':    # nobody sees it in the game, though its sprite has a signpost in it
-            return Image.new('RGBA', (1, 1))
-        return client.first_frame(self.client.read('data\\sprite\\npc\\' + name.lower() + '.spr'))
+            return NOTHING
+        sprite = '몬스터\\' + self.monsters[int(name)] if name.isdigit() else 'npc\\' + name.lower()
+        image, left, top, _ = client.piece(self.client, 'data\\sprite\\' + sprite)
+        return image, (-left, -top)
 
     def scene(self, place, x, y, across, people=(), labels=(), **camera):
         """A picture of the map around x, y. `people` are (x, y, look{, scale}) and `labels` (x, y, text, down),
         written that many pixels below the cell."""
-        sprites = [(self.look(look), at_x, at_y, *scale) for at_x, at_y, look, *scale in people]
-        nothing = Image.new('RGBA', (1, 1))
-        spots = [(nothing, at_x, at_y) for at_x, at_y, *_ in labels]
+        sprites = [(*self.look(look), at_x, at_y, *scale) for at_x, at_y, look, *scale in people]
+        spots = [(*NOTHING, at_x, at_y) for at_x, at_y, *_ in labels]
         files = [self.file(f'{place}.{kind}') for kind in ('gat', 'gnd', 'rsw')]
         drawn = Scene(self.client, files, x, y, across, sprites + spots, **camera)
         image, feet = drawn.draw()
@@ -65,9 +68,9 @@ class Pictures:
             label(image, left, top + down, text)
         return image, feet, drawn.ground
 
-    def spot(self, place, x, y, across, look, turn=0, size=1):
+    def spot(self, place, x, y, across, look, turn=0):
         """A picture of somebody on a map with a ring around them, and the map's own minimap in the corner."""
-        image, [(left, top)], ground = self.scene(place, x, y, across, [(x, y, look, size)], turn=turn)
+        image, [(left, top)], ground = self.scene(place, x, y, across, [(x, y, look)], turn=turn)
         draw = ImageDraw.Draw(image)
         for size, color in ((0, DARK), (1, GOLD), (2, GOLD), (3, GOLD), (4, DARK)):
             draw.ellipse((left - 48 - size, top - 34 - size, left + 48 + size, top + 20 + size), outline=color)
@@ -123,8 +126,8 @@ def east_house(art):
     return art.scene('garden', 136, 19, 26, people, labels)[0]
 
 
-def wild(place, x, y, look, turn=0, size=1):
-    return lambda art: art.spot(place, x, y, 26, look, turn, size)
+def wild(place, x, y, look, turn=0):
+    return lambda art: art.spot(place, x, y, 26, look, turn)
 
 
 # The pictures of the map walkthroughs: the script (npc/custom) and the NPC each one points at
@@ -251,13 +254,13 @@ def pictures():
     all_of['roost-clutchkeeper'] = wild('a5_wyrm01', 222, 192, '30894')
     all_of['roost-crowned'] = wild('a5_wyrm02', 178, 132, '30893')
     all_of['roost-elder'] = wild('a5_wyrm02', 100, 150, '30892')
-    all_of['rimeholt-frostvein'] = wild('a5_ice01', 250, 228, '30881', size=2.5)
+    all_of['rimeholt-frostvein'] = wild('a5_ice01', 250, 228, '30881')
     all_of['rimeholt-prowler'] = wild('a5_ice02', 66, 160, '30882')
     all_of['rimeholt-shade'] = wild('a5_ice03', 90, 262, '30883')
     all_of['rimeholt-rimefang'] = wild('a5_ice03', 149, 190, '30889')
     all_of['valhall-warden'] = wild('a5_tem01', 302, 250, '30871')
     all_of['valhall-valkyrie'] = wild('a5_tem02', 212, 112, '30870')
-    all_of['valhall-watcher'] = wild('a5_tem03', 222, 180, '30865', size=2.5)
+    all_of['valhall-watcher'] = wild('a5_tem03', 222, 180, '30865')
     all_of['vales-twain'] = wild('a6_vale1', 248, 204, '21996')
     all_of['ground-overseer'] = wild('a6_ground', 164, 181, '22363')
     all_of['drafts-master'] = wild('a6_draft', 180, 178, '21532')

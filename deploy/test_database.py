@@ -6,9 +6,10 @@ import struct
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'database'))
-from client import act_standing, card_art_names, first_frame, sprite_frames, table_entries  # noqa: E402
+from client import Client, act_standing, card_art_names, first_frame, sprite_frames, table_entries  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('database_build', Path(__file__).resolve().parent / 'database/build.py')
 build = importlib.util.module_from_spec(spec)
@@ -106,21 +107,41 @@ class SpriteFramesTests(unittest.TestCase):
 
 def act(layers, anchor):
     """A version 2.05 .act with one action of one frame: its layers, each (x, y, index, mirrored, kind, scale x,
-    scale y, RGBA tint), and its anchor."""
+    scale y, RGBA tint, degrees turned), and its anchor."""
     data = b'AC' + bytes([5, 2]) + struct.pack('<H', 1) + bytes(10) + struct.pack('<I', 1) + bytes(32)
     data += struct.pack('<I', len(layers))
-    for x, y, index, mirrored, kind, scale_x, scale_y, tint in layers:
+    for x, y, index, mirrored, kind, scale_x, scale_y, tint, angle in layers:
         data += (struct.pack('<iiii', x, y, index, mirrored) + bytes(tint) + struct.pack('<ff', scale_x, scale_y)
-                 + struct.pack('<ii', 0, kind) + bytes(8))
+                 + struct.pack('<ii', angle, kind) + bytes(8))
     return data + struct.pack('<i', -1) + struct.pack('<I', 1) + bytes(4) + struct.pack('<iii', *anchor, 0)
 
 
 class ActStandingTests(unittest.TestCase):
     def test_act_standing_should_read_the_first_frames_layers_and_anchor_when_given_a_version_205_act(self):
-        layers = [(1, -67, -1, False, 0, 1.0, 1.0, (255, 255, 255, 255)),
-                  (3, -27, 0, True, 1, 0.5, 2.0, (255, 255, 255, 167))]
+        layers = [(1, -67, -1, False, 0, 1.0, 1.0, (255, 255, 255, 255), 0),
+                  (3, -27, 0, True, 1, 0.5, 2.0, (255, 255, 255, 167), -18)]
 
         self.assertEqual(act_standing(act(layers, (1, -57))), (layers, (1, -57)))
+
+
+class MonsterPictureTests(unittest.TestCase):
+    def test_monster_picture_should_draw_every_layer_where_it_stands_when_given_a_sprite_in_parts(self):
+        plain = (1.0, 1.0, (255, 255, 255, 255), 0)
+        parts = act([(0, -10, 0, False, 0, *plain), (-4, -10, 0, False, 0, *plain)], (0, 0))
+        files = {'.spr': sprite((2, 0), 2, 1, [1, 2]), '.act': parts}
+        client = SimpleNamespace(read=lambda path: files[path[-4:]])
+
+        picture = Client.monster_picture(client, 'CENTIPEDE')
+
+        red, blue, nothing = (255, 0, 0, 255), (0, 0, 255, 255), (0, 0, 0, 0)
+        self.assertEqual(list(picture.get_flattened_data()), [red, blue, nothing, nothing, red, blue])
+
+    def test_monster_picture_should_leave_out_empty_edges_when_a_layer_has_them(self):
+        parts = act([(0, 0, 0, False, 0, 1.0, 1.0, (255, 255, 255, 255), 0)], (0, 0))
+        files = {'.spr': sprite((2, 0), 3, 2, [0, 1, 0, 0, 0, 0]), '.act': parts}
+        client = SimpleNamespace(read=lambda path: files[path[-4:]])
+
+        self.assertEqual(Client.monster_picture(client, 'CENTIPEDE').size, (1, 1))
 
 
 class TableEntriesTests(unittest.TestCase):
