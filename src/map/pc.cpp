@@ -6817,8 +6817,8 @@ bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem)
  * @param fitem Item that will be picked
  * @param any_distance Custom: whether area loot, the homunculus or Greed picks it up, from any distance, rather than
  * the player by hand, so @lootfilter salvages it whatever LootClickKeep says
- * @param picker Custom: the player's homunculus when it picks the item up for them (pc_homforage), which keeps the
- * player attacking and shows the homunculus picking it up; nullptr when the player does
+ * @param picker Custom: who picks the item up for the player (pc_forage), their homunculus or the item itself, which
+ * keeps the player attacking and shows the picker doing it; nullptr when the player does
  * @return False = fail; True = success
  *------------------------------------------*/
 bool pc_takeitem(map_session_data *sd,flooritem_data *fitem, bool any_distance, block_list *picker)
@@ -6970,33 +6970,81 @@ void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y)
 		map_foreachinallarea(pc_takeitem_area_sub, m, x - range, y - range, x + range, y + range, BL_ITEM, sd);
 }
 
-static int32 pc_homforage_sub(block_list *bl, va_list ap)
-{
-	map_session_data *sd = va_arg(ap, map_session_data *);
-	flooritem_data *fitem = reinterpret_cast<flooritem_data *>(bl);
+/// Custom: the Legacy levels whose perks the map server applies itself (#339, npc/custom/legacy.txt)
+enum e_legacy_perk : int32 {
+	LEGACY_WINGS = 150,
+	LEGACY_RECOVERY = 225,
+	LEGACY_PICKUP = 300,
+};
 
+/// Whether the player's account has reached the Legacy level of a perk.
+static bool pc_has_legacy(const map_session_data& sd, e_legacy_perk perk)
+{
+	return pc_readaccountreg(&sd, add_str("#LegacyLv")) >= perk;
+}
+
+/// Custom: whether using an item leaves it in the player's bag, as the wings are from Legacy level 150 on.
+bool pc_keeps_item(const map_session_data& sd, t_itemid nameid)
+{
+	return (nameid == ITEMID_WING_OF_FLY || nameid == ITEMID_WING_OF_BUTTERFLY) && pc_has_legacy(sd, LEGACY_WINGS);
+}
+
+/// Picks up an item for a player who doesn't do it by hand. The picker is who the clients see doing it.
+static void pc_forage(map_session_data& sd, flooritem_data& fitem, block_list& picker)
+{
 	// Only loot: an item a player dropped stays where they left it. So does what lies in a beam of light, for the player
 	// to find (#344).
-	if (!pc_is_loot(*fitem) || pc_has_beam(*fitem))
-		return 0;
+	if (!pc_is_loot(fitem) || pc_has_beam(fitem))
+		return;
 
-	int64 lootgear = pc_lootgear(*sd, fitem->item);
+	int64 lootgear = pc_lootgear(sd, fitem.item);
 
 	if (lootgear == LOOTGEAR_LEAVE || lootgear == LOOTGEAR_HIDE)
-		return 0;
+		return;
 
-	struct item gets = lootgear == LOOTGEAR_SALVAGE ? pc_loot_dust(fitem->item) : fitem->item;
+	struct item gets = lootgear == LOOTGEAR_SALVAGE ? pc_loot_dust(fitem.item) : fitem.item;
 	t_itemid nameid = gets.nameid;
-	char fits = pc_checkadditem(sd, nameid, gets.amount);
+	char fits = pc_checkadditem(&sd, nameid, gets.amount);
 
 	// Leave what doesn't fit on the floor without a word, as pc_takeitem would tell the player every time, and stop
 	// short of 90% weight, where the player can no longer attack. What @lootfilter sells goes straight into zeny, so it
 	// always fits.
 	if (lootgear != LOOTGEAR_SELL && (fits == CHKADDITEM_OVERAMOUNT
-		|| (fits == CHKADDITEM_NEW && pc_inventoryblank(sd) == 0)
-		|| (sd->weight + itemdb_search(nameid)->weight * gets.amount) * 10 >= sd->max_weight * 9))
-		return 0;
-	pc_takeitem(sd, fitem, true, sd->hd);
+		|| (fits == CHKADDITEM_NEW && pc_inventoryblank(&sd) == 0)
+		|| (sd.weight + itemdb_search(nameid)->weight * gets.amount) * 10 >= sd.max_weight * 9))
+		return;
+	pc_takeitem(&sd, &fitem, true, &picker);
+}
+
+/// Long enough to see what dropped
+static constexpr t_tick PICKUP_DELAY = 500;
+
+static TIMER_FUNC(pc_pickup_timer)
+{
+	map_session_data *sd = map_charid2sd(static_cast<int32>(data));
+	block_list *bl = map_id2bl(id);
+
+	// The item is its own picker, so that nobody bends down for it.
+	if (sd != nullptr && bl != nullptr && bl->type == BL_ITEM && bl->m == sd->m)
+		pc_forage(*sd, *reinterpret_cast<flooritem_data *>(bl), *bl);
+	return 0;
+}
+
+/// Custom: from Legacy level 300 on, what drops for a player goes into their bag by itself, as if a homunculus had
+/// picked it up (pc_homforage).
+void pc_pickup_later(const flooritem_data& fitem)
+{
+	const map_session_data *sd = map_charid2sd(fitem.first_get_charid);
+
+	if (sd != nullptr && pc_has_legacy(*sd, LEGACY_PICKUP) && pc_readglobalreg(sd, add_str("AreaLootOff")) == 0)
+		add_timer(gettick() + PICKUP_DELAY, pc_pickup_timer, fitem.id, fitem.first_get_charid);
+}
+
+static int32 pc_homforage_sub(block_list *bl, va_list ap)
+{
+	map_session_data *sd = va_arg(ap, map_session_data *);
+
+	pc_forage(*sd, *reinterpret_cast<flooritem_data *>(bl), *sd->hd);
 	return 0;
 }
 
@@ -11670,6 +11718,11 @@ int32 pc_itemheal(map_session_data *sd, t_itemid itemid, int32 hp, int32 sp)
 		tmp = sp * bonus / 100; // Overflow check
 		if (bonus != 100 && tmp > sp)
 			sp = tmp;
+	}
+	// Custom: half again of everything above, where bAddItemHealRate would only add to VIT's and the skills' share
+	if (pc_has_legacy(*sd, LEGACY_RECOVERY)) {
+		hp += hp / 2;
+		sp += sp / 2;
 	}
 	if (!sd->sc.empty()) {
 		// Critical Wound and Death Hurt stack
@@ -17163,6 +17216,7 @@ void do_init_pc(void) {
 	add_timer_func_list(pc_autotrade_timer, "pc_autotrade_timer");
 	add_timer_func_list(pc_on_expire_active, "pc_on_expire_active");
 	add_timer_func_list(pc_macro_detector_timeout, "pc_macro_detector_timeout");
+	add_timer_func_list(pc_pickup_timer, "pc_pickup_timer");
 
 	add_timer(gettick() + autosave_interval, pc_autosave, 0, 0);
 

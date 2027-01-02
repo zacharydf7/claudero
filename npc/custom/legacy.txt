@@ -1,9 +1,9 @@
 //===== Legacy ===============================================
 //= An account-wide level that every character feeds (DESIGN.md, "Alts and account progression"). Each level gives
 //= every character on the account a small permanent bonus from a 10-level cycle, which repeats up to level 100 with a
-//= milestone at every tenth level. From 101 to 300 a second cycle with bigger bonuses repeats, with a milestone at
-//= every fiftieth level (#184). Each level takes more XP than the one before, all the way up, so 300 takes about fifteen
-//= characters (#339).
+//= milestone at every tenth level. From 101 to 300 a second cycle with bigger bonuses repeats (#184), and every 25th
+//= level from 100 on brings a perk ($@LegacyPerk$). Each level takes more XP than the one before, all the way up, so
+//= 300 takes about eight to twelve characters (#339).
 //=
 //= Legacy XP comes from:
 //= - Kills: 0.1% of the monster's base EXP, plus 0.01% for each base level, or from base level 99 on twice the
@@ -22,6 +22,8 @@
 //= $@LegacyClass that a job line has paid in #LegacyClass[<line>], by #Mastery's index.
 //= OnPCStatCalcEvent runs without an NPC, so it reads only these. loot.txt adds the Item Find (F_LegacyFind). The
 //= titles at levels 100, 200 and 300 show only in the Legacy Keeper and the announcement, like the album's titles.
+//= The perks that aren't bonuses are in the SecondWind NPC below (100), pc_has_legacy in src/map/pc.cpp (wings at 150,
+//= healing items at 225 and pickup at 300), alt_exp.txt (200) and F_LegacyKills (275).
 //============================================================
 
 a1_camp,57,85,5	script	Legacy Keeper	4_M_OLDFRIAR,{
@@ -50,7 +52,7 @@ OnInit:
 	setarray $@LegacyAlbum, 0, 250, 1000, 2000;
 	// What each job line pays once, in the order of #LegacyClass's bits.
 	setarray $@LegacyClassAt$, "base level 99", "base level 150", "job level 60 in its fourth class", "base level 275";
-	setarray $@LegacyClass, 100000, 300000, 1000000, 2000000;
+	setarray $@LegacyClass, 200000, 600000, 2000000, 4000000;
 	$@LegacyMvp = 1000;
 	$@LegacyWaypoint = 50;
 	// The cycle's bonus at each level's last digit, 1 to 9; "%s" is the stat that level 2 or 8 raises.
@@ -59,15 +61,17 @@ OnInit:
 	setarray $@LegacyStat$, "STR", "AGI", "VIT", "INT", "DEX", "LUK";
 	setarray $@LegacyMilestone$, "Damage against all monsters +2%", "After-cast delay -2%",
 		"Resistance to every element +3%", "ASPD +2%", "Item Find +5%", "HP and SP regen +5%",
-		"Critical +5 and MATK +2%", "Cast time -3%", "Damage against bosses +5%",
-		"All stats +1 and the title Legend";
-	// Past 100: the second cycle's bonus at each level's last digit, 0 to 9 (0 unless the level is a milestone), and
-	// the milestones at 150, 200, 250 and 300.
+		"Critical +5 and MATK +2%", "Cast time -3%", "Damage against bosses +5%";
+	// Past 100: the second cycle's bonus at each level's last digit, 0 to 9 (0 unless the level is a multiple of 50)
 	setarray $@LegacyHigh$, "Resistance to every element +1%", "Max HP +1%", "%s +2",
 		"Damage against all monsters +1%", "Item Find +1%", "Max SP +1%", "%s +2", "Healing received from skills +1%",
 		"EXP +1%", "ATK +1% and MATK +1%";
-	setarray $@LegacyHighMilestone$, "Damage against bosses +3%", "All stats +2 and the title Eternal",
-		"Damage against all monsters +3%", "All stats +3 and the title Undying";
+	// The perks at 100, 125 and so on up to 300
+	setarray $@LegacyPerk$, "Second Wind, which gets you back up with full HP and SP once every 5 minutes",
+		"Weight limit +1000", "Teleport for every class, and Fly Wings and Butterfly Wings that are never used up",
+		"Movement speed +5%", "A catch-up bonus of 100% instead of 50%", "HP and SP from healing items +50%",
+		"Item Find +25%", "Kills that count twice toward the Bestiary, map stars and other running totals",
+		"Drops that go straight into your bag";
 	end;
 
 OnCommand:
@@ -94,10 +98,20 @@ OnSetLegacy:
 
 // Mastery's OnPCLoginEvent recalculates stats once the account variables are in.
 OnPCLoginEvent:
-	if (#LegacyInit)
+	if (!#LegacyInit) {
+		#LegacyInit = 2;
+		callsub S_Backfill;
+	}
+	if (#LegacyInit == 2)
 		end;
-	#LegacyInit = 1;
-	callsub S_Backfill;
+	// What a class pays has doubled since this account's paid (#339).
+	#LegacyInit = 2;
+	for (.@i = 0; .@i < getarraysize(#LegacyClass); .@i++)
+		for (.@k = 0; .@k < getarraysize($@LegacyClass); .@k++)
+			if (#LegacyClass[.@i] & (1 << .@k))
+				.@xp += $@LegacyClass[.@k] / 2;
+	if (.@xp)
+		callfunc "F_LegacyAddXP", .@xp, "classes pay twice as much now";
 	end;
 
 // Pays the Legacy XP for the mastery ranks, MVP kills, waypoints and album set tiers the account had before.
@@ -140,17 +154,17 @@ OnPCStatCalcEvent:
 	for (.@i = 0; .@i < 6; .@i++)
 		bonus .@stat[.@i], .@points / 6 + (.@i < .@points % 6) + 2 * (.@twos / 6 + (.@i < .@twos % 6));
 	bonus bMaxHPrate, .@n[3] + .@m[1];
-	.@boss = .@n[5] + (.@lv >= 90 ? 5 : 0) + (.@high >= 150 ? 3 : 0);
+	.@boss = .@n[5] + (.@lv >= 90 ? 5 : 0);
 	bonus2 bAddClass, Class_Boss, .@boss;
 	bonus2 bMagicAddClass, Class_Boss, .@boss;
 	bonus bMaxSPrate, .@n[6] + .@m[5];
 	// Level 7's bonus is movement speed in odd cycles and regen in even ones.
-	bonus bSpeedAddRate, (.@n[7] + 1) / 2;
+	bonus bSpeedAddRate, (.@n[7] + 1) / 2 + (.@high >= 175 ? 5 : 0);
 	.@regen = .@n[7] / 2 + (.@lv >= 60 ? 5 : 0);
 	bonus bHPrecovRate, .@regen;
 	bonus bSPrecovRate, .@regen;
 	bonus bHealPower2, .@n[9] + .@m[7];
-	.@all = (.@lv >= 10 ? 2 : 0) + .@m[3] + (.@high >= 250 ? 3 : 0);
+	.@all = (.@lv >= 10 ? 2 : 0) + .@m[3];
 	bonus2 bAddRace, RC_All, .@all;
 	bonus2 bMagicAddRace, RC_All, .@all;
 	bonus bAtkRate, .@m[9];
@@ -166,8 +180,47 @@ OnPCStatCalcEvent:
 	}
 	if (.@lv >= 80)
 		bonus bCastrate, -3;
-	bonus bAllStats, (.@lv >= 100) + (.@high >= 200 ? 2 : 0) + (.@high >= 300 ? 3 : 0);
+	if (.@high >= 125)
+		bonus bAddMaxWeight, 10000;
+	// Classes that can learn Teleport still learn it, since a granted level doesn't count toward Warp Portal.
+	if (.@high >= 150 && (eaclass() & EAJ_BASEMASK) != EAJ_ACOLYTE && (eaclass() & EAJ_UPPERMASK) != EAJ_SUPER_NOVICE)
+		skill "AL_TELEPORT", 2;
 	end;
+}
+
+//===== Second Wind ==========================================
+-	script	SecondWind	-1,{
+OnPCDieEvent:
+	if (callfunc("F_SecondWind"))
+		addtimer 1000, strnpcinfo(3) + "::OnUp";
+	end;
+
+OnUp:
+	if (!isdead() || !callfunc("F_SecondWind"))
+		end;
+	SecondWindReady = gettimetick(2) + 300;
+	recovery 0, getcharid(0);
+	specialeffect2 EF_RESURRECTION;
+	dispbottom "Second Wind! You can get up like this again in 5 minutes.", 0xFFD700;
+	end;
+}
+
+// F_SecondWind: whether Legacy level 100 gets the attached player back up if they fall now. What gets them up too but
+// needs longer to be ready again, such as the Soul Linkers' mastery, leaves it to this. It doesn't work where a fall is
+// what the fight's about: in a Labyrinth or World Root run, the Proving Hall, As Meant and the Smith's casting.
+function	script	F_SecondWind	{
+	if (#LegacyLv < 100 || SecondWindReady > gettimetick(2))
+		return false;
+	if (callfunc("F_LabOn") || callfunc("F_RootIn") || callfunc("F_HallIn") || callfunc("F_MeantRun"))
+		return false;
+	return instance_mapname("a5_cast", $@CastOf[getcharid(0)]) != strcharinfo(3);
+}
+
+// F_LegacyKills: how often a kill counts for the attached player's account toward what adds up over many kills: the
+// Bestiary, map stars and streaks, Marksman XP and trials, mercenary ranks, card bounties and the gathering hats'
+// deposits. Quests still want the number they name.
+function	script	F_LegacyKills	{
+	return #LegacyLv >= 275 ? 2 : 1;
 }
 
 // The Legacy Keeper's and @legacy's window: the level, the bonuses, the milestones and how to earn Legacy XP.
@@ -184,13 +237,13 @@ function	script	F_Legacy	{
 			if (callfunc("F_LegacyReward", .@next) != "")
 				break;
 		if (.@next <= .@lv + 10)
-			mes "Next bonus: " + callfunc("F_LegacyReward", .@next) + " at level " + .@next + ".";
+			mes "Next bonus, at level " + .@next + ": " + callfunc("F_LegacyReward", .@next) + ".";
 		else
 			mes "Every bonus is earned.";
 		if (callfunc("F_AltExp"))
 			mes "This character: EXP from monsters +" + callfunc("F_AltExp") + "% until base level " + #TopLevel + ","
 				+ " your account's highest.";
-		switch (select("Your bonuses:Milestones:Earning Legacy XP:What your classes have added:Leave")) {
+		switch (select("Your bonuses:Milestones and perks:Earning Legacy XP:What your classes have added:Leave")) {
 		case 1:
 			next;
 			mes "[Legacy Keeper]";
@@ -216,27 +269,31 @@ function	script	F_Legacy	{
 				mes "- " + .@stats$;
 			mes "- Max HP +" + (.@n[3] + .@m[1]) + "%, Max SP +" + (.@n[6] + .@m[5]) + "%";
 			mes "- Item Find +" + callfunc("F_LegacyFind") + "%";
-			mes "- Damage against bosses +" + (.@n[5] + (.@min >= 90 ? 5 : 0) + (.@lv >= 150 ? 3 : 0)) + "%";
-			mes "- Movement speed +" + ((.@n[7] + 1) / 2) + "%, HP and SP regen +"
+			mes "- Damage against bosses +" + (.@n[5] + (.@min >= 90 ? 5 : 0)) + "%";
+			mes "- Movement speed +" + ((.@n[7] + 1) / 2 + (.@lv >= 175 ? 5 : 0)) + "%, HP and SP regen +"
 				+ (.@n[7] / 2 + (.@min >= 60 ? 5 : 0)) + "%";
 			mes "- Healing received from skills +" + (.@n[9] + .@m[7]) + "%";
 			if (.@lv > 100) {
-				mes "- Damage against all monsters +" + (2 + .@m[3] + (.@lv >= 250 ? 3 : 0)) + "%";
+				mes "- Damage against all monsters +" + (2 + .@m[3]) + "%";
 				mes "- ATK and MATK +" + .@m[9] + "%, resistance to every element +" + (3 + .@m[0]) + "%";
 			}
-			mes "- Every milestone you've reached";
+			mes "- Every milestone and perk you've reached";
 			next;
 			break;
 		case 2:
 			next;
 			mes "[Legacy Keeper]";
-			mes "Every tenth level up to 100 is a milestone, and then every fiftieth up to 300:";
-			for (.@i = 0; .@i < 10; .@i++)
-				mes (.@lv >= .@i * 10 + 10 ? "^008800" : "^777777") + "Level " + (.@i * 10 + 10) + ": "
-					+ $@LegacyMilestone$[.@i] + "^000000";
-			for (.@i = 0; .@i < 4; .@i++)
-				mes (.@lv >= .@i * 50 + 150 ? "^008800" : "^777777") + "Level " + (.@i * 50 + 150) + ": "
-					+ $@LegacyHighMilestone$[.@i] + "^000000";
+			mes "Every tenth level up to 90 is a milestone:";
+			for (.@i = 10; .@i < 100; .@i += 10)
+				mes (.@lv >= .@i ? "^008800" : "^777777") + "Level " + .@i + ": " + callfunc("F_LegacyReward", .@i)
+					+ "^000000";
+			next;
+			mes "[Legacy Keeper]";
+			mes "From level 100 on, every 25th level brings a perk for all of your characters:";
+			for (.@i = 0; .@i < getarraysize($@LegacyPerk$); .@i++) {
+				.@at = 100 + .@i * 25;
+				mes (.@lv >= .@at ? "^008800" : "^777777") + "Level " + .@at + ": " + $@LegacyPerk$[.@i] + "^000000";
+			}
 			next;
 			break;
 		case 3:
@@ -291,8 +348,9 @@ S_Classes:
 // F_LegacyClass <line>, <name>, <rank>: pays what the attached player's job line, by #Mastery's index, has reached for
 // the first time on the account. <rank> is the mastery rank the character has reached (mastery.txt).
 function	script	F_LegacyClass	{
-	// F_LegacyAddXP pays nothing before then, and mastery.txt asks again at the next login or level.
-	if (!#LegacyInit)
+	// OnPCLoginEvent settles the account's earlier progress first, and mastery.txt asks again at the next login or
+	// level.
+	if (#LegacyInit < 2)
 		return;
 	setarray .@reached, getarg(2) >= 2, getarg(2) >= 3, getarg(2) >= 4, BaseLevel >= 275;
 	for (.@k = 0; .@k < getarraysize($@LegacyClass); .@k++) {
@@ -304,10 +362,11 @@ function	script	F_LegacyClass	{
 	return;
 }
 
-// F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5, and past 100 that times level / 100.
+// F_LegacyNeed <level>: the Legacy XP that reaching <level> takes: 500 * level^1.5, and past 100 up to half as much
+// more, at 300.
 function	script	F_LegacyNeed	{
 	.@lv = getarg(0);
-	return 5 * .@lv * sqrt(.@lv * 10000) * max(.@lv, 100) / 100;
+	return 5 * .@lv * sqrt(.@lv * 10000) * (max(.@lv, 100) + 300) / 400;
 }
 
 // F_LegacySlot <slot>: how many times the account's level has given the cycle's bonus for <slot> (1 to 9).
@@ -317,7 +376,7 @@ function	script	F_LegacySlot	{
 }
 
 // F_LegacyHighSlot <slot>: how many times the account's levels from 101 to 300 have given the second cycle's bonus
-// for <slot> (0 to 9). Slot 0 skips the milestones at every fiftieth level.
+// for <slot> (0 to 9). Slot 0 skips every fiftieth level, which has a perk instead.
 function	script	F_LegacyHighSlot	{
 	.@over = min(#LegacyLv, 300) - 100;
 	if (.@over <= 0)
@@ -336,11 +395,15 @@ function	script	F_LegacyTitle	{
 // F_LegacyReward <level>: the bonus that Legacy level <level> gives, or "" for none.
 function	script	F_LegacyReward	{
 	.@lv = getarg(0);
+	if (.@lv > 300)
+		return "";
+	if (.@lv >= 100 && .@lv % 25 == 0) {
+		.@perk$ = $@LegacyPerk$[.@lv / 25 - 4];
+		if (.@lv % 100 == 0)
+			return .@perk$ + ", and the title " + callfunc("F_LegacyTitle", .@lv);
+		return .@perk$ + (.@lv % 50 ? ", and " + $@LegacyHigh$[5] : "");
+	}
 	if (.@lv > 100) {
-		if (.@lv > 300)
-			return "";
-		if (.@lv % 50 == 0)
-			return $@LegacyHighMilestone$[.@lv / 50 - 3];
 		.@slot = .@lv % 10;
 		if (.@slot != 2 && .@slot != 6)
 			return $@LegacyHigh$[.@slot];
@@ -362,7 +425,8 @@ function	script	F_LegacyReward	{
 
 // F_LegacyFind: the Item Find that Legacy gives, in percent, for loot.txt.
 function	script	F_LegacyFind	{
-	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + callfunc("F_LegacyHighSlot", 4);
+	return callfunc("F_LegacySlot", 4) + (#LegacyLv >= 50 ? 5 : 0) + callfunc("F_LegacyHighSlot", 4)
+		+ (#LegacyLv >= 250 ? 25 : 0);
 }
 
 // F_LegacyKill <monster>, <sharers>{, <exp rate>}: gives the attached player their Legacy XP for a kill shared by

@@ -8444,7 +8444,8 @@ bool skill_check_condition_castbegin( map_session_data& sd, uint16 skill_id, uin
 			sd.itemindex = -1;
 			if( (skill_id == WZ_EARTHSPIKE && sc && sc->getSCE(SC_EARTHSCROLL) && rnd()%100 > sc->getSCE(SC_EARTHSCROLL)->val2) || sd.inventory_data[i]->flag.delay_consume & DELAYCONSUME_NOCONSUME ) // [marquis007]
 				; //Do not consume item.
-			else if( sd.inventory.u.items_inventory[i].expire_time == 0 )
+			else if( sd.inventory.u.items_inventory[i].expire_time == 0
+				&& !pc_keeps_item(sd, sd.inventory.u.items_inventory[i].nameid) )
 				pc_delitem(&sd,i,1,0,0,LOG_TYPE_CONSUME); // Rental usable items are not consumed until expiration
 		}
 		if(!sd.skillitem_keep_requirement)

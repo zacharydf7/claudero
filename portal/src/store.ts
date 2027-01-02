@@ -187,6 +187,8 @@ export interface AccountCharacter {
   jobExp: number;
   /** The highest base level its account has ever had (#TopLevel, npc/custom/alt_exp.txt), or 0 until its next login. */
   topLevel: number;
+  /** The account's Legacy level (#LegacyLv, npc/custom/legacy.txt). */
+  legacy: number;
   look: CharacterLook;
 }
 

@@ -344,6 +344,7 @@ function	script	F_MercKill	{
 		.@xp = 3;
 	if (getmonsterinfo(getarg(0), MOB_MVPEXP) > 0)
 		.@xp = 10;
+	.@xp *= callfunc("F_LegacyKills");
 	.@was = callfunc("F_MercRank", MercRole);
 	#MercXP[MercRole] += .@xp;
 	.@rank = callfunc("F_MercRank", MercRole);

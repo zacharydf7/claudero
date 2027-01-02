@@ -366,38 +366,47 @@ function	script	F_StarKill	{
 	if (getarg(10) && !compare($@BestMaps$[getarg(0)], " " + strcharinfo(3) + " "))
 		return;
 	.@elite = getarg(3) == 1;	// not its minions
-	.@map$ = $@StarMaps$[.@i];
 	for (.@m = 0; .@m < getarg(5); .@m++) {
 		attachrid getelementofarray(getarg(4), .@m);
-		if (getd("#StarKill_" + .@map$) < $@StarHunt[.@i])
-			setd "#StarKill_" + .@map$, getd("#StarKill_" + .@map$) + 1;
-		.@kills = getd("#StarElite_" + .@map$);
-		if (.@elite && .@kills < $@StarElites) {
-			if (callfunc("F_StarAll", .@i) & 2) {
-				setd "#StarElite_" + .@map$, .@kills + 1;
-				dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
-			}
-		}
-		callfunc "F_StarCheck", .@i;
-		.@s = callfunc("F_StreakAt", .@map$);
-		if (.@s < 0) {
-			// A new streak: a free slot or a lapsed one, else the one hunted longest ago.
-			.@s = 0;
-			for (.@j = 1; .@j < $@StreakMaps; .@j++)
-				if (StreakLast[.@j] < StreakLast[.@s])
-					.@s = .@j;
-			StreakMap$[.@s] = .@map$;
-			StreakKills[.@s] = 0;
-		}
-		StreakLast[.@s] = gettimetick(2);
-		.@kills = StreakKills[.@s];
-		if (.@kills < callfunc("F_StreakMax", .@map$) * $@StreakStep) {
-			StreakKills[.@s] = ++.@kills;
-			if (.@kills % $@StreakStep == 0)
-				dispbottom "Hunting streak: " + .@kills + " kills, +" + .@kills / $@StreakStep + "% drops in "
-					+ $@StarNames$[.@i] + ".";
-		}
+		for (.@k = callfunc("F_LegacyKills"); .@k > 0; .@k--)
+			callfunc "F_StarCredit", .@i, .@elite;
 		callfunc "F_DropBonus";
+	}
+	return;
+}
+
+// F_StarCredit <map's index>, <elite>: counts a kill toward the attached player's stars and hunting streak on that map.
+function	script	F_StarCredit	{
+	.@i = getarg(0);
+	.@elite = getarg(1);
+	.@map$ = $@StarMaps$[.@i];
+	if (getd("#StarKill_" + .@map$) < $@StarHunt[.@i])
+		setd "#StarKill_" + .@map$, getd("#StarKill_" + .@map$) + 1;
+	.@kills = getd("#StarElite_" + .@map$);
+	if (.@elite && .@kills < $@StarElites) {
+		if (callfunc("F_StarAll", .@i) & 2) {
+			setd "#StarElite_" + .@map$, .@kills + 1;
+			dispbottom "Elite Slayer: " + (.@kills + 1) + " / " + $@StarElites + " in " + $@StarNames$[.@i] + ".";
+		}
+	}
+	callfunc "F_StarCheck", .@i;
+	.@s = callfunc("F_StreakAt", .@map$);
+	if (.@s < 0) {
+		// A new streak: a free slot or a lapsed one, else the one hunted longest ago.
+		.@s = 0;
+		for (.@j = 1; .@j < $@StreakMaps; .@j++)
+			if (StreakLast[.@j] < StreakLast[.@s])
+				.@s = .@j;
+		StreakMap$[.@s] = .@map$;
+		StreakKills[.@s] = 0;
+	}
+	StreakLast[.@s] = gettimetick(2);
+	.@kills = StreakKills[.@s];
+	if (.@kills < callfunc("F_StreakMax", .@map$) * $@StreakStep) {
+		StreakKills[.@s] = ++.@kills;
+		if (.@kills % $@StreakStep == 0)
+			dispbottom "Hunting streak: " + .@kills + " kills, +" + .@kills / $@StreakStep + "% drops in "
+				+ $@StarNames$[.@i] + ".";
 	}
 	return;
 }

@@ -749,7 +749,7 @@ export class MariaDbStore implements Store {
   async accountCharacters(accountId: number): Promise<AccountCharacter[]> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       "SELECT c.*, r.value AS power, p.value AS play_minutes, j.value AS change_level, s.value AS strokes, "
-      + "a.value AS top_level, "
+      + "a.value AS top_level, l.value AS legacy, "
       + `EXISTS (SELECT 1 FROM skill k WHERE k.char_id = c.char_id AND k.id = ${MC_PUSHCART}) AS pushcart `
       + "FROM `char` c "
       + "LEFT JOIN char_reg_num r ON r.char_id = c.char_id AND r.`key` = 'Power' AND r.`index` = 0 "
@@ -757,6 +757,7 @@ export class MariaDbStore implements Store {
       + "LEFT JOIN char_reg_num j ON j.char_id = c.char_id AND j.`key` = 'jobchange_level' AND j.`index` = 0 "
       + "LEFT JOIN char_reg_num s ON s.char_id = c.char_id AND s.`key` = 'A5Strokes' AND s.`index` = 0 "
       + "LEFT JOIN acc_reg_num a ON a.account_id = c.account_id AND a.`key` = '#TopLevel' AND a.`index` = 0 "
+      + "LEFT JOIN acc_reg_num l ON l.account_id = c.account_id AND l.`key` = '#LegacyLv' AND l.`index` = 0 "
       + "WHERE c.account_id = ? ORDER BY c.char_num", [accountId]);
     return rows.map((row) => ({
       charId: row.char_id, name: row.name, classId: row.class, baseLevel: row.base_level, jobLevel: row.job_level,
@@ -767,7 +768,7 @@ export class MariaDbStore implements Store {
       changeLevel: Number(row.change_level ?? 0), strokes: Number(row.strokes ?? 0),
       bagSlots: row.inventory_slots, pushcart: row.pushcart === 1, playMinutes: Number(row.play_minutes ?? 0),
       baseExp: Number(row.base_exp), jobExp: Number(row.job_exp),
-      topLevel: Number(row.top_level ?? 0),
+      topLevel: Number(row.top_level ?? 0), legacy: Number(row.legacy ?? 0),
       look: { sex: row.sex, hair: row.hair, hairColor: row.hair_color, clothesColor: row.clothes_color,
         riding: (row.option & MOUNTED_OPTIONS) !== 0, top: row.head_top, middle: row.head_mid, bottom: row.head_bottom },
     }));

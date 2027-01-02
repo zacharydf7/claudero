@@ -67,7 +67,8 @@ minutes. A pillar of light marks it, and so does a dot on your minimap. Click it
 
 - You find one about every 100 kills, and never later than the 150th. Only kills on the rich spots above count, with
   the hat on. Every monster you kill there counts, whatever your level, except those that give no EXP, such as Red
-  Plants. The count shows on your screen every 10 kills, and dying or leaving the map doesn't reset it.
+  Plants. The count shows on your screen every 10 kills, and dying or leaving the map doesn't reset it. From
+  [Legacy](/guide/legacy) level 275 on, each kill counts twice.
 - One in twenty also holds a Seed of Life, a Morning Dew of Yggdrasil or a Glass Tube.
 - A Biolo also gets 2 High Plant Bottles.
 - None appear while a boss is near you.

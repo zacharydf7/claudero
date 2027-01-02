@@ -168,11 +168,12 @@ function	script	F_Gather	{
 		callfunc "F_GatherDrop", .@trade, getd("$@GatherMany_" + .@trade + "[" + .@i + "]"), getarg(2), getarg(3);
 	if (!.@rich)
 		return;
-	if (#GatherKills[.@trade] < $@GatherSure)
-		#GatherKills[.@trade] = #GatherKills[.@trade] + 1;
-	if (#GatherKills[.@trade] == $@GatherSure || rand(1000) < $@GatherSpotOdds)
+	.@kills = callfunc("F_LegacyKills");
+	.@count = #GatherKills[.@trade] + .@kills;
+	#GatherKills[.@trade] = min($@GatherSure, .@count);
+	if (.@count >= $@GatherSure || rand(1000) < $@GatherSpotOdds * .@kills)
 		callfunc "F_GatherUncover", .@trade;
-	else if (#GatherKills[.@trade] % 10 == 0)
+	else if (.@count % 10 < .@kills)
 		dispbottom $@GatherSpot$[.@trade] + ": " + #GatherKills[.@trade] + " of " + $@GatherSure + " kills.", 0x99DD77;
 	return;
 }

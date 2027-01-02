@@ -106,7 +106,7 @@ The trip back to 99 is quicker the second time:
 
 A character below the highest base level your account has ever had gets 50% more base and job experience from monsters.
 The bonus works for every class and on every map, adds to your other experience bonuses, and lasts until the character
-reaches that level.
+reaches that level. From [Legacy](/guide/legacy) level 200 on, it's 100% instead.
 
 - The highest level still counts if you delete the character that reached it.
 - A reborn character below the level it once had gets the bonus too, on top of rebirth's double experience.

@@ -90,8 +90,8 @@ function totalsCard(data: BonusData, paragon: ParagonData, view: BonusesView) {
   </section>`;
 }
 
-/** Legacy: the level, the XP to the next, the next bonus, the bonuses so far, the milestones and what each class has
- * added. */
+/** Legacy: the level, the XP to the next, the next bonus, the bonuses so far, the milestones, the perks and what each
+ * class has added. */
 function legacyCard(data: BonusData, { level, xp, classes }: BonusesView["legacy"]) {
   const need = legacyNeed(level + 1);
   const next = legacyNext(data, level);
@@ -101,16 +101,17 @@ function legacyCard(data: BonusData, { level, xp, classes }: BonusesView["legacy
       ? ` (${legacyTitle(level)})` : ""}, for the whole account</div>
     ${meter(xp, need, `${count(xp)} of ${count(need)} Legacy XP`)}
     <div class="muted">${count(xp)} / ${count(need)} XP to level ${level + 1}</div>
-    <p>${next ? `Next: ${next.reward} at level ${next.level}. The last bonus comes at level ${LEGACY_LAST}, `
+    <p>${next ? `Next, at level ${next.level}: ${next.reward}. The last bonus comes at level ${LEGACY_LAST}, `
       + `${LEGACY_LAST - level} level${LEGACY_LAST - level === 1 ? "" : "s"} to go.` : "Every Legacy bonus is earned."}
     </p>
     ${bonuses.length ? html`<div class="muted">So far:</div><ul>${bonuses.map((text) => html`<li>${text}</li>`)}</ul>`
       : ""}
     <div class="muted">Milestones:</div>
     <ul>${data.legacy.milestones.map((text, i) => html`<li${level >= (i + 1) * 10 ? "" : raw(' class="left"')}>Level
-      ${(i + 1) * 10}: ${text}</li>`)}
-      ${data.legacy.highMilestones.map((text, i) => html`<li${level >= 150 + i * 50 ? "" : raw(' class="left"')}>Level
-      ${150 + i * 50}: ${text}</li>`)}</ul>
+      ${(i + 1) * 10}: ${text}</li>`)}</ul>
+    <div class="muted">Perks:</div>
+    <ul>${data.legacy.perks.map((text, i) => html`<li${level >= 100 + i * 25 ? "" : raw(' class="left"')}>Level
+      ${100 + i * 25}: ${text}</li>`)}</ul>
     <details><summary>What your classes have added</summary>
       <p class="muted">Each class adds these once, whichever of your characters gets there first.</p>
       <table class="data"><thead><tr><th>Class</th>${data.legacy.classes.map(({ at, xp }) => html`<th>

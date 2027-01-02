@@ -125,7 +125,7 @@ test("albumGuide_ShouldMatchTheGamesAlbum_WhenGivenItsAlbumData", () => {
 });
 
 test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
-  const { slots, stats, milestones, high, highMilestones, classes } = loadBonuses().legacy;
+  const { slots, stats, milestones, high, perks, classes } = loadBonuses().legacy;
   const text = readFileSync(new URL("../src/guides/legacy.md", import.meta.url), "utf8").replace(/\s+/g, " ");
   const xp = (level: number) => legacyNeed(level).toLocaleString("en-US");
   assert.ok(text.includes(`${xp(1)} for level 1, ${xp(10)} for level 10, ${xp(50)} for level 50, ${xp(100)} for level `
@@ -136,8 +136,7 @@ test("legacyGuide_ShouldMatchTheGamesLegacy_WhenGivenItsLegacyData", () => {
   assert.ok(text.includes(`in the order ${stats.join(", ")} and around again`));
   milestones.forEach((milestone, i) => assert.ok(text.includes(`**Level ${i * 10 + 10}:** ${milestone}.`), milestone));
   for (const slot of [1, 3, 4, 5, 7, 8, 9, 0]) assert.ok(text.includes(`**${slot}:** ${high[slot]}.`), high[slot]);
-  highMilestones.forEach((milestone, i) =>
-    assert.ok(text.includes(`**Level ${i * 50 + 150}:** ${milestone}.`), milestone));
+  perks.forEach((perk, i) => assert.ok(text.includes(`**Level ${i * 25 + 100}:** ${perk}.`), perk));
   assert.ok(text.includes(`From level 101 to ${LEGACY_LAST}, a second cycle`));
   assert.ok(text.includes(`Levels past ${LEGACY_LAST} add nothing`));
 });

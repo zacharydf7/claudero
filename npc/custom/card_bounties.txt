@@ -222,11 +222,13 @@ function	script	F_CardBountyKill	{
 		for (.@b = 0; .@b <= $@CBElite; .@b++) {
 			if (#CBMob[.@b] != getarg(0) || #CBKills[.@b] >= #CBNeed[.@b] || .@b == $@CBElite && getarg(3) != 1)
 				continue;
-			#CBKills[.@b]++;
-			if (#CBKills[.@b] == #CBNeed[.@b])
+			.@kills = callfunc("F_LegacyKills");
+			.@count = #CBKills[.@b] + .@kills;
+			#CBKills[.@b] = .@count;
+			if (.@count >= #CBNeed[.@b])
 				dispbottom "Card bounty done: " + (.@b == $@CBElite ? "Elite " : "")
 					+ getmonsterinfo(getarg(0), MOB_NAME) + ". Collect it at any Bounty Board.";
-			else if (.@b == $@CBElite || #CBKills[.@b] % 50 == 0)
+			else if (.@b == $@CBElite || .@count % 50 < .@kills)
 				dispbottom "Card bounty: " + #CBKills[.@b] + " of " + #CBNeed[.@b] + " "
 					+ (.@b == $@CBElite ? "Elite " : "") + getmonsterinfo(getarg(0), MOB_NAME) + ".";
 		}

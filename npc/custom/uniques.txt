@@ -1542,7 +1542,7 @@ OnEscape:
 
 // Mantle of Ash: once every 10 minutes, the wearer rises again after a moment.
 OnPCDieEvent:
-	if (!isequipped(61062) || UniqueAshReady > gettimetick(2))
+	if (!isequipped(61062) || UniqueAshReady > gettimetick(2) || callfunc("F_SecondWind"))
 		end;
 	UniqueAshReady = gettimetick(2) + 600;
 	addtimer 1500, "Uniques::OnRebirth";

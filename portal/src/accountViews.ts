@@ -175,8 +175,9 @@ export function lookPicture(looks: LooksData, character: AccountCharacter) {
 }
 
 /** How much more EXP monsters give a character below its account's highest base level, in percent ($@AltExp,
- * npc/custom/alt_exp.txt). */
+ * npc/custom/alt_exp.txt), and the Legacy level from which it's twice that. */
 const ALT_EXP = 50;
+const ALT_EXP_TWICE = 200;
 
 /** How far the character is through its base and job levels, as the game's percent with a bar under each, and the EXP
  * bonus it has; nothing for a level that's its class's highest. */
@@ -190,7 +191,7 @@ function expMeters(data: SkillData, character: AccountCharacter) {
     return html`<div class="muted"><span aria-hidden="true">${label}</span>${meter(exp, needed, label)}</div>`;
   });
   return html`${meters}${character.baseLevel < character.topLevel ? html`<p class="muted">EXP from monsters
-    +${ALT_EXP}% until base level ${character.topLevel}</p>` : ""}`;
+    +${ALT_EXP * (character.legacy >= ALT_EXP_TWICE ? 2 : 1)}% until base level ${character.topLevel}</p>` : ""}`;
 }
 
 /** The account's characters, each linking to its own page, and what the account has done. */

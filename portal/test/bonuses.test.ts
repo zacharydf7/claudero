@@ -58,7 +58,7 @@ test("masteryBonuses_ShouldAddOnlyThePlainPerks_WhenGivenFourthRanks", () => {
 });
 
 test("legacyNeed_ShouldGrowWithEveryLevel_WhenGivenALevel", () => {
-  assert.deepEqual([1, 4, 100, 101, 225, 300].map(legacyNeed), [500, 4000, 500000, 512090, 3796875, 7794000]);
+  assert.deepEqual([1, 4, 100, 101, 225, 300].map(legacyNeed), [500, 4000, 500000, 508287, 2214843, 3897000]);
 });
 
 test("legacyClasses_ShouldTellWhatEachClassHasPaid_WhenGivenTheAccountsBits", () => {
@@ -69,13 +69,13 @@ test("legacyClasses_ShouldTellWhatEachClassHasPaid_WhenGivenTheAccountsBits", ()
 });
 
 test("legacyReward_ShouldFollowTheCycleAndTheMilestones_WhenGivenALevel", () => {
-  assert.deepEqual([1, 2, 8, 12, 7, 17, 10, 102, 106, 112, 109, 110, 150, 200, 300, 301]
+  assert.deepEqual([1, 2, 8, 12, 7, 17, 10, 102, 106, 112, 109, 110, 175, 200, 250, 301]
     .map((level) => legacyReward(DATA, level)),
   ["EXP +1%", "STR +1", "AGI +1", "VIT +1", "Movement speed +1%", "HP and SP regen +1%",
     "Damage against all monsters +2%", "STR +2", "AGI +2", "VIT +2", "ATK +1% and MATK +1%",
-    "Resistance to every element +1%", "Damage against bosses +3%", "All stats +2 and the title Eternal",
-    "All stats +3 and the title Undying", ""]);
-  assert.deepEqual(legacyNext(DATA, 149), { level: 150, reward: "Damage against bosses +3%" });
+    "Resistance to every element +1%", "Movement speed +5%, and Max SP +1%",
+    "A catch-up bonus of 100% instead of 50%, and the title Eternal", "Item Find +25%", ""]);
+  assert.deepEqual(legacyNext(DATA, 249), { level: 250, reward: "Item Find +25%" });
   assert.equal(legacyNext(DATA, 300), null);
 });
 
@@ -85,18 +85,23 @@ test("legacyBonuses_ShouldListWhatTheLevelGives_WhenGivenALevel", () => {
   assert.deepEqual(legacyBonuses(DATA, 12), ["EXP +2%", "STR +1", "AGI +1", "VIT +1", "Max HP +1%", "Max SP +1%",
     "Item Find +1%", "Damage against bosses +1%", "Movement speed +1%", "Healing received from skills +1%",
     "Damage against all monsters +2%"]);
-  // Level 120 has every milestone up to 100, and levels 101 to 120 of the second cycle.
+  // Level 120 has every milestone, the first perk, and levels 101 to 120 of the second cycle.
   const legend = legacyBonuses(DATA, 120);
   for (const text of ["EXP +12%", "STR +6", "VIT +5", "LUK +3", "Item Find +17%", "Damage against bosses +15%",
-    "Resistance to every element +5%", "ATK +2%", "MATK +4%", "Critical +5", "All stats +1", "the title Legend"]) {
+    "Resistance to every element +5%", "ATK +2%", "MATK +4%", "Critical +5", DATA.legacy.perks[0],
+    "the title Legend"]) {
     assert.ok(legend.includes(text), text);
   }
-  // Level 300 adds the four milestones past 100.
+  assert.ok(!legend.includes(DATA.legacy.perks[1]));
+  // Level 300 has every perk, and adds up the two that raise something the cycles raise too.
   const undying = legacyBonuses(DATA, 300);
-  for (const text of ["Damage against bosses +18%", "Damage against all monsters +25%", "All stats +6",
-    "the title Eternal", "the title Undying"]) {
+  for (const text of ["Damage against bosses +15%", "Damage against all monsters +22%", "Item Find +60%",
+    "Movement speed +10%", ...DATA.legacy.perks.filter((_, i) => i !== 3 && i !== 6), "the title Eternal",
+    "the title Undying"]) {
     assert.ok(undying.includes(text), text);
   }
+  const totals = bonusTotals([{ name: "Legacy", texts: undying }]);
+  assert.equal(totals.find((total) => total.label === "Weight limit")?.amount, 1000);
 });
 
 test("masteryLines_ShouldGiveEachLinesBonusInTheKeepersOrder_WhenGivenRanks", () => {

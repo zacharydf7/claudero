@@ -2585,8 +2585,9 @@ who sticks to one character shouldn't feel punished, so the rewards add to play 
 in depth; a few starting points:
 
 - The catch-up bonus (#362, npc/custom/alt_exp.txt): below the highest base level the account has ever had
-  (#TopLevel), monsters give 50% more base and job EXP ($@AltExp), added to the other EXP bonuses. Quest EXP and Legacy
-  XP stay as they are, so a character with the bonus needs fewer kills and brings Legacy less from them (#339).
+  (#TopLevel), monsters give 50% more base and job EXP ($@AltExp), or 100% from Legacy level 200 on, added to the other
+  EXP bonuses. Quest EXP and Legacy XP stay as they are, so a character with the bonus needs fewer kills and brings
+  Legacy less from them (#339).
 - Class mastery, the backbone (npc/custom/mastery.txt): taking a class to a milestone gives every character on the
   account a permanent bonus in that class's flavor, so having one of each class adds up. Each of the 18 job lines (Bard
   and Dancer apart) has four ranks: its second job, base level 99, base level 150 on its third class, and its fourth
@@ -2600,16 +2601,21 @@ in depth; a few starting points:
   ranks, each MVP's first kill, waypoints and album set tiers. Each level up to 100 gives every character on the account
   a small bonus from a 10-level cycle (EXP, a stat point, Max HP or SP, Item Find, damage against bosses, movement speed
   or regen, healing received), with a milestone every tenth level. Levels 101 to 300 follow a second cycle with
-  bigger bonuses and a milestone every 50 levels, with the titles Eternal at 200 and Undying at 300 (#184). The Legacy
-  Keeper in each camp and @legacy show it.
-- Legacy is the journey over many characters (#339). A level costs 500 * level^1.5, and past 100 that times level / 100:
-  20 million XP to 100 and 677 million to 300. By the EXP tables, one character's kills from base level 99 to 275 bring
-  in 85 million on the median monsters near its level, and with the EXP bonuses people really have, 35 to 60 million
-  (the first account at 216 had needed 0.73 of that table's). Each job line adds 3.4 million more, once: 100,000 at base
-  level 99, 300,000 at 150, 1 million for job level 60 in its fourth class and 2 million at 275. So one character ends at
-  about level 125 to 150. The ones after it have the catch-up bonus (#362), which leaves 29 to 44 million from their
-  kills, so 300 takes about fifteen. Kills and Ascendancy levels pay the same for every character, but a second Knight
-  adds none of the class XP.
+  bigger bonuses (#184). The Legacy Keeper in each camp and @legacy show it.
+- Every 25th Legacy level from 100 to 300 brings a perk (#339, $@LegacyPerk$), which changes what playing is like rather
+  than adding to the same percentages: Second Wind at 100, weight limit +1,000 at 125, Teleport and wings that are never
+  used up at 150, movement speed at 175, a doubled catch-up bonus at 200, healing items +50% at 225, Item Find +25% at
+  250, kills that count twice at 275 and pickup for the whole account at 300. F_LegacyKills lists what counts twice. It
+  leaves out quests, which name a number, and Legacy XP and drops, which set how long 300 takes and what gear costs.
+  Pickup at 300 is why no unique picks up loot for a class of its own (#344).
+- Legacy is the journey over many characters (#339). A level costs 500 * level^1.5, and past 100 up to 1.5 times that,
+  at 300: 20 million XP to 100 and 404 million to 300. By the EXP tables, one character's kills from base level 99 to
+  275 bring in 85 million on the median monsters near its level, and with the EXP bonuses people really have, 35 to 60
+  million (the first account at 216 had needed 0.73 of that table's). Each job line adds 6.8 million more, once: 200,000
+  at base level 99, 600,000 at 150, 2 million for job level 60 in its fourth class and 4 million at 275. So one
+  character ends at about level 135 to 155. The ones after it have the catch-up bonus (#362), which leaves 29 to 44
+  million from their kills, so 300 takes about 8 to 12. Kills and Ascendancy levels pay the same for every character,
+  but a second Knight adds none of the class XP.
 - The Ghostwriter (#338, npc/custom/ghostwriter.txt): once a character of the account has finished all of an act's main
   and side quests, he finishes what another character has left of them, at any level, for up to 1,000,000 zeny for each
   act up to that one. The daily quests don't count. The areas that only open once the Valkyrie Queen is beaten are parts

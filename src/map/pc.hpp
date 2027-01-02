@@ -1575,7 +1575,10 @@ e_additem_result pc_addloot(map_session_data& sd, struct item& loot, bool keep, 
 bool pc_loot_leaves(const map_session_data& sd, const struct item& item);
 bool pc_loot_hidden(const map_session_data& sd, const flooritem_data& fitem);
 void pc_takeitem_area(map_session_data *sd, int16 m, int16 x, int16 y);
+bool pc_keeps_item(const map_session_data& sd, t_itemid nameid);
+
 void pc_homforage(map_session_data &sd, int32 range);
+void pc_pickup_later(const flooritem_data& fitem);
 int32 pc_newest_beam(const map_session_data &sd, int32 range);
 bool pc_is_rare_drop(uint32 drop_rate);
 bool pc_has_beam(const flooritem_data& fitem);

@@ -384,47 +384,44 @@ OnNPCKillEvent:
 	.@ele = getmonsterinfo(.@mob, MOB_ELEMENT);
 	.@race = getmonsterinfo(.@mob, MOB_RACE);
 	.@rank = F_MarkRank();
-	for (.@t = 0; .@t < .Trials; .@t++) {
-		// What a branch called up counts for no trial (#294).
-		if (.@unit[UMOB_BRANCH] || .TRank[.@t] > .@rank || #MarkTrials & (1 << .@t))
-			continue;
-		if (.@t == .Exorcist) {
-			if (.@race == RC_Demon)
-				callsub S_Count, .@t;
-			if (.@race == RC_Undead && #MarkProg2 < .TNeed[.@t]) {
-				#MarkProg2++;
-				if (callsub(S_KillsDone, .@t))
-					dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ". Finish it at the Armory.";
-				else if (#MarkProg2 % 50 == 0)
+	.@kills = callfunc("F_LegacyKills");
+	for (.@k = 0; .@k < .@kills; .@k++) {
+		for (.@t = 0; .@t < .Trials; .@t++) {
+			// What a branch called up counts for no trial (#294).
+			if (.@unit[UMOB_BRANCH] || .TRank[.@t] > .@rank || #MarkTrials & (1 << .@t))
+				continue;
+			if (.@t == .Exorcist) {
+				if (.@race == RC_Demon)
+					callsub S_Count, .@t;
+				if (.@race == RC_Undead && #MarkProg2 < .TNeed[.@t]) {
+					#MarkProg2++;
+					if (callsub(S_KillsDone, .@t))
+						dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ". Finish it at the Armory.";
+					else if (#MarkProg2 % 50 == 0)
+						dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
+				}
+				if (.@boss && (.@race == RC_Demon || .@race == RC_Undead) && !#MarkBoss) {
+					#MarkBoss = 1;
 					dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
-			}
-			if (.@boss && (.@race == RC_Demon || .@race == RC_Undead) && !#MarkBoss) {
-				#MarkBoss = 1;
-				dispbottom .TName$[.@t] + ": " + callsub(S_Progress, .@t) + ".";
-			}
-		} else if (.@t == .Deadeye) {
-			if (.@elite)
+				}
+			} else if (.@t == .Deadeye) {
+				if (.@elite)
+					callsub S_Count, .@t;
+			} else if (.@t == .Contract) {
+				if (.@mvp && #MarkProg[.@t] < .TNeed[.@t] && !compare(#MarkMvps$, "," + .@mob + ",")) {
+					#MarkMvps$ += "," + .@mob + ",";
+					callsub S_Count, .@t;
+				}
+			} else if (.@ele == .TEle[.@t] || .@race == .TRace[.@t])
 				callsub S_Count, .@t;
-		} else if (.@t == .Contract) {
-			if (.@mvp && #MarkProg[.@t] < .TNeed[.@t] && !compare(#MarkMvps$, "," + .@mob + ",")) {
-				#MarkMvps$ += "," + .@mob + ",";
-				callsub S_Count, .@t;
-			}
-		} else if (.@ele == .TEle[.@t] || .@race == .TRace[.@t])
-			callsub S_Count, .@t;
+		}
 	}
-	.@xp = 0;
-	#MarkKills++;
+	.@xp = .@kills * (.@mvp ? 300 : (.@boss ? 100 : (.@elite ? 20 : 0)));
+	#MarkKills += .@kills;
 	if (#MarkKills >= 4) {
-		#MarkKills = 0;
-		.@xp = 1;
+		#MarkKills -= 4;
+		.@xp++;
 	}
-	if (.@mvp)
-		.@xp += 300;
-	else if (.@boss)
-		.@xp += 100;
-	else if (.@elite)
-		.@xp += 20;
 	if (.@xp)
 		callsub S_AddXP, .@xp, .@xp > 1;
 	end;

@@ -353,10 +353,11 @@ gear into dust as you pick it up.
 ## Loot filters
 
 A loot filter decides which of the loot monsters drop you pick up, and what happens to the rest. It covers area loot,
-`@autoloot`, a homunculus that gathers loot for you and what you click yourself. Your account can have up to 10
-filters, which you make, name and copy on the [Loot filters](/lootfilters) page. Each character uses one, and several can
-share it. Pick a character's filter on that page, on the character's own page or with `@lootfilter`. Changing a filter
-changes it for every character that uses it, within a few seconds. New characters start on your default filter.
+`@autoloot`, the automatic pickup at Legacy level 300, a homunculus that gathers loot for you and what you click yourself.
+Your account can have up to 10 filters, which you make, name and copy on the [Loot filters](/lootfilters) page. Each
+character uses one, and several can share it. Pick a character's filter on that page, on the character's own page or with
+`@lootfilter`. Changing a filter changes it for every character that uses it, within a few seconds. New characters start on
+your default filter.
 
 - **Gear:** loot gear, charms, Masterworks and other gear each have their own setting. Keep all of it, only the pieces
   with at least 1 to 4 bonuses, or none, and turn the rest into Shard Dust, leave it on the ground or hide it. Loot gear
@@ -378,7 +379,8 @@ treasure keys and whatever your open quests ask for are always picked up.
 
 ## Useful commands
 
-- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
+- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on, along
+  with the automatic pickup you get at [Legacy](/guide/legacy) level 300.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 0.5% of the time, with its
   chance.

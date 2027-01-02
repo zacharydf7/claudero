@@ -2720,6 +2720,7 @@ const CHARACTER = { charId: 150000, name: "Suyin", classId: 4010, baseLevel: 99,
   map: "a1_rift3", online: true, power: 2450, stats: [1, 80, 30, 99, 60, 5],
   traits: [0, 0, 0, 0, 0, 0], maxHp: 5000, maxSp: 1200, statusPoints: 3, traitPoints: 0, skillPoints: 0,
   changeLevel: 0, strokes: 0, bagSlots: 100, pushcart: false, playMinutes: 3192, baseExp: 0, jobExp: 0, topLevel: 99,
+  legacy: 0,
   look: { sex: "F" as const, hair: 2, hairColor: 3, clothesColor: 1, riding: false, top: 1, middle: 0, bottom: 0 } };
 const STACK = { itemId: 909, amount: 1, equip: 0, identified: true, refine: 0, step: 0, broken: false,
   cards: [0, 0, 0, 0],
@@ -2760,6 +2761,9 @@ test("characters_ShouldShowTheEXPBonus_WhenBelowTheAccountsHighestLevel", async 
   assert.match(body, /EXP from monsters\s+\+50% until base level 99/);
   assert.doesNotMatch(body.slice(body.indexOf("Highest")), /EXP from monsters/);
   assert.match(await (await get("/characters/150000", await signIn())).text(), /until base level 99/);
+  store.characters[0].legacy = 200;
+  const doubled = await (await get("/characters", await signIn())).text();
+  assert.match(doubled, /EXP from monsters\s+\+100% until base level 99/);
 });
 
 test("characters_ShouldShowWhatTheAccountHasDone_WhenItHasProgress", async () => {

@@ -12,7 +12,7 @@ Every command the server adds for players, in one place. Type them in the chat b
   you've been idle for 5 minutes, or while your shop stays open after you log out.
 - `@ascendancy`: your Ascendancy level and bonuses, and the board to spend points on. See the
   [Ascendancy guide](/guide/ascendancy).
-- `@legacy`: your Legacy level, its bonuses and milestones, and how to earn Legacy XP. See the
+- `@legacy`: your Legacy level, its bonuses, milestones and perks, and how to earn Legacy XP. See the
   [Legacy guide](/guide/legacy).
 - `@honors`: every Honor, with the bonuses from the ones your account has earned and how to earn the rest. See the
   [Lasting bonuses guide](/guide/lasting).
@@ -35,7 +35,8 @@ Every command the server adds for players, in one place. Type them in the chat b
 - `@rift`: searches every Memory Rift for a map and, from a camp or a town, takes you there. Type it alone or with what
   you're looking for, as in `@rift orc`. Finish **Something in Mind** first. See the [Memory Rifts
   guide](/guide/rifts#finding-a-map).
-- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on.
+- `@arealoot`: picking up an item also picks up the loot within 2 cells of it. This turns that off or back on, along
+  with the automatic pickup you get at [Legacy](/guide/legacy) level 300.
 - `@lootfilter`: changes the [loot filter](/guide/loot#loot-filters) this character uses, or switches to another.
 - `@rareloot`: turns on or off a chat line for each item you get that drops less than 0.5% of the time.
 - `@magnify`: identifies everything you carry, using a Magnifier for each item and paying zeny for any you're short

@@ -144,7 +144,14 @@ OnLabDied:
 // callfunc("F_LabIn"): true if the attached player is on a floor of their Labyrinth run and hasn't fallen out of it.
 // Instance IDs start over when the server restarts, so a run is its instance (LabRun) and its start (LabStamp).
 function	script	F_LabIn	{
-	if (!LabRun || LabOut)
+	if (LabOut)
+		return false;
+	return callfunc("F_LabOn");
+}
+
+// callfunc("F_LabOn"): the same, but also once they've fallen and their run is over.
+function	script	F_LabOn	{
+	if (!LabRun)
 		return false;
 	.@map$ = strcharinfo(3);
 	for (.@f = 1; .@f <= 3; .@f++)

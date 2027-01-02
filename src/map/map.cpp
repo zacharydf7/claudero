@@ -2105,6 +2105,7 @@ int32 map_addflooritem(struct item *item, int32 amount, int16 m, int16 x, int16 
 	if (map_addblock(fitem))
 		return 0;
 	clif_dropflooritem(fitem,canShowEffect);
+	pc_pickup_later(*fitem);	// Custom
 
 	return fitem->id;
 }

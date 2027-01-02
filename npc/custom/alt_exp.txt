@@ -3,7 +3,8 @@
 //= until it's there (#362). #TopLevel keeps that level, so it outlives the character that reached it, and a reborn
 //= character's own counts too. A level from before this existed only counts if a character still has it.
 //= The bonus adds to the other EXP bonuses rather than multiplying them, as rebirth's does.
-//= $@AltExp is the bonus in percent: change it here, and ALT_EXP in portal/src/accountViews.ts for the site.
+//= $@AltExp is the bonus in percent: change it here, and ALT_EXP in portal/src/accountViews.ts for the site. From
+//= Legacy level 200 on it's twice as much (#339).
 //============================================================
 
 -	script	AltExp	-1,{
@@ -23,8 +24,8 @@ OnPCLoginEvent:
 	if (!callfunc("F_AltExp"))
 		end;
 	recalculatestat;
-	dispbottom "Catch-up bonus: +" + $@AltExp + "% base and job EXP from monsters until base level " + #TopLevel +
-		", the highest your account has reached.", 0xFFE0A0;
+	dispbottom "Catch-up bonus: +" + callfunc("F_AltExp") + "% base and job EXP from monsters until base level "
+		+ #TopLevel + ", the highest your account has reached.", 0xFFE0A0;
 	end;
 
 OnPCBaseLvUpEvent:
@@ -40,5 +41,7 @@ OnPCStatCalcEvent:
 
 // How much more EXP this character gets for being below its account's highest base level, in percent.
 function	script	F_AltExp	{
-	return BaseLevel < #TopLevel ? $@AltExp : 0;
+	if (BaseLevel >= #TopLevel)
+		return 0;
+	return $@AltExp * (#LegacyLv >= 200 ? 2 : 1);
 }

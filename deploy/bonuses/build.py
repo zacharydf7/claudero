@@ -130,7 +130,7 @@ def render():
     data = {
         'legacy': {'slots': texts(legacy, '$@LegacySlot$'), 'stats': texts(legacy, '$@LegacyStat$'),
                    'milestones': texts(legacy, '$@LegacyMilestone$'), 'high': texts(legacy, '$@LegacyHigh$'),
-                   'highMilestones': texts(legacy, '$@LegacyHighMilestone$'),
+                   'perks': texts(legacy, '$@LegacyPerk$'),
                    'classes': [{'at': at, 'xp': xp} for at, xp in zip(texts(legacy, '$@LegacyClassAt$'),
                                                                       numbers(legacy, '$@LegacyClass'))]},
         # The script's bonuses are sprintf formats: %d is the amount and %% a percent sign.
