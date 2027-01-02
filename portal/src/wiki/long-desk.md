@@ -62,7 +62,8 @@ Toggle wants to see three things, in any order. In a party, everybody's kills co
 
 - **A ring with 3 creatures in it.** Let a crowd chase you, and run in a circle around it. It's easier without Blotters around.
 - **A small god with nobody left beside it.** Beat its followers, and then Elevenses.
-- **A small god with at least 3 followers there.** Hit Elevenses, and nothing else.
+- **A small god with at least 3 followers there.** Let Elevenses gather a crowd, and then go straight for the god. Followers that fell in the last
+  60 seconds count, too, so you can also beat them all together with an area skill.
 
 You get 10 Shard Dust, 5% of a level and your pick of 2 Vacancy Tempering Stones, a Gold Key or a Warding Seal, and 300 Legacy XP the first time on your
 account. After it the Hatter has the Teacup Hat for you, the cook has squid-ink crumble, and Manners in the camp has a job for you.

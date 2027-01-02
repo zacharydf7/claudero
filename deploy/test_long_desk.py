@@ -84,6 +84,11 @@ class LongDeskTests(unittest.TestCase):
             self.assertIn(god, ' '.join(lines(97089 + clue)))
         self.assertEqual(len(strings('.Says$')), 6)
 
+    def test_quest_log_should_give_the_scripts_numbers_when_given_position_vacant(self):
+        crowd, lately = (number(name, VACANCY) for name in ('$@VacantCrowd', '$@VacantLately'))
+        self.assertIn(f'at least {crowd} followers there. Followers that fell in the last {lately} seconds count, too',
+                      ' '.join(lines(90615)))
+
     def test_walkthrough_should_give_the_scripts_numbers_when_given_the_page(self):
         walk = page('wiki/long-desk')
         [cost] = re.findall(rf'\.Cost{RUNNER}, 60812, (\d+)', TOMBS)
@@ -100,6 +105,7 @@ class LongDeskTests(unittest.TestCase):
                      f"don't let it hold within {ENGINE['INK_SHED']} cells of them",
                      f'A ring with {number("$@VacantRing", VACANCY)} creatures in it',
                      f'at least {crowd} followers there',
+                     f'fell in the last {number("$@VacantLately", VACANCY)} seconds count, too',
                      f'Everything within {number(".Sees", DESK)} cells', f'up to {number(".Mouths", DESK)} bites a second. '
                      f'The biscuit has {number(".Bites", DESK)}',
                      f'he takes {number(".Firm", FIGHT)}% damage, with one to nine 100%, and with nobody '

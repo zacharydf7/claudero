@@ -3080,7 +3080,7 @@ QuestInfoList[90614] = {
 QuestInfoList[90615] = {
 	Title = "Position Vacant",
 	Description = {
-		"Under the corner of paper in the west of Selvage is the Allfather's desk, where hundreds of small gods want his job. Toggle, small god of lost buttons, wants to see how you do. Step in one of the puddles of ink and run a ring around 3 creatures, back to where your line starts. Beat a small god that has nobody left beside it, and one that still has at least 3 followers there. Your party's kills count too. Then go back to Toggle."
+		"Under the corner of paper in the west of Selvage is the Allfather's desk, where hundreds of small gods want his job. Toggle, small god of lost buttons, wants to see how you do. Step in one of the puddles of ink and run a ring around 3 creatures, back to where your line starts. Beat a small god that has nobody left beside it, and one that still has at least 3 followers there. Followers that fell in the last 60 seconds count, too, and so do your party's kills. Then go back to Toggle."
 	},
 	Summary = "The Long Desk"
 }

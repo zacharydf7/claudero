@@ -364,6 +364,10 @@ new area).
   monsters, and nothing there can poison or stun. So nothing asks for a monster weakened but alive, or for a status only
   a monster can give, unless a script sees to it: the monster holds at 1 HP (`UMOB_HPMARK`), or an object gives the
   status. What only needs timing is fine, like hitting a mole while it's up.
+- No objective punishes a build. Some characters only hit an area and some only one monster, some only from afar and some
+  only up close, and some have summons or traps that attack by themselves. So nothing asks for one monster to fall while
+  the ones next to it live, or for many to fall at once. A count of who's standing by includes those that fell within
+  the last minute, like the followers in Position Vacant.
 - Everything a quest sends players across a map to interact with is marked on the minimap while it's still to do, and
   the mark goes when it's done. An NPC or object gets a `questinfo QTYPE_CLICKME, QMARK_PURPLE` line, whose condition
   can depend on the time or on other players (QuestMarks in acts.txt checks it every two seconds). A bare spot or
@@ -665,6 +669,7 @@ choosing (Vary what the player does). Act 1 shares one row, from its overhaul sk
 - [ ] Every quest objective on the map is marked on the minimap until it's done.
 - [ ] No mistake, death or logout takes back a quest step that's done.
 - [ ] Every quest works for a character far above the map's level, who kills everything in one hit.
+- [ ] Every quest works for a character who only has area skills, and for one who only hits one monster at a time.
 - [ ] A minimap of our own has a red dot on every visible warp, as official ones have (deploy/test_camps.py).
 - [ ] The way never leads through something that looks solid, such as a ship's side: a plank goes over it (#325).
 - [ ] A town, a camp or an MVP's own room has the `nobranch` flag with its others (deploy/test_branches.py).

@@ -88,7 +88,8 @@ OnTimer2000:
 // (long_desk.txt), the hats the Registrar was missing (folio.txt), the lines the Loose End threw for nothing
 // (underfoot.txt), what the Executor left to whom (drawer.txt) and how little the last of the Quorum was left
 // (inkwell.txt) were worth. It counts for Your Name Here (your_page.txt), too. A god that has just fallen still has the
-// followers it was last counted with.
+// followers it was last counted with. Those that fell up to $@VacantLately seconds before it count as its crowd, too:
+// whoever only has area skills can't beat a god and leave its followers standing.
 function	script	F_VacantKill	{
 	if (inarray($@VacantMaps$, strcharinfo(3)) < 0)
 		return;
@@ -113,13 +114,27 @@ function	script	F_VacantKill	{
 		callfunc "F_InkKill", getarg(0), getarg(4), getarg(5);
 		return;
 	}
-	if (inarray($@SmallGods, getarg(0)) < 0)
-		return;
 	getunitdata killedgid, .@mob;
-	.@bit = !.@mob[UMOB_FOLLOWERS] ? 2 : .@mob[UMOB_FOLLOWERS] >= $@VacantCrowd ? 4 : 0;
-	for (.@i = 0; .@bit && .@i < getarg(5); .@i++) {
+	if (inarray($@SmallGods, getarg(0)) < 0) {
+		if (.@mob[UMOB_GOD]) {
+			.Fell = (.Fell + 1) % 200;
+			.FellFrom[.Fell] = .@mob[UMOB_GOD];
+			.FellAt[.Fell] = gettimetick(2);
+		}
+		return;
+	}
+	.@god = killedgid;
+	.@crowd = .@mob[UMOB_FOLLOWERS];
+	for (.@i = getarraysize(.FellAt) - 1; .@i >= 0; .@i--) {
+		if (.FellFrom[.@i] == .@god && gettimetick(2) - .FellAt[.@i] <= $@VacantLately)
+			.@crowd++;
+	}
+	for (.@i = 0; .@i < getarg(5); .@i++) {
 		attachrid getelementofarray(getarg(4), .@i);
-		callfunc "F_VacantDone", .@bit;
+		if (!.@mob[UMOB_FOLLOWERS])
+			callfunc "F_VacantDone", 2;
+		if (.@crowd >= $@VacantCrowd)
+			callfunc "F_VacantDone", 4;
 	}
 	return;
 }
@@ -130,7 +145,7 @@ function	script	F_VacantDone	{
 		return;
 	A6Vacant |= getarg(0);
 	setarray .@what$[1], "a ring with " + $@VacantRing + " in it", "a small god, all on its own", "",
-		"a small god, with its followers looking on";
+		"a small god that drew a crowd";
 	dispbottom "Position Vacant: " + .@what$[getarg(0)] + ". " + (A6Vacant == 7 ? "That's all three. Go back to " +
 		"Toggle, in the west corner of Selvage." : "That's " + callfunc("F_BitCount", A6Vacant) + " of 3."),
 		A6Vacant == 7 ? 0xFFE070 : 0x99CCFF;
@@ -511,7 +526,8 @@ a6_camp,23,99,5	script	Toggle#a6	4_F_FAIRYKID4,{
 		if (!(A6Vacant & 2))
 			mes "- A small god beaten with ^0000FFnobody left beside it^000000.";
 		if (!(A6Vacant & 4))
-			mes "- And one with ^0000FFat least " + $@VacantCrowd + " still there^000000.";
+			mes "- And one with ^0000FFat least " + $@VacantCrowd + " still there^000000. Any that fell in the last " +
+				$@VacantLately + " seconds count, too.";
 		close;
 	}
 	switch (checkquest(90616)) {
@@ -581,7 +597,7 @@ S_Meet:
 	mes "[Toggle]";
 	mes "I'm not asking you to believe in me. Well, I am. But show me something first. ^0000FFGet " +
 		$@VacantRing + " of them into one ring. Beat a small god that's got nobody left, and one that's still " +
-		"got " + $@VacantCrowd + ".^000000";
+		"got " + $@VacantCrowd + ".^000000 If they all go down together, that counts, too!";
 	mes "^777777(" + callfunc("F_PowerLine", 235, 239) + ")^000000";
 	next;
 	if (select("I'll show you:Not now") == 2)
@@ -655,6 +671,7 @@ OnInit:
 	.Level = 230;
 	$@VacantRing = 3;
 	$@VacantCrowd = 3;
+	$@VacantLately = 60;
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90608) == 2 && checkquest(90615) == -1 && BaseLevel >= " + .Level;
 	questinfo QTYPE_QUEST2, QMARK_YELLOW, "checkquest(90615) == 1 && A6Vacant == 7";
 	questinfo QTYPE_QUEST, QMARK_YELLOW, "checkquest(90615) == 2 && checkquest(90616) == -1";
