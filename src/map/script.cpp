@@ -11670,6 +11670,12 @@ BUILDIN_FUNC(areamonster)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Custom: whether it fights for a player whose skill or item summoned it. Scripts that clear a map leave it alone.
+static bool killmonster_spares(mob_data *md)
+{
+	return md->special_state.ai != AI_NONE && battle_get_master(md)->type == BL_PC;
+}
+
 /*==========================================
  * KillMonster subcheck, verify if mob to kill ain't got an even to handle, could be force kill by allflag
  *------------------------------------------*/
@@ -11685,7 +11691,7 @@ BUILDIN_FUNC(areamonster)
 		if(strcmp(event,md->npc_event)==0)
 			status_kill(bl);
 	}else{
-		if(!md->spawn)
+		if(!md->spawn && !killmonster_spares(md))
 			status_kill(bl);
 	}
 	md->state.npc_killmonster = 0;
@@ -11702,7 +11708,7 @@ static int32 buildin_killmonster_sub(block_list *bl,va_list ap)
 		if(strcmp(event,md->npc_event)==0)
 			status_kill(bl);
 	}else{
-		if(!md->spawn)
+		if(!md->spawn && !killmonster_spares(md))
 			status_kill(bl);
 	}
 	return SCRIPT_CMD_SUCCESS;
@@ -11738,6 +11744,8 @@ static int32 buildin_killmonsterall_sub_strip(block_list *bl,va_list ap)
 	mob_data* md = BL_CAST(BL_MOB, bl);
 
 	if( md != nullptr ){
+		if( killmonster_spares(md) )
+			return 0;
 		strcpy( md->npc_event, "" );
 	}
 
@@ -11746,7 +11754,8 @@ static int32 buildin_killmonsterall_sub_strip(block_list *bl,va_list ap)
 }
 static int32 buildin_killmonsterall_sub(block_list *bl,va_list ap)
 {
-	status_kill(bl);
+	if( !killmonster_spares(static_cast<mob_data *>(bl)) )
+		status_kill(bl);
 	return 0;
 }
 BUILDIN_FUNC(killmonsterall)

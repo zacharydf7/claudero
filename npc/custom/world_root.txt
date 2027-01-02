@@ -739,7 +739,7 @@ function	script	F_RootFight	{
 	}
 	if ('Tick >= 'NextPack) {
 		'NextPack = 'Tick + 20;
-		if (mobcount(instance_mapname('Map$), "all") - 1 < 4 * 'Mult / 10)
+		if (callfunc("F_DeepFoes", 'TipX, 'TipY, 200) - 1 < 4 * 'Mult / 10)
 			callfunc "F_RootCompany", 5;
 	}
 	if ('Ground == $@RootGrounds && 'Tick >= 'NextSnip && !'Held) {
@@ -771,7 +771,8 @@ function	script	F_RootSnip	{
 	.@n = getareaunits(BL_MOB, .@map$, $@RootOther[0] - $@RootNear, $@RootOther[1] - $@RootNear,
 		$@RootOther[0] + $@RootNear, $@RootOther[1] + $@RootNear, .@gids);
 	for (.@i = 0; .@i < .@n; .@i++) {
-		if (.@gids[.@i] == 'Boss || !callfunc("F_Alive", .@gids[.@i]))
+		getunitdata .@gids[.@i], .@mob;
+		if (.@gids[.@i] == 'Boss || !callfunc("F_Alive", .@gids[.@i]) || .@mob[UMOB_AI])	// a player's summon
 			continue;
 		sc_end SC_STOPPED, .@gids[.@i];	// a stopped one would only die later
 		unitkill .@gids[.@i];
@@ -845,8 +846,7 @@ function	script	F_RootTend	{
 		return;
 	if (!callfunc("F_Living", .@map$, 'TipX, 'TipY, 14))
 		return;
-	.@n = getareaunits(BL_MOB, .@map$, 'TipX - 14, 'TipY - 14, 'TipX + 14, 'TipY + 14);
-	if (.@n < 3 * 'Mult / 10)
+	if (callfunc("F_DeepFoes", 'TipX, 'TipY, 14) < 3 * 'Mult / 10)
 		callfunc "F_RootPack", 3, 'TipX, 'TipY, 9, true;
 	return;
 }
